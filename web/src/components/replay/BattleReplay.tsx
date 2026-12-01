@@ -1357,10 +1357,11 @@ function TransportScrubber({ phases, phaseIdx, playing, progress, accent, onSeek
 
   const totalSteps = Math.max(1, phases.length - 1);
   // Fill goes through the end of the current phase plus its intra-phase
-  // fraction so the fill creeps live during playback.
+  // fraction so the fill creeps live during playback. The last phase sits on
+  // the bar's end, so the fill stops there.
   const fillPct = totalSteps === 0
     ? 0
-    : ((phaseIdx + (playing && !dragging ? intraProgress : 0)) / totalSteps) * 100;
+    : Math.min(100, ((phaseIdx + (playing && !dragging ? intraProgress : 0)) / totalSteps) * 100);
   const tall = hovering || dragging;
 
   return (

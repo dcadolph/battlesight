@@ -2137,7 +2137,7 @@ export default function TacticalSurface({
     : { animation: 'tactical-slate-cycle 3000ms ease-out forwards' };
 
   return (
-    <div style={{ position: 'relative', width: '100%', height: '100%', minHeight: 400 }}>
+    <div style={{ position: 'relative', width: '100%', height: '100%', minHeight: 240 }}>
       <style>{`
         @keyframes tactical-slate-cycle {
           0%   { opacity: 0; transform: translateY(-10px); }
@@ -2430,9 +2430,11 @@ export default function TacticalSurface({
         </div>
       )}
 
-      {/* The plate draws no map data, so the map credits show only on true ground. */}
+      {/* The plate draws no map data, so the map credits show only on true ground. The
+          credit keeps a row of its own: one line along the bottom on a phone, under the
+          view toggle, and above the floating transport bar and toggle when sideways. */}
       {!paperShown && (
-        <div className="absolute bottom-2 right-2 z-10 px-2 py-0.5 rounded text-[9px] uppercase tracking-wider text-slate-300/60 pointer-events-none">
+        <div className="absolute bottom-2 right-2 z-10 px-2 py-0.5 rounded text-[9px] uppercase tracking-wider text-slate-300/60 pointer-events-none whitespace-nowrap max-sm:left-2 max-sm:text-right max-sm:normal-case max-sm:tracking-normal max-sm:text-[8.5px] [@media(max-height:500px)_and_(orientation:landscape)]:bottom-[118px] [@media(max-height:500px)_and_(orientation:landscape)]:left-1 [@media(max-height:500px)_and_(orientation:landscape)]:right-auto">
           &copy; OpenStreetMap contributors . OpenFreeMap . Mapzen terrain . MapLibre
         </div>
       )}

@@ -901,7 +901,7 @@ export default function BattleReplay({ battle, initialPhase = 0, onClose, onPhas
 
             {/* View toggle (pinned bottom-left over the stage). Sideways it
                 rides above the floating footer and fades with it. */}
-            <div className={`absolute left-3 ${sideways ? `bottom-[68px] ${ended ? 'hidden' : barFade}` : 'bottom-3'} flex bg-black/60 border border-white/10 rounded-full overflow-hidden text-[10px] uppercase tracking-wider`}>
+            <div className={`absolute left-3 ${sideways ? `bottom-[68px] ${ended ? 'hidden' : barFade}` : compact ? 'bottom-7' : 'bottom-3'} flex bg-black/60 border border-white/10 rounded-full overflow-hidden text-[10px] uppercase tracking-wider`}>
               <button
                 onClick={() => setView('surface')}
                 className={`${viewButtonClass} transition-colors ${

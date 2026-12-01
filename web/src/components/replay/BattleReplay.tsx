@@ -25,6 +25,7 @@ import { findSnapshot, buildCountryColorMap } from '../../data/territory-snapsho
 import { cachedReplay, loadReplay } from '../../data/replay-cache';
 import { phaseDwellMs } from './beats';
 import { usePhaseClock } from './usePhaseClock';
+import { contrast } from './look';
 
 // SPEEDS are the playback rates the transport offers.
 const SPEEDS = [0.5, 1, 1.5, 2] as const;
@@ -2204,7 +2205,13 @@ function NarrationReveal({ text }: { text: string }) {
 // eyes on the action and still know which color belongs to whom. The swatch
 // uses the same fill color the arrows and unit markers render with, so the
 // mapping is one-to-one.
+// PANEL_BG is the side panel's background, the ground a side chip is read against.
+const PANEL_BG = '#0c101c';
+
+// SideRow is one side's chip and name in the panel legend. A chip too dark to read on the
+// panel gets a light rim, as dark units do on the map.
 function SideRow({ color, label }: { color: string; label: string }) {
+  const rim = contrast(color, PANEL_BG) < 3;
   return (
     <div
       className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-md border"
@@ -2212,7 +2219,7 @@ function SideRow({ color, label }: { color: string; label: string }) {
     >
       <span
         className="w-3 h-3 rounded-sm flex-shrink-0 shadow-[0_0_6px_currentColor]"
-        style={{ backgroundColor: color, color: color }}
+        style={{ backgroundColor: color, color: color, boxShadow: rim ? '0 0 0 1px rgba(226,232,240,0.75)' : undefined }}
       />
       <span className="text-[13px] text-slate-100 font-medium truncate">{label}</span>
     </div>

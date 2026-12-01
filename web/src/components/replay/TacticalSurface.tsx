@@ -69,7 +69,7 @@ import {
   placeNames,
 } from './ground';
 import type { FieldPoint, GroundName, GroundShape, PlacedName, ScreenBox } from './ground';
-import { nameInk, plateLook, roleStyle } from './look';
+import { contrast, nameInk, plateLook, roleStyle } from './look';
 import type { PlateLook } from './look';
 import { LABEL_RANK, arrowLabelShown, labelRoles, phaseDwellMs, phaseTimeline, rideRule, stateAt } from './beats';
 import { narratedDwellMs, spokenMs } from '../../audio/pacing';
@@ -147,6 +147,8 @@ interface ResolvedUnit {
   color: Rgba;
   // shadowColor is the color of the ground shadow under the symbol.
   shadowColor: Rgba;
+  // hex is the faction color as authored, for the keyline test against the ground.
+  hex: string;
   // iconName is the symbol drawn for the unit type.
   iconName: string;
   // size is the symbol size in pixels.
@@ -247,6 +249,7 @@ function resolvePhase(phase: Phase, geo: PhaseGeo, replay: Replay): ResolvedPhas
       side: u.faction,
       color: hexToRgb(factionColorFor(u.faction, replay), statusOpacity(u.status)),
       shadowColor: [10, 8, 6, 120],
+      hex: factionColorFor(u.faction, replay),
       iconName: iconNameFor(u.unitType),
       // One symbol size, nudged by strength. Status shows through the stamp and the
       // fade, not the size.
@@ -275,12 +278,20 @@ interface UnitAtlasLike {
   mapping: Record<string, { x: number; y: number; width: number; height: number; anchorY?: number; mask?: boolean }>;
 }
 
+// KEYLINE_MIN_CONTRAST is the contrast with the ground under which a unit gets a light
+// keyline, so a black or navy side still reads on the dark map.
+const KEYLINE_MIN_CONTRAST = 3;
+
+// KEYLINE_PX is how much larger than the symbol its light keyline copy is drawn.
+const KEYLINE_PX = 4;
+
 // TRAIL_DASH_PX is the length of one dash and one gap of a unit's trail, in pixels.
 const TRAIL_DASH_PX = 7;
 
 // buildUnitLayers renders the trails, shadows, icons, and status stamps of the units
 // as the timeline draws them at one moment. look holds each track's unit, and dashes
-// returns how many dashes fit between two spots on screen.
+// returns how many dashes fit between two spots on screen. land is the ground color the
+// keyline test reads against.
 function buildUnitLayers(
   state: DrawnState,
   look: Array<ResolvedUnit | undefined>,
@@ -288,6 +299,7 @@ function buildUnitLayers(
   unitAtlas: UnitAtlasLike,
   statusAtlas: UnitAtlasLike,
   dashes: (a: LngLat, b: LngLat) => number,
+  land: string,
 ): unknown[] {
   if (state.units.length === 0) return [];
   const live = state.units.flatMap((d) => {
@@ -345,6 +357,21 @@ function buildUnitLayers(
     radiusMaxPixels: 14,
     parameters: { depthTest: false },
   }));
+  const keyed = live.filter((u) => contrast(u.hex, land) < KEYLINE_MIN_CONTRAST);
+  if (unitAtlas.canvas && keyed.length > 0) {
+    result.push(new IconLayer({
+      id: `unit-keylines-${phaseIdx}`,
+      data: keyed,
+      iconAtlas: unitAtlas.canvas as unknown as string,
+      iconMapping: unitAtlas.mapping,
+      getIcon: (d: Live) => d.iconName,
+      getPosition: (d: Live) => d.position,
+      getColor: (d: Live) => [226, 232, 240, Math.round(d.color[3] * 0.9)],
+      getSize: (d: Live) => d.size + KEYLINE_PX,
+      sizeUnits: 'pixels',
+      parameters: { depthTest: false },
+    }));
+  }
   if (unitAtlas.canvas) {
     result.push(new IconLayer({
       id: `unit-icons-${phaseIdx}`,
@@ -1010,6 +1037,11 @@ export default function TacticalSurface({
   });
   // paperShown is the plate on screen, for the chrome around the map.
   const [paperShown, setPaperShown] = useState<PlateLook | null>(() => (plateDraw ? look : null));
+  // landRef is the ground color under the units, read by the frame builder for keylines.
+  const landRef = useRef(PLATE_LAND);
+  useEffect(() => {
+    landRef.current = paperShown ? paperShown.land : PLATE_LAND;
+  }, [paperShown]);
   // groundLayersRef and nameLayersRef hold the plate's deck layers, drawn under the
   // territory and the units. namesRef holds the names placed for the current phase.
   const groundLayersRef = useRef<unknown[]>([]);
@@ -1823,7 +1855,7 @@ export default function TacticalSurface({
       if (!now) return;
       const state = stateAt(now.tl, t);
       animatedLayersRef.current = [
-        ...buildUnitLayers(state, now.look, phaseIdx, unitAtlas, statusAtlas, dashes),
+        ...buildUnitLayers(state, now.look, phaseIdx, unitAtlas, statusAtlas, dashes, landRef.current),
         ...buildMotionLayers(state, phaseData.trips, phaseIdx, arrowHalfM),
       ];
       pushFrame();

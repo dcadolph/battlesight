@@ -4,12 +4,12 @@ import (
 	"context"
 	"encoding/json"
 	"log"
-	"math/rand/v2"
 	"net/http"
 	"net/url"
 	"strconv"
 	"strings"
 	"sync"
+	"time"
 )
 
 // Handler serves the battle API endpoints.
@@ -312,12 +312,9 @@ func (h *Handler) replayList(w http.ResponseWriter, r *http.Request) {
 // battles with a hand-crafted replay so cold visitors immediately see the
 // product's killer feature. Falls back to any verified battle.
 func (h *Handler) featured(w http.ResponseWriter, r *http.Request) {
-	ids := h.replays.IDs()
-	if len(ids) > 0 {
-		// Pick a deterministic-by-day battle so the same visitor sees the
-		// same featured item all day, but it cycles each day.
-		idx := dailyIndex(len(ids))
-		battle, ok, err := h.store.ByID(r.Context(), ids[idx])
+	day := int(time.Now().UTC().Unix() / secondsPerDay)
+	if id := featuredOn(day, h.replays.Has); id != "" {
+		battle, ok, err := h.store.ByID(r.Context(), id)
 		if err == nil && ok {
 			one := []Battle{battle}
 			h.markTier(one)
@@ -388,12 +385,32 @@ func isTrustedWar(war string) bool {
 	return true
 }
 
-// dailyIndex picks a stable index that rotates once per day.
-func dailyIndex(n int) int {
-	if n <= 0 {
-		return 0
+// featuredIDs is the hand list the landing features, one battle a day in turn. Every
+// visitor sees the same battle all day.
+var featuredIDs = []string{ //nolint:gochecknoglobals // Not modified.
+	"gettysburg-1863",
+	"waterloo-1815",
+	"cannae-216bc",
+	"kyiv-2022",
+	"normandy-1944",
+	"stalingrad-1942",
+	"midway-1942",
+}
+
+// secondsPerDay is the length of the featured battle's turn.
+const secondsPerDay = 24 * 60 * 60
+
+// featuredOn returns the featured battle for a day counted from the Unix epoch, moving on
+// to the next listed battle when one has no replay loaded. Empty when none has.
+func featuredOn(day int, has func(string) bool) string {
+	n := len(featuredIDs)
+	for i := range n {
+		id := featuredIDs[((day+i)%n+n)%n]
+		if has(id) {
+			return id
+		}
 	}
-	return rand.IntN(n)
+	return ""
 }
 
 // writeJSON encodes v as JSON and writes it to the response. Encode errors

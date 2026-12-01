@@ -4020,16 +4020,13 @@
             "h": 4,
             "strength": 5,
             "status": "pressed"
-          },
+          }
+        ],
+        "annotations": [
           {
-            "label": "Civilians remaining (few)",
-            "faction": "a",
-            "unitType": "infantry",
+            "text": "A few civilians remain in the city.",
             "x": 36,
-            "y": 56,
-            "w": 24,
-            "h": 4,
-            "strength": 0
+            "y": 56
           }
         ]
       },
@@ -9740,17 +9737,6 @@
             "status": "pressed"
           },
           {
-            "label": "Be'eri families in homes",
-            "faction": "a",
-            "unitType": "infantry",
-            "x": 14,
-            "y": 30,
-            "w": 74,
-            "h": 40,
-            "strength": 3,
-            "status": "pressed"
-          },
-          {
             "label": "Hamas Nukhba (entering west)",
             "faction": "b",
             "unitType": "infantry",
@@ -9770,6 +9756,13 @@
             "toX": 14,
             "toY": 50,
             "kind": "charge"
+          }
+        ],
+        "annotations": [
+          {
+            "text": "Be'eri families shelter in their homes.",
+            "x": 14,
+            "y": 30
           }
         ]
       },
@@ -9813,17 +9806,6 @@
             "status": "pressing"
           },
           {
-            "label": "Be'eri families (in safe rooms)",
-            "faction": "a",
-            "unitType": "infantry",
-            "x": 14,
-            "y": 36,
-            "w": 74,
-            "h": 30,
-            "strength": 1,
-            "status": "pressed"
-          },
-          {
             "label": "Yamam (arriving mid-day)",
             "faction": "a",
             "unitType": "infantry",
@@ -9833,6 +9815,13 @@
             "h": 6,
             "strength": 3,
             "status": "pressing"
+          }
+        ],
+        "annotations": [
+          {
+            "text": "Be'eri families hide in their safe rooms.",
+            "x": 14,
+            "y": 36
           }
         ]
       },
@@ -9865,17 +9854,6 @@
         ],
         "units": [
           {
-            "label": "Be'eri hostages (being taken)",
-            "faction": "a",
-            "unitType": "infantry",
-            "x": 14,
-            "y": 50,
-            "w": 4,
-            "h": 6,
-            "strength": 1,
-            "status": "pressed"
-          },
-          {
             "label": "Nukhba escort",
             "faction": "b",
             "unitType": "infantry",
@@ -9895,6 +9873,13 @@
             "toX": 4,
             "toY": 50,
             "kind": "retreat"
+          }
+        ],
+        "annotations": [
+          {
+            "text": "About thirty Be'eri residents are taken hostage to Gaza.",
+            "x": 14,
+            "y": 50
           }
         ]
       },
@@ -14895,7 +14880,7 @@
             "status": "pressing"
           },
           {
-            "label": "Hunted in olive groves (Greek civilians)",
+            "label": "Greek civilians in arms",
             "faction": "a",
             "unitType": "infantry",
             "x": 36,
@@ -16087,16 +16072,13 @@
             "h": 4,
             "strength": 3,
             "status": "pressed"
-          },
+          }
+        ],
+        "annotations": [
           {
-            "label": "Civilians in hall (115)",
-            "faction": "a",
-            "unitType": "infantry",
+            "text": "Civilians held in the settlement hall.",
             "x": 60,
-            "y": 76,
-            "w": 4,
-            "h": 4,
-            "strength": 0
+            "y": 76
           }
         ]
       },
@@ -16989,17 +16971,6 @@
             "h": 24,
             "strength": 5,
             "status": "pressed"
-          },
-          {
-            "label": "Evacuating civilians",
-            "faction": "a",
-            "unitType": "infantry",
-            "x": 8,
-            "y": 52,
-            "w": 22,
-            "h": 4,
-            "strength": 1,
-            "status": "retreat"
           }
         ],
         "movements": [
@@ -17010,6 +16981,13 @@
             "toX": 50,
             "toY": 50,
             "kind": "advance"
+          }
+        ],
+        "annotations": [
+          {
+            "text": "Civilians evacuate.",
+            "x": 8,
+            "y": 52
           }
         ]
       },
@@ -33985,17 +33963,6 @@
             "lng": 145.79,
             "strength": 1,
             "status": "broken"
-          },
-          {
-            "id": "saipan-civilians",
-            "label": "Saipan Civilians",
-            "faction": "c",
-            "unitType": "infantry",
-            "x": 0,
-            "y": 0,
-            "lat": 15.283,
-            "lng": 145.807,
-            "strength": 2
           }
         ],
         "movements": [
@@ -34016,7 +33983,14 @@
         "cameraLat": 15.22,
         "cameraLng": 145.77,
         "cameraAltitude": 0.5,
-        "cameraTweenMs": 2500
+        "cameraTweenMs": 2500,
+        "annotations": [
+          {
+            "text": "Saipan civilians at Marpi Point.",
+            "x": 50,
+            "y": 96
+          }
+        ]
       }
     ]
   },
@@ -58982,16 +58956,6 @@
             "h": 4,
             "strength": 3,
             "status": "pressed"
-          },
-          {
-            "label": "Civilian refugees crossing",
-            "faction": "b",
-            "unitType": "infantry",
-            "x": 38,
-            "y": 64,
-            "w": 14,
-            "h": 4,
-            "strength": 0
           }
         ],
         "movements": [
@@ -59002,6 +58966,13 @@
             "toX": 44,
             "toY": 56,
             "kind": "advance"
+          }
+        ],
+        "annotations": [
+          {
+            "text": "Civilian refugees cross.",
+            "x": 38,
+            "y": 64
           }
         ]
       },
@@ -71861,16 +71832,6 @@
             "status": "pressed"
           },
           {
-            "label": "Civilian families trapped",
-            "faction": "a",
-            "unitType": "infantry",
-            "x": 30,
-            "y": 50,
-            "w": 20,
-            "h": 6,
-            "strength": 0
-          },
-          {
             "label": "Coalition air constrained",
             "faction": "a",
             "unitType": "siege",
@@ -71889,6 +71850,13 @@
             "toX": 30,
             "toY": 60,
             "kind": "advance"
+          }
+        ],
+        "annotations": [
+          {
+            "text": "Civilian families are trapped.",
+            "x": 30,
+            "y": 50
           }
         ]
       },
@@ -78837,16 +78805,13 @@
             "w": 56,
             "h": 30,
             "strength": 5
-          },
+          }
+        ],
+        "annotations": [
           {
-            "label": "Civilian population (evacuated)",
-            "faction": "a",
-            "unitType": "infantry",
+            "text": "Most of the civilian population has left.",
             "x": 14,
-            "y": 70,
-            "w": 70,
-            "h": 4,
-            "strength": 0
+            "y": 70
           }
         ]
       },

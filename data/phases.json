@@ -50221,19 +50221,6 @@
             "toLat": 31.0,
             "toLng": 23.0,
             "kind": "advance"
-          },
-          {
-            "label": "Torch landings in Morocco",
-            "faction": "a",
-            "fromX": 50.0,
-            "fromY": 50.0,
-            "toX": 50.0,
-            "toY": 50.0,
-            "fromLat": 36.0,
-            "fromLng": -10.0,
-            "toLat": 33.5,
-            "toLng": -7.6,
-            "kind": "advance"
           }
         ],
         "controlRegions": [

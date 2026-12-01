@@ -388,11 +388,13 @@ export interface LoneDrop {
 
 // dropLonePoint returns the points less the first one whose removal leaves a box under
 // a third of the span of them all, so one far or misplaced point cannot set the frame.
+// The rest must still make a box: of two points, neither is the lone one.
 export function dropLonePoint(points: LngLat[]): LoneDrop {
   const full = boxSpan(phaseBox(points));
   for (let i = 0; i < points.length; i++) {
     const rest = points.filter((_, j) => j !== i);
-    if (boxSpan(phaseBox(rest)) * STAGE_LONE_SPREAD < full) return { kept: rest, dropped: i };
+    const box = phaseBox(rest);
+    if (box && boxSpan(box) * STAGE_LONE_SPREAD < full) return { kept: rest, dropped: i };
   }
   return { kept: points, dropped: -1 };
 }

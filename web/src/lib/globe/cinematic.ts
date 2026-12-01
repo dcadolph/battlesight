@@ -21,6 +21,7 @@ import * as THREE from 'three';
 import type { GlobeMethods } from 'react-globe.gl';
 
 import { tileEngineOf } from './imagery';
+import { COMPACT_QUERY } from '../../hooks/useIsPhone';
 
 // City-lights and ocean-mask textures, pulled from the same three-globe CDN
 // the app already uses for the night-sky background, so no new bundled
@@ -253,6 +254,14 @@ function applyRig(scene: THREE.Scene, rig: Rig, sunDir: [number, number, number]
   fill.position.set(-sun.x * 400, Math.abs(sun.y) * 200 + 160, -sun.z * 400);
 }
 
+// glintFor returns the sun-glint strength for the current screen. On a phone the globe
+// is small and the water mask is coarse, so the glint reads as a white blob on the
+// ocean; it is dropped there.
+function glintFor(intensity: number): number {
+  if (typeof window === 'undefined') return intensity;
+  return window.matchMedia(COMPACT_QUERY).matches ? 0 : intensity;
+}
+
 // TILE_PROGRAM_KEY makes every patched tile share one compiled program.
 const TILE_PROGRAM_KEY = 'bs-tile-look-v1';
 
@@ -266,11 +275,17 @@ function hookTiles(engine: THREE.Object3D, o: TileLookOpts): void {
     uNightMap: { value: night },
     uWaterMap: { value: water },
     uNightInt: { value: o.nightIntensity },
-    uSpecInt: { value: o.specIntensity },
+    uSpecInt: { value: glintFor(o.specIntensity) },
     uSpecExp: { value: o.specExponent },
     uFresInt: { value: o.fresnelIntensity },
     uFresColor: { value: new THREE.Vector3(...o.fresnelColor) },
   };
+  // The glint follows rotation and resizes: a phone-sized globe drops it.
+  if (typeof window !== 'undefined') {
+    window.matchMedia(COMPACT_QUERY).addEventListener('change', () => {
+      uniforms.uSpecInt.value = glintFor(o.specIntensity);
+    });
+  }
   const onBeforeCompile = (shader: THREE.WebGLProgramParametersWithUniforms) => {
     Object.assign(shader.uniforms, uniforms);
     shader.vertexShader = 'varying vec3 vBsGeo;\n' + shader.vertexShader.replace(

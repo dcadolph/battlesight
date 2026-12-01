@@ -366,13 +366,14 @@ export default function IntroOverlay({ featured, onDismiss, onStart }: IntroOver
           </div>
         )}
 
-        {/* Keyboard hint, plus a "skip intro" cue while the ticker runs. */}
+        {/* Keyboard hint, plus a "skip intro" cue while the ticker runs. Shown only on a
+            screen tall enough that the line clears the timeline's year labels. */}
         {!tickerDone ? (
-          <div className="text-[10px] uppercase tracking-[0.24em] text-slate-500">
+          <div className="hidden [@media(min-height:1000px)]:block text-[10px] uppercase tracking-[0.24em] text-slate-500">
             Click anywhere to skip · <kbd className="px-1.5 py-0.5 rounded bg-slate-800/70 border border-slate-700/60 text-slate-300 not-italic mx-0.5">Esc</kbd>
           </div>
         ) : (
-          <div className="text-[10px] uppercase tracking-[0.24em] text-slate-500">
+          <div className="hidden [@media(min-height:1000px)]:block text-[10px] uppercase tracking-[0.24em] text-slate-500">
             Press <kbd className="px-1.5 py-0.5 rounded bg-slate-800/70 border border-slate-700/60 text-slate-300 not-italic mx-0.5">/</kbd> to search · <kbd className="px-1.5 py-0.5 rounded bg-slate-800/70 border border-slate-700/60 text-slate-300 not-italic mx-0.5">Esc</kbd> to close
           </div>
         )}

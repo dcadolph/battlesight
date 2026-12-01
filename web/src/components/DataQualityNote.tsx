@@ -1,9 +1,21 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { loadCatalogStats, type CatalogStats } from '../lib/catalog-stats';
 import { TIER_LABELS, TIER_DESCRIPTIONS } from '../types/battle';
 
 // TIER_ORDER walks the tiers from most to least trustworthy so the note
 // reads as a descent from hand-built to harvested.
 const TIER_ORDER = ['reconstructed', 'documented', 'indexed'];
+
+// tierCounts splits the catalog total into the three tiers. Every replay battle sits
+// inside the documented count, so documented here is the rest of it, and the three
+// add up to the total.
+function tierCounts(s: CatalogStats): Record<string, number> {
+  return {
+    reconstructed: s.replayCount,
+    documented: Math.max(0, s.documentedBattles - s.replayCount),
+    indexed: s.indexedBattles,
+  };
+}
 
 // DataQualityNote is the permanently visible "About the data" affordance
 // anchored to the globe. Anywhere the interface aggregates, ranks, or
@@ -14,6 +26,21 @@ const TIER_ORDER = ['reconstructed', 'documented', 'indexed'];
 // in the README.
 export default function DataQualityNote() {
   const [open, setOpen] = useState(false);
+  const [stats, setStats] = useState<CatalogStats | null>(null);
+
+  useEffect(() => {
+    if (!open || stats) return;
+    let cancelled = false;
+    loadCatalogStats()
+      .then((s) => {
+        if (!cancelled) setStats(s);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [open, stats]);
+  const counts = stats ? tierCounts(stats) : null;
 
   return (
     <div>
@@ -39,6 +66,9 @@ export default function DataQualityNote() {
             {TIER_ORDER.map((tier) => (
               <li key={tier} className="text-[11.5px] leading-[1.55] text-slate-400">
                 <span className="text-slate-200 font-semibold">{TIER_LABELS[tier]}</span>
+                {counts && (
+                  <span className="text-slate-300 tabular-nums">{` (${counts[tier].toLocaleString('en-US')})`}</span>
+                )}
                 {': '}
                 {TIER_DESCRIPTIONS[tier]}
               </li>

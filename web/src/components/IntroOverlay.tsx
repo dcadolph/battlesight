@@ -6,7 +6,7 @@ import { formatYear } from '../lib/format';
 import CloseButton from './CloseButton';
 import { COMPACT_QUERY, useIsPhone, useMediaQuery } from '../hooks/useIsPhone';
 import { OVERLAY_BAND } from '../lib/overlayChrome';
-import { loadCatalogStats, type CatalogStats } from '../lib/catalog-stats';
+import { PHONE_FEATURED_BOTTOM } from '../lib/phoneLayout';
 
 interface IntroOverlayProps {
   featured: Battle;
@@ -59,23 +59,10 @@ export default function IntroOverlay({ featured, onDismiss, onStart }: IntroOver
   const [beatIdx, setBeatIdx] = useState(0);
   const [tickerDone, setTickerDone] = useState(false);
   const timerRef = useRef<ReturnType<typeof setInterval> | undefined>(undefined);
-  const [stats, setStats] = useState<CatalogStats | null>(null);
   const phone = useIsPhone();
   // compact keeps the exit in the corner on a phone held sideways, where the
   // Support Ukraine button sits in the masthead instead of the corner.
   const compact = useMediaQuery(COMPACT_QUERY);
-
-  useEffect(() => {
-    let cancelled = false;
-    loadCatalogStats()
-      .then((s) => {
-        if (!cancelled) setStats(s);
-      })
-      .catch(() => {});
-    return () => {
-      cancelled = true;
-    };
-  }, []);
 
   useEffect(() => {
     timerRef.current = setInterval(() => {
@@ -103,11 +90,12 @@ export default function IntroOverlay({ featured, onDismiss, onStart }: IntroOver
   if (phone) {
     return (
       <div
-        className="fixed left-3 right-3 bottom-3 z-50 rounded-2xl px-4 pt-3 pb-4"
+        className="fixed left-3 right-3 z-50 rounded-2xl px-4 pt-3 pb-4"
         role="dialog"
         aria-label="Today's featured battle"
         data-testid="intro-card"
         style={{
+          bottom: PHONE_FEATURED_BOTTOM,
           background: 'rgba(8,10,18,0.92)',
           border: `1px solid ${color}40`,
           boxShadow: '0 24px 56px -16px rgba(0,0,0,0.7)',
@@ -229,29 +217,6 @@ export default function IntroOverlay({ featured, onDismiss, onStart }: IntroOver
           A world atlas of human conflict. Bronze chariots to FPV drones,
           named and replayed where the record allows.
         </p>
-
-        {/* Catalog composition, stated plainly. The hand-researched layer
-            and the imported catalog are different products; owning the
-            asymmetry up front is more trustworthy than implying every one
-            of 13,000 records got the curated treatment. */}
-        {stats && (
-          <div className="-mt-6 mb-8 text-[11px] leading-[1.7] text-slate-400 tabular-nums">
-            <span className="text-slate-200">{stats.totalBattles.toLocaleString('en-US')}</span> battles
-            {' · '}
-            <span className="text-slate-200">{stats.replayCount.toLocaleString('en-US')}</span> with hand-built replays
-            {' · '}
-            <span className="text-slate-200">{stats.verifiedBattles.toLocaleString('en-US')}</span> hand-curated
-            {' · '}
-            <span className="text-slate-200">
-              {Math.max(0, stats.documentedBattles - stats.verifiedBattles).toLocaleString('en-US')}
-            </span> documented imports
-            {' · '}
-            <span className="text-slate-200">{stats.indexedBattles.toLocaleString('en-US')}</span> indexed stubs
-            <div className="mt-1 text-[10px] tracking-wide text-slate-500 normal-nums">
-              Depth varies by record. Each dossier carries a tier badge that says which kind you are reading.
-            </div>
-          </div>
-        )}
 
         {/* Era ticker. Reads as a chronological flyover — the era badge,
             year, weapon-of-the-period chip, and a one-line caption swap

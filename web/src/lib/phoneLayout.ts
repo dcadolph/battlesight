@@ -13,3 +13,7 @@ export const PHONE_ROW3_HEIGHT = 50;
 // PHONE_CHIP_ROW_BOTTOM is the CSS bottom offset of the chip row that sits
 // above the timeline, clear of the home indicator.
 export const PHONE_CHIP_ROW_BOTTOM = 'calc(116px + env(safe-area-inset-bottom, 0px))';
+
+// PHONE_FEATURED_BOTTOM is the CSS bottom offset of the landing's featured-battle card:
+// 8 px above the 44 px chip row, so the card never covers the chips or the timeline.
+export const PHONE_FEATURED_BOTTOM = 'calc(168px + env(safe-area-inset-bottom, 0px))';

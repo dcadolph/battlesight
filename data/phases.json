@@ -71077,8 +71077,8 @@
             "toY": 50.0,
             "fromLat": 33.0,
             "fromLng": -179.5,
-            "toLat": 35.0,
-            "toLng": -160.0,
+            "toLat": 35.5,
+            "toLng": -179.95,
             "kind": "withdrawal"
           }
         ],

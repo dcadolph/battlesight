@@ -339,14 +339,15 @@ func (h *Handler) featured(w http.ResponseWriter, r *http.Request) {
 }
 
 // markTier sets HasReplay, HasSchematic, and Tier on each battle in the slice.
-// HasSchematic is true whenever the battle has sides data but no hand-crafted
-// replay; it lets the UI surface an auto-generated tactical view. Tier captures
+// HasSchematic is true when the battle has no hand-crafted replay and
+// GenerateReplay can build one; it lets the UI surface an auto-generated
+// tactical view. Tier captures
 // the trust contract: reconstructed (phase replay), documented (curated or
 // non-curated with full data), indexed (sparse Wikidata).
 func (h *Handler) markTier(battles []Battle) {
 	for i := range battles {
 		battles[i].HasReplay = h.replays.Has(battles[i].ID)
-		if !battles[i].HasReplay && len(battles[i].Sides) > 0 {
+		if !battles[i].HasReplay && CanGenerateReplay(battles[i]) {
 			battles[i].HasSchematic = true
 		}
 		battles[i].Tier = classifyTier(battles[i])

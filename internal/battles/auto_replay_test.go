@@ -8,8 +8,8 @@ import (
 	"github.com/google/go-cmp/cmp"
 )
 
-// TestGenerateReplay confirms the schematic generator only fires when there
-// is at least one side, and that it threads through key metadata.
+// TestGenerateReplay confirms the schematic generator only fires when two
+// sides carry names, and that it threads through key metadata.
 func TestGenerateReplay(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
@@ -153,6 +153,46 @@ func TestGeneratedNarration(t *testing.T) {
 			}
 			if diff := cmp.Diff(test.WantLabel, got.Phases[0].Units[0].Label); diff != "" {
 				t.Errorf("label mismatch (-want +got):\n%s", diff)
+			}
+		})
+	}
+}
+
+// TestMarkTierSchematic checks that a battle is flagged schematic only when
+// GenerateReplay builds one, so no playable flag opens to a refusal.
+func TestMarkTierSchematic(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		In         Battle
+		WantResult bool
+	}{{ // Test 0: No sides.
+		In: Battle{ID: "a", Name: "A"}, WantResult: false,
+	}, { // Test 1: One side, as Rorke's Drift holds in the database.
+		In: Battle{ID: "b", Name: "B", Sides: []Side{{Name: "Zulu Kingdom"}}}, WantResult: false,
+	}, { // Test 2: Two sides, the second unnamed.
+		In: Battle{ID: "c", Name: "C", Sides: []Side{{Name: "Rome"}, {Name: "  "}}}, WantResult: false,
+	}, { // Test 3: Two named sides.
+		In: Battle{ID: "d", Name: "D", Sides: []Side{{Name: "Rome"}, {Name: "Carthage"}}}, WantResult: true,
+	}, { // Test 4: A hand-built replay is never schematic.
+		In: Battle{ID: "e", Name: "E", Sides: []Side{{Name: "Rome"}, {Name: "Carthage"}}}, WantResult: false,
+	}}
+	replays := NewReplays()
+	replays.byID["e"] = Replay{BattleID: "e"}
+	h := &Handler{replays: replays, wars: NewWars()}
+	for testNum, test := range tests {
+		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
+			t.Parallel()
+			one := []Battle{test.In}
+			h.markTier(one)
+			if one[0].HasSchematic != test.WantResult {
+				t.Errorf("HasSchematic = %v, want %v", one[0].HasSchematic, test.WantResult)
+			}
+			if one[0].HasReplay {
+				return
+			}
+			_, ok := GenerateReplay(test.In, FlagNames{})
+			if ok != one[0].HasSchematic {
+				t.Errorf("GenerateReplay ok = %v, but HasSchematic = %v", ok, one[0].HasSchematic)
 			}
 		})
 	}

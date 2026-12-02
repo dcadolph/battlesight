@@ -106,6 +106,18 @@ func mathSin(r float64) float64 {
 	return mathCos(r - 3.141592653589793/2)
 }
 
+// CanGenerateReplay reports whether GenerateReplay can build a schematic for
+// the battle: its first two sides both carry a name. A schematic with a
+// placeholder side shows the engine failed to identify the second
+// belligerent and draws a misleading attack against an unknown defender,
+// which is worse than showing the dossier without a replay. markTier uses
+// the same rule, so a battle flagged schematic always opens one.
+func CanGenerateReplay(b Battle) bool {
+	return len(b.Sides) >= 2 &&
+		strings.TrimSpace(b.Sides[0].Name) != "" &&
+		strings.TrimSpace(b.Sides[1].Name) != ""
+}
+
 // GenerateReplay synthesizes a schematic phase replay from a battle's known
 // metadata. Returns (Replay, true) when there is enough data to build a
 // useful sequence, or (Replay{}, false) otherwise.
@@ -116,15 +128,7 @@ func mathSin(r float64) float64 {
 // flags holds the catalog's flag names, which the narration drops from
 // commander lists.
 func GenerateReplay(b Battle, flags FlagNames) (Replay, bool) {
-	if len(b.Sides) == 0 {
-		return Replay{}, false
-	}
-	// Skip schematic generation when fewer than two real sides have a
-	// usable name. A schematic with "Side B" placeholder shows the engine
-	// failed to identify the second belligerent and produces a misleading
-	// "attack against an unknown defender" arrow set — worse than just
-	// showing the dossier without a replay.
-	if len(b.Sides) < 2 || strings.TrimSpace(b.Sides[0].Name) == "" || strings.TrimSpace(b.Sides[1].Name) == "" {
+	if !CanGenerateReplay(b) {
 		return Replay{}, false
 	}
 

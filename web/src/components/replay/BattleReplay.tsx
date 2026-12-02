@@ -930,7 +930,10 @@ export default function BattleReplay({ battle, initialPhase = 0, onClose, onPhas
                   className="text-[10px] font-semibold uppercase tracking-[0.5em] mb-2"
                   style={{ color: theme.accent, textShadow: '0 2px 12px rgba(0,0,0,0.9)' }}
                 >
-                  Next engagement{hopCard.year ? ` · ${hopCard.year}` : ''}
+                  {hopCard.order?.meanwhile ? 'Meanwhile' : 'Next engagement'}
+                  {hopCard.order?.theater
+                    ? ` · ${hopCard.order.theater}`
+                    : hopCard.year ? ` · ${hopCard.year}` : ''}
                 </div>
                 <div
                   className="text-white text-center max-w-[70%]"

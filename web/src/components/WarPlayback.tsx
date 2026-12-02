@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
-import type { Battle } from '../types/battle';
+import type { Battle, WarOrderStep } from '../types/battle';
 import { ERA_COLORS } from '../types/battle';
 import { themeForYear } from '../theme/era';
 import { canonBelligerentKey, canonBelligerentLabel } from '../lib/country';
@@ -210,6 +210,21 @@ function groupConcurrentBattles(battles: Battle[]): BattleGroup[] {
   return groups;
 }
 
+// applyWarOrder puts a war's battles in the order the server gave and marks each with its run.
+// Battles the order does not name keep their list order at the end.
+function applyWarOrder(list: Battle[], steps: WarOrderStep[]): Battle[] {
+  const byId = new Map(list.map((b) => [b.id, b]));
+  const out: Battle[] = [];
+  for (const s of steps) {
+    const b = byId.get(s.id);
+    if (!b) continue;
+    byId.delete(s.id);
+    out.push({ ...b, order: { run: s.run, meanwhile: !!s.meanwhile, theater: s.theater } });
+  }
+  for (const b of byId.values()) out.push(b);
+  return out;
+}
+
 // EMPTY_BATTLES keeps the derived battle list referentially stable while no
 // fetch has landed for the selected war.
 const EMPTY_BATTLES: Battle[] = [];
@@ -236,6 +251,11 @@ interface WarSummaryData {
   curatedEndYear?: number;
   finalVictor?: string;
 }
+
+// opensReplay reports whether the cinematic opens a replay for a battle. An advance to such a
+// battle leaves the open replay mounted, so BattleReplay sees the battle change and plays its
+// hop card; closing it first would remount the replay and the card would never show.
+const opensReplay = (b: Battle | undefined): boolean => !!b && !!(b.hasReplay || b.hasSchematic);
 
 export default function WarPlayback({ onBattleFocus, onBattlesLoaded, onClose, onWarSelected, onWarCountries, onPlayReplay, onCloseReplay, onWarTerritory, initialWar, cinematicAdvanceTick = 0, cinematicPrevTick = 0, cinematicHaltTick = 0 }: WarPlaybackProps) {
   const [wars, setWars] = useState<WarCount[]>([]);
@@ -271,7 +291,6 @@ export default function WarPlayback({ onBattleFocus, onBattlesLoaded, onClose, o
     // made the cinematic feel "spotty" and not smooth to watch. The viewer
     // gets the same chronological walk through the war from the curated
     // + schematic mix without the empty beats.
-    const replays = battles.filter((b) => b.hasReplay);
     const schematics = battles.filter((b) => !b.hasReplay && b.hasSchematic);
     // Cap each tier so even WW2 (~600 schematic battles) stays under an
     // hour of runtime. Sampling is by even chronological spacing so the
@@ -286,12 +305,9 @@ export default function WarPlayback({ onBattleFocus, onBattlesLoaded, onClose, o
     // Caps tuned so the heaviest case (WW2) stays around 50 min total at
     // the new 25-second schematic dwell. Increasing these further makes the
     // run too long for a single watch session.
-    const sampledSchematics = sampleEvenly(schematics, 60);
-    // Merge + re-sort chronologically so the cinematic walks the timeline.
-    const merged = [...replays, ...sampledSchematics].sort((a, b) => {
-      if (a.year !== b.year) return a.year - b.year;
-      return (a.date || '').localeCompare(b.date || '');
-    });
+    const sampled = new Set(sampleEvenly(schematics, 60).map((b) => b.id));
+    // Filtering the ordered list keeps the war order the server gave.
+    const merged = battles.filter((b) => b.hasReplay || sampled.has(b.id));
     return groupConcurrentBattles(merged.length >= 3 ? merged : battles);
   }, [battles, cinematic]);
   // Manual-mode dwell per battle in ms. Fixed; cinematic mode derives
@@ -391,11 +407,17 @@ export default function WarPlayback({ onBattleFocus, onBattlesLoaded, onClose, o
     }
     if (!selectedWar) { onBattlesLoaded(null); return; }
     let cancelled = false;
-    fetch(`/api/battles?war=${encodeURIComponent(selectedWar)}&limit=2000`)
-      .then((r) => r.json())
-      .then((d) => {
+    const war = encodeURIComponent(selectedWar);
+    // The server's war order decides what plays next. Without it the list keeps the server's
+    // date order, which is still right within a day.
+    const order: Promise<WarOrderStep[]> = fetch(`/api/wars/order?name=${war}&scope=own`)
+      .then((r) => (r.ok ? r.json() : { steps: [] }))
+      .then((d) => d.steps || [])
+      .catch(() => []);
+    Promise.all([fetch(`/api/battles?war=${war}&limit=2000`).then((r) => r.json()), order])
+      .then(([d, steps]) => {
         if (cancelled) return;
-        const b: Battle[] = d.battles || [];
+        const b = applyWarOrder(d.battles || [], steps);
         setBattlesFetch({ war: selectedWar, list: b });
         setGroupIndex(0);
         setSubIndex(0);
@@ -784,7 +806,10 @@ export default function WarPlayback({ onBattleFocus, onBattlesLoaded, onClose, o
 
     timerRef.current = setTimeout(() => {
       dwellEndsAtRef.current = null;
-      if (isCinematic && onCloseReplay) onCloseReplay();
+      const target = group.concurrent && subIndex < group.battles.length - 1
+        ? group.battles[subIndex + 1]
+        : groups[groupIndex + 1]?.battles[0];
+      if (isCinematic && onCloseReplay && !opensReplay(target)) onCloseReplay();
       // Clear the open-replay tracker so the *next* battle's effect run
       // opens its own replay.
       openReplayBattleIdRef.current = null;
@@ -845,7 +870,10 @@ export default function WarPlayback({ onBattleFocus, onBattlesLoaded, onClose, o
     clearTimeout(timerRef.current);
     dwellEndsAtRef.current = null;
     dwellRemainingMsRef.current = null;
-    if (onCloseReplay) onCloseReplay();
+    const target = group.concurrent && subIndex < group.battles.length - 1
+      ? group.battles[subIndex + 1]
+      : groups[groupIndex + 1]?.battles[0];
+    if (onCloseReplay && !opensReplay(target)) onCloseReplay();
     openReplayBattleIdRef.current = null;
     if (group.concurrent && subIndex < group.battles.length - 1) {
       const next = subIndex + 1;
@@ -876,7 +904,10 @@ export default function WarPlayback({ onBattleFocus, onBattlesLoaded, onClose, o
     clearTimeout(timerRef.current);
     dwellEndsAtRef.current = null;
     dwellRemainingMsRef.current = null;
-    if (onCloseReplay) onCloseReplay();
+    const target = subIndex > 0
+      ? groups[groupIndex].battles[subIndex - 1]
+      : groups[groupIndex - 1]?.battles[0];
+    if (onCloseReplay && !opensReplay(target)) onCloseReplay();
     openReplayBattleIdRef.current = null;
     if (subIndex > 0) {
       const next = subIndex - 1;

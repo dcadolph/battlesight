@@ -29,6 +29,10 @@ export interface Battle {
   aliases?: Alias[];
   year: number;
   date: string;
+  // dateStart and dateEnd are signed ISO dates. A record dated to the year only holds the
+  // last day of that year.
+  dateStart?: string;
+  dateEnd?: string;
   lat: number;
   lng: number;
   era: string;
@@ -45,6 +49,39 @@ export interface Battle {
   hasSchematic?: boolean;
   wikipediaTitle?: string;
   tier?: 'reconstructed' | 'documented' | 'indexed';
+  // next is the battle after this one in its whole war's order, sent only by /api/battles/{id}.
+  next?: NextBattle;
+  // order is this battle's place in the war being walked, set by the war walk.
+  order?: WarOrderMark;
+}
+
+// NextBattle points from a battle to the one that plays after it in its war's order.
+export interface NextBattle {
+  id: string;
+  name: string;
+  year: number;
+  date: string;
+  hasReplay: boolean;
+  hasSchematic: boolean;
+  // reason says when and where, e.g. "The same day, 11 km away."
+  reason: string;
+}
+
+// WarOrderStep is one entry of /api/wars/order.
+export interface WarOrderStep {
+  id: string;
+  run: number;
+  meanwhile?: boolean;
+  theater?: string;
+}
+
+// WarOrderMark is the part of a war order step a hop card reads.
+export interface WarOrderMark {
+  run: number;
+  // meanwhile is true when the battle opens a run that starts before the battle ahead of it.
+  meanwhile: boolean;
+  // theater names the battle's war when it differs from the war of the battle ahead of it.
+  theater?: string;
 }
 
 export const TIER_LABELS: Record<string, string> = {

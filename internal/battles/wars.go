@@ -163,6 +163,9 @@ type WarNarrative struct {
 	// Sources names the article revisions the narrative was written from.
 	// Required for a war that is still open or began in 2022 or later.
 	Sources []WarSource `json:"sources,omitempty"`
+	// OrderPins lists battle id sequences that must play in the order given, for battles whose
+	// dates cannot decide it.
+	OrderPins [][]string `json:"orderPins,omitempty"`
 }
 
 // WarSource is one Wikipedia article revision a war narrative was written from.
@@ -350,6 +353,67 @@ func (w *Wars) Canonical(name string) string {
 		return c
 	}
 	return name
+}
+
+// Root returns the top war above name by following parents, or the canonical name itself when
+// it has no parent. A parent loop stops at the war where it closes.
+func (w *Wars) Root(name string) string {
+	w.mu.RLock()
+	defer w.mu.RUnlock()
+	if c, ok := w.aliasOf[name]; ok {
+		name = c
+	}
+	seen := map[string]bool{name: true}
+	for {
+		n, ok := w.byName[name]
+		if !ok || n.Parent == "" {
+			return name
+		}
+		parent := n.Parent
+		if c, ok := w.aliasOf[parent]; ok {
+			parent = c
+		}
+		if seen[parent] {
+			return name
+		}
+		name = parent
+		seen[name] = true
+	}
+}
+
+// Tree returns name and every war under it, each with its aliases, sorted. A battle filed under
+// any of the returned names belongs to the tree.
+func (w *Wars) Tree(name string) []string {
+	w.mu.RLock()
+	defer w.mu.RUnlock()
+	if c, ok := w.aliasOf[name]; ok {
+		name = c
+	}
+	in := map[string]bool{name: true}
+	for grew := true; grew; {
+		grew = false
+		for n, v := range w.byName {
+			parent := v.Parent
+			if c, ok := w.aliasOf[parent]; ok {
+				parent = c
+			}
+			if !in[n] && parent != "" && in[parent] {
+				in[n] = true
+				grew = true
+			}
+		}
+	}
+	for a, c := range w.aliasOf {
+		if in[c] {
+			in[a] = true
+		}
+	}
+	out := make([]string, 0, len(in))
+	for n := range in {
+		out = append(out, n)
+	}
+	sort.Strings(out)
+	return out
 }
 
 // casualtyPattern matches every integer token in a casualty string

@@ -25,7 +25,7 @@ func NewStore(db *sql.DB) *Store {
 }
 
 // battleColumns is the canonical SELECT clause for a battle row.
-const battleColumns = "id, name, year, date, lat, lng, era, war, battle_type, victor, summary, significance, COALESCE(verified, 0), COALESCE(source, ''), COALESCE(wikipedia_title, '')"
+const battleColumns = "id, name, year, date, lat, lng, era, war, battle_type, victor, summary, significance, COALESCE(verified, 0), COALESCE(source, ''), COALESCE(wikipedia_title, ''), COALESCE(date_start, ''), COALESCE(date_end, '')"
 
 // trustedWarSQL produces a SQL fragment that keeps only rows whose war field
 // looks usable. Pass the column reference (e.g. "war" or "b.war").
@@ -1212,6 +1212,14 @@ func buildWhere(f Filter) (string, []any) {
 		conditions = append(conditions, "war = ?")
 		args = append(args, f.War)
 	}
+	if len(f.Wars) > 0 {
+		placeholders := make([]string, len(f.Wars))
+		for i, w := range f.Wars {
+			placeholders[i] = "?"
+			args = append(args, w)
+		}
+		conditions = append(conditions, "war IN ("+strings.Join(placeholders, ",")+")")
+	}
 	if f.BattleType != "" {
 		conditions = append(conditions, "battle_type = ?")
 		args = append(args, f.BattleType)
@@ -1306,7 +1314,7 @@ func scanBattles(rows *sql.Rows) ([]Battle, error) {
 		var verified int
 		if err := rows.Scan(&b.ID, &b.Name, &b.Year, &b.Date, &b.Lat, &b.Lng,
 			&b.Era, &b.War, &b.BattleType, &b.Victor, &b.Summary, &b.Significance,
-			&verified, &b.Source, &b.WikipediaTitle); err != nil {
+			&verified, &b.Source, &b.WikipediaTitle, &b.DateStart, &b.DateEnd); err != nil {
 			return nil, fmt.Errorf("scan battle: %w", err)
 		}
 		b.Verified = verified == 1
@@ -1320,7 +1328,7 @@ func scanBattle(row *sql.Row, b *Battle) error {
 	var verified int
 	err := row.Scan(&b.ID, &b.Name, &b.Year, &b.Date, &b.Lat, &b.Lng,
 		&b.Era, &b.War, &b.BattleType, &b.Victor, &b.Summary, &b.Significance,
-		&verified, &b.Source, &b.WikipediaTitle)
+		&verified, &b.Source, &b.WikipediaTitle, &b.DateStart, &b.DateEnd)
 	if err == nil {
 		b.Verified = verified == 1
 	}

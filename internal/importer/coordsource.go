@@ -13,6 +13,8 @@ import (
 	"strconv"
 	"strings"
 	"time"
+
+	"github.com/dcadolph/battlesight/internal/battles"
 )
 
 const (
@@ -351,7 +353,7 @@ func agreeingSource(lat, lng float64, cands []coordPoint) (coordPoint, bool) {
 		return coordPoint{}, false
 	}
 	for _, c := range cands {
-		if haversineKM(lat, lng, c.Lat, c.Lng) <= coordAgreeKM {
+		if battles.HaversineKM(lat, lng, c.Lat, c.Lng) <= coordAgreeKM {
 			return c, true
 		}
 	}
@@ -369,7 +371,7 @@ func coordConsensus(cands []coordPoint) (coordPoint, int, bool) {
 	for i, c := range cands {
 		n := 1
 		for j, d := range cands {
-			if i != j && haversineKM(c.Lat, c.Lng, d.Lat, d.Lng) <= coordAgreeKM {
+			if i != j && battles.HaversineKM(c.Lat, c.Lng, d.Lat, d.Lng) <= coordAgreeKM {
 				n++
 			}
 		}
@@ -383,7 +385,7 @@ func coordConsensus(cands []coordPoint) (coordPoint, int, bool) {
 // coordMirror reports whether p is the stored point with a lost sign or swapped axes.
 func coordMirror(lat, lng float64, p coordPoint) bool {
 	for _, m := range [][2]float64{{-lat, lng}, {lat, -lng}, {-lat, -lng}, {lng, lat}} {
-		if isValidCoord(m[0], m[1]) && haversineKM(m[0], m[1], p.Lat, p.Lng) <= coordAgreeKM {
+		if isValidCoord(m[0], m[1]) && battles.HaversineKM(m[0], m[1], p.Lat, p.Lng) <= coordAgreeKM {
 			return true
 		}
 	}
@@ -473,7 +475,7 @@ func applyCoordDecisions(ctx context.Context, db *sql.DB, rows []coordRow, land 
 			m := CoordMove{ID: r.ID, Name: r.Name, OldLat: r.Lat, OldLng: r.Lng, NewLat: lat, NewLng: lng,
 				Source: source, Agree: d.Agree}
 			if r.Lat != 0 || r.Lng != 0 {
-				m.KM = haversineKM(r.Lat, r.Lng, lat, lng)
+				m.KM = battles.HaversineKM(r.Lat, r.Lng, lat, lng)
 			}
 			rep.Moves = append(rep.Moves, m)
 			log.Printf("coords-from-source: move %s (%s) %.4f,%.4f -> %.4f,%.4f from %s, %d agree, %.0f km",

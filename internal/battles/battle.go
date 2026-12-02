@@ -59,6 +59,11 @@ type Battle struct {
 	Year int `json:"year"`
 	// Date is a human-readable date string.
 	Date string `json:"date"`
+	// DateStart is the ISO start date, signed for BC. A record dated to the year only holds the
+	// last day of that year, and an undated record holds an empty string.
+	DateStart string `json:"dateStart,omitempty"`
+	// DateEnd is the ISO end date in the same form as DateStart.
+	DateEnd string `json:"dateEnd,omitempty"`
 	// Lat is the latitude of the battle location.
 	Lat float64 `json:"lat"`
 	// Lng is the longitude of the battle location.
@@ -86,7 +91,7 @@ type Battle struct {
 	// HasReplay is true when a hand-crafted phased replay exists for this battle.
 	HasReplay bool `json:"hasReplay"`
 	// HasSchematic is true when an auto-generated replay can be produced from
-	// the battle's metadata (sides present). Always false when HasReplay is true.
+	// the battle's metadata (two named sides). Always false when HasReplay is true.
 	HasSchematic bool `json:"hasSchematic"`
 	// WikipediaTitle is the article title on en.wikipedia.org for this battle.
 	WikipediaTitle string `json:"wikipediaTitle,omitempty"`
@@ -95,4 +100,25 @@ type Battle struct {
 	//   "documented"    - curated entry, or non-curated with clean war and sides.
 	//   "indexed"       - sparse Wikidata-harvested entry; trust Wikipedia link.
 	Tier string `json:"tier"`
+	// Next is the battle that plays after this one in its war's order. Set only on the single
+	// battle endpoint, and nil for the last battle of a war or a battle with no war.
+	Next *NextBattle `json:"next,omitempty"`
+}
+
+// NextBattle points from a battle to the one that follows it in its war's order.
+type NextBattle struct {
+	// ID is the next battle's id.
+	ID string `json:"id"`
+	// Name is the next battle's name.
+	Name string `json:"name"`
+	// Year is the next battle's year.
+	Year int `json:"year"`
+	// Date is the next battle's human-readable date.
+	Date string `json:"date"`
+	// HasReplay is true when the next battle has a hand-built replay.
+	HasReplay bool `json:"hasReplay"`
+	// HasSchematic is true when the next battle plays as a generated replay.
+	HasSchematic bool `json:"hasSchematic"`
+	// Reason says when and where the next battle happens relative to this one.
+	Reason string `json:"reason"`
 }

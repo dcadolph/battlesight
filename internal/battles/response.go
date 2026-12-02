@@ -28,6 +28,10 @@ type LeanBattle struct {
 	Year int `json:"year"`
 	// Date is a human-readable date string.
 	Date string `json:"date"`
+	// DateStart is the ISO start date, signed for BC.
+	DateStart string `json:"dateStart,omitempty"`
+	// DateEnd is the ISO end date, signed for BC.
+	DateEnd string `json:"dateEnd,omitempty"`
 	// Lat is the latitude of the battle location.
 	Lat float64 `json:"lat"`
 	// Lng is the longitude of the battle location.
@@ -73,6 +77,8 @@ func LeanFromBattle(b Battle) LeanBattle {
 		Name:         b.Name,
 		Year:         b.Year,
 		Date:         b.Date,
+		DateStart:    b.DateStart,
+		DateEnd:      b.DateEnd,
 		Lat:          b.Lat,
 		Lng:          b.Lng,
 		Era:          b.Era,
@@ -209,6 +215,8 @@ type Filter struct {
 	Era string
 	// War filters to a specific war or conflict.
 	War string
+	// Wars filters to any of these wars. Combines with War via AND.
+	Wars []string
 	// BattleType filters to land, naval, siege, or aerial.
 	BattleType string
 	// YearMin is the earliest year to include.

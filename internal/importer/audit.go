@@ -6,13 +6,14 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"math"
 	"os"
 	"path/filepath"
 	"regexp"
 	"slices"
 	"sort"
 	"strings"
+
+	"github.com/dcadolph/battlesight/internal/battles"
 )
 
 // AuditRow is the slice of a battle row the mismatch audit reads.
@@ -653,7 +654,7 @@ func nearDuplicateRows(rows []AuditRow, canon map[string]string) map[string]bool
 			ra := &rows[idx[a]]
 			for b := a + 1; b < len(idx); b++ {
 				rb := &rows[idx[b]]
-				if haversineKM(ra.Lat, ra.Lng, rb.Lat, rb.Lng) > 2 {
+				if battles.HaversineKM(ra.Lat, ra.Lng, rb.Lat, rb.Lng) > 2 {
 					continue
 				}
 				if keptApart(ra, rb, canon) || nameOverlap(ra.Name, rb.Name) <= 0.8 {
@@ -732,15 +733,6 @@ func nameTokens(s string) map[string]bool {
 		out[t] = true
 	}
 	return out
-}
-
-// haversineKM returns the great-circle distance between two points.
-func haversineKM(lat1, lng1, lat2, lng2 float64) float64 {
-	const r = 6371.0
-	p1, p2 := lat1*math.Pi/180, lat2*math.Pi/180
-	dp, dl := p2-p1, (lng2-lng1)*math.Pi/180
-	h := math.Sin(dp/2)*math.Sin(dp/2) + math.Cos(p1)*math.Cos(p2)*math.Sin(dl/2)*math.Sin(dl/2)
-	return 2 * r * math.Asin(math.Min(1, math.Sqrt(h)))
 }
 
 // hasGarbage reports whether s carries raw wiki or infobox markup.

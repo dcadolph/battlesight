@@ -22,6 +22,8 @@ type Handler struct {
 	wars *Wars
 	// cache holds the encoded stats and lean list responses.
 	cache responseCache
+	// orders holds built war orders for the order route and each battle's next pointer.
+	orders orderCache
 	// flagsOnce guards the one read of the catalog's flag names.
 	flagsOnce sync.Once
 	// flags holds the catalog's flag names, which generated narration drops.
@@ -55,6 +57,7 @@ func (h *Handler) RegisterRoutes(mux *http.ServeMux) {
 	mux.HandleFunc("GET /api/battles", h.listBattles)
 	mux.HandleFunc("GET /api/wars/summary", h.warSummary)
 	mux.HandleFunc("GET /api/wars/current", h.currentWars)
+	mux.HandleFunc("GET /api/wars/order", h.warOrderRoute)
 	mux.HandleFunc("GET /api/people/battles", h.battlesByCommander)
 }
 
@@ -249,6 +252,11 @@ func (h *Handler) getBattle(w http.ResponseWriter, r *http.Request) {
 	}
 	one := []Battle{battle}
 	h.markTier(one)
+	next, err := h.nextBattle(r.Context(), one[0])
+	if err != nil {
+		log.Printf("failed to find the battle after %s: %v", id, err)
+	}
+	one[0].Next = next
 	writeJSON(w, http.StatusOK, one[0])
 }
 

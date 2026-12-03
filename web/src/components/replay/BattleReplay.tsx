@@ -737,18 +737,6 @@ export default function BattleReplay({ battle, initialPhase = 0, onClose, onPhas
           )}
         </div>
         <div className="flex items-center gap-2 shrink-0">
-          {/* Gettysburg's first two chapters on the 1863 ground with the
-              Story camera and narration, as standalone pages until the
-              replay itself draws them. */}
-          {battle.id === 'gettysburg-1863' && (
-            <a
-              href="/gettysburg/home.html"
-              className="inline-flex items-center h-8 px-3 rounded-full border border-amber-400/70 bg-amber-400/15 text-amber-100 hover:bg-amber-400/25 transition-colors text-xs font-semibold tracking-wide whitespace-nowrap"
-              title="Watch July 1 and Pickett's Charge on the 1863 ground, narrated"
-            >
-              {compact ? 'New look' : 'Watch the new Gettysburg'}
-            </a>
-          )}
           {/* Export the replay as a video. Restarts from phase one so the
               take is complete, records the composited stage, and saves on
               the outro (or on click while recording). Desktop only. */}

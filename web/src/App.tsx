@@ -266,6 +266,12 @@ export default function App() {
   // timer can drive forward motion without the user feeling stuck on the
   // verdict card.
   const [replayCinematic, setReplayCinematic] = useState(false);
+  // Gettysburg's replay opens its chapters on the 1863 ground, which live as standalone pages until
+  // the replay itself draws them. Inside a war walk the walk keeps its own replay.
+  const opensNewGettysburg = replayBattle?.id === 'gettysburg-1863' && !replayCinematic;
+  useEffect(() => {
+    if (opensNewGettysburg) window.location.replace('/gettysburg/home.html');
+  }, [opensNewGettysburg]);
   const [replayPhase, setReplayPhase] = useState(0);
   // cinematicAdvanceTick increments every time the inner BattleReplay
   // signals "battle done, move on" or the user clicks the manual Next
@@ -1405,7 +1411,7 @@ export default function App() {
         </Suspense>
       )}
 
-      {replayBattle && (
+      {replayBattle && !opensNewGettysburg && (
         <Suspense fallback={<ChunkFallback label="Preparing the replay" />}>
           <BattleReplay
             battle={replayBattle}

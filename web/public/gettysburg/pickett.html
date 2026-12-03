@@ -680,6 +680,11 @@ map.on('dragstart', () => { follow = false; }); map.on('wheel', () => { follow =
 // starts and kept in step with t. Browsers allow sound only after a tap, so the first tap
 // anywhere unlocks every clip.
 const CLIPS = SENTENCES.map((_, i) => { const a = new Audio(`pickett-n${i}.m4a`); a.preload = 'auto'; return a; });
+// Phones fetch a clip only when it is played, so a sentence could wait on the network. Every
+// clip is fetched whole when the page opens and played from memory.
+CLIPS.forEach((a, i) => fetch(`pickett-n${i}.m4a`).then((r) => (r.ok ? r.blob() : null)).then((b) => {
+  if (b && a.paused && !a.pending && a.currentTime === 0) { a.src = URL.createObjectURL(b); a.load(); }
+}).catch(() => {}));
 let soundOn = true, unlocked = false;
 const soundBtn = document.getElementById('sound');
 let unlockedAt = 0;
@@ -706,11 +711,13 @@ function syncSound(stepMs) {
       if (a.ended && o >= dur(a) - 1) return;
       // A fresh clip that starts a little late starts from its first word and the picture eases
       // back to it. A resume, a replay, or a scrub into the middle starts where the picture is.
+      // A clip still loading is never moved: moving it cancels its play and it would never start.
+      if (a.pending) return;
       const fresh = a.currentTime === 0 && !a.ended && o < 1.5;
-      if (!fresh && Math.abs(a.currentTime - o) > 0.05) a.currentTime = Math.max(0, Math.min(o, dur(a) - 0.05));
-      a.play().catch(() => {}); return;
+      if (!fresh && a.readyState >= 2 && Math.abs(a.currentTime - o) > 0.05) a.currentTime = Math.max(0, Math.min(o, dur(a) - 0.05));
+      a.pending = true; a.play().catch(() => {}).finally(() => { a.pending = false; }); return;
     }
-    if (i === cur && Math.abs(a.currentTime - o) > 1.5) a.currentTime = Math.max(0, o);
+    if (i === cur && !a.pending && Math.abs(a.currentTime - o) > 1.5) a.currentTime = Math.max(0, o);
   });
   // The picture eases toward the voice, never faster than a quarter of a step either way. While
   // the current sentence waits to start (held by the one before, or the device still starting

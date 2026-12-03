@@ -716,10 +716,15 @@ function frame(now) {
     scrub.value = String(t);
   }
   if (follow) { const v = camAt(t); map.jumpTo({ center: v.c, zoom: v.z, pitch: v.p, bearing: v.b }); }
-  if (ready) { const d0 = performance.now(); if (!OFF.has('ov')) draw(t); else g.clearRect(0, 0, W, H); if (playing) FPS.draw.push(performance.now() - d0); }
+  if (ready) map.triggerRepaint();
   syncSound(ready && playing && now >= holdUntil ? dt * rate : 0);
   requestAnimationFrame(frame);
 }
+// The overlay draws inside the map's own render, so the pieces and the ground share one camera.
+map.on('render', () => {
+  if (!ready) return;
+  const d0 = performance.now(); if (!OFF.has('ov')) draw(t); else g.clearRect(0, 0, W, H); if (playing) FPS.draw.push(performance.now() - d0);
+});
 addEventListener('resize', resize); resize();
 // Sound is on by default. Browsers allow it only after a tap, so the scene waits on one.
 map.once('idle', () => {

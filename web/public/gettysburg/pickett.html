@@ -339,7 +339,10 @@ const PHONE = () => W < 520;
 function poly(pts, close = true) {
   g.beginPath(); pts.forEach((p, i) => { const [x, y] = P(p[0], p[1]); i ? g.lineTo(x, y) : g.moveTo(x, y); }); if (close) g.closePath();
 }
+// Screen outlines of the bodies drawn this frame. Place names step aside from them.
+const OUTLINES = [];
 function fillBody(pts, fill, alpha, dashed, side) {
+  if (alpha > 0.3) OUTLINES.push([...pts.front, ...pts.rear.slice().reverse()].map((p) => P(p[0], p[1])));
   g.save(); g.globalAlpha = alpha;
   poly([...pts.front, ...pts.rear.slice().reverse()]);
   g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = OFF.has('shadow') ? 0 : 7; g.shadowOffsetX = 3; g.shadowOffsetY = 3.5;
@@ -369,7 +372,7 @@ function labelFont(text, o) {
 }
 function labelBox(text, x, y, o) {
   g.save(); const [s, fs] = labelFont(text, o); const tw = g.measureText(s).width; g.restore();
-  if (o.serif) return [x - tw / 2 - 3, y - fs * 0.85, x + tw / 2 + 3, y + fs * 0.3];
+  if (o.serif) return [x - tw / 2 - 5, y - fs * 0.95 - 2, x + tw / 2 + 5, y + fs * 0.35 + 2];
   return [x - tw / 2 - 6, y - fs / 2 - 4, x + tw / 2 + 6, y + fs / 2 + 4];
 }
 function label(text, x, y, o = {}) {
@@ -377,23 +380,62 @@ function label(text, x, y, o = {}) {
   LQ.push({ key, text, x, y, o, ground: GROUND, i: LQ.length });
   if (GROUND) { const s = LV.get(key); drawLabel(text, x, y + (s ? s.dy : 0), { ...o, alpha: (o.alpha ?? 1) * (s ? s.v : 1) }); }
 }
+// rectHitsPoly reports whether a label box touches a body's screen outline.
+function rectHitsPoly(b, pts) {
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const [x, y] of pts) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
+  if (x1 < b[0] || x0 > b[2] || y1 < b[1] || y0 > b[3]) return false;
+  const inside = (px, py) => { let c = false; for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) { const [xi, yi] = pts[i], [xj, yj] = pts[j]; if ((yi > py) !== (yj > py) && px < ((xj - xi) * (py - yi)) / (yj - yi) + xi) c = !c; } return c; };
+  if (inside((b[0] + b[2]) / 2, (b[1] + b[3]) / 2) || inside(b[0], b[1]) || inside(b[2], b[3])) return true;
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+    const [ax, ay] = pts[j], [bx, by] = pts[i]; let t0 = 0, t1 = 1, ok = true;
+    for (const [p, q] of [[ax - bx, ax - b[0]], [bx - ax, b[2] - ax], [ay - by, ay - b[1]], [by - ay, b[3] - ay]]) {
+      if (p === 0) { if (q < 0) { ok = false; break; } continue; }
+      const r = q / p; if (p < 0) { if (r > t1) { ok = false; break; } t0 = Math.max(t0, r); } else { if (r < t0) { ok = false; break; } t1 = Math.min(t1, r); }
+    }
+    if (ok) return true;
+  }
+  return false;
+}
+// Screen panels a label keeps clear of: the source note, the back link, and last frame's caption.
+let CAPBOX = null;
+function chromeBoxes() {
+  const out = [];
+  for (const el of [document.getElementById('note'), document.querySelector('a[href="home.html"]')]) {
+    if (el) { const r = el.getBoundingClientRect(); out.push([r.left, r.top, r.right, r.bottom]); }
+  }
+  if (CAPBOX) out.push(CAPBOX);
+  return out;
+}
 function flushLabels() {
   const now = performance.now(), step = labelClock ? Math.min(1, (now - labelClock) / 180) : 1; labelClock = now;
   const rank = (q) => EVENT_LABELS.has(q.text) ? 3 : q.o.serif ? 1 : 2;
-  const items = LQ.splice(0).sort((a, b) => rank(b) - rank(a) || a.i - b.i), placed = [];
-  const hit = (b) => placed.some((c) => Math.min(b[2], c[2]) - Math.max(b[0], c[0]) > 1 && Math.min(b[3], c[3]) - Math.max(b[1], c[1]) > 1);
+  const items = LQ.splice(0).sort((a, b) => rank(b) - rank(a) || a.i - b.i), placed = chromeBoxes();
+  const hit = (b) => placed.some((c) => Math.min(b[2], c[2]) - Math.max(b[0], c[0]) > 0 && Math.min(b[3], c[3]) - Math.max(b[1], c[1]) > 0);
+  const bodies = OUTLINES.splice(0);
   for (const q of items) {
-    let dy = 0, ok = true;
+    let dy = 0, dx = 0, ok = true;
+    if (q.o.rot && (q.o.alpha ?? 1) > 0.02) {
+      // A name laid along a ridge or road cannot step aside. It fades where it would cross a
+      // label already placed or the screen edge.
+      const r = labelBox(q.text, q.x, q.y, q.o), hw = (r[2] - r[0]) / 2, hh = (r[3] - r[1]) / 2;
+      const cs = Math.cos(q.o.rot), sn = Math.sin(q.o.rot);
+      const poly = [[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]].map(([u, v]) => [q.x + u * cs - v * sn, q.y + u * sn + v * cs]);
+      ok = poly.every(([x]) => x >= 0 && x <= W) && !placed.some((c) => rectHitsPoly(c, poly));
+    }
     if (!q.o.rot && (q.o.alpha ?? 1) > 0.02) {
-      const b0 = labelBox(q.text, q.x, q.y, q.o), lh = b0[3] - b0[1] + 3;
+      const raw = labelBox(q.text, q.x, q.y, q.o), lh = raw[3] - raw[1] + 3;
+      // A unit name slides inside the screen edge. A place name cut by the edge fades instead.
+      if (!q.o.serif) dx = raw[0] < 4 ? 4 - raw[0] : raw[2] > W - 4 ? W - 4 - raw[2] : 0;
+      const b0 = [raw[0] + dx, raw[1], raw[2] + dx, raw[3]], edgeCut = q.o.serif && (raw[0] < 0 || raw[2] > W);
       ok = false;
-      for (const d of [0, -lh, lh]) { const b = [b0[0], b0[1] + d, b0[2], b0[3] + d]; if (!hit(b)) { placed.push(b); dy = d; ok = true; break; } }
+      for (const d of [0, -lh, lh]) { const b = [b0[0], b0[1] + d, b0[2], b0[3] + d]; if (!edgeCut && !hit(b) && !(rank(q) === 1 && bodies.some((p) => rectHitsPoly(b, p)))) { placed.push(b); dy = d; ok = true; break; } }
     }
     const s = LV.get(q.key) || { v: ok ? 1 : 0, dy };
     s.v = LABEL_SNAP ? (ok ? 1 : 0) : s.v + Math.max(-step, Math.min(step, (ok ? 1 : 0) - s.v));
-    if (ok) s.dy = dy; LV.set(q.key, s); q.s = s;
+    if (ok) { s.dy = dy; s.dx = dx; } LV.set(q.key, s); q.s = s;
   }
-  for (const q of items.sort((a, b) => a.i - b.i)) if (!q.ground && q.s.v > 0.01) drawLabel(q.text, q.x, q.y + q.s.dy, { ...q.o, alpha: (q.o.alpha ?? 1) * q.s.v });
+  for (const q of items.sort((a, b) => a.i - b.i)) if (!q.ground && q.s.v > 0.01) drawLabel(q.text, q.x + (q.s.dx || 0), q.y + q.s.dy, { ...q.o, alpha: (q.o.alpha ?? 1) * q.s.v });
 }
 function drawLabel(text, x, y, o = {}) {
   g.save(); g.globalAlpha = o.alpha ?? 1; g.translate(x, y); if (o.rot) g.rotate(o.rot);
@@ -452,6 +494,9 @@ function drawGuns(list, side, facing, t) {
   for (const [i, gp] of list.entries()) {
     const c = P(...gp), l = P(gp[0] - Math.sin(facing) * 18, gp[1] + Math.cos(facing) * 18);
     const lx = l[0] - c[0], ly = l[1] - c[1];
+    { const xs = [c[0] - lx * 1.5, c[0] + lx * 1.5], ys = [c[1] - ly * 1.5, c[1] + ly * 1.5];
+      const x0 = Math.min(...xs) - 9, x1 = Math.max(...xs) + 9, y0 = Math.min(...ys) - 9, y1 = Math.max(...ys) + 9;
+      OUTLINES.push([[x0, y0], [x1, y0], [x1, y1], [x0, y1]]); }
     for (let k = -1.5; k <= 1.5; k++) {
       const x = c[0] + lx * k, y = c[1] + ly * k;
       g.save(); g.translate(x, y); g.rotate(Math.atan2(ly, lx));
@@ -647,6 +692,7 @@ function draw(t) {
     g.font = `600 ${PHONE() ? 11 : 13}px -apple-system, Inter, Arial, sans-serif`; g.letterSpacing = '0.28em';
     g.fillText('GETTYSBURG · 3 JULY 1863 · THREE IN THE AFTERNOON', W / 2, H * 0.24 + 30); g.restore();
   }
+  CAPBOX = null;
   let cap = ''; for (const [at, text] of SENTENCES) if (t >= at) cap = text;
   if (cap && t < 43000) {
     const fs = PHONE() ? 14 : 18, maxW = Math.min(W - 24, 780);
@@ -656,6 +702,7 @@ function draw(t) {
     lines.push(line);
     const bh = lines.length * (fs + 6) + 20, by = H - bh - 16;
     g.fillStyle = 'rgba(10,14,26,0.84)'; g.beginPath(); g.roundRect((W - maxW) / 2, by, maxW, bh, 10); g.fill();
+    CAPBOX = [(W - maxW) / 2, by, (W + maxW) / 2, by + bh];
     g.fillStyle = '#efe4c8'; g.fillRect((W - maxW) / 2, by + 8, 3, bh - 16);
     g.fillStyle = '#fff'; g.textAlign = 'center';
     lines.forEach((l, i) => g.fillText(l, W / 2, by + 10 + fs + i * (fs + 6)));

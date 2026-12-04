@@ -69,7 +69,8 @@ export class Narration {
     for (const c of this.clips) {
       if (!c) continue;
       c.audio.muted = true;
-      c.audio.play().then(() => { c.audio.pause(); c.audio.muted = false; }).catch(() => { c.audio.muted = false; });
+      // Rewind after the muted play, or the clip starts later past its first word.
+      c.audio.play().then(() => { c.audio.pause(); c.audio.currentTime = 0; c.audio.muted = false; }).catch(() => { c.audio.muted = false; });
     }
   }
 

@@ -739,7 +739,7 @@ let unlockedAt = 0;
 function soundLabel() { soundBtn.classList.toggle('on', unlocked && soundOn); soundBtn.setAttribute('aria-pressed', String(unlocked && soundOn)); }
 function unlock() {
   if (unlocked) return; unlocked = true; unlockedAt = performance.now(); soundLabel();
-  for (const a of CLIPS) { a.muted = true; a.play().then(() => { a.pause(); a.muted = false; }).catch(() => { a.muted = false; }); }
+  for (const a of CLIPS) { a.muted = true; a.play().then(() => { a.pause(); a.currentTime = 0; a.muted = false; }).catch(() => { a.muted = false; }); }
 }
 addEventListener('pointerdown', unlock, { capture: true });
 soundBtn.onclick = () => { soundOn = performance.now() - unlockedAt < 1000 ? true : !soundOn; soundLabel(); };

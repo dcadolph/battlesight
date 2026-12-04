@@ -1,0 +1,777 @@
+// The overlay a scene is drawn on: ground fixtures and names, guns, intents, wakes, bodies,
+// smoke, salvos, marks, the ranked label layout, the edge light, the title, and the caption.
+// Ported from the two Gettysburg studies. Every chapter-specific flourish there is a rule here,
+// keyed only to the scene's data and its times, so the same code draws any curated scene.
+
+import { clamp, frameOf, hash, io, lerp, pieceAt, seg, sentenceAt, spring, toLatLon, toXY } from './engine';
+import type { Frame, PieceAt } from './engine';
+import type { Project } from './project';
+import type { Chapter, Fixture, LatLon, Mark, Piece, Scene } from './types';
+
+/** A tappable spot on the overlay: a person link on a mark or in the caption. */
+export interface Hotspot {
+  x0: number;
+  y0: number;
+  x1: number;
+  y1: number;
+  name: string;
+  link: string;
+}
+
+/** Everything one frame is drawn with. */
+export interface DrawInput {
+  g: CanvasRenderingContext2D;
+  width: number;
+  height: number;
+  project: Project;
+  scene: Scene;
+  chapter: Chapter;
+  t: number;
+  /** Screen boxes labels keep clear of, such as panels over the stage. */
+  chrome?: [number, number, number, number][];
+}
+
+type Pt = [number, number];
+type Box = [number, number, number, number];
+interface LabelOpts {
+  size?: number;
+  serif?: boolean;
+  caps?: boolean;
+  italic?: boolean;
+  rot?: number;
+  fill?: string;
+  alpha?: number;
+}
+interface Queued {
+  key: string;
+  text: string;
+  x: number;
+  y: number;
+  o: LabelOpts;
+  ground: boolean;
+  i: number;
+  rank: number;
+  s?: { v: number; dy: number; dx: number };
+}
+
+const SERIF = '"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif';
+const SANS = '-apple-system, Inter, Arial, sans-serif';
+const BLUE = '#3f7de8';
+const PHONE_PX = 520;
+
+/** Labels never collide. Each frame they are queued and laid out once by rank: events, then unit
+ * names, then place names. A label that would overlap one already placed tries one line up,
+ * then one line down, else fades out. Ground labels use the previous frame's layout. */
+export class LabelLayer {
+  private queue: Queued[] = [];
+  private seen = new Map<string, { v: number; dy: number; dx: number }>();
+  private clock = 0;
+  /** snap shows the final layout at once, for a jump or a still. */
+  snap = false;
+  ground = false;
+
+  /** add queues a label and draws it at once if it belongs to the ground. */
+  add(d: Drawer, text: string, x: number, y: number, o: LabelOpts, rank: number): void {
+    const n = this.queue.filter((q) => q.text === text).length, key = `${text}#${n}`;
+    this.queue.push({ key, text, x, y, o, ground: this.ground, i: this.queue.length, rank });
+    if (this.ground) {
+      const s = this.seen.get(key);
+      d.drawLabel(text, x, y + (s ? s.dy : 0), { ...o, alpha: (o.alpha ?? 1) * (s ? s.v : 1) });
+    }
+  }
+
+  /** flush lays out the queue against the chrome and the bodies, then draws what is not ground. */
+  flush(d: Drawer, chrome: Box[], bodies: Pt[][]): void {
+    const now = performance.now(), step = this.clock ? Math.min(1, (now - this.clock) / 180) : 1;
+    this.clock = now;
+    const items = this.queue.splice(0).sort((a, b) => b.rank - a.rank || a.i - b.i);
+    const placed: Box[] = [...chrome];
+    const hit = (b: Box) => placed.some((c) => Math.min(b[2], c[2]) - Math.max(b[0], c[0]) > 0 && Math.min(b[3], c[3]) - Math.max(b[1], c[1]) > 0);
+    for (const q of items) {
+      let dy = 0, dx = 0, ok = true;
+      if (q.o.rot !== undefined && (q.o.alpha ?? 1) > 0.02) {
+        const r = d.labelBox(q.text, q.x, q.y, q.o), hw = (r[2] - r[0]) / 2, hh = (r[3] - r[1]) / 2;
+        const cs = Math.cos(q.o.rot), sn = Math.sin(q.o.rot);
+        const poly = [[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]].map(([u, v]) => [q.x + u * cs - v * sn, q.y + u * sn + v * cs] as Pt);
+        ok = poly.every(([x]) => x >= 0 && x <= d.W) && !placed.some((c) => rectHitsPoly(c, poly));
+      } else if ((q.o.alpha ?? 1) > 0.02) {
+        const raw = d.labelBox(q.text, q.x, q.y, q.o), lh = raw[3] - raw[1] + 3;
+        if (!q.o.serif) dx = raw[0] < 4 ? 4 - raw[0] : raw[2] > d.W - 4 ? d.W - 4 - raw[2] : 0;
+        const b0: Box = [raw[0] + dx, raw[1], raw[2] + dx, raw[3]], edgeCut = !!q.o.serif && (raw[0] < 0 || raw[2] > d.W);
+        ok = false;
+        for (const dd of [0, -lh, lh]) {
+          const b: Box = [b0[0], b0[1] + dd, b0[2], b0[3] + dd];
+          if (!edgeCut && !hit(b) && !(q.rank === 1 && bodies.some((p) => rectHitsPoly(b, p)))) {
+            placed.push(b);
+            dy = dd;
+            ok = true;
+            break;
+          }
+        }
+      }
+      const s = this.seen.get(q.key) ?? { v: ok ? 1 : 0, dy, dx: 0 };
+      s.v = this.snap ? (ok ? 1 : 0) : s.v + Math.max(-step, Math.min(step, (ok ? 1 : 0) - s.v));
+      if (ok) {
+        s.dy = dy;
+        s.dx = dx;
+      }
+      this.seen.set(q.key, s);
+      q.s = s;
+    }
+    for (const q of items.sort((a, b) => a.i - b.i)) {
+      if (!q.ground && q.s && q.s.v > 0.01) d.drawLabel(q.text, q.x + q.s.dx, q.y + q.s.dy, { ...q.o, alpha: (q.o.alpha ?? 1) * q.s.v });
+    }
+  }
+}
+
+/** rectHitsPoly reports whether a label box touches a screen outline. */
+function rectHitsPoly(b: Box, pts: Pt[]): boolean {
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const [x, y] of pts) {
+    x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y);
+  }
+  if (x1 < b[0] || x0 > b[2] || y1 < b[1] || y0 > b[3]) return false;
+  const inside = (px: number, py: number) => {
+    let c = false;
+    for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+      const [xi, yi] = pts[i], [xj, yj] = pts[j];
+      if (yi > py !== yj > py && px < ((xj - xi) * (py - yi)) / (yj - yi) + xi) c = !c;
+    }
+    return c;
+  };
+  if (inside((b[0] + b[2]) / 2, (b[1] + b[3]) / 2) || inside(b[0], b[1]) || inside(b[2], b[3])) return true;
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+    const [ax, ay] = pts[j], [bx, by] = pts[i];
+    let t0 = 0, t1 = 1, ok = true;
+    for (const [p, q] of [[ax - bx, ax - b[0]], [bx - ax, b[2] - ax], [ay - by, ay - b[1]], [by - ay, b[3] - ay]]) {
+      if (p === 0) {
+        if (q < 0) { ok = false; break; }
+        continue;
+      }
+      const r = q / p;
+      if (p < 0) {
+        if (r > t1) { ok = false; break; }
+        t0 = Math.max(t0, r);
+      } else {
+        if (r < t0) { ok = false; break; }
+        t1 = Math.min(t1, r);
+      }
+    }
+    if (ok) return true;
+  }
+  return false;
+}
+
+/** A body's outline as front and rear lines in frame meters. */
+interface Outline {
+  front: Pt[];
+  rear: Pt[];
+}
+
+/** Drawer holds one frame's canvas, size, and projection, and the drawing primitives. */
+export class Drawer {
+  readonly g: CanvasRenderingContext2D;
+  readonly W: number;
+  readonly H: number;
+  readonly f: Frame;
+  readonly phone: boolean;
+  /** Pixels per meter near the middle of the screen. */
+  ppm = 0.2;
+  readonly outlines: Pt[][] = [];
+  private readonly project: Project;
+
+  constructor(g: CanvasRenderingContext2D, W: number, H: number, project: Project, f: Frame) {
+    this.g = g;
+    this.W = W;
+    this.H = H;
+    this.project = project;
+    this.f = f;
+    this.phone = W < PHONE_PX;
+  }
+
+  /** P projects frame meters to the screen. */
+  P(x: number, y: number): Pt {
+    const [lat, lon] = toLatLon(this.f, x, y);
+    return this.project(lon, lat);
+  }
+
+  /** PG projects a point to the screen. */
+  PG(p: LatLon): Pt {
+    return this.project(p[1], p[0]);
+  }
+
+  /** measure sets the pixels per meter from 200 m across the given frame point. */
+  measure(at: Pt): void {
+    const a = this.P(at[0] - 100, at[1]), b = this.P(at[0] + 100, at[1]);
+    this.ppm = Math.hypot(b[0] - a[0], b[1] - a[1]) / 200 || this.ppm;
+  }
+
+  /** poly traces frame points as a path. */
+  poly(pts: Pt[], close = true): void {
+    const g = this.g;
+    g.beginPath();
+    pts.forEach((p, i) => {
+      const [x, y] = this.P(p[0], p[1]);
+      if (i) g.lineTo(x, y);
+      else g.moveTo(x, y);
+    });
+    if (close) g.closePath();
+  }
+
+  /** fillBody fills an outline with its side's stroke and a soft shadow. */
+  fillBody(pts: Outline, fill: string, alpha: number, dashed: boolean, side: string): void {
+    const g = this.g, ring = [...pts.front, ...pts.rear.slice().reverse()];
+    if (alpha > 0.3) this.outlines.push(ring.map((p) => this.P(p[0], p[1])));
+    g.save();
+    g.globalAlpha = alpha;
+    this.poly(ring);
+    g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 7; g.shadowOffsetX = 3; g.shadowOffsetY = 3.5;
+    g.fillStyle = fill; g.fill(); g.shadowColor = 'transparent';
+    g.lineJoin = 'round'; g.lineWidth = 2.2; g.strokeStyle = side === 'u' ? '#0d1b3d' : '#2a0b08';
+    if (dashed) g.setLineDash([5, 4]);
+    g.stroke();
+    g.restore();
+  }
+
+  /** edge strokes an open line of frame points. */
+  edge(pts: Pt[], color: string, w: number): void {
+    const g = this.g;
+    g.save(); g.strokeStyle = color; g.lineWidth = w; g.lineJoin = 'round';
+    this.poly(pts, false); g.stroke(); g.restore();
+  }
+
+  /** smoke draws a soft puff of radius rM meters. */
+  smoke(x: number, y: number, rM: number, a: number): void {
+    if (a <= 0) return;
+    const g = this.g, [sx, sy] = this.P(x, y), R = Math.max(6, rM * this.ppm);
+    const gr = g.createRadialGradient(sx, sy, 0, sx, sy, R);
+    gr.addColorStop(0, `rgba(244,241,232,${a})`); gr.addColorStop(0.6, `rgba(232,228,216,${a * 0.6})`); gr.addColorStop(1, 'rgba(232,228,216,0)');
+    g.fillStyle = gr; g.beginPath(); g.arc(sx, sy, R, 0, 7); g.fill();
+  }
+
+  /** labelFont sets the label font and returns the text as drawn and its size. */
+  private labelFont(text: string, o: LabelOpts): [string, number] {
+    const g = this.g, fs = (o.size ?? 13) * (this.phone ? 0.9 : 1);
+    if (o.serif) {
+      g.font = `${o.italic ? 'italic ' : ''}${fs}px ${SERIF}`;
+      g.letterSpacing = o.caps ? '0.16em' : '0.06em';
+      return [o.caps ? text.toUpperCase() : text, fs];
+    }
+    g.font = `600 ${fs}px ${SANS}`;
+    g.letterSpacing = '0px';
+    return [text, fs];
+  }
+
+  /** labelBox returns a label's screen box. */
+  labelBox(text: string, x: number, y: number, o: LabelOpts): Box {
+    const g = this.g;
+    g.save();
+    const [s, fs] = this.labelFont(text, o), tw = g.measureText(s).width;
+    g.restore();
+    if (o.serif) return [x - tw / 2 - 5, y - fs * 0.95 - 2, x + tw / 2 + 5, y + fs * 0.35 + 2];
+    return [x - tw / 2 - 6, y - fs / 2 - 4, x + tw / 2 + 6, y + fs / 2 + 4];
+  }
+
+  /** drawLabel draws a serif ground name or a sans tag on a dark pill. */
+  drawLabel(text: string, x: number, y: number, o: LabelOpts): void {
+    const g = this.g;
+    g.save(); g.globalAlpha = o.alpha ?? 1; g.translate(x, y);
+    if (o.rot) g.rotate(o.rot);
+    const [s, fs] = this.labelFont(text, o);
+    if (o.serif) {
+      g.textAlign = 'center'; g.lineWidth = 3.4; g.strokeStyle = 'rgba(14,20,13,0.8)'; g.fillStyle = o.fill ?? 'rgba(239,228,200,0.92)';
+      g.lineJoin = 'round'; g.strokeText(s, 0, 0); g.fillText(s, 0, 0);
+    } else {
+      const w = g.measureText(s).width + 12, h = fs + 8;
+      g.fillStyle = 'rgba(10,14,26,0.8)'; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, 4); g.fill();
+      g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, 0, 0.5);
+    }
+    g.restore();
+  }
+}
+
+/** upright turns a text angle so the text never reads upside down. */
+function upright(a: number): number {
+  while (a > Math.PI / 2) a -= Math.PI;
+  while (a < -Math.PI / 2) a += Math.PI;
+  return a;
+}
+
+/** bodyPoints returns a body's outline: frayed at the rear as it wavers, bitten at the front by
+ * salvos, between shares u0 and u1 of its line. back moves the front and rear backward. */
+function bodyPoints(ch: Chapter, p: Piece, st: PieceAt, t: number, k: number, u0 = -0.5, u1 = 0.5, back?: (u: number) => [number, number]): Outline {
+  const N = 28, front: Pt[] = [], rear: Pt[] = [], a = (st.face * Math.PI) / 180, ca = Math.cos(a), sa = Math.sin(a);
+  for (let i = 0; i <= N; i++) {
+    const u = lerp(u0, u1, i / N);
+    let bite = 0;
+    for (const e of ch.effects ?? []) {
+      if (e.kind !== 'salvo' || e.piece !== p.id) continue;
+      const age = t - (e.t + 130);
+      if (age < 0 || age > 730) continue;
+      const open = age < 130 ? age / 130 : 1 - (age - 130) / 600, d = Math.abs(u - (e.u - 0.5));
+      if (d < 0.09) bite = Math.max(bite, open * 0.75 * st.depth * (1 - d / 0.09));
+    }
+    const fray = st.waver * st.depth * 0.55 * hash(i * 7 + k * 31) * (i % 2 ? 1 : 0.35);
+    const [bf, br] = back ? back(u) : [0, 0];
+    const lat = u * st.len, f = st.depth / 2 - bite - bf, r = -st.depth / 2 + fray - br;
+    front.push([st.x + f * ca - lat * sa, st.y + f * sa + lat * ca]);
+    rear.push([st.x + r * ca - lat * sa, st.y + r * sa + lat * ca]);
+  }
+  return { front, rear };
+}
+
+/** frontPoint returns a point on a body's front at share u, out meters ahead of it. */
+function frontPoint(st: PieceAt, u: number, out: number): Pt {
+  const a = (st.face * Math.PI) / 180, ca = Math.cos(a), sa = Math.sin(a), f = st.depth / 2 + out;
+  return [st.x + f * ca - u * st.len * sa, st.y + f * sa + u * st.len * ca];
+}
+
+/** windowAlpha returns 0 to 1 for a label shown inside any of its windows, fading over ms. */
+function windowAlpha(windows: [number, number][] | undefined, t: number, ms: number): number {
+  if (!windows) return 1;
+  let a = 0;
+  for (const [from, to] of windows) a = Math.max(a, seg(t, from, from + ms) * (1 - seg(t, to - ms, to)));
+  return a;
+}
+
+/** wallOf returns the wall fixture, if the chapter has one. */
+function wallOf(ch: Chapter): Fixture | undefined {
+  return ch.fixtures?.find((fx) => fx.kind === 'wall' && fx.line && fx.line.length > 1);
+}
+
+/** nearLine reports the distance in meters from a point to a polyline in frame meters. */
+function nearLine(p: Pt, line: Pt[]): number {
+  let best = Infinity;
+  for (let i = 1; i < line.length; i++) {
+    const [ax, ay] = line[i - 1], [bx, by] = line[i], dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy;
+    const u = l > 0 ? clamp(((p[0] - ax) * dx + (p[1] - ay) * dy) / l) : 0;
+    best = Math.min(best, Math.hypot(p[0] - ax - u * dx, p[1] - ay - u * dy));
+  }
+  return best;
+}
+
+/** drawGround draws place names, ground names, and fixtures. Its labels lay out a frame behind. */
+function drawGround(d: Drawer, L: LabelLayer, ch: Chapter, t: number, f: Frame): void {
+  const g = d.g;
+  L.ground = true;
+  for (const p of ch.places ?? []) {
+    const [x, y] = d.PG(p.at);
+    if (x > -80 && x < d.W + 80 && y > -20 && y < d.H + 20) L.add(d, p.text, x, y, { serif: true, caps: true, size: p.size }, 1);
+  }
+  for (const n of ch.names ?? []) {
+    const a = d.PG(n.a), b = d.PG(n.b), [x, y] = d.PG(n.at ?? [(n.a[0] + n.b[0]) / 2, (n.a[1] + n.b[1]) / 2]);
+    const road = n.kind !== 'ridge';
+    L.add(d, n.text, x, y, { serif: true, italic: true, size: road ? 12 : 15, rot: upright(Math.atan2(b[1] - a[1], b[0] - a[0])), fill: road ? 'rgba(232,214,170,0.82)' : undefined }, 1);
+  }
+  const contact = ch.holds?.[0]?.t;
+  for (const fx of ch.fixtures ?? []) {
+    const la = windowAlpha(fx.labels, t, 1);
+    const line = (fx.line ?? []).map((p) => toXY(f, p));
+    if (fx.kind === 'house' && fx.at) {
+      const [x, y] = d.PG(fx.at);
+      g.save(); g.translate(x, y); g.fillStyle = '#efe4c8'; g.strokeStyle = '#1a1c12'; g.lineWidth = 1.2;
+      g.beginPath(); g.moveTo(-7, 6); g.lineTo(-7, -1); g.lineTo(0, -7); g.lineTo(7, -1); g.lineTo(7, 6); g.closePath(); g.fill(); g.stroke(); g.restore();
+      if (fx.label && la > 0) L.add(d, fx.label, x, y + 18, { serif: true, caps: true, size: 10.5, alpha: la }, 1);
+    } else if (fx.kind === 'trench' && line.length > 1) {
+      g.save(); g.lineJoin = 'round'; g.lineCap = 'round';
+      g.strokeStyle = '#120e08'; g.lineWidth = Math.max(6, 22 * d.ppm); d.poly(line, false); g.stroke();
+      g.strokeStyle = '#5c4a30'; g.lineWidth = Math.max(3, 12 * d.ppm); d.poly(line, false); g.stroke();
+      g.strokeStyle = 'rgba(226,211,168,0.55)'; g.lineWidth = 1; g.setLineDash([2, 4]); d.poly(line, false); g.stroke();
+      g.restore();
+      if (fx.label && la > 0) {
+        const m = line[Math.min(1, line.length - 1)], [x, y] = d.P(m[0] + 45, m[1] + 62);
+        L.add(d, fx.label, x, y, { serif: true, caps: true, size: 10.5, alpha: la }, 1);
+      }
+    } else if (fx.kind === 'wall' && line.length > 1) {
+      const flash = contact !== undefined && t >= contact ? Math.max(0, 1 - (t - contact) / 380) : 0;
+      g.save(); g.lineJoin = 'miter';
+      g.strokeStyle = 'rgba(63,125,232,0.3)'; g.lineWidth = 10; g.filter = 'blur(3px)'; d.poly(line, false); g.stroke(); g.filter = 'none';
+      g.strokeStyle = '#14160f'; g.lineWidth = 6; d.poly(line, false); g.stroke();
+      g.strokeStyle = '#e3dbc6'; g.lineWidth = 3.4; d.poly(line, false); g.stroke();
+      g.strokeStyle = '#14160f'; g.lineWidth = 3.4; g.setLineDash([1.2, 5]); d.poly(line, false); g.stroke(); g.setLineDash([]);
+      if (flash > 0) { g.strokeStyle = `rgba(255,255,255,${flash})`; g.lineWidth = 6 + 8 * flash; d.poly(line.slice(0, 3), false); g.stroke(); }
+      g.restore();
+      if (fx.label && la > 0) {
+        const [x, y] = d.P(line[0][0] - 30, line[0][1] - 10);
+        L.add(d, fx.label, x, y + 14, { serif: true, caps: true, size: 10.5, alpha: la }, 1);
+      }
+    } else if (fx.kind === 'copse' && fx.at) {
+      const c = toXY(f, fx.at);
+      for (let i = 0; i < 6; i++) {
+        const [x, y] = d.P(c[0] + (hash(i) - 0.5) * 50, c[1] + (hash(i + 9) - 0.5) * 40), r = Math.max(4, 11 * d.ppm);
+        g.fillStyle = '#0b1810'; g.beginPath(); g.arc(x + 1.5, y + 2, r, 0, 7); g.fill();
+        g.fillStyle = i % 2 ? '#2f5a34' : '#3d6b3f'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+      }
+      if (fx.label && la > 0) {
+        const [x, y] = d.P(c[0] + 70, c[1] + 10);
+        L.add(d, fx.label, x + 34, y, { serif: true, caps: true, size: 10.5, alpha: la }, 1);
+      }
+    } else if (fx.at && fx.label && la > 0) {
+      const [x, y] = d.PG(fx.at);
+      L.add(d, fx.label, x, y, { serif: true, caps: true, size: 10.5, alpha: la }, 1);
+    }
+  }
+  L.ground = false;
+}
+
+/** drawGuns draws each battery as four pieces across its facing. */
+function drawGuns(d: Drawer, ch: Chapter, f: Frame): void {
+  const g = d.g;
+  for (const gun of ch.guns ?? []) {
+    const p = toXY(f, gun.at), facing = (gun.face * Math.PI) / 180;
+    const c = d.P(p[0], p[1]), l = d.P(p[0] - Math.sin(facing) * 18, p[1] + Math.cos(facing) * 18);
+    const lx = l[0] - c[0], ly = l[1] - c[1];
+    const xs = [c[0] - lx * 1.5, c[0] + lx * 1.5], ys = [c[1] - ly * 1.5, c[1] + ly * 1.5];
+    const x0 = Math.min(...xs) - 9, x1 = Math.max(...xs) + 9, y0 = Math.min(...ys) - 9, y1 = Math.max(...ys) + 9;
+    d.outlines.push([[x0, y0], [x1, y0], [x1, y1], [x0, y1]]);
+    for (let k = -1.5; k <= 1.5; k++) {
+      g.save(); g.translate(c[0] + lx * k, c[1] + ly * k); g.rotate(Math.atan2(ly, lx));
+      g.fillStyle = '#111'; g.fillRect(-3.5, -4.5, 7, 9);
+      g.fillStyle = gun.side === 'u' ? BLUE : '#dc4a3c'; g.fillRect(-2.5, -3.5, 5, 7);
+      g.fillStyle = '#eee'; g.fillRect(-1, -7, 2, 4);
+      g.restore();
+    }
+  }
+}
+
+/** drawMarkSymbol draws a standing mark: a bar with a ring that pulses once as it appears. */
+function drawMarkSymbol(d: Drawer, x: number, y: number, age: number): void {
+  const g = d.g;
+  if (age < 420) { g.strokeStyle = `rgba(255,255,255,${1 - age / 420})`; g.lineWidth = 2; g.beginPath(); g.arc(x, y, 6 + age / 14, 0, 7); g.stroke(); }
+  g.save(); g.translate(x, y); g.lineCap = 'round'; g.strokeStyle = '#15171c'; g.lineWidth = 5; g.beginPath(); g.moveTo(0, -9); g.lineTo(0, 9); g.stroke();
+  g.strokeStyle = '#f4f1e8'; g.lineWidth = 2.4; g.stroke(); g.restore();
+}
+
+/** drawFlag draws a flag on its staff, fallen by the share fall. */
+function drawFlag(d: Drawer, x: number, y: number, fall: number, alpha: number, cloth: string, edge: string): void {
+  const g = d.g;
+  g.save(); g.globalAlpha = alpha; g.translate(x, y); g.rotate(io(fall) * (Math.PI / 2));
+  g.strokeStyle = '#15171c'; g.lineWidth = 2; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -18); g.stroke();
+  g.fillStyle = cloth; g.fillRect(0, -18, 11, 7); g.strokeStyle = edge; g.strokeRect(0, -18, 11, 7); g.restore();
+}
+
+/** drawPersonBadge draws the round badge that opens a person's page, and returns its hotspot. */
+function drawPersonBadge(d: Drawer, x: number, y: number, alpha: number, m: Mark): Hotspot {
+  const g = d.g, r = d.phone ? 8 : 7;
+  g.save(); g.globalAlpha = alpha;
+  g.fillStyle = '#f4f1e8'; g.strokeStyle = '#15171c'; g.lineWidth = 1.6;
+  g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.stroke();
+  g.fillStyle = '#15171c'; g.font = `italic 700 ${r * 1.5}px ${SERIF}`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText('i', x, y + 0.5);
+  g.restore();
+  const hit = Math.max(r, 12);
+  return { x0: x - hit, y0: y - hit, x1: x + hit, y1: y + hit, name: m.person!.name, link: m.person!.link };
+}
+
+/** drawCaption draws the sentence in a panel at the foot of the stage. Words a sentence ref
+ * names are underlined and returned as hotspots. */
+function drawCaption(d: Drawer, ch: Chapter, t: number, marks: Map<string, Mark>): { box: Box | null; hot: Hotspot[] } {
+  const i = sentenceAt(ch.sentences, t);
+  if (i < 0 || t >= ch.endMs - 1500) return { box: null, hot: [] };
+  const s = ch.sentences[i], g = d.g, fs = d.phone ? 14 : 18, maxW = Math.min(d.W - 24, 780);
+  g.font = `${fs}px ${SANS}`; g.letterSpacing = '0px';
+  const words = s.text.split(' '), lines: string[] = [];
+  let line = '';
+  for (const w of words) {
+    if (g.measureText(line + ' ' + w).width > maxW - 36 && line) { lines.push(line); line = w; } else line = line ? line + ' ' + w : w;
+  }
+  lines.push(line);
+  const bh = lines.length * (fs + 6) + 20, by = d.H - bh - 16;
+  g.fillStyle = 'rgba(10,14,26,0.84)'; g.beginPath(); g.roundRect((d.W - maxW) / 2, by, maxW, bh, 10); g.fill();
+  g.fillStyle = '#efe4c8'; g.fillRect((d.W - maxW) / 2, by + 8, 3, bh - 16);
+  g.fillStyle = '#fff'; g.textAlign = 'center';
+  const hot: Hotspot[] = [];
+  lines.forEach((l, k) => {
+    const y = by + 10 + fs + k * (fs + 6);
+    g.fillText(l, d.W / 2, y);
+    const left = d.W / 2 - g.measureText(l).width / 2;
+    for (const ref of s.refs ?? []) {
+      const at = l.indexOf(ref.text), m = marks.get(ref.mark);
+      if (at < 0 || !m?.person) continue;
+      const x0 = left + g.measureText(l.slice(0, at)).width, x1 = x0 + g.measureText(ref.text).width;
+      g.fillRect(x0, y + 3, x1 - x0, 1.5);
+      hot.push({ x0, y0: y - fs, x1, y1: y + 6, name: m.person.name, link: m.person.link });
+    }
+  });
+  return { box: [(d.W - maxW) / 2, by, (d.W + maxW) / 2, by + bh], hot };
+}
+
+/** Labels that persist across frames, one layer per stage. */
+export interface FrameState {
+  labels: LabelLayer;
+  /** The caption's box last frame, which labels keep clear of. */
+  captionBox: Box | null;
+}
+
+/** newFrameState returns the state a stage keeps between frames. */
+export function newFrameState(): FrameState {
+  return { labels: new LabelLayer(), captionBox: null };
+}
+
+/** drawFrame draws one frame of a chapter at scene time t and returns the person hotspots. */
+export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
+  const { g, width: W, height: H, project, scene, chapter: ch, t } = input;
+  const f = frameOf(scene);
+  const d = new Drawer(g, W, H, project, f);
+  const L = fs.labels;
+  const hot: Hotspot[] = [];
+  g.clearRect(0, 0, W, H);
+
+  const states = new Map<string, PieceAt>();
+  ch.pieces.forEach((p) => states.set(p.id, pieceAt(f, ch, p, t)));
+  const idx = new Map(ch.pieces.map((p, i) => [p.id, i]));
+  const shown = ch.pieces.filter((p) => states.get(p.id)!.alpha > 0.01);
+  const centre = shown.length ? shown.reduce<Pt>((a, p) => [a[0] + states.get(p.id)!.x / shown.length, a[1] + states.get(p.id)!.y / shown.length], [0, 0]) : ([0, 0] as Pt);
+  d.measure(centre);
+  drawGround(d, L, ch, t, f);
+
+  const brokenAt = (p: Piece) => p.states?.find((s) => s.kind === 'broken')?.from;
+
+  // Intents: where an attack means to go. They draw out over 800 ms and fade over the last 1.5 s.
+  for (const it of ch.intents ?? []) {
+    const p = ch.pieces.find((q) => q.id === it.piece);
+    if (!p) continue;
+    const gi = io(seg(t, it.from, it.from + 800)) * (it.until >= ch.endMs ? 1 : 1 - seg(t, it.until - 1500, it.until));
+    if (gi <= 0) continue;
+    const s = toXY(f, [p.keys[0].lat, p.keys[0].lon]), goal = toXY(f, it.to), br = brokenAt(p);
+    g.save(); g.setLineDash([7, 7]); g.lineWidth = 2; g.strokeStyle = `rgba(250,236,214,${br !== undefined && t > br ? 0.35 : 0.6})`;
+    const a = d.P(s[0], s[1]), z = d.P(lerp(s[0], goal[0], gi), lerp(s[1], goal[1], gi));
+    g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(z[0], z[1]); g.stroke(); g.restore();
+  }
+
+  // Wakes: where a body has walked from its first key, widest at the body. A body that marches
+  // also leaves streaks, men walking, dashed once it breaks.
+  for (const p of ch.pieces) {
+    if (!p.wake) continue;
+    const st = states.get(p.id)!, k0 = p.keys[0], s = toXY(f, [k0.lat, k0.lon]);
+    const a = (st.face * Math.PI) / 180, ca = Math.cos(a), sa = Math.sin(a);
+    const hx = st.x - (st.depth / 2) * ca, hy = st.y - (st.depth / 2) * sa;
+    if (Math.hypot(hx - s[0], hy - s[1]) < 40) continue;
+    const br = brokenAt(p), wa = br !== undefined && t > br ? lerp(0.34, 0.13, seg(t, br, br + 1500)) : 0.34;
+    const a0 = d.P(s[0], s[1]), a1 = d.P(hx, hy), gr = g.createLinearGradient(a0[0], a0[1], a1[0], a1[1]);
+    gr.addColorStop(0, 'rgba(196,70,56,0)'); gr.addColorStop(0.3, `rgba(196,70,56,${wa * 0.45})`); gr.addColorStop(1, `rgba(196,70,56,${wa})`);
+    const dx = hx - s[0], dy = hy - s[1], len = Math.hypot(dx, dy), nx = -dy / len, ny = dx / len, L0 = k0.len;
+    g.fillStyle = gr;
+    d.poly([[s[0] + nx * L0 / 2, s[1] + ny * L0 / 2], [hx - sa * st.len / 2, hy + ca * st.len / 2], [hx + sa * st.len / 2, hy - ca * st.len / 2], [s[0] - nx * L0 / 2, s[1] - ny * L0 / 2]]);
+    g.fill();
+    if (p.keys.some((k) => k.ease === 'march')) {
+      g.save(); g.strokeStyle = gr; g.lineCap = 'round';
+      const i = idx.get(p.id)!;
+      for (let k = 0; k < 9; k++) {
+        const fr = (k / 8 - 0.5) * 0.9, r = hash(k + i * 13);
+        g.lineWidth = 0.8 + r * 1.6;
+        if (br !== undefined && t > br) g.setLineDash([3 + r * 5, 5 + r * 7]);
+        d.poly([[s[0] + nx * L0 * fr, s[1] + ny * L0 * fr], [hx - sa * st.len * fr, hy + ca * st.len * fr]], false); g.stroke();
+      }
+      g.restore();
+    }
+  }
+
+  drawGuns(d, ch, f);
+
+  // Gunfire: smoke drifting ahead of a battery on its schedule.
+  const gunSmoke = new Map<string, number>();
+  for (const e of ch.effects ?? []) {
+    if (e.kind !== 'gunfire') continue;
+    const gun = ch.guns?.find((q) => q.id === e.gun);
+    if (!gun) continue;
+    const gp = toXY(f, gun.at), fa = (gun.face * Math.PI) / 180, k = ch.guns!.indexOf(gun), n0 = gunSmoke.get(gun.id) ?? 0;
+    for (let i = 0; i < e.count; i++) {
+      const age = t - (e.from + i * e.every), life = 2600;
+      if (age < 0 || age > life) continue;
+      const u = age / life, side = (hash(n0 + i + k * 9) - 0.5) * 30, ahead = 25 + u * 30;
+      d.smoke(gp[0] + Math.cos(fa) * ahead - Math.sin(fa) * side, gp[1] + Math.sin(fa) * ahead + Math.cos(fa) * side, 18 + u * 34, 0.5 * (1 - u));
+    }
+    gunSmoke.set(gun.id, n0 + e.count);
+  }
+
+  // Lines that fight at a wall take the hit at the hold, dent where a small enemy body pushes
+  // through, and snap back when the enemy breaks.
+  const wall = wallOf(ch), wallLine = wall ? wall.line!.map((p) => toXY(f, p)) : [];
+  const atWall = (p: Piece) => {
+    const fight = p.states?.find((s) => s.kind === 'fight');
+    if (!wall || !fight) return false;
+    const st = pieceAt(f, ch, p, fight.from);
+    return nearLine([st.x, st.y], wallLine) < Math.max(80, st.depth);
+  };
+  const hold = ch.holds?.[0]?.t;
+  const enemyBreak = (p: Piece) => {
+    let b = Infinity;
+    for (const q of ch.pieces) if (q.side !== p.side) { const x = brokenAt(q); if (x !== undefined) b = Math.min(b, x); }
+    return b;
+  };
+
+  // Stragglers leave the rear of a wavering line.
+  const stragglers = ch.pieces.filter((p) => p.states?.some((s) => s.kind === 'waver' && s.stragglers));
+  stragglers.forEach((p, i) => {
+    const w = p.states!.find((s) => s.kind === 'waver' && s.stragglers)!;
+    for (let k = 0; k < 30; k++) {
+      const born = w.from + k * 520 + i * 170, age = t - born;
+      if (age < 0 || age > 4200) continue;
+      const s0 = pieceAt(f, ch, p, born), u = hash(k * 3 + i) - 0.5, a = (s0.face * Math.PI) / 180, back = s0.depth / 2 + (age / 1000) * 22;
+      const [px, py] = d.P(s0.x - Math.cos(a) * back - Math.sin(a) * u * s0.len, s0.y - Math.sin(a) * back + Math.cos(a) * u * s0.len);
+      g.fillStyle = p.side === 'u' ? `rgba(63,125,232,${0.85 * (1 - age / 4200)})` : `rgba(196,70,56,${0.85 * (1 - age / 4200)})`;
+      g.beginPath(); g.arc(px, py, d.phone ? 1.8 : 2.4, 0, 7); g.fill();
+    }
+  });
+
+  // The bodies.
+  for (const p of ch.pieces) {
+    const st = states.get(p.id)!, al = st.alpha, k = idx.get(p.id)!;
+    if (al <= 0.01) continue;
+    const fight = p.states?.find((s) => s.kind === 'fight' && t >= s.from && t < s.to);
+    if (p.side === 'u') {
+      let back: ((u: number) => [number, number]) | undefined;
+      let snap = 0;
+      if (atWall(p)) {
+        const recoil = hold !== undefined && t >= hold ? 10 * (t - hold < 80 ? (t - hold) / 80 : 1 - spring(seg(t, hold + 80, hold + 420))) : 0;
+        const eb = enemyBreak(p);
+        let dent = 0, dentAt = 0;
+        for (const q of ch.pieces) {
+          if (q.side === p.side || q.keys.length < 2 || q.keys[0].len > 100) continue;
+          const last = q.keys[q.keys.length - 1], lp = toXY(f, [last.lat, last.lon]);
+          const a = (st.face * Math.PI) / 180, along = -(lp[0] - st.x) * Math.sin(a) + (lp[1] - st.y) * Math.cos(a);
+          if (Math.abs(along) > st.len / 2 || nearLine(lp, wallLine) > 120) continue;
+          dent = 38 * io(seg(t, q.keys[0].t, last.t)) * (1 - (t >= eb ? spring(seg(t, eb, eb + 520)) : 0));
+          dentAt = along / st.len;
+        }
+        back = (u) => {
+          const dd = dent * Math.exp(-Math.pow(((u - dentAt) * st.len) / 45, 2));
+          return [recoil + dd, recoil + 0.7 * dd];
+        };
+        snap = t > eb + 200 ? Math.max(0, 1 - (t - eb - 200) / 500) : 0;
+      }
+      const pts = bodyPoints(ch, p, st, t, k, -0.5, 0.5, back);
+      const horse = p.kind === 'horse';
+      d.fillBody({ front: pts.front, rear: pts.rear }, horse ? 'rgba(120,160,240,0.9)' : BLUE, al, horse, 'u');
+      d.edge(pts.front, 'rgba(207,224,255,0.85)', horse ? 1 : 1.4);
+      if (fight) d.edge(pts.front, `rgba(255,232,170,${al * (0.5 + 0.3 * Math.sin(t / 60 + k))})`, 2.2);
+      if (snap > 0) d.edge(pts.front, `rgba(255,255,255,${snap})`, 3);
+      continue;
+    }
+    if (st.surrendered) {
+      d.fillBody(bodyPoints(ch, p, st, t, k), 'rgb(196,190,182)', al, true, 'c');
+    } else if (st.broken && st.shards > 1) {
+      // The broken body splits along its line; the keyed rectangle carries the pieces back.
+      const br = brokenAt(p)!, from = pieceAt(f, ch, p, br), back = Math.hypot(st.x - from.x, st.y - from.y);
+      const n = st.shards, gap = 0.06, w = (1 - gap * (n - 1)) / n;
+      for (let s = 0; s < n; s++) {
+        const u0 = -0.5 + s * (w + gap), u1 = u0 + w;
+        const sh: PieceAt = { ...st, waver: 1, depth: st.depth * 0.8, y: st.y + (hash(s + k * 5) - 0.5) * back * 0.25, face: st.face + (((hash(s * 11 + k) - 0.5) * 0.28 * seg(t, br, br + 900)) * 180) / Math.PI };
+        d.fillBody(bodyPoints(ch, p, sh, t, k, u0, u1), 'rgb(168,90,80)', al * lerp(1, 0.6, seg(t, br, br + 1200)), true, 'c');
+      }
+    } else if (st.broken) {
+      d.fillBody(bodyPoints(ch, p, st, t, k), 'rgb(168,90,80)', al * 0.85, true, 'c');
+    } else {
+      const fill = `rgb(${Math.round(lerp(220, 168, st.waver))},${Math.round(lerp(74, 88, st.waver))},${Math.round(lerp(60, 78, st.waver))})`;
+      const pts = bodyPoints(ch, p, st, t, k);
+      d.fillBody(pts, fill, al, false, 'c');
+      d.edge(pts.front, 'rgba(255,217,210,0.8)', 1.2);
+      if (fight) d.edge(pts.front, `rgba(255,232,170,${al * (0.5 + 0.3 * Math.sin(t / 60 + k))})`, 2.2);
+    }
+  }
+
+  // Salvos: a fan of canister from the battery, then the bite and the smoke.
+  for (const e of ch.effects ?? []) {
+    if (e.kind !== 'salvo') continue;
+    const age = t - e.t;
+    if (age < 0 || age > 2200) continue;
+    const p = ch.pieces.find((q) => q.id === e.piece), gun = ch.guns?.find((q) => q.id === e.gun);
+    if (!p || !gun) continue;
+    const st = states.get(p.id)!, gp = toXY(f, gun.at), a = (st.face * Math.PI) / 180, lat = (e.u - 0.5) * st.len;
+    const tx = st.x + Math.cos(a) * st.depth / 2 - Math.sin(a) * lat, ty = st.y + Math.sin(a) * st.depth / 2 + Math.cos(a) * lat;
+    if (age < 260) {
+      const A = d.P(gp[0], gp[1]), B1 = d.P(tx - Math.sin(a) * 40, ty + Math.cos(a) * 40), B2 = d.P(tx + Math.sin(a) * 40, ty - Math.cos(a) * 40);
+      g.fillStyle = `rgba(255,244,214,${0.45 * (1 - age / 260)})`; g.beginPath(); g.moveTo(A[0], A[1]); g.lineTo(B1[0], B1[1]); g.lineTo(B2[0], B2[1]); g.closePath(); g.fill();
+    }
+    const u = age / 2200, fa = (gun.face * Math.PI) / 180, ahead = 20 + u * 40, side = u * 50 + (hash(e.t) - 0.5) * 30;
+    d.smoke(gp[0] + Math.cos(fa) * ahead + Math.sin(fa) * side, gp[1] + Math.sin(fa) * ahead - Math.cos(fa) * side, 24 + u * 50, 0.6 * (1 - u));
+  }
+
+  // Musketry: smoke along each engaged front away from a wall, carbines thinner than rifles.
+  ch.pieces.forEach((p, n) => {
+    if (atWall(p)) return;
+    const horse = p.kind === 'horse', gap = horse ? 520 : 300;
+    for (const s of p.states ?? []) {
+      if (s.kind !== 'fight') continue;
+      for (let i = 0; s.from + i * gap < s.to; i++) {
+        const born = s.from + i * gap, age = t - born, life = 2400;
+        if (age < 0 || age > life) continue;
+        const st = pieceAt(f, ch, p, born), u = age / life, pt = frontPoint(st, (hash(i * 3 + n * 17) - 0.5) * 0.9, 8 + u * 14);
+        d.smoke(pt[0], pt[1], (horse ? 10 : 16) + u * (horse ? 16 : 26), (horse ? 0.3 : 0.42) * (1 - u) * states.get(p.id)!.alpha);
+      }
+    }
+  });
+
+  // Contact smoke along a wall while the lines there fight: few, large, soft.
+  const wallFights = ch.pieces.filter(atWall).flatMap((p) => p.states!.filter((s) => s.kind === 'fight'));
+  if (wallFights.length && wallLine.length > 1) {
+    const from = Math.min(...wallFights.map((s) => s.from)), to = Math.max(...wallFights.map((s) => s.to));
+    for (let i = 0; i < 18; i++) {
+      const born = i < 7 ? from + i * 90 : from + 600 + (i - 7) * 850, age = t - born, life = i < 7 ? 3400 : 2700;
+      if (age < 0 || age > life || born > to - 500) continue;
+      const u = age / life, a = wallLine[0], b = wallLine[wallLine.length - 1], h = hash(i * 5);
+      d.smoke(lerp(a[0], b[0], h) + u * 50, lerp(a[1], b[1], h) + u * 40, (i < 7 ? 45 : 32) + u * 60, (i < 7 ? 0.6 : 0.42) * (1 - u));
+    }
+  }
+
+  // Marks. A mark's symbol rests on its cited place. A mark that rides a piece carries that
+  // piece's flag, which falls at the event. Every mark about a person carries its badge.
+  const marks = new Map((ch.marks ?? []).map((m) => [m.id, m]));
+  for (const m of ch.marks ?? []) {
+    const rider = m.piece ? ch.pieces.find((p) => p.id === m.piece) : undefined;
+    const [mx, my] = d.PG(m.at);
+    const la = windowAlpha(m.labels, t, 300);
+    if (rider) {
+      const st = states.get(rider.id)!, [sx, sy] = d.P(st.x, st.y);
+      if (st.alpha > 0.01 && (m.kind === 'fell' || m.kind === 'surrendered')) {
+        const at = m.kind === 'surrendered' ? rider.states?.find((s) => s.kind === 'surrendered')?.from ?? m.t : m.t;
+        const red = m.kind === 'surrendered';
+        drawFlag(d, sx, sy, seg(t, at, at + 600), st.alpha, red ? '#c8473a' : '#f4f1e8', red ? '#f4f1e8' : '#15171c');
+      }
+      if (m.label && la > 0) L.add(d, m.label, sx, sy - (m.kind === 'fell' ? 30 : 34), { alpha: la * Math.max(st.alpha, m.kind === 'captured' ? 1 : 0) }, 3);
+    } else if (t >= m.t && (m.kind === 'fell' || m.kind === 'highwater')) {
+      drawMarkSymbol(d, mx, my, t - m.t);
+      if (m.label && la > 0) {
+        const hwm = m.kind === 'highwater';
+        const lx = hwm && !d.phone ? mx + 70 : mx, ly = hwm ? (d.phone ? my - 22 : my) : my - 24;
+        L.add(d, m.label, lx, ly, { serif: true, caps: true, size: 11.5, alpha: la * seg(t - m.t, 300, 600) }, 3);
+      }
+    } else if (m.label && la > 0) {
+      L.add(d, m.label, mx + 60, my, { alpha: la }, 3);
+    }
+    if (m.person && t >= m.t) hot.push(drawPersonBadge(d, mx + (d.phone ? 14 : 12), my - 12, seg(t, m.t, m.t + 400), m));
+  }
+
+  // Unit names inside their windows, behind each body.
+  for (const p of ch.pieces) {
+    if (!p.name) continue;
+    const st = states.get(p.id)!, al = st.alpha * windowAlpha(p.named ?? [], t, 500);
+    if (al <= 0.02 || (p.side === 'c' && st.broken)) continue;
+    const a = (st.face * Math.PI) / 180, back = st.depth / 2 + 46, [x, y] = d.P(st.x - Math.cos(a) * back, st.y - Math.sin(a) * back);
+    L.add(d, p.name, x, y, { alpha: al }, 2);
+  }
+
+  const chrome: Box[] = [...(input.chrome ?? [])];
+  if (fs.captionBox) chrome.push(fs.captionBox);
+  L.flush(d, chrome, d.outlines.splice(0));
+
+  // Edge light: dim the ground a little away from the middle.
+  const vg = g.createRadialGradient(W * 0.5, H * 0.45, Math.min(W, H) * 0.32, W * 0.5, H * 0.45, Math.max(W, H) * 0.85);
+  vg.addColorStop(0, 'rgba(10,14,26,0)'); vg.addColorStop(1, 'rgba(10,14,26,0.5)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
+
+  // The title over the wide shot, until the first camera move ends its fade.
+  const first = ch.camera.beats.find((b) => 'from' in b) as { from: number } | undefined;
+  const ta = first ? 1 - seg(t, first.from, first.from + 600) : 0;
+  if (ta > 0) {
+    g.save(); g.globalAlpha = ta; g.textAlign = 'center';
+    g.fillStyle = 'rgba(10,14,26,0.35)'; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#f4f1e8'; g.font = `${d.phone ? 30 : 50}px ${SERIF}`;
+    g.shadowColor = 'rgba(0,0,0,0.85)'; g.shadowBlur = 16; g.fillText(ch.title, W / 2, H * 0.24);
+    g.font = `600 ${d.phone ? 11 : 13}px ${SANS}`; g.letterSpacing = '0.28em';
+    g.fillText(ch.kicker.toUpperCase(), W / 2, H * 0.24 + 30); g.restore();
+  }
+  const cap = drawCaption(d, ch, t, marks);
+  fs.captionBox = cap.box;
+  return [...hot, ...cap.hot];
+}

@@ -591,8 +591,12 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   const atWall = (p: Piece) => {
     const fight = p.states?.find((s) => s.kind === 'fight');
     if (!wall || !fight) return false;
-    const st = pieceAt(f, ch, p, fight.from);
-    return nearLine([st.x, st.y], wallLine) < Math.max(80, st.depth);
+    // Any point along the line within reach of the wall counts, not only the line's middle.
+    const st = pieceAt(f, ch, p, fight.from), a = (st.face * Math.PI) / 180;
+    for (let u = -0.5; u <= 0.5; u += 0.05) {
+      if (nearLine([st.x - u * st.len * Math.sin(a), st.y + u * st.len * Math.cos(a)], wallLine) < Math.max(80, st.depth)) return true;
+    }
+    return false;
   };
   const hold = ch.holds?.[0]?.t;
   const enemyBreak = (p: Piece) => {

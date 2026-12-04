@@ -44,6 +44,7 @@ const importWarPlayback = () => import('./components/WarPlayback');
 const importBattleReplay = () => import('./components/replay/BattleReplay');
 const WarPlayback = lazy(importWarPlayback);
 const BattleReplay = lazy(importBattleReplay);
+const SceneStage = lazy(() => import('./components/replay/scene/SceneStage'));
 
 // prefetchOverlayChunks warms the dossier and the heavy overlay chunks during
 // idle time so the first pick and the first "Watch replay" do not wait on a
@@ -266,9 +267,11 @@ export default function App() {
   // timer can drive forward motion without the user feeling stuck on the
   // verdict card.
   const [replayCinematic, setReplayCinematic] = useState(false);
-  // Gettysburg's replay opens its chapters on the 1863 ground, which live as standalone pages until
-  // the replay itself draws them. Inside a war walk the walk keeps its own replay.
-  const opensNewGettysburg = replayBattle?.id === 'gettysburg-1863' && !replayCinematic;
+  // With ?scene=1 a replay opened from a dossier plays the battle's curated scene. Without it,
+  // Gettysburg's replay opens its chapters on the 1863 ground, which live as standalone pages
+  // until the scene stage ships. Inside a war walk the walk keeps its own replay.
+  const opensScene = !!replayBattle && !replayCinematic && new URLSearchParams(window.location.search).get('scene') === '1';
+  const opensNewGettysburg = replayBattle?.id === 'gettysburg-1863' && !replayCinematic && !opensScene;
   useEffect(() => {
     if (opensNewGettysburg) window.location.replace('/gettysburg/home.html');
   }, [opensNewGettysburg]);
@@ -1411,7 +1414,13 @@ export default function App() {
         </Suspense>
       )}
 
-      {replayBattle && !opensNewGettysburg && (
+      {replayBattle && opensScene && (
+        <Suspense fallback={<ChunkFallback label="Preparing the scene" />}>
+          <SceneStage battleId={replayBattle.id} onClose={handleCloseReplay} />
+        </Suspense>
+      )}
+
+      {replayBattle && !opensNewGettysburg && !opensScene && (
         <Suspense fallback={<ChunkFallback label="Preparing the replay" />}>
           <BattleReplay
             battle={replayBattle}

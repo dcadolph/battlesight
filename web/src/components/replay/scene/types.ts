@@ -66,7 +66,7 @@ export interface Cited {
 }
 
 export type PieceKind = 'foot' | 'horse' | 'guns' | 'staff';
-export type Ease = 'inout' | 'march' | 'stop';
+export type Ease = 'inout' | 'march' | 'stop' | 'wheel' | 'linear';
 export type StateKind = 'fight' | 'waver' | 'broken' | 'surrendered';
 
 /** A body of troops with timed keys. */
@@ -79,9 +79,20 @@ export interface Piece {
   keys: Key[];
   /** Opacity keys as [time, opacity], linear between. */
   alpha?: [number, number][];
-  states?: { kind: StateKind; from: number; to: number }[];
+  states?: PieceState[];
   /** Windows as [from, to] when the name shows. */
   named?: [number, number][];
+}
+
+/** A window in which a piece fights, wavers, breaks, or surrenders. */
+export interface PieceState {
+  kind: StateKind;
+  from: number;
+  to: number;
+  /** Milliseconds the state takes to come in after from and to go out after to. */
+  ramp?: number;
+  /** Degrees a wavering line rocks to either side. */
+  sway?: number;
 }
 
 /** A piece's place at one time. */
@@ -93,6 +104,8 @@ export interface Key extends Cited {
   len: number;
   depth: number;
   via?: LatLon;
+  /** The point a wheel turns about. Only a key with ease wheel has one. */
+  pivot?: LatLon;
   /** How the piece arrives at this key. Defaults to inout. */
   ease?: Ease;
 }
@@ -128,6 +141,8 @@ export interface Mark extends Cited {
   id: string;
   kind: string;
   at: LatLon;
+  /** The piece the mark rides above. Its label then follows the piece. */
+  piece?: string;
   t: number;
   label?: string;
   labelUntil?: number;

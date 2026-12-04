@@ -25,6 +25,8 @@ const (
 	scenePresentAlpha = 0.05
 	metersPerDegLat   = 110540.0
 	metersPerDegLon   = 111320.0
+	marchStartMs      = 800.0
+	marchStartShare   = 0.4
 )
 
 // sceneNamedPlace finds proper names of features in narration: one or more capitalized words
@@ -183,6 +185,9 @@ func checkPlaces(frame LatLon, catalog *LatLon, ch Chapter, add adder) {
 			at(p.ID, LatLon{k.Lat, k.Lon})
 			if k.Via != nil {
 				at(p.ID+" via", *k.Via)
+			}
+			if k.Pivot != nil {
+				at(p.ID+" pivot", *k.Pivot)
 			}
 		}
 	}
@@ -481,7 +486,8 @@ func checkPersons(ch Chapter, add adder) {
 	}
 }
 
-// checkLabels applies S11: labels stay at four words or fewer and piece ids are unique.
+// checkLabels applies S11: labels stay at four words or fewer, piece ids are unique, and a mark
+// that rides a piece names one that exists.
 func checkLabels(ch Chapter, add adder) {
 	long := func(where, label string) {
 		if n := len(strings.Fields(label)); n > sceneLabelWords {
@@ -498,6 +504,9 @@ func checkLabels(ch Chapter, add adder) {
 	}
 	for _, m := range ch.Marks {
 		long(m.ID, m.Label)
+		if m.Piece != "" && !ids[m.Piece] {
+			add("S11", ch.ID+"/"+m.ID, "mark rides piece %q, which does not exist", m.Piece)
+		}
 	}
 	for _, f := range ch.Fixtures {
 		long(f.ID, f.Label)
@@ -575,17 +584,41 @@ func keyAt(p Piece, t int) Key {
 	i := sort.Search(len(ks), func(i int) bool { return ks[i].T >= t })
 	a, b := ks[i-1], ks[i]
 	u := float64(t-a.T) / float64(b.T-a.T)
-	if b.Ease == "" || b.Ease == "inout" {
-		u = u * u * (3 - 2*u)
+	switch b.Ease {
+	case "", "inout", "wheel":
+		u = easeInOut(u)
+	case "march":
+		u = math.Min(1, u*(marchStartShare+(1-marchStartShare)*math.Min(1, float64(t-a.T)/marchStartMs)))
 	}
 	lat, lon := lerp(a.Lat, b.Lat, u), lerp(a.Lon, b.Lon, u)
+	if b.Ease == "wheel" && b.Pivot != nil {
+		lat, lon = wheelAt(a, b, u)
+	}
 	if b.Via != nil {
 		lat = (1-u)*(1-u)*a.Lat + 2*(1-u)*u*b.Via[0] + u*u*b.Lat
 		lon = (1-u)*(1-u)*a.Lon + 2*(1-u)*u*b.Via[1] + u*u*b.Lon
 	}
-	turn := math.Mod(b.Face-a.Face+540, 360) - 180
-	return Key{T: t, Lat: lat, Lon: lon, Face: a.Face + turn*u, Len: lerp(a.Len, b.Len, u),
+	return Key{T: t, Lat: lat, Lon: lon, Face: lerp(a.Face, b.Face, u), Len: lerp(a.Len, b.Len, u),
 		Depth: lerp(a.Depth, b.Depth, u)}
+}
+
+// wheelAt swings a piece about the arriving key's pivot by the share u of its turn, holding its
+// distance from the pivot in the frame of the first key.
+func wheelAt(a, b Key, u float64) (lat, lon float64) {
+	pv := *b.Pivot
+	k := metersPerDegLon * math.Cos(pv[0]*math.Pi/180)
+	x, y := (a.Lon-pv[1])*k, (a.Lat-pv[0])*metersPerDegLat
+	th := (b.Face - a.Face) * u * math.Pi / 180
+	rx, ry := x*math.Cos(th)-y*math.Sin(th), x*math.Sin(th)+y*math.Cos(th)
+	return pv[0] + ry/metersPerDegLat, pv[1] + rx/k
+}
+
+// easeInOut is the studies' quadratic ease in and out.
+func easeInOut(u float64) float64 {
+	if u < 0.5 {
+		return 2 * u * u
+	}
+	return 1 - 2*(1-u)*(1-u)
 }
 
 // lerp blends a toward b by u.

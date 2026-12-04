@@ -188,6 +188,19 @@
             "name": "A. General",
             "link": "https://example.org/a"
           }
+        },
+        {
+          "id": "m2",
+          "kind": "surrendered",
+          "at": [
+            39.8145,
+            -77.236
+          ],
+          "piece": "gray",
+          "t": 14000,
+          "label": "Gray Brigade surrenders",
+          "labelUntil": 17000,
+          "row": "r-gray"
         }
       ],
       "effects": [

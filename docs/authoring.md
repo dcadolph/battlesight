@@ -112,6 +112,33 @@ degrees, 0 east and 90 north. Lengths are meters. The Go types in
 `internal/battles/scene.go` and the web types in `web/src/components/replay/scene/types.ts`
 spell out every field.
 
+A piece moves between its keys by the ease named on the key it arrives at. `inout`, the
+default, is the studies' quadratic ease: `2u²` for the first half and `1 - 2(1 - u)²` for the
+second. Place, facing, length, and depth all take the same eased share, and facing is blended
+straight across from one number to the other, never the short way round, so a turn from 350 to
+10 sweeps through 180. Write 370 to turn the short way.
+
+| Ease     | How the piece arrives                                                                                     |
+|----------|-----------------------------------------------------------------------------------------------------------|
+| `inout`  | Eased in and out, as above.                                                                               |
+| `march`  | Steps off at 40 percent of its pace, reaches full pace 800 ms after the last key, then holds it to arrive. |
+| `stop`   | Holds its place, and its front squashes on contact and springs back over 520 ms.                          |
+| `wheel`  | Swings about the key's `pivot` by its change of facing, eased in and out, as a line wheels.               |
+| `linear` | At one steady pace from the last key.                                                                      |
+
+A key with a `via` curves through that point, and the piece faces along the curve. A `wheel`
+key's own place must be the last key's place turned about the pivot, so the swing lands on it.
+
+A state may `ramp`: it comes in over that many milliseconds after `from` and goes out over as
+many after `to`. A `waver` may `sway`: the line rocks that many degrees either side of its
+facing.
+
+A mark may name a `piece`. Its label then rides above that piece as it moves, and `at` is the
+piece's place at the mark's `t`.
+
+A salvo's `u` is where it lands along the struck piece's line, from 0 at the right end to 1 at
+the left, as the piece faces.
+
 ### Every placement cites a source
 
 A key, fixture, gun, mark, or intent carries a `row` (a row id from `rows.json`) or a

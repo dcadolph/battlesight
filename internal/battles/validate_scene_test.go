@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"errors"
 	"fmt"
+	"math"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -62,7 +63,9 @@ func testScene() Scene {
 				Text: "Cemetery Ridge"}},
 			Guns: []Gun{{ID: "g1", Side: "u", At: LatLon{39.8125, -77.238}, Face: 90, Row: "r-blue"}},
 			Marks: []Mark{{ID: "m1", Kind: "fell", At: LatLon{39.813, -77.2365}, T: 12000, Label: "General fell",
-				LabelUntil: 16000, Row: "r-mark", Person: &Person{Name: "A. General", Link: "https://example.org/a"}}},
+				LabelUntil: 16000, Row: "r-mark", Person: &Person{Name: "A. General", Link: "https://example.org/a"}}, {
+				ID: "m2", Kind: "surrendered", At: LatLon{39.8145, -77.236}, Piece: "gray", T: 14000,
+				Label: "Gray Brigade surrenders", LabelUntil: 17000, Row: "r-gray"}},
 			Effects: []Effect{
 				{Kind: "gunfire", Gun: "g1", From: 2000, Every: 1000, Count: 5},
 				{Kind: "salvo", Gun: "g1", Piece: "gray", T: 12000, U: 0.5},
@@ -194,6 +197,12 @@ func TestValidateScene(t *testing.T) { //nolint:funlen // Test function.
 			ch.Intents = nil
 			ch.Effects = ch.Effects[:1]
 		},
+	}, { // Test 22: S2 a wheel's pivot with two digits swapped.
+		WantRules: []string{"S2"}, Change: func(in *SceneCheck) {
+			in.Scene.Chapters[0].Pieces[0].Keys[1].Pivot = &LatLon{39.381, -77.236}
+		},
+	}, { // Test 23: S11 a mark riding a piece that does not exist.
+		WantRules: []string{"S11"}, Change: func(in *SceneCheck) { in.Scene.Chapters[0].Marks[1].Piece = "grey" },
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
@@ -474,5 +483,85 @@ func TestCheckScenes(t *testing.T) {
 				t.Errorf("%s %s: %s", dir, r.BattleID, p)
 			}
 		}
+	}
+}
+
+// TestKeyAt checks keys ease as the studies' pages do: quadratic in and out, with facing blended
+// straight across rather than the short way round.
+func TestKeyAt(t *testing.T) {
+	t.Parallel()
+	p := Piece{Keys: []Key{
+		{T: 0, Lat: 39.81, Lon: -77.24, Face: 350, Len: 100, Depth: 40},
+		{T: 1000, Lat: 39.82, Lon: -77.24, Face: 10, Len: 200, Depth: 40},
+	}}
+	tests := []struct {
+		T        int
+		WantLat  float64
+		WantFace float64
+		WantLen  float64
+	}{
+		{T: -5, WantLat: 39.81, WantFace: 350, WantLen: 100},         // Test 0: Before the first key.
+		{T: 250, WantLat: 39.81125, WantFace: 307.5, WantLen: 112.5}, // Test 1: A quarter in, eased to an eighth.
+		{T: 500, WantLat: 39.815, WantFace: 180, WantLen: 150},       // Test 2: Halfway, facing straight across.
+		{T: 750, WantLat: 39.81875, WantFace: 52.5, WantLen: 187.5},  // Test 3: Three quarters in.
+		{T: 2000, WantLat: 39.82, WantFace: 10, WantLen: 200},        // Test 4: After the last key.
+	}
+	for testNum, test := range tests {
+		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
+			t.Parallel()
+			got := keyAt(p, test.T)
+			if math.Abs(got.Lat-test.WantLat) > 1e-9 || math.Abs(got.Face-test.WantFace) > 1e-9 ||
+				math.Abs(got.Len-test.WantLen) > 1e-9 {
+				t.Errorf("keyAt(%d) = lat %v face %v len %v, want lat %v face %v len %v",
+					test.T, got.Lat, got.Face, got.Len, test.WantLat, test.WantFace, test.WantLen)
+			}
+		})
+	}
+}
+
+// TestKeyAtEases checks the march, wheel, and linear eases against the studies' own motion.
+func TestKeyAtEases(t *testing.T) {
+	t.Parallel()
+	pv := LatLon{39.81, -77.24}
+	k := metersPerDegLon * math.Cos(pv[0]*math.Pi/180)
+	tests := []struct {
+		Ease    string
+		Pivot   *LatLon
+		From    Key
+		To      Key
+		T       int
+		WantLat float64
+		WantLon float64
+	}{{ // Test 0: March creeps at 40 percent of its pace at the first step.
+		Ease: "march", From: Key{T: 0, Lat: 39.81, Lon: -77.24}, To: Key{T: 10000, Lat: 39.82, Lon: -77.24},
+		T: 100, WantLat: 39.81 + 0.01*0.01*(0.4+0.6*0.125), WantLon: -77.24,
+	}, { // Test 1: March holds full pace after 800 ms.
+		Ease: "march", From: Key{T: 0, Lat: 39.81, Lon: -77.24}, To: Key{T: 10000, Lat: 39.82, Lon: -77.24},
+		T: 5000, WantLat: 39.815, WantLon: -77.24,
+	}, { // Test 2: Linear holds one pace.
+		Ease: "linear", From: Key{T: 0, Lat: 39.81, Lon: -77.24}, To: Key{T: 1000, Lat: 39.82, Lon: -77.24},
+		T: 250, WantLat: 39.8125, WantLon: -77.24,
+	}, { // Test 3: A wheel halfway through a quarter turn sits on the circle at 45 degrees.
+		Ease: "wheel", Pivot: &pv,
+		From: Key{T: 0, Lat: pv[0] - 110/metersPerDegLat, Lon: pv[1], Face: 180},
+		To:   Key{T: 1000, Lat: pv[0], Lon: pv[1] - 110/k, Face: 90},
+		T:    500, WantLat: pv[0] - 110*math.Sqrt2/2/metersPerDegLat, WantLon: pv[1] - 110*math.Sqrt2/2/k,
+	}, { // Test 4: A wheel lands on its key.
+		Ease: "wheel", Pivot: &pv,
+		From: Key{T: 0, Lat: pv[0] - 110/metersPerDegLat, Lon: pv[1], Face: 180},
+		To:   Key{T: 1000, Lat: pv[0], Lon: pv[1] - 110/k, Face: 90},
+		T:    999, WantLat: pv[0], WantLon: pv[1] - 110/k,
+	}}
+	for testNum, test := range tests {
+		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
+			t.Parallel()
+			to := test.To
+			to.Ease, to.Pivot = test.Ease, test.Pivot
+			got := keyAt(Piece{Keys: []Key{test.From, to}}, test.T)
+			if dy, dx := (got.Lat-test.WantLat)*metersPerDegLat, (got.Lon-test.WantLon)*k; math.Hypot(dx, dy) > 0.05 {
+				t.Errorf("keyAt(%d) = %v, %v, want %v, %v (off by %.3f m)", test.T, got.Lat, got.Lon,
+					test.WantLat, test.WantLon, math.Hypot(dx, dy))
+			}
+		})
 	}
 }

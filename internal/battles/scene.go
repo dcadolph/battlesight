@@ -138,7 +138,9 @@ type Key struct {
 	Depth float64 `json:"depth"`
 	// Via is an optional point the path to this key curves through.
 	Via *LatLon `json:"via,omitempty"`
-	// Ease is how the piece arrives: inout, march, or stop.
+	// Pivot is the point a wheel turns about. Only a key with ease wheel has one.
+	Pivot *LatLon `json:"pivot,omitempty"`
+	// Ease is how the piece arrives: inout, march, stop, wheel, or linear.
 	Ease string `json:"ease,omitempty"`
 	// Row is the source row the key is read from.
 	Row string `json:"row,omitempty"`
@@ -154,6 +156,10 @@ type PieceState struct {
 	From int `json:"from"`
 	// To is when the state ends.
 	To int `json:"to"`
+	// Ramp is how many milliseconds the state takes to come in after From and to go out after To.
+	Ramp int `json:"ramp,omitempty"`
+	// Sway is how many degrees a wavering line rocks to either side.
+	Sway float64 `json:"sway,omitempty"`
 }
 
 // Fixture is a fixed work on the ground.
@@ -210,8 +216,10 @@ type Mark struct {
 	ID string `json:"id"`
 	// Kind is the mark kind, such as fell, captured, or surrendered.
 	Kind string `json:"kind"`
-	// At is the mark's place.
+	// At is the mark's place. For a mark that rides a piece, it is the piece's place at T.
 	At LatLon `json:"at"`
+	// Piece is the piece the mark rides above, if any. Its label then follows the piece.
+	Piece string `json:"piece,omitempty"`
 	// T is when the mark appears.
 	T int `json:"t"`
 	// Label is the mark's label.

@@ -24,5 +24,6 @@ COPY --from=backend /out/battlesight ./battlesight
 COPY --from=frontend /web/dist ./web/dist
 COPY --chown=nonroot:nonroot data/battlesight.db ./data/battlesight.db
 COPY data/battles.json data/phases.json data/wars.json ./data/
+COPY data/scenes ./data/scenes
 EXPOSE 8080
 ENTRYPOINT ["/app/battlesight"]

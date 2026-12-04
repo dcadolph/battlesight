@@ -1,0 +1,293 @@
+{
+  "battleId": "test-battle",
+  "version": 1,
+  "frame": [
+    39.81,
+    -77.24
+  ],
+  "ground": {
+    "low": 140,
+    "high": 185,
+    "exaggeration": 1.8,
+    "credit": "Ground: test."
+  },
+  "sides": {
+    "c": {
+      "name": "Confederate"
+    },
+    "u": {
+      "name": "Union"
+    }
+  },
+  "decisive": "c1",
+  "chapters": [
+    {
+      "id": "c1",
+      "day": "July 3",
+      "title": "Test",
+      "kicker": "Test kicker",
+      "endMs": 20000,
+      "sentences": [
+        {
+          "at": 1000,
+          "text": "The line moves up to Cemetery Ridge.",
+          "clip": "c1-n0.m4a"
+        },
+        {
+          "at": 10000,
+          "text": "The Blue Brigade fights.",
+          "clip": "c1-n1.m4a"
+        }
+      ],
+      "pieces": [
+        {
+          "id": "blue",
+          "name": "Blue Brigade",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.812,
+              "lon": -77.236,
+              "face": 90,
+              "len": 300,
+              "depth": 40,
+              "row": "r-blue"
+            },
+            {
+              "t": 8000,
+              "lat": 39.813,
+              "lon": -77.236,
+              "face": 90,
+              "len": 300,
+              "depth": 40,
+              "ease": "inout",
+              "row": "r-blue"
+            }
+          ],
+          "named": [
+            [
+              10000,
+              15000
+            ]
+          ]
+        },
+        {
+          "id": "gray",
+          "name": "Gray Brigade",
+          "side": "c",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.82,
+              "lon": -77.236,
+              "face": 270,
+              "len": 300,
+              "depth": 40,
+              "row": "r-gray"
+            },
+            {
+              "t": 9000,
+              "lat": 39.8145,
+              "lon": -77.236,
+              "face": 270,
+              "len": 300,
+              "depth": 40,
+              "row": "r-gray"
+            },
+            {
+              "t": 11000,
+              "lat": 39.8145,
+              "lon": -77.236,
+              "face": 270,
+              "len": 300,
+              "depth": 40,
+              "row": "r-gray"
+            }
+          ],
+          "alpha": [
+            [
+              0,
+              0
+            ],
+            [
+              800,
+              1
+            ]
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 10000,
+              "to": 15000
+            }
+          ]
+        }
+      ],
+      "fixtures": [
+        {
+          "id": "wall",
+          "kind": "wall",
+          "line": [
+            [
+              39.8135,
+              -77.238
+            ],
+            [
+              39.8135,
+              -77.234
+            ]
+          ],
+          "label": "Stone wall",
+          "ruling": "test ruling"
+        }
+      ],
+      "names": [
+        {
+          "kind": "ridge",
+          "a": [
+            39.805,
+            -77.236
+          ],
+          "b": [
+            39.818,
+            -77.236
+          ],
+          "text": "Cemetery Ridge"
+        }
+      ],
+      "guns": [
+        {
+          "id": "g1",
+          "side": "u",
+          "at": [
+            39.8125,
+            -77.238
+          ],
+          "face": 90,
+          "row": "r-blue"
+        }
+      ],
+      "marks": [
+        {
+          "id": "m1",
+          "kind": "fell",
+          "at": [
+            39.813,
+            -77.2365
+          ],
+          "t": 12000,
+          "label": "General fell",
+          "labelUntil": 16000,
+          "row": "r-mark",
+          "person": {
+            "name": "A. General",
+            "link": "https://example.org/a"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "kind": "gunfire",
+          "gun": "g1",
+          "from": 2000,
+          "every": 1000,
+          "count": 5
+        },
+        {
+          "kind": "salvo",
+          "gun": "g1",
+          "piece": "gray",
+          "t": 12000,
+          "u": 0.5
+        }
+      ],
+      "intents": [
+        {
+          "piece": "gray",
+          "to": [
+            39.813,
+            -77.236
+          ],
+          "from": 1000,
+          "until": 9000,
+          "row": "r-gray"
+        }
+      ],
+      "holds": [
+        {
+          "t": 12000,
+          "ms": 133
+        }
+      ],
+      "places": [
+        {
+          "at": [
+            39.83,
+            -77.231
+          ],
+          "text": "Gettysburg"
+        }
+      ],
+      "camera": {
+        "views": {
+          "wide": {
+            "top": {
+              "c": [
+                -77.236,
+                39.814
+              ],
+              "z": 14,
+              "p": 0,
+              "b": 0
+            },
+            "tilt": {
+              "c": [
+                -77.236,
+                39.814
+              ],
+              "z": 14.2,
+              "p": 45,
+              "b": -60
+            }
+          }
+        },
+        "beats": [
+          {
+            "view": "wide",
+            "t": 0
+          },
+          {
+            "view": "wide",
+            "from": 2000,
+            "to": 6000
+          }
+        ],
+        "tilt": [
+          {
+            "in": [
+              3000,
+              5000
+            ],
+            "out": [
+              15000,
+              18000
+            ]
+          }
+        ],
+        "drift": [
+          {
+            "from": 2000,
+            "to": 8000,
+            "dz": 0.05
+          }
+        ],
+        "narrow": 0.8
+      }
+    }
+  ]
+}

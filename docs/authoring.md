@@ -6,6 +6,7 @@ This is the path from "catalog stub" to "cinematic-grade content."
 ## Index
 
 - [Phase replays](#phase-replays)
+- [Curated scenes](#curated-scenes)
 - [War narratives](#war-narratives)
 - [Territory snapshots](#territory-snapshots)
 - [Faction colors](#faction-colors)
@@ -92,6 +93,74 @@ chapter card timestamp.
 | `flank`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Heavily curved arc. |
 | `retreat` / `withdrawal`&nbsp;&nbsp; | Dashed stroke, slower somber march. |
 | `rout`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Dashed broken stroke, fastest dimmer march. |
+
+## Curated scenes
+
+A curated scene is a battle drawn on its real ground, with every placement read from a
+source. It lives in its own folder, `data/scenes/<battle id>/`, as two files. `scene.json`
+holds the ground, the sides, and the chapters. `rows.json` is the battle's source table: one
+row per thing a source says about a piece and where. Clips, the audio manifest
+(`audio.json`), and period ground are fetched by the browser, so they live in
+`web/public/scenes/<battle id>/`.
+
+The server serves a scene at `GET /api/battles/{id}/scene` and answers 404 for a battle
+without one. It reloads the folder within a second of a save, as it does `phases.json`. A
+scene file with a misspelled field is refused, and the last good scene stays served.
+
+Times are milliseconds from the start of a chapter. Places are `[lat, lon]`. Facing is
+degrees, 0 east and 90 north. Lengths are meters. The Go types in
+`internal/battles/scene.go` and the web types in `web/src/components/replay/scene/types.ts`
+spell out every field.
+
+### Every placement cites a source
+
+A key, fixture, gun, mark, or intent carries a `row` (a row id from `rows.json`) or a
+`ruling` (the owner ruling that set it, e.g. "reading 2, 12-02 23:43"). A grade 3 row is a
+gap, and nothing may be drawn from it.
+
+A row gives the source's title, the part and page it was read from, its address, the words
+read, and a grade: 1, 2, R, C, or 3. A grade 3 row records what was searched and why nothing
+was found, so it may have no address, but it must say why in its note.
+
+### The checker
+
+`go run ./cmd/quality -scenes` checks every scene and its rows and prints one line per
+problem. `go test ./...` runs the same checks over every scene folder, so a bad scene fails
+the build.
+
+| Rule | It fails when                                                                                    |
+|------|--------------------------------------------------------------------------------------------------|
+| S1   | A piece's keys do not rise in time, or a time is outside 0 to `endMs`                            |
+| S2   | A place is over 15 km from the scene's frame, or over 6 degrees from the catalog point           |
+| S3   | A placement has no `row` and no `ruling`, its row does not resolve, or its row is grade 3        |
+| S4   | A piece covers over 300 m in one scene second                                                    |
+| S5   | Two enemy pieces overlap by over a fifth of the smaller one for over a second outside a fight    |
+| S6   | A clip ends later than 400 ms before the next sentence, or its text hash does not match          |
+| S7   | Nothing starts in a sentence's window                                                            |
+| S8   | The narration names a feature that is not drawn in the chapter                                   |
+| S9   | A beat names a missing view, beats overlap, pitch passes 60, or a tilt window leaves the chapter |
+| S10  | A mark about a person has no link or no row                                                      |
+| S11  | A label is over four words, or two pieces or chapters share an id                                |
+| R1   | A row has no source title, no place in the source, or (unless grade 3) no address                |
+| R2   | A row quotes nothing, or says it was placed from memory                                          |
+| R3   | A row's grade is not 1, 2, R, C, or 3                                                            |
+| R4   | A grade 3 row has no note saying why                                                             |
+
+A rule is loosened, or a key moved, only after the fault is seen on the page, never to make
+the checker pass.
+
+### When a clip grows
+
+Re-rendering a sentence can make its clip longer than its slot. Move every later time in the
+chapter at once rather than retyping them:
+
+```bash
+go run ./cmd/quality -scenes -shift picketts-charge:3=+600
+```
+
+This moves every time at or after sentence 3's start by 600 ms, and the chapter's end with
+them, then checks the scene again. A negative amount moves them earlier. Look at the chapter
+again afterward.
 
 ## War narratives
 

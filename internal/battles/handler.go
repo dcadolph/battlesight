@@ -20,6 +20,8 @@ type Handler struct {
 	replays *Replays
 	// wars is the in-memory curated war narrative registry. Optional.
 	wars *Wars
+	// scenes is the in-memory curated scene registry. Never nil.
+	scenes *Scenes
 	// cache holds the encoded stats and lean list responses.
 	cache responseCache
 	// orders holds built war orders for the order route and each battle's next pointer.
@@ -43,7 +45,17 @@ func NewHandler(store *Store, replays *Replays, wars *Wars) *Handler {
 	if wars == nil {
 		wars = NewWars()
 	}
-	return &Handler{store: store, replays: replays, wars: wars}
+	return &Handler{store: store, replays: replays, wars: wars, scenes: NewScenes()}
+}
+
+// WithScenes serves the given scene registry and returns the handler. A nil registry is
+// treated as empty.
+func (h *Handler) WithScenes(scenes *Scenes) *Handler {
+	if scenes == nil {
+		scenes = NewScenes()
+	}
+	h.scenes = scenes
+	return h
 }
 
 // RegisterRoutes mounts battle endpoints on the given mux.
@@ -53,6 +65,7 @@ func (h *Handler) RegisterRoutes(mux *http.ServeMux) {
 	mux.HandleFunc("GET /api/battles/featured", h.featured)
 	mux.HandleFunc("GET /api/battles/replays", h.replayList)
 	mux.HandleFunc("GET /api/battles/{id}/replay", h.getReplay)
+	mux.HandleFunc("GET /api/battles/{id}/scene", h.getScene)
 	mux.HandleFunc("GET /api/battles/{id}", h.getBattle)
 	mux.HandleFunc("GET /api/battles", h.listBattles)
 	mux.HandleFunc("GET /api/wars/summary", h.warSummary)
@@ -291,6 +304,16 @@ func (h *Handler) getReplay(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	writeJSON(w, http.StatusOK, rep)
+}
+
+// getScene returns a battle's curated scene, or 404 when it has none.
+func (h *Handler) getScene(w http.ResponseWriter, r *http.Request) {
+	sc, ok := h.scenes.Get(r.PathValue("id"))
+	if !ok {
+		writeError(w, http.StatusNotFound, "no scene for this battle")
+		return
+	}
+	writeJSON(w, http.StatusOK, sc)
 }
 
 // flagNames returns the catalog's flag names, read from the store on first

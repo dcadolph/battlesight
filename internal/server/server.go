@@ -31,6 +31,8 @@ type Config struct {
 	// (Outcome, Aftermath, KeyTerms). Wars without an entry still get
 	// computed stats; this file only adds curated prose on top.
 	WarsPath string
+	// ScenesPath is the folder of curated scenes, one folder per battle. Empty skips scenes.
+	ScenesPath string
 	// StaticDir is an optional path to the built frontend (web/dist). When it
 	// points at an existing directory, the server serves those assets on all
 	// non-API routes with an index.html fallback for client-side routing. Left
@@ -118,6 +120,17 @@ func Run(cfg Config) error {
 		go replays.Watch(context.Background(), cfg.PhasesPath, time.Second)
 	}
 
+	scenes := battles.NewScenes()
+	if cfg.ScenesPath != "" {
+		n, err := scenes.Load(cfg.ScenesPath)
+		if err != nil {
+			log.Printf("warning: failed to load scenes from %s: %v", cfg.ScenesPath, err)
+		} else if n > 0 {
+			log.Printf("loaded %d scenes from %s", n, cfg.ScenesPath)
+		}
+		go scenes.Watch(context.Background(), cfg.ScenesPath, time.Second)
+	}
+
 	store := battles.NewStore(database)
 
 	stats, err := store.Stats(context.Background(), wars)
@@ -129,7 +142,7 @@ func Run(cfg Config) error {
 
 	mux := http.NewServeMux()
 
-	bh := battles.NewHandler(store, replays, wars)
+	bh := battles.NewHandler(store, replays, wars).WithScenes(scenes)
 	bh.RegisterRoutes(mux)
 
 	mux.HandleFunc("GET /api/health", func(w http.ResponseWriter, r *http.Request) {

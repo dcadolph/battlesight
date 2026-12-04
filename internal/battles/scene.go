@@ -1,0 +1,440 @@
+package battles
+
+import (
+	"encoding/json"
+	"fmt"
+	"strconv"
+)
+
+// Scene is one battle's curated scene: the ground it is drawn on, its sides, and its chapters.
+// Times are milliseconds from the start of a chapter, places are latitude and longitude, facing
+// is degrees with 0 east and 90 north, and lengths are meters.
+type Scene struct {
+	// BattleID is the catalog id of the battle the scene belongs to.
+	BattleID string `json:"battleId"`
+	// Version is the scene file format version.
+	Version int `json:"version"`
+	// Frame is the origin of the local meter frame the engine draws in.
+	Frame LatLon `json:"frame"`
+	// Ground describes the terrain and the period layers under the scene.
+	Ground SceneGround `json:"ground"`
+	// Sides maps a side key such as "u" or "c" to its display data.
+	Sides map[string]SceneSide `json:"sides"`
+	// Decisive is the id of the chapter a war walk plays.
+	Decisive string `json:"decisive,omitempty"`
+	// Chapters holds the scene's chapters in viewing order.
+	Chapters []Chapter `json:"chapters"`
+}
+
+// LatLon is a point as latitude then longitude.
+type LatLon [2]float64
+
+// LonLat is a point as longitude then latitude, the order the map camera uses.
+type LonLat [2]float64
+
+// SceneGround describes the terrain a scene is drawn on.
+type SceneGround struct {
+	// Low is the bottom of the field's own height range in meters.
+	Low float64 `json:"low"`
+	// High is the top of the field's own height range in meters.
+	High float64 `json:"high"`
+	// Exaggeration is the terrain's vertical exaggeration.
+	Exaggeration float64 `json:"exaggeration"`
+	// Period names the GeoJSON bundle of period layers in the battle's public folder.
+	Period string `json:"period,omitempty"`
+	// Modern reports that the scene shows modern terrain and water only.
+	Modern bool `json:"modern,omitempty"`
+	// Credit is the ground and placement credit line shown on the stage.
+	Credit string `json:"credit"`
+}
+
+// SceneSide is one side's display data.
+type SceneSide struct {
+	// Name is the side's display name.
+	Name string `json:"name"`
+}
+
+// Chapter is one playable chapter of a scene.
+type Chapter struct {
+	// ID is the chapter id, unique within the scene.
+	ID string `json:"id"`
+	// Day is the day the chapter happens, as shown on the opening card.
+	Day string `json:"day"`
+	// Title is the chapter title.
+	Title string `json:"title"`
+	// Kicker is the line under the title on the opening card.
+	Kicker string `json:"kicker"`
+	// EndMs is the chapter length in milliseconds.
+	EndMs int `json:"endMs"`
+	// Sentences holds the narration in order.
+	Sentences []Sentence `json:"sentences"`
+	// Pieces holds the bodies that move through the chapter.
+	Pieces []Piece `json:"pieces"`
+	// Fixtures holds fixed works on the ground, such as a cut, a wall, or a copse.
+	Fixtures []Fixture `json:"fixtures,omitempty"`
+	// Names holds names laid along the ground, such as ridges, roads, and runs.
+	Names []GroundName `json:"names,omitempty"`
+	// Guns holds the batteries.
+	Guns []Gun `json:"guns,omitempty"`
+	// Marks holds events at a point, such as where a general fell.
+	Marks []Mark `json:"marks,omitempty"`
+	// Effects holds smoke and fire.
+	Effects []Effect `json:"effects,omitempty"`
+	// Intents holds the dashed lines that show where a piece means to go.
+	Intents []Intent `json:"intents,omitempty"`
+	// Holds holds freezes of scene time.
+	Holds []Hold `json:"holds,omitempty"`
+	// Places holds the wider field's place names.
+	Places []Place `json:"places,omitempty"`
+	// Camera holds the chapter's camera views, beats, and tilt windows.
+	Camera Camera `json:"camera"`
+}
+
+// Sentence is one line of narration and its clip.
+type Sentence struct {
+	// At is when the sentence starts.
+	At int `json:"at"`
+	// Text is the sentence as shown in the caption and spoken.
+	Text string `json:"text"`
+	// Clip is the narration clip's file name in the battle's public folder.
+	Clip string `json:"clip,omitempty"`
+}
+
+// Piece is a body of troops with timed keys.
+type Piece struct {
+	// ID is the piece id, unique within the chapter.
+	ID string `json:"id"`
+	// Name is the label shown on the piece.
+	Name string `json:"name"`
+	// Side is the side key.
+	Side string `json:"side"`
+	// Kind is foot, horse, guns, or staff.
+	Kind string `json:"kind"`
+	// Sized is class when no row gives a frontage, or row when one does.
+	Sized string `json:"sized"`
+	// Keys holds the piece's places over time, in rising time.
+	Keys []Key `json:"keys"`
+	// Alpha holds opacity keys as time and opacity, linear between.
+	Alpha [][2]float64 `json:"alpha,omitempty"`
+	// States holds fight, waver, broken, and surrendered windows.
+	States []PieceState `json:"states,omitempty"`
+	// Named holds the windows when the piece's name shows.
+	Named [][2]int `json:"named,omitempty"`
+}
+
+// Key is a piece's place at one time.
+type Key struct {
+	// T is the key's time.
+	T int `json:"t"`
+	// Lat is the latitude of the piece's center.
+	Lat float64 `json:"lat"`
+	// Lon is the longitude of the piece's center.
+	Lon float64 `json:"lon"`
+	// Face is the direction the front faces.
+	Face float64 `json:"face"`
+	// Len is the frontage in meters.
+	Len float64 `json:"len"`
+	// Depth is the depth in meters.
+	Depth float64 `json:"depth"`
+	// Via is an optional point the path to this key curves through.
+	Via *LatLon `json:"via,omitempty"`
+	// Ease is how the piece arrives: inout, march, or stop.
+	Ease string `json:"ease,omitempty"`
+	// Row is the source row the key is read from.
+	Row string `json:"row,omitempty"`
+	// Ruling is the owner ruling that set the key when no row does.
+	Ruling string `json:"ruling,omitempty"`
+}
+
+// PieceState is a window in which a piece fights, wavers, breaks, or surrenders.
+type PieceState struct {
+	// Kind is fight, waver, broken, or surrendered.
+	Kind string `json:"kind"`
+	// From is when the state starts.
+	From int `json:"from"`
+	// To is when the state ends.
+	To int `json:"to"`
+}
+
+// Fixture is a fixed work on the ground.
+type Fixture struct {
+	// ID is the fixture id, unique within the chapter.
+	ID string `json:"id"`
+	// Kind is the fixture kind, such as trench, wall, copse, or house.
+	Kind string `json:"kind"`
+	// Line holds the fixture's points when it is a line or an area.
+	Line []LatLon `json:"line,omitempty"`
+	// At is the fixture's point when it is a single place.
+	At *LatLon `json:"at,omitempty"`
+	// Label is the fixture's name on the ground.
+	Label string `json:"label,omitempty"`
+	// Row is the source row the fixture is read from.
+	Row string `json:"row,omitempty"`
+	// Ruling is the owner ruling that set the fixture when no row does.
+	Ruling string `json:"ruling,omitempty"`
+}
+
+// GroundName is a name laid along the ground between two points.
+type GroundName struct {
+	// Kind is ridge, road, run, or another feature kind.
+	Kind string `json:"kind"`
+	// A is the start of the line the name is laid along.
+	A LatLon `json:"a"`
+	// B is the end of the line the name is laid along.
+	B LatLon `json:"b"`
+	// At is where the name is drawn, when it is not the middle of A and B.
+	At *LatLon `json:"at,omitempty"`
+	// Text is the name.
+	Text string `json:"text"`
+}
+
+// Gun is a battery.
+type Gun struct {
+	// ID is the battery id, unique within the chapter.
+	ID string `json:"id"`
+	// Side is the side key.
+	Side string `json:"side"`
+	// At is the battery's place.
+	At LatLon `json:"at"`
+	// Face is the direction the guns face.
+	Face float64 `json:"face"`
+	// Row is the source row the battery is read from.
+	Row string `json:"row,omitempty"`
+	// Ruling is the owner ruling that set the battery when no row does.
+	Ruling string `json:"ruling,omitempty"`
+}
+
+// Mark is an event at a point.
+type Mark struct {
+	// ID is the mark id, unique within the chapter.
+	ID string `json:"id"`
+	// Kind is the mark kind, such as fell, captured, or surrendered.
+	Kind string `json:"kind"`
+	// At is the mark's place.
+	At LatLon `json:"at"`
+	// T is when the mark appears.
+	T int `json:"t"`
+	// Label is the mark's label.
+	Label string `json:"label,omitempty"`
+	// LabelUntil is when the label leaves.
+	LabelUntil int `json:"labelUntil,omitempty"`
+	// Row is the source row the mark is read from.
+	Row string `json:"row,omitempty"`
+	// Ruling is the owner ruling that set the mark when no row does.
+	Ruling string `json:"ruling,omitempty"`
+	// Person is the person the mark is about.
+	Person *Person `json:"person,omitempty"`
+}
+
+// Person is a named person a mark is about.
+type Person struct {
+	// Name is the person's name.
+	Name string `json:"name"`
+	// Link is the page about the person.
+	Link string `json:"link"`
+}
+
+// Effect is smoke or fire.
+type Effect struct {
+	// Kind is gunfire or salvo.
+	Kind string `json:"kind"`
+	// Gun is the id of the battery that fires.
+	Gun string `json:"gun,omitempty"`
+	// Piece is the id of the piece a salvo strikes.
+	Piece string `json:"piece,omitempty"`
+	// T is when a salvo lands.
+	T int `json:"t,omitempty"`
+	// U is where along the struck piece's line a salvo lands, from 0 to 1.
+	U float64 `json:"u,omitempty"`
+	// From is when gunfire starts.
+	From int `json:"from,omitempty"`
+	// Every is the gunfire interval.
+	Every int `json:"every,omitempty"`
+	// Count is how many times the gunfire repeats.
+	Count int `json:"count,omitempty"`
+}
+
+// Intent is a dashed line from a piece to where it means to go.
+type Intent struct {
+	// Piece is the id of the piece the intent belongs to.
+	Piece string `json:"piece"`
+	// To is where the piece means to go.
+	To LatLon `json:"to"`
+	// From is when the intent shows.
+	From int `json:"from"`
+	// Until is when the intent leaves.
+	Until int `json:"until"`
+	// Row is the source row the goal is read from.
+	Row string `json:"row,omitempty"`
+	// Ruling is the owner ruling that set the goal when no row does.
+	Ruling string `json:"ruling,omitempty"`
+}
+
+// Hold is a freeze of scene time at a moment.
+type Hold struct {
+	// T is the moment scene time freezes.
+	T int `json:"t"`
+	// Ms is how long it freezes.
+	Ms int `json:"ms"`
+}
+
+// Place is a place name on the wider field.
+type Place struct {
+	// At is the place's point.
+	At LatLon `json:"at"`
+	// Text is the place's name.
+	Text string `json:"text"`
+	// Size is the label's font size, when it is not the default.
+	Size float64 `json:"size,omitempty"`
+}
+
+// Camera holds a chapter's camera views, beats, and tilt windows.
+type Camera struct {
+	// Views maps a view name to its overhead and tilted rigs.
+	Views map[string]View `json:"views"`
+	// Beats holds the camera's moves in order.
+	Beats []Beat `json:"beats"`
+	// Tilt holds the windows when the Story camera blends to the tilted rig and back.
+	Tilt []TiltWindow `json:"tilt,omitempty"`
+	// Drift holds slow zoom drifts.
+	Drift []Drift `json:"drift,omitempty"`
+	// Narrow is how hard a narrow screen pulls the zoom out.
+	Narrow float64 `json:"narrow,omitempty"`
+}
+
+// View is one camera view with an overhead rig and a tilted rig.
+type View struct {
+	// Top is the overhead rig.
+	Top Rig `json:"top"`
+	// Tilt is the tilted rig.
+	Tilt Rig `json:"tilt"`
+}
+
+// Rig is a camera position.
+type Rig struct {
+	// C is the camera center as longitude then latitude.
+	C LonLat `json:"c"`
+	// Z is the zoom.
+	Z float64 `json:"z"`
+	// P is the pitch in degrees.
+	P float64 `json:"p"`
+	// B is the bearing in degrees.
+	B float64 `json:"b"`
+}
+
+// Beat is one camera move. A beat with T sets the view at that time. A beat with From and To
+// eases from the view the camera holds to the named view across that window.
+type Beat struct {
+	// View is the name of the view the beat moves to.
+	View string `json:"view"`
+	// T is when a set beat takes effect.
+	T *int `json:"t,omitempty"`
+	// From is when an eased beat starts.
+	From int `json:"from,omitempty"`
+	// To is when an eased beat ends.
+	To int `json:"to,omitempty"`
+}
+
+// TiltWindow is when the Story camera blends into the tilted rig and back out.
+type TiltWindow struct {
+	// In is the window in which the camera tilts down.
+	In [2]int `json:"in"`
+	// Out is the window in which the camera rises back overhead.
+	Out [2]int `json:"out"`
+}
+
+// Drift is a slow zoom drift.
+type Drift struct {
+	// From is when the drift starts.
+	From int `json:"from"`
+	// To is when the drift ends.
+	To int `json:"to"`
+	// DZ is the zoom change across the drift.
+	DZ float64 `json:"dz"`
+}
+
+// SourceRow is one row of a battle's source table: what a source says about a piece and where.
+type SourceRow struct {
+	// ID is the row id, unique within the battle.
+	ID string `json:"id"`
+	// Battle is the catalog id of the battle.
+	Battle string `json:"battle"`
+	// Chapter is the standard's chapter number the row was gathered for.
+	Chapter int `json:"chapter"`
+	// Piece is what the row is about.
+	Piece string `json:"piece"`
+	// Kind is the kind of source item, such as a tablet, a report, or a sheet.
+	Kind string `json:"kind"`
+	// Lat is the row's latitude, when the source gives a place.
+	Lat *float64 `json:"lat"`
+	// Lon is the row's longitude, when the source gives a place.
+	Lon *float64 `json:"lon"`
+	// LatLonDerivation says how the latitude and longitude were read.
+	LatLonDerivation string `json:"latlon_derivation"`
+	// Time is the time as the source gives it.
+	Time string `json:"time"`
+	// Source is where the row was read.
+	Source RowSource `json:"source"`
+	// Read is the words quoted or the sheet feature named.
+	Read string `json:"read"`
+	// Grade is 1, 2, R, C, or 3.
+	Grade Grade `json:"grade"`
+	// Note is the reader's note. A grade 3 row says here why it is a gap.
+	Note string `json:"note"`
+	// ClaimGroup joins rows that give competing readings of one claim.
+	ClaimGroup string `json:"claim_group,omitempty"`
+	// Rights is the rights line of a sheet that will sit under the tracing tool.
+	Rights string `json:"rights,omitempty"`
+	// Points holds the separate places a row gives, when it gives more than one.
+	Points []RowPoint `json:"points,omitempty"`
+}
+
+// RowPoint is one named place inside a source row.
+type RowPoint struct {
+	// Name is what stands at the place.
+	Name string `json:"name"`
+	// Lat is the place's latitude.
+	Lat float64 `json:"lat"`
+	// Lon is the place's longitude.
+	Lon float64 `json:"lon"`
+	// Source is the address the place was read at.
+	Source string `json:"source"`
+}
+
+// RowSource is where a source row was read.
+type RowSource struct {
+	// Title is the source's title.
+	Title string `json:"title"`
+	// Part is the part of the source the row was read from.
+	Part string `json:"part"`
+	// Page is the page, sheet, or "web page".
+	Page string `json:"page"`
+	// URL is the address the source opens at. A grade 3 gap that found no source has none.
+	URL string `json:"url"`
+}
+
+// Grade is a source row's grade. The files write 1, 2, and 3 as numbers and R and C as strings.
+type Grade string
+
+// UnmarshalJSON reads a grade written as a number or a string.
+func (g *Grade) UnmarshalJSON(b []byte) error {
+	var n json.Number
+	if err := json.Unmarshal(b, &n); err == nil {
+		*g = Grade(n.String())
+		return nil
+	}
+	var s string
+	if err := json.Unmarshal(b, &s); err != nil {
+		return fmt.Errorf("grade %s: %w", b, err)
+	}
+	*g = Grade(s)
+	return nil
+}
+
+// MarshalJSON writes a numeric grade as a number and any other grade as a string.
+func (g Grade) MarshalJSON() ([]byte, error) {
+	if n, err := strconv.Atoi(string(g)); err == nil {
+		return []byte(strconv.Itoa(n)), nil
+	}
+	return json.Marshal(string(g))
+}

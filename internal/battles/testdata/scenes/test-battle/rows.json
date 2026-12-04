@@ -1,0 +1,82 @@
+[
+  {
+    "id": "r-blue",
+    "battle": "test-battle",
+    "chapter": 1,
+    "piece": "r-blue",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "",
+    "time": "",
+    "source": {
+      "title": "Test source",
+      "part": "Report",
+      "page": "p. 1",
+      "url": "https://example.org/r"
+    },
+    "read": "the blue line",
+    "grade": 1,
+    "note": ""
+  },
+  {
+    "id": "r-gray",
+    "battle": "test-battle",
+    "chapter": 1,
+    "piece": "r-gray",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "",
+    "time": "",
+    "source": {
+      "title": "Test source",
+      "part": "Report",
+      "page": "p. 1",
+      "url": "https://example.org/r"
+    },
+    "read": "the gray line",
+    "grade": 2,
+    "note": ""
+  },
+  {
+    "id": "r-mark",
+    "battle": "test-battle",
+    "chapter": 1,
+    "piece": "r-mark",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "",
+    "time": "",
+    "source": {
+      "title": "Test source",
+      "part": "Report",
+      "page": "p. 1",
+      "url": "https://example.org/r"
+    },
+    "read": "fell here",
+    "grade": 1,
+    "note": ""
+  },
+  {
+    "id": "r-gap",
+    "battle": "test-battle",
+    "chapter": 1,
+    "piece": "r-gap",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "",
+    "time": "",
+    "source": {
+      "title": "No figure found",
+      "part": "Searched the report",
+      "page": "none",
+      "url": null
+    },
+    "read": "No source gives it.",
+    "grade": 3,
+    "note": "Gap."
+  }
+]

@@ -8,6 +8,10 @@
 // With -mismatch it instead opens the database read-only and prints one line
 // per correctness class (dates, wars, coordinates, duplicates, sides) with its
 // row count. -mismatch-ids prints the row ids of one class.
+//
+// With -scenes it checks every curated scene and its source rows and prints one line per
+// problem. -shift <chapter>:<sentence>=+ms moves every time at or after that sentence in the
+// chapter's scene file by the same amount and writes the file back.
 package main
 
 import (
@@ -36,7 +40,18 @@ func main() {
 	refsPath := flag.String("references", "data/references.json", "references file checked for orphan keys by -mismatch")
 	warsPath := flag.String("wars", "data/wars.json",
 		"war registry whose spans the war-outside-span class checks")
+	scenes := flag.Bool("scenes", false, "check every curated scene and its rows and exit")
+	scenesDir := flag.String("scenes-dir", "data/scenes", "folder of curated scenes, one folder per battle")
+	publicDir := flag.String("scenes-public", "web/public/scenes", "folder of scene clips and audio manifests")
+	shift := flag.String("shift", "", "with -scenes, move a chapter's times from a sentence: <chapter>:<sentence>=+ms")
 	flag.Parse()
+
+	if *scenes {
+		if err := runScenes(*dbPath, *scenesDir, *publicDir, *shift); err != nil {
+			log.Fatalf("scenes: %v", err)
+		}
+		return
+	}
 
 	if *mismatch || *mismatchIDs != "" {
 		err := runMismatch(*dbPath, *land, *enrichDir, *phasesPath, *refsPath, *warsPath, *mismatchIDs)
@@ -141,4 +156,84 @@ func runMismatch(dbPath, landPath, enrichDir, phasesPath, refsPath, warsPath, cl
 		fmt.Printf("%-26s %6d  %s\n", c.Key, len(c.IDs), c.Desc)
 	}
 	return nil
+}
+
+// runScenes applies a shift when one is given, then checks every scene. It fails when any scene
+// breaks a rule.
+func runScenes(dbPath, dir, publicDir, shift string) error {
+	if shift != "" {
+		sh, err := battles.ParseShift(shift)
+		if err != nil {
+			return err
+		}
+		id, err := sceneWithChapter(dir, sh.Chapter)
+		if err != nil {
+			return err
+		}
+		if err := battles.ShiftSceneFile(dir, id, sh); err != nil {
+			return err
+		}
+		fmt.Printf("shifted %s from sentence %d by %+d ms\n", sh.Chapter, sh.Sentence, sh.Ms)
+	}
+	reports, err := battles.CheckScenes(dir, publicDir, catalogPoints(dbPath))
+	if err != nil {
+		return err
+	}
+	bad := 0
+	for _, r := range reports {
+		fmt.Printf("%s: %d problems\n", r.BattleID, len(r.Problems))
+		for _, p := range r.Problems {
+			fmt.Printf("  %s\n", p)
+		}
+		bad += len(r.Problems)
+	}
+	if bad > 0 {
+		return fmt.Errorf("%d problems in %d scenes", bad, len(reports))
+	}
+	return nil
+}
+
+// sceneWithChapter returns the battle id of the one scene holding the chapter.
+func sceneWithChapter(dir, chapter string) (string, error) {
+	paths, err := filepath.Glob(filepath.Join(dir, "*", "scene.json"))
+	if err != nil {
+		return "", err
+	}
+	var found []string
+	for _, p := range paths {
+		sc, ok, err := battles.ReadScene(p)
+		if err != nil {
+			return "", err
+		}
+		if !ok {
+			continue
+		}
+		for _, ch := range sc.Chapters {
+			if ch.ID == chapter {
+				found = append(found, sc.BattleID)
+			}
+		}
+	}
+	if len(found) != 1 {
+		return "", fmt.Errorf("chapter %q is in %d scenes, want 1", chapter, len(found))
+	}
+	return found[0], nil
+}
+
+// catalogPoints returns a lookup of each battle's catalog point from the database. A database
+// that does not open is logged and the catalog distance check is skipped.
+func catalogPoints(dbPath string) battles.CatalogFunc {
+	database, err := db.OpenReadOnly(dbPath)
+	if err != nil {
+		log.Printf("catalog check skipped: %v", err)
+		return nil
+	}
+	store := battles.NewStore(database)
+	return func(id string) *battles.LatLon {
+		b, ok, err := store.ByID(context.Background(), id)
+		if err != nil || !ok || (b.Lat == 0 && b.Lng == 0) {
+			return nil
+		}
+		return &battles.LatLon{b.Lat, b.Lng}
+	}
 }

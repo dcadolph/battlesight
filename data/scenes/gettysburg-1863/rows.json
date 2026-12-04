@@ -3722,7 +3722,7 @@
       "page": "web page",
       "url": "https://gettysburg.stonesentinels.com/union-monuments/vermont/13th-vermont/"
     },
-    "read": "July 3. In the morning 100 men advanced 45 yards under the fire of sharpshooters and placed a line of rail. When the Confederate column crossed the Emmitsburg Road the regiment advanced to the rail breastworks and opened fire as the Confederates obliqued to their left. The regiment changed front forward on first company advanced 200 yards attacking the Confederate right flank",
+    "read": "July 3. In the morning 100 men advanced 45 yards under the fire of sharpshooters and placed a line of rail. When the Confederate column crossed the Emmitsburg Road the regiment advanced to the rail breastworks and opened fire as the Confederates obliqued to their left. The regiment changed front forward on first company advanced 200 yards attacking the Confederate right flank throwing it into confusion and capturing 243 prisoners. Officers and men engaged 480. Killed and mortally wounded 22, other wounded 80. (rear) When the Confederates began to yield to the flank attack and his order to cease firing was not heard he rushed in front of his line and by word and gesture made himself understood and thus saved the lives of many foes.",
     "grade": 1,
     "note": "OpenStreetMap also has two '13th VT Randall marker' nodes (7433438372 at 39.811515, -77.2366129 and 7433637318 at 39.8097288, -77.2367553) that may mark flank or position stones; their meaning was not read."
   },
@@ -5623,5 +5623,26 @@
     "grade": 2,
     "note": "Longstreet, OR part 2 p. 359: 'so that the center of the assaulting column would arrive at the salient of the enemy's position'. The two do not conflict on ground (the copse sits behind the salient) but name different targets. Hall (part 1 p. 437) calls the target 'the point A, occupied by the Second and Third Brigades of the Second Division'.",
     "claim_group": "aiming-point"
+  },
+  {
+    "id": "g-period-1863",
+    "battle": "gettysburg-1863",
+    "chapter": 0,
+    "piece": "1863 ground: woods, orchards, trees, fences, streams, streets, railroad, buildings",
+    "kind": "Ground",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "Map layers, not a point. NAD27 shifted to WGS84 (11 m north, 25 m east at Gettysburg).",
+    "time": "1863",
+    "source": {
+      "title": "National Park Service, Gettysburg National Military Park GIS, IRMA DataStore",
+      "part": "References 1032534 to 1032574: cover63, tree63, fenall63, stream63, stmpy63, street63, rail1863, damageln, damagept, bldghist, road1895",
+      "page": "data set",
+      "url": "https://irma.nps.gov/DataStore/Reference/Profile/1032539"
+    },
+    "read": "1863 landscape at Gettysburg. Source: National Park Service, Gettysburg National Military Park GIS, IRMA DataStore references 1032534 to 1032574 (federal data, no use constraints). NAD27 shifted to WGS84.",
+    "grade": 1,
+    "note": "Served as web/public/scenes/gettysburg-1863/period-1863.json, the same layers the two studies draw.",
+    "rights": "Federal government data. Access constraints \"None.\" No license field and no required credit line."
   }
 ]

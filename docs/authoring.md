@@ -148,7 +148,8 @@ moves them. Without `shards` a broken body frays and fades whole. A state may ci
 
 | Field                 | How it fades                                                                                       |
 |-----------------------|----------------------------------------------------------------------------------------------------|
-| `named`               | The name fades in and out inside each window.                                                      |
+| `named`               | Over 500 ms each way inside the window, or `[from, to, in, out]` sets both fades.                  |
+|                       | A window that runs to the chapter's end holds on the last frame.                                   |
 | `waver` with `ramp`   | The weight `min(1, (t - from) / ramp)` comes in after `from` and goes out over as long after `to`. |
 | `broken`, no `shards` | The body frays and fades out inside its last 2 s.                                                  |
 | `labels`              | A mark or fixture label fades in and out inside each window.                                       |

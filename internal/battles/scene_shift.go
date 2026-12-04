@@ -95,6 +95,9 @@ func ShiftScene(sc Scene, sh Shift) (Scene, error) {
 			mv(&p.States[k].To)
 		}
 		for k := range p.Named {
+			if len(p.Named[k]) < 2 {
+				continue
+			}
 			mv(&p.Named[k][0])
 			mv(&p.Named[k][1])
 		}

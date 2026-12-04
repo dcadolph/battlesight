@@ -46,7 +46,7 @@ func testScene() Scene {
 					{T: 0, Lat: 39.812, Lon: -77.236, Face: 90, Len: 300, Depth: 40, Row: "r-blue"},
 					{T: 8000, Lat: 39.813, Lon: -77.236, Face: 90, Len: 300, Depth: 40, Row: "r-blue", Ease: "inout"},
 				},
-				Named: [][2]int{{10000, 15000}},
+				Named: [][]int{{10000, 15000}, {15000, 18000, 600, 1000}},
 			}, {
 				ID: "gray", Name: "Gray Brigade", Side: "c", Kind: "foot", Sized: "class",
 				Keys: []Key{
@@ -249,6 +249,12 @@ func TestValidateScene(t *testing.T) { //nolint:funlen // Test function.
 		},
 	}, { // Test 35: S1 a label window that runs backward.
 		WantRules: []string{"S1"}, Change: func(in *SceneCheck) { in.Scene.Chapters[0].Marks[0].Labels[0] = [2]int{16000, 12000} },
+	}, { // Test 36: S1 a named window with one fade and not the other.
+		WantRules: []string{"S1"}, Change: func(in *SceneCheck) { in.Scene.Chapters[0].Pieces[0].Named[1] = []int{15000, 18000, 600} },
+	}, { // Test 37: S1 named window fades longer than the window.
+		WantRules: []string{"S1"}, Change: func(in *SceneCheck) { in.Scene.Chapters[0].Pieces[0].Named[1] = []int{15000, 16000, 600, 1000} },
+	}, { // Test 38: S1 a named window that runs backward.
+		WantRules: []string{"S1"}, Change: func(in *SceneCheck) { in.Scene.Chapters[0].Pieces[0].Named[0] = []int{15000, 10000} },
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {

@@ -154,8 +154,18 @@ func checkTimes(ch Chapter, add adder) {
 			}
 		}
 		for _, n := range p.Named {
+			if len(n) != 2 && len(n) != 4 {
+				add("S1", ch.ID+"/"+p.ID, "named window %v needs a start and an end, and both fades or neither", n)
+				continue
+			}
 			in(p.ID+" named", n[0])
 			in(p.ID+" named", n[1])
+			if n[1] < n[0] {
+				add("S1", ch.ID+"/"+p.ID, "named window %d to %d runs backward", n[0], n[1])
+			}
+			if len(n) == 4 && (n[2] <= 0 || n[3] <= 0 || n[2]+n[3] > n[1]-n[0]) {
+				add("S1", ch.ID+"/"+p.ID, "named window %d to %d does not fit fades of %d and %d ms", n[0], n[1], n[2], n[3])
+			}
 		}
 	}
 	for _, e := range ch.Effects {
@@ -421,7 +431,9 @@ func checkDeadSentences(ch Chapter, add adder) {
 			starts = append(starts, s.From)
 		}
 		for _, n := range p.Named {
-			starts = append(starts, n[0])
+			if len(n) > 0 {
+				starts = append(starts, n[0])
+			}
 		}
 	}
 	for _, e := range ch.Effects {

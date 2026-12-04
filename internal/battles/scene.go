@@ -128,8 +128,9 @@ type Piece struct {
 	Alpha [][2]float64 `json:"alpha,omitempty"`
 	// States holds fight, waver, broken, and surrendered windows.
 	States []PieceState `json:"states,omitempty"`
-	// Named holds the windows when the piece's name shows.
-	Named [][2]int `json:"named,omitempty"`
+	// Named holds the windows when the piece's name shows: [from, to], or [from, to, in, out]
+	// with its own fade lengths in ms. A window without them fades 500 ms each way.
+	Named [][]int `json:"named,omitempty"`
 	// Wake reports that the piece trails a wake from its first key to its body.
 	Wake bool `json:"wake,omitempty"`
 }

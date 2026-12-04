@@ -336,11 +336,12 @@ function frontPoint(st: PieceAt, u: number, out: number): Pt {
   return [st.x + f * ca - u * st.len * sa, st.y + f * sa + u * st.len * ca];
 }
 
-/** windowAlpha returns 0 to 1 for a label shown inside any of its windows, fading over ms. */
-function windowAlpha(windows: [number, number][] | undefined, t: number, ms: number): number {
+/** windowAlpha returns 0 to 1 for a label shown inside any of its windows, fading over ms unless a
+ * window gives its own fades. A window that runs to the chapter's end holds on the last frame. */
+function windowAlpha(windows: number[][] | undefined, t: number, ms: number, end: number): number {
   if (!windows) return 1;
   let a = 0;
-  for (const [from, to] of windows) a = Math.max(a, seg(t, from, from + ms) * (1 - seg(t, to - ms, to)));
+  for (const [from, to, fin = ms, fout = ms] of windows) a = Math.max(a, seg(t, from, from + fin) * (to >= end ? 1 : 1 - seg(t, to - fout, to)));
   return a;
 }
 
@@ -375,7 +376,7 @@ function drawGround(d: Drawer, L: LabelLayer, ch: Chapter, t: number, f: Frame):
   }
   const contact = ch.holds?.[0]?.t;
   for (const fx of ch.fixtures ?? []) {
-    const la = windowAlpha(fx.labels, t, 1);
+    const la = windowAlpha(fx.labels, t, 1, ch.endMs);
     const line = (fx.line ?? []).map((p) => toXY(f, p));
     if (fx.kind === 'house' && fx.at) {
       const [x, y] = d.PG(fx.at);
@@ -739,7 +740,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   for (const m of ch.marks ?? []) {
     const rider = m.piece ? ch.pieces.find((p) => p.id === m.piece) : undefined;
     const [mx, my] = d.PG(m.at);
-    const la = windowAlpha(m.labels, t, 300);
+    const la = windowAlpha(m.labels, t, 300, ch.endMs);
     if (rider) {
       const st = states.get(rider.id)!, [sx, sy] = d.P(st.x, st.y);
       if (st.alpha > 0.01 && (m.kind === 'fell' || m.kind === 'surrendered')) {
@@ -764,7 +765,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   // Unit names inside their windows, behind each body.
   for (const p of ch.pieces) {
     if (!p.name) continue;
-    const st = states.get(p.id)!, al = st.alpha * windowAlpha(p.named ?? [], t, 500);
+    const st = states.get(p.id)!, al = st.alpha * windowAlpha(p.named ?? [], t, 500, ch.endMs);
     if (al <= 0.02 || (p.side === 'c' && st.broken)) continue;
     const a = (st.face * Math.PI) / 180, back = st.depth / 2 + 46, [x, y] = d.P(st.x - Math.cos(a) * back, st.y - Math.sin(a) * back);
     L.add(d, p.name, x, y, { alpha: al }, 2);

@@ -83,8 +83,8 @@ export interface Piece {
   /** Opacity keys as [time, opacity], linear between. */
   alpha?: [number, number][];
   states?: PieceState[];
-  /** Windows as [from, to] when the name shows. */
-  named?: [number, number][];
+  /** Windows when the name shows: [from, to], or [from, to, in, out] with its own fades in ms. */
+  named?: ([number, number] | [number, number, number, number])[];
   /** The piece trails a wake from its first key to its body. */
   wake?: boolean;
 }

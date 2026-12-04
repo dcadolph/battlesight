@@ -69,6 +69,10 @@ export class LabelLayer {
   /** snap shows the final layout at once, for a jump or a still. */
   snap = false;
   ground = false;
+  /** layout is off only in the label sweep's control, which places every label as it lands. */
+  layout = true;
+  /** drawn holds last frame's upright labels shown at over half strength, for the label sweep. */
+  drawn: { text: string; box: Box }[] = [];
 
   /** add queues a label and draws it at once if it belongs to the ground. */
   add(d: Drawer, text: string, x: number, y: number, o: LabelOpts, rank: number): void {
@@ -89,7 +93,9 @@ export class LabelLayer {
     const hit = (b: Box) => placed.some((c) => Math.min(b[2], c[2]) - Math.max(b[0], c[0]) > 0 && Math.min(b[3], c[3]) - Math.max(b[1], c[1]) > 0);
     for (const q of items) {
       let dy = 0, dx = 0, ok = true;
-      if (q.o.rot !== undefined && (q.o.alpha ?? 1) > 0.02) {
+      if (!this.layout) {
+        ok = true;
+      } else if (q.o.rot !== undefined && (q.o.alpha ?? 1) > 0.02) {
         const r = d.labelBox(q.text, q.x, q.y, q.o), hw = (r[2] - r[0]) / 2, hh = (r[3] - r[1]) / 2;
         const cs = Math.cos(q.o.rot), sn = Math.sin(q.o.rot);
         const poly = [[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]].map(([u, v]) => [q.x + u * cs - v * sn, q.y + u * sn + v * cs] as Pt);
@@ -118,8 +124,10 @@ export class LabelLayer {
       this.seen.set(q.key, s);
       q.s = s;
     }
+    this.drawn = [];
     for (const q of items.sort((a, b) => a.i - b.i)) {
       if (!q.ground && q.s && q.s.v > 0.01) d.drawLabel(q.text, q.x + q.s.dx, q.y + q.s.dy, { ...q.o, alpha: (q.o.alpha ?? 1) * q.s.v });
+      if (q.s && q.o.rot === undefined && (q.o.alpha ?? 1) * q.s.v > 0.5) this.drawn.push({ text: q.text, box: d.labelBox(q.text, q.x + q.s.dx, q.y + q.s.dy, q.o) });
     }
   }
 }

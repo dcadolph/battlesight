@@ -27,8 +27,9 @@ interface Internals {
 export type Project = (lon: number, lat: number) => [number, number];
 
 /** makeProjector returns the map's fast projection and a stop function. The height cache clears
- * whenever a terrain tile arrives. */
-export function makeProjector(map: maplibregl.Map): { project: Project; stop: () => void } {
+ * whenever a terrain tile arrives. heightScale multiplies the heights read, and is 1 except in
+ * the ground-lock gate's control. */
+export function makeProjector(map: maplibregl.Map, heightScale = 1): { project: Project; stop: () => void } {
   const elev = new Map<number, number>();
   const onData = (e: maplibregl.MapSourceDataEvent) => {
     if (e.sourceId === TERRAIN_SOURCE && e.tile) elev.clear();
@@ -52,7 +53,7 @@ export function makeProjector(map: maplibregl.Map): { project: Project; stop: ()
     }
     const z = Math.min(m.terrain.tileManager.maxzoom, Math.max(0, Math.floor(tr.zoom)));
     const fi = lat / GRID, fj = lon / GRID, i = Math.floor(fi), j = Math.floor(fj), a = fi - i, b = fj - j;
-    const e = (node(i, j, z) * (1 - b) + node(i, j + 1, z) * b) * (1 - a) + (node(i + 1, j, z) * (1 - b) + node(i + 1, j + 1, z) * b) * a;
+    const e = heightScale * ((node(i, j, z) * (1 - b) + node(i, j + 1, z) * b) * (1 - a) + (node(i + 1, j, z) * (1 - b) + node(i + 1, j + 1, z) * b) * a);
     const p = tr.coordinatePoint(maplibregl.MercatorCoordinate.fromLngLat([lon, lat]), e, tr._pixelMatrix3D);
     return [p.x, p.y];
   };

@@ -3,7 +3,10 @@
 // Everything on screen is a pure function of scene time, so it scrubs. Ported from the
 // Gettysburg study pages. URL switches: ?ch= picks a chapter by id, ?t= starts at a time,
 // ?mode= story, top, or tilt, ?off= turns parts off (ov, terrain, period), ?autoplay=0 skips
-// the start button, ?fps=1 shows frame times at the end.
+// the start button, ?fps=1 shows frame times at the end. ?gate=1 hands the screen gate a handle
+// on window.__scene. Three ?off= values exist only as the gate's failing controls: exag reads the
+// overlay's heights unexaggerated, fastproj puts back the per-point projection, and layout turns
+// off the ranked label layout.
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import maplibregl from 'maplibre-gl';
@@ -16,9 +19,10 @@ import { drawFrame, newFrameState } from './draw';
 import type { FrameState, Hotspot } from './draw';
 import { camAt, tiltWeight } from './engine';
 import type { CamMode } from './engine';
-import { addPeriodLayers, applyTerrain, groundStyle, WARM_WASH } from './ground';
+import { addPeriodLayers, applyTerrain, groundStyle, TERRAIN_EXAGGERATION, WARM_WASH } from './ground';
 import type { PeriodBundle } from './ground';
 import { makeProjector } from './project';
+import type { Project } from './project';
 import { Narration } from './sound';
 import type { Chapter, ClipInfo, Scene } from './types';
 
@@ -106,6 +110,7 @@ export default function SceneStage({ battleId, onClose }: SceneStageProps) {
   const scrubEl = useRef<HTMLInputElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const narrRef = useRef<Narration | null>(null);
+  const projRef = useRef<Project | null>(null);
   const [loop0] = useState<Loop>(() => ({
     t: t0,
     playing: false,
@@ -196,7 +201,15 @@ export default function SceneStage({ battleId, onClose }: SceneStageProps) {
       pixelRatio: devicePixelRatio || 1,
     });
     mapRef.current = map;
-    const { project, stop } = makeProjector(map);
+    const fast = makeProjector(map, off.has('exag') ? 1 / TERRAIN_EXAGGERATION : 1);
+    const stop = fast.stop;
+    const project: Project = off.has('fastproj')
+      ? (lon, lat) => {
+          const p = map.project([lon, lat]);
+          return [p.x, p.y];
+        }
+      : fast.project;
+    projRef.current = project;
     const cv = cvEl.current, g = cv.getContext('2d')!;
     let W = 0, H = 0;
     const resize = () => {
@@ -226,6 +239,7 @@ export default function SceneStage({ battleId, onClose }: SceneStageProps) {
         g.clearRect(0, 0, W, H);
         return;
       }
+      L.fs.labels.layout = !off.has('layout');
       const d0 = performance.now();
       // Labels keep clear of the corner pills the app holds over every overlay, the back
       // button, and the chapter list.
@@ -371,6 +385,30 @@ export default function SceneStage({ battleId, onClose }: SceneStageProps) {
     else n.soundOn = !n.soundOn;
     setSoundOn(n.soundOn);
   };
+
+  // The screen gate's handle, only with ?gate=1.
+  const gate = useRef({ jump, pickMode, setPlaying });
+  useEffect(() => {
+    gate.current = { jump, pickMode, setPlaying };
+  });
+  useEffect(() => {
+    if (!q.get('gate')) return;
+    const w = window as unknown as { __scene?: unknown };
+    w.__scene = {
+      map: () => mapRef.current,
+      project: (lon: number, lat: number) => projRef.current?.(lon, lat),
+      jump: (t: number) => gate.current.jump(t),
+      mode: (m: CamMode) => gate.current.pickMode(m),
+      play: (v: boolean) => gate.current.setPlaying(v),
+      t: () => loop.current.t,
+      labels: () => loop.current.fs.labels.drawn,
+      draws: () => fps.current.draw,
+      ready: () => loop.current.ready,
+    };
+    return () => {
+      delete w.__scene;
+    };
+  }, [q]);
 
   const btn = 'h-10 min-w-[44px] shrink-0 whitespace-nowrap rounded-full border px-3.5 text-sm';
   const idle = `${btn} border-[#39404d] bg-[#161a22] text-[#efe4c8]`;

@@ -434,7 +434,8 @@ export default function SceneStage({ battleId, onClose }: SceneStageProps) {
         {/* Inline position: MapLibre's own sheet sets its container to relative, which beats a class. */}
         <div ref={mapEl} style={{ position: 'absolute', inset: 0, cursor: pointer ? 'pointer' : undefined }} />
         <div className="pointer-events-none absolute inset-0" style={{ background: WARM_WASH, mixBlendMode: 'soft-light' }} />
-        <canvas ref={cvEl} className="pointer-events-none absolute inset-0 h-full w-full" />
+        {/* The studies draw their text with the browser's own smoothing; the app's antialiased thins it. */}
+        <canvas ref={cvEl} className="pointer-events-none absolute inset-0 h-full w-full subpixel-antialiased" />
         {scene && (
           <div
             className="pointer-events-none absolute right-2.5 max-w-[60%] text-right text-[10px] text-[#efe4c8]/60 sm:max-w-[420px] sm:text-[11px]"

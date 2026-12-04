@@ -165,8 +165,9 @@ from the caption: `{ "text": "John Reynolds", "mark": "reynolds" }`. The text it
 changed, so its clip and hash hold.
 
 A salvo's `u` is where it lands along the struck piece's line, from 0 at the right end to 1 at
-the left, as the piece faces. Fray patterns seed on a piece's order in the chapter, so
-reordering pieces changes how they fray.
+the left, as the piece faces. The side whose pieces carry intents draws over the other side,
+and each side draws in the order its pieces are listed. Fray patterns seed on a piece's order in
+the chapter, so reordering pieces changes how they fray.
 
 ### Every placement cites a source
 

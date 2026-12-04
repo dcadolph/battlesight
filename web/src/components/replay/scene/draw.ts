@@ -41,6 +41,8 @@ interface LabelOpts {
   rot?: number;
   fill?: string;
   alpha?: number;
+  /** alts are further spots, as vertical shifts, tried with their own neighbor lines when the first spot's are taken. */
+  alts?: number[];
 }
 interface Queued {
   key: string;
@@ -105,7 +107,7 @@ export class LabelLayer {
         if (!q.o.serif) dx = raw[0] < 4 ? 4 - raw[0] : raw[2] > d.W - 4 ? d.W - 4 - raw[2] : 0;
         const b0: Box = [raw[0] + dx, raw[1], raw[2] + dx, raw[3]], edgeCut = !!q.o.serif && (raw[0] < 0 || raw[2] > d.W);
         ok = false;
-        for (const dd of [0, -lh, lh]) {
+        for (const dd of [0, ...(q.o.alts ?? [])].flatMap((a) => [a, a - lh, a + lh])) {
           const b: Box = [b0[0], b0[1] + dd, b0[2], b0[3] + dd];
           if (!edgeCut && !hit(b) && !(q.rank === 1 && bodies.some((p) => rectHitsPoly(b, p)))) {
             placed.push(b);
@@ -379,7 +381,9 @@ function drawGround(d: Drawer, L: LabelLayer, ch: Chapter, t: number, f: Frame):
       const [x, y] = d.PG(fx.at);
       g.save(); g.translate(x, y); g.fillStyle = '#efe4c8'; g.strokeStyle = '#1a1c12'; g.lineWidth = 1.2;
       g.beginPath(); g.moveTo(-7, 6); g.lineTo(-7, -1); g.lineTo(0, -7); g.lineTo(7, -1); g.lineTo(7, 6); g.closePath(); g.fill(); g.stroke(); g.restore();
-      if (fx.label && la > 0) L.add(d, fx.label, x, y + 18, { serif: true, caps: true, size: 10.5, alpha: la }, 1);
+      // A ground label never covers a house, its own included.
+      d.outlines.push([[x - 7, y - 7], [x + 7, y - 7], [x + 7, y + 6], [x - 7, y + 6]]);
+      if (fx.label && la > 0) L.add(d, fx.label, x, y + 18, { serif: true, caps: true, size: 10.5, alpha: la, alts: [-34] }, 1);
     } else if (fx.kind === 'trench' && line.length > 1) {
       g.save(); g.lineJoin = 'round'; g.lineCap = 'round';
       g.strokeStyle = '#120e08'; g.lineWidth = Math.max(6, 22 * d.ppm); d.poly(line, false); g.stroke();
@@ -627,8 +631,9 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
     }
   });
 
-  // The bodies.
-  for (const p of ch.pieces) {
+  // The bodies. The side that attacks (its pieces carry intents) draws over the side that holds.
+  const attacks = new Set((ch.intents ?? []).map((it) => ch.pieces.find((q) => q.id === it.piece)?.side));
+  for (const p of [...ch.pieces.filter((q) => !attacks.has(q.side)), ...ch.pieces.filter((q) => attacks.has(q.side))]) {
     const st = states.get(p.id)!, al = st.alpha, k = idx.get(p.id)!;
     if (al <= 0.01) continue;
     const fight = p.states?.find((s) => s.kind === 'fight' && t >= s.from && t < s.to);
@@ -643,7 +648,8 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
           if (q.side === p.side || q.keys.length < 2 || q.keys[0].len > 100) continue;
           const last = q.keys[q.keys.length - 1], lp = toXY(f, [last.lat, last.lon]);
           const a = (st.face * Math.PI) / 180, along = -(lp[0] - st.x) * Math.sin(a) + (lp[1] - st.y) * Math.cos(a);
-          if (Math.abs(along) > st.len / 2 || nearLine(lp, wallLine) > 120) continue;
+          // The dent spreads 45 m either way, so a line whose end lies near the break bends too.
+          if (Math.abs(along) > st.len / 2 + 135 || nearLine(lp, wallLine) > 120) continue;
           dent = 38 * io(seg(t, q.keys[0].t, last.t)) * (1 - (t >= eb ? spring(seg(t, eb, eb + 520)) : 0));
           dentAt = along / st.len;
         }

@@ -98,6 +98,16 @@ type Sentence struct {
 	Text string `json:"text"`
 	// Clip is the narration clip's file name in the battle's public folder.
 	Clip string `json:"clip,omitempty"`
+	// Refs links words of the text to marks, so a named person can be opened from the caption.
+	Refs []SentenceRef `json:"refs,omitempty"`
+}
+
+// SentenceRef links words of a sentence to a mark.
+type SentenceRef struct {
+	// Text is the words that link, found once in the sentence.
+	Text string `json:"text"`
+	// Mark is the id of the mark the words link to.
+	Mark string `json:"mark"`
 }
 
 // Piece is a body of troops with timed keys.
@@ -120,6 +130,8 @@ type Piece struct {
 	States []PieceState `json:"states,omitempty"`
 	// Named holds the windows when the piece's name shows.
 	Named [][2]int `json:"named,omitempty"`
+	// Wake reports that the piece trails a wake from its first key to its body.
+	Wake bool `json:"wake,omitempty"`
 }
 
 // Key is a piece's place at one time.
@@ -132,15 +144,16 @@ type Key struct {
 	Lon float64 `json:"lon"`
 	// Face is the direction the front faces.
 	Face float64 `json:"face"`
-	// Len is the frontage in meters.
+	// Len is the frontage in meters, before salvo losses.
 	Len float64 `json:"len"`
-	// Depth is the depth in meters.
+	// Depth is the depth in meters, before salvo losses.
 	Depth float64 `json:"depth"`
-	// Via is an optional point the path to this key curves through.
+	// Via is the control point of a curved path to this key. The path bends toward it and does
+	// not pass through it, and the piece faces along the curve.
 	Via *LatLon `json:"via,omitempty"`
-	// Pivot is the point a wheel turns about. Only a key with ease wheel has one.
+	// Pivot is the point the piece turns about on its way to this key, with any ease.
 	Pivot *LatLon `json:"pivot,omitempty"`
-	// Ease is how the piece arrives: inout, march, stop, wheel, or linear.
+	// Ease is how the piece arrives: inout, march, stop, or linear.
 	Ease string `json:"ease,omitempty"`
 	// Row is the source row the key is read from.
 	Row string `json:"row,omitempty"`
@@ -156,10 +169,18 @@ type PieceState struct {
 	From int `json:"from"`
 	// To is when the state ends.
 	To int `json:"to"`
-	// Ramp is how many milliseconds the state takes to come in after From and to go out after To.
+	// Ramp is how many milliseconds a waver takes to come in after From and to go out after To.
 	Ramp int `json:"ramp,omitempty"`
 	// Sway is how many degrees a wavering line rocks to either side.
 	Sway float64 `json:"sway,omitempty"`
+	// Stragglers reports that a wavering line sheds stragglers to the rear.
+	Stragglers bool `json:"stragglers,omitempty"`
+	// Shards is how many pieces a broken body splits into, or 0 when it frays and fades whole.
+	Shards int `json:"shards,omitempty"`
+	// Row is the source row the state is read from.
+	Row string `json:"row,omitempty"`
+	// Ruling is the owner ruling that set the state.
+	Ruling string `json:"ruling,omitempty"`
 }
 
 // Fixture is a fixed work on the ground.
@@ -174,6 +195,8 @@ type Fixture struct {
 	At *LatLon `json:"at,omitempty"`
 	// Label is the fixture's name on the ground.
 	Label string `json:"label,omitempty"`
+	// Labels holds the windows when the label shows. None means it always shows.
+	Labels [][2]int `json:"labels,omitempty"`
 	// Row is the source row the fixture is read from.
 	Row string `json:"row,omitempty"`
 	// Ruling is the owner ruling that set the fixture when no row does.
@@ -216,16 +239,16 @@ type Mark struct {
 	ID string `json:"id"`
 	// Kind is the mark kind, such as fell, captured, or surrendered.
 	Kind string `json:"kind"`
-	// At is the mark's place. For a mark that rides a piece, it is the piece's place at T.
+	// At is the cited place of the event, where the mark's symbol rests.
 	At LatLon `json:"at"`
-	// Piece is the piece the mark rides above, if any. Its label then follows the piece.
+	// Piece is the piece the mark's label rides above while it shows, if any.
 	Piece string `json:"piece,omitempty"`
-	// T is when the mark appears.
+	// T is when the event happens and the symbol appears.
 	T int `json:"t"`
 	// Label is the mark's label.
 	Label string `json:"label,omitempty"`
-	// LabelUntil is when the label leaves.
-	LabelUntil int `json:"labelUntil,omitempty"`
+	// Labels holds the windows when the label shows.
+	Labels [][2]int `json:"labels,omitempty"`
 	// Row is the source row the mark is read from.
 	Row string `json:"row,omitempty"`
 	// Ruling is the owner ruling that set the mark when no row does.

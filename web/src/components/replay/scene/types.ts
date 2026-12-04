@@ -57,16 +57,19 @@ export interface Sentence {
   at: number;
   text: string;
   clip?: string;
+  /** Words of the text that link to a mark, so a named person can be opened from the caption. */
+  refs?: { text: string; mark: string }[];
 }
 
-/** Where a placement comes from: a source row id or an owner ruling. One is present. */
+/** Where a placement comes from: a source row id or an owner ruling. One is present, except on a
+ * piece state, where both are optional. */
 export interface Cited {
   row?: string;
   ruling?: string;
 }
 
 export type PieceKind = 'foot' | 'horse' | 'guns' | 'staff';
-export type Ease = 'inout' | 'march' | 'stop' | 'wheel' | 'linear';
+export type Ease = 'inout' | 'march' | 'stop' | 'linear';
 export type StateKind = 'fight' | 'waver' | 'broken' | 'surrendered';
 
 /** A body of troops with timed keys. */
@@ -82,17 +85,24 @@ export interface Piece {
   states?: PieceState[];
   /** Windows as [from, to] when the name shows. */
   named?: [number, number][];
+  /** The piece trails a wake from its first key to its body. */
+  wake?: boolean;
 }
 
-/** A window in which a piece fights, wavers, breaks, or surrenders. */
-export interface PieceState {
+/** A window in which a piece fights, wavers, breaks, or surrenders. States overlap: fight adds,
+ * broken overrides waver (fray full, sway frozen), surrendered overrides all. */
+export interface PieceState extends Cited {
   kind: StateKind;
   from: number;
   to: number;
-  /** Milliseconds the state takes to come in after from and to go out after to. */
+  /** Waver only: milliseconds it takes to come in after from and to go out after to. */
   ramp?: number;
-  /** Degrees a wavering line rocks to either side. */
+  /** Waver only: degrees the line rocks to either side. */
   sway?: number;
+  /** Waver only: the line sheds stragglers to the rear. */
+  stragglers?: boolean;
+  /** Broken only: how many pieces the body splits into. Absent, it frays and fades whole. */
+  shards?: number;
 }
 
 /** A piece's place at one time. */
@@ -103,8 +113,10 @@ export interface Key extends Cited {
   face: number;
   len: number;
   depth: number;
+  /** The control point of a curved path to this key. The path bends toward it and does not pass
+   * through it, and the piece faces along the curve. */
   via?: LatLon;
-  /** The point a wheel turns about. Only a key with ease wheel has one. */
+  /** The point the piece turns about on its way to this key, with any ease. Never with via. */
   pivot?: LatLon;
   /** How the piece arrives at this key. Defaults to inout. */
   ease?: Ease;
@@ -117,6 +129,8 @@ export interface Fixture extends Cited {
   line?: LatLon[];
   at?: LatLon;
   label?: string;
+  /** Windows as [from, to] when the label shows. Absent, it always shows. */
+  labels?: [number, number][];
 }
 
 /** A name laid along the ground between two points. */
@@ -140,12 +154,15 @@ export interface Gun extends Cited {
 export interface Mark extends Cited {
   id: string;
   kind: string;
+  /** The cited place of the event, where the symbol rests. */
   at: LatLon;
-  /** The piece the mark rides above. Its label then follows the piece. */
+  /** The piece the label rides above while it shows. */
   piece?: string;
+  /** When the event happens and the symbol appears. */
   t: number;
   label?: string;
-  labelUntil?: number;
+  /** Windows as [from, to] when the label shows. */
+  labels?: [number, number][];
   person?: { name: string; link: string };
 }
 

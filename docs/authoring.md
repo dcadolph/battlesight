@@ -118,26 +118,55 @@ second. Place, facing, length, and depth all take the same eased share, and faci
 straight across from one number to the other, never the short way round, so a turn from 350 to
 10 sweeps through 180. Write 370 to turn the short way.
 
-| Ease     | How the piece arrives                                                                                     |
-|----------|-----------------------------------------------------------------------------------------------------------|
-| `inout`  | Eased in and out, as above.                                                                               |
-| `march`  | Steps off at 40 percent of its pace, reaches full pace 800 ms after the last key, then holds it to arrive. |
-| `stop`   | Holds its place, and its front squashes on contact and springs back over 520 ms.                          |
-| `wheel`  | Swings about the key's `pivot` by its change of facing, eased in and out, as a line wheels.               |
-| `linear` | At one steady pace from the last key.                                                                      |
+| Ease     | How the piece arrives                                                                                                                                 |
+|----------|-------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `inout`  | Eased in and out, as above.                                                                                                                           |
+| `march`  | Share `u(0.4 + 0.6 min(1, dt / 800))`, `dt` ms since the last key: it steps off slow and is at full pace from 800 ms. A march leg is at least 800 ms. |
+| `stop`   | Holds its place. Its front squashes by 16 percent of its depth in 100 ms, then springs back by 520 ms. A stop leg is at least 520 ms.                 |
+| `linear` | At one steady pace from the last key.                                                                                                                 |
 
-A key with a `via` curves through that point, and the piece faces along the curve. A `wheel`
-key's own place must be the last key's place turned about the pivot, so the swing lands on it.
+A key's path may bend. A `via` is the control point of a quadratic curve from the last key: the
+path bends toward it and does not pass through it, and the piece faces along the curve, not by
+the blend above. A `pivot` turns the piece about that point by its change of facing, with any
+ease, as a line wheels. A key has a via or a pivot, never both, and a pivot key's own place
+must lie within 1 m of where the turn puts it.
 
-A state may `ramp`: it comes in over that many milliseconds after `from` and goes out over as
-many after `to`. A `waver` may `sway`: the line rocks that many degrees either side of its
-facing.
+Key `len` and `depth` are before salvo losses. Each salvo that strikes a piece takes 4 percent
+of its frontage and 5 percent of its depth, an engine constant.
 
-A mark may name a `piece`. Its label then rides above that piece as it moves, and `at` is the
-piece's place at the mark's `t`.
+The meter frame is the studies' own: 111,132 m to a degree of latitude, and 111,320 m times the
+cosine of the frame's latitude to a degree of longitude.
+
+States may overlap, and they combine in one order: `fight` adds its fire to whatever else
+holds, `broken` overrides `waver` (the fray goes full and the sway freezes), and `surrendered`
+overrides all. Only a `waver` takes `ramp`, `sway`, and `stragglers`. Its `sway` rocks the line
+by `weight × sway × sin(3πt / 1000)` degrees, `t` in chapter time, a 667 ms period, and stops at
+a break. `stragglers` sheds men to the rear while it holds. Only a `broken` state takes
+`shards`: the body splits into that many pieces, drawn from the keyed rectangle, so moving a key
+moves them. Without `shards` a broken body frays and fades whole. A state may cite a `row` or a
+`ruling` for why it holds, as Stannard's fight through Pickett's retreat does.
+
+| Field                 | How it fades                                                                                       |
+|-----------------------|----------------------------------------------------------------------------------------------------|
+| `named`               | The name fades in and out inside each window.                                                      |
+| `waver` with `ramp`   | The weight `min(1, (t - from) / ramp)` comes in after `from` and goes out over as long after `to`. |
+| `broken`, no `shards` | The body frays and fades out inside its last 2 s.                                                  |
+| `labels`              | A mark or fixture label fades in and out inside each window.                                       |
+
+A piece with `wake` trails a wake from its first key to its body.
+
+A mark's `at` is the cited place of the event, where its symbol rests, and `t` is when the event
+happens. A mark may name a `piece`: its label then rides above that piece while it shows, and
+the symbol stays at `at`. `labels` holds the windows when a mark's or a fixture's label shows. A
+fixture label with no windows always shows.
+
+A sentence's `refs` link words of its text to a mark about a person, so the person's page opens
+from the caption: `{ "text": "John Reynolds", "mark": "reynolds" }`. The text itself is not
+changed, so its clip and hash hold.
 
 A salvo's `u` is where it lands along the struck piece's line, from 0 at the right end to 1 at
-the left, as the piece faces.
+the left, as the piece faces. Fray patterns seed on a piece's order in the chapter, so
+reordering pieces changes how they fray.
 
 ### Every placement cites a source
 
@@ -155,26 +184,29 @@ was found, so it may have no address, but it must say why in its note.
 problem. `go test ./...` runs the same checks over every scene folder, so a bad scene fails
 the build.
 
-| Rule | It fails when                                                                                    |
-|------|--------------------------------------------------------------------------------------------------|
-| S1   | A piece's keys do not rise in time, or a time is outside 0 to `endMs`                            |
-| S2   | A place is over 15 km from the scene's frame, or over 6 degrees from the catalog point           |
-| S3   | A placement has no `row` and no `ruling`, its row does not resolve, or its row is grade 3        |
-| S4   | A piece covers over 300 m in one scene second                                                    |
-| S5   | Two enemy pieces overlap by over a fifth of the smaller one for over a second outside a fight    |
-| S6   | A clip ends later than 400 ms before the next sentence, or its text hash does not match          |
-| S7   | Nothing starts in a sentence's window                                                            |
-| S8   | The narration names a feature that is not drawn in the chapter                                   |
-| S9   | A beat names a missing view, beats overlap, pitch passes 60, or a tilt window leaves the chapter |
-| S10  | A mark about a person has no link or no row                                                      |
-| S11  | A label is over four words, or two pieces or chapters share an id                                |
-| R1   | A row has no source title, no place in the source, or (unless grade 3) no address                |
-| R2   | A row quotes nothing, or says it was placed from memory                                          |
-| R3   | A row's grade is not 1, 2, R, C, or 3                                                            |
-| R4   | A grade 3 row has no note saying why                                                             |
+| Rule | It fails when                                                                                                                                                                                                                                                           |
+|------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| S1   | A piece's keys do not rise in time, a time is outside 0 to `endMs`, or a window runs backward                                                                                                                                                                           |
+| S2   | A place is over 15 km from the scene's frame, or over 6 degrees from the catalog point                                                                                                                                                                                  |
+| S3   | A placement has no `row` and no `ruling`, its row does not resolve, or its row is grade 3                                                                                                                                                                               |
+| S4   | A piece covers over 300 m in one scene second                                                                                                                                                                                                                           |
+| S5   | Two enemy pieces overlap by over a fifth of the smaller one for over a second outside a fight, or a fight has no enemy within 1,000 m at any moment                                                                                                                     |
+| S6   | A clip ends later than 400 ms before the next sentence, or its text hash does not match                                                                                                                                                                                 |
+| S7   | Nothing starts in a sentence's window                                                                                                                                                                                                                                   |
+| S8   | The narration names a feature that is not drawn in the chapter                                                                                                                                                                                                          |
+| S9   | A beat names a missing view, beats overlap, pitch passes 60, or a tilt window leaves the chapter                                                                                                                                                                        |
+| S10  | A person mark has no https link or no row, a ref is not found once in its sentence or names no person mark, or a sentence names a person in their mark's window without a ref                                                                                           |
+| S11  | A label is over four words, or two pieces or chapters share an id                                                                                                                                                                                                       |
+| S12  | An ease, state, piece kind, or sizing is not in the vocabulary, a key has a via and a pivot, a pivot key misses its turn by over 1 m, a march leg is under 800 ms, a stop leg under 520 ms, a non-waver has ramp, sway, or stragglers, or a non-broken state has shards |
+| R1   | A row has no source title, no place in the source, or (unless grade 3) no address                                                                                                                                                                                       |
+| R2   | A row quotes nothing, or says it was placed from memory                                                                                                                                                                                                                 |
+| R3   | A row's grade is not 1, 2, R, C, or 3                                                                                                                                                                                                                                   |
+| R4   | A grade 3 row has no note saying why                                                                                                                                                                                                                                    |
 
 A rule is loosened, or a key moved, only after the fault is seen on the page, never to make
-the checker pass.
+the checker pass. The 1,000 m fight reach in S5 is the long end of rifle-musket range. It was
+set by Buford's cavalry on July 1, whose dismounted skirmish holds Heth's brigades at 700 to
+900 m.
 
 ### When a clip grows
 

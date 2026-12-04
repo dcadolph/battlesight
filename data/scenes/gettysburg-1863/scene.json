@@ -42,12 +42,24 @@
         {
           "at": 23600,
           "text": "General John Reynolds is shot and killed at the edge of the woods.",
-          "clip": "july1-morning-n2.m4a"
+          "clip": "july1-morning-n2.m4a",
+          "refs": [
+            {
+              "text": "John Reynolds",
+              "mark": "reynolds"
+            }
+          ]
         },
         {
           "at": 28400,
           "text": "The Iron Brigade charges Archer's brigade in the woods, drives it back across Willoughby Run, and takes General Archer prisoner.",
-          "clip": "july1-morning-n3.m4a"
+          "clip": "july1-morning-n3.m4a",
+          "refs": [
+            {
+              "text": "General Archer",
+              "mark": "archer-captured"
+            }
+          ]
         },
         {
           "at": 36500,
@@ -606,7 +618,8 @@
               28400,
               31600
             ]
-          ]
+          ],
+          "wake": true
         },
         {
           "id": "davis",
@@ -732,7 +745,8 @@
               36500,
               43700
             ]
-          ]
+          ],
+          "wake": true
         },
         {
           "id": "incut",
@@ -949,7 +963,12 @@
           ],
           "t": 23800,
           "label": "Reynolds killed",
-          "labelUntil": 28200,
+          "labels": [
+            [
+              23800,
+              28200
+            ]
+          ],
           "row": "u-reynolds-fell",
           "person": {
             "name": "John F. Reynolds",
@@ -966,7 +985,12 @@
           "piece": "archer",
           "t": 31800,
           "label": "Archer captured",
-          "labelUntil": 36800,
+          "labels": [
+            [
+              31800,
+              36800
+            ]
+          ],
           "row": "n-archer-prisoners",
           "person": {
             "name": "James J. Archer",
@@ -977,13 +1001,18 @@
           "id": "mississippi-surrenders",
           "kind": "surrendered",
           "at": [
-            39.83775,
-            -77.2484
+            39.837389,
+            -77.248139
           ],
           "piece": "incut",
           "t": 50000,
           "label": "Second Mississippi surrenders",
-          "labelUntil": 54500,
+          "labels": [
+            [
+              50000,
+              54500
+            ]
+          ],
           "row": "u-6wis-monument"
         }
       ],
@@ -1270,7 +1299,13 @@
         {
           "at": 27000,
           "text": "About two hundred under Lewis Armistead cross the wall at the Angle, and Armistead falls mortally wounded.",
-          "clip": "picketts-charge-n4.m4a"
+          "clip": "picketts-charge-n4.m4a",
+          "refs": [
+            {
+              "text": "Lewis Armistead",
+              "mark": "armistead"
+            }
+          ]
         },
         {
           "at": 35000,
@@ -1371,7 +1406,8 @@
               "from": 21000,
               "to": 45000,
               "ramp": 6000,
-              "sway": 1.5
+              "sway": 1.5,
+              "stragglers": true
             },
             {
               "kind": "fight",
@@ -1381,7 +1417,8 @@
             {
               "kind": "broken",
               "from": 35000,
-              "to": 45000
+              "to": 45000,
+              "shards": 3
             }
           ],
           "named": [
@@ -1389,7 +1426,8 @@
               2600,
               23000
             ]
-          ]
+          ],
+          "wake": true
         },
         {
           "id": "pettigrew",
@@ -1474,7 +1512,8 @@
               "from": 21000,
               "to": 45000,
               "ramp": 6000,
-              "sway": 1.5
+              "sway": 1.5,
+              "stragglers": true
             },
             {
               "kind": "fight",
@@ -1484,7 +1523,8 @@
             {
               "kind": "broken",
               "from": 35000,
-              "to": 45000
+              "to": 45000,
+              "shards": 3
             }
           ],
           "named": [
@@ -1492,7 +1532,8 @@
               2600,
               23000
             ]
-          ]
+          ],
+          "wake": true
         },
         {
           "id": "trimble",
@@ -1577,12 +1618,14 @@
               "from": 21000,
               "to": 45000,
               "ramp": 6000,
-              "sway": 1.5
+              "sway": 1.5,
+              "stragglers": true
             },
             {
               "kind": "broken",
               "from": 35000,
-              "to": 45000
+              "to": 45000,
+              "shards": 3
             }
           ],
           "named": [
@@ -1590,7 +1633,8 @@
               2600,
               23000
             ]
-          ]
+          ],
+          "wake": true
         },
         {
           "id": "gibbon",
@@ -1689,7 +1733,6 @@
                 39.81066,
                 -77.23628
               ],
-              "ease": "wheel",
               "row": "u-stannard-report"
             },
             {
@@ -1717,7 +1760,9 @@
             {
               "kind": "fight",
               "from": 28500,
-              "to": 43000
+              "to": 43000,
+              "row": "u-13vt",
+              "ruling": "fight through the retreat, 12-04 08:22"
             }
           ]
         },
@@ -1790,6 +1835,16 @@
             ]
           ],
           "label": "Stone wall",
+          "labels": [
+            [
+              0,
+              22000
+            ],
+            [
+              40000,
+              45000
+            ]
+          ],
           "row": "f-wall-geometry"
         },
         {
@@ -1800,6 +1855,16 @@
             -77.23589
           ],
           "label": "Copse of Trees",
+          "labels": [
+            [
+              0,
+              22000
+            ],
+            [
+              40000,
+              45000
+            ]
+          ],
           "row": "f-copse"
         },
         {
@@ -1930,13 +1995,18 @@
           "id": "armistead",
           "kind": "fell",
           "at": [
-            39.813118,
-            -77.2363069
+            39.813194,
+            -77.235833
           ],
           "piece": "armistead",
-          "t": 28200,
+          "t": 32500,
           "label": "Armistead",
-          "labelUntil": 32500,
+          "labels": [
+            [
+              28200,
+              32500
+            ]
+          ],
           "row": "x-armistead-fell",
           "person": {
             "name": "Lewis Armistead",
@@ -1947,24 +2017,38 @@
           "id": "high-water-mark",
           "kind": "highwater",
           "at": [
-            39.813118,
-            -77.2354168
+            39.813194,
+            -77.236056
           ],
           "t": 29200,
           "label": "High Water Mark",
-          "labelUntil": 32300,
+          "labels": [
+            [
+              29200,
+              32300
+            ],
+            [
+              39200,
+              45000
+            ]
+          ],
           "row": "f-angle-point"
         },
         {
           "id": "hancock",
           "kind": "wounded",
           "at": [
-            39.80878,
-            -77.23708
+            39.808778,
+            -77.237083
           ],
           "t": 40500,
           "label": "Hancock wounded",
-          "labelUntil": 45000,
+          "labels": [
+            [
+              40500,
+              45000
+            ]
+          ],
           "row": "x-hancock-wounded",
           "person": {
             "name": "Winfield Scott Hancock",

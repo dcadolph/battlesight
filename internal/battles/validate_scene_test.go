@@ -63,9 +63,9 @@ func testScene() Scene {
 				Text: "Cemetery Ridge"}},
 			Guns: []Gun{{ID: "g1", Side: "u", At: LatLon{39.8125, -77.238}, Face: 90, Row: "r-blue"}},
 			Marks: []Mark{{ID: "m1", Kind: "fell", At: LatLon{39.813, -77.2365}, T: 12000, Label: "General fell",
-				LabelUntil: 16000, Row: "r-mark", Person: &Person{Name: "A. General", Link: "https://example.org/a"}}, {
+				Labels: [][2]int{{12000, 16000}}, Row: "r-mark", Person: &Person{Name: "A. General", Link: "https://example.org/a"}}, {
 				ID: "m2", Kind: "surrendered", At: LatLon{39.8145, -77.236}, Piece: "gray", T: 14000,
-				Label: "Gray Brigade surrenders", LabelUntil: 17000, Row: "r-gray"}},
+				Label: "Gray Brigade surrenders", Labels: [][2]int{{14000, 17000}}, Row: "r-gray"}},
 			Effects: []Effect{
 				{Kind: "gunfire", Gun: "g1", From: 2000, Every: 1000, Count: 5},
 				{Kind: "salvo", Gun: "g1", Piece: "gray", T: 12000, U: 0.5},
@@ -197,12 +197,58 @@ func TestValidateScene(t *testing.T) { //nolint:funlen // Test function.
 			ch.Intents = nil
 			ch.Effects = ch.Effects[:1]
 		},
-	}, { // Test 22: S2 a wheel's pivot with two digits swapped.
-		WantRules: []string{"S2"}, Change: func(in *SceneCheck) {
+	}, { // Test 22: S2 a pivot with two digits swapped, so the turn also misses its key (S12).
+		WantRules: []string{"S2", "S12"}, Change: func(in *SceneCheck) {
 			in.Scene.Chapters[0].Pieces[0].Keys[1].Pivot = &LatLon{39.381, -77.236}
 		},
 	}, { // Test 23: S11 a mark riding a piece that does not exist.
 		WantRules: []string{"S11"}, Change: func(in *SceneCheck) { in.Scene.Chapters[0].Marks[1].Piece = "grey" },
+	}, { // Test 24: S12 an ease outside the vocabulary.
+		WantRules: []string{"S12"}, Change: func(in *SceneCheck) { in.Scene.Chapters[0].Pieces[0].Keys[1].Ease = "wheel" },
+	}, { // Test 25: S12 a key with both a pivot and a via.
+		WantRules: []string{"S12"}, Change: func(in *SceneCheck) {
+			k := &in.Scene.Chapters[0].Pieces[0].Keys[1]
+			k.Via, k.Pivot = &LatLon{39.8125, -77.236}, &LatLon{39.8125, -77.236}
+		},
+	}, { // Test 26: S12 a march leg shorter than the march's start.
+		WantRules: []string{"S12"}, Change: func(in *SceneCheck) {
+			k := in.Scene.Chapters[0].Pieces[0].Keys
+			k[1].Ease, k[1].T = "march", 500
+		},
+	}, { // Test 27: S12 sway on a fight and shards on a fight.
+		WantRules: []string{"S12"}, Change: func(in *SceneCheck) {
+			st := &in.Scene.Chapters[0].Pieces[1].States[0]
+			st.Sway, st.Shards = 1.5, 3
+		},
+	}, { // Test 28: S5 a fight with no enemy, here by putting both pieces on one side.
+		WantRules: []string{"S5"}, Change: func(in *SceneCheck) { in.Scene.Chapters[0].Pieces[1].Side = "u" },
+	}, { // Test 29: S10 a person link that is not https.
+		WantRules: []string{"S10"}, Change: func(in *SceneCheck) {
+			in.Scene.Chapters[0].Marks[0].Person.Link = "http://example.org/a"
+		},
+	}, { // Test 30: S10 a sentence names the person in the mark's window without a ref.
+		WantRules: []string{"S10"}, Change: func(in *SceneCheck) {
+			in.Scene.Chapters[0].Marks[0].Person.Name = "Colonel Blue"
+		},
+	}, { // Test 31: The same sentence with a ref to the mark passes.
+		WantRules: nil, Change: func(in *SceneCheck) {
+			ch := &in.Scene.Chapters[0]
+			ch.Marks[0].Person.Name = "Colonel Blue"
+			ch.Sentences[1].Refs = []SentenceRef{{Text: "Blue", Mark: "m1"}}
+		},
+	}, { // Test 32: S10 a ref whose words are not in the sentence, and one to a mark with no person.
+		WantRules: []string{"S10"}, Change: func(in *SceneCheck) {
+			in.Scene.Chapters[0].Sentences[1].Refs = []SentenceRef{{Text: "Gray", Mark: "m1"}, {Text: "Blue", Mark: "m2"}}
+		},
+	}, { // Test 33: S3 a state whose row does not resolve.
+		WantRules: []string{"S3"}, Change: func(in *SceneCheck) { in.Scene.Chapters[0].Pieces[1].States[0].Row = "r-x" },
+	}, { // Test 34: S12 a stop shorter than its squash and spring.
+		WantRules: []string{"S12"}, Change: func(in *SceneCheck) {
+			k := in.Scene.Chapters[0].Pieces[0].Keys
+			k[1].Ease, k[1].T, k[1].Lat = "stop", 300, k[0].Lat
+		},
+	}, { // Test 35: S1 a label window that runs backward.
+		WantRules: []string{"S1"}, Change: func(in *SceneCheck) { in.Scene.Chapters[0].Marks[0].Labels[0] = [2]int{16000, 12000} },
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
@@ -356,7 +402,7 @@ func TestShiftScene(t *testing.T) {
 	}
 	ch, was := out.Chapters[0], in.Chapters[0]
 	got := []int{ch.EndMs, ch.Sentences[0].At, ch.Sentences[1].At, ch.Pieces[1].Keys[1].T,
-		ch.Pieces[1].Keys[2].T, ch.Pieces[1].States[0].From, ch.Marks[0].T, ch.Marks[0].LabelUntil,
+		ch.Pieces[1].Keys[2].T, ch.Pieces[1].States[0].From, ch.Marks[0].T, ch.Marks[0].Labels[0][1],
 		ch.Effects[0].From, ch.Effects[1].T, *ch.Camera.Beats[0].T, ch.Camera.Tilt[0].Out[0],
 		ch.Pieces[0].Named[0][0], was.Sentences[1].At}
 	want := []int{20500, 1000, 10500, 9000, 11500, 10500, 12500, 16500, 2000, 12500, 0, 15500, 10500, 10000}
@@ -519,7 +565,8 @@ func TestKeyAt(t *testing.T) {
 	}
 }
 
-// TestKeyAtEases checks the march, wheel, and linear eases against the studies' own motion.
+// TestKeyAtEases checks the march and linear eases and a turn about a pivot against the studies'
+// own motion.
 func TestKeyAtEases(t *testing.T) {
 	t.Parallel()
 	pv := LatLon{39.81, -77.24}
@@ -541,13 +588,13 @@ func TestKeyAtEases(t *testing.T) {
 	}, { // Test 2: Linear holds one pace.
 		Ease: "linear", From: Key{T: 0, Lat: 39.81, Lon: -77.24}, To: Key{T: 1000, Lat: 39.82, Lon: -77.24},
 		T: 250, WantLat: 39.8125, WantLon: -77.24,
-	}, { // Test 3: A wheel halfway through a quarter turn sits on the circle at 45 degrees.
-		Ease: "wheel", Pivot: &pv,
+	}, { // Test 3: A pivot turn halfway through a quarter turn sits on the circle at 45 degrees.
+		Ease: "inout", Pivot: &pv,
 		From: Key{T: 0, Lat: pv[0] - 110/metersPerDegLat, Lon: pv[1], Face: 180},
 		To:   Key{T: 1000, Lat: pv[0], Lon: pv[1] - 110/k, Face: 90},
 		T:    500, WantLat: pv[0] - 110*math.Sqrt2/2/metersPerDegLat, WantLon: pv[1] - 110*math.Sqrt2/2/k,
-	}, { // Test 4: A wheel lands on its key.
-		Ease: "wheel", Pivot: &pv,
+	}, { // Test 4: A pivot turn lands on its key.
+		Ease: "inout", Pivot: &pv,
 		From: Key{T: 0, Lat: pv[0] - 110/metersPerDegLat, Lon: pv[1], Face: 180},
 		To:   Key{T: 1000, Lat: pv[0], Lon: pv[1] - 110/k, Face: 90},
 		T:    999, WantLat: pv[0], WantLon: pv[1] - 110/k,

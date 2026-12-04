@@ -182,7 +182,12 @@
           ],
           "t": 12000,
           "label": "General fell",
-          "labelUntil": 16000,
+          "labels": [
+            [
+              12000,
+              16000
+            ]
+          ],
           "row": "r-mark",
           "person": {
             "name": "A. General",
@@ -199,7 +204,12 @@
           "piece": "gray",
           "t": 14000,
           "label": "Gray Brigade surrenders",
-          "labelUntil": 17000,
+          "labels": [
+            [
+              14000,
+              17000
+            ]
+          ],
           "row": "r-gray"
         }
       ],

@@ -23,10 +23,21 @@ const (
 	sceneMaxPitch     = 60.0
 	sceneLabelWords   = 4
 	scenePresentAlpha = 0.05
-	metersPerDegLat   = 110540.0
+	sceneFightReachM  = 1000.0
+	scenePivotLandM   = 1.0
+	metersPerDegLat   = 111132.0
 	metersPerDegLon   = 111320.0
 	marchStartMs      = 800.0
 	marchStartShare   = 0.4
+	stopSpringMs      = 520
+)
+
+// Scene vocabularies. A value outside them is a typo, not a new kind.
+var (
+	sceneEases      = []string{"", "inout", "march", "stop", "linear"}
+	sceneStateKinds = []string{"fight", "waver", "broken", "surrendered"}
+	scenePieceKinds = []string{"foot", "horse", "guns", "staff"}
+	sceneSized      = []string{"class", "row"}
 )
 
 // sceneNamedPlace finds proper names of features in narration: one or more capitalized words
@@ -75,7 +86,7 @@ func TextHash(text string) string {
 	return hex.EncodeToString(sum[:])
 }
 
-// ValidateScene checks a scene against rules S1 to S11 and returns every problem found.
+// ValidateScene checks a scene against rules S1 to S12 and returns every problem found.
 func ValidateScene(in SceneCheck) []SceneProblem {
 	var out []SceneProblem
 	add := func(rule, where, format string, args ...any) {
@@ -101,6 +112,7 @@ func ValidateScene(in SceneCheck) []SceneProblem {
 		checkCamera(ch, add)
 		checkPersons(ch, add)
 		checkLabels(ch, add)
+		checkShape(ch, add)
 	}
 	if sc.Decisive != "" && !chapterIDs[sc.Decisive] {
 		add("S9", "scene", "decisive chapter %q does not exist", sc.Decisive)
@@ -150,11 +162,21 @@ func checkTimes(ch Chapter, add adder) {
 		in("effect "+e.Kind, e.T)
 		in("effect "+e.Kind, e.From)
 	}
+	windows := func(where string, ws [][2]int) {
+		for _, w := range ws {
+			in(where, w[0])
+			in(where, w[1])
+			if w[1] < w[0] {
+				add("S1", ch.ID+"/"+where, "window %d to %d runs backward", w[0], w[1])
+			}
+		}
+	}
 	for _, m := range ch.Marks {
 		in("mark "+m.ID, m.T)
-		if m.LabelUntil != 0 {
-			in("mark "+m.ID, m.LabelUntil)
-		}
+		windows("mark "+m.ID+" labels", m.Labels)
+	}
+	for _, f := range ch.Fixtures {
+		windows(f.ID+" labels", f.Labels)
 	}
 	for _, it := range ch.Intents {
 		in("intent "+it.Piece, it.From)
@@ -245,6 +267,11 @@ func checkRows(rows map[string]SourceRow, ch Chapter, add adder) {
 		for i, k := range p.Keys {
 			cite(fmt.Sprintf("%s key %d", p.ID, i), k.Row, k.Ruling)
 		}
+		for _, st := range p.States {
+			if st.Row != "" {
+				cite(p.ID+" "+st.Kind, st.Row, st.Ruling)
+			}
+		}
 	}
 	for _, f := range ch.Fixtures {
 		cite(f.ID, f.Row, f.Ruling)
@@ -278,8 +305,10 @@ func checkSpeed(ch Chapter, add adder) {
 }
 
 // checkOverlap applies S5: two enemy pieces may not overlap by more than a fifth of the smaller
-// one for more than a second unless either is fighting.
+// one for more than a second unless either is fighting, and a fight needs an enemy within reach,
+// so a fight window cannot be used only to quiet an overlap.
 func checkOverlap(frame LatLon, ch Chapter, add adder) {
+	checkFightReach(frame, ch, add)
 	for i := range ch.Pieces {
 		for j := i + 1; j < len(ch.Pieces); j++ {
 			a, b := ch.Pieces[i], ch.Pieces[j]
@@ -300,6 +329,39 @@ func checkOverlap(frame LatLon, ch Chapter, add adder) {
 			}
 		}
 	}
+}
+
+// checkFightReach applies the second half of S5: at some moment of every fight window, an enemy
+// that shows lies within reach of the fighting piece.
+func checkFightReach(frame LatLon, ch Chapter, add adder) {
+	for _, p := range ch.Pieces {
+		if len(p.Keys) == 0 {
+			continue
+		}
+		for _, st := range p.States {
+			if st.Kind == "fight" && !fightHasEnemy(frame, ch, p, st) {
+				add("S5", ch.ID+"/"+p.ID, "fights from %d to %d with no enemy within %.0f m",
+					st.From, st.To, sceneFightReachM)
+			}
+		}
+	}
+}
+
+// fightHasEnemy reports whether an enemy that shows lies within reach of p at some sample of the
+// fight window st.
+func fightHasEnemy(frame LatLon, ch Chapter, p Piece, st PieceState) bool {
+	for t := st.From; t <= st.To; t += sceneSampleMs {
+		pr := pieceRect(frame, keyAt(p, t))
+		for _, e := range ch.Pieces {
+			if e.Side == p.Side || len(e.Keys) == 0 || alphaAt(e, t) < scenePresentAlpha {
+				continue
+			}
+			if polygonGap(pr, pieceRect(frame, keyAt(e, t))) <= sceneFightReachM {
+				return true
+			}
+		}
+	}
+	return false
 }
 
 // overlapsAt reports whether two pieces both show at t, neither is fighting, and they overlap by
@@ -471,17 +533,47 @@ func checkCamera(ch Chapter, add adder) {
 	}
 }
 
-// checkPersons applies S10: a mark about a person links to the person and cites a row.
+// checkPersons applies S10: a mark about a person links to the person over https and cites a
+// row, a sentence ref names words found once in its sentence and a mark about a person, and a
+// sentence that names a person in the window of that person's mark links the name.
 func checkPersons(ch Chapter, add adder) {
+	marks := map[string]Mark{}
 	for _, m := range ch.Marks {
+		marks[m.ID] = m
 		if m.Person == nil {
 			continue
 		}
-		if strings.TrimSpace(m.Person.Link) == "" {
-			add("S10", ch.ID+"/"+m.ID, "%s has no link", m.Person.Name)
+		if !strings.HasPrefix(m.Person.Link, "https://") {
+			add("S10", ch.ID+"/"+m.ID, "%s has no https link", m.Person.Name)
 		}
 		if m.Row == "" {
 			add("S10", ch.ID+"/"+m.ID, "%s has no row", m.Person.Name)
+		}
+	}
+	for i, s := range ch.Sentences {
+		where := fmt.Sprintf("%s/sentence %d", ch.ID, i)
+		linked := map[string]bool{}
+		for _, r := range s.Refs {
+			if n := strings.Count(s.Text, r.Text); r.Text == "" || n != 1 {
+				add("S10", where, "ref %q is found %d times in the sentence", r.Text, n)
+			}
+			if m, ok := marks[r.Mark]; !ok || m.Person == nil {
+				add("S10", where, "ref %q names mark %q, which is not a mark about a person", r.Text, r.Mark)
+			}
+			linked[r.Mark] = true
+		}
+		end := ch.EndMs
+		if i+1 < len(ch.Sentences) {
+			end = ch.Sentences[i+1].At
+		}
+		for _, m := range ch.Marks {
+			if m.Person == nil || m.T < s.At || m.T >= end || linked[m.ID] {
+				continue
+			}
+			words := strings.Fields(m.Person.Name)
+			if len(words) > 0 && strings.Contains(s.Text, words[len(words)-1]) {
+				add("S10", where, "names %s in the window of mark %q without a ref", m.Person.Name, m.ID)
+			}
 		}
 	}
 }
@@ -510,6 +602,61 @@ func checkLabels(ch Chapter, add adder) {
 	}
 	for _, f := range ch.Fixtures {
 		long(f.ID, f.Label)
+	}
+}
+
+// checkShape applies S12: eases, state kinds, piece kinds, and sizing come from the scene's
+// vocabularies, a key turns about a pivot or bends toward a via but not both, a pivot key lands
+// where the turn puts it, a march leg lasts at least its start, ramp, sway, and stragglers belong
+// to a waver, shards belong to a broken state, and a stop lasts its squash and spring.
+func checkShape(ch Chapter, add adder) {
+	for _, p := range ch.Pieces {
+		where := ch.ID + "/" + p.ID
+		if !slices.Contains(scenePieceKinds, p.Kind) {
+			add("S12", where, "kind %q is not foot, horse, guns, or staff", p.Kind)
+		}
+		if !slices.Contains(sceneSized, p.Sized) {
+			add("S12", where, "sized %q is not class or row", p.Sized)
+		}
+		for i, k := range p.Keys {
+			if !slices.Contains(sceneEases, k.Ease) {
+				add("S12", where, "key %d ease %q is not inout, march, stop, or linear", i, k.Ease)
+			}
+			if k.Pivot != nil && k.Via != nil {
+				add("S12", where, "key %d has both a pivot and a via", i)
+			}
+			if i == 0 {
+				if k.Pivot != nil || k.Via != nil {
+					add("S12", where, "the first key has a pivot or a via, with no path to bend")
+				}
+				continue
+			}
+			prev := p.Keys[i-1]
+			if k.Pivot != nil {
+				lat, lon := wheelAt(prev, k, 1)
+				if d := distanceM(LatLon{lat, lon}, LatLon{k.Lat, k.Lon}); d > scenePivotLandM {
+					add("S12", where, "key %d lands %.1f m from where its turn puts it", i, d)
+				}
+			}
+			if k.Ease == "march" && float64(k.T-prev.T) < marchStartMs {
+				add("S12", where, "key %d marches for %d ms, under the %.0f ms start", i, k.T-prev.T, marchStartMs)
+			}
+			if k.Ease == "stop" && k.T-prev.T < stopSpringMs {
+				add("S12", where, "key %d stops in %d ms, under the %d ms squash and spring", i, k.T-prev.T, stopSpringMs)
+			}
+		}
+		for _, st := range p.States {
+			if !slices.Contains(sceneStateKinds, st.Kind) {
+				add("S12", where, "state %q is not fight, waver, broken, or surrendered", st.Kind)
+			}
+			if st.Kind != "waver" && (st.Ramp != 0 || st.Sway != 0 || st.Stragglers) {
+				add("S12", where, "state %s has ramp, sway, or stragglers, which belong to a waver", st.Kind)
+			}
+			if st.Shards != 0 && (st.Kind != "broken" || st.Shards < 2) {
+				add("S12", where, "state %s has %d shards; only a broken state splits, into 2 or more",
+					st.Kind, st.Shards)
+			}
+		}
 	}
 }
 
@@ -585,21 +732,28 @@ func keyAt(p Piece, t int) Key {
 	a, b := ks[i-1], ks[i]
 	u := float64(t-a.T) / float64(b.T-a.T)
 	switch b.Ease {
-	case "", "inout", "wheel":
+	case "", "inout":
 		u = easeInOut(u)
 	case "march":
 		u = math.Min(1, u*(marchStartShare+(1-marchStartShare)*math.Min(1, float64(t-a.T)/marchStartMs)))
 	}
 	lat, lon := lerp(a.Lat, b.Lat, u), lerp(a.Lon, b.Lon, u)
-	if b.Ease == "wheel" && b.Pivot != nil {
+	face := lerp(a.Face, b.Face, u)
+	switch {
+	case b.Pivot != nil:
 		lat, lon = wheelAt(a, b, u)
-	}
-	if b.Via != nil {
+	case b.Via != nil:
 		lat = (1-u)*(1-u)*a.Lat + 2*(1-u)*u*b.Via[0] + u*u*b.Lat
 		lon = (1-u)*(1-u)*a.Lon + 2*(1-u)*u*b.Via[1] + u*u*b.Lon
+		// The piece faces along the curve, as the studies draw it.
+		k := metersPerDegLon * math.Cos(lat*math.Pi/180)
+		ty := 2*(1-u)*(b.Via[0]-a.Lat) + 2*u*(b.Lat-b.Via[0])
+		tx := 2*(1-u)*(b.Via[1]-a.Lon) + 2*u*(b.Lon-b.Via[1])
+		if tx != 0 || ty != 0 {
+			face = math.Atan2(ty*metersPerDegLat, tx*k) * 180 / math.Pi
+		}
 	}
-	return Key{T: t, Lat: lat, Lon: lon, Face: lerp(a.Face, b.Face, u), Len: lerp(a.Len, b.Len, u),
-		Depth: lerp(a.Depth, b.Depth, u)}
+	return Key{T: t, Lat: lat, Lon: lon, Face: face, Len: lerp(a.Len, b.Len, u), Depth: lerp(a.Depth, b.Depth, u)}
 }
 
 // wheelAt swings a piece about the arriving key's pivot by the share u of its turn, holding its
@@ -669,6 +823,34 @@ func pieceRect(frame LatLon, k Key) [][2]float64 {
 		{c[0] - ax - dx, c[1] - ay - dy}, {c[0] + ax - dx, c[1] + ay - dy},
 		{c[0] + ax + dx, c[1] + ay + dy}, {c[0] - ax + dx, c[1] - ay + dy},
 	}
+}
+
+// polygonGap returns the shortest distance between two convex polygons, 0 when they overlap.
+func polygonGap(a, b [][2]float64) float64 {
+	if polygonArea(clipPolygon(a, b)) > 0 {
+		return 0
+	}
+	best := math.Inf(1)
+	edges := func(from, to [][2]float64) {
+		for _, p := range from {
+			for i := range to {
+				best = math.Min(best, segmentGap(p, to[i], to[(i+1)%len(to)]))
+			}
+		}
+	}
+	edges(a, b)
+	edges(b, a)
+	return best
+}
+
+// segmentGap returns the distance from p to the segment from a to b.
+func segmentGap(p, a, b [2]float64) float64 {
+	dx, dy := b[0]-a[0], b[1]-a[1]
+	u := 0.0
+	if l := dx*dx + dy*dy; l > 0 {
+		u = math.Max(0, math.Min(1, ((p[0]-a[0])*dx+(p[1]-a[1])*dy)/l))
+	}
+	return math.Hypot(p[0]-a[0]-u*dx, p[1]-a[1]-u*dy)
 }
 
 // polygonArea returns the area of a simple polygon.

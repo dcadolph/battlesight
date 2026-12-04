@@ -101,8 +101,15 @@ func ShiftScene(sc Scene, sh Shift) (Scene, error) {
 	}
 	for i := range ch.Marks {
 		mv(&ch.Marks[i].T)
-		if ch.Marks[i].LabelUntil != 0 {
-			mv(&ch.Marks[i].LabelUntil)
+		for k := range ch.Marks[i].Labels {
+			mv(&ch.Marks[i].Labels[k][0])
+			mv(&ch.Marks[i].Labels[k][1])
+		}
+	}
+	for i := range ch.Fixtures {
+		for k := range ch.Fixtures[i].Labels {
+			mv(&ch.Fixtures[i].Labels[k][0])
+			mv(&ch.Fixtures[i].Labels[k][1])
 		}
 	}
 	for i := range ch.Effects {

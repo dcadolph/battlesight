@@ -17,3 +17,12 @@ export const PHONE_CHIP_ROW_BOTTOM = 'calc(116px + env(safe-area-inset-bottom, 0
 // PHONE_FEATURED_BOTTOM is the CSS bottom offset of the landing's featured-battle card:
 // 8 px above the 44 px chip row, so the card never covers the chips or the timeline.
 export const PHONE_FEATURED_BOTTOM = 'calc(168px + env(safe-area-inset-bottom, 0px))';
+
+// SCENE_ROW is the height of one row of the scene stage's bottom bar, in px:
+// the chapter rail, or one row of the joined controls.
+export const SCENE_ROW = 44;
+
+// SCENE_BAR_PHONE is the height of the scene stage's bottom bar on a phone,
+// in px, before the home indicator: the rail and the two control rows with
+// 8 px above and below and 6 px between them.
+export const SCENE_BAR_PHONE = 8 + SCENE_ROW + 6 + SCENE_ROW + 6 + SCENE_ROW + 8;

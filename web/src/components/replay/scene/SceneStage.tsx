@@ -1,19 +1,26 @@
 // The stage a curated scene plays on: the map with the scene's ground, the overlay drawn inside
-// the map's own render so pieces and ground share one camera, the narration, and the controls.
+// the map's own render so pieces and ground share one camera, the narration, and the frame
+// around it: a top row with the chapter, the side panel of people the chapter has named, and a
+// bottom bar with the chapter rail, which is also the scrub bar, and one joined bar of controls.
 // Everything on screen is a pure function of scene time, so it scrubs. Ported from the
 // Gettysburg study pages. URL switches: ?ch= picks a chapter by id, ?t= starts at a time,
 // ?mode= story, top, or tilt, ?off= turns parts off (ov, terrain, period), ?autoplay=0 skips
 // the start button, ?fps=1 shows frame times at the end. ?gate=1 hands the screen gate a handle
-// on window.__scene. Three ?off= values exist only as the gate's failing controls: exag reads the
-// overlay's heights unexaggerated, fastproj puts back the per-point projection, and layout turns
-// off the ranked label layout.
+// on window.__scene. Five ?off= values exist only as the gates' failing controls: exag reads the
+// overlay's heights unexaggerated, fastproj puts back the per-point projection, layout turns
+// off the ranked label layout, pure adds an effect that keeps state between frames, and rows
+// forces the phone's control rows into one.
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import type { CSSProperties } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import maplibregl from 'maplibre-gl';
 
 import 'maplibre-gl/dist/maplibre-gl.css';
 
+import CloseButton from '../../CloseButton';
+import { useMediaQuery } from '../../../hooks/useIsPhone';
 import { OVERLAY_BAND, OVERLAY_DONATE_CLEARANCE, OVERLAY_HOME_CLEARANCE } from '../../../lib/overlayChrome';
+import { SCENE_BAR_PHONE, SCENE_ROW } from '../../../lib/phoneLayout';
 
 import { drawFrame, newFrameState } from './draw';
 import type { FrameState, Hotspot } from './draw';
@@ -23,13 +30,19 @@ import { addPeriodLayers, applyTerrain, groundStyle, TERRAIN_EXAGGERATION, WARM_
 import type { PeriodBundle } from './ground';
 import { makeProjector } from './project';
 import type { Project } from './project';
+import { railLayout, railPlace, railX } from './rail';
+import type { RailLayout } from './rail';
 import { Narration } from './sound';
-import type { Chapter, ClipInfo, Scene } from './types';
+import type { Chapter, ClipInfo, Mark, Scene } from './types';
 
-/** SceneStageProps holds the battle to play and how to leave. */
+/** SceneStageProps holds the battle to play, where to open, and how to leave. */
 interface SceneStageProps {
   /** battleId names the battle whose scene plays. */
   battleId: string;
+  /** chapter is the id of the chapter to open at. A ?ch= switch wins over it. */
+  chapter?: string | null;
+  /** onChapter hears the open chapter's id whenever it changes, so a link can carry it. */
+  onChapter?: (id: string) => void;
   /** onClose leaves the stage. */
   onClose: () => void;
 }
@@ -41,6 +54,8 @@ interface FpsLog {
   draw: number[];
   slow: number;
 }
+
+type Box = [number, number, number, number];
 
 /** Everything the frame loop reads and writes, kept out of React so a frame never rerenders. */
 interface Loop {
@@ -54,6 +69,16 @@ interface Loop {
   ready: boolean;
   hot: Hotspot[];
   fs: FrameState;
+  /** chrome holds the screen boxes, in canvas px, that labels keep clear of. */
+  chrome: Box[];
+  /** stopAt pauses play when scene time reaches it. Only the gate sets it. */
+  stopAt: number | null;
+  /** carry is the play time summed across frames, read only by the pure control. */
+  carry: number;
+  /** rec takes the next frame's draw list, for the gate's scrub check. */
+  rec: ((list: string[]) => void) | null;
+  /** zoom is the zoom the scale bar was last set for. */
+  zoom: number;
 }
 
 const MODES: { id: CamMode; label: string }[] = [
@@ -102,12 +127,97 @@ function fpsReport(f: FpsLog, map: maplibregl.Map): string {
   ].join('\n');
 }
 
+/** recorder returns the context wrapped so every call and every set is written to list, numbers
+ * rounded to a tenth. The scrub check compares two frames by these lists. */
+function recorder(g: CanvasRenderingContext2D, list: string[]): CanvasRenderingContext2D {
+  const fmt = (v: unknown): string => (typeof v === 'number' ? String(Math.round(v * 10) / 10) : v instanceof CanvasGradient ? 'gradient' : String(v));
+  return new Proxy(g, {
+    get(target, key) {
+      const v = Reflect.get(target, key, target);
+      if (typeof v !== 'function') return v;
+      return (...args: unknown[]) => {
+        list.push(`${String(key)}(${args.map(fmt).join(',')})`);
+        const r = (v as (...a: unknown[]) => unknown).apply(target, args);
+        if (r instanceof CanvasGradient) {
+          const add = r.addColorStop.bind(r);
+          r.addColorStop = (o: number, c: string) => {
+            list.push(`stop(${fmt(o)},${c})`);
+            add(o, c);
+          };
+        }
+        return r;
+      };
+    },
+    set(target, key, v) {
+      list.push(`${String(key)}=${fmt(v)}`);
+      return Reflect.set(target, key, v, target);
+    },
+  });
+}
+
+// SANS is the chrome's type, used to measure rail labels before they are drawn.
+const SANS = "Inter, system-ui, -apple-system, 'Segoe UI', sans-serif";
+let measureCtx: CanvasRenderingContext2D | null = null;
+
+/** textWidth returns the width of text in px at the given CSS font. */
+function textWidth(text: string, font: string): number {
+  measureCtx ??= document.createElement('canvas').getContext('2d');
+  if (!measureCtx) return text.length * 8;
+  measureCtx.font = font;
+  return measureCtx.measureText(text).width;
+}
+
+// CAPTION_ROOM is the height kept free above the stage's foot for the caption, in px: three
+// lines of the phone caption, its padding, and its margin.
+const CAPTION_ROOM = 104;
+
+// SCALE_STEPS are the lengths the scale bar may show, in meters.
+const SCALE_STEPS = [10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000];
+
+/** scaleFor returns the scale bar's length in px and its text for a zoom at a latitude. */
+function scaleFor(zoom: number, lat: number, maxPx: number): [number, string] {
+  const mpp = (40075016.686 * Math.cos((lat * Math.PI) / 180)) / (512 * 2 ** zoom);
+  let m = SCALE_STEPS[0];
+  for (const s of SCALE_STEPS) if (s / mpp <= maxPx) m = s;
+  return [m / mpp, m >= 1000 ? `${m / 1000} km` : `${m} m`];
+}
+
+/** PeopleList lists the people a chapter has named so far, each with a link to a biography. */
+function PeopleList({ people, onOpen }: { people: Mark[]; onOpen: () => void }) {
+  if (!people.length) return <p className="text-[14px] leading-relaxed text-[#efe4c8]/60">No one named yet. People appear here as the story names them.</p>;
+  return (
+    <ul className="flex flex-col gap-2">
+      {people.map((m) => (
+        <li key={m.id} data-person={m.person!.name} className="flex items-center justify-between gap-3 rounded-lg border border-[#2a303c] bg-[#121722] px-3 py-2">
+          <span className="min-w-0 text-[14px] font-semibold text-[#f4f1e8]">{m.person!.name}</span>
+          <a
+            href={m.person!.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={onOpen}
+            className="inline-flex h-9 shrink-0 items-center rounded-full border border-[#c9a24a]/60 px-3 text-[13px] text-[#efe4c8] hover:bg-[#c9a24a]/15"
+          >
+            Biography &#8599;
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /** SceneStage plays a battle's curated scene, one chapter at a time. */
-export default function SceneStage({ battleId, onClose }: SceneStageProps) {
+export default function SceneStage({ battleId, chapter: chapter0, onChapter, onClose }: SceneStageProps) {
   const [{ q, off, t: t0, mode: mode0 }] = useState(readSwitches);
+  const [want] = useState(() => q.get('ch') ?? chapter0 ?? null);
+  const wide = useMediaQuery('(min-width: 1024px) and (min-height: 501px)');
+  const rootEl = useRef<HTMLDivElement>(null);
   const mapEl = useRef<HTMLDivElement>(null);
   const cvEl = useRef<HTMLCanvasElement>(null);
-  const scrubEl = useRef<HTMLInputElement>(null);
+  const railEl = useRef<HTMLDivElement>(null);
+  const headEl = useRef<HTMLDivElement>(null);
+  const fillEl = useRef<HTMLDivElement>(null);
+  const scaleBarEl = useRef<HTMLDivElement>(null);
+  const scaleTextEl = useRef<HTMLSpanElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const narrRef = useRef<Narration | null>(null);
   const projRef = useRef<Project | null>(null);
@@ -122,6 +232,11 @@ export default function SceneStage({ battleId, onClose }: SceneStageProps) {
     ready: false,
     hot: [],
     fs: newFrameState(),
+    chrome: [],
+    stopAt: null,
+    carry: 0,
+    rec: null,
+    zoom: -1,
   }));
   const loop = useRef(loop0);
   const fps = useRef<FpsLog>({ top: [], tilt: [], draw: [], slow: 0 });
@@ -140,12 +255,36 @@ export default function SceneStage({ battleId, onClose }: SceneStageProps) {
   const [silent, setSilent] = useState(false);
   const [fpsText, setFpsText] = useState<string | null>(null);
   const [pointer, setPointer] = useState(false);
+  const [ended, setEnded] = useState(false);
+  const [named, setNamed] = useState('');
+  const [panelOpen, setPanelOpen] = useState(false);
+  const [railW, setRailW] = useState(0);
+  const [mapH, setMapH] = useState(0);
 
   const chapter: Chapter | null = scene ? scene.chapters[chIdx] ?? null : null;
   const chRef = useRef<Chapter | null>(null);
+  const chIdxRef = useRef(0);
   useEffect(() => {
     chRef.current = chapter;
-  }, [chapter]);
+    chIdxRef.current = chIdx;
+  }, [chapter, chIdx]);
+  useEffect(() => {
+    if (chapter) onChapter?.(chapter.id);
+  }, [chapter, onChapter]);
+
+  const rail: RailLayout | null = useMemo(
+    () => (scene ? railLayout(scene.chapters.map((c) => ({ id: c.id, day: c.day, ms: c.endMs })), railW) : null),
+    [scene, railW],
+  );
+  const railRef = useRef<RailLayout | null>(null);
+  useEffect(() => {
+    railRef.current = rail;
+  }, [rail]);
+
+  const people = useMemo(() => {
+    const ids = new Set(named.split(',').filter(Boolean));
+    return (chapter?.marks ?? []).filter((m) => m.person && ids.has(m.id));
+  }, [chapter, named]);
 
   const setPlaying = useCallback((v: boolean) => {
     loop.current.playing = v;
@@ -167,7 +306,6 @@ export default function SceneStage({ battleId, onClose }: SceneStageProps) {
           sc.ground.period ? fetch(`${base}/${sc.ground.period}`).then((x) => (x.ok ? x.json() : null)).catch(() => null) : null,
         ]);
         if (!live) return;
-        const want = q.get('ch');
         const i = want ? sc.chapters.findIndex((c) => c.id === want) : -1;
         setChIdx(i >= 0 ? i : 0);
         setManifest(m as Record<string, ClipInfo> | null);
@@ -180,7 +318,44 @@ export default function SceneStage({ battleId, onClose }: SceneStageProps) {
     return () => {
       live = false;
     };
-  }, [battleId, q]);
+  }, [battleId, want]);
+
+  // measureChrome takes the screen boxes labels keep clear of: the app's corner pills and every
+  // element of the frame marked data-chrome that sits over the map.
+  const measureChrome = useCallback(() => {
+    const cv = cvEl.current, root = rootEl.current;
+    if (!cv || !root) return;
+    const c = cv.getBoundingClientRect();
+    const boxes: Box[] = [];
+    const add = (x0: number, y0: number, x1: number, y1: number) => {
+      const b: Box = [x0 - c.left, y0 - c.top, x1 - c.left, y1 - c.top];
+      if (b[2] > 0 && b[0] < c.width && b[3] > 0 && b[1] < c.height) boxes.push(b);
+    };
+    // Bands just past the top and bottom edges, so no label is cut there either.
+    boxes.push([-1e4, -1e4, 1e4, 0], [-1e4, c.height, 1e4, c.height + 1e4]);
+    add(0, 0, OVERLAY_HOME_CLEARANCE, OVERLAY_BAND);
+    add(innerWidth - OVERLAY_DONATE_CLEARANCE, 0, innerWidth, OVERLAY_BAND);
+    root.querySelectorAll('[data-chrome]').forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden') add(r.left, r.top, r.right, r.bottom);
+    });
+    loop.current.chrome = boxes;
+  }, []);
+  useLayoutEffect(measureChrome);
+
+  // The rail's width, so chapters can be laid out as wide as they are long.
+  useLayoutEffect(() => {
+    const el = railEl.current, root = rootEl.current;
+    if (!el || !root) return;
+    const ro = new ResizeObserver(() => {
+      setRailW(el.clientWidth);
+      setMapH(mapEl.current?.clientHeight ?? 0);
+      measureChrome();
+    });
+    ro.observe(el);
+    ro.observe(root);
+    return () => ro.disconnect();
+  }, [scene, measureChrome]);
 
   // Build the map once the scene is in. The overlay draws in the map's render.
   useEffect(() => {
@@ -241,15 +416,22 @@ export default function SceneStage({ battleId, onClose }: SceneStageProps) {
       }
       L.fs.labels.layout = !off.has('layout');
       const d0 = performance.now();
-      // Labels keep clear of the corner pills the app holds over every overlay, the back
-      // button, and the chapter list.
-      const chrome: [number, number, number, number][] = [
-        [0, 0, OVERLAY_HOME_CLEARANCE, OVERLAY_BAND],
-        [W - OVERLAY_DONATE_CLEARANCE, 0, W, OVERLAY_BAND],
-        [0, OVERLAY_BAND, 170, OVERLAY_BAND + 44 * (scene.chapters.length + 1)],
-      ];
-      L.hot = drawFrame({ g, width: W, height: H, project, scene, chapter: ch, t: L.t, chrome }, L.fs);
+      const list: string[] | null = L.rec ? [] : null;
+      const gg = list ? recorder(g, list) : g;
+      L.hot = drawFrame({ g: gg, width: W, height: H, project, scene, chapter: ch, t: L.t, chrome: L.chrome }, L.fs);
+      // The pure control: a puff that drifts with play time summed across frames, so a scrubbed
+      // frame and a played one at the same time differ.
+      if (off.has('pure')) {
+        gg.fillStyle = 'rgba(244,241,232,0.6)';
+        gg.beginPath();
+        gg.arc((L.carry * 0.05) % W, H * 0.5, 14, 0, 7);
+        gg.fill();
+      }
       L.fs.labels.snap = false;
+      if (list && L.rec) {
+        L.rec(list);
+        L.rec = null;
+      }
       if (L.playing) fps.current.draw.push(performance.now() - d0);
     });
     const unfollow = () => {
@@ -260,7 +442,9 @@ export default function SceneStage({ battleId, onClose }: SceneStageProps) {
     const hit = (x: number, y: number) => L.hot.find((h) => x >= h.x0 && x <= h.x1 && y >= h.y0 && y <= h.y1);
     map.on('click', (e) => {
       const h = hit(e.point.x, e.point.y);
-      if (h) window.open(h.link, '_blank', 'noopener');
+      if (!h) return;
+      setPlaying(false);
+      window.open(h.link, '_blank', 'noopener');
     });
     map.on('mousemove', (e) => setPointer(!!hit(e.point.x, e.point.y)));
     return () => {
@@ -270,7 +454,7 @@ export default function SceneStage({ battleId, onClose }: SceneStageProps) {
       mapRef.current = null;
       L.ready = false;
     };
-  }, [scene, period, off, q]);
+  }, [scene, period, off, q, setPlaying]);
 
   // Each chapter gets its own narration, and opens at its start with fresh labels.
   useEffect(() => {
@@ -295,12 +479,8 @@ export default function SceneStage({ battleId, onClose }: SceneStageProps) {
 
   useEffect(() => () => narrRef.current?.stop(), []);
 
-  // The scrub bar's range arrives with the chapter, so its value is set once the range exists.
-  useEffect(() => {
-    if (chapter && scrubEl.current) scrubEl.current.value = String(Math.round(loop.current.t));
-  }, [chapter]);
-
-  // The frame loop: advance time, stop at each hold, follow the camera, keep the voice in step.
+  // The frame loop: advance time, stop at each hold, follow the camera, keep the voice in step,
+  // and move the rail's playhead and the scale bar.
   useEffect(() => {
     if (!scene) return;
     let raf = 0;
@@ -316,6 +496,7 @@ export default function SceneStage({ battleId, onClose }: SceneStageProps) {
       if (moving && dt > 0 && dt < 1000) (tiltWeight(ch, L.t, L.mode) > 0.01 ? fps.current.tilt : fps.current.top).push(dt);
       if (moving) {
         const before = L.t;
+        L.carry += dt;
         L.t = Math.min(ch.endMs, L.t + dt * L.rate);
         for (const h of ch.holds ?? []) {
           if (before < h.t && L.t >= h.t) {
@@ -325,9 +506,9 @@ export default function SceneStage({ battleId, onClose }: SceneStageProps) {
         }
         if (L.t >= ch.endMs) {
           setPlaying(false);
+          setEnded(true);
           if (q.get('fps') && !fpsText) setFpsText(fpsReport(fps.current, map));
         }
-        if (scrubEl.current) scrubEl.current.value = String(Math.round(L.t));
       }
       if (L.follow) {
         const v = camAt(ch, L.t, L.mode, map.getContainer().clientWidth);
@@ -336,10 +517,34 @@ export default function SceneStage({ battleId, onClose }: SceneStageProps) {
       if (L.ready) map.triggerRepaint();
       const n = narrRef.current;
       if (n) L.t = n.sync(ch.sentences, L.t, moving ? dt * L.rate : 0, L.playing, L.rate, ch.endMs);
+      if (L.stopAt !== null && L.t >= L.stopAt) {
+        L.t = L.stopAt;
+        L.stopAt = null;
+        setPlaying(false);
+      }
+      const R = railRef.current;
+      if (R && headEl.current && fillEl.current) {
+        const x = railX(R, chIdxRef.current, L.t), seg = R.segs.find((s) => s.i === chIdxRef.current);
+        headEl.current.style.transform = `translateX(${x}px)`;
+        fillEl.current.style.left = `${seg ? seg.x0 : 0}px`;
+        fillEl.current.style.width = `${Math.max(0, x - (seg ? seg.x0 : 0))}px`;
+      }
+      const sec = String(Math.round(L.t / 1000));
+      if (railEl.current && railEl.current.getAttribute('aria-valuenow') !== sec) railEl.current.setAttribute('aria-valuenow', sec);
+      const ids = (ch.marks ?? []).filter((m) => m.person && L.t >= m.t).map((m) => m.id).join(',');
+      setNamed(ids);
+      const z = map.getZoom();
+      if (Math.abs(z - L.zoom) > 0.002 && scaleBarEl.current && scaleTextEl.current) {
+        L.zoom = z;
+        const [px, text] = scaleFor(z, map.getCenter().lat, 96);
+        scaleBarEl.current.style.width = `${px}px`;
+        scaleTextEl.current.textContent = text;
+        measureChrome();
+      }
     };
     raf = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(raf);
-  }, [scene, setPlaying, q, fpsText]);
+  }, [scene, setPlaying, q, fpsText, measureChrome]);
 
   const unlock = () => {
     const n = narrRef.current;
@@ -354,12 +559,16 @@ export default function SceneStage({ battleId, onClose }: SceneStageProps) {
     L.t = t;
     L.follow = true;
     L.fs.labels.snap = true;
-    if (scrubEl.current) scrubEl.current.value = String(Math.round(t));
+    const ch = chRef.current;
+    setEnded(!!ch && t >= ch.endMs);
   };
 
   const pickChapter = (i: number) => {
+    if (!scene) return;
     setPlaying(false);
     setChIdx(i);
+    chRef.current = scene.chapters[i] ?? null;
+    chIdxRef.current = i;
     loop.current.fs = newFrameState();
     jump(0);
   };
@@ -386,150 +595,318 @@ export default function SceneStage({ battleId, onClose }: SceneStageProps) {
     setSoundOn(n.soundOn);
   };
 
+  // railScrub sets the chapter and scene time from a place on the rail.
+  const railScrub = (clientX: number) => {
+    const el = railEl.current, R = railRef.current;
+    if (!el || !R) return;
+    const p = railPlace(R, clientX - el.getBoundingClientRect().left);
+    setPlaying(false);
+    if (p.i !== chIdxRef.current) pickChapter(p.i);
+    jump(p.t);
+  };
+
   // The screen gate's handle, only with ?gate=1.
-  const gate = useRef({ jump, pickMode, setPlaying });
+  const gate = useRef({ jump, pickMode, setPlaying, pickChapter });
   useEffect(() => {
-    gate.current = { jump, pickMode, setPlaying };
+    gate.current = { jump, pickMode, setPlaying, pickChapter };
   });
   useEffect(() => {
     if (!q.get('gate')) return;
     const w = window as unknown as { __scene?: unknown };
+    const L = loop.current;
     w.__scene = {
       map: () => mapRef.current,
       project: (lon: number, lat: number) => projRef.current?.(lon, lat),
       jump: (t: number) => gate.current.jump(t),
       mode: (m: CamMode) => gate.current.pickMode(m),
       play: (v: boolean) => gate.current.setPlaying(v),
-      t: () => loop.current.t,
-      labels: () => loop.current.fs.labels.drawn,
+      t: () => L.t,
+      labels: () => L.fs.labels.drawn,
       draws: () => fps.current.draw,
-      ready: () => loop.current.ready,
+      ready: () => L.ready,
+      chapter: () => chRef.current?.id ?? null,
+      playing: () => L.playing,
+      sentence: () => {
+        const ch = chRef.current;
+        if (!ch) return -1;
+        let k = -1;
+        ch.sentences.forEach((s, i) => { if (L.t >= s.at) k = i; });
+        return k;
+      },
+      playTo: (t: number) => {
+        L.stopAt = t;
+        gate.current.setPlaying(true);
+      },
+      drawList: () => new Promise<string[]>((res) => { L.rec = res; }),
+      caption: () => L.fs.captionBox,
+      chrome: () => L.chrome,
     };
     return () => {
       delete w.__scene;
     };
   }, [q]);
 
-  const btn = 'h-10 min-w-[44px] shrink-0 whitespace-nowrap rounded-full border px-3.5 text-sm';
-  const idle = `${btn} border-[#39404d] bg-[#161a22] text-[#efe4c8]`;
-  const on = `${btn} border-[#efe4c8] bg-[#efe4c8] text-[#0b0e14]`;
+  const seg = 'h-11 min-w-[44px] whitespace-nowrap border-y border-r border-[#39404d] px-3 text-sm first:rounded-l-full first:border-l last:rounded-r-full';
+  const idle = `${seg} bg-[#161a22] text-[#efe4c8]`;
+  const on = `${seg} bg-[#efe4c8] text-[#0b0e14]`;
 
   if (error) {
     return (
       <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-[#0a0e1a] text-[#efe4c8]">
         <p>{error}</p>
-        <button type="button" className={idle} onClick={onClose}>Back</button>
+        <button type="button" className="h-10 rounded-full border border-[#39404d] bg-[#161a22] px-4 text-sm" onClick={onClose}>Back</button>
       </div>
     );
   }
 
+  const next = scene && chIdx + 1 < scene.chapters.length ? scene.chapters[chIdx + 1] : null;
+  const forceRow = off.has('rows');
+  const phoneBar = `calc(${SCENE_BAR_PHONE}px + env(safe-area-inset-bottom))`;
+  const railFont = `600 11px ${SANS}`, dayFont = `600 10px ${SANS}`;
+
+  const title = chapter && (
+    <div data-ui data-chrome={wide ? undefined : ''} className={wide ? 'flex min-w-0 items-baseline gap-3' : 'flex min-w-0 flex-col rounded-2xl border border-[#39404d] bg-[#0a0c10]/80 px-3 py-1'}>
+      <h2 className={wide ? 'shrink-0 text-base font-semibold text-white' : 'text-[13px] font-semibold leading-tight text-white'}>{chapter.title}</h2>
+      <span className={wide ? 'inline-flex h-6 shrink-0 items-center rounded-full border border-[#39404d] bg-[#161a22] px-2 text-[11px] font-semibold text-[#efe4c8]' : 'text-[11px] leading-tight text-[#efe4c8]/75'}>
+        {chapter.day}
+      </span>
+      {wide && <span className="hidden truncate text-xs text-[#efe4c8]/55 xl:block">{chapter.kicker}</span>}
+    </div>
+  );
+
+  const panelBody = chapter && (
+    <>
+      <div className="text-[10px] uppercase tracking-[0.18em] text-[#efe4c8]/50">{chapter.day}</div>
+      <h3 className="mb-1 mt-1 text-lg font-semibold text-white">{chapter.title}</h3>
+      <p className="mb-5 text-[14px] text-[#efe4c8]/65">{chapter.kicker}</p>
+      <div className="mb-2 text-[10px] uppercase tracking-[0.18em] text-[#efe4c8]/50">People named so far</div>
+      <PeopleList people={people} onOpen={() => setPlaying(false)} />
+    </>
+  );
+
   return (
     <div
-      className="fixed inset-0 z-50 overflow-hidden bg-[#0a0e1a] text-[#efe4c8]"
+      ref={rootEl}
+      className="fixed inset-0 z-50 flex flex-col overflow-hidden bg-[#0a0e1a] text-[#efe4c8]"
       data-scene-stage
       data-ready={!loading}
       onPointerDownCapture={unlock}
     >
-      <div className="absolute inset-x-0 top-0 bottom-[calc(108px+env(safe-area-inset-bottom))] sm:bottom-16">
-        {/* Inline position: MapLibre's own sheet sets its container to relative, which beats a class. */}
-        <div ref={mapEl} style={{ position: 'absolute', inset: 0, cursor: pointer ? 'pointer' : undefined }} />
-        <div className="pointer-events-none absolute inset-0" style={{ background: WARM_WASH, mixBlendMode: 'soft-light' }} />
-        {/* The studies draw their text with the browser's own smoothing; the app's antialiased thins it. */}
-        <canvas ref={cvEl} className="pointer-events-none absolute inset-0 h-full w-full subpixel-antialiased" />
-        {scene && (
-          <div
-            className="pointer-events-none absolute right-2.5 max-w-[60%] text-right text-[10px] text-[#efe4c8]/60 sm:max-w-[420px] sm:text-[11px]"
-            style={{ top: OVERLAY_BAND }}
-          >
-            {scene.ground.credit}
-            {silent ? ' Some narration is muted because its text changed.' : ''}
-          </div>
-        )}
-        <button
-          type="button"
-          onClick={onClose}
-          style={{ top: OVERLAY_BAND }}
-          className="absolute left-3 z-30 rounded-lg border border-[#c9a24a]/60 bg-[#0a0c10]/80 px-3 py-2 text-sm font-semibold text-[#f4f1e8]"
+      {wide && (
+        <header
+          className="flex h-16 shrink-0 items-center justify-between gap-3 border-b border-[#1f2430] bg-[#0b0e14]"
+          style={{ paddingLeft: OVERLAY_HOME_CLEARANCE, paddingRight: OVERLAY_DONATE_CLEARANCE }}
         >
-          &larr; Back
-        </button>
-        {scene && scene.chapters.length > 1 && (
-          <div className="absolute left-3 z-30 flex flex-col gap-1.5" style={{ top: OVERLAY_BAND + 48 }}>
-            {scene.chapters.map((c, i) => (
-              <button key={c.id} type="button" onClick={() => pickChapter(i)} className={`${i === chIdx ? on : idle} h-8 text-xs`}>
-                {c.title}
+          {title}
+          <CloseButton onClick={onClose} label="Exit the scene" tone="elevated" />
+        </header>
+      )}
+      <div className="flex min-h-0 flex-1">
+        <div data-scene-map className="relative min-w-0 flex-1">
+          {/* Inline position: MapLibre's own sheet sets its container to relative, which beats a class. */}
+          <div ref={mapEl} style={{ position: 'absolute', inset: 0, cursor: pointer ? 'pointer' : undefined }} />
+          <div className="pointer-events-none absolute inset-0" style={{ background: WARM_WASH, mixBlendMode: 'soft-light' }} />
+          {/* The studies draw their text with the browser's own smoothing; the app's antialiased thins it. */}
+          <canvas ref={cvEl} className="pointer-events-none absolute inset-0 h-full w-full subpixel-antialiased" />
+          {scene && (
+            <div className="pointer-events-none absolute inset-x-3 z-30 flex flex-col gap-2" style={{ top: wide ? 10 : OVERLAY_BAND }}>
+              {!wide && (
+                <div className="pointer-events-auto flex items-center gap-2">
+                  <div data-ui data-chrome="" className="shrink-0">
+                    <CloseButton onClick={onClose} label="Exit the scene" tone="elevated" large />
+                  </div>
+                  {title}
+                  <div className="flex-1" />
+                  <button
+                    type="button"
+                    data-ui
+                    data-chrome=""
+                    aria-expanded={panelOpen}
+                    onClick={() => setPanelOpen((v) => !v)}
+                    className={`h-11 shrink-0 whitespace-nowrap rounded-full border px-3 text-sm ${panelOpen ? 'border-[#efe4c8] bg-[#efe4c8] text-[#0b0e14]' : 'border-[#39404d] bg-[#0a0c10]/80 text-[#efe4c8]'}`}
+                  >
+                    People {people.length}
+                  </button>
+                </div>
+              )}
+              <div className="relative">
+                {/* The scale bar and the ground credit share one row. */}
+                <div data-credit-row className={`flex items-start justify-between gap-3 ${!wide && panelOpen ? 'invisible' : ''}`} style={{ textShadow: '0 1px 2px rgba(0,0,0,0.85)' }}>
+                  <div data-ui data-chrome="" className="flex shrink-0 flex-col items-start gap-0.5 pt-0.5" aria-label="Scale">
+                    <span ref={scaleTextEl} className="text-[10px] font-semibold text-[#efe4c8]/85 sm:text-[11px]" />
+                    <div ref={scaleBarEl} className="h-[5px] border-x-2 border-b-2 border-[#efe4c8]/85 shadow-[0_1px_2px_rgba(0,0,0,0.6)]" style={{ width: 0 }} />
+                  </div>
+                  <div data-ui data-chrome="" className="min-w-0 max-w-[420px] text-right text-[10px] text-[#efe4c8]/65 sm:text-[11px]">
+                    {scene.ground.credit}
+                    {silent ? ' Some narration is muted because its text changed.' : ''}
+                  </div>
+                </div>
+                {!wide && panelOpen && (
+                  <div
+                    data-ui
+                    data-chrome=""
+                    data-people-panel
+                    className="pointer-events-auto absolute inset-x-0 top-0 overflow-y-auto rounded-xl border border-[#2a303c] bg-[#0c101c]/95 p-4"
+                    style={{ maxHeight: Math.max(120, mapH - OVERLAY_BAND - SCENE_ROW - 8 - CAPTION_ROOM) }}
+                  >
+                    {panelBody}
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+          {ended && !loading && !askStart && chapter && (
+            <div data-ui data-chrome="" data-end-card className="absolute bottom-4 left-1/2 z-30 flex w-[min(92%,360px)] -translate-x-1/2 flex-col items-center gap-2 rounded-2xl border border-[#2a303c] bg-[#0a0c10]/90 px-4 py-3 text-center">
+              <div className="text-[13px] text-[#efe4c8]/80">{chapter.title} ends here.</div>
+              {next ? (
+                <button
+                  type="button"
+                  className="min-h-11 w-full rounded-full bg-[#f0d36a] px-3 py-2 text-[14px] font-semibold text-[#1a1408]"
+                  onClick={() => {
+                    pickChapter(chIdx + 1);
+                    setPlaying(true);
+                  }}
+                >
+                  Next: {next.title} &middot; {next.day}
+                </button>
+              ) : (
+                <button type="button" className="min-h-11 w-full rounded-full bg-[#f0d36a] px-3 py-2 text-[14px] font-semibold text-[#1a1408]" onClick={onClose}>
+                  Back to the battle
+                </button>
+              )}
+              <button
+                type="button"
+                className="h-10 rounded-full border border-[#39404d] bg-[#161a22] px-4 text-sm"
+                onClick={() => {
+                  jump(0);
+                  setPlaying(true);
+                }}
+              >
+                Watch again
+              </button>
+            </div>
+          )}
+          {askStart && !loading && (
+            <div className="absolute inset-0 z-40 flex items-center justify-center bg-[#06080c]/45">
+              <button
+                type="button"
+                className="cursor-pointer rounded-full bg-[#f0d36a] px-7 py-4 text-xl font-semibold text-[#1a1408] shadow-[0_8px_30px_rgba(0,0,0,0.5)]"
+                onClick={() => {
+                  setAskStart(false);
+                  unlock();
+                  setPlaying(true);
+                }}
+              >
+                &#9654;&nbsp; Play with sound
+              </button>
+            </div>
+          )}
+          {loading && (
+            <div className="absolute inset-0 z-40 flex flex-col items-center justify-center gap-3.5 bg-[#0a0e1a] text-[15px]">
+              <div>{scene ? `Loading the ground for ${chapter?.title ?? 'the battle'}` : 'Loading the scene'}</div>
+              <div className="relative h-[3px] w-[180px] overflow-hidden rounded-sm bg-[#efe4c8]/15">
+                <div className="absolute inset-y-0 w-2/5 rounded-sm bg-[#efe4c8]" style={{ animation: 'loading-sliver 1.1s ease-in-out infinite' }} />
+              </div>
+            </div>
+          )}
+          {fpsText && (
+            <div className="absolute left-1/2 top-[28%] z-20 max-w-[96vw] -translate-x-1/2 -translate-y-1/2 whitespace-pre rounded-xl bg-[#0a0c10]/90 px-5 py-4 text-[min(18px,3.6vw)] font-semibold leading-normal">
+              {fpsText}
+            </div>
+          )}
+        </div>
+        {wide && (
+          <aside data-people-panel className="w-[320px] shrink-0 overflow-y-auto border-l border-[#1f2430] bg-[#0c101c] p-5">
+            {panelBody}
+          </aside>
+        )}
+      </div>
+      <div
+        data-scene-bar
+        className={`flex shrink-0 border-t ${forceRow ? '' : 'min-h-[var(--bar)]'} sm:min-h-0 border-[#1f2430] bg-[#0b0e14] px-2.5 pb-[calc(8px+env(safe-area-inset-bottom))] pt-2 sm:h-16 sm:flex-row sm:items-center sm:gap-3 sm:px-3.5 sm:py-0 ${forceRow ? 'flex-row items-center gap-2' : 'flex-col gap-1.5'}`}
+        style={{ '--bar': phoneBar } as CSSProperties}
+      >
+        <div data-controls className={`flex shrink-0 gap-1.5 sm:order-1 sm:gap-0 ${forceRow ? 'flex-row' : 'order-2 flex-col'} sm:flex-row`}>
+          <div className="flex sm:mr-0">
+            <button type="button" data-ui className={`${idle} flex-1 sm:flex-none`} onClick={togglePlay}>{playing ? 'Pause' : 'Play'}</button>
+            <button
+              type="button"
+              data-ui
+              className={`${idle} flex-1 sm:flex-none`}
+              onClick={() => {
+                const r = rate === 1 ? 0.5 : 1;
+                loop.current.rate = r;
+                setRateState(r);
+              }}
+            >
+              {rate === 1 ? '1x' : '1/2x'}
+            </button>
+            <button type="button" data-ui className={`${soundOn ? on : idle} flex-1 sm:flex-none sm:rounded-r-none`} aria-pressed={soundOn} onClick={toggleSound}>Sound</button>
+          </div>
+          <div className="flex">
+            {MODES.map((m) => (
+              <button key={m.id} type="button" data-ui onClick={() => pickMode(m.id)} className={`${mode === m.id ? on : idle} flex-1 sm:flex-none sm:first:rounded-l-none sm:first:border-l-0`}>
+                {m.label}
               </button>
             ))}
           </div>
-        )}
-        {askStart && !loading && (
-          <div className="absolute inset-0 z-40 flex items-center justify-center bg-[#06080c]/45">
-            <button
-              type="button"
-              className="cursor-pointer rounded-full bg-[#f0d36a] px-7 py-4 text-xl font-semibold text-[#1a1408] shadow-[0_8px_30px_rgba(0,0,0,0.5)]"
-              onClick={() => {
-                setAskStart(false);
-                unlock();
-                setPlaying(true);
-              }}
-            >
-              &#9654;&nbsp; Play with sound
-            </button>
-          </div>
-        )}
-        {loading && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3.5 bg-[#0a0e1a] text-[15px]">
-            <div>{scene ? `Loading the ground for ${chapter?.title ?? 'the battle'}` : 'Loading the scene'}</div>
-            <div className="relative h-[3px] w-[180px] overflow-hidden rounded-sm bg-[#efe4c8]/15">
-              <div className="absolute inset-y-0 w-2/5 rounded-sm bg-[#efe4c8]" style={{ animation: 'loading-sliver 1.1s ease-in-out infinite' }} />
-            </div>
-          </div>
-        )}
-        {fpsText && (
-          <div className="absolute left-1/2 top-[40%] z-20 max-w-[96vw] -translate-x-1/2 -translate-y-1/2 whitespace-pre rounded-xl bg-[#0a0c10]/90 px-5 py-4 text-[min(18px,3.6vw)] font-semibold leading-normal">
-            {fpsText}
-          </div>
-        )}
-      </div>
-      <div className="absolute inset-x-0 bottom-0 flex h-[calc(108px+env(safe-area-inset-bottom))] flex-wrap content-center items-center gap-2 border-t border-[#1f2430] bg-[#0b0e14] px-2.5 pb-[calc(8px+env(safe-area-inset-bottom))] pt-2 sm:h-16 sm:flex-nowrap sm:gap-2.5 sm:px-3.5 sm:py-0">
-        <button type="button" className={idle} onClick={togglePlay}>{playing ? 'Pause' : 'Play'}</button>
-        <button
-          type="button"
-          className={idle}
-          onClick={() => {
-            const r = rate === 1 ? 0.5 : 1;
-            loop.current.rate = r;
-            setRateState(r);
+        </div>
+        <div
+          ref={railEl}
+          role="slider"
+          tabIndex={0}
+          aria-label="Chapters and time"
+          aria-valuemin={0}
+          aria-valuemax={Math.round((chapter?.endMs ?? 0) / 1000)}
+          aria-valuenow={0}
+          aria-valuetext={chapter ? `${chapter.day}, ${chapter.title}` : undefined}
+          data-rail
+          className={`relative min-w-0 flex-1 cursor-pointer touch-none select-none sm:order-2 ${forceRow ? '' : 'order-1'}`}
+          style={{ height: SCENE_ROW, minHeight: SCENE_ROW, maxHeight: SCENE_ROW }}
+          onPointerDown={(e) => {
+            e.currentTarget.setPointerCapture(e.pointerId);
+            railScrub(e.clientX);
+          }}
+          onPointerMove={(e) => {
+            if (e.currentTarget.hasPointerCapture(e.pointerId)) railScrub(e.clientX);
+          }}
+          onKeyDown={(e) => {
+            const ch = chRef.current;
+            if (!ch) return;
+            const t = loop.current.t;
+            const to = e.key === 'ArrowLeft' ? t - 2000 : e.key === 'ArrowRight' ? t + 2000 : e.key === 'Home' ? 0 : e.key === 'End' ? ch.endMs : null;
+            if (to === null) return;
+            e.preventDefault();
+            setPlaying(false);
+            jump(Math.max(0, Math.min(ch.endMs, to)));
           }}
         >
-          {rate === 1 ? '1x' : '1/2x'}
-        </button>
-        <button type="button" className={soundOn ? on : idle} aria-pressed={soundOn} onClick={toggleSound}>Sound</button>
-        <input
-          ref={scrubEl}
-          type="range"
-          min={0}
-          max={chapter?.endMs ?? 0}
-          step={33}
-          defaultValue={t0}
-          aria-label="Scrub"
-          className="min-w-0 flex-1 accent-[#efe4c8]"
-          onInput={(e) => {
-            setPlaying(false);
-            jump(Number((e.target as HTMLInputElement).value));
-          }}
-        />
-        <div className="flex basis-full sm:contents">
-          {MODES.map((m) => (
-            <button
-              key={m.id}
-              type="button"
-              onClick={() => pickMode(m.id)}
-              className={`${mode === m.id ? on : idle} flex-1 rounded-none first:rounded-l-full last:rounded-r-full sm:flex-none sm:rounded-full sm:first:rounded-full sm:last:rounded-full`}
-            >
-              {m.label}
-            </button>
-          ))}
+          {rail?.days.map((d) =>
+            textWidth(d.day.toUpperCase(), dayFont) * 1.15 + 4 <= d.x1 - d.x0 ? (
+              <div key={d.day} data-ui className="pointer-events-none absolute top-0 whitespace-nowrap text-[10px] font-semibold uppercase leading-[14px] tracking-[0.1em] text-[#efe4c8]/60" style={{ left: d.x0, fontFamily: SANS }}>
+                {d.day}
+              </div>
+            ) : null,
+          )}
+          {rail?.segs.map((s) => {
+            const c = scene!.chapters[s.i], w = s.x1 - s.x0, fits = textWidth(c.title, railFont) + 14 <= w;
+            return (
+              <div
+                key={s.id}
+                data-rail-seg={s.id}
+                className={`pointer-events-none absolute top-[16px] flex h-[26px] items-center overflow-hidden rounded-md border px-1.5 ${s.i === chIdx ? 'border-[#efe4c8]/70 bg-[#1d2330]' : 'border-[#39404d] bg-[#121620]'}`}
+                style={{ left: s.x0, width: w }}
+              >
+                {fits && (
+                  <span data-ui className="whitespace-nowrap text-[11px] font-semibold text-[#efe4c8]" style={{ fontFamily: SANS }}>
+                    {c.title}
+                  </span>
+                )}
+              </div>
+            );
+          })}
+          <div ref={fillEl} className="pointer-events-none absolute top-[16px] h-[26px] rounded-l-md bg-[#efe4c8]/20" />
+          <div ref={headEl} className="pointer-events-none absolute left-[-1.5px] top-[12px] h-[32px] w-[3px] rounded bg-[#f0d36a] shadow-[0_0_6px_rgba(240,211,106,0.8)]" />
         </div>
       </div>
     </div>

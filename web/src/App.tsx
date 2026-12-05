@@ -186,24 +186,27 @@ interface Filters {
   quality: string;
 }
 
-function parseHash(): { battleId?: string; phase?: number; replay?: boolean } {
+function parseHash(): { battleId?: string; phase?: number; replay?: boolean; chapter?: string } {
   const h = window.location.hash.replace(/^#/, '');
   if (!h) return {};
   const params = new URLSearchParams(h);
-  const out: { battleId?: string; phase?: number; replay?: boolean } = {};
+  const out: { battleId?: string; phase?: number; replay?: boolean; chapter?: string } = {};
   const b = params.get('b');
   if (b) out.battleId = b;
   const p = params.get('phase');
   if (p) out.phase = parseInt(p, 10);
   if (params.get('replay') === '1') out.replay = true;
+  const ch = params.get('ch');
+  if (ch) out.chapter = ch;
   return out;
 }
 
-function writeHash(state: { battleId?: string; phase?: number; replay?: boolean }) {
+function writeHash(state: { battleId?: string; phase?: number; replay?: boolean; chapter?: string }) {
   const params = new URLSearchParams();
   if (state.battleId) params.set('b', state.battleId);
   if (state.replay) params.set('replay', '1');
   if (typeof state.phase === 'number') params.set('phase', String(state.phase));
+  if (state.chapter) params.set('ch', state.chapter);
   const hash = params.toString();
   const newHash = hash ? `#${hash}` : '';
   if (window.location.hash !== newHash) {
@@ -272,6 +275,9 @@ export default function App() {
   // until the scene stage ships. Inside a war walk the walk keeps its own replay.
   const opensScene = !!replayBattle && !replayCinematic && new URLSearchParams(window.location.search).get('scene') === '1';
   const opensNewGettysburg = replayBattle?.id === 'gettysburg-1863' && !replayCinematic && !opensScene;
+  // replayChapter is the scene chapter open on the stage. The hash carries it as ch=, so a link
+  // opens the stage at that chapter.
+  const [replayChapter, setReplayChapter] = useState<string | null>(() => parseHash().chapter ?? null);
   useEffect(() => {
     if (opensNewGettysburg) window.location.replace('/gettysburg/home.html');
   }, [opensNewGettysburg]);
@@ -451,13 +457,13 @@ export default function App() {
   // Mirror state into URL hash for sharable links.
   useEffect(() => {
     if (replayBattle) {
-      writeHash({ battleId: replayBattle.id, replay: true, phase: replayPhase });
+      writeHash({ battleId: replayBattle.id, replay: true, phase: replayPhase, chapter: opensScene ? replayChapter ?? undefined : undefined });
     } else if (selectedBattle) {
       writeHash({ battleId: selectedBattle.id });
     } else {
       writeHash({});
     }
-  }, [selectedBattle, replayBattle, replayPhase]);
+  }, [selectedBattle, replayBattle, replayPhase, opensScene, replayChapter]);
 
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
@@ -596,6 +602,7 @@ export default function App() {
   const handleCloseReplay = useCallback(() => {
     setReplayBattle(null);
     setReplayPhase(0);
+    setReplayChapter(null);
     if (replayCinematic) setCinematicHaltTick((t) => t + 1);
     setReplayCinematic(false);
   }, [replayCinematic]);
@@ -1416,7 +1423,7 @@ export default function App() {
 
       {replayBattle && opensScene && (
         <Suspense fallback={<ChunkFallback label="Preparing the scene" />}>
-          <SceneStage battleId={replayBattle.id} onClose={handleCloseReplay} />
+          <SceneStage battleId={replayBattle.id} chapter={replayChapter} onChapter={setReplayChapter} onClose={handleCloseReplay} />
         </Suspense>
       )}
 
@@ -1456,7 +1463,7 @@ export default function App() {
             title="Back to the globe"
           >
             <span className="inline-block w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.8)]" />
-            <span className="text-[12px] font-semibold tracking-[0.22em] uppercase text-slate-100">BattleSight</span>
+            <span className="text-[12px] font-semibold tracking-[0.14em] uppercase text-slate-100 min-[340px]:tracking-[0.22em]">BattleSight</span>
           </button>
           <div className="fixed right-3 z-[70]" style={{ top: OVERLAY_ROW_TOP }}>
             <SupportUkraineButton />

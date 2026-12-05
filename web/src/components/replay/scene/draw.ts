@@ -81,8 +81,9 @@ export class LabelLayer {
     const n = this.queue.filter((q) => q.text === text).length, key = `${text}#${n}`;
     this.queue.push({ key, text, x, y, o, ground: this.ground, i: this.queue.length, rank });
     if (this.ground) {
-      const s = this.seen.get(key);
-      d.drawLabel(text, x, y + (s ? s.dy : 0), { ...o, alpha: (o.alpha ?? 1) * (s ? s.v : 1) });
+      // A label faded out keeps its last offset, so it is not drawn at all, as in flush.
+      const s = this.seen.get(key), a = (o.alpha ?? 1) * (s ? s.v : 1);
+      if (a > 0.01) d.drawLabel(text, x, y + (s ? s.dy : 0), { ...o, alpha: a });
     }
   }
 

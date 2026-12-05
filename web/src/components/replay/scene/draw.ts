@@ -500,11 +500,11 @@ function drawCaption(d: Drawer, ch: Chapter, t: number, marks: Map<string, Mark>
     g.fillText(l, d.W / 2, y);
     const left = d.W / 2 - g.measureText(l).width / 2;
     for (const ref of s.refs ?? []) {
-      const at = l.indexOf(ref.text), m = marks.get(ref.mark);
-      if (at < 0 || !m?.person) continue;
+      const at = l.indexOf(ref.text), p = ref.person ?? (ref.mark ? marks.get(ref.mark)?.person : undefined);
+      if (at < 0 || !p) continue;
       const x0 = left + g.measureText(l.slice(0, at)).width, x1 = x0 + g.measureText(ref.text).width;
       g.fillRect(x0, y + 3, x1 - x0, 1.5);
-      hot.push({ x0, y0: y - fs, x1, y1: y + 6, name: m.person.name, link: m.person.link });
+      hot.push({ x0, y0: y - fs, x1, y1: y + 6, name: p.name, link: p.link });
     }
   });
   return { box: [(d.W - maxW) / 2, by, (d.W + maxW) / 2, by + bh], hot };

@@ -255,6 +255,18 @@ func TestValidateScene(t *testing.T) { //nolint:funlen // Test function.
 		WantRules: []string{"S1"}, Change: func(in *SceneCheck) { in.Scene.Chapters[0].Pieces[0].Named[1] = []int{15000, 16000, 600, 1000} },
 	}, { // Test 38: S1 a named window that runs backward.
 		WantRules: []string{"S1"}, Change: func(in *SceneCheck) { in.Scene.Chapters[0].Pieces[0].Named[0] = []int{15000, 10000} },
+	}, { // Test 39: A ref to a person with no mark passes.
+		WantRules: nil, Change: func(in *SceneCheck) {
+			in.Scene.Chapters[0].Sentences[1].Refs = []SentenceRef{{Text: "Blue", Person: &Person{Name: "Colonel Blue", Link: "https://example.org/b"}}}
+		},
+	}, { // Test 40: S10 a ref to a person whose link is not https.
+		WantRules: []string{"S10"}, Change: func(in *SceneCheck) {
+			in.Scene.Chapters[0].Sentences[1].Refs = []SentenceRef{{Text: "Blue", Person: &Person{Name: "Colonel Blue", Link: "http://example.org/b"}}}
+		},
+	}, { // Test 41: S10 a ref that names both a mark and a person.
+		WantRules: []string{"S10"}, Change: func(in *SceneCheck) {
+			in.Scene.Chapters[0].Sentences[1].Refs = []SentenceRef{{Text: "Blue", Mark: "m1", Person: &Person{Name: "Colonel Blue", Link: "https://example.org/b"}}}
+		},
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {

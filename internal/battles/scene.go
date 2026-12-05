@@ -102,12 +102,15 @@ type Sentence struct {
 	Refs []SentenceRef `json:"refs,omitempty"`
 }
 
-// SentenceRef links words of a sentence to a mark.
+// SentenceRef links words of a sentence to a mark about a person, or to a person the sentence
+// names who has no mark.
 type SentenceRef struct {
 	// Text is the words that link, found once in the sentence.
 	Text string `json:"text"`
-	// Mark is the id of the mark the words link to.
-	Mark string `json:"mark"`
+	// Mark is the id of the mark the words link to, if any.
+	Mark string `json:"mark,omitempty"`
+	// Person is the person the words name, when no mark is about them.
+	Person *Person `json:"person,omitempty"`
 }
 
 // Piece is a body of troops with timed keys.

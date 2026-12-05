@@ -57,8 +57,9 @@ export interface Sentence {
   at: number;
   text: string;
   clip?: string;
-  /** Words of the text that link to a mark, so a named person can be opened from the caption. */
-  refs?: { text: string; mark: string }[];
+  /** Words of the text that link to a mark about a person, or to a person with no mark, so a
+   * named person can be opened from the caption. */
+  refs?: { text: string; mark?: string; person?: { name: string; link: string } }[];
 }
 
 /** Where a placement comes from: a source row id or an owner ruling. One is present, except on a

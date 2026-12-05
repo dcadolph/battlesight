@@ -32,12 +32,37 @@
         {
           "at": 2400,
           "text": "Early on July first, Buford's dismounted cavalry hold McPherson's Ridge west of Gettysburg, as two brigades of Heth's Confederate division deploy on Herr Ridge, on either side of the Chambersburg Pike.",
-          "clip": "july1-morning-n0.m4a"
+          "clip": "july1-morning-n0.m4a",
+          "refs": [
+            {
+              "text": "Buford's",
+              "person": {
+                "name": "John Buford",
+                "link": "https://en.wikipedia.org/wiki/John_Buford"
+              }
+            },
+            {
+              "text": "Heth's",
+              "person": {
+                "name": "Henry Heth",
+                "link": "https://en.wikipedia.org/wiki/Henry_Heth"
+              }
+            }
+          ]
         },
         {
           "at": 14600,
           "text": "About ten o'clock the first Union infantry arrive and relieve the cavalry: Cutler's brigade north of the pike, and the Iron Brigade toward the woods.",
-          "clip": "july1-morning-n1.m4a"
+          "clip": "july1-morning-n1.m4a",
+          "refs": [
+            {
+              "text": "Cutler's",
+              "person": {
+                "name": "Lysander Cutler",
+                "link": "https://en.wikipedia.org/wiki/Lysander_Cutler"
+              }
+            }
+          ]
         },
         {
           "at": 23600,
@@ -64,7 +89,23 @@
         {
           "at": 36500,
           "text": "North of the pike, Davis's brigade hits Cutler's regiments in front and on the right flank, and presses them hard.",
-          "clip": "july1-morning-n4.m4a"
+          "clip": "july1-morning-n4.m4a",
+          "refs": [
+            {
+              "text": "Davis's",
+              "person": {
+                "name": "Joseph R. Davis",
+                "link": "https://en.wikipedia.org/wiki/Joseph_R._Davis"
+              }
+            },
+            {
+              "text": "Cutler's",
+              "person": {
+                "name": "Lysander Cutler",
+                "link": "https://en.wikipedia.org/wiki/Lysander_Cutler"
+              }
+            }
+          ]
         },
         {
           "at": 43700,

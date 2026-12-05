@@ -546,8 +546,9 @@ func checkCamera(ch Chapter, add adder) {
 }
 
 // checkPersons applies S10: a mark about a person links to the person over https and cites a
-// row, a sentence ref names words found once in its sentence and a mark about a person, and a
-// sentence that names a person in the window of that person's mark links the name.
+// row, a sentence ref names words found once in its sentence and either a mark about a person or
+// a person of its own with an https link, and a sentence that names a person in the window of
+// that person's mark links the name.
 func checkPersons(ch Chapter, add adder) {
 	marks := map[string]Mark{}
 	for _, m := range ch.Marks {
@@ -569,10 +570,19 @@ func checkPersons(ch Chapter, add adder) {
 			if n := strings.Count(s.Text, r.Text); r.Text == "" || n != 1 {
 				add("S10", where, "ref %q is found %d times in the sentence", r.Text, n)
 			}
-			if m, ok := marks[r.Mark]; !ok || m.Person == nil {
-				add("S10", where, "ref %q names mark %q, which is not a mark about a person", r.Text, r.Mark)
+			switch {
+			case r.Mark != "" && r.Person != nil:
+				add("S10", where, "ref %q names both mark %q and a person", r.Text, r.Mark)
+			case r.Person != nil:
+				if r.Person.Name == "" || !strings.HasPrefix(r.Person.Link, "https://") {
+					add("S10", where, "ref %q names a person with no name or no https link", r.Text)
+				}
+			default:
+				if m, ok := marks[r.Mark]; !ok || m.Person == nil {
+					add("S10", where, "ref %q names mark %q, which is not a mark about a person", r.Text, r.Mark)
+				}
+				linked[r.Mark] = true
 			}
-			linked[r.Mark] = true
 		}
 		end := ch.EndMs
 		if i+1 < len(ch.Sentences) {

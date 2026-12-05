@@ -33,7 +33,7 @@ import type { Project } from './project';
 import { railLayout, railPlace, railX } from './rail';
 import type { RailLayout } from './rail';
 import { Narration } from './sound';
-import type { Chapter, ClipInfo, Mark, Scene } from './types';
+import type { Chapter, ClipInfo, Scene } from './types';
 
 /** SceneStageProps holds the battle to play, where to open, and how to leave. */
 interface SceneStageProps {
@@ -182,16 +182,36 @@ function scaleFor(zoom: number, lat: number, maxPx: number): [number, string] {
   return [m / mpp, m >= 1000 ? `${m / 1000} km` : `${m} m`];
 }
 
+/** Named is a person a chapter names, with the time they are first named. */
+interface Named {
+  name: string;
+  link: string;
+  t: number;
+}
+
+/** namedPeople returns everyone a chapter names, by a mark about them or by a ref in a sentence,
+ * once each, in the order they are first named. */
+function namedPeople(ch: Chapter): Named[] {
+  const first = new Map<string, Named>();
+  const add = (name: string, link: string, t: number) => {
+    const n = first.get(name);
+    if (!n || t < n.t) first.set(name, { name, link, t });
+  };
+  for (const m of ch.marks ?? []) if (m.person) add(m.person.name, m.person.link, m.t);
+  for (const s of ch.sentences) for (const r of s.refs ?? []) if (r.person) add(r.person.name, r.person.link, s.at);
+  return [...first.values()].sort((a, b) => a.t - b.t);
+}
+
 /** PeopleList lists the people a chapter has named so far, each with a link to a biography. */
-function PeopleList({ people, onOpen }: { people: Mark[]; onOpen: () => void }) {
+function PeopleList({ people, onOpen }: { people: Named[]; onOpen: () => void }) {
   if (!people.length) return <p className="text-[14px] leading-relaxed text-[#efe4c8]/60">No one named yet. People appear here as the story names them.</p>;
   return (
     <ul className="flex flex-col gap-2">
       {people.map((m) => (
-        <li key={m.id} data-person={m.person!.name} className="flex items-center justify-between gap-3 rounded-lg border border-[#2a303c] bg-[#121722] px-3 py-2">
-          <span className="min-w-0 text-[14px] font-semibold text-[#f4f1e8]">{m.person!.name}</span>
+        <li key={m.name} data-person={m.name} className="flex items-center justify-between gap-3 rounded-lg border border-[#2a303c] bg-[#121722] px-3 py-2">
+          <span className="min-w-0 text-[14px] font-semibold text-[#f4f1e8]">{m.name}</span>
           <a
-            href={m.person!.link}
+            href={m.link}
             target="_blank"
             rel="noopener noreferrer"
             onClick={onOpen}
@@ -256,7 +276,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
   const [fpsText, setFpsText] = useState<string | null>(null);
   const [pointer, setPointer] = useState(false);
   const [ended, setEnded] = useState(false);
-  const [named, setNamed] = useState('');
+  const [named, setNamed] = useState(0);
   const [panelOpen, setPanelOpen] = useState(false);
   const [railW, setRailW] = useState(0);
   const [mapH, setMapH] = useState(0);
@@ -281,10 +301,12 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
     railRef.current = rail;
   }, [rail]);
 
-  const people = useMemo(() => {
-    const ids = new Set(named.split(',').filter(Boolean));
-    return (chapter?.marks ?? []).filter((m) => m.person && ids.has(m.id));
-  }, [chapter, named]);
+  const everyone = useMemo(() => (chapter ? namedPeople(chapter) : []), [chapter]);
+  const everyoneRef = useRef<Named[]>([]);
+  useEffect(() => {
+    everyoneRef.current = everyone;
+  }, [everyone]);
+  const people = useMemo(() => everyone.slice(0, named), [everyone, named]);
 
   const setPlaying = useCallback((v: boolean) => {
     loop.current.playing = v;
@@ -530,8 +552,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
       }
       const sec = String(Math.round(L.t / 1000));
       if (railEl.current && railEl.current.getAttribute('aria-valuenow') !== sec) railEl.current.setAttribute('aria-valuenow', sec);
-      const ids = (ch.marks ?? []).filter((m) => m.person && L.t >= m.t).map((m) => m.id).join(',');
-      setNamed(ids);
+      setNamed(everyoneRef.current.filter((n) => L.t >= n.t).length);
       const z = map.getZoom();
       if (Math.abs(z - L.zoom) > 0.002 && scaleBarEl.current && scaleTextEl.current) {
         L.zoom = z;

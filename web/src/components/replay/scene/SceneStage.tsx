@@ -19,7 +19,7 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 
 import CloseButton from '../../CloseButton';
 import { useMediaQuery } from '../../../hooks/useIsPhone';
-import { OVERLAY_BAND, OVERLAY_DONATE_CLEARANCE, OVERLAY_HOME_CLEARANCE } from '../../../lib/overlayChrome';
+import { OVERLAY_BAND, OVERLAY_HOME_CLEARANCE, OVERLAY_RIGHT_INSET } from '../../../lib/overlayChrome';
 import { SCENE_BAR_PHONE, SCENE_ROW } from '../../../lib/phoneLayout';
 
 import { drawFrame, newFrameState } from './draw';
@@ -320,7 +320,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
     };
   }, [battleId, want]);
 
-  // measureChrome takes the screen boxes labels keep clear of: the app's corner pills and every
+  // measureChrome takes the screen boxes labels keep clear of: the app's home pill and every
   // element of the frame marked data-chrome that sits over the map.
   const measureChrome = useCallback(() => {
     const cv = cvEl.current, root = rootEl.current;
@@ -334,7 +334,6 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
     // Bands just past the top and bottom edges, so no label is cut there either.
     boxes.push([-1e4, -1e4, 1e4, 0], [-1e4, c.height, 1e4, c.height + 1e4]);
     add(0, 0, OVERLAY_HOME_CLEARANCE, OVERLAY_BAND);
-    add(innerWidth - OVERLAY_DONATE_CLEARANCE, 0, innerWidth, OVERLAY_BAND);
     root.querySelectorAll('[data-chrome]').forEach((el) => {
       const r = el.getBoundingClientRect();
       if (r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden') add(r.left, r.top, r.right, r.bottom);
@@ -695,7 +694,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
       {wide && (
         <header
           className="flex h-16 shrink-0 items-center justify-between gap-3 border-b border-[#1f2430] bg-[#0b0e14]"
-          style={{ paddingLeft: OVERLAY_HOME_CLEARANCE, paddingRight: OVERLAY_DONATE_CLEARANCE }}
+          style={{ paddingLeft: OVERLAY_HOME_CLEARANCE, paddingRight: OVERLAY_RIGHT_INSET }}
         >
           {title}
           <CloseButton onClick={onClose} label="Exit the scene" tone="elevated" />

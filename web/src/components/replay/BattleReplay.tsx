@@ -20,7 +20,7 @@ import { cleanCasualtyText, cleanProseText, formatBattleDate } from '../../lib/f
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import { COMPACT_LANDSCAPE_QUERY, COMPACT_QUERY, useMediaQuery } from '../../hooks/useIsPhone';
 import CloseButton from '../CloseButton';
-import { OVERLAY_BAND, OVERLAY_DONATE_CLEARANCE, OVERLAY_HOME_CLEARANCE } from '../../lib/overlayChrome';
+import { OVERLAY_BAND, OVERLAY_HOME_CLEARANCE, OVERLAY_RIGHT_INSET } from '../../lib/overlayChrome';
 import { findSnapshot, buildCountryColorMap } from '../../data/territory-snapshots';
 import { cachedReplay, loadReplay } from '../../data/replay-cache';
 import { phaseDwellMs } from './beats';
@@ -426,11 +426,11 @@ export default function BattleReplay({ battle, initialPhase = 0, onClose, onPhas
     : compact
       ? 'flex items-center justify-between gap-2 px-4 pb-2 border-b border-slate-800/80 bg-[#0a0d18]/90'
       : 'flex items-center justify-between gap-3 py-3 border-b border-slate-800/80 bg-[#0a0d18]/90';
-  // The header keeps clear of the app's corner pills: beside them when the
-  // header is one wide row, below them on an upright phone.
+  // The header keeps clear of the app's home pill: beside it when the header
+  // is one wide row, below it on an upright phone.
   const headerStyle = compact && !sideways
     ? { paddingTop: OVERLAY_BAND - 2 }
-    : { paddingLeft: OVERLAY_HOME_CLEARANCE, paddingRight: OVERLAY_DONATE_CLEARANCE };
+    : { paddingLeft: OVERLAY_HOME_CLEARANCE, paddingRight: OVERLAY_RIGHT_INSET };
   const footerClass = sideways
     ? `absolute inset-x-0 bottom-0 z-20 flex items-center gap-2 px-4 py-2 bg-gradient-to-t from-[#070912]/90 to-transparent ${barFade}`
     : compact

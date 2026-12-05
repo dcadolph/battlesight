@@ -1451,9 +1451,9 @@ export default function App() {
           above everything. One click tears down whatever the viewer is
           inside and returns to the bare globe. On the bare globe itself
           the CommandBar wordmark already serves as home. The Support
-          Ukraine button takes the top-right corner in its own space, so it
-          stays visible over every overlay without crowding the name.
-          Overlays keep clear of both corners (lib/overlayChrome). */}
+          Ukraine button stays on the bare globe, so the top-right corner
+          is the overlay's own. Overlays keep clear of the home pill
+          (lib/overlayChrome). */}
       {overlayRow && (
         <>
           <button
@@ -1463,16 +1463,13 @@ export default function App() {
             title="Back to the globe"
           >
             <span className="inline-block w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.8)]" />
-            <span className="text-[12px] font-semibold tracking-[0.14em] uppercase text-slate-100 min-[340px]:tracking-[0.22em]">BattleSight</span>
+            <span className="text-[12px] font-semibold tracking-[0.22em] uppercase text-slate-100">BattleSight</span>
           </button>
-          <div className="fixed right-3 z-[70]" style={{ top: OVERLAY_ROW_TOP }}>
-            <SupportUkraineButton />
-          </div>
         </>
       )}
 
-      {/* The Support Ukraine button on the bare globe, in the same corner it
-          holds over overlays. On a phone held either way it lives in the
+      {/* The Support Ukraine button on the bare globe, top right. It stays
+          off every overlay. On a phone held either way it lives in the
           masthead row instead. While the desktop dossier is open on the right edge, the
           button steps left of it so neither covers the other. */}
       {!compact && !overlayRow && (

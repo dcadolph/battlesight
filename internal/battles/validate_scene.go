@@ -682,12 +682,34 @@ func checkShape(ch Chapter, add adder) {
 	}
 }
 
-// legalGrades are the grades a source row may carry.
-var legalGrades = []Grade{"1", "2", "R", "C", "3"}
+// Row vocabularies. A value outside them is a typo, not a new kind.
+var (
+	legalGrades = []Grade{"1", "2", "R", "C", "3"}
+	rowRoles    = []string{"position", "path", "ground", "gun", "person", "claim", "number", "time",
+		"fire", "site"}
+	rowDerives    = []string{"page-line", "map-element", "survey-layer", "sheet", "named-ground"}
+	rowPrecisions = []string{"minute", "hour", "part", "day", "order"}
+	rowEchelons   = []string{"army", "corps", "division", "brigade", "regiment", "battalion", "battery",
+		"company", "headquarters"}
+)
 
-// ValidateRows checks a battle's source rows: R1 every row names its source and where in it,
-// and every row but a grade 3 gap gives the source's address, R2 every row quotes what it read and none is from memory, R3 the grade is legal, R4 a grade 3
-// row says why it is a gap.
+// rowUndated is what a grade C row's claim date says when the source gives no date.
+const rowUndated = "undated"
+
+// rowGroundReachM is how far a named-ground coordinate may lie from the ground row it names.
+// Gettysburg sets it. Where a War Department tablet stands for a unit whose grade 2 row names
+// a piece of ground, the tablet stands 488 m from that ground for Kemper's brigade (Spangler
+// Barn) and 714 m for Alexander's battalion (the Peach Orchard). The limit is the larger of
+// the two with under 100 m to spare, and TestNamedGroundReach measures both again from the rows.
+const rowGroundReachM = 800.0
+
+// ValidateRows checks a battle's source rows against rules R1 to R8. R1 every row names its
+// source and where in it, and every row but a grade 3 gap gives the source's address. R2 every
+// row quotes what it read and none is from memory. R3 the grade is legal. R4 a grade 3 row says
+// why it is a gap. R5 a role is legal, and a position row has a piece, a side, and
+// a time with a legal precision. R6 a coordinate says how it was derived. R7 a named-ground
+// coordinate lies within reach of the ground row it names. R8 a grade R row names its scholar
+// and work, and a grade C row its claimant and the date of the claim or that it is undated.
 func ValidateRows(rows map[string]SourceRow) []SceneProblem {
 	ids := make([]string, 0, len(rows))
 	for id := range rows {
@@ -703,7 +725,7 @@ func ValidateRows(rows map[string]SourceRow) []SceneProblem {
 		if strings.TrimSpace(r.Source.Title) == "" {
 			add("R1", id, "no source title")
 		}
-		if strings.TrimSpace(r.Source.URL) == "" && r.Grade != "3" {
+		if (r.Source.URL == nil || strings.TrimSpace(*r.Source.URL) == "") && r.Grade != "3" {
 			add("R1", id, "no source address")
 		}
 		if strings.TrimSpace(r.Source.Part) == "" && strings.TrimSpace(r.Source.Page) == "" {
@@ -721,8 +743,95 @@ func ValidateRows(rows map[string]SourceRow) []SceneProblem {
 		if r.Grade == "3" && strings.TrimSpace(r.Note) == "" {
 			add("R4", id, "grade 3 without a note saying why")
 		}
+		checkRowRole(r, add)
+		checkRowPlace(rows, r, add)
+		checkRowClaim(r, add)
 	}
 	return out
+}
+
+// rowAdder records one row problem.
+type rowAdder func(rule, id, detail string)
+
+// checkRowRole applies R5: a role, echelon, or time precision that is given comes from the row
+// vocabularies, and a position row names its piece, its side, and its time.
+func checkRowRole(r SourceRow, add rowAdder) {
+	if r.Role != "" && !slices.Contains(rowRoles, r.Role) {
+		add("R5", r.ID, fmt.Sprintf("role %q is not one of %s", r.Role, strings.Join(rowRoles, ", ")))
+	}
+	if r.Echelon != "" && !slices.Contains(rowEchelons, r.Echelon) {
+		add("R5", r.ID, fmt.Sprintf("echelon %q is not one of %s", r.Echelon, strings.Join(rowEchelons, ", ")))
+	}
+	if r.When != nil && !slices.Contains(rowPrecisions, r.When.Precision) {
+		add("R5", r.ID, fmt.Sprintf("precision %q is not one of %s", r.When.Precision,
+			strings.Join(rowPrecisions, ", ")))
+	}
+	if r.Role != "position" {
+		return
+	}
+	if strings.TrimSpace(r.PieceID) == "" {
+		add("R5", r.ID, "position row with no piece")
+	}
+	if strings.TrimSpace(r.Side) == "" {
+		add("R5", r.ID, "position row with no side")
+	}
+	if r.When == nil {
+		add("R5", r.ID, "position row with no when")
+	}
+}
+
+// checkRowPlace applies R6 and R7: a coordinate says how it was derived, and a named-ground
+// coordinate names a ground row with a coordinate of its own and lies within reach of it. The
+// separate points of a row each carry their own address, so R6 reads the row's own coordinate.
+func checkRowPlace(rows map[string]SourceRow, r SourceRow, add rowAdder) {
+	if r.Lat == nil && r.Lon == nil {
+		return
+	}
+	if r.Lat == nil || r.Lon == nil {
+		add("R6", r.ID, "a latitude or a longitude without the other")
+		return
+	}
+	if !slices.Contains(rowDerives, r.Derive) {
+		add("R6", r.ID, fmt.Sprintf("derive %q is not one of %s", r.Derive, strings.Join(rowDerives, ", ")))
+		return
+	}
+	if r.Derive != "named-ground" {
+		return
+	}
+	g, ok := rows[r.At]
+	switch {
+	case r.At == "":
+		add("R7", r.ID, "named-ground coordinate names no ground row")
+	case !ok:
+		add("R7", r.ID, fmt.Sprintf("ground row %q does not resolve", r.At))
+	case g.Role != "ground" || g.Lat == nil || g.Lon == nil:
+		add("R7", r.ID, fmt.Sprintf("row %q is not a ground row with a coordinate", r.At))
+	default:
+		if d := distanceM(LatLon{*r.Lat, *r.Lon}, LatLon{*g.Lat, *g.Lon}); d > rowGroundReachM {
+			add("R7", r.ID, fmt.Sprintf("lies %.0f m from ground row %q, over %.0f m", d, r.At, rowGroundReachM))
+		}
+	}
+}
+
+// checkRowClaim applies R8: a grade R row names its scholar and work, and a grade C row names
+// its claimant and the date of the claim, or says the claim is undated.
+func checkRowClaim(r SourceRow, add rowAdder) {
+	switch r.Grade {
+	case "R":
+		if strings.TrimSpace(r.Scholar) == "" {
+			add("R8", r.ID, "grade R row with no scholar")
+		}
+		if strings.TrimSpace(r.Work) == "" {
+			add("R8", r.ID, "grade R row with no work")
+		}
+	case "C":
+		if strings.TrimSpace(r.Claimant) == "" {
+			add("R8", r.ID, "grade C row with no claimant")
+		}
+		if strings.TrimSpace(r.Claimed) == "" {
+			add("R8", r.ID, fmt.Sprintf("grade C row with no claim date and no %q", rowUndated))
+		}
+	}
 }
 
 // distanceM returns the ground distance between two points in meters, in the local flat frame.

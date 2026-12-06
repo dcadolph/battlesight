@@ -180,6 +180,28 @@ A row gives the source's title, the part and page it was read from, its address,
 read, and a grade: 1, 2, R, C, or 3. A grade 3 row records what was searched and why nothing
 was found, so it may have no address, but it must say why in its note.
 
+A row also says what it is and how it was placed:
+
+| Field&nbsp;&nbsp;&nbsp;&nbsp; | Meaning                                                                                                                                            |
+|-------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------|
+| `role`                        | `position`, `path`, `ground`, `gun`, `person`, `claim`, `number`, `time`, `fire`, or `site`. A row about several units or both sides is a `claim`. |
+| `pieceId`                     | A short id for the unit the row is about, shared by every row about that unit, e.g. `kemper-brigade`.                                              |
+| `side`                        | The side key of the unit or person, e.g. `u` or `c`.                                                                                               |
+| `echelon`                     | `army`, `corps`, `division`, `brigade`, `regiment`, `battalion`, `battery`, `company`, or `headquarters`.                                          |
+| `when`                        | The row's `time` read into `day`, `from`, `to`, and `part`, with a `precision` of `minute`, `hour`, `part`, `day`, or `order`.                     |
+| `derive`                      | How the coordinate was found: `page-line`, `map-element`, `survey-layer`, `sheet`, or `named-ground`.                                              |
+| `at`                          | The ground row a `named-ground` coordinate stands on.                                                                                              |
+| `claimant`, `claimed`         | Who makes a grade C claim, and the date it was made as the row gives it, or `undated`.                                                             |
+| `scholar`, `work`             | Whose reconstruction a grade R row follows, and the work it is read from.                                                                          |
+
+`when` holds only what the row's own `time` says. A clock written without a.m. or p.m. is not
+read. `order` means the row gives no time that can be read and holds only its place in the
+chapter.
+
+`go run ./cmd/quality -rows-in <draft> -to data/scenes/<battle id>` checks a draft rows file
+against the row rules and writes it as that folder's `rows.json`, or refuses it and prints one
+line per problem. A draft with an unknown field or two rows with one id is refused.
+
 ### The checker
 
 `go run ./cmd/quality -scenes` checks every scene and its rows and prints one line per
@@ -204,11 +226,16 @@ the build.
 | R2   | A row quotes nothing, or says it was placed from memory                                                                                                                                                                                                                 |
 | R3   | A row's grade is not 1, 2, R, C, or 3                                                                                                                                                                                                                                   |
 | R4   | A grade 3 row has no note saying why                                                                                                                                                                                                                                    |
+| R5   | A role, echelon, or precision is outside the vocabulary, or a position row has no `pieceId`, `side`, or `when`                                                                                                                                                          |
+| R6   | A row has a coordinate with no `derive`, a `derive` outside the vocabulary, or a latitude without a longitude                                                                                                                                                           |
+| R7   | A `named-ground` coordinate names no ground row with a coordinate, or lies over 800 m from it                                                                                                                                                                           |
+| R8   | A grade R row has no scholar or work, or a grade C row has no claimant or no claim date (`undated` counts as one)                                                                                                                                                       |
 
 A rule is loosened, or a key moved, only after the fault is seen on the page, never to make
 the checker pass. The 1,000 m fight reach in S5 is the long end of rifle-musket range. It was
 set by Buford's cavalry on July 1, whose dismounted skirmish holds Heth's brigades at 700 to
-900 m.
+900 m. The 800 m reach in R7 was set by two Gettysburg tablets: Kemper's stands 488 m from
+Spangler Barn and Alexander's 714 m from the Peach Orchard, the ground their grade 2 rows name.
 
 ### When a clip grows
 

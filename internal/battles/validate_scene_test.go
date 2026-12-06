@@ -4,12 +4,15 @@ import (
 	"bytes"
 	"errors"
 	"fmt"
+	"maps"
 	"math"
 	"net/http"
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"regexp"
 	"slices"
+	"strconv"
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
@@ -87,15 +90,35 @@ func testScene() Scene {
 	}
 }
 
+// floatPtr returns a pointer to f.
+func floatPtr(f float64) *float64 {
+	return &f
+}
+
+// strPtr returns a pointer to s.
+func strPtr(s string) *string {
+	return &s
+}
+
 // testRows returns source rows that pass every row rule and resolve every row testScene cites.
 func testRows() map[string]SourceRow {
-	src := RowSource{Title: "Test source", Part: "Report", Page: "p. 1", URL: "https://example.org/r"}
+	src := RowSource{Title: "Test source", Part: "Report", Page: "p. 1", URL: strPtr("https://example.org/r")}
 	return map[string]SourceRow{
-		"r-blue": {ID: "r-blue", Source: src, Read: "the blue line", Grade: "1"},
-		"r-gray": {ID: "r-gray", Source: src, Read: "the gray line", Grade: "2"},
-		"r-mark": {ID: "r-mark", Source: src, Read: "fell here", Grade: "1"},
+		"r-blue": {ID: "r-blue", Source: src, Read: "the blue line", Grade: "1", Role: "position",
+			PieceID: "blue-brigade", Side: "u", Echelon: "brigade", Lat: floatPtr(39.812), Lon: floatPtr(-77.236),
+			Derive: "page-line", When: &RowWhen{Day: "1863-07-03", From: "15:00", Precision: "hour"}},
+		"r-gray": {ID: "r-gray", Source: src, Read: "the gray line", Grade: "2", Role: "position",
+			PieceID: "gray-brigade", Side: "c", Lat: floatPtr(39.8201), Lon: floatPtr(-77.236),
+			Derive: "named-ground", At: "r-ground", When: &RowWhen{Part: "afternoon", Precision: "part"}},
+		"r-ground": {ID: "r-ground", Source: src, Read: "the knoll", Grade: "1", Role: "ground",
+			Lat: floatPtr(39.820), Lon: floatPtr(-77.236), Derive: "map-element"},
+		"r-mark": {ID: "r-mark", Source: src, Read: "fell here", Grade: "1", Role: "person", Side: "u"},
+		"r-claim": {ID: "r-claim", Source: src, Read: "over 15,000 men", Grade: "C", Role: "number",
+			Claimant: "A. General", Claimed: "July 12, 1863"},
+		"r-recon": {ID: "r-recon", Source: src, Read: "the line as laid out", Grade: "R", Role: "claim",
+			Scholar: "A. Scholar", Work: "A Study (1990)"},
 		"r-gap": {ID: "r-gap", Source: RowSource{Title: "No figure found", Part: "Searched the report"},
-			Read: "No source gives it.", Grade: "3", Note: "Gap."},
+			Read: "No source gives it.", Grade: "3", Note: "Gap.", Role: "number"},
 	}
 }
 
@@ -287,43 +310,242 @@ func TestValidateScene(t *testing.T) { //nolint:funlen // Test function.
 }
 
 // TestValidateRows checks the good rows pass and each row rule's control fails by that rule.
-func TestValidateRows(t *testing.T) {
+func TestValidateRows(t *testing.T) { //nolint:funlen // Test function.
 	t.Parallel()
+	north := func(r *SourceRow, m float64) { r.Lat = floatPtr(39.820 + m/metersPerDegLat) }
 	tests := []struct {
 		WantRules []string
+		Row       string
 		Change    func(r *SourceRow)
 	}{{ // Test 0: The good rows pass.
 		Change: func(*SourceRow) {},
 	}, { // Test 1: R1 a row with no source title.
 		WantRules: []string{"R1"}, Change: func(r *SourceRow) { r.Source.Title = "" },
 	}, { // Test 2: R1 a graded row with no address.
-		WantRules: []string{"R1"}, Change: func(r *SourceRow) { r.Source.URL = "" },
-	}, { // Test 3: R1 a row with no place in the source.
+		WantRules: []string{"R1"}, Change: func(r *SourceRow) { r.Source.URL = nil },
+	}, { // Test 3: R1 a graded row with a blank address.
+		WantRules: []string{"R1"}, Change: func(r *SourceRow) { r.Source.URL = strPtr(" ") },
+	}, { // Test 4: R1 a row with no place in the source.
 		WantRules: []string{"R1"}, Change: func(r *SourceRow) { r.Source.Part, r.Source.Page = "", "" },
-	}, { // Test 4: R2 a row read from memory.
+	}, { // Test 5: R2 a row read from memory.
 		WantRules: []string{"R2"}, Change: func(r *SourceRow) { r.Read = "Placed from memory." },
-	}, { // Test 5: R2 a row with nothing read.
+	}, { // Test 6: R2 a row with nothing read.
 		WantRules: []string{"R2"}, Change: func(r *SourceRow) { r.Read = " " },
-	}, { // Test 6: R3 an illegal grade.
+	}, { // Test 7: R3 an illegal grade.
 		WantRules: []string{"R3"}, Change: func(r *SourceRow) { r.Grade = "4" },
-	}, { // Test 7: R4 a gap with no note.
+	}, { // Test 8: R4 a gap with no note.
 		WantRules: []string{"R4"}, Change: func(r *SourceRow) { r.Grade, r.Note = "3", "" },
+	}, { // Test 9: R5 a misspelled role.
+		WantRules: []string{"R5"}, Change: func(r *SourceRow) { r.Role = "posiiton" },
+	}, { // Test 10: A row with no role is not held to the position rule.
+		Change: func(r *SourceRow) { r.Role, r.PieceID, r.Side, r.When = "", "", "", nil },
+	}, { // Test 11: R5 a position row with no piece.
+		WantRules: []string{"R5"}, Change: func(r *SourceRow) { r.PieceID = "" },
+	}, { // Test 12: R5 a position row with no side.
+		WantRules: []string{"R5"}, Change: func(r *SourceRow) { r.Side = " " },
+	}, { // Test 13: R5 a position row with no when.
+		WantRules: []string{"R5"}, Change: func(r *SourceRow) { r.When = nil },
+	}, { // Test 14: R5 a precision outside the vocabulary.
+		WantRules: []string{"R5"}, Change: func(r *SourceRow) { r.When.Precision = "second" },
+	}, { // Test 15: R5 an echelon outside the vocabulary.
+		WantRules: []string{"R5"}, Change: func(r *SourceRow) { r.Echelon = "squad" },
+	}, { // Test 16: A ground row needs no piece, side, or when.
+		Row: "r-ground", Change: func(r *SourceRow) { r.PieceID, r.Side, r.When = "", "", nil },
+	}, { // Test 17: R6 a coordinate with no derive.
+		WantRules: []string{"R6"}, Change: func(r *SourceRow) { r.Derive = "" },
+	}, { // Test 18: R6 a derive outside the vocabulary.
+		WantRules: []string{"R6"}, Change: func(r *SourceRow) { r.Derive = "by eye" },
+	}, { // Test 19: R6 a latitude with no longitude.
+		WantRules: []string{"R6"}, Change: func(r *SourceRow) { r.Lon = nil },
+	}, { // Test 20: R7 a grade 2 position moved 1 km off its ground.
+		WantRules: []string{"R7"}, Row: "r-gray", Change: func(r *SourceRow) { north(r, 1000) },
+	}, { // Test 21: R7 a named-ground position 810 m from its ground.
+		WantRules: []string{"R7"}, Row: "r-gray", Change: func(r *SourceRow) { north(r, 810) },
+	}, { // Test 22: A named-ground position 790 m from its ground passes.
+		Row: "r-gray", Change: func(r *SourceRow) { north(r, 790) },
+	}, { // Test 23: R7 a named-ground position that names no ground row.
+		WantRules: []string{"R7"}, Row: "r-gray", Change: func(r *SourceRow) { r.At = "" },
+	}, { // Test 24: R7 a named-ground position whose ground row does not resolve.
+		WantRules: []string{"R7"}, Row: "r-gray", Change: func(r *SourceRow) { r.At = "r-none" },
+	}, { // Test 25: R7 a named-ground position that names a row that is not ground.
+		WantRules: []string{"R7"}, Row: "r-gray", Change: func(r *SourceRow) { r.At = "r-blue" },
+	}, { // Test 26: R8 a grade C row with a blank claim date.
+		WantRules: []string{"R8"}, Row: "r-claim", Change: func(r *SourceRow) { r.Claimed = " " },
+	}, { // Test 27: R8 a grade C row with no claimant.
+		WantRules: []string{"R8"}, Row: "r-claim", Change: func(r *SourceRow) { r.Claimant = "" },
+	}, { // Test 28: A grade C row that says its claim is undated passes.
+		Row: "r-claim", Change: func(r *SourceRow) { r.Claimed = rowUndated },
+	}, { // Test 29: R8 a grade R row with no scholar.
+		WantRules: []string{"R8"}, Row: "r-recon", Change: func(r *SourceRow) { r.Scholar = "" },
+	}, { // Test 30: R8 a grade R row with no work.
+		WantRules: []string{"R8"}, Row: "r-recon", Change: func(r *SourceRow) { r.Work = "" },
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
 			t.Parallel()
 			rows := testRows()
-			r := rows["r-blue"]
+			id := test.Row
+			if id == "" {
+				id = "r-blue"
+			}
+			r := rows[id]
 			test.Change(&r)
-			rows["r-blue"] = r
+			rows[id] = r
 			var got []string
 			for _, p := range ValidateRows(rows) {
 				got = append(got, p.Rule)
 			}
 			if diff := cmp.Diff(test.WantRules, got, cmpopts.EquateEmpty()); diff != "" {
-				t.Errorf("rules mismatch (-want +got):\n%s", diff)
+				t.Errorf("rules mismatch (-want +got):\n%s\nproblems: %v", diff, ValidateRows(rows))
 			}
 		})
+	}
+}
+
+// TestNamedGroundReach measures again, from Gettysburg's rows, how far each War Department
+// tablet stands from the ground its unit's grade 2 row names, and checks R7's limit covers the
+// farther one with under 100 m to spare and stays under the 1 km negative control.
+func TestNamedGroundReach(t *testing.T) {
+	t.Parallel()
+	rows, err := ReadSourceRows("../../data/scenes/gettysburg-1863/rows.json")
+	if err != nil {
+		t.Fatalf("read rows: %v", err)
+	}
+	point := func(id string) LatLon {
+		t.Helper()
+		r, ok := rows[id]
+		if !ok || r.Lat == nil || r.Lon == nil {
+			t.Fatalf("row %q has no coordinate", id)
+		}
+		return LatLon{*r.Lat, *r.Lon}
+	}
+	// Alexander's tablet has no row of its own. Its point is in the gun row's note.
+	alexander := rows["a-alexander-tablet"]
+	tablet := regexp.MustCompile(`'CS Alexander Artillery Battalion', (-?[0-9.]+), (-?[0-9.]+)`)
+	m := tablet.FindStringSubmatch(alexander.Note)
+	if m == nil {
+		t.Fatalf("no tablet point in the a-alexander-tablet note")
+	}
+	lat, errLat := strconv.ParseFloat(m[1], 64)
+	lon, errLon := strconv.ParseFloat(m[2], 64)
+	if errLat != nil || errLon != nil {
+		t.Fatalf("tablet point: %v, %v", errLat, errLon)
+	}
+	kemper := rows["c-kemper-right-anchor"]
+	far := 0.0
+	for name, d := range map[string]float64{
+		"Kemper's tablet to Spangler Barn":        distanceM(point("c-kemper-tablet"), point(kemper.At)),
+		"Alexander's tablet to the Peach Orchard": distanceM(LatLon{lat, lon}, point(alexander.At)),
+	} {
+		t.Logf("%s: %.0f m", name, d)
+		far = max(far, d)
+	}
+	if far > rowGroundReachM || rowGroundReachM-far >= 100 || rowGroundReachM >= 1000 {
+		t.Errorf("limit %.0f m does not cover the farthest tablet, %.0f m, with under 100 m to spare "+
+			"and under 1 km", rowGroundReachM, far)
+	}
+}
+
+// TestImportRows checks a good draft is written and writes back the same, and a bad draft is
+// refused.
+func TestImportRows(t *testing.T) {
+	t.Parallel()
+	draft := func(t *testing.T, rows map[string]SourceRow, extra string) string {
+		t.Helper()
+		ids := slices.Sorted(maps.Keys(rows))
+		list := make([]SourceRow, 0, len(ids))
+		for _, id := range ids {
+			list = append(list, rows[id])
+		}
+		data, err := MarshalRows(list)
+		if err != nil {
+			t.Fatalf("marshal: %v", err)
+		}
+		if extra != "" {
+			data = bytes.Replace(data, []byte(`"id": "r-blue",`), []byte(`"id": "r-blue", `+extra+`,`), 1)
+		}
+		path := filepath.Join(t.TempDir(), "draft.json")
+		if err := os.WriteFile(path, data, 0o644); err != nil {
+			t.Fatalf("write draft: %v", err)
+		}
+		return path
+	}
+
+	// Test 0: A good draft is written, and importing the written file again gives the same bytes.
+	first, second := t.TempDir(), t.TempDir()
+	if problems, err := ImportRows(draft(t, testRows(), ""), first); err != nil || len(problems) != 0 {
+		t.Fatalf("good draft: want no problems, got %v and %v", problems, err)
+	}
+	if problems, err := ImportRows(filepath.Join(first, rowsFileName), second); err != nil || len(problems) != 0 {
+		t.Fatalf("written file: want no problems, got %v and %v", problems, err)
+	}
+	a, errA := os.ReadFile(filepath.Join(first, rowsFileName))
+	b, errB := os.ReadFile(filepath.Join(second, rowsFileName))
+	if errA != nil || errB != nil {
+		t.Fatalf("read back: %v, %v", errA, errB)
+	}
+	if diff := cmp.Diff(string(a), string(b)); diff != "" {
+		t.Errorf("round trip mismatch (-first +second):\n%s", diff)
+	}
+
+	// Test 1: A draft with a position 1 km off its ground is refused by R7 and not written.
+	rows := testRows()
+	gray := rows["r-gray"]
+	gray.Lat = floatPtr(39.820 + 1000/metersPerDegLat)
+	rows["r-gray"] = gray
+	dir := t.TempDir()
+	problems, err := ImportRows(draft(t, rows, ""), dir)
+	if err != nil || len(problems) != 1 || problems[0].Rule != "R7" {
+		t.Errorf("bad draft: want one R7 problem, got %v and %v", problems, err)
+	}
+	if _, err := os.Stat(filepath.Join(dir, rowsFileName)); !errors.Is(err, os.ErrNotExist) {
+		t.Errorf("bad draft: want no rows file, got %v", err)
+	}
+
+	// Test 2: A draft with an unknown field, and one with two rows sharing an id, fail.
+	dup := testRows()
+	twin := dup["r-ground"]
+	twin.ID = "r-blue"
+	dup["r-twin"] = twin
+	for name, path := range map[string]string{
+		"unknown field": draft(t, testRows(), `"peice": "x"`),
+		"two ids":       draft(t, dup, ""),
+	} {
+		if _, err := ImportRows(path, t.TempDir()); !errors.Is(err, ErrScene) {
+			t.Errorf("%s: want ErrScene, got %v", name, err)
+		}
+	}
+
+	// Test 3: A folder that does not exist fails.
+	if _, err := ImportRows(draft(t, testRows(), ""), filepath.Join(t.TempDir(), "none")); err == nil {
+		t.Errorf("missing folder: want an error, got nil")
+	}
+}
+
+// TestRowsFileRoundTrip checks every shipped rows file is written the one way rows files are
+// written, so reading and writing it back changes no byte.
+func TestRowsFileRoundTrip(t *testing.T) {
+	t.Parallel()
+	paths, err := filepath.Glob("../../data/scenes/*/" + rowsFileName)
+	if err != nil || len(paths) == 0 {
+		t.Fatalf("no rows files: %v", err)
+	}
+	for _, path := range paths {
+		rows, err := ReadRowsDraft(path)
+		if err != nil {
+			t.Fatalf("%s: %v", path, err)
+		}
+		got, err := MarshalRows(rows)
+		if err != nil {
+			t.Fatalf("%s: %v", path, err)
+		}
+		want, err := os.ReadFile(path)
+		if err != nil {
+			t.Fatalf("%s: %v", path, err)
+		}
+		if !bytes.Equal(want, got) {
+			t.Errorf("%s: writing the rows back changes the file", path)
+		}
 	}
 }
 

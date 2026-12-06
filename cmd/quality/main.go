@@ -12,6 +12,9 @@
 // With -scenes it checks every curated scene and its source rows and prints one line per
 // problem. -shift <chapter>:<sentence>=+ms moves every time at or after that sentence in the
 // chapter's scene file by the same amount and writes the file back.
+//
+// With -rows-in <file> -to <folder> it checks a draft rows file against the row rules and writes
+// it as the folder's rows.json, or refuses it and prints one line per problem.
 package main
 
 import (
@@ -44,7 +47,16 @@ func main() {
 	scenesDir := flag.String("scenes-dir", "data/scenes", "folder of curated scenes, one folder per battle")
 	publicDir := flag.String("scenes-public", "web/public/scenes", "folder of scene clips and audio manifests")
 	shift := flag.String("shift", "", "with -scenes, move a chapter's times from a sentence: <chapter>:<sentence>=+ms")
+	rowsIn := flag.String("rows-in", "", "draft rows file to check and write with -to, then exit")
+	rowsTo := flag.String("to", "", "with -rows-in, the battle's scene folder to write rows.json into")
 	flag.Parse()
+
+	if *rowsIn != "" {
+		if err := runRowsIn(*rowsIn, *rowsTo); err != nil {
+			log.Fatalf("rows-in: %v", err)
+		}
+		return
+	}
 
 	if *scenes {
 		if err := runScenes(*dbPath, *scenesDir, *publicDir, *shift); err != nil {
@@ -190,6 +202,25 @@ func runScenes(dbPath, dir, publicDir, shift string) error {
 	if bad > 0 {
 		return fmt.Errorf("%d problems in %d scenes", bad, len(reports))
 	}
+	return nil
+}
+
+// runRowsIn checks a draft rows file and writes it into the folder, or refuses it by rule.
+func runRowsIn(draft, dir string) error {
+	if dir == "" {
+		return fmt.Errorf("-rows-in needs -to <folder>")
+	}
+	problems, err := battles.ImportRows(draft, dir)
+	if err != nil {
+		return err
+	}
+	for _, p := range problems {
+		fmt.Printf("  %s\n", p)
+	}
+	if len(problems) > 0 {
+		return fmt.Errorf("refused %s: %d problems", draft, len(problems))
+	}
+	fmt.Printf("wrote %s\n", filepath.Join(dir, "rows.json"))
 	return nil
 }
 

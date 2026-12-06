@@ -1,8 +1,11 @@
 package battles
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
+	"os"
+	"path/filepath"
 	"strconv"
 )
 
@@ -406,8 +409,8 @@ type SourceRow struct {
 	Lon *float64 `json:"lon"`
 	// LatLonDerivation says how the latitude and longitude were read.
 	LatLonDerivation string `json:"latlon_derivation"`
-	// Time is the time as the source gives it.
-	Time string `json:"time"`
+	// Time is the time as the source gives it, or nil when the row records none.
+	Time *string `json:"time"`
 	// Source is where the row was read.
 	Source RowSource `json:"source"`
 	// Read is the words quoted or the sheet feature named.
@@ -422,6 +425,46 @@ type SourceRow struct {
 	Rights string `json:"rights,omitempty"`
 	// Points holds the separate places a row gives, when it gives more than one.
 	Points []RowPoint `json:"points,omitempty"`
+	// Role is what the row is: position, path, ground, gun, person, claim, number, time, fire,
+	// or site.
+	Role string `json:"role,omitempty"`
+	// PieceID is the unit the row is about, as a short id shared by every row about that unit.
+	PieceID string `json:"pieceId,omitempty"`
+	// Side is the side key of the unit or person the row is about.
+	Side string `json:"side,omitempty"`
+	// Echelon is the size of the unit, such as corps, division, brigade, regiment, or battery.
+	Echelon string `json:"echelon,omitempty"`
+	// When is the row's time read into parts, with how precise the source is.
+	When *RowWhen `json:"when,omitempty"`
+	// Derive says how the row's coordinate was found: page-line, map-element, survey-layer,
+	// sheet, or named-ground.
+	Derive string `json:"derive,omitempty"`
+	// At is the id of the ground row a named-ground coordinate stands on.
+	At string `json:"at,omitempty"`
+	// Claimant is who makes a grade C row's claim.
+	Claimant string `json:"claimant,omitempty"`
+	// Claimed is the date a grade C row's claim was made, as the row gives it, or "undated".
+	Claimed string `json:"claimed,omitempty"`
+	// Scholar is the scholar whose reconstruction a grade R row follows.
+	Scholar string `json:"scholar,omitempty"`
+	// Work is the scholar's work a grade R row is read from.
+	Work string `json:"work,omitempty"`
+}
+
+// RowWhen is a row's time read into parts. Only what the row's own time says is filled in.
+type RowWhen struct {
+	// Day is the date as year, month, and day, such as 1863-07-03.
+	Day string `json:"day,omitempty"`
+	// From is the clock time the row starts at, on a 24-hour clock, such as 15:00.
+	From string `json:"from,omitempty"`
+	// To is the clock time the row ends at, when the source gives a span.
+	To string `json:"to,omitempty"`
+	// Part is the part of the day, such as morning or afternoon, when no clock is given.
+	Part string `json:"part,omitempty"`
+	// Precision is minute, hour, part, day, or order: how finely the row's time is given, read
+	// from its start when it has one. Order means the row gives no time that can be read and
+	// holds only its place in the chapter's order.
+	Precision string `json:"precision"`
 }
 
 // RowPoint is one named place inside a source row.
@@ -444,8 +487,9 @@ type RowSource struct {
 	Part string `json:"part"`
 	// Page is the page, sheet, or "web page".
 	Page string `json:"page"`
-	// URL is the address the source opens at. A grade 3 gap that found no source has none.
-	URL string `json:"url"`
+	// URL is the address the source opens at. A grade 3 gap that found no source may have none,
+	// written as null.
+	URL *string `json:"url"`
 }
 
 // Grade is a source row's grade. The files write 1, 2, and 3 as numbers and R and C as strings.
@@ -472,4 +516,72 @@ func (g Grade) MarshalJSON() ([]byte, error) {
 		return []byte(strconv.Itoa(n)), nil
 	}
 	return json.Marshal(string(g))
+}
+
+// ReadRowsDraft reads a draft rows file in file order. Unknown fields are refused, so a
+// misspelled field fails loudly instead of being dropped, and two rows with one id is an error.
+func ReadRowsDraft(path string) ([]SourceRow, error) {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return nil, fmt.Errorf("read rows draft: %w", err)
+	}
+	dec := json.NewDecoder(bytes.NewReader(data))
+	dec.DisallowUnknownFields()
+	var rows []SourceRow
+	if err := dec.Decode(&rows); err != nil {
+		return nil, fmt.Errorf("%w: %s: %w", ErrScene, path, err)
+	}
+	seen := make(map[string]bool, len(rows))
+	for _, r := range rows {
+		if seen[r.ID] {
+			return nil, fmt.Errorf("%w: %s: row %q twice", ErrScene, path, r.ID)
+		}
+		seen[r.ID] = true
+	}
+	return rows, nil
+}
+
+// MarshalRows writes rows the one way rows files are written: two-space indent, no HTML
+// escaping, and a closing newline, so a file read and written back is unchanged byte for byte.
+func MarshalRows(rows []SourceRow) ([]byte, error) {
+	var buf bytes.Buffer
+	enc := json.NewEncoder(&buf)
+	enc.SetEscapeHTML(false)
+	enc.SetIndent("", "  ")
+	if err := enc.Encode(rows); err != nil {
+		return nil, fmt.Errorf("encode rows: %w", err)
+	}
+	return buf.Bytes(), nil
+}
+
+// ImportRows checks a draft rows file against the row rules and, when it passes, writes it as
+// the rows file in dir. A draft that breaks a rule is refused: its problems are returned and
+// nothing is written.
+func ImportRows(draft, dir string) ([]SceneProblem, error) {
+	rows, err := ReadRowsDraft(draft)
+	if err != nil {
+		return nil, err
+	}
+	byID := make(map[string]SourceRow, len(rows))
+	for _, r := range rows {
+		byID[r.ID] = r
+	}
+	if problems := ValidateRows(byID); len(problems) > 0 {
+		return problems, nil
+	}
+	data, err := MarshalRows(rows)
+	if err != nil {
+		return nil, err
+	}
+	info, err := os.Stat(dir)
+	if err != nil {
+		return nil, fmt.Errorf("rows folder: %w", err)
+	}
+	if !info.IsDir() {
+		return nil, fmt.Errorf("rows folder: %s is not a folder", dir)
+	}
+	if err := os.WriteFile(filepath.Join(dir, rowsFileName), data, 0o644); err != nil {
+		return nil, fmt.Errorf("write rows: %w", err)
+	}
+	return nil, nil
 }

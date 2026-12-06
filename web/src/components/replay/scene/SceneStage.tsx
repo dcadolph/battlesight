@@ -5,11 +5,13 @@
 // Everything on screen is a pure function of scene time, so it scrubs. Ported from the
 // Gettysburg study pages. URL switches: ?ch= picks a chapter by id, ?t= starts at a time,
 // ?mode= story, top, or tilt, ?off= turns parts off (ov, terrain, period), ?autoplay=0 skips
-// the start button, ?fps=1 shows frame times at the end. ?gate=1 hands the screen gate a handle
-// on window.__scene. Five ?off= values exist only as the gates' failing controls: exag reads the
+// the start button, ?fps=1 measures frames and shows the readout at the end, ?slow=1 forces the
+// flat fallback. ?gate=1 hands the screen gate a handle
+// on window.__scene. Six ?off= values exist only as the gates' failing controls: exag reads the
 // overlay's heights unexaggerated, fastproj puts back the per-point projection, layout turns
-// off the ranked label layout, pure adds an effect that keeps state between frames, and rows
-// forces the phone's control rows into one.
+// off the ranked label layout, pure adds an effect that keeps state between frames, rows
+// forces the phone's control rows into one, and fallback raises the flat fallback's 50 ms to
+// 10,000.
 
 import type { CSSProperties } from 'react';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -47,15 +49,29 @@ interface SceneStageProps {
   onClose: () => void;
 }
 
-/** Frame times kept while ?fps=1 is on, split by whether the ground is tilted. */
+/** Frame times kept only while ?fps=1 is on, split by whether the ground is tilted. */
 interface FpsLog {
   top: number[];
   tilt: number[];
   draw: number[];
+  /** render holds the map's whole render per frame, the overlay inside it. */
+  render: number[];
+  /** slow counts playing frames over a second once the first sentence has started. */
   slow: number;
 }
 
+// FLAT_FRAMES is how many playing frames the flat fallback watches, and FLAT_MS the median
+// frame time over which the visit plays flat.
+const FLAT_FRAMES = 120;
+const FLAT_MS = 50;
+
 type Box = [number, number, number, number];
+
+/** camMode returns the camera a frame uses: the chosen one, except that a flat visit plays the
+ * Story camera's overhead rig. */
+function camMode(L: { flat: boolean; mode: CamMode }): CamMode {
+  return L.flat && L.mode === 'story' ? 'top' : L.mode;
+}
 
 /** Everything the frame loop reads and writes, kept out of React so a frame never rerenders. */
 interface Loop {
@@ -79,6 +95,12 @@ interface Loop {
   rec: ((list: string[]) => void) | null;
   /** zoom is the zoom the scale bar was last set for. */
   zoom: number;
+  /** flat is true once the visit plays flat: the Story camera overhead with terrain off. */
+  flat: boolean;
+  /** firstFrames holds the first playing frame times, which decide the flat fallback. */
+  firstFrames: number[];
+  /** projections counts map.project calls while terrain is on, read by the gate. */
+  projections: number;
 }
 
 const MODES: { id: CamMode; label: string }[] = [
@@ -115,13 +137,18 @@ function pct(a: number[], p: number): number {
 }
 
 /** fpsReport returns the frame time summary as lines of text. */
-function fpsReport(f: FpsLog, map: maplibregl.Map): string {
+function fpsReport(f: FpsLog, map: maplibregl.Map, flat: boolean): string {
   const line = (a: number[]) => `median ${pct(a, 0.5).toFixed(1)} ms, 95th ${pct(a, 0.95).toFixed(1)} ms (${a.length} frames)`;
+  const tiles = performance.getEntriesByType('resource').filter((e) => e.name.includes('elevation-tiles-prod')) as PerformanceResourceTiming[];
+  const bytes = tiles.reduce((s, e) => s + (e.transferSize || 0), 0);
   return [
+    ...(flat ? ['Flat fallback'] : []),
     `Overhead: ${line(f.top)}`,
     `3D tilted: ${line(f.tilt)}`,
     `Overlay draw: ${line(f.draw)}`,
-    `Frames over a second: ${f.slow}`,
+    `Map render: ${line(f.render)}`,
+    `Frames over a second after the first sentence: ${f.slow}`,
+    `Terrain tiles: ${tiles.length}, ${bytes ? `${Math.round(bytes / 1024)} KB` : 'bytes not reported'}`,
     `Pixel ratio: device ${devicePixelRatio}, map ${map.getPixelRatio()}`,
     `Screen ${innerWidth} x ${innerHeight}`,
   ].join('\n');
@@ -228,6 +255,7 @@ function PeopleList({ people, onOpen }: { people: Named[]; onOpen: () => void })
 /** SceneStage plays a battle's curated scene, one chapter at a time. */
 export default function SceneStage({ battleId, chapter: chapter0, onChapter, onClose }: SceneStageProps) {
   const [{ q, off, t: t0, mode: mode0 }] = useState(readSwitches);
+  const measuring = !!q.get('fps');
   const [want] = useState(() => q.get('ch') ?? chapter0 ?? null);
   const wide = useMediaQuery('(min-width: 1024px) and (min-height: 501px)');
   const rootEl = useRef<HTMLDivElement>(null);
@@ -257,9 +285,12 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
     carry: 0,
     rec: null,
     zoom: -1,
+    flat: q.get('slow') === '1',
+    firstFrames: [],
+    projections: 0,
   }));
   const loop = useRef(loop0);
-  const fps = useRef<FpsLog>({ top: [], tilt: [], draw: [], slow: 0 });
+  const fps = useRef<FpsLog>({ top: [], tilt: [], draw: [], render: [], slow: 0 });
 
   const [scene, setScene] = useState<Scene | null>(null);
   const [manifest, setManifest] = useState<Record<string, ClipInfo> | null>(null);
@@ -383,7 +414,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
     if (!scene || !mapEl.current || !cvEl.current) return;
     const ch0 = scene.chapters[0];
     const L = loop.current;
-    const v0 = camAt(chRef.current ?? ch0, L.t, L.mode, mapEl.current.clientWidth);
+    const v0 = camAt(chRef.current ?? ch0, L.t, camMode(L), mapEl.current.clientWidth);
     const map = new maplibregl.Map({
       container: mapEl.current,
       center: v0.c,
@@ -397,6 +428,26 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
       pixelRatio: devicePixelRatio || 1,
     });
     mapRef.current = map;
+    // The readout times the map's whole render each frame, the overlay inside it. MapLibre 5.24
+    // renders through its own _render, called on the map, so wrapping it on the map times it.
+    if (measuring) {
+      const inner = map as unknown as { _render: (ts: number) => unknown };
+      const render = inner._render.bind(map);
+      inner._render = (ts) => {
+        const a = performance.now(), r = render(ts);
+        if (L.playing) fps.current.render.push(performance.now() - a);
+        return r;
+      };
+    }
+    // In development and under the gate, count map.project calls made while terrain is on. The
+    // stage projects through its height grid there, so the count stays 0.
+    if (import.meta.env.DEV || q.get('gate')) {
+      const project = map.project.bind(map);
+      map.project = (ll) => {
+        if (map.getTerrain()) L.projections++;
+        return project(ll);
+      };
+    }
     const fast = makeProjector(map, off.has('exag') ? 1 / TERRAIN_EXAGGERATION : 1);
     const stop = fast.stop;
     const project: Project = off.has('fastproj')
@@ -421,7 +472,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
     ro.observe(cv);
     map.on('load', () => {
       if (period && !off.has('period')) addPeriodLayers(map, period);
-      applyTerrain(map, L.mode === 'top' || off.has('terrain'));
+      applyTerrain(map, camMode(L) === 'top' || off.has('terrain'));
       map.once('idle', () => {
         L.ready = true;
         setLoading(false);
@@ -453,7 +504,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
         L.rec(list);
         L.rec = null;
       }
-      if (L.playing) fps.current.draw.push(performance.now() - d0);
+      if (L.playing && measuring) fps.current.draw.push(performance.now() - d0);
     });
     const unfollow = () => {
       L.follow = false;
@@ -475,7 +526,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
       mapRef.current = null;
       L.ready = false;
     };
-  }, [scene, period, off, q, setPlaying]);
+  }, [scene, period, off, q, setPlaying, measuring]);
 
   // Each chapter gets its own narration, and opens at its start with fresh labels.
   useEffect(() => {
@@ -513,8 +564,18 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
       const dt = L.last ? now - L.last : 0;
       L.last = now;
       const moving = L.ready && L.playing && now >= L.holdUntil;
-      if (moving && dt >= 1000) fps.current.slow++;
-      if (moving && dt > 0 && dt < 1000) (tiltWeight(ch, L.t, L.mode) > 0.01 ? fps.current.tilt : fps.current.top).push(dt);
+      if (moving && measuring) {
+        if (dt >= 1000 && L.t >= (ch.sentences[0]?.at ?? 0)) fps.current.slow++;
+        if (dt > 0 && dt < 1000) (tiltWeight(ch, L.t, camMode(L)) > 0.01 ? fps.current.tilt : fps.current.top).push(dt);
+      }
+      // The flat fallback watches the first playing frames of the visit, then stops.
+      if (moving && !L.flat && L.firstFrames.length < FLAT_FRAMES && dt > 0) {
+        L.firstFrames.push(dt);
+        if (L.firstFrames.length === FLAT_FRAMES && pct(L.firstFrames, 0.5) > (off.has('fallback') ? 10000 : FLAT_MS)) {
+          L.flat = true;
+          if (L.mode === 'story') applyTerrain(map, true);
+        }
+      }
       if (moving) {
         const before = L.t;
         L.carry += dt;
@@ -528,11 +589,11 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
         if (L.t >= ch.endMs) {
           setPlaying(false);
           setEnded(true);
-          if (q.get('fps') && !fpsText) setFpsText(fpsReport(fps.current, map));
+          if (measuring && !fpsText) setFpsText(fpsReport(fps.current, map, L.flat));
         }
       }
       if (L.follow) {
-        const v = camAt(ch, L.t, L.mode, map.getContainer().clientWidth);
+        const v = camAt(ch, L.t, camMode(L), map.getContainer().clientWidth);
         map.jumpTo({ center: v.c, zoom: v.z, pitch: v.p, bearing: v.b });
       }
       if (L.ready) map.triggerRepaint();
@@ -564,7 +625,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
     };
     raf = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(raf);
-  }, [scene, setPlaying, q, fpsText, measureChrome]);
+  }, [scene, setPlaying, fpsText, measureChrome, measuring, off]);
 
   const unlock = () => {
     const n = narrRef.current;
@@ -598,7 +659,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
     L.mode = m;
     L.follow = true;
     setModeState(m);
-    if (mapRef.current && L.ready) applyTerrain(mapRef.current, m === 'top' || off.has('terrain'));
+    if (mapRef.current && L.ready) applyTerrain(mapRef.current, camMode(L) === 'top' || off.has('terrain'));
   };
 
   const togglePlay = () => {
@@ -660,6 +721,11 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
       drawList: () => new Promise<string[]>((res) => { L.rec = res; }),
       caption: () => L.fs.captionBox,
       chrome: () => L.chrome,
+      flat: () => L.flat,
+      projections: () => L.projections,
+      terrain: () => !!mapRef.current?.getTerrain(),
+      pitch: () => mapRef.current?.getPitch() ?? -1,
+      readout: () => fps.current,
     };
     return () => {
       delete w.__scene;

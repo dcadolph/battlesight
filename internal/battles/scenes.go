@@ -108,6 +108,14 @@ func (s *Scenes) Get(id string) (Scene, bool) {
 	return sc, ok
 }
 
+// Has reports whether the battle has a scene.
+func (s *Scenes) Has(id string) bool {
+	s.mu.RLock()
+	defer s.mu.RUnlock()
+	_, ok := s.byID[id]
+	return ok
+}
+
 // IDs returns the sorted battle IDs that have scenes.
 func (s *Scenes) IDs() []string {
 	s.mu.RLock()

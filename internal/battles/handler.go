@@ -378,6 +378,7 @@ func (h *Handler) featured(w http.ResponseWriter, r *http.Request) {
 func (h *Handler) markTier(battles []Battle) {
 	for i := range battles {
 		battles[i].HasReplay = h.replays.Has(battles[i].ID)
+		battles[i].HasScene = h.scenes.Has(battles[i].ID)
 		if !battles[i].HasReplay && CanGenerateReplay(battles[i]) {
 			battles[i].HasSchematic = true
 		}

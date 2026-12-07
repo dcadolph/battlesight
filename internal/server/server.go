@@ -7,6 +7,7 @@ import (
 	"io"
 	"log"
 	"net/http"
+	"net/url"
 	"os"
 	"path/filepath"
 	"strings"
@@ -175,6 +176,27 @@ func Run(cfg Config) error {
 // puts a content hash in every file name there, so a file never changes.
 const immutableCache = "public, max-age=31536000, immutable"
 
+// oldPages maps the retired standalone Gettysburg pages to the same chapter in the app.
+var oldPages = map[string]string{
+	"/gettysburg/home.html":    "#b=gettysburg-1863&replay=1",
+	"/gettysburg/july1.html":   "#b=gettysburg-1863&replay=1&ch=july1-morning",
+	"/gettysburg/pickett.html": "#b=gettysburg-1863&replay=1&ch=picketts-charge",
+}
+
+// oldPageTarget returns where a retired page now lives, keeping the request's query, and
+// whether the path is one.
+func oldPageTarget(u *url.URL) (string, bool) {
+	hash, ok := oldPages[u.Path]
+	if !ok {
+		return "", false
+	}
+	target := "/"
+	if u.RawQuery != "" {
+		target += "?" + u.RawQuery
+	}
+	return target + hash, true
+}
+
 // staticHandler serves the built frontend from dir. Requests that resolve to an
 // existing file are served as-is; anything else falls back to index.html so the
 // single-page app can handle client-side routes and deep links. Hashed assets
@@ -188,6 +210,10 @@ func staticHandler(dir string) http.Handler {
 		// Returning HTML here would break clients that parse the body as JSON.
 		if strings.HasPrefix(r.URL.Path, "/api/") {
 			http.NotFound(w, r)
+			return
+		}
+		if target, ok := oldPageTarget(r.URL); ok {
+			http.Redirect(w, r, target, http.StatusMovedPermanently)
 			return
 		}
 		path := filepath.Join(dir, filepath.Clean(r.URL.Path))

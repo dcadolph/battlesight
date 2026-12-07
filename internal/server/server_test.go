@@ -85,6 +85,48 @@ func TestStaticHandlerCaching(t *testing.T) {
 	}
 }
 
+// redirectResult is the part of a response to a retired page the tests compare.
+type redirectResult struct {
+	// Status is the HTTP status code.
+	Status int
+	// Location is where the response sends the visitor.
+	Location string
+}
+
+// TestOldPagesRedirect verifies each retired Gettysburg page sends a visitor to its chapter
+// in the app, keeping the query, and that other paths are left alone.
+func TestOldPagesRedirect(t *testing.T) {
+	t.Parallel()
+	h := staticHandler(newStaticDir(t))
+	tests := []struct {
+		WantResult redirectResult
+		Path       string
+	}{{ // Test 0: The home page opens the battle's replay.
+		Path:       "/gettysburg/home.html",
+		WantResult: redirectResult{Status: http.StatusMovedPermanently, Location: "/#b=gettysburg-1863&replay=1"},
+	}, { // Test 1: The July 1 page opens its chapter.
+		Path:       "/gettysburg/july1.html",
+		WantResult: redirectResult{Status: http.StatusMovedPermanently, Location: "/#b=gettysburg-1863&replay=1&ch=july1-morning"},
+	}, { // Test 2: The Pickett page opens its chapter and keeps the query.
+		Path:       "/gettysburg/pickett.html?fps=1",
+		WantResult: redirectResult{Status: http.StatusMovedPermanently, Location: "/?fps=1#b=gettysburg-1863&replay=1&ch=picketts-charge"},
+	}, { // Test 3: Another path under the old folder falls back to the app.
+		Path:       "/gettysburg/maplibre-gl.js",
+		WantResult: redirectResult{Status: http.StatusOK},
+	}}
+	for testNum, test := range tests {
+		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
+			t.Parallel()
+			rec := httptest.NewRecorder()
+			h.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, test.Path, nil))
+			got := redirectResult{Status: rec.Code, Location: rec.Header().Get("Location")}
+			if diff := cmp.Diff(test.WantResult, got); diff != "" {
+				t.Errorf("mismatch (-want +got):\n%s", diff)
+			}
+		})
+	}
+}
+
 // gzipResult is the part of a gzip-wrapped response the tests compare.
 type gzipResult struct {
 	// Status is the HTTP status code.

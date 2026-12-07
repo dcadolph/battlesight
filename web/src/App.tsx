@@ -270,17 +270,12 @@ export default function App() {
   // timer can drive forward motion without the user feeling stuck on the
   // verdict card.
   const [replayCinematic, setReplayCinematic] = useState(false);
-  // With ?scene=1 a replay opened from a dossier plays the battle's curated scene. Without it,
-  // Gettysburg's replay opens its chapters on the 1863 ground, which live as standalone pages
-  // until the scene stage ships. Inside a war walk the walk keeps its own replay.
-  const opensScene = !!replayBattle && !replayCinematic && new URLSearchParams(window.location.search).get('scene') === '1';
-  const opensNewGettysburg = replayBattle?.id === 'gettysburg-1863' && !replayCinematic && !opensScene;
+  // A battle with a curated scene always plays on the stage. Inside a war walk the stage plays
+  // the scene's decisive chapter and the walk moves on when it ends.
+  const opensScene = !!replayBattle?.hasScene;
   // replayChapter is the scene chapter open on the stage. The hash carries it as ch=, so a link
   // opens the stage at that chapter.
   const [replayChapter, setReplayChapter] = useState<string | null>(() => parseHash().chapter ?? null);
-  useEffect(() => {
-    if (opensNewGettysburg) window.location.replace('/gettysburg/home.html');
-  }, [opensNewGettysburg]);
   const [replayPhase, setReplayPhase] = useState(0);
   // cinematicAdvanceTick increments every time the inner BattleReplay
   // signals "battle done, move on" or the user clicks the manual Next
@@ -457,13 +452,13 @@ export default function App() {
   // Mirror state into URL hash for sharable links.
   useEffect(() => {
     if (replayBattle) {
-      writeHash({ battleId: replayBattle.id, replay: true, phase: replayPhase, chapter: opensScene ? replayChapter ?? undefined : undefined });
+      writeHash({ battleId: replayBattle.id, replay: true, phase: replayPhase, chapter: opensScene && !replayCinematic ? replayChapter ?? undefined : undefined });
     } else if (selectedBattle) {
       writeHash({ battleId: selectedBattle.id });
     } else {
       writeHash({});
     }
-  }, [selectedBattle, replayBattle, replayPhase, opensScene, replayChapter]);
+  }, [selectedBattle, replayBattle, replayPhase, opensScene, replayCinematic, replayChapter]);
 
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
@@ -1423,11 +1418,15 @@ export default function App() {
 
       {replayBattle && opensScene && (
         <Suspense fallback={<ChunkFallback label="Preparing the scene" />}>
-          <SceneStage battleId={replayBattle.id} chapter={replayChapter} onChapter={setReplayChapter} onClose={handleCloseReplay} />
+          {replayCinematic ? (
+            <SceneStage key={replayBattle.id} battleId={replayBattle.id} walk onEnded={handleCinematicBattleEnded} onClose={handleCloseReplay} />
+          ) : (
+            <SceneStage battleId={replayBattle.id} chapter={replayChapter} onChapter={setReplayChapter} onClose={handleCloseReplay} />
+          )}
         </Suspense>
       )}
 
-      {replayBattle && !opensNewGettysburg && !opensScene && (
+      {replayBattle && !opensScene && (
         <Suspense fallback={<ChunkFallback label="Preparing the replay" />}>
           <BattleReplay
             battle={replayBattle}

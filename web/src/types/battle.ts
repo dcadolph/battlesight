@@ -47,6 +47,8 @@ export interface Battle {
   source?: string;
   hasReplay?: boolean;
   hasSchematic?: boolean;
+  /** hasScene is true when the battle has a curated scene, so its replay opens on the stage. */
+  hasScene?: boolean;
   wikipediaTitle?: string;
   tier?: 'reconstructed' | 'documented' | 'indexed';
   // next is the battle after this one in its whole war's order, sent only by /api/battles/{id}.

@@ -158,6 +158,37 @@ func TestGeneratedNarration(t *testing.T) {
 	}
 }
 
+// TestMarkTierScene checks that a battle is flagged with a scene exactly when the registry
+// holds one, so the app opens the stage for it and the old replay for the rest.
+func TestMarkTierScene(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		In         Battle
+		WantResult bool
+	}{{ // Test 0: A battle with a scene.
+		In: Battle{ID: "gettysburg-1863", Name: "Gettysburg"}, WantResult: true,
+	}, { // Test 1: A battle with a hand-built replay and no scene.
+		In: Battle{ID: "e", Name: "E"}, WantResult: false,
+	}, { // Test 2: A battle with neither.
+		In: Battle{ID: "z", Name: "Z"}, WantResult: false,
+	}}
+	replays := NewReplays()
+	replays.byID["e"] = Replay{BattleID: "e"}
+	scenes := NewScenes()
+	scenes.byID["gettysburg-1863"] = Scene{BattleID: "gettysburg-1863"}
+	h := &Handler{replays: replays, wars: NewWars(), scenes: scenes}
+	for testNum, test := range tests {
+		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
+			t.Parallel()
+			one := []Battle{test.In}
+			h.markTier(one)
+			if diff := cmp.Diff(test.WantResult, one[0].HasScene); diff != "" {
+				t.Errorf("HasScene mismatch (-want +got):\n%s", diff)
+			}
+		})
+	}
+}
+
 // TestMarkTierSchematic checks that a battle is flagged schematic only when
 // GenerateReplay builds one, so no playable flag opens to a refusal.
 func TestMarkTierSchematic(t *testing.T) {
@@ -178,7 +209,7 @@ func TestMarkTierSchematic(t *testing.T) {
 	}}
 	replays := NewReplays()
 	replays.byID["e"] = Replay{BattleID: "e"}
-	h := &Handler{replays: replays, wars: NewWars()}
+	h := &Handler{replays: replays, wars: NewWars(), scenes: NewScenes()}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
 			t.Parallel()

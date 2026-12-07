@@ -93,6 +93,8 @@ type Battle struct {
 	// HasSchematic is true when an auto-generated replay can be produced from
 	// the battle's metadata (two named sides). Always false when HasReplay is true.
 	HasSchematic bool `json:"hasSchematic"`
+	// HasScene is true when a curated scene exists for this battle, so its replay opens on the stage.
+	HasScene bool `json:"hasScene"`
 	// WikipediaTitle is the article title on en.wikipedia.org for this battle.
 	WikipediaTitle string `json:"wikipediaTitle,omitempty"`
 	// Tier is the data-quality tier the battle currently occupies. One of:

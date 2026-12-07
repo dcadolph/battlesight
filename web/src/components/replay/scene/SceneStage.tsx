@@ -47,6 +47,10 @@ interface SceneStageProps {
   onChapter?: (id: string) => void;
   /** onClose leaves the stage. */
   onClose: () => void;
+  /** walk plays the scene inside a war walk: its decisive chapter, at once, with no end card. */
+  walk?: boolean;
+  /** onEnded hears that a walk's chapter has finished, so the walk can move on. */
+  onEnded?: () => void;
 }
 
 /** Frame times kept only while ?fps=1 is on, split by whether the ground is tilted. */
@@ -253,7 +257,10 @@ function PeopleList({ people, onOpen }: { people: Named[]; onOpen: () => void })
 }
 
 /** SceneStage plays a battle's curated scene, one chapter at a time. */
-export default function SceneStage({ battleId, chapter: chapter0, onChapter, onClose }: SceneStageProps) {
+/** WALK_OUTRO_MS is how long a walk's last frame holds before the walk moves on. */
+const WALK_OUTRO_MS = 400;
+
+export default function SceneStage({ battleId, chapter: chapter0, onChapter, onClose, walk = false, onEnded }: SceneStageProps) {
   const [{ q, off, t: t0, mode: mode0 }] = useState(readSwitches);
   const measuring = !!q.get('fps');
   const [want] = useState(() => q.get('ch') ?? chapter0 ?? null);
@@ -359,7 +366,8 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
           sc.ground.period ? fetch(`${base}/${sc.ground.period}`).then((x) => (x.ok ? x.json() : null)).catch(() => null) : null,
         ]);
         if (!live) return;
-        const i = want ? sc.chapters.findIndex((c) => c.id === want) : -1;
+        const pick = walk ? sc.decisive ?? want : want;
+        const i = pick ? sc.chapters.findIndex((c) => c.id === pick) : -1;
         setChIdx(i >= 0 ? i : 0);
         setManifest(m as Record<string, ClipInfo> | null);
         setPeriod(p as PeriodBundle | null);
@@ -371,7 +379,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
     return () => {
       live = false;
     };
-  }, [battleId, want]);
+  }, [battleId, want, walk]);
 
   // measureChrome takes the screen boxes labels keep clear of: the app's home pill and every
   // element of the frame marked data-chrome that sits over the map.
@@ -476,7 +484,8 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
       map.once('idle', () => {
         L.ready = true;
         setLoading(false);
-        if (q.get('autoplay') !== '0') setAskStart(true);
+        if (walk) setPlaying(true);
+        else if (q.get('autoplay') !== '0') setAskStart(true);
       });
     });
     map.on('render', () => {
@@ -526,7 +535,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
       mapRef.current = null;
       L.ready = false;
     };
-  }, [scene, period, off, q, setPlaying, measuring]);
+  }, [scene, period, off, q, setPlaying, measuring, walk]);
 
   // Each chapter gets its own narration, and opens at its start with fresh labels.
   useEffect(() => {
@@ -538,7 +547,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
         return;
       }
       const was = narrRef.current;
-      if (was?.isUnlocked) n.unlock();
+      if (was?.isUnlocked || walk) n.unlock();
       n.soundOn = was ? was.soundOn : true;
       was?.stop();
       narrRef.current = n;
@@ -547,7 +556,14 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
     return () => {
       live = false;
     };
-  }, [chapter, battleId, manifest]);
+  }, [chapter, battleId, manifest, walk]);
+
+  // A walk moves on a moment after its chapter ends.
+  useEffect(() => {
+    if (!walk || !ended || !onEnded) return;
+    const id = setTimeout(onEnded, WALK_OUTRO_MS);
+    return () => clearTimeout(id);
+  }, [walk, ended, onEnded]);
 
   useEffect(() => () => narrRef.current?.stop(), []);
 
@@ -841,7 +857,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
               </div>
             </div>
           )}
-          {ended && !loading && !askStart && chapter && (
+          {ended && !walk && !loading && !askStart && chapter && (
             <div data-ui data-chrome="" data-end-card className="absolute bottom-4 left-1/2 z-30 flex w-[min(92%,360px)] -translate-x-1/2 flex-col items-center gap-2 rounded-2xl border border-[#2a303c] bg-[#0a0c10]/90 px-4 py-3 text-center">
               <div className="text-[13px] text-[#efe4c8]/80">{chapter.title} ends here.</div>
               {next ? (

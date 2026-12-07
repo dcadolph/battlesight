@@ -58,6 +58,10 @@ interface Queued {
 
 const SERIF = '"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif';
 const SANS = '-apple-system, Inter, Arial, sans-serif';
+/** TITLE_MARGIN is the least room left at each side of the opening title, and TITLE_GAP the
+ * room between the chrome above it and the title's top, in px. */
+const TITLE_MARGIN = 14;
+const TITLE_GAP = 14;
 const BLUE = '#3f7de8';
 const PHONE_PX = 520;
 
@@ -786,10 +790,34 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   if (ta > 0) {
     g.save(); g.globalAlpha = ta; g.textAlign = 'center';
     g.fillStyle = 'rgba(10,14,26,0.35)'; g.fillRect(0, 0, W, H);
-    g.fillStyle = '#f4f1e8'; g.font = `${d.phone ? 30 : 50}px ${SERIF}`;
-    g.shadowColor = 'rgba(0,0,0,0.85)'; g.shadowBlur = 16; g.fillText(ch.title, W / 2, H * 0.24);
-    g.font = `600 ${d.phone ? 11 : 13}px ${SANS}`; g.letterSpacing = '0.28em';
-    g.fillText(ch.kicker.toUpperCase(), W / 2, H * 0.24 + 30); g.restore();
+    // Both lines shrink to fit the screen less a margin, and the pair sits below any chrome over
+    // its span, such as the ground credit, so the title never prints on other text.
+    const room = W - 2 * TITLE_MARGIN;
+    let titlePx = d.phone ? 30 : 50;
+    g.font = `${titlePx}px ${SERIF}`;
+    const tw = g.measureText(ch.title).width;
+    if (tw > room) titlePx = Math.max(18, Math.floor((titlePx * room) / tw));
+    let kickPx = d.phone ? 11 : 13, spacing = 0.28;
+    const kicker = ch.kicker.toUpperCase();
+    const kickW = () => {
+      g.font = `600 ${kickPx}px ${SANS}`; g.letterSpacing = `${spacing}em`;
+      return g.measureText(kicker).width;
+    };
+    if (kickW() > room) spacing = 0.12;
+    const kw = kickW();
+    if (kw > room) kickPx = Math.max(8, Math.floor((kickPx * room) / kw));
+    g.letterSpacing = '0px';
+    g.font = `${titlePx}px ${SERIF}`;
+    const half = Math.min(room, Math.max(g.measureText(ch.title).width, kickW())) / 2;
+    const clear = (input.chrome ?? [])
+      .filter((b) => b[1] > -1000 && b[3] > 0 && b[3] < H * 0.5 && b[2] > W / 2 - half && b[0] < W / 2 + half)
+      .reduce((m, b) => Math.max(m, b[3]), 0);
+    const ty = Math.max(H * 0.24, clear + titlePx + TITLE_GAP);
+    g.letterSpacing = '0px';
+    g.fillStyle = '#f4f1e8'; g.font = `${titlePx}px ${SERIF}`;
+    g.shadowColor = 'rgba(0,0,0,0.85)'; g.shadowBlur = 16; g.fillText(ch.title, W / 2, ty);
+    g.font = `600 ${kickPx}px ${SANS}`; g.letterSpacing = `${spacing}em`;
+    g.fillText(kicker, W / 2, ty + Math.round((30 * titlePx) / (d.phone ? 30 : 50))); g.restore();
   }
   const cap = drawCaption(d, ch, t, marks);
   fs.captionBox = cap.box;

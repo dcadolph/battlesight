@@ -119,6 +119,9 @@ func testRows() map[string]SourceRow {
 			Scholar: "A. Scholar", Work: "A Study (1990)"},
 		"r-gap": {ID: "r-gap", Source: RowSource{Title: "No figure found", Part: "Searched the report"},
 			Read: "No source gives it.", Grade: "3", Note: "Gap.", Role: "number"},
+		"r-article": {ID: "r-article", Source: RowSource{Title: "Battle of Test", Part: "Aftermath",
+			Page: "web page", URL: strPtr("https://en.wikipedia.org/w/index.php?title=Battle_of_Test&oldid=1260000000")},
+			Read: "The battle ended the campaign.", Grade: "T", Role: "claim", Claimed: "2026-11-30"},
 	}
 }
 
@@ -379,6 +382,58 @@ func TestValidateRows(t *testing.T) { //nolint:funlen // Test function.
 		WantRules: []string{"R8"}, Row: "r-recon", Change: func(r *SourceRow) { r.Scholar = "" },
 	}, { // Test 30: R8 a grade R row with no work.
 		WantRules: []string{"R8"}, Row: "r-recon", Change: func(r *SourceRow) { r.Work = "" },
+	}, { // Test 31: R9 a grade T row given a latitude.
+		WantRules: []string{"R6", "R9"}, Row: "r-article", Change: func(r *SourceRow) { r.Lat = floatPtr(39.81) },
+	}, { // Test 32: R9 a grade T row given a full coordinate with a derive.
+		WantRules: []string{"R9"}, Row: "r-article", Change: func(r *SourceRow) {
+			r.Lat, r.Lon, r.Derive = floatPtr(39.81), floatPtr(-77.23), "page-line"
+		},
+	}, { // Test 33: R9 a grade T row with points.
+		WantRules: []string{"R9"}, Row: "r-article", Change: func(r *SourceRow) {
+			r.Points = []RowPoint{{Name: "A farm", Lat: 39.81, Lon: -77.23, Source: "https://example.org/p"}}
+		},
+	}, { // Test 34: R9 a grade T row that quotes nothing.
+		WantRules: []string{"R2", "R9"}, Row: "r-article", Change: func(r *SourceRow) { r.Read = "" },
+	}, { // Test 35: R9 a grade T row with no address.
+		WantRules: []string{"R1", "R9"}, Row: "r-article", Change: func(r *SourceRow) { r.Source.URL = nil },
+	}, { // Test 36: R9 a grade T row on http.
+		WantRules: []string{"R9"}, Row: "r-article", Change: func(r *SourceRow) {
+			r.Source.URL = strPtr("http://en.wikipedia.org/w/index.php?title=Battle_of_Test&oldid=1260000000")
+		},
+	}, { // Test 37: R9 a grade T row on another site.
+		WantRules: []string{"R9"}, Row: "r-article", Change: func(r *SourceRow) {
+			r.Source.URL = strPtr("https://de.wikipedia.org/w/index.php?title=Battle_of_Test&oldid=1260000000")
+		},
+	}, { // Test 38: R9 a grade T row that pins no revision.
+		WantRules: []string{"R9"}, Row: "r-article", Change: func(r *SourceRow) {
+			r.Source.URL = strPtr("https://en.wikipedia.org/wiki/Battle_of_Test")
+		},
+	}, { // Test 39: R9 a grade T row whose revision id is not a number.
+		WantRules: []string{"R9"}, Row: "r-article", Change: func(r *SourceRow) {
+			r.Source.URL = strPtr("https://en.wikipedia.org/wiki/Battle_of_Test?oldid=latest")
+		},
+	}, { // Test 40: R9 a grade T row whose address names no article.
+		WantRules: []string{"R9"}, Row: "r-article", Change: func(r *SourceRow) {
+			r.Source.URL = strPtr("https://en.wikipedia.org/w/index.php?oldid=1260000000")
+		},
+	}, { // Test 41: A grade T row at a /wiki/ address with oldid passes.
+		Row: "r-article", Change: func(r *SourceRow) {
+			r.Source.URL = strPtr("https://en.wikipedia.org/wiki/Battle_of_Test?oldid=1260000000")
+		},
+	}, { // Test 42: R9 a grade T row with no revision date.
+		WantRules: []string{"R9"}, Row: "r-article", Change: func(r *SourceRow) { r.Claimed = "" },
+	}, { // Test 43: R9 a grade T row whose revision date is not a date.
+		WantRules: []string{"R9"}, Row: "r-article", Change: func(r *SourceRow) { r.Claimed = rowUndated },
+	}, { // Test 44: R9 a grade T row with role position.
+		WantRules: []string{"R9"}, Row: "r-article", Change: func(r *SourceRow) {
+			r.Role, r.PieceID, r.Side, r.When = "position", "blue-brigade", "u", &RowWhen{Precision: "order"}
+		},
+	}, { // Test 45: R9 a grade T row with role path.
+		WantRules: []string{"R9"}, Row: "r-article", Change: func(r *SourceRow) { r.Role = "path" },
+	}, { // Test 46: R9 a grade T row with role gun.
+		WantRules: []string{"R9"}, Row: "r-article", Change: func(r *SourceRow) { r.Role = "gun" },
+	}, { // Test 47: R9 a grade T row with role site.
+		WantRules: []string{"R9"}, Row: "r-article", Change: func(r *SourceRow) { r.Role = "site" },
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
@@ -559,6 +614,8 @@ func TestGradeJSON(t *testing.T) {
 		In: `2`, WantResult: "2",
 	}, { // Test 1: A letter grade.
 		In: `"C"`, WantResult: "C",
+	}, { // Test 2: The article grade.
+		In: `"T"`, WantResult: "T",
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {

@@ -177,8 +177,12 @@ A key, fixture, gun, mark, or intent carries a `row` (a row id from `rows.json`)
 gap, and nothing may be drawn from it.
 
 A row gives the source's title, the part and page it was read from, its address, the words
-read, and a grade: 1, 2, R, C, or 3. A grade 3 row records what was searched and why nothing
-was found, so it may have no address, but it must say why in its note.
+read, and a grade: 1, 2, R, C, T, or 3. A grade 3 row records what was searched and why nothing
+was found, so it may have no address, but it must say why in its note. A grade T row rests on
+the battle's Wikipedia article alone: it quotes the article at a pinned revision, its address
+is an `https://en.wikipedia.org` article address with `oldid=`, its `claimed` is that revision's
+date as `YYYY-MM-DD`, and it never carries a coordinate or a `position`, `path`, `gun`, or `site`
+role.
 
 A row also says what it is and how it was placed:
 
@@ -224,12 +228,13 @@ the build.
 | S12  | An ease, state, piece kind, or sizing is not in the vocabulary, a key has a via and a pivot, a pivot key misses its turn by over 1 m, a march leg is under 800 ms, a stop leg under 520 ms, a non-waver has ramp, sway, or stragglers, or a non-broken state has shards |
 | R1   | A row has no source title, no place in the source, or (unless grade 3) no address                                                                                                                                                                                       |
 | R2   | A row quotes nothing, or says it was placed from memory                                                                                                                                                                                                                 |
-| R3   | A row's grade is not 1, 2, R, C, or 3                                                                                                                                                                                                                                   |
+| R3   | A row's grade is not 1, 2, R, C, T, or 3                                                                                                                                                                                                                                |
 | R4   | A grade 3 row has no note saying why                                                                                                                                                                                                                                    |
 | R5   | A role, echelon, or precision is outside the vocabulary, or a position row has no `pieceId`, `side`, or `when`                                                                                                                                                          |
 | R6   | A row has a coordinate with no `derive`, a `derive` outside the vocabulary, or a latitude without a longitude                                                                                                                                                           |
 | R7   | A `named-ground` coordinate names no ground row with a coordinate, or lies over 800 m from it                                                                                                                                                                           |
 | R8   | A grade R row has no scholar or work, or a grade C row has no claimant or no claim date (`undated` counts as one)                                                                                                                                                       |
+| R9   | A grade T row quotes nothing, its address is not an https en.wikipedia.org article with `oldid=`, its `claimed` is not a `YYYY-MM-DD` date, or it has a coordinate, points, or a `position`, `path`, `gun`, or `site` role                                              |
 
 A rule is loosened, or a key moved, only after the fault is seen on the page, never to make
 the checker pass. The 1,000 m fight reach in S5 is the long end of rifle-musket range. It was

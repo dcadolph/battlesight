@@ -415,7 +415,7 @@ type SourceRow struct {
 	Source RowSource `json:"source"`
 	// Read is the words quoted or the sheet feature named.
 	Read string `json:"read"`
-	// Grade is 1, 2, R, C, or 3.
+	// Grade is 1, 2, R, C, T, or 3.
 	Grade Grade `json:"grade"`
 	// Note is the reader's note. A grade 3 row says here why it is a gap.
 	Note string `json:"note"`
@@ -492,7 +492,8 @@ type RowSource struct {
 	URL *string `json:"url"`
 }
 
-// Grade is a source row's grade. The files write 1, 2, and 3 as numbers and R and C as strings.
+// Grade is a source row's grade. The files write 1, 2, and 3 as numbers and R, C, and T as
+// strings. Grade T means the row rests on the battle's Wikipedia article alone.
 type Grade string
 
 // UnmarshalJSON reads a grade written as a number or a string.

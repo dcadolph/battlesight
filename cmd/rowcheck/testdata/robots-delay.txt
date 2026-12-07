@@ -1,0 +1,10 @@
+User-agent: *
+Crawl-delay: 10
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+
+User-agent: otherbot
+User-agent: battlesight-rowcheck
+Disallow: /private/
+Allow: /private/open$
+Crawl-delay: 4

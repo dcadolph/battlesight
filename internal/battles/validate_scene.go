@@ -5,10 +5,12 @@ import (
 	"encoding/hex"
 	"fmt"
 	"math"
+	"net/url"
 	"regexp"
 	"slices"
 	"sort"
 	"strings"
+	"time"
 )
 
 // Scene check bounds.
@@ -684,7 +686,7 @@ func checkShape(ch Chapter, add adder) {
 
 // Row vocabularies. A value outside them is a typo, not a new kind.
 var (
-	legalGrades = []Grade{"1", "2", "R", "C", "3"}
+	legalGrades = []Grade{"1", "2", "R", "C", "T", "3"}
 	rowRoles    = []string{"position", "path", "ground", "gun", "person", "claim", "number", "time",
 		"fire", "site"}
 	rowDerives    = []string{"page-line", "map-element", "survey-layer", "sheet", "named-ground"}
@@ -696,6 +698,16 @@ var (
 // rowUndated is what a grade C row's claim date says when the source gives no date.
 const rowUndated = "undated"
 
+// articleRoles are the roles a grade T row may never have: each one places something on the
+// ground, and an article alone never carries a place.
+var articleRoles = []string{"position", "path", "gun", "site"}
+
+// articleHost is the only host a grade T row's address may name.
+const articleHost = "en.wikipedia.org"
+
+// articleRevision matches a Wikipedia revision id.
+var articleRevision = regexp.MustCompile(`^[0-9]+$`)
+
 // rowGroundReachM is how far a named-ground coordinate may lie from the ground row it names.
 // Gettysburg sets it. Where a War Department tablet stands for a unit whose grade 2 row names
 // a piece of ground, the tablet stands 488 m from that ground for Kemper's brigade (Spangler
@@ -703,13 +715,15 @@ const rowUndated = "undated"
 // the two with under 100 m to spare, and TestNamedGroundReach measures both again from the rows.
 const rowGroundReachM = 800.0
 
-// ValidateRows checks a battle's source rows against rules R1 to R8. R1 every row names its
+// ValidateRows checks a battle's source rows against rules R1 to R9. R1 every row names its
 // source and where in it, and every row but a grade 3 gap gives the source's address. R2 every
 // row quotes what it read and none is from memory. R3 the grade is legal. R4 a grade 3 row says
 // why it is a gap. R5 a role is legal, and a position row has a piece, a side, and
 // a time with a legal precision. R6 a coordinate says how it was derived. R7 a named-ground
 // coordinate lies within reach of the ground row it names. R8 a grade R row names its scholar
-// and work, and a grade C row its claimant and the date of the claim or that it is undated.
+// and work, and a grade C row its claimant and the date of the claim or that it is undated. R9 a
+// grade T row quotes a pinned revision of an English Wikipedia article, dates it, and places
+// nothing.
 func ValidateRows(rows map[string]SourceRow) []SceneProblem {
 	ids := make([]string, 0, len(rows))
 	for id := range rows {
@@ -738,7 +752,7 @@ func ValidateRows(rows map[string]SourceRow) []SceneProblem {
 			add("R2", id, "read from memory")
 		}
 		if !slices.Contains(legalGrades, r.Grade) {
-			add("R3", id, fmt.Sprintf("grade %q is not 1, 2, R, C, or 3", r.Grade))
+			add("R3", id, fmt.Sprintf("grade %q is not 1, 2, R, C, T, or 3", r.Grade))
 		}
 		if r.Grade == "3" && strings.TrimSpace(r.Note) == "" {
 			add("R4", id, "grade 3 without a note saying why")
@@ -746,6 +760,7 @@ func ValidateRows(rows map[string]SourceRow) []SceneProblem {
 		checkRowRole(r, add)
 		checkRowPlace(rows, r, add)
 		checkRowClaim(r, add)
+		checkRowArticle(r, add)
 	}
 	return out
 }
@@ -832,6 +847,67 @@ func checkRowClaim(r SourceRow, add rowAdder) {
 			add("R8", r.ID, fmt.Sprintf("grade C row with no claim date and no %q", rowUndated))
 		}
 	}
+}
+
+// checkRowArticle applies R9: a grade T row rests on the battle's Wikipedia article alone. It
+// quotes the article, its address is an https English Wikipedia article address that pins a
+// revision with oldid, its claim date is that revision's date as YYYY-MM-DD, and it carries no
+// coordinate and no role that places something on the ground.
+func checkRowArticle(r SourceRow, add rowAdder) {
+	if r.Grade != "T" {
+		return
+	}
+	if strings.TrimSpace(r.Read) == "" {
+		add("R9", r.ID, "grade T row quotes nothing from the article")
+	}
+	if r.Source.URL == nil {
+		add("R9", r.ID, "grade T row has no article address")
+	} else if why := articleURLProblem(*r.Source.URL); why != "" {
+		add("R9", r.ID, "grade T row address "+why)
+	}
+	if _, err := time.Parse(time.DateOnly, strings.TrimSpace(r.Claimed)); err != nil {
+		add("R9", r.ID, fmt.Sprintf("grade T row claim date %q is not a revision date as YYYY-MM-DD", r.Claimed))
+	}
+	if r.Lat != nil || r.Lon != nil {
+		add("R9", r.ID, "grade T row has a coordinate")
+	}
+	if len(r.Points) > 0 {
+		add("R9", r.ID, "grade T row has points")
+	}
+	if slices.Contains(articleRoles, r.Role) {
+		add("R9", r.ID, fmt.Sprintf("grade T row has role %s", r.Role))
+	}
+}
+
+// articleURLProblem says what keeps an address from being an https English Wikipedia article
+// address that pins a revision, or returns "" when it is one. Both /wiki/<title>?oldid=<id> and
+// /w/index.php?title=<title>&oldid=<id> are article addresses.
+func articleURLProblem(raw string) string {
+	u, err := url.Parse(strings.TrimSpace(raw))
+	if err != nil {
+		return "does not parse"
+	}
+	if u.Scheme != "https" {
+		return "is not https"
+	}
+	if u.Host != articleHost {
+		return fmt.Sprintf("is not on %s", articleHost)
+	}
+	q := u.Query()
+	title := ""
+	switch {
+	case strings.HasPrefix(u.Path, "/wiki/"):
+		title = strings.TrimPrefix(u.Path, "/wiki/")
+	case u.Path == "/w/index.php":
+		title = q.Get("title")
+	}
+	if strings.TrimSpace(title) == "" {
+		return "names no article"
+	}
+	if !articleRevision.MatchString(q.Get("oldid")) {
+		return "pins no revision with oldid"
+	}
+	return ""
 }
 
 // distanceM returns the ground distance between two points in meters, in the local flat frame.

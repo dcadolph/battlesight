@@ -1,0 +1,5 @@
+# Scraping puts a high load on our donated resources.
+User-agent: *
+Disallow: /api/
+Disallow: /node/
+Disallow: /*lat=

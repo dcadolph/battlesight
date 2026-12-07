@@ -7,6 +7,8 @@ import (
 	"os"
 	"path/filepath"
 	"strconv"
+
+	"github.com/dcadolph/battlesight/internal/sheetfit"
 )
 
 // Scene is one battle's curated scene: the ground it is drawn on, its sides, and its chapters.
@@ -449,6 +451,16 @@ type SourceRow struct {
 	Scholar string `json:"scholar,omitempty"`
 	// Work is the scholar's work a grade R row is read from.
 	Work string `json:"work,omitempty"`
+	// Sheet holds the bar reads of a row whose coordinate is derived from a map sheet.
+	Sheet *sheetfit.Sheet `json:"sheet,omitempty"`
+	// ErrM is how far, in meters, the row's point may lie from the place its source means.
+	ErrM *float64 `json:"err_m,omitempty"`
+	// FrontageM is the body's frontage in meters, when a source gives one.
+	FrontageM *float64 `json:"frontage_m,omitempty"`
+	// FrontageBasis says where FrontageM comes from: sheet, flanks, computed, or class.
+	FrontageBasis string `json:"frontage_basis,omitempty"`
+	// AxisDeg is the compass bearing of the body's line, from 0 up to 180 degrees.
+	AxisDeg *float64 `json:"axis_deg,omitempty"`
 }
 
 // RowWhen is a row's time read into parts. Only what the row's own time says is filled in.

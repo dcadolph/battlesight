@@ -1,0 +1,87 @@
+{
+  "map": "made",
+  "image": "0123456789abcdef0123456789abcdef01234567",
+  "reader": "a",
+  "bars": [
+    {
+      "body": "b-test",
+      "class": "First Position",
+      "label": "1 Test",
+      "place": "front",
+      "ends": [
+        [
+          3799,
+          4998
+        ],
+        [
+          3988,
+          5003
+        ]
+      ]
+    },
+    {
+      "body": "b-test",
+      "class": "First Position",
+      "label": "2 Test",
+      "place": "front",
+      "ends": [
+        [
+          4010,
+          5006
+        ],
+        [
+          4198,
+          5009
+        ]
+      ]
+    },
+    {
+      "body": "b-test",
+      "class": "First Position",
+      "label": "3 Test",
+      "place": "front",
+      "ends": [
+        [
+          4219,
+          5008
+        ],
+        [
+          4411,
+          5012
+        ]
+      ]
+    },
+    {
+      "body": "b-test",
+      "class": "First Position",
+      "label": "4 Test",
+      "place": "reserve",
+      "ends": [
+        [
+          4001,
+          5149
+        ],
+        [
+          4201,
+          5150
+        ]
+      ]
+    },
+    {
+      "body": "r-test",
+      "class": "Evening",
+      "label": "9 Test",
+      "place": "front",
+      "ends": [
+        [
+          6001,
+          2998
+        ],
+        [
+          6102,
+          3048
+        ]
+      ]
+    }
+  ]
+}

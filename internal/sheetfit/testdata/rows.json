@@ -1,0 +1,143 @@
+[
+  {
+    "id": "u-test-brigade",
+    "battle": "made-up",
+    "chapter": 2,
+    "piece": "test brigade",
+    "kind": "sheet",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "Computed from the sheet's bar ends through the fit.",
+    "time": null,
+    "source": {
+      "title": "Made-up sheet",
+      "part": "",
+      "page": "sheet 1",
+      "url": null
+    },
+    "read": "Bars 1 Test, 2 Test, 3 Test",
+    "grade": 1,
+    "note": "",
+    "role": "position",
+    "pieceId": "test brigade",
+    "side": "union",
+    "echelon": "brigade",
+    "derive": "sheet",
+    "sheet": {
+      "map": "made",
+      "image": "0123456789abcdef0123456789abcdef01234567",
+      "fit": "",
+      "class": "First Position",
+      "bars": [
+        {
+          "label": "1 Test",
+          "ends": [
+            [
+              3799.5,
+              4998.5
+            ],
+            [
+              3988.5,
+              5004.0
+            ]
+          ]
+        },
+        {
+          "label": "2 Test",
+          "ends": [
+            [
+              4010.0,
+              5006.0
+            ],
+            [
+              4200.0,
+              5007.5
+            ]
+          ]
+        },
+        {
+          "label": "3 Test",
+          "ends": [
+            [
+              4219.5,
+              5008.0
+            ],
+            [
+              4410.5,
+              5013.0
+            ]
+          ]
+        }
+      ],
+      "readers": [
+        "a",
+        "b"
+      ],
+      "reserve": [
+        {
+          "label": "4 Test",
+          "ends": [
+            [
+              4001.5,
+              5148.5
+            ],
+            [
+              4201.0,
+              5150.5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "u-test-regiment",
+    "battle": "made-up",
+    "chapter": 2,
+    "piece": "test regiment",
+    "kind": "sheet",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "Computed from the sheet's bar ends through the fit.",
+    "time": null,
+    "source": {
+      "title": "Made-up sheet",
+      "part": "",
+      "page": "sheet 1",
+      "url": null
+    },
+    "read": "Bars 9 Test",
+    "grade": 1,
+    "note": "",
+    "role": "position",
+    "pieceId": "test regiment",
+    "side": "union",
+    "echelon": "regiment",
+    "derive": "sheet",
+    "sheet": {
+      "map": "made",
+      "image": "0123456789abcdef0123456789abcdef01234567",
+      "fit": "",
+      "class": "Evening",
+      "bars": [
+        {
+          "label": "9 Test",
+          "ends": [
+            [
+              5999.5,
+              2999.0
+            ],
+            [
+              6102.0,
+              3048.0
+            ]
+          ]
+        }
+      ],
+      "readers": [
+        "a",
+        "b"
+      ]
+    }
+  }
+]

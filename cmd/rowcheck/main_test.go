@@ -15,6 +15,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 
 	"github.com/dcadolph/battlesight/internal/battles"
+	"github.com/dcadolph/battlesight/internal/sheetfit"
 )
 
 // readFixture returns a testdata file's bytes.
@@ -146,37 +147,46 @@ func TestParseCoordLines(t *testing.T) {
 	}
 }
 
-// TestOSMCoord checks a node's point and a way's box center, and the failures.
-func TestOSMCoord(t *testing.T) {
+// TestElementCoord checks a node's point and a way's box center come from the pinned extract,
+// and that an element the extract lacks, or no extract at all, cannot be checked.
+func TestElementCoord(t *testing.T) {
 	t.Parallel()
+	x, err := sheetfit.ParseExtract(readFixture(t, "osm.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
 	tests := []struct {
-		WantCoord Coord
-		WantErr   bool
-		Kind      string
-		ID        string
-		Body      []byte
+		WantState string
+		NoExtract bool
+		At        Coord
+		Element   osmElement
 	}{{ // Test 0: A node.
-		Kind: "node", ID: "7449851196", Body: readFixture(t, "node.json"),
-		WantCoord: Coord{39.7996571, -77.2479381},
+		WantState: stateOK, Element: osmElement{Kind: "node", ID: "7449851196"}, At: Coord{39.7996571, -77.2479381},
 	}, { // Test 1: A way's centroid is the center of the box around its own nodes.
-		Kind: "way", ID: "711547748", Body: readFixture(t, "way.json"),
-		WantCoord: Coord{(39.8319624 + 39.8322891) / 2, (-77.2445188 + -77.2442398) / 2},
-	}, { // Test 2: A node that is not in the answer.
-		Kind: "node", ID: "1", Body: readFixture(t, "node.json"), WantErr: true,
-	}, { // Test 3: A way that is not in the answer.
-		Kind: "way", ID: "5", Body: readFixture(t, "way.json"), WantErr: true,
-	}, { // Test 4: An answer that does not parse.
-		Kind: "node", ID: "1", Body: []byte("<html>"), WantErr: true,
+		WantState: stateOK, Element: osmElement{Kind: "way", ID: "711547748"},
+		At: Coord{(39.8319624 + 39.8322891) / 2, (-77.2445188 + -77.2442398) / 2},
+	}, { // Test 2: A node 0.001 degrees off is not found.
+		WantState: stateMiss, Element: osmElement{Kind: "node", ID: "7449851196"}, At: Coord{39.8006571, -77.2479381},
+	}, { // Test 3: A node that is not in the extract cannot be checked.
+		WantState: stateCannot, Element: osmElement{Kind: "node", ID: "5"}, At: Coord{39.8, -77.2},
+	}, { // Test 4: With no extract nothing is fetched and the element cannot be checked.
+		WantState: stateCannot, NoExtract: true, Element: osmElement{Kind: "node", ID: "7449851196"},
+		At: Coord{39.7996571, -77.2479381},
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
 			t.Parallel()
-			got, err := OSMCoord(test.Kind, test.ID, test.Body)
-			if (err != nil) != test.WantErr {
-				t.Fatalf("error: want %v, got %v", test.WantErr, err)
+			c := &Checker{OSM: x, Get: func(raw string) Page {
+				t.Errorf("fetched %s", raw)
+				return Page{}
+			}}
+			if test.NoExtract {
+				c.OSM = nil
 			}
-			if diff := cmp.Diff(test.WantCoord, got, cmpopts.EquateApprox(0, 1e-9)); diff != "" {
-				t.Errorf("coord mismatch (-want +got):\n%s", diff)
+			el := test.Element
+			got, msg := c.checkCoord(coordTarget{name: "row", at: test.At, element: &el})
+			if got != test.WantState {
+				t.Errorf("state: want %s, got %s (%s)", test.WantState, got, msg)
 			}
 		})
 	}
@@ -412,13 +422,16 @@ func TestCheckRow(t *testing.T) { //nolint:funlen // Test function.
 		osmNode  = "https://www.openstreetmap.org/node/7449851196"
 	)
 	html := readFixture(t, "page.html")
+	x, err := sheetfit.ParseExtract(readFixture(t, "osm.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
 	ok := func(b []byte) Page { return Page{Status: http.StatusOK, Body: b} }
 	pages := map[string]Page{
-		monument:                             ok(html),
-		scanPage:                             ok([]byte("<html><body>Scan viewer</body></html>")),
-		scanText:                             ok(readFixture(t, "scan.txt")),
-		osmAPIBase + "/node/7449851196.json": {Robots: true},
-		"https://refused.test/page":          {Refused: http.StatusTooManyRequests},
+		monument:                    ok(html),
+		scanPage:                    ok([]byte("<html><body>Scan viewer</body></html>")),
+		scanText:                    ok(readFixture(t, "scan.txt")),
+		"https://refused.test/page": {Refused: http.StatusTooManyRequests},
 	}
 	lat, lon := 39+50.0/60+12.3/3600, -(77 + 14.0/60 + 52.0/3600)
 	tablet := func() battles.SourceRow {
@@ -448,9 +461,9 @@ func TestCheckRow(t *testing.T) { //nolint:funlen // Test function.
 	}, { // Test 6: A site that refused cannot be checked.
 		WantVerdict: CannotCheck, WantFresh: true,
 		Change: func(r *battles.SourceRow) { r.Source.URL = ptr("https://refused.test/page") },
-	}, { // Test 7: A map-element coordinate whose element robots.txt forbids cannot be checked.
+	}, { // Test 7: A map-element coordinate whose element the pinned extract lacks cannot be checked.
 		WantVerdict: CannotCheck, WantFresh: true, Change: func(r *battles.SourceRow) {
-			r.Derive, r.LatLonDerivation = "map-element", "OpenStreetMap node 7449851196 position as mapped."
+			r.Derive, r.LatLonDerivation = "map-element", "OpenStreetMap node 5 position as mapped."
 		},
 	}, { // Test 8: A derivation that names no element cannot be re-run.
 		WantVerdict: CannotCheck, WantFresh: true, Change: func(r *battles.SourceRow) {
@@ -485,12 +498,27 @@ func TestCheckRow(t *testing.T) { //nolint:funlen // Test function.
 	}, { // Test 16: A map element address cannot be read as page text.
 		WantVerdict: CannotCheck, WantFresh: true, Change: func(r *battles.SourceRow) {
 			r.Source.URL, r.Derive, r.LatLonDerivation = ptr(osmNode), "map-element", "OpenStreetMap node 7449851196"
+			r.Lat, r.Lon = ptr(39.7996571), ptr(-77.2479381)
 		},
-	}, { // Test 17: A point read from a page coordinate line is checked.
+	}, { // Test 17: A map-element coordinate that matches the pinned extract is confirmed.
+		WantVerdict: Confirmed, Change: func(r *battles.SourceRow) {
+			r.Derive, r.LatLonDerivation = "map-element", "OpenStreetMap node 7449851196 position as mapped."
+			r.Lat, r.Lon = ptr(39.7996571), ptr(-77.2479381)
+		},
+	}, { // Test 18: A map-element coordinate that differs from the pinned extract is not found.
+		WantVerdict: NotFound, WantFresh: true, Change: func(r *battles.SourceRow) {
+			r.Derive, r.LatLonDerivation = "map-element", "OpenStreetMap node 7449851196 position as mapped."
+		},
+	}, { // Test 19: A map-element coordinate at an untagged way node, a crossing or a corner, is confirmed.
+		WantVerdict: Confirmed, Change: func(r *battles.SourceRow) {
+			r.Derive, r.LatLonDerivation = "map-element", "OpenStreetMap node 3 as mapped, shared by way 711547748."
+			r.Lat, r.Lon = ptr(39.832), ptr(-77.2444)
+		},
+	}, { // Test 20: A point read from a page coordinate line is checked.
 		WantVerdict: Confirmed, Change: func(r *battles.SourceRow) {
 			r.Points = []battles.RowPoint{{Name: "second", Lat: 39 + 50.0/60 + 20.0/3600, Lon: -77.25, Source: monument}}
 		},
-	}, { // Test 18: A point that differs fails the row.
+	}, { // Test 21: A point that differs fails the row.
 		WantVerdict: NotFound, WantFresh: true, Change: func(r *battles.SourceRow) {
 			r.Points = []battles.RowPoint{{Name: "second", Lat: 39.9, Lon: -77.25, Source: monument}}
 		},
@@ -500,7 +528,7 @@ func TestCheckRow(t *testing.T) { //nolint:funlen // Test function.
 			t.Parallel()
 			r := tablet()
 			test.Change(&r)
-			c := &Checker{Get: fakeGet(pages), OSMAPI: osmAPIBase}
+			c := &Checker{Get: fakeGet(pages), OSM: x}
 			got := c.Check([]battles.SourceRow{r})[0]
 			if diff := cmp.Diff(test.WantVerdict, got.Verdict); diff != "" {
 				t.Errorf("verdict mismatch (-want +got):\n%s\nreason: %s", diff, got.Reason)
@@ -512,6 +540,128 @@ func TestCheckRow(t *testing.T) { //nolint:funlen // Test function.
 				t.Errorf("reason: want one for %s", got.Verdict)
 			}
 		})
+	}
+}
+
+// TestCheckSheetRow checks a sheet row is recomputed through its map's fit offline and held to
+// 1 m, and that a sheet row with no fit cannot be checked.
+func TestCheckSheetRow(t *testing.T) {
+	t.Parallel()
+	const dir = "../../internal/sheetfit/testdata"
+	fits, err := sheetfit.LoadFits(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	draft, err := battles.ReadRowsDraft(filepath.Join(dir, "rows.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	rows, _, err := battles.RewriteSheetRows(draft, fits, sheetfit.DefaultBounds())
+	if err != nil {
+		t.Fatal(err)
+	}
+	tests := []struct {
+		WantState string
+		WantMsg   string
+		NoFits    bool
+		Change    func(r *battles.SourceRow)
+	}{{ // Test 0: The rewritten row is confirmed.
+		WantState: stateOK, Change: func(*battles.SourceRow) {},
+	}, { // Test 1: A row moved 2 m is not found.
+		WantState: stateMiss, WantMsg: "point lies 2.00 m",
+		Change: func(r *battles.SourceRow) { r.Lat = ptr(*r.Lat + 2/111132.0) },
+	}, { // Test 2: A row moved 0.5 m is confirmed, inside 1 m and well inside 0.0001 degrees.
+		WantState: stateOK, Change: func(r *battles.SourceRow) { r.Lat = ptr(*r.Lat + 0.5/111132.0) },
+	}, { // Test 3: A stale fit id is not found.
+		WantState: stateMiss, WantMsg: "is stale", Change: func(r *battles.SourceRow) { r.Sheet.Fit = "old" },
+	}, { // Test 4: With no fit for its map the row is not found.
+		WantState: stateMiss, WantMsg: "no published fit", NoFits: true, Change: func(*battles.SourceRow) {},
+	}, { // Test 5: A sheet row with no point is recomputed and not found.
+		WantState: stateMiss, WantMsg: "no point", Change: func(r *battles.SourceRow) { r.Lat, r.Lon = nil, nil },
+	}}
+	for testNum, test := range tests {
+		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
+			t.Parallel()
+			r := rows[0]
+			sheet := *r.Sheet
+			r.Sheet = &sheet
+			test.Change(&r)
+			c := &Checker{Fits: fits, Bounds: sheetfit.DefaultBounds()}
+			if test.NoFits {
+				c.Fits = nil
+			}
+			state, msg := c.checkCoords(r)
+			if state != test.WantState || !strings.Contains(msg, test.WantMsg) {
+				t.Errorf("want %s holding %q, got %s: %s", test.WantState, test.WantMsg, state, msg)
+			}
+		})
+	}
+}
+
+// TestCheckSheetVerdict checks a sheet row's verdict through Check: its read is a bar label that
+// the second read vouches for, so the verdict rests on the recompute.
+func TestCheckSheetVerdict(t *testing.T) {
+	t.Parallel()
+	const dir = "../../internal/sheetfit/testdata"
+	fits, err := sheetfit.LoadFits(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	draft, err := battles.ReadRowsDraft(filepath.Join(dir, "rows.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	rows, _, err := battles.RewriteSheetRows(draft, fits, sheetfit.DefaultBounds())
+	if err != nil {
+		t.Fatal(err)
+	}
+	tests := []struct {
+		WantVerdict Verdict
+		WantFresh   bool
+		NoFits      bool
+		Change      func(r *battles.SourceRow)
+	}{{ // Test 0: The rewritten row is confirmed.
+		WantVerdict: Confirmed, Change: func(*battles.SourceRow) {},
+	}, { // Test 1: A row moved 2 m is not found.
+		WantVerdict: NotFound, WantFresh: true, Change: func(r *battles.SourceRow) { r.Lat = ptr(*r.Lat + 2/111132.0) },
+	}, { // Test 2: A row with no point is not found.
+		WantVerdict: NotFound, WantFresh: true, Change: func(r *battles.SourceRow) { r.Lat, r.Lon = nil, nil },
+	}, { // Test 3: A row whose map has no fit is not found.
+		WantVerdict: NotFound, WantFresh: true, NoFits: true, Change: func(*battles.SourceRow) {},
+	}, { // Test 4: A row that names an address that does not open still rests on the recompute.
+		WantVerdict: Confirmed, Change: func(r *battles.SourceRow) { r.Source.URL = ptr("https://gone.test/sheet") },
+	}}
+	for testNum, test := range tests {
+		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
+			t.Parallel()
+			r := rows[0]
+			sheet := *r.Sheet
+			r.Sheet = &sheet
+			r.Grade, r.Role = "1", "position"
+			test.Change(&r)
+			c := &Checker{Get: fakeGet(nil), Fits: fits, Bounds: sheetfit.DefaultBounds()}
+			if test.NoFits {
+				c.Fits = nil
+			}
+			got := c.Check([]battles.SourceRow{r})[0]
+			if diff := cmp.Diff(test.WantVerdict, got.Verdict); diff != "" {
+				t.Errorf("verdict mismatch (-want +got):\n%s\nreason: %s", diff, got.Reason)
+			}
+			if diff := cmp.Diff(test.WantFresh, got.Fresh); diff != "" {
+				t.Errorf("fresh mismatch (-want +got):\n%s\nreason: %s", diff, got.Reason)
+			}
+		})
+	}
+}
+
+// TestFitsDir checks fits default to the maps folder beside the rows file.
+func TestFitsDir(t *testing.T) {
+	t.Parallel()
+	if got := fitsDir("data/scenes/x/rows.json", ""); got != filepath.Join("data/scenes/x", "maps") {
+		t.Errorf("default: got %s", got)
+	}
+	if got := fitsDir("data/scenes/x/rows.json", "elsewhere"); got != "elsewhere" {
+		t.Errorf("given: got %s", got)
 	}
 }
 

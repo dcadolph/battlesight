@@ -5,8 +5,10 @@
 // slower when the site's robots.txt asks), and keeps every answer in a cache folder so a second
 // run makes no request at all. It honors robots.txt and stops fetching a site that answers 403
 // or 429. It splits each row's read at its elisions and looks for every part in the page's
-// text, and it re-reads a row's coordinate from the page's coordinate line or from the
-// OpenStreetMap element its derivation names.
+// text, and it re-reads a row's coordinate from the page's coordinate line, from the
+// OpenStreetMap element its derivation names, or for a sheet row from its bar ends and its map's
+// published fit. A map element is read from the pinned offline extract and never from the
+// OpenStreetMap API. A sheet row is held to 1 m and 1 degree.
 //
 // Text is compared after HTML entities are decoded, curly quotes and apostrophes are made
 // straight, dashes are made hyphens, and all whitespace is removed. Nothing else is loosened:
@@ -19,7 +21,10 @@
 //
 // Usage:
 //
-//	go run ./cmd/rowcheck -rows data/scenes/gettysburg-1863/rows.json -cache <dir> -out <file.tsv>
+//	go run ./cmd/rowcheck -rows data/scenes/gettysburg-1863/rows.json -cache <dir> -out <file.tsv> \
+//	    [-manifest <maps>/manifest.json -osm <maps>/gett-osm.json] [-fits <dir of fit files>]
+//
+// Fit files are read from maps/ beside the rows file unless -fits names another folder.
 package main
 
 import (
@@ -27,6 +32,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
 	"flag"
 	"fmt"
 	"html"
@@ -46,6 +52,7 @@ import (
 	"unicode"
 
 	"github.com/dcadolph/battlesight/internal/battles"
+	"github.com/dcadolph/battlesight/internal/sheetfit"
 )
 
 // Fetch and compare settings.
@@ -55,7 +62,6 @@ const (
 	siteGap        = 3 * time.Second
 	coordTolerance = 0.0001
 	maxBody        = 64 << 20
-	osmAPIBase     = "https://api.openstreetmap.org/api/0.6"
 )
 
 // Verdict is a row's one result.
@@ -75,17 +81,61 @@ func main() {
 	out := flag.String("out", "", "TSV file to write, one line a row")
 	sample := flag.Int("sample", 10, "how many confirmed rows to pick at random for a hand check")
 	seed := flag.Int64("seed", 0, "seed for the random pick; 0 picks one from the clock")
+	manifest := flag.String("manifest", "", "manifest that pins the map extract")
+	osm := flag.String("osm", "", "offline OpenStreetMap extract that map elements are read from")
+	fits := flag.String("fits", "", "folder of <map>.fit.json files that sheet rows are recomputed "+
+		"through; maps/ beside the rows file when empty")
 	flag.Parse()
 	if *rowsPath == "" || *cacheDir == "" || *out == "" {
 		log.Fatal("rowcheck: -rows, -cache, and -out are required")
 	}
-	if err := run(*rowsPath, *cacheDir, *out, *sample, *seed); err != nil {
+	c, err := offlineChecker(*manifest, *osm, fitsDir(*rowsPath, *fits))
+	if err != nil {
+		log.Fatalf("rowcheck: %v", err)
+	}
+	if err := run(c, *rowsPath, *cacheDir, *out, *sample, *seed); err != nil {
 		log.Fatalf("rowcheck: %v", err)
 	}
 }
 
+// fitsDir returns the folder of fit files: the one given, or maps/ beside the rows file.
+func fitsDir(rowsPath, fits string) string {
+	if fits != "" {
+		return fits
+	}
+	return filepath.Join(filepath.Dir(rowsPath), "maps")
+}
+
+// offlineChecker returns a checker holding the pinned extract and the published fits. An
+// extract is read only when the manifest pins it byte for byte.
+func offlineChecker(manifest, osm, fits string) (*Checker, error) {
+	c := &Checker{Bounds: sheetfit.DefaultBounds()}
+	if osm != "" {
+		if manifest == "" {
+			return nil, errors.New("-osm needs -manifest to pin the extract")
+		}
+		m, err := sheetfit.ReadManifest(manifest)
+		if err != nil {
+			return nil, err
+		}
+		if err := m.PinFile(osm); err != nil {
+			return nil, err
+		}
+		if c.OSM, err = sheetfit.ReadExtract(osm); err != nil {
+			return nil, err
+		}
+	}
+	if fits != "" {
+		var err error
+		if c.Fits, err = sheetfit.LoadFits(fits); err != nil {
+			return nil, err
+		}
+	}
+	return c, nil
+}
+
 // run checks every row of the rows file, writes the TSV, and prints the counts.
-func run(rowsPath, cacheDir, out string, sample int, seed int64) error {
+func run(c *Checker, rowsPath, cacheDir, out string, sample int, seed int64) error {
 	rows, err := battles.ReadRowsDraft(rowsPath)
 	if err != nil {
 		return err
@@ -94,7 +144,7 @@ func run(rowsPath, cacheDir, out string, sample int, seed int64) error {
 		return fmt.Errorf("cache folder: %w", err)
 	}
 	f := NewFetcher(cacheDir, os.Stderr)
-	c := &Checker{Get: f.Get, OSMAPI: osmAPIBase}
+	c.Get = f.Get
 	results := c.Check(rows)
 	if err := writeTSV(out, results); err != nil {
 		return err
@@ -530,12 +580,16 @@ type Result struct {
 	Fresh bool
 }
 
-// Checker checks rows against the pages it gets.
+// Checker checks rows against the pages it gets, the pinned map extract, and the published fits.
 type Checker struct {
 	// Get returns the page at an address.
 	Get func(string) Page
-	// OSMAPI is the OpenStreetMap API base address, without a closing slash.
-	OSMAPI string
+	// OSM is the pinned offline extract map elements are read from, or nil.
+	OSM *sheetfit.Extract
+	// Fits holds each map's current published fit, keyed by map id.
+	Fits map[string]*sheetfit.Fit
+	// Bounds holds the bounds a sheet row is held to.
+	Bounds sheetfit.Bounds
 }
 
 // Check gives every row one verdict. It reads every row once to fetch, then again to judge,
@@ -576,10 +630,10 @@ func (c *Checker) checkRow(r battles.SourceRow) Result {
 	add(textState, "read: "+text)
 	add(coordState, "coordinate: "+coord)
 	switch {
-	case textState == stateCannot && !c.addressOpened(r):
-		res.Verdict, res.Reason = CannotCheck, strings.Join(cannots, "; ")
 	case len(misses) > 0:
 		res.Verdict, res.Reason = NotFound, strings.Join(misses, "; ")
+	case textState == stateCannot && !c.addressOpened(r):
+		res.Verdict, res.Reason = CannotCheck, strings.Join(cannots, "; ")
 	case len(cannots) > 0:
 		res.Verdict, res.Reason = CannotCheck, strings.Join(cannots, "; ")
 	default:
@@ -606,7 +660,7 @@ func (c *Checker) addressOpened(r battles.SourceRow) bool {
 		return false
 	}
 	if el, ok := osmElementFromURL(raw); ok {
-		return c.Get(c.osmURL(el)).Opened()
+		return c.OSM != nil && c.OSM.Has(el.Kind, el.ID)
 	}
 	return c.Get(raw).Opened()
 }
@@ -614,15 +668,20 @@ func (c *Checker) addressOpened(r battles.SourceRow) bool {
 // Kinds of source the read cannot be found in as page text.
 var notPageText = []string{"sheet", "data set", "map object"}
 
-// checkText looks for every part of the row's read in the text at its address.
+// checkText looks for every part of the row's read in the text at its address. A sheet row's
+// read is a bar label that the second read of the bars vouches for, so it has no text to check
+// and the row's verdict rests on its recompute.
 func (c *Checker) checkText(r battles.SourceRow) (string, string) {
+	if r.Derive == "sheet" && r.Sheet != nil {
+		return stateNone, "a bar label, vouched for by the second read"
+	}
 	raw := address(r)
 	if raw == "" {
 		return stateCannot, "no address"
 	}
 	if el, ok := osmElementFromURL(raw); ok {
-		if p := c.Get(c.osmURL(el)); !p.Opened() {
-			return stateCannot, p.Problem()
+		if msg := c.elementProblem(el); msg != "" {
+			return stateCannot, msg
 		}
 		return stateCannot, "the address is a map element, not page text"
 	}
@@ -711,12 +770,15 @@ func osmElementFromURL(raw string) (osmElement, bool) {
 	return osmElement{Kind: m[1], ID: m[2]}, true
 }
 
-// osmURL returns the API address of an element: a node alone, or a way with its nodes.
-func (c *Checker) osmURL(el osmElement) string {
-	if el.Kind == "way" {
-		return c.OSMAPI + "/way/" + el.ID + "/full.json"
+// elementProblem says why an element cannot be read from the pinned extract, or is empty.
+func (c *Checker) elementProblem(el osmElement) string {
+	switch {
+	case c.OSM == nil:
+		return "no pinned map extract to read the element from"
+	case !c.OSM.Has(el.Kind, el.ID):
+		return fmt.Sprintf("%s %s is not in the pinned map extract", el.Kind, el.ID)
 	}
-	return c.OSMAPI + "/node/" + el.ID + ".json"
+	return ""
 }
 
 // Coord is a latitude and a longitude.
@@ -737,14 +799,20 @@ type coordTarget struct {
 	page string
 	// element is the map element it was read from, for a map-element coordinate.
 	element *osmElement
+	// sheet is the row itself, for a coordinate computed from a map sheet's bar ends.
+	sheet *battles.SourceRow
 	// cannot says why the coordinate's derivation cannot be re-run, or is empty.
 	cannot string
 }
 
-// targets lists the coordinates a row gives: its own and each of its points.
+// targets lists the coordinates a row gives: its own and each of its points. A sheet row is
+// always recomputed, so a sheet row with no point is caught.
 func targets(r battles.SourceRow) []coordTarget {
 	var out []coordTarget
-	if r.Lat != nil && r.Lon != nil {
+	switch {
+	case r.Derive == "sheet":
+		out = append(out, coordTarget{name: "row", sheet: &r})
+	case r.Lat != nil && r.Lon != nil:
 		t := coordTarget{name: "row", at: Coord{*r.Lat, *r.Lon}}
 		switch r.Derive {
 		case "page-line":
@@ -805,17 +873,19 @@ func (c *Checker) checkCoord(t coordTarget) (string, string) {
 	if t.cannot != "" {
 		return stateCannot, t.cannot
 	}
+	if t.sheet != nil {
+		return c.checkSheet(*t.sheet)
+	}
 	var found []Coord
 	if t.element != nil {
-		p := c.Get(c.osmURL(*t.element))
-		if !p.Opened() {
-			return stateCannot, p.Problem()
+		if msg := c.elementProblem(*t.element); msg != "" {
+			return stateCannot, msg
 		}
-		at, err := OSMCoord(t.element.Kind, t.element.ID, p.Body)
+		at, err := c.OSM.Coord(t.element.Kind, t.element.ID)
 		if err != nil {
 			return stateCannot, err.Error()
 		}
-		found = []Coord{at}
+		found = []Coord{{Lat: at.Lat, Lon: at.Lon}}
 	} else {
 		p := c.Get(t.page)
 		if !p.Opened() {
@@ -837,57 +907,21 @@ func (c *Checker) checkCoord(t coordTarget) (string, string) {
 	return stateMiss, fmt.Sprintf("differs from the source by %.6f degrees", best)
 }
 
-// OSMCoord reads an element's coordinate from an API answer: a node's latitude and longitude,
-// or the center of the box around a way's nodes, as the rows describe a way's centroid.
-func OSMCoord(kind, id string, body []byte) (Coord, error) {
-	var doc struct {
-		Elements []struct {
-			Type  string  `json:"type"`
-			ID    int64   `json:"id"`
-			Lat   float64 `json:"lat"`
-			Lon   float64 `json:"lon"`
-			Nodes []int64 `json:"nodes"`
-		} `json:"elements"`
+// checkSheet recomputes a sheet row from its end pixels and its map's current fit, held to the
+// checker's bounds: 1 m for the point and the frontage and 1 degree for the axis. A sheet row
+// whose map has no published fit is a miss, since its coordinate cannot stand without one.
+func (c *Checker) checkSheet(r battles.SourceRow) (string, string) {
+	if r.Sheet == nil {
+		return stateMiss, "derive sheet with no sheet block"
 	}
-	if err := json.Unmarshal(body, &doc); err != nil {
-		return Coord{}, fmt.Errorf("map element answer does not parse: %w", err)
+	f, ok := c.Fits[r.Sheet.Map]
+	if !ok {
+		return stateMiss, fmt.Sprintf("no published fit for map %q", r.Sheet.Map)
 	}
-	want, err := strconv.ParseInt(id, 10, 64)
-	if err != nil {
-		return Coord{}, fmt.Errorf("map element id %q: %w", id, err)
+	if err := sheetfit.VerifyRow(r.SheetRow(), f, c.Bounds); err != nil {
+		return stateMiss, strings.ReplaceAll(err.Error(), "\n", "; ")
 	}
-	nodes := map[int64]Coord{}
-	var way []int64
-	wayFound := false
-	for _, e := range doc.Elements {
-		switch {
-		case e.Type == "node":
-			nodes[e.ID] = Coord{e.Lat, e.Lon}
-		case e.Type == "way" && e.ID == want:
-			way, wayFound = e.Nodes, true
-		}
-	}
-	if kind == "node" {
-		at, ok := nodes[want]
-		if !ok {
-			return Coord{}, fmt.Errorf("node %s is not in the answer", id)
-		}
-		return at, nil
-	}
-	if !wayFound || len(way) == 0 {
-		return Coord{}, fmt.Errorf("way %s is not in the answer", id)
-	}
-	lo := Coord{math.Inf(1), math.Inf(1)}
-	hi := Coord{math.Inf(-1), math.Inf(-1)}
-	for _, n := range way {
-		at, ok := nodes[n]
-		if !ok {
-			return Coord{}, fmt.Errorf("way %s node %d is not in the answer", id, n)
-		}
-		lo = Coord{math.Min(lo.Lat, at.Lat), math.Min(lo.Lon, at.Lon)}
-		hi = Coord{math.Max(hi.Lat, at.Lat), math.Max(hi.Lon, at.Lon)}
-	}
-	return Coord{(lo.Lat + hi.Lat) / 2, (lo.Lon + hi.Lon) / 2}, nil
+	return stateOK, "confirmed"
 }
 
 // Patterns for page text.

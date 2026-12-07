@@ -1,0 +1,423 @@
+{
+  "id": "9a57cdf6c7eb4cedee5008eef583b4ff53bc3f26bb2df57fca3626aa80ea4cc7",
+  "map": "made",
+  "image": "0123456789abcdef0123456789abcdef01234567",
+  "picks": [
+    "made.picks.a.json",
+    "made.picks.b.json"
+  ],
+  "bars": [
+    "made.bars.a.json",
+    "made.bars.b.json"
+  ],
+  "lat": {
+    "c": "39.860003433606",
+    "x": "0.000000398948",
+    "y": "-0.000008899402"
+  },
+  "lon": {
+    "c": "-77.280012909381",
+    "x": "0.000011650135",
+    "y": "0.000000501491"
+  },
+  "all": {
+    "count": 22,
+    "rms_m": 7.3,
+    "worst_m": 28.9,
+    "worst": "Kuhn brickyard"
+  },
+  "kept": {
+    "count": 21,
+    "rms_m": 2.4,
+    "worst_m": 4.7,
+    "worst": "Railroad cut bridge"
+  },
+  "rel_m": 10.0,
+  "points": [
+    {
+      "name": "Seminary",
+      "px": [
+        601.00,
+        700.50
+      ],
+      "lat": 39.8540100,
+      "lon": -77.2726600,
+      "element": {
+        "type": "node",
+        "id": 1001
+      },
+      "ground": "g-test-00",
+      "loo_all_m": 6.8,
+      "loo_kept_m": 0.1
+    },
+    {
+      "name": "McPherson barn",
+      "px": [
+        3000.50,
+        599.50
+      ],
+      "lat": 39.8558600,
+      "lon": -77.2447500,
+      "element": {
+        "type": "way",
+        "id": 2002
+      },
+      "ground": "g-test-01",
+      "loo_all_m": 3.0,
+      "loo_kept_m": 0.9
+    },
+    {
+      "name": "Lutheran church",
+      "px": [
+        5601.00,
+        799.00
+      ],
+      "lat": 39.8551200,
+      "lon": -77.2143600,
+      "element": {
+        "type": "node",
+        "id": 1003
+      },
+      "ground": "g-test-02",
+      "loo_all_m": 0.2,
+      "loo_kept_m": 0.9
+    },
+    {
+      "name": "Railroad cut bridge",
+      "px": [
+        7598.00,
+        902.00
+      ],
+      "lat": 39.8550300,
+      "lon": -77.1910100,
+      "element": {
+        "type": "way",
+        "id": 2004
+      },
+      "ground": "g-test-03",
+      "loo_all_m": 4.2,
+      "loo_kept_m": 4.7
+    },
+    {
+      "name": "Mummasburg crossing",
+      "px": [
+        703.00,
+        3600.00
+      ],
+      "lat": 39.8282400,
+      "lon": -77.2700450,
+      "element": {
+        "type": "node",
+        "id": 1005
+      },
+      "ground": "g-test-04",
+      "loo_all_m": 3.8,
+      "loo_kept_m": 3.0
+    },
+    {
+      "name": "Carlisle crossing",
+      "px": [
+        3199.00,
+        3301.00
+      ],
+      "lat": 39.8319100,
+      "lon": -77.2410700,
+      "element": {
+        "type": "way",
+        "id": 2006
+      },
+      "ground": "g-test-05",
+      "loo_all_m": 2.4,
+      "loo_kept_m": 1.9
+    },
+    {
+      "name": "Harrisburg crossing",
+      "px": [
+        5401.50,
+        3400.00
+      ],
+      "lat": 39.8319000,
+      "lon": -77.2153900,
+      "element": {
+        "type": "node",
+        "id": 1007
+      },
+      "ground": "g-test-06",
+      "loo_all_m": 1.4,
+      "loo_kept_m": 0.9
+    },
+    {
+      "name": "Square",
+      "px": [
+        7499.00,
+        3702.00
+      ],
+      "lat": 39.8300700,
+      "lon": -77.1907750,
+      "element": {
+        "type": "way",
+        "id": 2008
+      },
+      "ground": "g-test-07",
+      "loo_all_m": 1.9,
+      "loo_kept_m": 3.1
+    },
+    {
+      "name": "Culp house",
+      "px": [
+        800.50,
+        6400.50
+      ],
+      "lat": 39.8033600,
+      "lon": -77.2674800,
+      "element": {
+        "type": "node",
+        "id": 1009
+      },
+      "ground": "g-test-08",
+      "loo_all_m": 0.3,
+      "loo_kept_m": 0.4
+    },
+    {
+      "name": "Baltimore crossing",
+      "px": [
+        2997.50,
+        6503.00
+      ],
+      "lat": 39.8033500,
+      "lon": -77.2418000,
+      "element": {
+        "type": "way",
+        "id": 2010
+      },
+      "ground": "g-test-09",
+      "loo_all_m": 3.2,
+      "loo_kept_m": 4.0
+    },
+    {
+      "name": "Taneytown crossing",
+      "px": [
+        5602.00,
+        6299.00
+      ],
+      "lat": 39.8061700,
+      "lon": -77.2116100,
+      "element": {
+        "type": "node",
+        "id": 1011
+      },
+      "ground": "g-test-10",
+      "loo_all_m": 5.2,
+      "loo_kept_m": 2.3
+    },
+    {
+      "name": "Emmitsburg crossing",
+      "px": [
+        7701.00,
+        6599.00
+      ],
+      "lat": 39.8043400,
+      "lon": -77.1869950,
+      "element": {
+        "type": "way",
+        "id": 2012
+      },
+      "ground": "g-test-11",
+      "loo_all_m": 7.3,
+      "loo_kept_m": 1.5
+    },
+    {
+      "name": "Hagerstown crossing",
+      "px": [
+        898.00,
+        9302.50
+      ],
+      "lat": 39.7775900,
+      "lon": -77.2648650,
+      "element": {
+        "type": "node",
+        "id": 1013
+      },
+      "ground": "g-test-12",
+      "loo_all_m": 2.7,
+      "loo_kept_m": 3.4
+    },
+    {
+      "name": "Herr tavern",
+      "px": [
+        3397.50,
+        9400.50
+      ],
+      "lat": 39.7777000,
+      "lon": -77.2356900,
+      "element": {
+        "type": "way",
+        "id": 2014
+      },
+      "ground": "g-test-13",
+      "loo_all_m": 5.9,
+      "loo_kept_m": 2.9
+    },
+    {
+      "name": "Blocher house",
+      "px": [
+        5801.50,
+        9199.50
+      ],
+      "lat": 39.7804400,
+      "lon": -77.2078300,
+      "element": {
+        "type": "node",
+        "id": 1015
+      },
+      "ground": "g-test-14",
+      "loo_all_m": 8.3,
+      "loo_kept_m": 2.4
+    },
+    {
+      "name": "Kuhn brickyard",
+      "px": [
+        7601.50,
+        9499.00
+      ],
+      "lat": 39.7787599,
+      "lon": -77.1867100,
+      "element": {
+        "type": "way",
+        "id": 2016
+      },
+      "ground": "g-test-15",
+      "dropped": {
+        "row": "g-test-kuhn-rebuilt",
+        "reason": "Rebuilt on a new footing after 1876."
+      },
+      "loo_all_m": 28.9
+    },
+    {
+      "name": "Thompson house",
+      "px": [
+        3302.00,
+        4400.50
+      ],
+      "lat": 39.8221600,
+      "lon": -77.2393550,
+      "element": {
+        "type": "node",
+        "id": 1017
+      },
+      "ground": "g-test-16",
+      "loo_all_m": 1.6,
+      "loo_kept_m": 1.6
+    },
+    {
+      "name": "Shead house",
+      "px": [
+        4901.00,
+        4499.50
+      ],
+      "lat": 39.8219100,
+      "lon": -77.2206650,
+      "element": {
+        "type": "way",
+        "id": 2018
+      },
+      "ground": "g-test-17",
+      "loo_all_m": 2.2,
+      "loo_kept_m": 0.9
+    },
+    {
+      "name": "Eagle hotel",
+      "px": [
+        4202.50,
+        5898.50
+      ],
+      "lat": 39.8091700,
+      "lon": -77.2281200,
+      "element": {
+        "type": "node",
+        "id": 1019
+      },
+      "ground": "g-test-18",
+      "loo_all_m": 4.6,
+      "loo_kept_m": 3.0
+    },
+    {
+      "name": "College",
+      "px": [
+        5301.50,
+        2497.50
+      ],
+      "lat": 39.8398700,
+      "lon": -77.2170050,
+      "element": {
+        "type": "way",
+        "id": 2020
+      },
+      "ground": "g-test-19",
+      "loo_all_m": 3.0,
+      "loo_kept_m": 2.8
+    },
+    {
+      "name": "Almshouse",
+      "px": [
+        6801.00,
+        2400.00
+      ],
+      "lat": 39.8413600,
+      "lon": -77.1995800,
+      "element": {
+        "type": "node",
+        "id": 1021
+      },
+      "ground": "g-test-20",
+      "loo_all_m": 1.2,
+      "loo_kept_m": 0.4
+    },
+    {
+      "name": "Moritz tavern",
+      "px": [
+        6601.00,
+        3600.00
+      ],
+      "lat": 39.8306000,
+      "lon": -77.2013100,
+      "element": {
+        "type": "way",
+        "id": 2022
+      },
+      "ground": "g-test-21",
+      "loo_all_m": 2.2,
+      "loo_kept_m": 0.5
+    }
+  ],
+  "hull": [
+    [
+      601.00,
+      700.50
+    ],
+    [
+      3000.50,
+      599.50
+    ],
+    [
+      7598.00,
+      902.00
+    ],
+    [
+      7701.00,
+      6599.00
+    ],
+    [
+      5801.50,
+      9199.50
+    ],
+    [
+      3397.50,
+      9400.50
+    ],
+    [
+      898.00,
+      9302.50
+    ]
+  ]
+}

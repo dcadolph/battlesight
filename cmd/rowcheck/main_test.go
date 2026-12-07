@@ -419,7 +419,6 @@ func TestCheckRow(t *testing.T) { //nolint:funlen // Test function.
 		monument = "https://monuments.test/tablet/"
 		scanPage = "https://archive.org/details/testscan/page/12/mode/1up"
 		scanText = "https://archive.org/download/testscan/testscan_djvu.txt"
-		osmNode  = "https://www.openstreetmap.org/node/7449851196"
 	)
 	html := readFixture(t, "page.html")
 	x, err := sheetfit.ParseExtract(readFixture(t, "osm.json"))
@@ -495,10 +494,10 @@ func TestCheckRow(t *testing.T) { //nolint:funlen // Test function.
 	}, { // Test 15: A grade 3 gap cannot be checked.
 		WantVerdict: CannotCheck, WantFresh: true,
 		Change: func(r *battles.SourceRow) { r.Lat, r.Lon, r.Grade = nil, nil, "3" },
-	}, { // Test 16: A map element address cannot be read as page text.
+	}, { // Test 16: A map element address the pinned extract lacks cannot be checked.
 		WantVerdict: CannotCheck, WantFresh: true, Change: func(r *battles.SourceRow) {
-			r.Source.URL, r.Derive, r.LatLonDerivation = ptr(osmNode), "map-element", "OpenStreetMap node 7449851196"
-			r.Lat, r.Lon = ptr(39.7996571), ptr(-77.2479381)
+			r.Source.URL, r.Derive = ptr("https://www.openstreetmap.org/node/5"), "map-element"
+			r.LatLonDerivation, r.Read = "OpenStreetMap node 5", "node 5"
 		},
 	}, { // Test 17: A map-element coordinate that matches the pinned extract is confirmed.
 		WantVerdict: Confirmed, Change: func(r *battles.SourceRow) {
@@ -649,6 +648,104 @@ func TestCheckSheetVerdict(t *testing.T) {
 			}
 			if diff := cmp.Diff(test.WantFresh, got.Fresh); diff != "" {
 				t.Errorf("fresh mismatch (-want +got):\n%s\nreason: %s", diff, got.Reason)
+			}
+		})
+	}
+}
+
+// TestCheckElementRecord checks a row whose address is a map element through Check: its read
+// is looked for in the element's record in the pinned extract, it must hold the element's own
+// id, and its derivation must name the element, a node of it, or a way that holds it.
+func TestCheckElementRecord(t *testing.T) { //nolint:funlen // Test function.
+	t.Parallel()
+	const (
+		crossing = "https://www.openstreetmap.org/node/3"
+		museum   = "https://www.openstreetmap.org/way/711547748"
+		quoted   = "node 3 ... way 711547748 ... name=Seminary Ridge Museum ... way 1108431201 ... " +
+			"name=Mummasburg Road"
+	)
+	x, err := sheetfit.ParseExtract(readFixture(t, "osm.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	row := func() battles.SourceRow {
+		return battles.SourceRow{
+			ID: "f-crossing", Grade: "1", Role: "ground", Lat: ptr(39.832), Lon: ptr(-77.2444),
+			Derive: "map-element", LatLonDerivation: "OpenStreetMap node 3 as mapped.",
+			Source: battles.RowSource{Page: "map object", URL: ptr(crossing)}, Read: quoted,
+		}
+	}
+	tests := []struct {
+		WantVerdict Verdict
+		WantReason  string
+		NoExtract   bool
+		Change      func(r *battles.SourceRow)
+	}{{ // Test 0: A read quoting its record is confirmed.
+		WantVerdict: Confirmed, Change: func(*battles.SourceRow) {},
+	}, { // Test 1: One wrong tag value is not found.
+		WantVerdict: NotFound, WantReason: "not found in the element's record: name=Mummasburg Pike",
+		Change: func(r *battles.SourceRow) { r.Read = strings.Replace(r.Read, "Road", "Pike", 1) },
+	}, { // Test 2: A read with a tablet quote in it is not confirmed.
+		WantVerdict: CannotCheck, WantReason: "read mixes the reader's words with quotes",
+		Change: func(r *battles.SourceRow) {
+			r.Read += ". Devin (row u-devin-report): 'with my right resting on the road to Mummasburg'"
+		},
+	}, { // Test 3: A read that leaves out its own element id is not found.
+		WantVerdict: NotFound, WantReason: "the read does not hold its own element, node 3",
+		Change: func(r *battles.SourceRow) { r.Read = strings.TrimPrefix(r.Read, "node 3 ... ") },
+	}, { // Test 4: A derivation naming an unrelated node is not found, though its point matches.
+		WantVerdict: NotFound, WantReason: "the derivation names node 7449851196, which is not node 3",
+		Change: func(r *battles.SourceRow) {
+			r.LatLonDerivation = "OpenStreetMap node 7449851196 position as mapped."
+			r.Lat, r.Lon = ptr(39.7996571), ptr(-77.2479381)
+		},
+	}, { // Test 5: A way's record holds its tags, and a derivation naming a node of the way passes.
+		WantVerdict: Confirmed, Change: func(r *battles.SourceRow) {
+			r.Source.URL = ptr(museum)
+			r.Read = "way 711547748 ... building=yes ... name=Seminary Ridge Museum"
+		},
+	}, { // Test 6: A way's record does not hold the ways that cross its nodes.
+		WantVerdict: NotFound, WantReason: "not found in the element's record: way 1108431201",
+		Change: func(r *battles.SourceRow) {
+			r.Source.URL, r.Read = ptr(museum), "way 711547748 ... way 1108431201"
+		},
+	}, { // Test 7: A way's derivation naming a node no way of it holds is not found.
+		WantVerdict: NotFound, WantReason: "which is not way 711547748",
+		Change: func(r *battles.SourceRow) {
+			r.Source.URL, r.Read = ptr(museum), "way 711547748 ... name=Seminary Ridge Museum"
+			r.LatLonDerivation, r.Lat, r.Lon = "OpenStreetMap node 6 as mapped.", ptr(39.8326), ptr(-77.2452)
+		},
+	}, { // Test 8: An id that only begins the element's own is not its id.
+		WantVerdict: NotFound, WantReason: "the read does not hold its own element, node 3",
+		Change: func(r *battles.SourceRow) { r.Read = strings.Replace(r.Read, "node 3", "node 31", 1) },
+	}, { // Test 9: With no extract the row cannot be checked.
+		WantVerdict: CannotCheck, WantReason: "no pinned map extract", NoExtract: true,
+		Change: func(*battles.SourceRow) {},
+	}, { // Test 10: An element the extract lacks cannot be checked.
+		WantVerdict: CannotCheck, WantReason: "node 5 is not in the pinned map extract",
+		Change: func(r *battles.SourceRow) {
+			r.Source.URL, r.Read = ptr("https://www.openstreetmap.org/node/5"), "node 5"
+			r.LatLonDerivation = "OpenStreetMap node 5 as mapped."
+		},
+	}}
+	for testNum, test := range tests {
+		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
+			t.Parallel()
+			r := row()
+			test.Change(&r)
+			c := &Checker{Get: func(raw string) Page {
+				t.Errorf("fetched %s", raw)
+				return Page{URL: raw, Err: "no fetch in this test"}
+			}, OSM: x}
+			if test.NoExtract {
+				c.OSM = nil
+			}
+			got := c.Check([]battles.SourceRow{r})[0]
+			if diff := cmp.Diff(test.WantVerdict, got.Verdict); diff != "" {
+				t.Errorf("verdict mismatch (-want +got):\n%s\nreason: %s", diff, got.Reason)
+			}
+			if !strings.Contains(got.Reason, test.WantReason) {
+				t.Errorf("reason: want it to hold %q, got %q", test.WantReason, got.Reason)
 			}
 		})
 	}

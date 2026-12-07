@@ -3,6 +3,7 @@ package sheetfit
 import (
 	"bytes"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"math"
 	"os"
@@ -26,8 +27,9 @@ type PickFile struct {
 type Pick struct {
 	// Name is the control point's name, the same in every reader's file.
 	Name string `json:"name"`
-	// Px is the full-image pixel, x then y, origin top left.
-	Px [2]float64 `json:"px"`
+	// Px is the full-image pixel, x then y, origin top left. It is null when the reader left the
+	// point unread, and an unread point is refused, never averaged or dropped.
+	Px *[2]float64 `json:"px"`
 	// Crop is the full-image offset of the crop the pick was read on.
 	Crop [2]int `json:"crop"`
 	// Element is the map element the point stands for.
@@ -44,6 +46,8 @@ type Pick struct {
 	// Dropped names the row that sources the feature's move or rebuild, when the point is kept
 	// out of the fit.
 	Dropped *Drop `json:"dropped,omitempty"`
+	// Note is the reader's own word on the pick, such as why a point is unread.
+	Note string `json:"note,omitempty"`
 }
 
 // Element names an OpenStreetMap element.
@@ -133,11 +137,17 @@ func (p PickFile) checkFile() error {
 
 // check checks one pick on its own.
 func (k Pick) check() error {
+	if k.Px == nil {
+		if k.Note != "" {
+			return fmt.Errorf("unread, px is null (note: %s)", k.Note)
+		}
+		return errors.New("unread, px is null")
+	}
 	switch {
 	case k.Px[0] < 0 || k.Px[1] < 0:
-		return fmt.Errorf("pixel %v is off the image", k.Px)
+		return fmt.Errorf("pixel %v is off the image", *k.Px)
 	case k.Crop[0] < 0 || k.Crop[1] < 0 || k.Px[0] < float64(k.Crop[0]) || k.Px[1] < float64(k.Crop[1]):
-		return fmt.Errorf("pixel %v lies before its crop's offset %v", k.Px, k.Crop)
+		return fmt.Errorf("pixel %v lies before its crop's offset %v", *k.Px, k.Crop)
 	case k.Element.Type == "node" && k.At != "node", k.Element.Type == "way" && k.At != "box-center":
 		return fmt.Errorf("a %s is read at %q", k.Element.Type, k.At)
 	case k.Element.Type != "node" && k.Element.Type != "way":
@@ -179,7 +189,8 @@ func pickDiff(a, b Pick) string {
 
 // MergePicks checks two readers' pick files against each other and returns each point at the
 // mean of the two readers' pixels, in the first file's order. Files from one reader, files
-// equal to the pixel, and a point the readers place more than the bound apart are refused.
+// equal to the pixel, a point either reader left unread, and a point the readers place more
+// than the bound apart are refused.
 func MergePicks(a, b PickFile, bd Bounds) ([]Point, error) {
 	for _, p := range []PickFile{a, b} {
 		if err := p.checkFile(); err != nil {
@@ -212,14 +223,15 @@ func MergePicks(a, b PickFile, bd Bounds) ([]Point, error) {
 		if d := pickDiff(ka, kb); d != "" {
 			return nil, fmt.Errorf("%w: %q: %s", ErrPicks, ka.Name, d)
 		}
-		if ka.Px != kb.Px {
+		pa, pb := *ka.Px, *kb.Px
+		if pa != pb {
 			samePixels = false
 		}
-		if d := math.Hypot(ka.Px[0]-kb.Px[0], ka.Px[1]-kb.Px[1]); d > bd.ReaderPx {
+		if d := math.Hypot(pa[0]-pb[0], pa[1]-pb[1]); d > bd.ReaderPx {
 			far = append(far, fmt.Sprintf("%s %.1f px", ka.Name, d))
 		}
 		points = append(points, Point{
-			Name: ka.Name, Px: [2]float64{(ka.Px[0] + kb.Px[0]) / 2, (ka.Px[1] + kb.Px[1]) / 2},
+			Name: ka.Name, Px: [2]float64{(pa[0] + pb[0]) / 2, (pa[1] + pb[1]) / 2},
 			At: LatLon{Lat: ka.Lat, Lon: ka.Lon}, Element: ka.Element, Ground: ka.Ground, Dropped: ka.Dropped,
 		})
 	}

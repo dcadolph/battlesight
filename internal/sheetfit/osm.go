@@ -6,17 +6,23 @@ import (
 	"math"
 	"os"
 	"slices"
+	"sort"
 	"strconv"
+	"strings"
 )
 
-// Extract is an offline OpenStreetMap extract: tagged nodes with their points and ways with
-// the ids and points of their nodes. A node that carries no tag, such as most road crossings
-// and wall corners, is known only as a way's node.
+// Extract is an offline OpenStreetMap extract: tagged nodes with their points and tags, and ways
+// with their tags and the ids and points of their nodes. A node that carries no tag, such as
+// most road crossings and wall corners, is known only as a way's node.
 type Extract struct {
 	// nodes maps a tagged node's id to its point.
 	nodes map[int64]LatLon
 	// ways maps a way id to the points of its nodes.
 	ways map[int64][]LatLon
+	// nodeTags maps a tagged node's id to its tags.
+	nodeTags map[int64]map[string]string
+	// wayTags maps a way id to its tags.
+	wayTags map[int64]map[string]string
 	// wayNodes maps the id of a node some way holds to its point.
 	wayNodes map[int64]LatLon
 	// split holds the ids of way nodes that two ways place at different points.
@@ -39,6 +45,8 @@ type extractElement struct {
 	Pts [][2]float64 `json:"pts"`
 	// Nodes holds a way's node ids, one for each of Pts.
 	Nodes []int64 `json:"nodes"`
+	// Tags holds the element's tags.
+	Tags map[string]string `json:"tags"`
 }
 
 // ReadExtract reads an extract file.
@@ -58,12 +66,14 @@ func ParseExtract(data []byte) (*Extract, error) {
 	}
 	x := &Extract{
 		nodes: map[int64]LatLon{}, ways: map[int64][]LatLon{},
+		nodeTags: map[int64]map[string]string{}, wayTags: map[int64]map[string]string{},
 		wayNodes: map[int64]LatLon{}, split: map[int64]bool{}, nodeWays: map[int64][]int64{},
 	}
 	for _, e := range els {
 		switch e.T {
 		case "n":
 			x.nodes[e.ID] = LatLon{Lat: e.Lat, Lon: e.Lon}
+			x.nodeTags[e.ID] = e.Tags
 		case "w":
 			if len(e.Nodes) != len(e.Pts) {
 				return nil, fmt.Errorf("%w: way %d has %d nodes and %d points",
@@ -76,6 +86,7 @@ func ParseExtract(data []byte) (*Extract, error) {
 				x.addWayNode(e.ID, e.Nodes[i], at)
 			}
 			x.ways[e.ID] = pts
+			x.wayTags[e.ID] = e.Tags
 		default:
 			return nil, fmt.Errorf("%w: element %d has type %q", ErrExtract, e.ID, e.T)
 		}
@@ -140,4 +151,42 @@ func (x *Extract) Has(kind, id string) bool {
 // two or more ways hold.
 func (x *Extract) WaysAt(node int64) []int64 {
 	return slices.Clone(x.nodeWays[node])
+}
+
+// Record returns an element's record, the text a row whose address is the element is read
+// against, written one fixed way, one line each. For a way: way and its id, then each tag as
+// key=value, sorted by key. For a node: node and its id, its tags the same way, then each way
+// that holds it, in id order, each as way and its id with its tags. An element the extract
+// lacks has no record.
+func (x *Extract) Record(kind, id string) (string, error) {
+	if _, err := x.Coord(kind, id); err != nil {
+		return "", err
+	}
+	n, err := strconv.ParseInt(id, 10, 64)
+	if err != nil {
+		return "", fmt.Errorf("%w: element id %q: %w", ErrExtract, id, err)
+	}
+	var b strings.Builder
+	writeTagged := func(kind string, id int64, tags map[string]string) {
+		_, _ = fmt.Fprintf(&b, "%s %d\n", kind, id)
+		keys := make([]string, 0, len(tags))
+		for k := range tags {
+			keys = append(keys, k)
+		}
+		sort.Strings(keys)
+		for _, k := range keys {
+			_, _ = fmt.Fprintf(&b, "%s=%s\n", k, tags[k])
+		}
+	}
+	if kind == "way" {
+		writeTagged("way", n, x.wayTags[n])
+		return b.String(), nil
+	}
+	writeTagged("node", n, x.nodeTags[n])
+	ways := x.WaysAt(n)
+	slices.Sort(ways)
+	for _, w := range slices.Compact(ways) {
+		writeTagged("way", w, x.wayTags[w])
+	}
+	return b.String(), nil
 }

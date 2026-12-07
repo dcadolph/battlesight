@@ -1,6 +1,6 @@
 // Command sheetfit fits a scanned map sheet to the ground and computes the rows read from it.
 //
-// It has four parts:
+// It has five parts:
 //
 //	crop   cuts a gridded crop from the full image and writes its offset beside it, so every pick
 //	       read on the crop is a full-image pixel.
@@ -11,6 +11,10 @@
 //	rows   computes each sheet row's point, frontage, axis, and err_m from its end pixels and the
 //	       published fit, applies the chord and bend rules, and rewrites those fields.
 //	check  rehashes every input file against the manifest.
+//	copy   checks a second copy of a sheet against the primary's published fit: one reader's
+//	       pick file and ten front bars on the second copy, against the primary's fit and its
+//	       two bar files. It writes <copy map>.copy.json beside them and never a fit, so no row
+//	       can be computed through the second copy.
 //
 // Usage:
 //
@@ -21,6 +25,10 @@
 //	    [-bars <dir>/first-day.bars.a.json,<dir>/first-day.bars.b.json] [-north-of <point name>]
 //	go run ./cmd/sheetfit rows -rows <rows.json> -fits <dir>
 //	go run ./cmd/sheetfit check -manifest <maps>/manifest.json
+//	go run ./cmd/sheetfit copy -manifest <maps>/manifest.json -osm <maps>/gett-osm.json \
+//	    -fit <maps>/first-day.fit.json \
+//	    -fit-bars <maps>/first-day.bars.a.json,<maps>/first-day.bars.b.json \
+//	    -picks <maps>/first-day-nara.picks.a.json -bars <maps>/first-day-nara.bars.a.json
 package main
 
 import (
@@ -33,6 +41,7 @@ import (
 	"log"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"github.com/dcadolph/battlesight/internal/battles"
@@ -47,12 +56,14 @@ func main() {
 	log.SetFlags(0)
 	log.SetPrefix("sheetfit: ")
 	if len(os.Args) < 2 {
-		log.Fatal("name a part: crop, fit, rows, or check")
+		log.Fatal("name a part: crop, fit, rows, check, or copy")
 	}
-	parts := map[string]func([]string) error{"crop": runCrop, "fit": runFit, "rows": runRows, "check": runCheck}
+	parts := map[string]func([]string) error{
+		"crop": runCrop, "fit": runFit, "rows": runRows, "check": runCheck, "copy": runCopy,
+	}
 	run, ok := parts[os.Args[1]]
 	if !ok {
-		log.Fatalf("unknown part %q: crop, fit, rows, or check", os.Args[1])
+		log.Fatalf("unknown part %q: crop, fit, rows, check, or copy", os.Args[1])
 	}
 	if err := run(os.Args[2:]); err != nil {
 		log.Fatal(err)
@@ -317,4 +328,115 @@ func runCheck(args []string) error {
 			sheetfit.ErrManifest, failed, len(m.Files))
 	}
 	return nil
+}
+
+// runCopy checks one reader's second copy of a sheet against the primary's published fit and
+// writes <copy map>.copy.json beside the files. Every file sits in one folder, so go test can
+// rebuild the check from them. The images must be the manifest's, and every point must match
+// the pinned extract.
+func runCopy(args []string) error {
+	fs := flag.NewFlagSet("copy", flag.ContinueOnError)
+	manifest := fs.String("manifest", "", "manifest that pins both images and the extract")
+	osm := fs.String("osm", "", "pinned OpenStreetMap extract")
+	fitPath := fs.String("fit", "", "the primary's published fit")
+	fitBars := fs.String("fit-bars", "", "the primary's two bar files, split by a comma")
+	picksPath := fs.String("picks", "", "the reader's pick file on the second copy")
+	barsPath := fs.String("bars", "", "the reader's bar file on the second copy")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	if slices.Contains([]string{*manifest, *osm, *fitPath, *fitBars, *picksPath, *barsPath}, "") {
+		return fmt.Errorf("%w: copy needs -manifest, -osm, -fit, -fit-bars, -picks, and -bars", errUsage)
+	}
+	pb, err := pair(*fitBars, "fit-bars")
+	if err != nil {
+		return err
+	}
+	dir := filepath.Dir(*fitPath)
+	for _, p := range []string{pb[0], pb[1], *picksPath, *barsPath} {
+		if filepath.Dir(p) != dir {
+			return fmt.Errorf("%w: the bar and pick files must sit beside the primary's fit", errUsage)
+		}
+	}
+	m, err := sheetfit.ReadManifest(*manifest)
+	if err != nil {
+		return err
+	}
+	if err := m.PinFile(*osm); err != nil {
+		return err
+	}
+	x, err := sheetfit.ReadExtract(*osm)
+	if err != nil {
+		return err
+	}
+	primary, err := sheetfit.ReadFitFile(*fitPath)
+	if err != nil {
+		return err
+	}
+	pf, data, err := sheetfit.ReadPicks(*picksPath)
+	if err != nil {
+		return err
+	}
+	images := []struct{ mapID, sha1 string }{{primary.Map, primary.Image}, {pf.Map, pf.Image}}
+	for _, im := range images {
+		entry, ok := m.MapImage(im.mapID)
+		if !ok {
+			return fmt.Errorf("%w: no image for map %q in the manifest", sheetfit.ErrManifest, im.mapID)
+		}
+		if entry.SHA1 != im.sha1 {
+			return fmt.Errorf("%w: map %s names image %s, the manifest's %s is %s",
+				sheetfit.ErrManifest, im.mapID, im.sha1, entry.Name, entry.SHA1)
+		}
+	}
+	points, err := pf.Points()
+	if err != nil {
+		return err
+	}
+	if err := sheetfit.CheckAgainstExtract(points, x); err != nil {
+		return err
+	}
+	primaryBars, err := sheetfit.ReadBarPair(pb[0], pb[1])
+	if err != nil {
+		return err
+	}
+	bars, err := sheetfit.ReadBarInput(*barsPath)
+	if err != nil {
+		return err
+	}
+	in := sheetfit.PickInput{Name: filepath.Base(*picksPath), Data: data}
+	c, err := sheetfit.BuildCopy(primary, primaryBars, in, bars, sheetfit.DefaultBounds())
+	printCopy(os.Stderr, c)
+	if err != nil {
+		return err
+	}
+	out := sheetfit.CopyPath(dir, c.Map)
+	if err := sheetfit.WriteCopy(out, c); err != nil {
+		return err
+	}
+	fmt.Printf("wrote %s\n", out)
+	return nil
+}
+
+// printCopy writes a copy check's figures, as far as they were computed.
+func printCopy(w io.Writer, c sheetfit.CopyFile) {
+	if c.SecondFit.Count == 0 {
+		return
+	}
+	_, _ = fmt.Fprintf(w, "second fit, all points: %d, leave-one-out RMS %s m, worst %s m at %s\n",
+		c.SecondFit.Count, c.SecondFit.RMSM, c.SecondFit.WorstM, c.SecondFit.Worst)
+	for _, d := range c.Distances {
+		_, _ = fmt.Fprintf(w, "  %s %q (%s): %s m\n", d.Body, d.Label, d.Class, d.M)
+	}
+	if c.Spread.Count > 0 {
+		_, _ = fmt.Fprintf(w, "spread: %d bars, RMS %s m, worst %s m at %s; primary rel_m %s m\n",
+			c.Spread.Count, c.Spread.RMSM, c.Spread.WorstM, c.Spread.Worst, c.Primary.RelM)
+	}
+	switch c.Sources.Says {
+	case sheetfit.SaysAgree:
+		_, _ = fmt.Fprintf(w, "sources sheet: the two copies agree within reading error, bound %s m\n",
+			c.Sources.BoundM)
+	case sheetfit.SaysSpread:
+		_, _ = fmt.Fprintf(w, "sources sheet: spread %s m, read by %d reader\n",
+			c.Sources.SpreadM, c.Sources.Readers)
+	}
 }

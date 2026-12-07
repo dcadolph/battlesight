@@ -1,0 +1,89 @@
+{
+  "map": "made-copy",
+  "image": "89abcdef0123456789abcdef0123456789abcdef",
+  "reader": "a",
+  "picks": "made-copy.picks.a.json",
+  "bars": "made-copy.bars.a.json",
+  "second_fit": {
+    "count": 22,
+    "rms_m": 7.7,
+    "worst_m": 29.7,
+    "worst": "Kuhn brickyard"
+  },
+  "distances": [
+    {
+      "body": "b-test",
+      "class": "First Position",
+      "label": "2 Test",
+      "m": 0.6
+    },
+    {
+      "body": "r-test",
+      "class": "Evening",
+      "label": "9 Test",
+      "m": 1.3
+    },
+    {
+      "body": "b-hill-1",
+      "class": "First Position",
+      "label": "11 Test",
+      "m": 0.4
+    },
+    {
+      "body": "b-hill-2",
+      "class": "First Position",
+      "label": "12 Test",
+      "m": 0.8
+    },
+    {
+      "body": "b-knoll-1",
+      "class": "First Position",
+      "label": "13 Test",
+      "m": 0.8
+    },
+    {
+      "body": "b-knoll-2",
+      "class": "First Position",
+      "label": "14 Test",
+      "m": 3.7
+    },
+    {
+      "body": "b-mcpherson-1",
+      "class": "First Position",
+      "label": "15 Test",
+      "m": 0.7
+    },
+    {
+      "body": "b-mcpherson-2",
+      "class": "First Position",
+      "label": "16 Test",
+      "m": 0.5
+    },
+    {
+      "body": "b-seminary-1",
+      "class": "First Position",
+      "label": "17 Test",
+      "m": 0.9
+    },
+    {
+      "body": "b-seminary-2",
+      "class": "First Position",
+      "label": "18 Test",
+      "m": 0.3
+    }
+  ],
+  "spread": {
+    "count": 10,
+    "rms_m": 1.4,
+    "worst_m": 3.7,
+    "worst": "b-knoll-2"
+  },
+  "primary": {
+    "fit": "9a57cdf6c7eb4cedee5008eef583b4ff53bc3f26bb2df57fca3626aa80ea4cc7",
+    "rel_m": 10.0
+  },
+  "sources": {
+    "says": "agree",
+    "bound_m": 10.0
+  }
+}

@@ -10,6 +10,11 @@
 // published fit. A map element is read from the pinned offline extract and never from the
 // OpenStreetMap API. A sheet row is held to 1 m and 1 degree.
 //
+// When a row's address is an OpenStreetMap element, the text at its address is the element's
+// record in the pinned extract, and its read is looked for there the same way. The read must
+// hold the element's own id, and the element its derivation names must be the address's
+// element, a node of it, or a way that holds it.
+//
 // Text is compared after HTML entities are decoded, curly quotes and apostrophes are made
 // straight, dashes are made hyphens, and all whitespace is removed. Nothing else is loosened:
 // a changed word is not found.
@@ -680,10 +685,7 @@ func (c *Checker) checkText(r battles.SourceRow) (string, string) {
 		return stateCannot, "no address"
 	}
 	if el, ok := osmElementFromURL(raw); ok {
-		if msg := c.elementProblem(el); msg != "" {
-			return stateCannot, msg
-		}
-		return stateCannot, "the address is a map element, not page text"
+		return c.checkRecord(r, el)
 	}
 	p := c.Get(raw)
 	if !p.Opened() {
@@ -717,6 +719,47 @@ func (c *Checker) checkText(r battles.SourceRow) (string, string) {
 		return stateCannot, "read mixes the reader's words with quotes; not found: " + clip(missing[0])
 	}
 	return stateMiss, "not found: " + clip(missing[0])
+}
+
+// checkRecord looks for every part of the read in the record of the map element at the row's
+// address, by the same comparison as page text. The read must hold the element's own id.
+func (c *Checker) checkRecord(r battles.SourceRow, el osmElement) (string, string) {
+	if msg := c.elementProblem(el); msg != "" {
+		return stateCannot, msg
+	}
+	record, err := c.OSM.Record(el.Kind, el.ID)
+	if err != nil {
+		return stateCannot, err.Error()
+	}
+	if !holdsElement(r.Read, el) {
+		return stateMiss, fmt.Sprintf("the read does not hold its own element, %s %s", el.Kind, el.ID)
+	}
+	missing := MissingParts(r.Read, record)
+	switch {
+	case len(missing) == 0:
+		return stateOK, "found in the element's record"
+	case HoldsQuotes(r.Read):
+		return stateCannot, "read mixes the reader's words with quotes; " +
+			"not found in the element's record: " + clip(missing[0])
+	}
+	return stateMiss, "not found in the element's record: " + clip(missing[0])
+}
+
+// holdsElement reports that a read holds an element's own kind and id, as its record writes
+// them, with no digit after the id.
+func holdsElement(read string, el osmElement) bool {
+	norm, want := Normalize(read), el.Kind+el.ID
+	for i := 0; ; {
+		j := strings.Index(norm[i:], want)
+		if j < 0 {
+			return false
+		}
+		end := i + j + len(want)
+		if end == len(norm) || norm[end] < '0' || norm[end] > '9' {
+			return true
+		}
+		i = end
+	}
 }
 
 // clip shortens a part for a reason column.
@@ -781,6 +824,23 @@ func (c *Checker) elementProblem(el osmElement) string {
 	return ""
 }
 
+// related reports that a is b, a node of b, or a way that holds b, in the pinned extract.
+func (c *Checker) related(a, b osmElement) bool {
+	if a == b {
+		return true
+	}
+	node, way := a, b
+	if a.Kind == "way" {
+		node, way = b, a
+	}
+	if node.Kind != "node" || way.Kind != "way" {
+		return false
+	}
+	n, err1 := strconv.ParseInt(node.ID, 10, 64)
+	w, err2 := strconv.ParseInt(way.ID, 10, 64)
+	return err1 == nil && err2 == nil && slices.Contains(c.OSM.WaysAt(n), w)
+}
+
 // Coord is a latitude and a longitude.
 type Coord struct {
 	// Lat is the latitude.
@@ -799,6 +859,9 @@ type coordTarget struct {
 	page string
 	// element is the map element it was read from, for a map-element coordinate.
 	element *osmElement
+	// address is the map element at the row's address, which the derivation's element must be,
+	// lie on, or hold, or nil when the address is not a map element.
+	address *osmElement
 	// sheet is the row itself, for a coordinate computed from a map sheet's bar ends.
 	sheet *battles.SourceRow
 	// cannot says why the coordinate's derivation cannot be re-run, or is empty.
@@ -823,6 +886,9 @@ func targets(r battles.SourceRow) []coordTarget {
 		case "map-element", "named-ground":
 			if m := osmDerivation.FindStringSubmatch(r.LatLonDerivation); m != nil {
 				t.element = &osmElement{Kind: m[1], ID: m[2]}
+				if el, ok := osmElementFromURL(address(r)); ok {
+					t.address = &el
+				}
 			} else {
 				t.cannot = "the derivation names no OpenStreetMap node or way"
 			}
@@ -880,6 +946,10 @@ func (c *Checker) checkCoord(t coordTarget) (string, string) {
 	if t.element != nil {
 		if msg := c.elementProblem(*t.element); msg != "" {
 			return stateCannot, msg
+		}
+		if t.address != nil && c.elementProblem(*t.address) == "" && !c.related(*t.element, *t.address) {
+			return stateMiss, fmt.Sprintf("the derivation names %s %s, which is not %s %s, a node of it, "+
+				"or a way that holds it", t.element.Kind, t.element.ID, t.address.Kind, t.address.ID)
 		}
 		at, err := c.OSM.Coord(t.element.Kind, t.element.ID)
 		if err != nil {

@@ -30,6 +30,11 @@ type Bounds struct {
 	RowM float64
 	// RowDeg is the most a row's axis may differ from its computation, in degrees.
 	RowDeg float64
+	// CopyBars is how many front bars, each of its own body, a second copy's check reads.
+	CopyBars int
+	// MaxSpreadM is the most the spread between a sheet's two copies may be, in meters, before
+	// the top tier rules which copy the rows stand on.
+	MaxSpreadM float64
 }
 
 // DefaultBounds returns the bounds of the placement ruling.
@@ -37,6 +42,6 @@ func DefaultBounds() Bounds {
 	return Bounds{
 		MinPoints: 12, MaxRMSM: 30, ReaderPx: 10, NearPoints: 3, NearM: 1500,
 		BendShare: 0.2, BendDeg: 25, ReserveM: 40, ErrStepM: 5, MinErrM: 10, MinRelM: 10, RowM: 1,
-		RowDeg: 1,
+		RowDeg: 1, CopyBars: 10, MaxSpreadM: 30,
 	}
 }

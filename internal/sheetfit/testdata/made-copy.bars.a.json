@@ -1,0 +1,167 @@
+{
+  "map": "made-copy",
+  "image": "89abcdef0123456789abcdef0123456789abcdef",
+  "reader": "a",
+  "bars": [
+    {
+      "body": "b-test",
+      "class": "First Position",
+      "label": "2 Test",
+      "place": "front",
+      "ends": [
+        [
+          4250.5,
+          4916.0
+        ],
+        [
+          4246.0,
+          4918.5
+        ]
+      ]
+    },
+    {
+      "body": "r-test",
+      "class": "Evening",
+      "label": "9 Test",
+      "place": "front",
+      "ends": [
+        [
+          6047.5,
+          3049.5
+        ],
+        [
+          6145.5,
+          3097.0
+        ]
+      ]
+    },
+    {
+      "body": "b-hill-1",
+      "class": "First Position",
+      "label": "11 Test",
+      "place": "front",
+      "ends": [
+        [
+          2305.5,
+          1600.5
+        ],
+        [
+          2446.0,
+          1619.5
+        ]
+      ]
+    },
+    {
+      "body": "b-hill-2",
+      "class": "First Position",
+      "label": "12 Test",
+      "place": "front",
+      "ends": [
+        [
+          2584.5,
+          1640.0
+        ],
+        [
+          2728.0,
+          1660.5
+        ]
+      ]
+    },
+    {
+      "body": "b-knoll-1",
+      "class": "First Position",
+      "label": "13 Test",
+      "place": "front",
+      "ends": [
+        [
+          6252.0,
+          1925.0
+        ],
+        [
+          6379.5,
+          1972.0
+        ]
+      ]
+    },
+    {
+      "body": "b-knoll-2",
+      "class": "First Position",
+      "label": "14 Test",
+      "place": "front",
+      "ends": [
+        [
+          6534.0,
+          2019.5
+        ],
+        [
+          6665.0,
+          2070.0
+        ]
+      ]
+    },
+    {
+      "body": "b-mcpherson-1",
+      "class": "First Position",
+      "label": "15 Test",
+      "place": "front",
+      "ends": [
+        [
+          2762.5,
+          2642.0
+        ],
+        [
+          2781.0,
+          2780.0
+        ]
+      ]
+    },
+    {
+      "body": "b-mcpherson-2",
+      "class": "First Position",
+      "label": "16 Test",
+      "place": "front",
+      "ends": [
+        [
+          2857.5,
+          2827.5
+        ],
+        [
+          2862.5,
+          2971.0
+        ]
+      ]
+    },
+    {
+      "body": "b-seminary-1",
+      "class": "First Position",
+      "label": "17 Test",
+      "place": "front",
+      "ends": [
+        [
+          1525.5,
+          3943.0
+        ],
+        [
+          1536.5,
+          4093.0
+        ]
+      ]
+    },
+    {
+      "body": "b-seminary-2",
+      "class": "First Position",
+      "label": "18 Test",
+      "place": "front",
+      "ends": [
+        [
+          1620.0,
+          4227.0
+        ],
+        [
+          1621.0,
+          4375.0
+        ]
+      ]
+    }
+  ]
+}

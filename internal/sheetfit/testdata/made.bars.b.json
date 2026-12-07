@@ -82,6 +82,134 @@
           3048
         ]
       ]
+    },
+    {
+      "body": "b-hill-1",
+      "class": "First Position",
+      "label": "11 Test",
+      "place": "front",
+      "ends": [
+        [
+          2001,
+          1498
+        ],
+        [
+          2152,
+          1521
+        ]
+      ]
+    },
+    {
+      "body": "b-hill-2",
+      "class": "First Position",
+      "label": "12 Test",
+      "place": "front",
+      "ends": [
+        [
+          2298,
+          1541
+        ],
+        [
+          2449,
+          1558
+        ]
+      ]
+    },
+    {
+      "body": "b-knoll-1",
+      "class": "First Position",
+      "label": "13 Test",
+      "place": "front",
+      "ends": [
+        [
+          6202,
+          1802
+        ],
+        [
+          6338,
+          1852
+        ]
+      ]
+    },
+    {
+      "body": "b-knoll-2",
+      "class": "First Position",
+      "label": "14 Test",
+      "place": "front",
+      "ends": [
+        [
+          6499,
+          1899
+        ],
+        [
+          6641,
+          1949
+        ]
+      ]
+    },
+    {
+      "body": "b-mcpherson-1",
+      "class": "First Position",
+      "label": "15 Test",
+      "place": "front",
+      "ends": [
+        [
+          2500,
+          2602
+        ],
+        [
+          2518,
+          2750
+        ]
+      ]
+    },
+    {
+      "body": "b-mcpherson-2",
+      "class": "First Position",
+      "label": "16 Test",
+      "place": "front",
+      "ends": [
+        [
+          2602,
+          2799
+        ],
+        [
+          2611,
+          2952
+        ]
+      ]
+    },
+    {
+      "body": "b-seminary-1",
+      "class": "First Position",
+      "label": "17 Test",
+      "place": "front",
+      "ends": [
+        [
+          1198,
+          4000
+        ],
+        [
+          1210,
+          4158
+        ]
+      ]
+    },
+    {
+      "body": "b-seminary-2",
+      "class": "First Position",
+      "label": "18 Test",
+      "place": "front",
+      "ends": [
+        [
+          1301,
+          4301
+        ],
+        [
+          1304,
+          4461
+        ]
+      ]
     }
   ]
 }

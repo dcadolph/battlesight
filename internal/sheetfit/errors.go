@@ -24,4 +24,7 @@ var (
 	ErrRow = errors.New("sheet row")
 	// ErrCrop marks a crop that cannot be cut.
 	ErrCrop = errors.New("crop")
+	// ErrCopy marks a second copy that cannot be checked against the primary sheet, or whose
+	// check calls for a stop.
+	ErrCopy = errors.New("second copy")
 )

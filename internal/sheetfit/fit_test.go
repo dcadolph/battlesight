@@ -124,9 +124,9 @@ func TestKnownFit(t *testing.T) {
 			Name: fmt.Sprintf("p%02d", i), Crop: [2]int{0, 0}, Element: Element{Type: "node", ID: int64(i + 1)},
 			At: "node", Ground: "g", Lat: at.Lat, Lon: at.Lon,
 		}
-		k.Px = [2]float64{px[0] + 2, px[1] - 1}
+		k.Px = &[2]float64{px[0] + 2, px[1] - 1}
 		pa.Picks = append(pa.Picks, k)
-		k.Px = [2]float64{px[0] - 2, px[1] + 1}
+		k.Px = &[2]float64{px[0] - 2, px[1] + 1}
 		pb.Picks = append(pb.Picks, k)
 	}
 	ff, err := BuildFit(pickInput(t, "a", pa), pickInput(t, "b", pb), nil, DefaultBounds())
@@ -199,7 +199,8 @@ func TestFitControls(t *testing.T) { //nolint:funlen // Test function.
 	}, { // Test 7: Two files equal to the pixel are refused as a copy.
 		Want: ErrPicks, Change: func(a, b *PickFile) {
 			for i := range b.Picks {
-				b.Picks[i].Px, b.Picks[i].Crop = a.Picks[i].Px, a.Picks[i].Crop
+				px := *a.Picks[i].Px
+				b.Picks[i].Px, b.Picks[i].Crop = &px, a.Picks[i].Crop
 			}
 		},
 	}, { // Test 8: The readers naming a point's element differently are refused.
@@ -362,5 +363,98 @@ func TestNorthOf(t *testing.T) {
 				t.Errorf("figure mismatch (-want +got):\n%s", diff)
 			}
 		})
+	}
+}
+
+// unreadPicks returns the fixture's pick file of reader with the named point's pixel and crop
+// written as null, and a note when one is given, as bytes.
+func unreadPicks(t *testing.T, reader, name, note string) []byte {
+	t.Helper()
+	data, err := os.ReadFile(filepath.Join("testdata", "made.picks."+reader+".json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var f map[string]any
+	if err := json.Unmarshal(data, &f); err != nil {
+		t.Fatal(err)
+	}
+	for _, k := range f["picks"].([]any) {
+		k := k.(map[string]any)
+		if k["name"] != name {
+			continue
+		}
+		k["px"], k["crop"] = nil, nil
+		if note != "" {
+			k["note"] = note
+		}
+	}
+	out, err := json.MarshalIndent(f, "", "  ")
+	if err != nil {
+		t.Fatal(err)
+	}
+	return out
+}
+
+// TestUnreadPick checks a point a reader leaves unread, its px null, is kept as unread and
+// refused by name and reader when the readers are merged, never averaged or dropped, and that
+// a note round-trips.
+func TestUnreadPick(t *testing.T) {
+	t.Parallel()
+	const note = "The lettering of the road name covers the crossing."
+	tests := []struct {
+		Want    error
+		WantMsg string
+		A, B    []byte
+	}{{ // Test 0: One reader's null pixel is refused, naming the point and the reader.
+		Want: ErrPicks, WantMsg: `reader b: "Square": unread, px is null`,
+		A: unreadPicks(t, "a", "", ""), B: unreadPicks(t, "b", "Square", ""),
+	}, { // Test 1: Both readers' null pixels are refused, not averaged at the origin.
+		Want: ErrPicks, WantMsg: `"Square": unread, px is null`,
+		A: unreadPicks(t, "a", "Square", ""), B: unreadPicks(t, "b", "Square", ""),
+	}, { // Test 2: The refusal carries the reader's note.
+		Want: ErrPicks, WantMsg: `reader a: "Culp house": unread, px is null (note: ` + note + `)`,
+		A: unreadPicks(t, "a", "Culp house", note), B: unreadPicks(t, "b", "", ""),
+	}}
+	for testNum, test := range tests {
+		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
+			t.Parallel()
+			_, err := BuildFit(PickInput{Name: "a", Data: test.A}, PickInput{Name: "b", Data: test.B}, nil,
+				DefaultBounds())
+			t.Logf("result: %v", err)
+			if !errors.Is(err, test.Want) || (test.Want == nil) != (err == nil) {
+				t.Fatalf("error: want %v, got %v", test.Want, err)
+			}
+			if !strings.Contains(err.Error(), test.WantMsg) {
+				t.Errorf("error: want one holding %q, got %v", test.WantMsg, err)
+			}
+		})
+	}
+	unread, err := ParsePicks(unreadPicks(t, "b", "Square", note))
+	if err != nil {
+		t.Fatalf("a null pixel and a note: %v", err)
+	}
+	again, err := json.MarshalIndent(unread, "", "  ")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{`"px": null`, `"note": "` + note + `"`} {
+		if !strings.Contains(string(again), want) {
+			t.Errorf("written again: want it to hold %s", want)
+		}
+	}
+	back, err := ParsePicks(again)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if diff := cmp.Diff(unread, back); diff != "" {
+		t.Errorf("round trip mismatch (-want +got):\n%s", diff)
+	}
+	a := unreadPicks(t, "a", "", "")
+	noted := bytes.Replace(a, []byte(`"name": "Square",`),
+		[]byte(`"name": "Square", "note": "Read at the curb.",`), 1)
+	b := unreadPicks(t, "b", "", "")
+	if _, err := BuildFit(PickInput{Name: "a", Data: noted}, PickInput{Name: "b", Data: b}, nil,
+		DefaultBounds()); err != nil {
+		t.Errorf("a note on a read point: %v", err)
 	}
 }

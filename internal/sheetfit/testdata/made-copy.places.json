@@ -1,0 +1,33 @@
+{
+  "map": "made-copy",
+  "places": [
+    {
+      "name": "Test Hill",
+      "element": {"type": "node", "id": 1023},
+      "at": "node",
+      "lat": 39.8476,
+      "lon": -77.2533
+    },
+    {
+      "name": "Test Knoll",
+      "element": {"type": "way", "id": 2024},
+      "at": "box-center",
+      "lat": 39.841,
+      "lon": -77.204
+    },
+    {
+      "name": "Test Ridge",
+      "element": {"type": "way", "id": 2025},
+      "at": "box-center",
+      "lat": 39.8363,
+      "lon": -77.2488
+    },
+    {
+      "name": "Test Seminary",
+      "element": {"type": "way", "id": 2026},
+      "at": "box-center",
+      "lat": 39.8228,
+      "lon": -77.2633
+    }
+  ]
+}

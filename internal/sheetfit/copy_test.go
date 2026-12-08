@@ -23,6 +23,8 @@ type copyInputs struct {
 	picks PickFile
 	// bars is the reader's bar file on the second copy.
 	bars BarInput
+	// places is the second copy's places file.
+	places PlacesInput
 }
 
 // readCopyInputs reads the fixture's second copy and its primary.
@@ -44,7 +46,11 @@ func readCopyInputs(t *testing.T) copyInputs {
 	if err != nil {
 		t.Fatal(err)
 	}
-	return copyInputs{primary: ff, primaryBars: pb, picks: pf, bars: bars}
+	places, err := ReadPlacesFile("testdata/made-copy.places.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	return copyInputs{primary: ff, primaryBars: pb, picks: pf, bars: bars, places: places}
 }
 
 // build runs the check on the inputs, writing the pick file to bytes under its proper name.
@@ -56,7 +62,7 @@ func (in copyInputs) build(t *testing.T) (CopyFile, error) {
 	}
 	name := in.picks.Map + ".picks." + in.picks.Reader + ".json"
 	pi := PickInput{Name: name, Data: data}
-	return BuildCopy(in.primary, in.primaryBars, pi, in.bars, DefaultBounds())
+	return BuildCopy(in.primary, in.primaryBars, pi, in.bars, in.places, DefaultBounds())
 }
 
 // fixtureCopies lists the copy checks go test rebuilds: the fixture's and every battle's.
@@ -290,7 +296,7 @@ func TestRebuildCopyStale(t *testing.T) {
 	dir := t.TempDir()
 	for _, name := range []string{
 		"made.fit.json", "made.picks.a.json", "made.picks.b.json", "made.bars.a.json", "made.bars.b.json",
-		"made-copy.picks.a.json", "made-copy.bars.a.json", "made-copy.copy.json",
+		"made-copy.picks.a.json", "made-copy.bars.a.json", "made-copy.places.json", "made-copy.copy.json",
 	} {
 		data, err := os.ReadFile(filepath.Join("testdata", name))
 		if err != nil {

@@ -35,6 +35,13 @@ type Bounds struct {
 	// MaxSpreadM is the most the spread between a sheet's two copies may be, in meters, before
 	// the top tier rules which copy the rows stand on.
 	MaxSpreadM float64
+	// CopyPlaceM is the radius, in meters, within which a bar's primary center takes the nearest
+	// listed place, and the least distance two listed places may lie apart.
+	CopyPlaceM float64
+	// CopyPlaces is the least number of places a second copy's places file lists.
+	CopyPlaces int
+	// CopyPerPlace is the least number of bars each listed place holds.
+	CopyPerPlace int
 }
 
 // DefaultBounds returns the bounds of the placement ruling.
@@ -42,6 +49,6 @@ func DefaultBounds() Bounds {
 	return Bounds{
 		MinPoints: 12, MaxRMSM: 30, ReaderPx: 10, NearPoints: 3, NearM: 1500,
 		BendShare: 0.2, BendDeg: 25, ReserveM: 40, ErrStepM: 5, MinErrM: 10, MinRelM: 10, RowM: 1,
-		RowDeg: 1, CopyBars: 10, MaxSpreadM: 30,
+		RowDeg: 1, CopyBars: 10, MaxSpreadM: 30, CopyPlaceM: 750, CopyPlaces: 4, CopyPerPlace: 2,
 	}
 }

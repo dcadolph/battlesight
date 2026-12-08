@@ -4,6 +4,7 @@
   "reader": "a",
   "picks": "made-copy.picks.a.json",
   "bars": "made-copy.bars.a.json",
+  "places": "made-copy.places.json",
   "second_fit": {
     "count": 22,
     "rms_m": 7.7,
@@ -21,55 +22,73 @@
       "body": "r-test",
       "class": "Evening",
       "label": "9 Test",
-      "m": 1.3
+      "m": 1.3,
+      "place": "Test Knoll",
+      "place_m": 699.6
     },
     {
       "body": "b-hill-1",
       "class": "First Position",
       "label": "11 Test",
-      "m": 0.4
+      "m": 0.4,
+      "place": "Test Hill",
+      "place_m": 153.2
     },
     {
       "body": "b-hill-2",
       "class": "First Position",
       "label": "12 Test",
-      "m": 0.8
+      "m": 0.8,
+      "place": "Test Hill",
+      "place_m": 155.3
     },
     {
       "body": "b-knoll-1",
       "class": "First Position",
       "label": "13 Test",
-      "m": 0.8
+      "m": 0.8,
+      "place": "Test Knoll",
+      "place_m": 609.7
     },
     {
       "body": "b-knoll-2",
       "class": "First Position",
       "label": "14 Test",
-      "m": 3.7
+      "m": 3.7,
+      "place": "Test Knoll",
+      "place_m": 515.9
     },
     {
       "body": "b-mcpherson-1",
       "class": "First Position",
       "label": "15 Test",
-      "m": 0.7
+      "m": 0.7,
+      "place": "Test Ridge",
+      "place_m": 113.2
     },
     {
       "body": "b-mcpherson-2",
       "class": "First Position",
       "label": "16 Test",
-      "m": 0.5
+      "m": 0.5,
+      "place": "Test Ridge",
+      "place_m": 106.4
     },
     {
       "body": "b-seminary-1",
       "class": "First Position",
       "label": "17 Test",
-      "m": 0.9
+      "m": 0.9,
+      "place": "Test Seminary",
+      "place_m": 162.6
     },
     {
       "body": "b-seminary-2",
       "class": "First Position",
       "label": "18 Test",
-      "m": 0.3
+      "m": 0.3,
+      "place": "Test Seminary",
+      "place_m": 151.0
     }
   ],
   "spread": {

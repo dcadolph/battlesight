@@ -13,8 +13,9 @@
 //	check  rehashes every input file against the manifest.
 //	copy   checks a second copy of a sheet against the primary's published fit: one reader's
 //	       pick file and ten front bars on the second copy, against the primary's fit and its
-//	       two bar files. It writes <copy map>.copy.json beside them and never a fit, so no row
-//	       can be computed through the second copy.
+//	       two bar files. Each bar takes the nearest place of the hand-written places file
+//	       within 750 m of its primary center. It writes <copy map>.copy.json beside them and
+//	       never a fit, so no row can be computed through the second copy.
 //
 // Usage:
 //
@@ -28,7 +29,8 @@
 //	go run ./cmd/sheetfit copy -manifest <maps>/manifest.json -osm <maps>/gett-osm.json \
 //	    -fit <maps>/first-day.fit.json \
 //	    -fit-bars <maps>/first-day.bars.a.json,<maps>/first-day.bars.b.json \
-//	    -picks <maps>/first-day-nara.picks.a.json -bars <maps>/first-day-nara.bars.a.json
+//	    -picks <maps>/first-day-nara.picks.a.json -bars <maps>/first-day-nara.bars.a.json \
+//	    -places <maps>/first-day-nara.places.json
 package main
 
 import (
@@ -332,8 +334,8 @@ func runCheck(args []string) error {
 
 // runCopy checks one reader's second copy of a sheet against the primary's published fit and
 // writes <copy map>.copy.json beside the files. Every file sits in one folder, so go test can
-// rebuild the check from them. The images must be the manifest's, and every point must match
-// the pinned extract.
+// rebuild the check from them. The images must be the manifest's, and every point and every
+// place must match the pinned extract.
 func runCopy(args []string) error {
 	fs := flag.NewFlagSet("copy", flag.ContinueOnError)
 	manifest := fs.String("manifest", "", "manifest that pins both images and the extract")
@@ -342,20 +344,24 @@ func runCopy(args []string) error {
 	fitBars := fs.String("fit-bars", "", "the primary's two bar files, split by a comma")
 	picksPath := fs.String("picks", "", "the reader's pick file on the second copy")
 	barsPath := fs.String("bars", "", "the reader's bar file on the second copy")
+	placesPath := fs.String("places", "", "the hand-written places file of the second copy")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
-	if slices.Contains([]string{*manifest, *osm, *fitPath, *fitBars, *picksPath, *barsPath}, "") {
-		return fmt.Errorf("%w: copy needs -manifest, -osm, -fit, -fit-bars, -picks, and -bars", errUsage)
+	need := []string{*manifest, *osm, *fitPath, *fitBars, *picksPath, *barsPath, *placesPath}
+	if slices.Contains(need, "") {
+		return fmt.Errorf("%w: copy needs -manifest, -osm, -fit, -fit-bars, -picks, -bars, and -places",
+			errUsage)
 	}
 	pb, err := pair(*fitBars, "fit-bars")
 	if err != nil {
 		return err
 	}
 	dir := filepath.Dir(*fitPath)
-	for _, p := range []string{pb[0], pb[1], *picksPath, *barsPath} {
+	for _, p := range []string{pb[0], pb[1], *picksPath, *barsPath, *placesPath} {
 		if filepath.Dir(p) != dir {
-			return fmt.Errorf("%w: the bar and pick files must sit beside the primary's fit", errUsage)
+			return fmt.Errorf("%w: the bar, pick, and places files must sit beside the primary's fit",
+				errUsage)
 		}
 	}
 	m, err := sheetfit.ReadManifest(*manifest)
@@ -395,6 +401,13 @@ func runCopy(args []string) error {
 	if err := sheetfit.CheckAgainstExtract(points, x); err != nil {
 		return err
 	}
+	places, err := sheetfit.ReadPlacesFile(*placesPath)
+	if err != nil {
+		return err
+	}
+	if err := sheetfit.CheckPlaces(places.File, x); err != nil {
+		return err
+	}
 	primaryBars, err := sheetfit.ReadBarPair(pb[0], pb[1])
 	if err != nil {
 		return err
@@ -404,7 +417,7 @@ func runCopy(args []string) error {
 		return err
 	}
 	in := sheetfit.PickInput{Name: filepath.Base(*picksPath), Data: data}
-	c, err := sheetfit.BuildCopy(primary, primaryBars, in, bars, sheetfit.DefaultBounds())
+	c, err := sheetfit.BuildCopy(primary, primaryBars, in, bars, places, sheetfit.DefaultBounds())
 	printCopy(os.Stderr, c)
 	if err != nil {
 		return err
@@ -425,7 +438,11 @@ func printCopy(w io.Writer, c sheetfit.CopyFile) {
 	_, _ = fmt.Fprintf(w, "second fit, all points: %d, leave-one-out RMS %s m, worst %s m at %s\n",
 		c.SecondFit.Count, c.SecondFit.RMSM, c.SecondFit.WorstM, c.SecondFit.Worst)
 	for _, d := range c.Distances {
-		_, _ = fmt.Fprintf(w, "  %s %q (%s): %s m\n", d.Body, d.Label, d.Class, d.M)
+		place := "no place"
+		if d.Place != "" {
+			place = fmt.Sprintf("%s, %s m", d.Place, d.PlaceM)
+		}
+		_, _ = fmt.Fprintf(w, "  %s %q (%s): %s m; %s\n", d.Body, d.Label, d.Class, d.M, place)
 	}
 	if c.Spread.Count > 0 {
 		_, _ = fmt.Fprintf(w, "spread: %d bars, RMS %s m, worst %s m at %s; primary rel_m %s m\n",

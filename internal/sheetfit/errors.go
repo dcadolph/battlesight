@@ -27,4 +27,7 @@ var (
 	// ErrCopy marks a second copy that cannot be checked against the primary sheet, or whose
 	// check calls for a stop.
 	ErrCopy = errors.New("second copy")
+	// ErrPlaces marks a second copy's places file that does not parse, is not well formed, or
+	// does not match the extract.
+	ErrPlaces = errors.New("places")
 )

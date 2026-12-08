@@ -25,6 +25,8 @@ type CopyFile struct {
 	Picks string `json:"picks"`
 	// Bars names the reader's bar file on the second copy.
 	Bars string `json:"bars"`
+	// Places names the places file the bars are held to.
+	Places string `json:"places"`
 	// SecondFit holds the second fit's leave-one-out figures over every point.
 	SecondFit Figures `json:"second_fit"`
 	// Distances holds, for each bar, how far its center on the second copy lies from its mean
@@ -48,6 +50,11 @@ type CopyDistance struct {
 	Label string `json:"label"`
 	// M is the distance in meters.
 	M json.Number `json:"m"`
+	// Place is the nearest listed place to the bar's primary center, when it lies within the
+	// bound's radius. It is empty when no place does.
+	Place string `json:"place,omitempty"`
+	// PlaceM is the distance in meters from the bar's primary center to its place.
+	PlaceM json.Number `json:"place_m,omitempty"`
 }
 
 // CopyPrimary names the primary fit a second copy is checked against.
@@ -113,9 +120,14 @@ func ReadBarInput(path string) (BarInput, error) {
 // file on the second copy must hold the primary fit's points and no others, and fits them by
 // the same least squares. The reader's bars on the second copy, each through the second fit,
 // are measured against the mean of the primary's two reads of the same bar through the primary
-// fit. When the second fit's figures are computed but a later rule refuses, the result is
-// returned with the error so its figures can be shown.
-func BuildCopy(primary FitFile, primaryBars BarPair, picks PickInput, bars BarInput, bd Bounds) (CopyFile, error) {
+// fit. Each bar takes the nearest listed place to that primary center within the bound's
+// radius, and each place must hold the bound's count of bars. When the second fit's figures are
+// computed but a later rule refuses, the result is returned with the error so its figures can
+// be shown.
+func BuildCopy(
+	primary FitFile, primaryBars BarPair, picks PickInput, bars BarInput, places PlacesInput,
+	bd Bounds,
+) (CopyFile, error) {
 	pf, err := ParsePicks(picks.Data)
 	if err != nil {
 		return CopyFile{}, fmt.Errorf("%s: %w", picks.Name, err)
@@ -125,6 +137,9 @@ func BuildCopy(primary FitFile, primaryBars BarPair, picks PickInput, bars BarIn
 	}
 	pub, err := checkCopyInputs(primary, primaryBars, pf, picks.Name, bars, bd)
 	if err != nil {
+		return CopyFile{}, err
+	}
+	if err := checkPlaces(places, pf.Map, bd); err != nil {
 		return CopyFile{}, err
 	}
 	points, err := pf.Points()
@@ -158,7 +173,8 @@ func BuildCopy(primary FitFile, primaryBars BarPair, picks PickInput, bars BarIn
 	}
 	out := CopyFile{
 		Map: pf.Map, Image: pf.Image, Reader: pf.Reader, Picks: picks.Name, Bars: bars.Name,
-		SecondFit: figures(names, allMiss), Primary: CopyPrimary{Fit: primary.ID, RelM: primary.RelM},
+		Places: places.Name, SecondFit: figures(names, allMiss),
+		Primary: CopyPrimary{Fit: primary.ID, RelM: primary.RelM},
 	}
 	if rms, _ := out.SecondFit.RMSM.Float64(); rms > bd.MaxRMSM {
 		return out, fmt.Errorf("%w: the second fit's all-point leave-one-out RMS %s m is over %g m "+
@@ -166,7 +182,12 @@ func BuildCopy(primary FitFile, primaryBars BarPair, picks PickInput, bars BarIn
 			"which copy do the rows stand on", ErrCopy, out.SecondFit.RMSM, bd.MaxRMSM,
 			out.SecondFit.Worst, out.SecondFit.WorstM)
 	}
-	dists, err := copyDistances(primaryBars, pub, bars.File, second, bd)
+	dists, centers, err := copyDistances(primaryBars, pub, bars.File, second, bd)
+	if err != nil {
+		return out, err
+	}
+	err = placeBars(dists, centers, places.File.Places, bd)
+	out.Distances = dists
 	if err != nil {
 		return out, err
 	}
@@ -176,7 +197,7 @@ func BuildCopy(primary FitFile, primaryBars BarPair, picks PickInput, bars BarIn
 		bodies[i] = d.Body
 		ms[i], _ = d.M.Float64()
 	}
-	out.Distances, out.Spread = dists, figures(bodies, ms)
+	out.Spread = figures(bodies, ms)
 	spread, _ := out.Spread.RMSM.Float64()
 	if spread > bd.MaxSpreadM {
 		return out, fmt.Errorf("%w: the spread between the two copies, %s m, is over %g m "+
@@ -308,11 +329,13 @@ func secondFit(kept []Point) (*Fit, error) {
 // the second fit against the mean center of the primary's two reads through the primary fit. The
 // bars must be the bound's count of front bars of as many bodies, each pairing with exactly one
 // bar the primary's two readers both read, by body, class, label, and place, and each end inside
-// the second fit's hull.
-func copyDistances(primaryBars BarPair, pub *Fit, copyBars BarFile, second *Fit, bd Bounds) ([]CopyDistance, error) {
+// the second fit's hull. It returns each bar's primary center beside its distance.
+func copyDistances(
+	primaryBars BarPair, pub *Fit, copyBars BarFile, second *Fit, bd Bounds,
+) ([]CopyDistance, []LatLon, error) {
 	matches, err := pairBars(primaryBars)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	byKey := map[barKey][]barMatch{}
 	for _, m := range matches {
@@ -328,8 +351,9 @@ func copyDistances(primaryBars BarPair, pub *Fit, copyBars BarFile, second *Fit,
 			n, bd.CopyBars, bd.CopyBars)
 	}
 	var (
-		bodies []string
-		out    []CopyDistance
+		bodies  []string
+		out     []CopyDistance
+		centers []LatLon
 	)
 	for _, b := range copyBars.Bars {
 		name := fmt.Sprintf("bar %s %q", b.Body, b.Label)
@@ -355,11 +379,12 @@ func copyDistances(primaryBars BarPair, pub *Fit, copyBars BarFile, second *Fit,
 		primaryAt := pub.Apply([2]float64{(ca[0] + cb[0]) / 2, (ca[1] + cb[1]) / 2})
 		d := Meters(second.Apply(barCenter(b)), primaryAt)
 		out = append(out, CopyDistance{Body: b.Body, Class: b.Class, Label: b.Label, M: fixed(d, 1)})
+		centers = append(centers, primaryAt)
 	}
 	if len(errs) > 0 {
-		return nil, errors.Join(errs...)
+		return nil, nil, errors.Join(errs...)
 	}
-	return out, nil
+	return out, centers, nil
 }
 
 // MarshalCopy writes a copy check the one way copy files are written: two-space indent, no HTML
@@ -417,10 +442,10 @@ func ReadCopyFile(path string) (CopyFile, error) {
 	return c, nil
 }
 
-// RebuildCopy rebuilds the copy check at path from the files beside it: the second copy's pick
-// and bar files it names, the fit in the same folder whose id it names, and the bar files that
-// fit names. It returns the rebuilt bytes. A primary fit that has changed since the check was
-// made is not found, so a stale check fails.
+// RebuildCopy rebuilds the copy check at path from the files beside it: the second copy's
+// pick, bar, and places files it names, the fit in the same folder whose id it names, and the
+// bar files that fit names. It returns the rebuilt bytes. A primary fit that has changed since
+// the check was made is not found, so a stale check fails. It reads no extract.
 func RebuildCopy(path string, bd Bounds) ([]byte, error) {
 	c, err := ReadCopyFile(path)
 	if err != nil {
@@ -464,7 +489,12 @@ func RebuildCopy(path string, bd Bounds) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	rebuilt, err := BuildCopy(primary, primaryBars, PickInput{Name: c.Picks, Data: data}, bars, bd)
+	places, err := ReadPlacesFile(filepath.Join(dir, c.Places))
+	if err != nil {
+		return nil, err
+	}
+	in := PickInput{Name: c.Picks, Data: data}
+	rebuilt, err := BuildCopy(primary, primaryBars, in, bars, places, bd)
 	if err != nil {
 		return nil, err
 	}

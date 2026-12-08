@@ -27,7 +27,7 @@ func copyFixture(t *testing.T) string {
 	dir := t.TempDir()
 	for _, name := range []string{
 		"made.fit.json", "made.picks.a.json", "made.picks.b.json", "made.bars.a.json", "made.bars.b.json",
-		"made-copy.picks.a.json", "made-copy.bars.a.json", "osm.json",
+		"made-copy.picks.a.json", "made-copy.bars.a.json", "made-copy.places.json", "osm.json",
 	} {
 		data, err := os.ReadFile(filepath.Join(fixtureDir, name))
 		if err != nil {
@@ -68,6 +68,7 @@ func copyArgs(dir string, extra ...string) []string {
 		"-manifest", in("manifest.json"), "-osm", in("osm.json"), "-fit", in("made.fit.json"),
 		"-fit-bars", in("made.bars.a.json") + "," + in("made.bars.b.json"),
 		"-picks", in("made-copy.picks.a.json"), "-bars", in("made-copy.bars.a.json"),
+		"-places", in("made-copy.places.json"),
 	}, extra...)
 }
 
@@ -129,7 +130,7 @@ func TestCopyWritesNoFit(t *testing.T) {
 	}, { // Test 1: Nor a fit output path.
 		WantMsg: "flag provided but not defined: -fit-out", Args: copyArgs(dir, "-fit-out", nara),
 	}, { // Test 2: It takes one pick file, not the two a fit takes.
-		WantMsg: "the bar and pick files must sit beside the primary's fit",
+		WantMsg: "the bar, pick, and places files must sit beside the primary's fit",
 		Args:    copyArgs(dir, "-picks", filepath.Join(dir, "made-copy.picks.a.json")+","+nara),
 	}, { // Test 3: Picks on the primary's own map are no second copy.
 		WantMsg: `the second copy has the primary's map id "made"`,
@@ -154,5 +155,48 @@ func TestCopyWritesNoFit(t *testing.T) {
 	}
 	if err := runFit(one); !errors.Is(err, errUsage) {
 		t.Errorf("fit on one reader's file: want %v, got %v", errUsage, err)
+	}
+}
+
+// TestCopyPlacesAgainstExtract checks the copy part holds the places file to the pinned extract
+// and to its name, and writes nothing when it refuses.
+func TestCopyPlacesAgainstExtract(t *testing.T) {
+	t.Parallel()
+	dir := copyFixture(t)
+	path := filepath.Join(dir, "made-copy.places.json")
+	in, err := sheetfit.ReadPlacesFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	in.File.Places[2].Lon += 2e-7
+	data, err := json.MarshalIndent(in.File, "", "  ")
+	if err != nil {
+		t.Fatal(err)
+	}
+	off := filepath.Join(t.TempDir(), "made-copy.places.json")
+	if err := os.WriteFile(path, data, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	tests := []struct {
+		WantMsg string
+		Args    []string
+	}{{ // Test 0: A place whose coordinate is off its element is refused.
+		WantMsg: `"Test Ridge": point 39.8363000, -77.2487998 differs from the extract's way 2025`,
+		Args:    copyArgs(dir),
+	}, { // Test 1: The places file must sit beside the primary's fit.
+		WantMsg: "the bar, pick, and places files must sit beside the primary's fit",
+		Args:    copyArgs(dir, "-places", off),
+	}, { // Test 2: The part takes a places file.
+		WantMsg: "copy needs -manifest, -osm, -fit, -fit-bars, -picks, -bars, and -places",
+		Args:    copyArgs(dir, "-places", ""),
+	}}
+	for testNum, test := range tests {
+		err := runCopy(test.Args)
+		if err == nil || !strings.Contains(err.Error(), test.WantMsg) {
+			t.Errorf("test %d: want a refusal holding %q, got %v", testNum, test.WantMsg, err)
+		}
+	}
+	if m, _ := filepath.Glob(filepath.Join(dir, "*.copy.json")); len(m) != 0 {
+		t.Errorf("refused runs wrote %v", m)
 	}
 }

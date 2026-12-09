@@ -5,6 +5,9 @@ import type { Replay } from '../../types/replay';
 import { factionColorFor } from '../../types/replay';
 import GlobeReplay from './GlobeReplay';
 import TacticalSurface from './TacticalSurface';
+import CompiledStage from './scene/CompiledStage';
+import type { OffMapName } from './scene/CompiledStage';
+import { compileReplay } from './scene/compile';
 import { themeForEra } from '../../theme/era';
 import { playPhaseAdvance, setSoundEra } from '../../audio/sound';
 import { narratorPreferred, setNarratorPreferred, speechAllowed, speechSupported } from '../../audio/narration';
@@ -79,6 +82,9 @@ interface BattleReplayProps {
 export default function BattleReplay({ battle, initialPhase = 0, onClose, onPhaseChange, cinematicMode = false, onEnded, outroPauseMs = 2400, warCountryColors, warFactionAnchors, warSnapshotYear, onAdvanceNext, onAdvancePrev }: BattleReplayProps) {
   const [replay, setReplay] = useState<Replay | null>(() => cachedReplay(battle.id));
   const [phaseIdx, setPhaseIdx] = useState(initialPhase);
+  // offMap holds the names the stage had no room for, listed under their sides.
+  const [offMap, setOffMap] = useState<OffMapName[]>([]);
+  const offMapOf = (side: string) => offMap.filter((n) => n.side === side).map((n) => n.name);
   // The opaque full-screen veil that used to wait on globeUp +
   // minDwell + polygon-paint conditions was the cold-load problem.
   // Now the globe renders immediately and a small floating title slate
@@ -245,6 +251,17 @@ export default function BattleReplay({ battle, initialPhase = 0, onClose, onPhas
   }, [replay, phaseIdx]);
   const phaseKey = `${battle.id}:${phaseIdx}:${visit}`;
   const dwellMs = narratedDwellMs(baseDwellMs, narrationText);
+  // The stage plays every hand-built replay as a scene compiled from its phases. Each phase is
+  // as long in scene time as the clock holds it, so the clock's share of the phase places the
+  // scene. Generated replays keep the surface until they get scenes of their own. ?off=lift
+  // keeps the surface for every replay, only as the count check's failing control.
+  const [liftOff] = useState(() => new URLSearchParams(window.location.search).get('off')?.split(',').includes('lift') ?? false);
+  const onStage = !!replay && !replay.schematic && !liftOff;
+  const scene = useMemo(() => {
+    if (!replay || !onStage) return null;
+    const phaseMs = replay.phases.map((p) => narratedDwellMs(prefersReducedMotion ? 0 : phaseDwellMs(p.durationMs, false), p.narration));
+    return compileReplay({ replay, battleId: battle.id, lat: battle.lat, lng: battle.lng, phaseMs, naval: battle.battleType === 'naval' });
+  }, [replay, onStage, prefersReducedMotion, battle.id, battle.lat, battle.lng, battle.battleType]);
   const phaseProgress = usePhaseClock({
     phaseKey,
     sentences,
@@ -259,6 +276,21 @@ export default function BattleReplay({ battle, initialPhase = 0, onClose, onPhas
     onSentence: (idx) => setSpoken({ key: phaseKey, idx }),
   });
   const spokenIdx = spoken.key === phaseKey ? spoken.idx : 0;
+  const phaseIdxRef = useRef(phaseIdx);
+  const endedRef = useRef(ended);
+  useEffect(() => {
+    phaseIdxRef.current = phaseIdx;
+    endedRef.current = ended;
+  }, [phaseIdx, ended]);
+  // sceneTime places the compiled scene at the phase clock's share of the shown phase, and at
+  // the scene's end once the outro shows.
+  const sceneTime = useCallback(() => {
+    const ph = scene?.compiled.phases;
+    if (!ph?.length) return 0;
+    if (endedRef.current) return ph[ph.length - 1].to;
+    const p = ph[Math.min(ph.length - 1, phaseIdxRef.current)];
+    return p.from + phaseProgress() * (p.to - p.from);
+  }, [scene, phaseProgress]);
 
   useEffect(() => {
     onPhaseChange?.(phaseIdx);
@@ -784,7 +816,9 @@ export default function BattleReplay({ battle, initialPhase = 0, onClose, onPhas
             etc. when watching Battle of France, not an abstract grid. */}
         <div className={`flex-1 min-h-0 flex items-center justify-center relative ${sideways ? '' : 'p-2'}`}>
           <div ref={stageRef} className="w-full h-full relative">
-            {view === 'surface' ? (
+            {view === 'surface' && scene ? (
+              <CompiledStage scene={scene} timeOf={sceneTime} playing={playing && !ended} phaseIdx={phaseIdx} reducedMotion={prefersReducedMotion} onOffMap={setOffMap} />
+            ) : view === 'surface' ? (
               <TacticalSurface
                 battle={battle}
                 replay={replay}
@@ -901,8 +935,9 @@ export default function BattleReplay({ battle, initialPhase = 0, onClose, onPhas
             )}
 
             {/* View toggle (pinned bottom-left over the stage). Sideways it
-                rides above the floating footer and fades with it. */}
-            <div className={`absolute left-3 ${sideways ? `bottom-[68px] ${ended ? 'hidden' : barFade}` : compact ? 'bottom-7' : 'bottom-3'} flex bg-black/60 border border-white/10 rounded-full overflow-hidden text-[10px] uppercase tracking-wider`}>
+                rides above the floating footer and fades with it. The stage's
+                camera frames clear of it. */}
+            <div data-chrome="" data-frame-clear="" className={`absolute left-3 ${sideways ? `bottom-[68px] ${ended ? 'hidden' : barFade}` : compact ? 'bottom-7' : 'bottom-3'} flex bg-black/60 border border-white/10 rounded-full overflow-hidden text-[10px] uppercase tracking-wider`}>
               <button
                 onClick={() => setView('surface')}
                 className={`${viewButtonClass} transition-colors ${
@@ -963,9 +998,12 @@ export default function BattleReplay({ battle, initialPhase = 0, onClose, onPhas
         {/* Narration sidebar. Hidden while the replay plays so the stage
             fills the viewport; the stage carries the phase title slate and
             the narration is spoken. Pause or the outro brings it back,
-            except on a sideways phone, where the outro card owns the stage. */}
+            except on a sideways phone, where the outro card owns the stage.
+            It is chrome to the stage's labels: sideways it lies over the
+            map, and beside or below it the stage measures no overlap. */}
         {!cinema && !(sideways && ended) && (
         <aside
+          data-chrome=""
           className={sideways
             ? 'absolute right-0 top-[60px] bottom-[60px] z-10 w-[300px] max-w-[40vw] border-l border-slate-800 bg-[#0c101c]/95 flex flex-col'
             : compact
@@ -979,9 +1017,9 @@ export default function BattleReplay({ battle, initialPhase = 0, onClose, onPhas
                 get cramped on narrow stages. */}
             <div className="mb-4 pb-4 border-b border-slate-800/80 space-y-1.5">
               <div className="text-[10px] uppercase tracking-[0.18em] text-slate-500 mb-1.5">Sides</div>
-              <SideRow color={factionColorFor('a', replay)} label={replay.factionA} />
-              <SideRow color={factionColorFor('b', replay)} label={replay.factionB} />
-              {replay.factionC && <SideRow color={factionColorFor('c', replay)} label={replay.factionC} />}
+              <SideRow color={factionColorFor('a', replay)} label={replay.factionA} off={offMapOf('a')} />
+              <SideRow color={factionColorFor('b', replay)} label={replay.factionB} off={offMapOf('b')} />
+              {replay.factionC && <SideRow color={factionColorFor('c', replay)} label={replay.factionC} off={offMapOf('c')} />}
             </div>
 
             <div className="text-[10px] uppercase tracking-[0.18em] text-slate-500 mb-2">
@@ -2123,6 +2161,7 @@ function PhaseCaption({ sentences, narrating, spokenIdx, progress, dwellMs, comp
     >
       <p
         key={idx}
+        data-chrome=""
         className="max-w-[min(880px,88%)] rounded-xl px-5 py-3 text-center text-slate-50"
         style={{
           fontSize: compact ? '15px' : 'clamp(16px, 1.3vw, 21px)',
@@ -2214,18 +2253,22 @@ const PANEL_BG = '#0c101c';
 
 // SideRow is one side's chip and name in the panel legend. A chip too dark to read on the
 // panel gets a light rim, as dark units do on the map.
-function SideRow({ color, label }: { color: string; label: string }) {
+function SideRow({ color, label, off = [] }: { color: string; label: string; off?: string[] }) {
   const rim = contrast(color, PANEL_BG) < 3;
   return (
-    <div
-      className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-md border"
-      style={{ borderColor: `${color}55`, background: `${color}10` }}
-    >
-      <span
-        className="w-3 h-3 rounded-sm flex-shrink-0 shadow-[0_0_6px_currentColor]"
-        style={{ backgroundColor: color, color: color, boxShadow: rim ? '0 0 0 1px rgba(226,232,240,0.75)' : undefined }}
-      />
-      <span className="text-[13px] text-slate-100 font-medium truncate">{label}</span>
+    <div className="px-2.5 py-1.5 rounded-md border" style={{ borderColor: `${color}55`, background: `${color}10` }}>
+      <div className="flex items-center gap-2.5">
+        <span
+          className="w-3 h-3 rounded-sm flex-shrink-0 shadow-[0_0_6px_currentColor]"
+          style={{ backgroundColor: color, color: color, boxShadow: rim ? '0 0 0 1px rgba(226,232,240,0.75)' : undefined }}
+        />
+        <span className="text-[13px] text-slate-100 font-medium truncate">{label}</span>
+      </div>
+      {off.length > 0 && (
+        <div className="mt-1 pl-[22px] text-[12px] leading-snug text-slate-400" data-off-map>
+          Not labeled on the map: {off.join(', ')}.
+        </div>
+      )}
     </div>
   );
 }

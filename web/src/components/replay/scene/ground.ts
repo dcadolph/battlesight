@@ -33,6 +33,18 @@ function dem(): maplibregl.RasterDEMSourceSpecification {
   };
 }
 
+/** shadeLayer is the three-light hillshade over the second height source. */
+function shadeLayer(): LayerSpecification {
+  return {
+    id: 'shade', type: 'hillshade', source: 'dem2', paint: {
+      'hillshade-method': 'multidirectional', 'hillshade-exaggeration': 1.0,
+      'hillshade-illumination-direction': [315, 280, 350], 'hillshade-illumination-altitude': [32, 28, 40],
+      'hillshade-highlight-color': ['#ffe2a8', '#ffd08f', '#c9dcff'],
+      'hillshade-shadow-color': ['#0a1122', '#101a2c', '#0a1122'],
+    },
+  } as LayerSpecification;
+}
+
 /** groundStyle returns the map style: background, height tint, and hillshade. */
 export function groundStyle(ground: SceneGround): StyleSpecification {
   const relief = [
@@ -45,16 +57,214 @@ export function groundStyle(ground: SceneGround): StyleSpecification {
     layers: [
       { id: 'bg', type: 'background', paint: { 'background-color': '#33452a' } },
       { id: 'tint', type: 'color-relief', source: 'dem', paint: { 'color-relief-color': relief, 'color-relief-opacity': 1 } },
-      {
-        id: 'shade', type: 'hillshade', source: 'dem2', paint: {
-          'hillshade-method': 'multidirectional', 'hillshade-exaggeration': 1.0,
-          'hillshade-illumination-direction': [315, 280, 350], 'hillshade-illumination-altitude': [32, 28, 40],
-          'hillshade-highlight-color': ['#ffe2a8', '#ffd08f', '#c9dcff'],
-          'hillshade-shadow-color': ['#0a1122', '#101a2c', '#0a1122'],
-        },
-      },
+      shadeLayer(),
     ] as LayerSpecification[],
   };
+}
+
+/** The sea ramp from the frame's deep water to its shallows. */
+const SEA_RAMP: [number, string][] = [[0, '#0b1a2b'], [0.35, '#11304a'], [0.7, '#1a4862'], [1, '#2a6379']];
+
+/** WATER is the deep slate the vector water layer is drawn in on land frames. */
+const WATER = '#14222f';
+
+/** SEA_WATER is the deep blue the vector water layer is drawn in at sea. */
+const SEA_WATER = '#11304a';
+
+/** FLAT_RANGE_M is the height range under which a frame takes the flat clause: a ramp this tall
+ * centered on the median. */
+const FLAT_RANGE_M = 40;
+
+/** SEA_SHARE is the share of water in a frame over which it takes the sea ramp. */
+const SEA_SHARE = 0.5;
+
+/** A box as west, south, east, north in degrees. */
+export type GeoBox = [number, number, number, number];
+
+/** HeightField holds height samples read from the frame's own terrain tiles. */
+export interface HeightField {
+  /** lon and lat place each sample, h is its height in meters. */
+  lon: Float32Array;
+  lat: Float32Array;
+  h: Float32Array;
+}
+
+/** FittedGround is a scene's ground fitted in the browser from its own terrain. */
+export interface FittedGround extends SceneGround {
+  /** flat is true when the land's range was under 40 m and took the centered ramp. */
+  flat: boolean;
+  /** sea is true when the frame is mostly water and takes the sea ramp. */
+  sea: boolean;
+  /** seaLow and seaHigh are the water's 2nd and 98th depth percentiles, in meters. */
+  seaLow: number;
+  seaHigh: number;
+  /** water is the share of samples at or under sea level. */
+  water: number;
+}
+
+/** GROUND_CREDIT names the sources a compiled scene's ground is drawn from. */
+export const GROUND_CREDIT = 'Ground: Mapzen terrain tiles (USGS, NASA SRTM, NOAA ETOPO1), water from OpenStreetMap contributors via OpenFreeMap.';
+
+/** tileOf returns the tile column and row holding a point at a zoom. */
+function tileOf(lon: number, lat: number, z: number): [number, number] {
+  const n = 2 ** z, r = (Math.max(-85, Math.min(85, lat)) * Math.PI) / 180;
+  return [Math.floor(((lon + 180) / 360) * n), Math.floor(((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2) * n)];
+}
+
+/** readHeights reads the terrain tiles over a box, at the closest zoom that keeps to maxTiles,
+ * and returns about 60,000 height samples inside the box. Null when no tile loads. */
+export async function readHeights(box: GeoBox, maxTiles = 16): Promise<HeightField | null> {
+  let z = 13;
+  for (; z > 1; z--) {
+    const [x0, y0] = tileOf(box[0], box[3], z), [x1, y1] = tileOf(box[2], box[1], z);
+    if ((x1 - x0 + 1) * (y1 - y0 + 1) <= maxTiles) break;
+  }
+  const [x0, y0] = tileOf(box[0], box[3], z), [x1, y1] = tileOf(box[2], box[1], z);
+  const n = 2 ** z, count = (x1 - x0 + 1) * (y1 - y0 + 1);
+  const step = Math.max(1, Math.floor(Math.sqrt((count * 65536) / 60000)));
+  const lon: number[] = [], lat: number[] = [], h: number[] = [];
+  const jobs: Promise<void>[] = [];
+  for (let x = x0; x <= x1; x++) {
+    for (let y = y0; y <= y1; y++) {
+      const tx = ((x % n) + n) % n;
+      jobs.push((async () => {
+        const r = await fetch(`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${z}/${tx}/${y}.png`);
+        if (!r.ok) return;
+        const img = await createImageBitmap(await r.blob());
+        const c = new OffscreenCanvas(img.width, img.height), g = c.getContext('2d');
+        if (!g) return;
+        g.drawImage(img, 0, 0);
+        const d = g.getImageData(0, 0, img.width, img.height).data, w = img.width;
+        for (let py = 0; py < img.height; py += step) {
+          const yy = (y + py / img.height) / n, la = (Math.atan(Math.sinh(Math.PI * (1 - 2 * yy))) * 180) / Math.PI;
+          if (la < box[1] || la > box[3]) continue;
+          for (let px = 0; px < w; px += step) {
+            const lo = ((x + px / w) / n) * 360 - 180;
+            if (lo < box[0] || lo > box[2]) continue;
+            const i = (py * w + px) * 4;
+            lon.push(lo); lat.push(la); h.push(d[i] * 256 + d[i + 1] + d[i + 2] / 256 - 32768);
+          }
+        }
+      })().catch(() => {}));
+    }
+  }
+  await Promise.all(jobs);
+  if (!h.length) return null;
+  return { lon: Float32Array.from(lon), lat: Float32Array.from(lat), h: Float32Array.from(h) };
+}
+
+/** HeightStats holds a box's land range and its water share. */
+export interface HeightStats {
+  /** low and high are the land's 2nd and 98th height percentiles; median its middle. */
+  low: number;
+  high: number;
+  median: number;
+  /** water is the share of samples at or under sea level, and seaLow and seaHigh its 2nd and
+   * 98th depth percentiles. */
+  water: number;
+  seaLow: number;
+  seaHigh: number;
+  /** n is the number of samples read. */
+  n: number;
+}
+
+/** pick returns the p share point of a sorted list. */
+function pick(s: number[], p: number): number {
+  return s.length ? s[Math.min(s.length - 1, Math.max(0, Math.floor(p * (s.length - 1))))] : 0;
+}
+
+/** heightStats returns the land range and water share of the samples inside box, or of all of
+ * them without one. Samples at or under sea level count as water. */
+export function heightStats(f: HeightField, box?: GeoBox): HeightStats {
+  const land: number[] = [], sea: number[] = [];
+  for (let i = 0; i < f.h.length; i++) {
+    if (box && (f.lon[i] < box[0] || f.lon[i] > box[2] || f.lat[i] < box[1] || f.lat[i] > box[3])) continue;
+    (f.h[i] > 0 ? land : sea).push(f.h[i]);
+  }
+  land.sort((a, b) => a - b);
+  sea.sort((a, b) => a - b);
+  const n = land.length + sea.length;
+  return {
+    low: pick(land, 0.02), high: pick(land, 0.98), median: pick(land, 0.5),
+    water: n ? sea.length / n : 0, seaLow: pick(sea, 0.02), seaHigh: pick(sea, 0.98), n,
+  };
+}
+
+/** fitGround returns the ground for a frame from its height stats: land stretched over its 2nd to
+ * 98th percentile, a range under 40 m centered on the median, and a frame mostly water, or one
+ * the caller marks naval, on the sea ramp. Null stats give a plain lowland. */
+export function fitGround(st: HeightStats | null, naval: boolean): FittedGround {
+  const base = { exaggeration: TERRAIN_EXAGGERATION, credit: GROUND_CREDIT, modern: true };
+  if (!st || st.n === 0) return { ...base, low: 0, high: 200, flat: false, sea: naval, seaLow: -2000, seaHigh: -10, water: 0 };
+  let low = st.low, high = st.high, flat = false;
+  if (high - low < FLAT_RANGE_M) {
+    flat = true;
+    low = st.median - FLAT_RANGE_M / 2;
+    high = st.median + FLAT_RANGE_M / 2;
+  }
+  const seaHigh = Math.min(st.seaHigh, -1);
+  let seaLow = Math.min(st.seaLow, -1);
+  if (seaHigh - seaLow < FLAT_RANGE_M) seaLow = seaHigh - FLAT_RANGE_M;
+  return { ...base, low, high, flat, sea: naval || st.water >= SEA_SHARE, seaLow, seaHigh, water: st.water };
+}
+
+/** reliefExpr returns the color-relief expression for a fitted ground: water below sea level,
+ * on the sea ramp stretched to its depths when the frame is at sea, and the land ramp above. */
+export function reliefExpr(g: FittedGround): ExpressionSpecification {
+  const stops: (number | string)[] = [];
+  // Land is never stretched below a meter, so the water stops stay under it in rising order.
+  const lo = Math.max(1, g.low), hi = Math.max(lo + FLAT_RANGE_M, g.high);
+  if (g.sea) for (const [u, c] of SEA_RAMP) stops.push(g.seaLow + u * (g.seaHigh - g.seaLow), c);
+  else stops.push(-200, WATER, -1, '#18293a');
+  stops.push(0, RAMP[0][1]);
+  for (const [u, c] of RAMP) stops.push(lo + u * (hi - lo), c);
+  return ['interpolate', ['linear'], ['elevation'], ...stops] as unknown as ExpressionSpecification;
+}
+
+/** compiledStyle returns the map style for a compiled scene: the fitted tint, vector water and
+ * rivers from OpenStreetMap, and the same hillshade as the curated ground. The water lies over
+ * the hillshade, since the sea floor's coarse heights shade into blocks on land frames and into a
+ * crumpled foil at sea. On land frames it is solid. At sea it lets a little of the lit sea floor
+ * show through. */
+export function compiledStyle(g: FittedGround): StyleSpecification {
+  const style: StyleSpecification = {
+    version: 8,
+    sources: {
+      dem: dem(), dem2: dem(), [TERRAIN_SOURCE]: dem(),
+      omt: { type: 'vector', url: 'https://tiles.openfreemap.org/planet' },
+    },
+    layers: [
+      { id: 'bg', type: 'background', paint: { 'background-color': '#22301f' } },
+      { id: 'tint', type: 'color-relief', source: 'dem', paint: { 'color-relief-color': reliefExpr(g), 'color-relief-opacity': 1 } },
+      { id: 'water', type: 'fill', source: 'omt', 'source-layer': 'water', paint: { 'fill-color': waterColor(g), 'fill-opacity': waterOpacity(g) } },
+      {
+        id: 'rivers', type: 'line', source: 'omt', 'source-layer': 'waterway', filter: ['in', ['get', 'class'], ['literal', ['river', 'canal']]],
+        paint: { 'line-color': '#1d3446', 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 0.7, 10, 1.6, 14, 4] },
+      },
+      shadeLayer(),
+    ] as LayerSpecification[],
+  };
+  style.layers.push(...style.layers.splice(2, 2));
+  return style;
+}
+
+/** placeWater paints the water layers for a ground on a built map and lays them over the
+ * hillshade. */
+export function placeWater(map: maplibregl.Map, g: FittedGround): void {
+  map.setPaintProperty('water', 'fill-color', waterColor(g));
+  map.setPaintProperty('water', 'fill-opacity', waterOpacity(g));
+  map.moveLayer('water');
+  map.moveLayer('rivers');
+}
+
+/** waterColor returns the vector water's color: deep blue at sea, slate on land. */
+export function waterColor(g: FittedGround): string {
+  return g.sea ? SEA_WATER : WATER;
+}
+
+/** waterOpacity returns how solid the vector water is drawn: mostly solid at sea, solid on land. */
+export function waterOpacity(g: FittedGround): number {
+  return g.sea ? 0.8 : 1;
 }
 
 /** pattern draws a square image on a canvas and returns its pixels. */

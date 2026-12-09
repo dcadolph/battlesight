@@ -44,6 +44,14 @@ export const STAGE_MAX_ZOOM = 15.5;
 // STAGE_HOLD_FILL is the least share of the held frame the new phase must fill to keep it.
 export const STAGE_HOLD_FILL = 0.35;
 
+// STAGE_HOLD_PX is the pixels of padded width the held action must fill on a narrow stage, so a
+// phone reframes in close where a desk keeps the wide view.
+export const STAGE_HOLD_PX = 200;
+
+// STAGE_HOLD_FILL_MAX is the most share of the held frame a narrow stage asks the new phase to
+// fill, so a phone still holds a frame the action spreads across.
+export const STAGE_HOLD_FILL_MAX = 0.5;
+
 // STAGE_MOVE_MS is the duration of the eased camera move between phases of one battle.
 export const STAGE_MOVE_MS = 1400;
 
@@ -84,6 +92,39 @@ export function stagePadding(width: number, height: number): StagePadding {
     left: side,
     right: side,
   };
+}
+
+// StageRect is a screen box in pixels: left, top, right, bottom.
+export type StageRect = [number, number, number, number];
+
+// FRAME_CLEAR_GAP is the room in pixels the frame keeps from a control it clears.
+export const FRAME_CLEAR_GAP = 8;
+
+// FRAME_CLEAR_MAX is the largest share of the height a top or bottom pad may grow to.
+export const FRAME_CLEAR_MAX = 0.35;
+
+// clearPadding returns the padding grown so the frame clears each control box laid over the
+// screen. A box whose middle is in the upper half grows the top pad, one in the lower half the
+// bottom pad, each to the box's far edge plus the clear gap and never past the clear maximum of
+// the height. The sides keep their pads. A box off the screen changes nothing.
+export function clearPadding(base: StagePadding, width: number, height: number, boxes: StageRect[]): StagePadding {
+  const pad = { ...base };
+  const most = height * FRAME_CLEAR_MAX;
+  for (const [x0, y0, x1, y1] of boxes) {
+    if (x1 <= 0 || x0 >= width || y1 <= 0 || y0 >= height || x1 <= x0 || y1 <= y0) continue;
+    if ((y0 + y1) / 2 < height / 2) {
+      pad.top = Math.max(pad.top, Math.min(most, y1 + FRAME_CLEAR_GAP));
+    } else {
+      pad.bottom = Math.max(pad.bottom, Math.min(most, height - y0 + FRAME_CLEAR_GAP));
+    }
+  }
+  return pad;
+}
+
+// insidePadding reports whether a screen point lies in the padded middle of a width by height
+// screen.
+export function insidePadding(p: [number, number] | null, width: number, height: number, pad: StagePadding): boolean {
+  return !!p && p[0] >= pad.left && p[0] <= width - pad.right && p[1] >= pad.top && p[1] <= height - pad.bottom;
 }
 
 // mercX converts a longitude to a Web Mercator x in world units of 0 to 1.
@@ -136,9 +177,14 @@ function usableCenterOffset(pad: StagePadding): [number, number] {
 }
 
 // frameForBox returns the north-up, flat camera that fits the box, grown by the stage
-// margin on each side, into the padded middle of a width by height screen.
-export function frameForBox(box: StageBox, width: number, height: number): StageFrame {
-  const pad = stagePadding(width, height);
+// margin on each side, into the padded middle of a width by height screen. The padding is
+// the stage's own unless one is given.
+export function frameForBox(
+  box: StageBox,
+  width: number,
+  height: number,
+  pad: StagePadding = stagePadding(width, height),
+): StageFrame {
   const dLng = Math.max((box[2] - box[0]) * STAGE_MARGIN, STAGE_FLOOR_DEG);
   const dLat = Math.max((box[3] - box[1]) * STAGE_MARGIN, STAGE_FLOOR_DEG);
   const x0 = mercX(box[0] - dLng);
@@ -200,6 +246,73 @@ export function unprojectFromScreen(px: [number, number], frame: StageFrame, wid
     unmercX(mercX(frame.center[0]) + (px[0] - width / 2) / scale),
     unmercY(mercY(frame.center[1]) + (px[1] - height / 2) / scale),
   ];
+}
+
+// StageCamera is a camera that may tilt: center, zoom, pitch, and bearing, the last two in
+// degrees, the bearing clockwise from north.
+export interface StageCamera {
+  // center is the map center the camera looks at.
+  center: LngLat;
+  // zoom is the MapLibre zoom level, 512 pixels of world at zoom 0.
+  zoom: number;
+  // pitch is the tilt from straight down.
+  pitch: number;
+  // bearing is the compass direction at the top of the screen.
+  bearing: number;
+}
+
+// CAMERA_FOV_HALF_TAN is the tangent of half MapLibre's vertical field of view, 36.87 degrees.
+const CAMERA_FOV_HALF_TAN = 1 / 3;
+
+// projectCamera returns the screen pixel of a point on flat ground under a camera that may
+// tilt, or null when the point lies behind the camera's near edge.
+export function projectCamera(p: LngLat, cam: StageCamera, width: number, height: number): [number, number] | null {
+  const scale = worldSize(cam.zoom);
+  const east = (mercX(p[0]) - mercX(cam.center[0])) * scale;
+  const north = (mercY(cam.center[1]) - mercY(p[1])) * scale;
+  const b = (cam.bearing * Math.PI) / 180;
+  const pr = (cam.pitch * Math.PI) / 180;
+  const x = east * Math.cos(b) - north * Math.sin(b);
+  const y = east * Math.sin(b) + north * Math.cos(b);
+  const d = height / (2 * CAMERA_FOV_HALF_TAN);
+  const den = d + y * Math.sin(pr);
+  if (den <= d * 0.05) return null;
+  return [width / 2 + (d * x) / den, height / 2 - (d * y * Math.cos(pr)) / den];
+}
+
+// mixCamera returns the camera a share of the way from a to b, each part blended in a straight
+// line, as the stage's rig blend moves it.
+export function mixCamera(a: StageCamera, b: StageCamera, u: number): StageCamera {
+  const lerp = (x: number, y: number) => x + (y - x) * u;
+  return {
+    center: [lerp(a.center[0], b.center[0]), lerp(a.center[1], b.center[1])],
+    zoom: lerp(a.zoom, b.zoom),
+    pitch: lerp(a.pitch, b.pitch),
+    bearing: lerp(a.bearing, b.bearing),
+  };
+}
+
+// BLEND_STEPS are the shares of the way from one camera to the other that the blend check
+// tries.
+export const BLEND_STEPS = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9];
+
+// blendKeeps reports whether every point stays inside the padded screen at each blend step
+// from camera a to camera b.
+export function blendKeeps(
+  a: StageCamera,
+  b: StageCamera,
+  points: LngLat[],
+  width: number,
+  height: number,
+  pad: StagePadding,
+): boolean {
+  for (const u of BLEND_STEPS) {
+    const cam = mixCamera(a, b, u);
+    for (const p of points) {
+      if (!insidePadding(projectCamera(p, cam, width, height), width, height, pad)) return false;
+    }
+  }
+  return true;
 }
 
 // SYMBOL_BASE_PX is the symbol size of a unit at the default strength of 3.
@@ -280,8 +393,13 @@ export function spreadPoints(
 
 // boxFill returns the share of the padded middle a box covers on its larger axis
 // under a frame.
-export function boxFill(box: StageBox, frame: StageFrame, width: number, height: number): number {
-  const pad = stagePadding(width, height);
+export function boxFill(
+  box: StageBox,
+  frame: StageFrame,
+  width: number,
+  height: number,
+  pad: StagePadding = stagePadding(width, height),
+): number {
   const scale = worldSize(frame.zoom);
   const innerW = Math.max(1, width - pad.left - pad.right);
   const innerH = Math.max(1, height - pad.top - pad.bottom);
@@ -290,16 +408,31 @@ export function boxFill(box: StageBox, frame: StageFrame, width: number, height:
   return Math.max(bw / innerW, bh / innerH);
 }
 
+// holdShare returns the least share of the held frame a phase must fill to keep it on a stage of
+// this width: the hold fill, raised on a narrow stage until the share of the padded width is the
+// hold width in pixels, and never above the hold fill maximum. A desk keeps the hold fill, and a
+// phone asks for the maximum.
+export function holdShare(width: number, pad: StagePadding): number {
+  const innerW = Math.max(1, width - pad.left - pad.right);
+  return Math.min(STAGE_HOLD_FILL_MAX, Math.max(STAGE_HOLD_FILL, STAGE_HOLD_PX / innerW));
+}
+
 // holdFrame reports whether the camera can stay on the current frame for a phase whose
 // action fills the box: the box sits inside the padded middle and fills at least the
-// hold share of it. The caller never holds on a first phase, across a battle change,
-// or after the viewer moved the map.
-export function holdFrame(current: StageFrame, box: StageBox, width: number, height: number): boolean {
-  const pad = stagePadding(width, height);
+// hold share of it, the hold fill unless one is given. The caller never holds on a first
+// phase, across a battle change, or after the viewer moved the map.
+export function holdFrame(
+  current: StageFrame,
+  box: StageBox,
+  width: number,
+  height: number,
+  pad: StagePadding = stagePadding(width, height),
+  share: number = STAGE_HOLD_FILL,
+): boolean {
   const [sx0, sy0] = projectToScreen([box[0], box[3]], current, width, height);
   const [sx1, sy1] = projectToScreen([box[2], box[1]], current, width, height);
   const inside = sx0 >= pad.left && sx1 <= width - pad.right && sy0 >= pad.top && sy1 <= height - pad.bottom;
-  return inside && boxFill(box, current, width, height) >= STAGE_HOLD_FILL;
+  return inside && boxFill(box, current, width, height, pad) >= share;
 }
 
 // STAGE_HOME_CAP is how much wider than the home frame a phase frame may be.
@@ -409,7 +542,8 @@ export function countOnScreen(points: LngLat[], frame: StageFrame, width: number
 // when the replay has no shape. Fallback is used only when both are missing. The
 // frame is kept within the home cap unless that would leave fewer than half the
 // phase's units on screen. Then it takes the whole phase, its units and arrow ends,
-// less one lone far point, which gets an edge pin.
+// less one lone far point, which gets an edge pin. The padding is the stage's own unless
+// one is given, and the share the phase must fill to hold is the hold fill unless one is given.
 export function chooseFrame(
   prior: StageFrame | null,
   box: StageBox | null,
@@ -419,18 +553,20 @@ export function chooseFrame(
   height: number,
   units: LngLat[] = [],
   points: LngLat[] = [],
+  pad: StagePadding = stagePadding(width, height),
+  share: number = STAGE_HOLD_FILL,
 ): StageChoice {
   if (!box) {
     if (prior) return { frame: prior, hold: true };
     return { frame: home ?? fallback(), hold: false };
   }
-  const fit = frameForBox(box, width, height);
+  const fit = frameForBox(box, width, height, pad);
   let frame = home ? capFrame(fit, home) : fit;
   if (frame !== fit && units.length > 0 && countOnScreen(units, frame, width, height) * 2 < units.length) {
     const wide = phaseBox(dropLonePoint(points.length > 0 ? points : units).kept);
-    if (wide) frame = frameForBox(wide, width, height);
+    if (wide) frame = frameForBox(wide, width, height, pad);
   }
-  if (prior && (holdFrame(prior, box, width, height) || nearFrame(prior, frame, width))) {
+  if (prior && (holdFrame(prior, box, width, height, pad, share) || nearFrame(prior, frame, width))) {
     return { frame: prior, hold: true };
   }
   return { frame, hold: false };

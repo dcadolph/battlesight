@@ -5,6 +5,7 @@
 
 import { clamp, frameOf, hash, io, lerp, pieceAt, seg, sentenceAt, spring, toLatLon, toXY } from './engine';
 import type { Frame, PieceAt } from './engine';
+import { inPoly, leadLine, segHitsBox, segHitsPoly, segsCross } from './leads';
 import type { Project } from './project';
 import type { Chapter, Fixture, LatLon, Mark, Piece, Scene } from './types';
 
@@ -43,6 +44,16 @@ interface LabelOpts {
   alpha?: number;
   /** alts are further spots, as vertical shifts, tried with their own neighbor lines when the first spot's are taken. */
   alts?: number[];
+  /** avoid keeps the label off the bodies, as place names are. */
+  avoid?: boolean;
+  /** spots, when given, are the only places tried, each as a shift from x and y and an
+   * alignment: -1 sets the label's right edge on the spot, 1 its left edge, 0 its center. */
+  spots?: [number, number, number][];
+  /** id names what the label belongs to, so a label with no room is listed in unplaced. */
+  id?: string;
+  /** lead, when given, holds further spots tried after spots, each drawn with a thin line back to
+   * x and y that starts from px out, so a key name with no room beside its piece still shows. */
+  lead?: { spots: [number, number, number][]; from: number };
 }
 interface Queued {
   key: string;
@@ -53,7 +64,8 @@ interface Queued {
   ground: boolean;
   i: number;
   rank: number;
-  s?: { v: number; dy: number; dx: number };
+  s?: { v: number; dy: number; dx: number; lead?: [Pt, Pt] };
+  ok?: boolean;
 }
 
 const SERIF = '"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif';
@@ -70,7 +82,7 @@ const PHONE_PX = 520;
  * then one line down, else fades out. Ground labels use the previous frame's layout. */
 export class LabelLayer {
   private queue: Queued[] = [];
-  private seen = new Map<string, { v: number; dy: number; dx: number }>();
+  private seen = new Map<string, { v: number; dy: number; dx: number; lead?: [Pt, Pt] }>();
   private clock = 0;
   /** snap shows the final layout at once, for a jump or a still. */
   snap = false;
@@ -79,6 +91,10 @@ export class LabelLayer {
   layout = true;
   /** drawn holds last frame's upright labels shown at over half strength, for the label sweep. */
   drawn: { text: string; box: Box }[] = [];
+  /** unplaced holds the ids of last frame's labels that found no room, so none drops in silence. */
+  unplaced: string[] = [];
+  /** leads holds last frame's leader lines shown at over half strength, with their labels' boxes. */
+  leads: { id: string; line: [Pt, Pt]; box: Box }[] = [];
 
   /** add queues a label and draws it at once if it belongs to the ground. */
   add(d: Drawer, text: string, x: number, y: number, o: LabelOpts, rank: number): void {
@@ -96,10 +112,10 @@ export class LabelLayer {
     const now = performance.now(), step = this.clock ? Math.min(1, (now - this.clock) / 180) : 1;
     this.clock = now;
     const items = this.queue.splice(0).sort((a, b) => b.rank - a.rank || a.i - b.i);
-    const placed: Box[] = [...chrome];
+    const placed: Box[] = [...chrome], lines: [Pt, Pt][] = [];
     const hit = (b: Box) => placed.some((c) => Math.min(b[2], c[2]) - Math.max(b[0], c[0]) > 0 && Math.min(b[3], c[3]) - Math.max(b[1], c[1]) > 0);
     for (const q of items) {
-      let dy = 0, dx = 0, ok = true;
+      let dy = 0, dx = 0, ok = true, lead: [Pt, Pt] | undefined;
       if (!this.layout) {
         ok = true;
       } else if (q.o.rot !== undefined && (q.o.alpha ?? 1) > 0.02) {
@@ -107,19 +123,79 @@ export class LabelLayer {
         const cs = Math.cos(q.o.rot), sn = Math.sin(q.o.rot);
         const poly = [[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]].map(([u, v]) => [q.x + u * cs - v * sn, q.y + u * sn + v * cs] as Pt);
         ok = poly.every(([x]) => x >= 0 && x <= d.W) && !placed.some((c) => rectHitsPoly(c, poly));
+        // Its upright bounds hold the room, so nothing laid after it lands on it.
+        if (ok) placed.push([Math.min(...poly.map((p) => p[0])), Math.min(...poly.map((p) => p[1])), Math.max(...poly.map((p) => p[0])), Math.max(...poly.map((p) => p[1]))]);
       } else if ((q.o.alpha ?? 1) > 0.02) {
         const raw = d.labelBox(q.text, q.x, q.y, q.o), lh = raw[3] - raw[1] + 3;
         if (!q.o.serif) dx = raw[0] < 4 ? 4 - raw[0] : raw[2] > d.W - 4 ? d.W - 4 - raw[2] : 0;
         const b0: Box = [raw[0] + dx, raw[1], raw[2] + dx, raw[3]], edgeCut = !!q.o.serif && (raw[0] < 0 || raw[2] > d.W);
+        // A label that touches chrome, such as a panel laid over the stage, may slide off it
+        // sideways by up to half its width, so it still sits over its piece. Ground labels
+        // are drawn before the layout and keep their x.
+        const slides = (b: Box): number[] => {
+          if (q.o.serif || q.ground) return [0];
+          const out: number[] = [];
+          for (const c of chrome) {
+            if (Math.min(b[2], c[2]) - Math.max(b[0], c[0]) <= 0 || Math.min(b[3], c[3]) - Math.max(b[1], c[1]) <= 0) continue;
+            out.push(c[0] - 4 - b[2], c[2] + 4 - b[0]);
+          }
+          return [0, ...out.filter((sx) => Math.abs(sx) <= (b[2] - b[0]) / 2 && b[0] + sx >= 4 && b[2] + sx <= d.W - 4)];
+        };
         ok = false;
-        for (const dd of [0, ...(q.o.alts ?? [])].flatMap((a) => [a, a - lh, a + lh])) {
-          const b: Box = [b0[0], b0[1] + dd, b0[2], b0[3] + dd];
-          if (!edgeCut && !hit(b) && !(q.rank === 1 && bodies.some((p) => rectHitsPoly(b, p)))) {
+        const free = (b: Box) => !edgeCut && !hit(b) && !lines.some(([a, c]) => segHitsBox(a, c, b)) && !((q.rank === 1 || q.o.avoid) && bodies.some((p) => rectHitsPoly(b, p)));
+        if (q.o.spots) {
+          const w = raw[2] - raw[0], cx = (raw[0] + raw[2]) / 2, cy = (raw[1] + raw[3]) / 2;
+          spot: for (const [sx, sy, al] of q.o.spots) {
+            const mx = q.x + sx + (al * w) / 2 - cx, my = q.y + sy - cy;
+            const b1: Box = [raw[0] + mx, raw[1] + my, raw[2] + mx, raw[3] + my];
+            const ex = b1[0] < 4 ? 4 - b1[0] : b1[2] > d.W - 4 ? d.W - 4 - b1[2] : 0;
+            for (const sl of slides([b1[0] + ex, b1[1], b1[2] + ex, b1[3]])) {
+              const b: Box = [b1[0] + ex + sl, b1[1], b1[2] + ex + sl, b1[3]];
+              if (free(b)) {
+                placed.push(b);
+                dx = mx + ex + sl;
+                dy = my;
+                ok = true;
+                break spot;
+              }
+            }
+          }
+        }
+        if (!ok && q.o.lead) {
+          // A leader line stays on the screen and off the chrome, every label, every other line,
+          // and every piece but its own.
+          const w = raw[2] - raw[0], cx = (raw[0] + raw[2]) / 2, cy = (raw[1] + raw[3]) / 2, at: Pt = [q.x, q.y];
+          const clear = ([a, c]: [Pt, Pt]) => [a, c].every(([x, y]) => x >= 0 && x <= d.W && y >= 0 && y <= d.H) &&
+            !placed.some((b) => segHitsBox(a, c, b)) && !lines.some(([e, f]) => segsCross(a, c, e, f)) &&
+            !bodies.some((p) => !inPoly(at, p) && segHitsPoly(a, c, p));
+          for (const [sx, sy, al] of q.o.lead.spots) {
+            const mx = q.x + sx + (al * w) / 2 - cx, my = q.y + sy - cy;
+            const b: Box = [raw[0] + mx, raw[1] + my, raw[2] + mx, raw[3] + my];
+            if (b[0] < 4 || b[2] > d.W - 4 || !free(b)) continue;
+            const l = leadLine(at, b, q.o.lead.from);
+            if (!l || !clear(l)) continue;
             placed.push(b);
-            dy = dd;
+            lines.push(l);
+            dx = mx;
+            dy = my;
+            lead = [[l[0][0] - q.x, l[0][1] - q.y], [l[1][0] - q.x, l[1][1] - q.y]];
             ok = true;
             break;
           }
+        }
+        for (const dd of q.o.spots ? [] : [0, ...(q.o.alts ?? [])].flatMap((a) => [a, a - lh, a + lh])) {
+          const b1: Box = [b0[0], b0[1] + dd, b0[2], b0[3] + dd];
+          for (const sx of slides(b1)) {
+            const b: Box = [b1[0] + sx, b1[1], b1[2] + sx, b1[3]];
+            if (free(b)) {
+              placed.push(b);
+              dy = dd;
+              dx += sx;
+              ok = true;
+              break;
+            }
+          }
+          if (ok) break;
         }
       }
       const s = this.seen.get(q.key) ?? { v: ok ? 1 : 0, dy, dx: 0 };
@@ -127,12 +203,23 @@ export class LabelLayer {
       if (ok) {
         s.dy = dy;
         s.dx = dx;
+        s.lead = lead;
       }
       this.seen.set(q.key, s);
       q.s = s;
+      q.ok = ok;
     }
+    this.unplaced = items.filter((q) => q.o.id && !q.ok && (q.o.alpha ?? 1) > 0.02).map((q) => q.o.id!);
     this.drawn = [];
+    this.leads = [];
     for (const q of items.sort((a, b) => a.i - b.i)) {
+      const la = (q.o.alpha ?? 1) * (q.s?.v ?? 0);
+      if (!q.ground && q.s?.lead && la > 0.01) {
+        const [[ax, ay], [bx, by]] = q.s.lead, g = d.g;
+        g.save(); g.globalAlpha = la; g.lineCap = 'round'; g.beginPath(); g.moveTo(q.x + ax, q.y + ay); g.lineTo(q.x + bx, q.y + by);
+        g.lineWidth = 3; g.strokeStyle = 'rgba(10,14,26,0.6)'; g.stroke(); g.lineWidth = 1.2; g.strokeStyle = 'rgba(255,255,255,0.85)'; g.stroke(); g.restore();
+        if (la > 0.5 && q.o.id) this.leads.push({ id: q.o.id, line: [[q.x + ax, q.y + ay], [q.x + bx, q.y + by]], box: d.labelBox(q.text, q.x + q.s.dx, q.y + q.s.dy, q.o) });
+      }
       if (!q.ground && q.s && q.s.v > 0.01) d.drawLabel(q.text, q.x + q.s.dx, q.y + q.s.dy, { ...q.o, alpha: (q.o.alpha ?? 1) * q.s.v });
       if (q.s && q.o.rot === undefined && (q.o.alpha ?? 1) * q.s.v > 0.5) this.drawn.push({ text: q.text, box: d.labelBox(q.text, q.x + q.s.dx, q.y + q.s.dy, q.o) });
     }
@@ -367,7 +454,7 @@ function nearLine(p: Pt, line: Pt[]): number {
 }
 
 /** drawGround draws place names, ground names, and fixtures. Its labels lay out a frame behind. */
-function drawGround(d: Drawer, L: LabelLayer, ch: Chapter, t: number, f: Frame): void {
+export function drawGround(d: Drawer, L: LabelLayer, ch: Chapter, t: number, f: Frame): void {
   const g = d.g;
   L.ground = true;
   for (const p of ch.places ?? []) {

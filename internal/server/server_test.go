@@ -20,7 +20,7 @@ func newStaticDir(t *testing.T) string {
 	dir := t.TempDir()
 	files := map[string]string{
 		"index.html":           "<!doctype html>",
-		"favicon.svg":          "<svg/>",
+		"favicon-32.png":       "png",
 		"assets/index-abc1.js": "console.log(1)",
 	}
 	for name, body := range files {
@@ -66,8 +66,8 @@ func TestStaticHandlerCaching(t *testing.T) {
 		Path:       "/assets/gone-zzz9.js",
 		WantResult: staticResult{Status: http.StatusOK, CacheControl: "no-cache", Body: "<!doctype html>"},
 	}, { // Test 4: An unhashed root file gets no long cache.
-		Path:       "/favicon.svg",
-		WantResult: staticResult{Status: http.StatusOK, CacheControl: "", Body: "<svg/>"},
+		Path:       "/favicon-32.png",
+		WantResult: staticResult{Status: http.StatusOK, CacheControl: "", Body: "png"},
 	}, { // Test 5: Unmatched API routes 404 with no cache header.
 		Path:       "/api/nope",
 		WantResult: staticResult{Status: http.StatusNotFound, CacheControl: "", Body: "404 page not found\n"},

@@ -40,8 +40,8 @@ export const IMAGERY_MAX_LEVEL = 12;
 export const CAMERA_FLOOR_ALTITUDE = 0.06;
 
 // TILE_ERROR_WINDOW_MS and TILE_ERROR_LIMIT set the fallback trip: more than
-// TILE_ERROR_LIMIT failed tile loads inside the window turn tiles off for the
-// session.
+// TILE_ERROR_LIMIT tiles that run out of retries inside the window turn tiles
+// off for the session.
 const TILE_ERROR_WINDOW_MS = 10_000;
 const TILE_ERROR_LIMIT = 12;
 
@@ -49,33 +49,23 @@ const TILE_ERROR_LIMIT = 12;
 let tileErrorTimes: number[] = [];
 // tilesFailed records that the fallback tripped. It never resets in a session.
 let tilesFailed = false;
-// watcherInstalled guards the one-time loading manager hook.
-let watcherInstalled = false;
 // listeners are notified once when tilesFailed flips.
 const listeners = new Set<() => void>();
 
-// installTileErrorWatcher hooks three.js's default loading manager, which the
-// tile engine's TextureLoader reports image errors through, and counts the
-// failures that belong to the imagery host.
-function installTileErrorWatcher(): void {
-  if (watcherInstalled) return;
-  watcherInstalled = true;
-  const manager = THREE.DefaultLoadingManager;
-  const previous = manager.onError;
-  manager.onError = (url: string) => {
-    previous?.call(manager, url);
-    if (tilesFailed || !url.startsWith(IMAGERY_TILE_PREFIX)) return;
-    const now = performance.now();
-    tileErrorTimes = tileErrorTimes.filter((t) => now - t < TILE_ERROR_WINDOW_MS);
-    tileErrorTimes.push(now);
-    if (tileErrorTimes.length <= TILE_ERROR_LIMIT) return;
-    tilesFailed = true;
-    console.warn(
-      `globe imagery: ${tileErrorTimes.length} tile errors in ${TILE_ERROR_WINDOW_MS / 1000} s: ` +
-        'falling back to the stock texture',
-    );
-    listeners.forEach((fn) => fn());
-  };
+// countTileFailure records an imagery tile that ran out of retries and trips
+// the fallback when too many do inside the window.
+function countTileFailure(): void {
+  if (tilesFailed) return;
+  const now = performance.now();
+  tileErrorTimes = tileErrorTimes.filter((t) => now - t < TILE_ERROR_WINDOW_MS);
+  tileErrorTimes.push(now);
+  if (tileErrorTimes.length <= TILE_ERROR_LIMIT) return;
+  tilesFailed = true;
+  console.warn(
+    `globe imagery: ${tileErrorTimes.length} tiles failed in ${TILE_ERROR_WINDOW_MS / 1000} s: ` +
+      'falling back to the stock texture',
+  );
+  listeners.forEach((fn) => fn());
 }
 
 // subscribeTilesFailed registers fn for the fallback trip.
@@ -171,28 +161,244 @@ function stockSphereHasMap(scene: THREE.Scene): boolean {
   return has;
 }
 
-// PLANET_LEVELS is the highest tile level used for the whole-planet framings.
-// Level 3 puts about 1 000 texels across the visible hemisphere, which is one
-// texel per device pixel for the landing globe on a high-density screen.
-const PLANET_LEVELS = 3;
+// PLANET_FIRST_LEVEL and PLANET_CAP_LEVEL bound the tile level of a
+// whole-planet framing, a camera a globe radius or more out. With far-side
+// tiles held back, the landing measured about 140 tiles at level 4 and 500 at
+// level 5 over its first 45 s of flight and spin, and level 6 would ask for
+// about four times level 5. Level 4 fills in a few seconds, so a framing
+// stops there until every level 4 tile asked for has settled, then sharpens
+// to level 5 over the level 4 tiles, which the engine keeps behind the new
+// ones.
+const PLANET_FIRST_LEVEL = 4;
+const PLANET_CAP_LEVEL = 5;
 
-// tileThreshold returns the camera altitude, in globe radii, at or above which
-// tile level idx is chosen. The library default of 8 / 2^idx lands one level
-// short at close range (level 7 at altitude 0.08 stretches each texel over
-// about 1.3 screen pixels), so the base is 16. Past the planet levels the
-// base also scales with the device pixel ratio, so a high-density screen gets
-// level 9 at altitude 0.08 while the landing globe stays near 40 tiles.
-function tileThreshold(idx: number): number {
-  const dpr = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
-  return (idx <= PLANET_LEVELS ? 16 : 16 * dpr) / 2 ** idx;
+// levelBase returns the altitude, in globe radii, at which tile level 0 puts
+// one texel on each device pixel at the center of the view. Level idx meets
+// that at levelBase / 2^idx.
+//
+// At altitude a the surface point under the camera is a radii away, so one
+// device pixel spans 2 a tan(fov / 2) / H radii there, where H is the canvas
+// height in device pixels. Level L lays 256 x 2^L texels around a
+// circumference of 2 pi radii. Texels per pixel is then
+// 256 x 2^L x a x tan(fov / 2) / (pi x H), which is 1 at
+// a = pi H / (256 tan(fov / 2)) / 2^L.
+function levelBase(globe: GlobeMethods): number {
+  const height = globe.renderer().domElement.height;
+  const camera = globe.camera() as THREE.PerspectiveCamera;
+  const half = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
+  return (Math.PI * height) / (256 * half);
 }
 
-// tuneGlobe applies the camera floor and the tile engine's level limits to a
-// ready globe. The globe reports ready before its layers join the scene, so
-// the engine lookup retries every frame, which also catches it before the
-// first tiles are requested.
+// tileThreshold returns the camera altitude, in globe radii, at or above which
+// tile level idx is chosen: the highest altitude where the level still gives
+// one texel a device pixel. The engine picks the lowest level whose threshold
+// the altitude meets, so capping level cap's threshold at 1 keeps every
+// framing a radius or more out at that level or below.
+function tileThreshold(base: number, idx: number, cap: number): number {
+  const t = base / 2 ** idx;
+  return idx === cap ? Math.min(t, 1) : t;
+}
+
+// TILE_RETRIES and TILE_RETRY_MS set how a failed tile load is retried: up
+// to TILE_RETRIES more tries, the first after TILE_RETRY_MS and each next
+// one after twice the wait.
+const TILE_RETRIES = 3;
+const TILE_RETRY_MS = 1_500;
+
+// retryInstalled guards the one-time TextureLoader hook.
+let retryInstalled = false;
+
+// tilesAsked and tilesSettled count imagery tile loads by level: asked when
+// the engine requests one, settled when it loads or runs out of retries.
+const tilesAsked = new Map<number, number>();
+const tilesSettled = new Map<number, number>();
+// settleListeners are told each time a tile settles.
+const settleListeners = new Set<() => void>();
+
+// tileLevel returns the zoom level in an imagery tile URL.
+function tileLevel(url: string): number {
+  return Number(url.slice(IMAGERY_TILE_PREFIX.length).split('/')[0]);
+}
+
+// levelFilled reports whether every tile asked for at level has settled,
+// with at least one asked.
+function levelFilled(level: number): boolean {
+  const asked = tilesAsked.get(level) ?? 0;
+  return asked > 0 && (tilesSettled.get(level) ?? 0) >= asked;
+}
+
+// tuned holds the globes tuneGlobe has set up, so the far-side gate can ask
+// where each camera is. A globe leaves the set once its canvas is gone.
+const tuned = new Set<GlobeMethods>();
+
+// FAR_SIDE_POLL_MS is how often held tiles are checked against the cameras.
+const FAR_SIDE_POLL_MS = 300;
+
+// heldTiles are tile loads waiting for their tile to turn toward a camera.
+let heldTiles: { url: string; start: () => void }[] = [];
+// heldTimer polls heldTiles while any are waiting.
+let heldTimer: ReturnType<typeof setInterval> | undefined;
+
+// tilePoints returns the latitude and longitude of a Web Mercator tile's
+// four corners and its center.
+function tilePoints(x: number, y: number, level: number): [number, number][] {
+  const n = 2 ** level;
+  const lng = (i: number) => (i / n) * 360 - 180;
+  const lat = (j: number) => THREE.MathUtils.radToDeg(Math.atan(Math.sinh(Math.PI * (1 - (2 * j) / n))));
+  return [
+    [lat(y), lng(x)],
+    [lat(y), lng(x + 1)],
+    [lat(y + 1), lng(x)],
+    [lat(y + 1), lng(x + 1)],
+    [lat(y + 0.5), lng(x + 0.5)],
+  ];
+}
+
+// arcDegrees returns the great-circle angle between two points, in degrees.
+function arcDegrees(lat1: number, lng1: number, lat2: number, lng2: number): number {
+  const r = THREE.MathUtils.degToRad;
+  const cos =
+    Math.sin(r(lat1)) * Math.sin(r(lat2)) + Math.cos(r(lat1)) * Math.cos(r(lat2)) * Math.cos(r(lng1 - lng2));
+  return THREE.MathUtils.radToDeg(Math.acos(Math.min(1, Math.max(-1, cos))));
+}
+
+// tileFacing reports whether an imagery tile can be seen by any tuned globe:
+// a corner or the center lies inside the camera's horizon, widened by half
+// the tile's width so an edge that crosses the horizon between its corners
+// still counts. With no globe tuned yet every tile counts.
+function tileFacing(url: string): boolean {
+  const [level, y, x] = url.slice(IMAGERY_TILE_PREFIX.length).replace('.jpg', '').split('/').map(Number);
+  const points = tilePoints(x, y, level);
+  const margin = 180 / 2 ** level;
+  let anyLive = false;
+  for (const globe of tuned) {
+    if (!globe.renderer().domElement.isConnected) {
+      tuned.delete(globe);
+      continue;
+    }
+    anyLive = true;
+    const pov = globe.pointOfView();
+    const horizon = THREE.MathUtils.radToDeg(Math.acos(1 / (1 + pov.altitude))) + margin;
+    if (points.some(([lat, lng]) => arcDegrees(lat, lng, pov.lat, pov.lng) < horizon)) return true;
+  }
+  return !anyLive;
+}
+
+// releaseHeldTiles starts every held tile that now faces a camera, and stops
+// polling once none are held.
+function releaseHeldTiles(): void {
+  const waiting: typeof heldTiles = [];
+  for (const held of heldTiles) {
+    if (tilesFailed || tileFacing(held.url)) held.start();
+    else waiting.push(held);
+  }
+  heldTiles = waiting;
+  if (heldTiles.length === 0 && heldTimer !== undefined) {
+    clearInterval(heldTimer);
+    heldTimer = undefined;
+  }
+}
+
+// settleTile counts a settled tile and tells the listeners.
+function settleTile(level: number): void {
+  tilesSettled.set(level, (tilesSettled.get(level) ?? 0) + 1);
+  settleListeners.forEach((fn) => fn());
+}
+
+// installTileRetry hooks imagery tile loads in two ways. A failed load tries
+// again: the tile engine marks a tile as loading when it asks for it and
+// clears the mark only on success, so without a retry one dropped request
+// leaves a hole in the globe for the rest of the session. And a tile on the
+// far side of the planet waits until it turns toward a camera: the engine
+// tests tiles against the view frustum only, which takes in the whole
+// planet, back included, at every whole-planet framing. The engine creates
+// its own TextureLoader, so the hook goes on the prototype, and it touches
+// only URLs on the imagery host. The engine ignores the texture load
+// returns. Only a tile that runs out of retries counts toward the fallback
+// trip.
+function installTileRetry(): void {
+  if (retryInstalled) return;
+  retryInstalled = true;
+  const proto = THREE.TextureLoader.prototype;
+  const load = proto.load;
+  proto.load = function (this: THREE.TextureLoader, url, onLoad, onProgress, onError) {
+    if (typeof url !== 'string' || !url.startsWith(IMAGERY_TILE_PREFIX)) {
+      return load.call(this, url, onLoad, onProgress, onError);
+    }
+    const level = tileLevel(url);
+    const loaded = (texture: THREE.Texture<HTMLImageElement>) => {
+      onLoad?.(texture);
+      settleTile(level);
+    };
+    let tries = 0;
+    const attempt = (): THREE.Texture<HTMLImageElement> =>
+      load.call(this, url, loaded, onProgress, (err) => {
+        tries++;
+        if (tilesFailed || tries > TILE_RETRIES) {
+          onError?.(err);
+          countTileFailure();
+          settleTile(level);
+          return;
+        }
+        setTimeout(attempt, TILE_RETRY_MS * 2 ** (tries - 1));
+      });
+    const start = () => {
+      tilesAsked.set(level, (tilesAsked.get(level) ?? 0) + 1);
+      attempt();
+    };
+    if (tilesFailed || tileFacing(url)) {
+      start();
+    } else {
+      heldTiles.push({ url, start });
+      heldTimer ??= setInterval(releaseHeldTiles, FAR_SIDE_POLL_MS);
+    }
+    return new THREE.Texture<HTMLImageElement>();
+  };
+}
+
+// UNDERLAY_SCALE sets the underlay sphere's radius against the tiles'. It
+// sits just under the tiles and above the engine's black back layer at 0.99.
+const UNDERLAY_SCALE = 0.997;
+
+// UNDERLAY_TINT darkens the underlay's ocean to the tiles' ocean. Measured
+// on rendered frames, the stock texture's open ocean is about 2, 3, and 4.5
+// times the tiles' in linear red, green, and blue. Ocean is most of what a
+// gap shows, so the tint matches it and lets land run a little dark.
+const UNDERLAY_TINT = new THREE.Color(0.46, 0.34, 0.24);
+
+// addUnderlay puts the self-hosted Earth texture on a sphere just under the
+// tiles, so a tile that has not arrived shows the planet rather than the
+// engine's black back layer. Its 4096 texels around the equator match tile
+// level 4. It joins the engine, so it hides with the tiles on the fallback,
+// and it is turned the way three-globe turns its own sphere.
+function addUnderlay(engine: TileEngine, radius: number): void {
+  if (engine.getObjectByName('imagery-underlay')) return;
+  const material = new THREE.MeshLambertMaterial({ color: UNDERLAY_TINT });
+  new THREE.TextureLoader().load(HI_RES_EARTH, (texture) => {
+    texture.colorSpace = THREE.SRGBColorSpace;
+    material.map = texture;
+    material.needsUpdate = true;
+  });
+  const underlay = new THREE.Mesh(new THREE.SphereGeometry(radius * UNDERLAY_SCALE, 128, 64), material);
+  underlay.name = 'imagery-underlay';
+  underlay.rotation.y = -Math.PI / 2;
+  engine.add(underlay);
+}
+
+// resizeHooked holds the engines whose thresholds already follow resizes, so
+// a second tuneGlobe on the same globe adds no second listener.
+const resizeHooked = new WeakSet<TileEngine>();
+
+// tuneGlobe applies the camera floor, the tile engine's level limits, and
+// the underlay to a ready globe. The globe reports ready before its layers
+// join the scene, so the engine lookup retries every frame, which also
+// catches it before the first tiles are requested. The level thresholds
+// follow the canvas height, so they are set again on every resize, and once
+// more when level 4 has filled, to lift the planet level cap.
 export function tuneGlobe(globe: GlobeMethods | undefined): void {
   if (!globe) return;
+  installTileRetry();
+  tuned.add(globe);
   try {
     globe.controls().minDistance = globe.getGlobeRadius() * (1 + CAMERA_FLOOR_ALTITUDE);
   } catch (err) {
@@ -209,7 +415,25 @@ export function tuneGlobe(globe: GlobeMethods | undefined): void {
         return;
       }
       engine.maxLevel = IMAGERY_MAX_LEVEL;
-      engine.thresholds = engine.thresholds.map((_, idx) => tileThreshold(idx));
+      const setLevels = () => {
+        const base = levelBase(globe);
+        const cap = levelFilled(PLANET_FIRST_LEVEL) ? PLANET_CAP_LEVEL : PLANET_FIRST_LEVEL;
+        engine.thresholds = engine.thresholds.map((_, idx) => tileThreshold(base, idx, cap));
+      };
+      setLevels();
+      if (!levelFilled(PLANET_FIRST_LEVEL)) {
+        const sharpen = () => {
+          if (!levelFilled(PLANET_FIRST_LEVEL)) return;
+          settleListeners.delete(sharpen);
+          setLevels();
+        };
+        settleListeners.add(sharpen);
+      }
+      if (!resizeHooked.has(engine)) {
+        resizeHooked.add(engine);
+        window.addEventListener('resize', () => requestAnimationFrame(setLevels));
+      }
+      addUnderlay(engine, globe.getGlobeRadius());
     } catch (err) {
       console.warn('globe imagery: tile tuning skipped:', err);
     }
@@ -239,7 +463,7 @@ export function useGlobeImagery(globeRef: { current: GlobeMethods | undefined })
   props: GlobeImageryProps;
   stage: ImageryStage;
 } {
-  installTileErrorWatcher();
+  installTileRetry();
   installImageryReadyWatcher();
   const failed = useSyncExternalStore(subscribeTilesFailed, () => tilesFailed);
   const [stockReady, setStockReady] = useState(false);

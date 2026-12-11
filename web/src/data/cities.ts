@@ -88,10 +88,10 @@ export const CITIES: CityLabel[] = [
 ];
 
 // HI_RES_EARTH is the 4096x2048 Earth day-color texture, self-hosted from
-// /public/textures. The globe streams Sentinel-2 cloudless tiles instead
-// (lib/globe/imagery.ts), and three-globe hides the textured sphere while
-// tiles are on, so this texture is only requested when the tile host fails
-// and the globe falls back to the stock sphere.
+// /public/textures. The globe streams Sentinel-2 cloudless tiles
+// (lib/globe/imagery.ts) over an underlay sphere wearing this texture, so a
+// tile still in flight shows the planet. When the tile host fails, the stock
+// sphere wears it instead.
 export const HI_RES_EARTH = '/textures/earth-blue-marble-4k.jpg';
 
 // TOPOLOGY_BUMP is the relief bump map for the stock sphere. Like

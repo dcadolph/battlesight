@@ -6,25 +6,41 @@ import (
 	"math"
 	"slices"
 	"sort"
+	"strings"
 )
+
+// HullReachM is how far outside the hull of a fit's control points a sheet row's bar end may
+// lie, in meters on the ground. A row past it is refused. A row within it is drawn with its
+// err_m widened by the distance on top of the fit's own margin, and a grade 1 row drops to 2.
+const HullReachM = 100
+
+// HullNote opens the sentence a row graded one lower under the hull reach rule carries at the
+// end of its note.
+const HullNote = "Hull reach rule:"
+
+// hullFrom precedes the earlier grade at the end of the hull reach sentence.
+const hullFrom = ", from grade "
 
 // Body is what a sheet row's bars give through a fit.
 type Body struct {
 	// At is the body's center.
 	At LatLon
-	// FrontageM is the chord's length in meters, for a brigade. A regiment or a battery has
-	// none, since one bar's length is never a frontage.
+	// FrontageM is the chord's length in meters, for a brigade. A regiment, a battery, or a
+	// company has none, since one bar's length is never a frontage.
 	FrontageM *float64
 	// AxisDeg is the chord's compass bearing, from 0 up to 180.
 	AxisDeg float64
 	// ErrM is the row's placement error in meters.
 	ErrM float64
+	// OutsideM is how far the bar end farthest outside the hull of the fit's control points
+	// lies outside it, in meters on the ground, or 0 when every end lies inside.
+	OutsideM float64
 }
 
 // Echelons a sheet row may stand for.
 var (
 	lineEchelons   = []string{"brigade"}
-	singleEchelons = []string{"regiment", "battery"}
+	singleEchelons = []string{"regiment", "battery", "company"}
 )
 
 // ComputeRow computes a sheet row's body from its end pixels through the published fit: the
@@ -63,11 +79,15 @@ func ComputeRow(r Row, f *Fit, bd Bounds) (Body, error) {
 	default:
 		bad("echelon %q cannot stand on a sheet row", r.Echelon)
 	}
+	var outside float64
 	for _, b := range slices.Concat(s.Bars, s.Reserve) {
 		for e, px := range b.Ends {
-			if !f.InHull(px) {
-				bad("bar %q end %d %v lies outside the hull of the fit's control points", b.Label, e+1, px)
+			d := outsideM(f, px)
+			if d > HullReachM {
+				bad("bar %q end %d %v lies %.0f m outside the hull of the fit's control points, past the %d m reach",
+					b.Label, e+1, px, d, HullReachM)
 			}
+			outside = max(outside, d)
 		}
 	}
 	if len(errs) > 0 {
@@ -98,7 +118,70 @@ func ComputeRow(r Row, f *Fit, bd Bounds) (Body, error) {
 	local := 2 * math.Sqrt(sum/float64(bd.NearPoints))
 	stepped := math.Ceil(math.Max(2*f.KeptRMSM, local)/bd.ErrStepM-1e-9) * bd.ErrStepM
 	body.ErrM = math.Max(stepped, bd.MinErrM)
+	if outside > 0 {
+		body.OutsideM = outside
+		body.ErrM = math.Ceil((body.ErrM+outside)/bd.ErrStepM-1e-9) * bd.ErrStepM
+	}
 	return body, nil
+}
+
+// outsideM returns how far a pixel lies outside the hull of the fit's control points, in meters
+// on the ground through the fit, or 0 when it lies inside or on the edge. A fit with no hull
+// puts every pixel infinitely far outside.
+func outsideM(f *Fit, px [2]float64) float64 {
+	if f.InHull(px) {
+		return 0
+	}
+	at := f.Apply(px)
+	pl := newPlane(at.Lat)
+	p := pl.to(at)
+	best := math.Inf(1)
+	for i := range f.Hull {
+		a := pl.to(f.Apply(f.Hull[i]))
+		b := pl.to(f.Apply(f.Hull[(i+1)%len(f.Hull)]))
+		best = min(best, segmentDist(p, a, b))
+	}
+	return best
+}
+
+// segmentDist returns the distance from p to the segment from a to b.
+func segmentDist(p, a, b vec) float64 {
+	de, dn := b.e-a.e, b.n-a.n
+	l2 := de*de + dn*dn
+	if l2 == 0 {
+		return dist(p, a)
+	}
+	t := math.Max(0, math.Min(1, ((p.e-a.e)*de+(p.n-a.n)*dn)/l2))
+	return dist(p, vec{e: a.e + t*de, n: a.n + t*dn})
+}
+
+// HullGrade returns the grade and note a sheet row carries for a body outsideM meters outside
+// the hull of its fit's control points. A row within the hull reach is drawn with its err_m
+// widened by the distance: grade 1 drops to 2 and grade 2 stays 2. Its note ends with a sentence
+// naming the rule, the distance, and the grade it came from. A row that already carries that
+// sentence first gets its earlier grade back and the sentence taken off, so a second rewrite
+// never drops it twice, and a row now inside the hull returns to its earlier grade. Any other
+// grade is refused.
+func HullGrade(grade, note string, outsideM float64) (string, string, error) {
+	if i := strings.Index(note, HullNote); i >= 0 {
+		line := strings.TrimSuffix(strings.TrimSpace(note[i:]), ".")
+		j := strings.LastIndex(line, hullFrom)
+		if j < 0 {
+			return "", "", fmt.Errorf("%w: the hull reach note names no earlier grade", ErrRow)
+		}
+		grade, note = line[j+len(hullFrom):], strings.TrimSpace(note[:i])
+	}
+	if outsideM <= 0 {
+		return grade, note, nil
+	}
+	down, ok := map[string]string{"1": "2", "2": "2"}[grade]
+	if !ok {
+		return "", "", fmt.Errorf("%w: grade %q cannot stand within the hull reach rule", ErrRow, grade)
+	}
+	line := fmt.Sprintf("%s the sheet point lies %.0f m outside the hull of the fit's control points, "+
+		"within the %d m reach, so its err_m carries that distance and its grade is %s%s%s.",
+		HullNote, outsideM, HullReachM, down, hullFrom, grade)
+	return down, strings.TrimSpace(note + " " + line), nil
 }
 
 // distinct returns the non-empty values of list without repeats.
@@ -223,8 +306,8 @@ func round7(v float64) float64 {
 }
 
 // ApplyRow writes a computed body into a sheet row: its point, axis, err_m, the fit id, and for
-// a brigade its frontage on the sheet basis. A regiment or battery row that claims a sheet
-// frontage is refused.
+// a brigade its frontage on the sheet basis. A regiment, battery, or company row that claims a
+// sheet frontage is refused.
 func ApplyRow(r *Row, body Body, f *Fit) error {
 	lat, lon := round7(body.At.Lat), round7(body.At.Lon)
 	axis := roundTo(body.AxisDeg, 1)

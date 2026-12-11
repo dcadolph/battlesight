@@ -263,7 +263,8 @@ func printFigures(w io.Writer, ff sheetfit.FitFile) {
 	}
 }
 
-// runRows rewrites every sheet row of a rows file through its map's current fit. When any row
+// runRows rewrites every sheet row of a rows file through its map's current fit, and grades a
+// row whose bars reach outside the fit's hull one lower under the hull reach rule. When any row
 // fails, the file is left as it was.
 func runRows(args []string) error {
 	fs := flag.NewFlagSet("rows", flag.ContinueOnError)
@@ -283,9 +284,24 @@ func runRows(args []string) error {
 	if err != nil {
 		return err
 	}
-	out, n, err := battles.RewriteSheetRows(rows, fits, sheetfit.DefaultBounds())
+	bd := sheetfit.DefaultBounds()
+	out, n, err := battles.RewriteSheetRows(rows, fits, bd)
 	if err != nil {
 		return err
+	}
+	for i, r := range out {
+		if r.Derive != "sheet" {
+			continue
+		}
+		body, err := sheetfit.ComputeRow(r.SheetRow(), fits[r.Sheet.Map], bd)
+		if err != nil {
+			return err
+		}
+		grade, note, err := sheetfit.HullGrade(string(r.Grade), r.Note, body.OutsideM)
+		if err != nil {
+			return fmt.Errorf("%s: %w", r.ID, err)
+		}
+		out[i].Grade, out[i].Note = battles.Grade(grade), note
 	}
 	data, err := battles.MarshalRows(out)
 	if err != nil {

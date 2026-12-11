@@ -200,6 +200,14 @@ func TestRowControls(t *testing.T) { //nolint:funlen // Test function.
 		Change: func(r *Row) { r.Sheet.Image = strings.Repeat("e", 40) },
 	}, { // Test 16: A row with no point fails.
 		Row: "u-test-regiment", WantErr: "no point", Change: func(r *Row) { r.Lat = nil },
+	}, { // Test 17: A company on one bar passes.
+		Row: "u-test-regiment", Change: func(r *Row) { r.Echelon = "company" },
+	}, { // Test 18: A company with two front bars fails.
+		Row: "u-test-regiment", WantErr: "a company is one bar",
+		Change: func(r *Row) {
+			r.Echelon = "company"
+			r.Sheet.Bars = append(r.Sheet.Bars, r.Sheet.Bars[0])
+		},
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
@@ -246,4 +254,74 @@ func TestRewriteRowsRefuses(t *testing.T) {
 // ptr returns a pointer to v.
 func ptr[T any](v T) *T {
 	return &v
+}
+
+// TestHullReach checks the hull reach rule on the regiment row: inside the hull the row is
+// unchanged, 60 m out it is accepted with its err_m widened by the distance, a grade 1 row
+// dropping to 2 and a grade 2 row staying 2, and 120 m out it is refused.
+func TestHullReach(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		WantErr   string
+		Ends      [2][2]float64
+		Grade     string
+		WantOut   float64
+		WantErrM  float64
+		WantGrade string
+	}{{ // Test 0: A bar inside the hull keeps its err_m and grade.
+		Ends: [2][2]float64{{7500, 3200}, {7600, 3200}}, Grade: "1", WantErrM: 10, WantGrade: "1",
+	}, { // Test 1: A bar end 60 m outside the hull is accepted, graded 1 to 2, err_m widened.
+		Ends: [2][2]float64{{7600, 3200}, {7700, 3200}}, Grade: "1", WantOut: 60, WantErrM: 75, WantGrade: "2",
+	}, { // Test 2: The same bar on a grade 2 row stays grade 2 with the wider err_m.
+		Ends: [2][2]float64{{7600, 3200}, {7700, 3200}}, Grade: "2", WantOut: 60, WantErrM: 75, WantGrade: "2",
+	}, { // Test 3: A bar end 120 m outside the hull is refused.
+		Ends: [2][2]float64{{7660, 3200}, {7760, 3200}}, Grade: "1", WantErr: "120 m outside the hull",
+	}}
+	for testNum, test := range tests {
+		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
+			t.Parallel()
+			rows, f := rewrittenRows(t)
+			r := rows["u-test-regiment"]
+			sheet := *r.Sheet
+			sheet.Bars = []Bar{{Label: "9 Test", Ends: test.Ends}}
+			r.Sheet = &sheet
+			body, err := ComputeRow(r, f, DefaultBounds())
+			if test.WantErr != "" {
+				if !errors.Is(err, ErrRow) || !strings.Contains(err.Error(), test.WantErr) {
+					t.Errorf("error: want one holding %q, got %v", test.WantErr, err)
+				}
+				return
+			}
+			if err != nil {
+				t.Fatal(err)
+			}
+			t.Logf("outside %.2f m, err_m %g", body.OutsideM, body.ErrM)
+			if math.Abs(body.OutsideM-test.WantOut) > 1 {
+				t.Errorf("outside: want about %g m, got %.2f", test.WantOut, body.OutsideM)
+			}
+			if body.ErrM != test.WantErrM {
+				t.Errorf("err_m: want %g, got %g", test.WantErrM, body.ErrM)
+			}
+			grade, note, err := HullGrade(test.Grade, "Read on the sheet.", body.OutsideM)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if grade != test.WantGrade {
+				t.Errorf("grade: want %s, got %s", test.WantGrade, grade)
+			}
+			if named := strings.Contains(note, HullNote); named != (test.WantOut > 0) {
+				t.Errorf("note names the rule: want %v, got %q", test.WantOut > 0, note)
+			}
+			again, _, err := HullGrade(grade, note, body.OutsideM)
+			if err != nil || again != grade {
+				t.Errorf("second rewrite: want grade %s kept, got %s, %v", grade, again, err)
+			}
+			if back, rest, err := HullGrade(grade, note, 0); err != nil || back != test.Grade || rest != "Read on the sheet." {
+				t.Errorf("back inside: want grade %s and the note restored, got %s %q %v", test.Grade, back, rest, err)
+			}
+		})
+	}
+	if _, _, err := HullGrade("3", "", 60); !errors.Is(err, ErrRow) {
+		t.Errorf("grade 3 outside the hull: want a refusal, got %v", err)
+	}
 }

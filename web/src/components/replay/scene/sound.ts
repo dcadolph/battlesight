@@ -4,16 +4,11 @@
 // holds the next one back, and scene time eases toward the voice by at most a quarter of a
 // frame's step. A clip whose text hash does not match the manifest never plays.
 
+import { textHash } from '../../../audio/clips';
 import type { ClipInfo, Sentence } from './types';
 
 /** How far a clip may run past its own length, or the picture past it, before it is let go. */
 const SLACK_S = 1.5;
-
-/** textHash returns the SHA-256 of a sentence's text in hex, as the audio manifest records it. */
-export async function textHash(text: string): Promise<string> {
-  const sum = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-  return [...new Uint8Array(sum)].map((b) => b.toString(16).padStart(2, '0')).join('');
-}
 
 /** A clip and whether a play call on it is still settling. */
 interface Clip {

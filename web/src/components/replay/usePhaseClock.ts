@@ -1,11 +1,14 @@
 // usePhaseClock runs a replay's phase clock: how long the shown phase has played, when its
 // dwell runs out, and, with the narrator on, the voice that speaks it and the gate that
-// holds the phase until the voice has spoken its last word. The elapsed time survives a
+// holds the phase until the voice has spoken its last word. The voice is the phase's
+// pre-rendered clip when one is cleared for it, and the browser's speech otherwise. The elapsed time survives a
 // pause, a resume, a speed change, and a narrator change, so a resumed phase plays only
 // what is left of it.
 
 import { useCallback, useEffect, useRef } from 'react';
 
+import { clipSentenceAt, playClip, setClipRate, stopClip } from '../../audio/clips';
+import type { PhaseClip } from '../../audio/clips';
 import { speak, stopSpeech } from '../../audio/narration';
 import { NARRATOR_RATE, VOICE_TAIL_MS } from '../../audio/pacing';
 
@@ -23,6 +26,9 @@ export interface PhaseClockInput {
   voiceWaitMs: number;
   // narrating is true when the narrator speaks this phase.
   narrating: boolean;
+  // clip is the phase's pre-rendered voice, null when the browser speaks it, or undefined
+  // while the clips are still being checked, which holds the voice back.
+  clip: PhaseClip | null | undefined;
   // playing is true while the replay plays.
   playing: boolean;
   // ended is true once the outro shows.
@@ -55,6 +61,10 @@ interface Gate {
   voiceEndAt: number;
   // sentence is the sentence the voice speaks next, or speaks again after a stop.
   sentence: number;
+  // clipAt is where the clip resumes after a stop, in ms of the clip.
+  clipAt: number;
+  // clipFailed is true once the clip could not play, so the browser speaks the rest.
+  clipFailed: boolean;
   // wait is the pending tail or voice-wait timer.
   wait: ReturnType<typeof setTimeout> | undefined;
   // advanced is true once the gate has moved the replay on.
@@ -72,6 +82,8 @@ function newGate(key: string): Gate {
     voiceDone: false,
     voiceEndAt: -1,
     sentence: 0,
+    clipAt: 0,
+    clipFailed: false,
     wait: undefined,
     advanced: false,
   };
@@ -80,7 +92,7 @@ function newGate(key: string): Gate {
 // usePhaseClock advances the replay when the shown phase is done and returns the share of
 // its dwell played so far, for the scrubber.
 export function usePhaseClock(input: PhaseClockInput): () => number {
-  const { phaseKey, sentences, dwellMs, narrating, playing, ended, speed } = input;
+  const { phaseKey, sentences, dwellMs, narrating, clip, playing, ended, speed } = input;
   const live = useRef(input);
   useEffect(() => {
     live.current = input;
@@ -145,8 +157,11 @@ export function usePhaseClock(input: PhaseClockInput): () => number {
     };
   }, [phaseKey, playing, ended, speed, dwellMs, gateFor, decide]);
 
-  // The voice. It speaks while playing from the sentence the gate holds, and a stop keeps
-  // the sentence in progress so play speaks it again from its start.
+  // The voice. It speaks while playing, from the sentence the gate holds or, for a clip, from
+  // where the clip stopped. A clip that fails hands the rest of the phase to the browser's
+  // speech from the sentence it had reached. A clip follows speed changes in place, so only
+  // speech restarts on one.
+  const speechSpeed = clip ? 0 : speed;
   useEffect(() => {
     const g = gateFor(phaseKey);
     if (!narrating || !playing || ended || g.voiceDone) return;
@@ -157,8 +172,10 @@ export function usePhaseClock(input: PhaseClockInput): () => number {
       decide(g);
       return;
     }
-    speak(sentences, g.sentence, NARRATOR_RATE * Math.max(0.1, speed), {
-      onSentence: (i) => {
+    if (clip === undefined) return;
+    const rate = Math.max(0.1, live.current.speed);
+    const events = {
+      onSentence: (i: number) => {
         g.sentence = i;
         if (gateRef.current === g) live.current.onSentence?.(i);
       },
@@ -170,12 +187,32 @@ export function usePhaseClock(input: PhaseClockInput): () => number {
       onRefused: () => {
         if (gateRef.current === g) live.current.onRefused();
       },
-    });
-    return () => {
-      const at = stopSpeech();
-      if (!g.voiceDone) g.sentence = at;
     };
-  }, [phaseKey, sentences, narrating, playing, ended, speed, gateFor, decide]);
+    const viaSpeech = () => speak(sentences, g.sentence, NARRATOR_RATE * Math.max(0.1, live.current.speed), events);
+    if (clip && !g.clipFailed) {
+      playClip(clip.url, g.clipAt, rate, (ms) => clipSentenceAt(clip, sentences, ms), {
+        ...events,
+        onFailed: () => {
+          g.clipFailed = true;
+          if (gateRef.current === g) viaSpeech();
+        },
+      });
+    } else {
+      viaSpeech();
+    }
+    return () => {
+      const at = stopClip();
+      const said = stopSpeech();
+      if (g.voiceDone) return;
+      if (g.clipFailed || !clip) g.sentence = said;
+      else g.clipAt = at;
+    };
+  }, [phaseKey, sentences, narrating, clip, playing, ended, speechSpeed, gateFor, decide]);
+
+  // A speed change reaches the playing clip without a restart.
+  useEffect(() => {
+    if (clip) setClipRate(Math.max(0.1, speed));
+  }, [clip, speed]);
 
   // A narrator switched off while the phase waits for the voice lets it move on.
   useEffect(() => {
@@ -187,6 +224,7 @@ export function usePhaseClock(input: PhaseClockInput): () => number {
     return () => {
       clearTimeout(gateRef.current.wait);
       stopSpeech();
+      stopClip();
     };
   }, []);
 

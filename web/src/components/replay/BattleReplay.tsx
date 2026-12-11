@@ -11,7 +11,9 @@ import { compileReplay } from './scene/compile';
 import { themeForEra } from '../../theme/era';
 import { playPhaseAdvance, setSoundEra } from '../../audio/sound';
 import { narratorPreferred, setNarratorPreferred, speechAllowed, speechSupported } from '../../audio/narration';
-import { narratedDwellMs, sentenceAt, splitSentences, voiceWaitMs } from '../../audio/pacing';
+import { NARRATION_TAIL_MS, narratedDwellMs, sentenceAt, splitSentences, voiceWaitMs } from '../../audio/pacing';
+import { loadPhaseClips, unlockClips } from '../../audio/clips';
+import type { PhaseClip } from '../../audio/clips';
 import { usePauseOnHidden } from '../../hooks/usePauseOnHidden';
 import {
   RecorderSession,
@@ -213,10 +215,12 @@ export default function BattleReplay({ battle, initialPhase = 0, onClose, onPhas
   // The browser speaks once the page has had a click or a key, so the first one ends a
   // refusal. It listens for click, not pointerdown, so the narrator button's own click
   // still sees the refusal and starts the replay instead of switching the narrator off.
+  // The refusal ends after the event has reached every listener: ended at once, it would
+  // re-register the replay's key handler mid-dispatch and the first Space would be lost.
   useEffect(() => {
     if (!narratorRefused) return;
     const lift = (e: Event) => {
-      if (e.isTrusted) setNarratorRefused(false);
+      if (e.isTrusted) setTimeout(() => setNarratorRefused(false), 0);
     };
     window.addEventListener('click', lift);
     window.addEventListener('keydown', lift);
@@ -225,6 +229,37 @@ export default function BattleReplay({ battle, initialPhase = 0, onClose, onPhas
       window.removeEventListener('keydown', lift);
     };
   }, [narratorRefused]);
+
+  // The narrator's pre-rendered clips. Each phase whose narration still matches the text its
+  // clip was rendered from plays the clip in place of the browser's speech. clips belongs to
+  // the replay it was checked against, so a replay swapped under it reads as still checking.
+  const [clips, setClips] = useState<{ replay: Replay; phases: (PhaseClip | null)[] } | null>(null);
+  useEffect(() => {
+    if (!replay || cinematicMode) return;
+    let live = true;
+    loadPhaseClips(battle.id, replay.phases.map((p) => p.narration)).then((phases) => {
+      if (live) setClips({ replay, phases });
+    });
+    return () => { live = false; };
+  }, [battle.id, replay, cinematicMode]);
+  const phaseClip: PhaseClip | null | undefined = cinematicMode
+    ? null
+    : clips && clips.replay === replay ? clips.phases[phaseIdx] ?? null : undefined;
+  // Browsers let an audio element sound only after a play call inside a tap, so the first
+  // tap or key on the page plays the clip through, muted, once.
+  const clipUrl = phaseClip?.url;
+  useEffect(() => {
+    if (!clipUrl) return;
+    const lift = (e: Event) => {
+      if (e.isTrusted) unlockClips(clipUrl);
+    };
+    window.addEventListener('pointerdown', lift);
+    window.addEventListener('keydown', lift);
+    return () => {
+      window.removeEventListener('pointerdown', lift);
+      window.removeEventListener('keydown', lift);
+    };
+  }, [clipUrl]);
 
   // The phase clock. visit counts jumps, so a jump to the phase already shown starts its
   // clock and voice fresh. Every phase with narration holds long enough to read it, since
@@ -250,7 +285,11 @@ export default function BattleReplay({ battle, initialPhase = 0, onClose, onPhas
     setPhaseIdx((i) => i + 1);
   }, [replay, phaseIdx]);
   const phaseKey = `${battle.id}:${phaseIdx}:${visit}`;
-  const dwellMs = narratedDwellMs(baseDwellMs, narrationText);
+  // A phase its clip speaks holds for the clip and the tail, since the clip's length is
+  // known and the estimate is not needed.
+  const dwellMs = narrating && phaseClip
+    ? Math.max(baseDwellMs, phaseClip.ms + NARRATION_TAIL_MS)
+    : narratedDwellMs(baseDwellMs, narrationText);
   // The stage plays every hand-built replay as a scene compiled from its phases. Each phase is
   // as long in scene time as the clock holds it, so the clock's share of the phase places the
   // scene. Generated replays keep the surface until they get scenes of their own. ?off=lift
@@ -268,6 +307,7 @@ export default function BattleReplay({ battle, initialPhase = 0, onClose, onPhas
     dwellMs,
     voiceWaitMs: voiceWaitMs(narrationText),
     narrating,
+    clip: phaseClip,
     playing: playing && replay !== null,
     ended,
     speed,

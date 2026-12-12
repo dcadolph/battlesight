@@ -189,6 +189,39 @@ func TestMarkTierScene(t *testing.T) {
 	}
 }
 
+// TestMarkTierSceneOnly checks that a battle with a scene and no phased replay still has a
+// replay, so the app offers the stage instead of the schematic.
+func TestMarkTierSceneOnly(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		In            Battle
+		WantReplay    bool
+		WantSchematic bool
+		WantTier      string
+	}{{ // Test 0: A scene and no phased replay.
+		In:         Battle{ID: "omaha-1944", Name: "Omaha Beach", Sides: []Side{{Name: "United States"}, {Name: "Germany"}}},
+		WantReplay: true, WantSchematic: false, WantTier: "reconstructed",
+	}, { // Test 1: Neither, with two named sides.
+		In:         Battle{ID: "z", Name: "Z", Sides: []Side{{Name: "Rome"}, {Name: "Carthage"}}},
+		WantReplay: false, WantSchematic: true, WantTier: "documented",
+	}}
+	scenes := NewScenes()
+	scenes.byID["omaha-1944"] = Scene{BattleID: "omaha-1944"}
+	h := &Handler{replays: NewReplays(), wars: NewWars(), scenes: scenes}
+	for testNum, test := range tests {
+		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
+			t.Parallel()
+			one := []Battle{test.In}
+			h.markTier(one)
+			got := []any{one[0].HasReplay, one[0].HasSchematic, one[0].Tier}
+			want := []any{test.WantReplay, test.WantSchematic, test.WantTier}
+			if diff := cmp.Diff(want, got); diff != "" {
+				t.Errorf("mismatch (-want +got):\n%s", diff)
+			}
+		})
+	}
+}
+
 // TestMarkTierSchematic checks that a battle is flagged schematic only when
 // GenerateReplay builds one, so no playable flag opens to a refusal.
 func TestMarkTierSchematic(t *testing.T) {

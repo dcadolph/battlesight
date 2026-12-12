@@ -369,7 +369,7 @@ func (h *Handler) featured(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, one[0])
 }
 
-// markTier sets HasReplay, HasSchematic, and Tier on each battle in the slice.
+// markTier sets HasReplay, HasScene, HasSchematic, and Tier on each battle in the slice.
 // HasSchematic is true when the battle has no hand-crafted replay and
 // GenerateReplay can build one; it lets the UI surface an auto-generated
 // tactical view. Tier captures
@@ -377,8 +377,9 @@ func (h *Handler) featured(w http.ResponseWriter, r *http.Request) {
 // non-curated with full data), indexed (sparse Wikidata).
 func (h *Handler) markTier(battles []Battle) {
 	for i := range battles {
-		battles[i].HasReplay = h.replays.Has(battles[i].ID)
 		battles[i].HasScene = h.scenes.Has(battles[i].ID)
+		// A curated scene is a hand-built replay too, so a battle with only a scene still opens one.
+		battles[i].HasReplay = h.replays.Has(battles[i].ID) || battles[i].HasScene
 		if !battles[i].HasReplay && CanGenerateReplay(battles[i]) {
 			battles[i].HasSchematic = true
 		}

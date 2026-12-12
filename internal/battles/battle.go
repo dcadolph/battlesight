@@ -88,7 +88,7 @@ type Battle struct {
 	Verified bool `json:"verified"`
 	// Source identifies where this record came from: curated, wikidata, cdb90.
 	Source string `json:"source,omitempty"`
-	// HasReplay is true when a hand-crafted phased replay exists for this battle.
+	// HasReplay is true when a hand-crafted phased replay or a curated scene exists for this battle.
 	HasReplay bool `json:"hasReplay"`
 	// HasSchematic is true when an auto-generated replay can be produced from
 	// the battle's metadata (two named sides). Always false when HasReplay is true.

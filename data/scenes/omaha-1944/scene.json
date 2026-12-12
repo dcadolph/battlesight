@@ -1,0 +1,4684 @@
+{
+ "battleId": "omaha-1944",
+ "version": 1,
+ "frame": [
+  49.37,
+  -0.872
+ ],
+ "ground": {
+  "low": 0,
+  "high": 80,
+  "exaggeration": 1.8,
+  "period": "period-1944.json",
+  "heights": "heights",
+  "credit": "Ground: Omaha Beachhead (War Department, 1945), Map V, fitted and redrawn; shore from OpenStreetMap contributors; heights from IGN RGE ALTI (Licence Ouverte 2.0), the sea floor from Mapzen terrain tiles. Landings by beach sector from the same history. Motion between them is ours."
+ },
+ "sides": {
+  "us": {
+   "name": "United States",
+   "color": "#6aa8ff"
+  },
+  "de": {
+   "name": "Germany",
+   "color": "#b8352b"
+  }
+ },
+ "chapters": [
+  {
+   "id": "first-wave",
+   "day": "June 6",
+   "title": "The first wave",
+   "kicker": "Omaha Beach · 6 June 1944 · 0630 to 0700",
+   "endMs": 90479,
+   "sentences": [
+    {
+     "at": 2400,
+     "text": "It is half past six on the morning of June sixth. Landing craft carry the first assault wave toward Omaha, a crescent of sand below bluffs a hundred feet high and more.",
+     "clip": "first-wave-n0.m4a"
+    },
+    {
+     "at": 12913,
+     "text": "The tide, an hour past low, is rising. Three bands of obstacles stand on the bare flat, the outer two mined, and two hundred yards or more of open sand lie before the shingle.",
+     "clip": "first-wave-n1.m4a"
+    },
+    {
+     "at": 23981,
+     "text": "At the western end, in front of the Vierville draw, one tank company gets eight of its sixteen tanks ashore, and they open fire from the water's edge.",
+     "clip": "first-wave-n2.m4a"
+    },
+    {
+     "at": 32937,
+     "text": "At six thirty-six, Company A of the 116th Infantry grounds on its target, Dog Green, in front of the strongpoints that guard the draw.",
+     "clip": "first-wave-n3.m4a"
+    },
+    {
+     "at": 42320,
+     "text": "Company G, due on Dog White, comes in east of its sector. A strong current runs east along the shore, and most boats land east of their sectors.",
+     "clip": "first-wave-n4.m4a"
+    },
+    {
+     "at": 52023,
+     "text": "Company F of the 116th lands beside Company G, almost on target at les Moulins. Smoke from grass fires hides the bluff west of the draw, and only the sections landing under it cross the sand with few losses.",
+     "clip": "first-wave-n5.m4a"
+    },
+    {
+     "at": 65864,
+     "text": "Farther east, Company F of the 16th lands scattered across Fox Green. Mortars and machine guns hit about a third of the two sections in front of the E-3 draw before they reach the shingle.",
+     "clip": "first-wave-n6.m4a"
+    },
+    {
+     "at": 77679,
+     "text": "Fifteen minutes after landing, Company A is out of action, and estimates of its losses run as high as two thirds. The western end of the assault has all but come apart.",
+     "clip": "first-wave-n7.m4a"
+    }
+   ],
+   "pieces": [
+    {
+     "id": "o-element-c-0",
+     "name": "",
+     "side": "de",
+     "kind": "obstacles",
+     "sized": "class",
+     "art": "belgian-gate",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3823681,
+       "lon": -0.9034598,
+       "face": 54.2,
+       "len": 616,
+       "depth": 8,
+       "row": "o-element-c",
+       "ruling": "A belt is drawn as the kit's pictures of the obstacles the row names, each scattered one every 34 m in three loose lanes, a reading density; the rows give no count. The first band draws Element C, whose lashed Teller mines the picture does not show apart; the second draws both its mine-tipped logs and its mined log ramps, so it is twice as dense; the third draws hedgehogs. The kit's steel stake with a mine is not drawn, as no row places steel stakes. The belts draw dark and quiet in the side's own color with no outline, the owner's ruling of 2026-12-11, so they are exempt from the 3:1 kit contrast check; their worst measured casing is 1.77:1. A band is laid at the row's distance seaward of today's mapped high-water line, in pieces about 700 m long that follow the shore, from 600 m west of Dog Green to the east end of Fox Green. The rows say the bands were not continuous and give no gaps' places for 0630, so the pieces join."
+      }
+     ],
+     "alpha": [
+      [
+       12913,
+       0.4
+      ],
+      [
+       13713,
+       1
+      ],
+      [
+       23981,
+       1
+      ],
+      [
+       25481,
+       0.4
+      ]
+     ]
+    },
+    {
+     "id": "o-element-c-1",
+     "name": "",
+     "side": "de",
+     "kind": "obstacles",
+     "sized": "class",
+     "art": "belgian-gate",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3792265,
+       "lon": -0.8961765,
+       "face": 58.8,
+       "len": 651,
+       "depth": 8,
+       "row": "o-element-c",
+       "ruling": "A belt is drawn as the kit's pictures of the obstacles the row names, each scattered one every 34 m in three loose lanes, a reading density; the rows give no count. The first band draws Element C, whose lashed Teller mines the picture does not show apart; the second draws both its mine-tipped logs and its mined log ramps, so it is twice as dense; the third draws hedgehogs. The kit's steel stake with a mine is not drawn, as no row places steel stakes. The belts draw dark and quiet in the side's own color with no outline, the owner's ruling of 2026-12-11, so they are exempt from the 3:1 kit contrast check; their worst measured casing is 1.77:1. A band is laid at the row's distance seaward of today's mapped high-water line, in pieces about 700 m long that follow the shore, from 600 m west of Dog Green to the east end of Fox Green. The rows say the bands were not continuous and give no gaps' places for 0630, so the pieces join."
+      }
+     ],
+     "alpha": [
+      [
+       12913,
+       0.4
+      ],
+      [
+       13713,
+       1
+      ],
+      [
+       23981,
+       1
+      ],
+      [
+       25481,
+       0.4
+      ]
+     ]
+    },
+    {
+     "id": "o-element-c-2",
+     "name": "Element C",
+     "side": "de",
+     "kind": "obstacles",
+     "sized": "class",
+     "art": "belgian-gate",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3762728,
+       "lon": -0.8882271,
+       "face": 61.9,
+       "len": 676,
+       "depth": 8,
+       "row": "o-element-c",
+       "ruling": "A belt is drawn as the kit's pictures of the obstacles the row names, each scattered one every 34 m in three loose lanes, a reading density; the rows give no count. The first band draws Element C, whose lashed Teller mines the picture does not show apart; the second draws both its mine-tipped logs and its mined log ramps, so it is twice as dense; the third draws hedgehogs. The kit's steel stake with a mine is not drawn, as no row places steel stakes. The belts draw dark and quiet in the side's own color with no outline, the owner's ruling of 2026-12-11, so they are exempt from the 3:1 kit contrast check; their worst measured casing is 1.77:1. A band is laid at the row's distance seaward of today's mapped high-water line, in pieces about 700 m long that follow the shore, from 600 m west of Dog Green to the east end of Fox Green. The rows say the bands were not continuous and give no gaps' places for 0630, so the pieces join."
+      }
+     ],
+     "named": [
+      [
+       12913,
+       23981,
+       600,
+       800
+      ]
+     ],
+     "alpha": [
+      [
+       12913,
+       0.4
+      ],
+      [
+       13713,
+       1
+      ],
+      [
+       23981,
+       1
+      ],
+      [
+       25481,
+       0.4
+      ]
+     ]
+    },
+    {
+     "id": "o-element-c-3",
+     "name": "",
+     "side": "de",
+     "kind": "obstacles",
+     "sized": "class",
+     "art": "belgian-gate",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3734516,
+       "lon": -0.8800596,
+       "face": 62.3,
+       "len": 664,
+       "depth": 8,
+       "row": "o-element-c",
+       "ruling": "A belt is drawn as the kit's pictures of the obstacles the row names, each scattered one every 34 m in three loose lanes, a reading density; the rows give no count. The first band draws Element C, whose lashed Teller mines the picture does not show apart; the second draws both its mine-tipped logs and its mined log ramps, so it is twice as dense; the third draws hedgehogs. The kit's steel stake with a mine is not drawn, as no row places steel stakes. The belts draw dark and quiet in the side's own color with no outline, the owner's ruling of 2026-12-11, so they are exempt from the 3:1 kit contrast check; their worst measured casing is 1.77:1. A band is laid at the row's distance seaward of today's mapped high-water line, in pieces about 700 m long that follow the shore, from 600 m west of Dog Green to the east end of Fox Green. The rows say the bands were not continuous and give no gaps' places for 0630, so the pieces join."
+      }
+     ],
+     "alpha": [
+      [
+       12913,
+       0.4
+      ],
+      [
+       13713,
+       1
+      ],
+      [
+       23981,
+       1
+      ],
+      [
+       25481,
+       0.4
+      ]
+     ]
+    },
+    {
+     "id": "o-element-c-4",
+     "name": "",
+     "side": "de",
+     "kind": "obstacles",
+     "sized": "class",
+     "art": "belgian-gate",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.370786,
+       "lon": -0.8719613,
+       "face": 64.1,
+       "len": 651,
+       "depth": 8,
+       "row": "o-element-c",
+       "ruling": "A belt is drawn as the kit's pictures of the obstacles the row names, each scattered one every 34 m in three loose lanes, a reading density; the rows give no count. The first band draws Element C, whose lashed Teller mines the picture does not show apart; the second draws both its mine-tipped logs and its mined log ramps, so it is twice as dense; the third draws hedgehogs. The kit's steel stake with a mine is not drawn, as no row places steel stakes. The belts draw dark and quiet in the side's own color with no outline, the owner's ruling of 2026-12-11, so they are exempt from the 3:1 kit contrast check; their worst measured casing is 1.77:1. A band is laid at the row's distance seaward of today's mapped high-water line, in pieces about 700 m long that follow the shore, from 600 m west of Dog Green to the east end of Fox Green. The rows say the bands were not continuous and give no gaps' places for 0630, so the pieces join."
+      }
+     ],
+     "alpha": [
+      [
+       12913,
+       0.4
+      ],
+      [
+       13713,
+       1
+      ],
+      [
+       23981,
+       1
+      ],
+      [
+       25481,
+       0.4
+      ]
+     ]
+    },
+    {
+     "id": "o-element-c-5",
+     "name": "",
+     "side": "de",
+     "kind": "obstacles",
+     "sized": "class",
+     "art": "belgian-gate",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3683054,
+       "lon": -0.8635509,
+       "face": 67.1,
+       "len": 687,
+       "depth": 8,
+       "row": "o-element-c",
+       "ruling": "A belt is drawn as the kit's pictures of the obstacles the row names, each scattered one every 34 m in three loose lanes, a reading density; the rows give no count. The first band draws Element C, whose lashed Teller mines the picture does not show apart; the second draws both its mine-tipped logs and its mined log ramps, so it is twice as dense; the third draws hedgehogs. The kit's steel stake with a mine is not drawn, as no row places steel stakes. The belts draw dark and quiet in the side's own color with no outline, the owner's ruling of 2026-12-11, so they are exempt from the 3:1 kit contrast check; their worst measured casing is 1.77:1. A band is laid at the row's distance seaward of today's mapped high-water line, in pieces about 700 m long that follow the shore, from 600 m west of Dog Green to the east end of Fox Green. The rows say the bands were not continuous and give no gaps' places for 0630, so the pieces join."
+      }
+     ],
+     "alpha": [
+      [
+       12913,
+       0.4
+      ],
+      [
+       13713,
+       1
+      ],
+      [
+       23981,
+       1
+      ],
+      [
+       25481,
+       0.4
+      ]
+     ]
+    },
+    {
+     "id": "o-element-c-6",
+     "name": "",
+     "side": "de",
+     "kind": "obstacles",
+     "sized": "class",
+     "art": "belgian-gate",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3659653,
+       "lon": -0.8548834,
+       "face": 67.9,
+       "len": 673,
+       "depth": 8,
+       "row": "o-element-c",
+       "ruling": "A belt is drawn as the kit's pictures of the obstacles the row names, each scattered one every 34 m in three loose lanes, a reading density; the rows give no count. The first band draws Element C, whose lashed Teller mines the picture does not show apart; the second draws both its mine-tipped logs and its mined log ramps, so it is twice as dense; the third draws hedgehogs. The kit's steel stake with a mine is not drawn, as no row places steel stakes. The belts draw dark and quiet in the side's own color with no outline, the owner's ruling of 2026-12-11, so they are exempt from the 3:1 kit contrast check; their worst measured casing is 1.77:1. A band is laid at the row's distance seaward of today's mapped high-water line, in pieces about 700 m long that follow the shore, from 600 m west of Dog Green to the east end of Fox Green. The rows say the bands were not continuous and give no gaps' places for 0630, so the pieces join."
+      }
+     ],
+     "alpha": [
+      [
+       12913,
+       0.4
+      ],
+      [
+       13713,
+       1
+      ],
+      [
+       23981,
+       1
+      ],
+      [
+       25481,
+       0.4
+      ]
+     ]
+    },
+    {
+     "id": "o-element-c-7",
+     "name": "",
+     "side": "de",
+     "kind": "obstacles",
+     "sized": "class",
+     "art": "belgian-gate",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3637456,
+       "lon": -0.8463312,
+       "face": 68.7,
+       "len": 662,
+       "depth": 8,
+       "row": "o-element-c",
+       "ruling": "A belt is drawn as the kit's pictures of the obstacles the row names, each scattered one every 34 m in three loose lanes, a reading density; the rows give no count. The first band draws Element C, whose lashed Teller mines the picture does not show apart; the second draws both its mine-tipped logs and its mined log ramps, so it is twice as dense; the third draws hedgehogs. The kit's steel stake with a mine is not drawn, as no row places steel stakes. The belts draw dark and quiet in the side's own color with no outline, the owner's ruling of 2026-12-11, so they are exempt from the 3:1 kit contrast check; their worst measured casing is 1.77:1. A band is laid at the row's distance seaward of today's mapped high-water line, in pieces about 700 m long that follow the shore, from 600 m west of Dog Green to the east end of Fox Green. The rows say the bands were not continuous and give no gaps' places for 0630, so the pieces join."
+      }
+     ],
+     "alpha": [
+      [
+       12913,
+       0.4
+      ],
+      [
+       13713,
+       1
+      ],
+      [
+       23981,
+       1
+      ],
+      [
+       25481,
+       0.4
+      ]
+     ]
+    },
+    {
+     "id": "o-element-c-8",
+     "name": "",
+     "side": "de",
+     "kind": "obstacles",
+     "sized": "class",
+     "art": "belgian-gate",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3617887,
+       "lon": -0.8377752,
+       "face": 72.7,
+       "len": 654,
+       "depth": 8,
+       "row": "o-element-c",
+       "ruling": "A belt is drawn as the kit's pictures of the obstacles the row names, each scattered one every 34 m in three loose lanes, a reading density; the rows give no count. The first band draws Element C, whose lashed Teller mines the picture does not show apart; the second draws both its mine-tipped logs and its mined log ramps, so it is twice as dense; the third draws hedgehogs. The kit's steel stake with a mine is not drawn, as no row places steel stakes. The belts draw dark and quiet in the side's own color with no outline, the owner's ruling of 2026-12-11, so they are exempt from the 3:1 kit contrast check; their worst measured casing is 1.77:1. A band is laid at the row's distance seaward of today's mapped high-water line, in pieces about 700 m long that follow the shore, from 600 m west of Dog Green to the east end of Fox Green. The rows say the bands were not continuous and give no gaps' places for 0630, so the pieces join."
+      }
+     ],
+     "alpha": [
+      [
+       12913,
+       0.4
+      ],
+      [
+       13713,
+       1
+      ],
+      [
+       23981,
+       1
+      ],
+      [
+       25481,
+       0.4
+      ]
+     ]
+    },
+    {
+     "id": "o-logs-0",
+     "name": "",
+     "side": "de",
+     "kind": "obstacles",
+     "sized": "class",
+     "art": "mine-stake",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3822175,
+       "lon": -0.9036345,
+       "face": 54.2,
+       "len": 617,
+       "depth": 8,
+       "row": "o-logs",
+       "ruling": "A belt is drawn as the kit's pictures of the obstacles the row names, each scattered one every 34 m in three loose lanes, a reading density; the rows give no count. The first band draws Element C, whose lashed Teller mines the picture does not show apart; the second draws both its mine-tipped logs and its mined log ramps, so it is twice as dense; the third draws hedgehogs. The kit's steel stake with a mine is not drawn, as no row places steel stakes. The belts draw dark and quiet in the side's own color with no outline, the owner's ruling of 2026-12-11, so they are exempt from the 3:1 kit contrast check; their worst measured casing is 1.77:1. A band is laid at the row's distance seaward of today's mapped high-water line, in pieces about 700 m long that follow the shore, from 600 m west of Dog Green to the east end of Fox Green. The rows say the bands were not continuous and give no gaps' places for 0630, so the pieces join."
+      }
+     ],
+     "alpha": [
+      [
+       12913,
+       0.4
+      ],
+      [
+       13713,
+       1
+      ],
+      [
+       23981,
+       1
+      ],
+      [
+       25481,
+       0.4
+      ]
+     ]
+    },
+    {
+     "id": "o-logs-1",
+     "name": "",
+     "side": "de",
+     "kind": "obstacles",
+     "sized": "class",
+     "art": "mine-stake",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.379067,
+       "lon": -0.8963309,
+       "face": 58.7,
+       "len": 653,
+       "depth": 8,
+       "row": "o-logs",
+       "ruling": "A belt is drawn as the kit's pictures of the obstacles the row names, each scattered one every 34 m in three loose lanes, a reading density; the rows give no count. The first band draws Element C, whose lashed Teller mines the picture does not show apart; the second draws both its mine-tipped logs and its mined log ramps, so it is twice as dense; the third draws hedgehogs. The kit's steel stake with a mine is not drawn, as no row places steel stakes. The belts draw dark and quiet in the side's own color with no outline, the owner's ruling of 2026-12-11, so they are exempt from the 3:1 kit contrast check; their worst measured casing is 1.77:1. A band is laid at the row's distance seaward of today's mapped high-water line, in pieces about 700 m long that follow the shore, from 600 m west of Dog Green to the east end of Fox Green. The rows say the bands were not continuous and give no gaps' places for 0630, so the pieces join."
+      }
+     ],
+     "alpha": [
+      [
+       12913,
+       0.4
+      ],
+      [
+       13713,
+       1
+      ],
+      [
+       23981,
+       1
+      ],
+      [
+       25481,
+       0.4
+      ]
+     ]
+    },
+    {
+     "id": "o-logs-2",
+     "name": "Mined logs and ramps",
+     "side": "de",
+     "kind": "obstacles",
+     "sized": "class",
+     "art": "mine-stake",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3761072,
+       "lon": -0.8883666,
+       "face": 61.9,
+       "len": 676,
+       "depth": 8,
+       "row": "o-logs",
+       "ruling": "A belt is drawn as the kit's pictures of the obstacles the row names, each scattered one every 34 m in three loose lanes, a reading density; the rows give no count. The first band draws Element C, whose lashed Teller mines the picture does not show apart; the second draws both its mine-tipped logs and its mined log ramps, so it is twice as dense; the third draws hedgehogs. The kit's steel stake with a mine is not drawn, as no row places steel stakes. The belts draw dark and quiet in the side's own color with no outline, the owner's ruling of 2026-12-11, so they are exempt from the 3:1 kit contrast check; their worst measured casing is 1.77:1. A band is laid at the row's distance seaward of today's mapped high-water line, in pieces about 700 m long that follow the shore, from 600 m west of Dog Green to the east end of Fox Green. The rows say the bands were not continuous and give no gaps' places for 0630, so the pieces join."
+      }
+     ],
+     "named": [
+      [
+       12913,
+       23981,
+       600,
+       800
+      ]
+     ],
+     "alpha": [
+      [
+       12913,
+       0.4
+      ],
+      [
+       13713,
+       1
+      ],
+      [
+       23981,
+       1
+      ],
+      [
+       25481,
+       0.4
+      ]
+     ]
+    },
+    {
+     "id": "o-logs-3",
+     "name": "",
+     "side": "de",
+     "kind": "obstacles",
+     "sized": "class",
+     "art": "mine-stake",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3732848,
+       "lon": -0.8801955,
+       "face": 62.3,
+       "len": 664,
+       "depth": 8,
+       "row": "o-logs",
+       "ruling": "A belt is drawn as the kit's pictures of the obstacles the row names, each scattered one every 34 m in three loose lanes, a reading density; the rows give no count. The first band draws Element C, whose lashed Teller mines the picture does not show apart; the second draws both its mine-tipped logs and its mined log ramps, so it is twice as dense; the third draws hedgehogs. The kit's steel stake with a mine is not drawn, as no row places steel stakes. The belts draw dark and quiet in the side's own color with no outline, the owner's ruling of 2026-12-11, so they are exempt from the 3:1 kit contrast check; their worst measured casing is 1.77:1. A band is laid at the row's distance seaward of today's mapped high-water line, in pieces about 700 m long that follow the shore, from 600 m west of Dog Green to the east end of Fox Green. The rows say the bands were not continuous and give no gaps' places for 0630, so the pieces join."
+      }
+     ],
+     "alpha": [
+      [
+       12913,
+       0.4
+      ],
+      [
+       13713,
+       1
+      ],
+      [
+       23981,
+       1
+      ],
+      [
+       25481,
+       0.4
+      ]
+     ]
+    },
+    {
+     "id": "o-logs-4",
+     "name": "",
+     "side": "de",
+     "kind": "obstacles",
+     "sized": "class",
+     "art": "mine-stake",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3706143,
+       "lon": -0.8720814,
+       "face": 64.1,
+       "len": 653,
+       "depth": 8,
+       "row": "o-logs",
+       "ruling": "A belt is drawn as the kit's pictures of the obstacles the row names, each scattered one every 34 m in three loose lanes, a reading density; the rows give no count. The first band draws Element C, whose lashed Teller mines the picture does not show apart; the second draws both its mine-tipped logs and its mined log ramps, so it is twice as dense; the third draws hedgehogs. The kit's steel stake with a mine is not drawn, as no row places steel stakes. The belts draw dark and quiet in the side's own color with no outline, the owner's ruling of 2026-12-11, so they are exempt from the 3:1 kit contrast check; their worst measured casing is 1.77:1. A band is laid at the row's distance seaward of today's mapped high-water line, in pieces about 700 m long that follow the shore, from 600 m west of Dog Green to the east end of Fox Green. The rows say the bands were not continuous and give no gaps' places for 0630, so the pieces join."
+      }
+     ],
+     "alpha": [
+      [
+       12913,
+       0.4
+      ],
+      [
+       13713,
+       1
+      ],
+      [
+       23981,
+       1
+      ],
+      [
+       25481,
+       0.4
+      ]
+     ]
+    },
+    {
+     "id": "o-logs-5",
+     "name": "",
+     "side": "de",
+     "kind": "obstacles",
+     "sized": "class",
+     "art": "mine-stake",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3681313,
+       "lon": -0.8636635,
+       "face": 67.1,
+       "len": 686,
+       "depth": 8,
+       "row": "o-logs",
+       "ruling": "A belt is drawn as the kit's pictures of the obstacles the row names, each scattered one every 34 m in three loose lanes, a reading density; the rows give no count. The first band draws Element C, whose lashed Teller mines the picture does not show apart; the second draws both its mine-tipped logs and its mined log ramps, so it is twice as dense; the third draws hedgehogs. The kit's steel stake with a mine is not drawn, as no row places steel stakes. The belts draw dark and quiet in the side's own color with no outline, the owner's ruling of 2026-12-11, so they are exempt from the 3:1 kit contrast check; their worst measured casing is 1.77:1. A band is laid at the row's distance seaward of today's mapped high-water line, in pieces about 700 m long that follow the shore, from 600 m west of Dog Green to the east end of Fox Green. The rows say the bands were not continuous and give no gaps' places for 0630, so the pieces join."
+      }
+     ],
+     "alpha": [
+      [
+       12913,
+       0.4
+      ],
+      [
+       13713,
+       1
+      ],
+      [
+       23981,
+       1
+      ],
+      [
+       25481,
+       0.4
+      ]
+     ]
+    },
+    {
+     "id": "o-logs-6",
+     "name": "",
+     "side": "de",
+     "kind": "obstacles",
+     "sized": "class",
+     "art": "mine-stake",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3657918,
+       "lon": -0.8549982,
+       "face": 67.9,
+       "len": 673,
+       "depth": 8,
+       "row": "o-logs",
+       "ruling": "A belt is drawn as the kit's pictures of the obstacles the row names, each scattered one every 34 m in three loose lanes, a reading density; the rows give no count. The first band draws Element C, whose lashed Teller mines the picture does not show apart; the second draws both its mine-tipped logs and its mined log ramps, so it is twice as dense; the third draws hedgehogs. The kit's steel stake with a mine is not drawn, as no row places steel stakes. The belts draw dark and quiet in the side's own color with no outline, the owner's ruling of 2026-12-11, so they are exempt from the 3:1 kit contrast check; their worst measured casing is 1.77:1. A band is laid at the row's distance seaward of today's mapped high-water line, in pieces about 700 m long that follow the shore, from 600 m west of Dog Green to the east end of Fox Green. The rows say the bands were not continuous and give no gaps' places for 0630, so the pieces join."
+      }
+     ],
+     "alpha": [
+      [
+       12913,
+       0.4
+      ],
+      [
+       13713,
+       1
+      ],
+      [
+       23981,
+       1
+      ],
+      [
+       25481,
+       0.4
+      ]
+     ]
+    },
+    {
+     "id": "o-logs-7",
+     "name": "",
+     "side": "de",
+     "kind": "obstacles",
+     "sized": "class",
+     "art": "mine-stake",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.363569,
+       "lon": -0.8464337,
+       "face": 68.7,
+       "len": 663,
+       "depth": 8,
+       "row": "o-logs",
+       "ruling": "A belt is drawn as the kit's pictures of the obstacles the row names, each scattered one every 34 m in three loose lanes, a reading density; the rows give no count. The first band draws Element C, whose lashed Teller mines the picture does not show apart; the second draws both its mine-tipped logs and its mined log ramps, so it is twice as dense; the third draws hedgehogs. The kit's steel stake with a mine is not drawn, as no row places steel stakes. The belts draw dark and quiet in the side's own color with no outline, the owner's ruling of 2026-12-11, so they are exempt from the 3:1 kit contrast check; their worst measured casing is 1.77:1. A band is laid at the row's distance seaward of today's mapped high-water line, in pieces about 700 m long that follow the shore, from 600 m west of Dog Green to the east end of Fox Green. The rows say the bands were not continuous and give no gaps' places for 0630, so the pieces join."
+      }
+     ],
+     "alpha": [
+      [
+       12913,
+       0.4
+      ],
+      [
+       13713,
+       1
+      ],
+      [
+       23981,
+       1
+      ],
+      [
+       25481,
+       0.4
+      ]
+     ]
+    },
+    {
+     "id": "o-logs-8",
+     "name": "",
+     "side": "de",
+     "kind": "obstacles",
+     "sized": "class",
+     "art": "mine-stake",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3616077,
+       "lon": -0.8378576,
+       "face": 72.7,
+       "len": 655,
+       "depth": 8,
+       "row": "o-logs",
+       "ruling": "A belt is drawn as the kit's pictures of the obstacles the row names, each scattered one every 34 m in three loose lanes, a reading density; the rows give no count. The first band draws Element C, whose lashed Teller mines the picture does not show apart; the second draws both its mine-tipped logs and its mined log ramps, so it is twice as dense; the third draws hedgehogs. The kit's steel stake with a mine is not drawn, as no row places steel stakes. The belts draw dark and quiet in the side's own color with no outline, the owner's ruling of 2026-12-11, so they are exempt from the 3:1 kit contrast check; their worst measured casing is 1.77:1. A band is laid at the row's distance seaward of today's mapped high-water line, in pieces about 700 m long that follow the shore, from 600 m west of Dog Green to the east end of Fox Green. The rows say the bands were not continuous and give no gaps' places for 0630, so the pieces join."
+      }
+     ],
+     "alpha": [
+      [
+       12913,
+       0.4
+      ],
+      [
+       13713,
+       1
+      ],
+      [
+       23981,
+       1
+      ],
+      [
+       25481,
+       0.4
+      ]
+     ]
+    },
+    {
+     "id": "o-ramps-0",
+     "name": "",
+     "side": "de",
+     "kind": "obstacles",
+     "sized": "class",
+     "art": "mine-ramp",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3822175,
+       "lon": -0.9036345,
+       "face": 54.2,
+       "len": 617,
+       "depth": 8,
+       "row": "o-logs",
+       "ruling": "A belt is drawn as the kit's pictures of the obstacles the row names, each scattered one every 34 m in three loose lanes, a reading density; the rows give no count. The first band draws Element C, whose lashed Teller mines the picture does not show apart; the second draws both its mine-tipped logs and its mined log ramps, so it is twice as dense; the third draws hedgehogs. The kit's steel stake with a mine is not drawn, as no row places steel stakes. The belts draw dark and quiet in the side's own color with no outline, the owner's ruling of 2026-12-11, so they are exempt from the 3:1 kit contrast check; their worst measured casing is 1.77:1. A band is laid at the row's distance seaward of today's mapped high-water line, in pieces about 700 m long that follow the shore, from 600 m west of Dog Green to the east end of Fox Green. The rows say the bands were not continuous and give no gaps' places for 0630, so the pieces join."
+      }
+     ],
+     "alpha": [
+      [
+       12913,
+       0.4
+      ],
+      [
+       13713,
+       1
+      ],
+      [
+       23981,
+       1
+      ],
+      [
+       25481,
+       0.4
+      ]
+     ]
+    },
+    {
+     "id": "o-ramps-1",
+     "name": "",
+     "side": "de",
+     "kind": "obstacles",
+     "sized": "class",
+     "art": "mine-ramp",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.379067,
+       "lon": -0.8963309,
+       "face": 58.7,
+       "len": 653,
+       "depth": 8,
+       "row": "o-logs",
+       "ruling": "A belt is drawn as the kit's pictures of the obstacles the row names, each scattered one every 34 m in three loose lanes, a reading density; the rows give no count. The first band draws Element C, whose lashed Teller mines the picture does not show apart; the second draws both its mine-tipped logs and its mined log ramps, so it is twice as dense; the third draws hedgehogs. The kit's steel stake with a mine is not drawn, as no row places steel stakes. The belts draw dark and quiet in the side's own color with no outline, the owner's ruling of 2026-12-11, so they are exempt from the 3:1 kit contrast check; their worst measured casing is 1.77:1. A band is laid at the row's distance seaward of today's mapped high-water line, in pieces about 700 m long that follow the shore, from 600 m west of Dog Green to the east end of Fox Green. The rows say the bands were not continuous and give no gaps' places for 0630, so the pieces join."
+      }
+     ],
+     "alpha": [
+      [
+       12913,
+       0.4
+      ],
+      [
+       13713,
+       1
+      ],
+      [
+       23981,
+       1
+      ],
+      [
+       25481,
+       0.4
+      ]
+     ]
+    },
+    {
+     "id": "o-ramps-2",
+     "name": "",
+     "side": "de",
+     "kind": "obstacles",
+     "sized": "class",
+     "art": "mine-ramp",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3761072,
+       "lon": -0.8883666,
+       "face": 61.9,
+       "len": 676,
+       "depth": 8,
+       "row": "o-logs",
+       "ruling": "A belt is drawn as the kit's pictures of the obstacles the row names, each scattered one every 34 m in three loose lanes, a reading density; the rows give no count. The first band draws Element C, whose lashed Teller mines the picture does not show apart; the second draws both its mine-tipped logs and its mined log ramps, so it is twice as dense; the third draws hedgehogs. The kit's steel stake with a mine is not drawn, as no row places steel stakes. The belts draw dark and quiet in the side's own color with no outline, the owner's ruling of 2026-12-11, so they are exempt from the 3:1 kit contrast check; their worst measured casing is 1.77:1. A band is laid at the row's distance seaward of today's mapped high-water line, in pieces about 700 m long that follow the shore, from 600 m west of Dog Green to the east end of Fox Green. The rows say the bands were not continuous and give no gaps' places for 0630, so the pieces join."
+      }
+     ],
+     "alpha": [
+      [
+       12913,
+       0.4
+      ],
+      [
+       13713,
+       1
+      ],
+      [
+       23981,
+       1
+      ],
+      [
+       25481,
+       0.4
+      ]
+     ]
+    },
+    {
+     "id": "o-ramps-3",
+     "name": "",
+     "side": "de",
+     "kind": "obstacles",
+     "sized": "class",
+     "art": "mine-ramp",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3732848,
+       "lon": -0.8801955,
+       "face": 62.3,
+       "len": 664,
+       "depth": 8,
+       "row": "o-logs",
+       "ruling": "A belt is drawn as the kit's pictures of the obstacles the row names, each scattered one every 34 m in three loose lanes, a reading density; the rows give no count. The first band draws Element C, whose lashed Teller mines the picture does not show apart; the second draws both its mine-tipped logs and its mined log ramps, so it is twice as dense; the third draws hedgehogs. The kit's steel stake with a mine is not drawn, as no row places steel stakes. The belts draw dark and quiet in the side's own color with no outline, the owner's ruling of 2026-12-11, so they are exempt from the 3:1 kit contrast check; their worst measured casing is 1.77:1. A band is laid at the row's distance seaward of today's mapped high-water line, in pieces about 700 m long that follow the shore, from 600 m west of Dog Green to the east end of Fox Green. The rows say the bands were not continuous and give no gaps' places for 0630, so the pieces join."
+      }
+     ],
+     "alpha": [
+      [
+       12913,
+       0.4
+      ],
+      [
+       13713,
+       1
+      ],
+      [
+       23981,
+       1
+      ],
+      [
+       25481,
+       0.4
+      ]
+     ]
+    },
+    {
+     "id": "o-ramps-4",
+     "name": "",
+     "side": "de",
+     "kind": "obstacles",
+     "sized": "class",
+     "art": "mine-ramp",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3706143,
+       "lon": -0.8720814,
+       "face": 64.1,
+       "len": 653,
+       "depth": 8,
+       "row": "o-logs",
+       "ruling": "A belt is drawn as the kit's pictures of the obstacles the row names, each scattered one every 34 m in three loose lanes, a reading density; the rows give no count. The first band draws Element C, whose lashed Teller mines the picture does not show apart; the second draws both its mine-tipped logs and its mined log ramps, so it is twice as dense; the third draws hedgehogs. The kit's steel stake with a mine is not drawn, as no row places steel stakes. The belts draw dark and quiet in the side's own color with no outline, the owner's ruling of 2026-12-11, so they are exempt from the 3:1 kit contrast check; their worst measured casing is 1.77:1. A band is laid at the row's distance seaward of today's mapped high-water line, in pieces about 700 m long that follow the shore, from 600 m west of Dog Green to the east end of Fox Green. The rows say the bands were not continuous and give no gaps' places for 0630, so the pieces join."
+      }
+     ],
+     "alpha": [
+      [
+       12913,
+       0.4
+      ],
+      [
+       13713,
+       1
+      ],
+      [
+       23981,
+       1
+      ],
+      [
+       25481,
+       0.4
+      ]
+     ]
+    },
+    {
+     "id": "o-ramps-5",
+     "name": "",
+     "side": "de",
+     "kind": "obstacles",
+     "sized": "class",
+     "art": "mine-ramp",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3681313,
+       "lon": -0.8636635,
+       "face": 67.1,
+       "len": 686,
+       "depth": 8,
+       "row": "o-logs",
+       "ruling": "A belt is drawn as the kit's pictures of the obstacles the row names, each scattered one every 34 m in three loose lanes, a reading density; the rows give no count. The first band draws Element C, whose lashed Teller mines the picture does not show apart; the second draws both its mine-tipped logs and its mined log ramps, so it is twice as dense; the third draws hedgehogs. The kit's steel stake with a mine is not drawn, as no row places steel stakes. The belts draw dark and quiet in the side's own color with no outline, the owner's ruling of 2026-12-11, so they are exempt from the 3:1 kit contrast check; their worst measured casing is 1.77:1. A band is laid at the row's distance seaward of today's mapped high-water line, in pieces about 700 m long that follow the shore, from 600 m west of Dog Green to the east end of Fox Green. The rows say the bands were not continuous and give no gaps' places for 0630, so the pieces join."
+      }
+     ],
+     "alpha": [
+      [
+       12913,
+       0.4
+      ],
+      [
+       13713,
+       1
+      ],
+      [
+       23981,
+       1
+      ],
+      [
+       25481,
+       0.4
+      ]
+     ]
+    },
+    {
+     "id": "o-ramps-6",
+     "name": "",
+     "side": "de",
+     "kind": "obstacles",
+     "sized": "class",
+     "art": "mine-ramp",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3657918,
+       "lon": -0.8549982,
+       "face": 67.9,
+       "len": 673,
+       "depth": 8,
+       "row": "o-logs",
+       "ruling": "A belt is drawn as the kit's pictures of the obstacles the row names, each scattered one every 34 m in three loose lanes, a reading density; the rows give no count. The first band draws Element C, whose lashed Teller mines the picture does not show apart; the second draws both its mine-tipped logs and its mined log ramps, so it is twice as dense; the third draws hedgehogs. The kit's steel stake with a mine is not drawn, as no row places steel stakes. The belts draw dark and quiet in the side's own color with no outline, the owner's ruling of 2026-12-11, so they are exempt from the 3:1 kit contrast check; their worst measured casing is 1.77:1. A band is laid at the row's distance seaward of today's mapped high-water line, in pieces about 700 m long that follow the shore, from 600 m west of Dog Green to the east end of Fox Green. The rows say the bands were not continuous and give no gaps' places for 0630, so the pieces join."
+      }
+     ],
+     "alpha": [
+      [
+       12913,
+       0.4
+      ],
+      [
+       13713,
+       1
+      ],
+      [
+       23981,
+       1
+      ],
+      [
+       25481,
+       0.4
+      ]
+     ]
+    },
+    {
+     "id": "o-ramps-7",
+     "name": "",
+     "side": "de",
+     "kind": "obstacles",
+     "sized": "class",
+     "art": "mine-ramp",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.363569,
+       "lon": -0.8464337,
+       "face": 68.7,
+       "len": 663,
+       "depth": 8,
+       "row": "o-logs",
+       "ruling": "A belt is drawn as the kit's pictures of the obstacles the row names, each scattered one every 34 m in three loose lanes, a reading density; the rows give no count. The first band draws Element C, whose lashed Teller mines the picture does not show apart; the second draws both its mine-tipped logs and its mined log ramps, so it is twice as dense; the third draws hedgehogs. The kit's steel stake with a mine is not drawn, as no row places steel stakes. The belts draw dark and quiet in the side's own color with no outline, the owner's ruling of 2026-12-11, so they are exempt from the 3:1 kit contrast check; their worst measured casing is 1.77:1. A band is laid at the row's distance seaward of today's mapped high-water line, in pieces about 700 m long that follow the shore, from 600 m west of Dog Green to the east end of Fox Green. The rows say the bands were not continuous and give no gaps' places for 0630, so the pieces join."
+      }
+     ],
+     "alpha": [
+      [
+       12913,
+       0.4
+      ],
+      [
+       13713,
+       1
+      ],
+      [
+       23981,
+       1
+      ],
+      [
+       25481,
+       0.4
+      ]
+     ]
+    },
+    {
+     "id": "o-ramps-8",
+     "name": "",
+     "side": "de",
+     "kind": "obstacles",
+     "sized": "class",
+     "art": "mine-ramp",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3616077,
+       "lon": -0.8378576,
+       "face": 72.7,
+       "len": 655,
+       "depth": 8,
+       "row": "o-logs",
+       "ruling": "A belt is drawn as the kit's pictures of the obstacles the row names, each scattered one every 34 m in three loose lanes, a reading density; the rows give no count. The first band draws Element C, whose lashed Teller mines the picture does not show apart; the second draws both its mine-tipped logs and its mined log ramps, so it is twice as dense; the third draws hedgehogs. The kit's steel stake with a mine is not drawn, as no row places steel stakes. The belts draw dark and quiet in the side's own color with no outline, the owner's ruling of 2026-12-11, so they are exempt from the 3:1 kit contrast check; their worst measured casing is 1.77:1. A band is laid at the row's distance seaward of today's mapped high-water line, in pieces about 700 m long that follow the shore, from 600 m west of Dog Green to the east end of Fox Green. The rows say the bands were not continuous and give no gaps' places for 0630, so the pieces join."
+      }
+     ],
+     "alpha": [
+      [
+       12913,
+       0.4
+      ],
+      [
+       13713,
+       1
+      ],
+      [
+       23981,
+       1
+      ],
+      [
+       25481,
+       0.4
+      ]
+     ]
+    },
+    {
+     "id": "o-hedgehogs-0",
+     "name": "",
+     "side": "de",
+     "kind": "obstacles",
+     "sized": "class",
+     "art": "hedgehog",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3815792,
+       "lon": -0.9043753,
+       "face": 54.2,
+       "len": 622,
+       "depth": 8,
+       "row": "o-hedgehogs",
+       "ruling": "A belt is drawn as the kit's pictures of the obstacles the row names, each scattered one every 34 m in three loose lanes, a reading density; the rows give no count. The first band draws Element C, whose lashed Teller mines the picture does not show apart; the second draws both its mine-tipped logs and its mined log ramps, so it is twice as dense; the third draws hedgehogs. The kit's steel stake with a mine is not drawn, as no row places steel stakes. The belts draw dark and quiet in the side's own color with no outline, the owner's ruling of 2026-12-11, so they are exempt from the 3:1 kit contrast check; their worst measured casing is 1.77:1. A band is laid at the row's distance seaward of today's mapped high-water line, in pieces about 700 m long that follow the shore, from 600 m west of Dog Green to the east end of Fox Green. The rows say the bands were not continuous and give no gaps' places for 0630, so the pieces join."
+      }
+     ],
+     "alpha": [
+      [
+       12913,
+       0.4
+      ],
+      [
+       13713,
+       1
+      ],
+      [
+       23981,
+       1
+      ],
+      [
+       25481,
+       0.4
+      ]
+     ]
+    },
+    {
+     "id": "o-hedgehogs-1",
+     "name": "",
+     "side": "de",
+     "kind": "obstacles",
+     "sized": "class",
+     "art": "hedgehog",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3783908,
+       "lon": -0.8969849,
+       "face": 58.7,
+       "len": 664,
+       "depth": 8,
+       "row": "o-hedgehogs",
+       "ruling": "A belt is drawn as the kit's pictures of the obstacles the row names, each scattered one every 34 m in three loose lanes, a reading density; the rows give no count. The first band draws Element C, whose lashed Teller mines the picture does not show apart; the second draws both its mine-tipped logs and its mined log ramps, so it is twice as dense; the third draws hedgehogs. The kit's steel stake with a mine is not drawn, as no row places steel stakes. The belts draw dark and quiet in the side's own color with no outline, the owner's ruling of 2026-12-11, so they are exempt from the 3:1 kit contrast check; their worst measured casing is 1.77:1. A band is laid at the row's distance seaward of today's mapped high-water line, in pieces about 700 m long that follow the shore, from 600 m west of Dog Green to the east end of Fox Green. The rows say the bands were not continuous and give no gaps' places for 0630, so the pieces join."
+      }
+     ],
+     "alpha": [
+      [
+       12913,
+       0.4
+      ],
+      [
+       13713,
+       1
+      ],
+      [
+       23981,
+       1
+      ],
+      [
+       25481,
+       0.4
+      ]
+     ]
+    },
+    {
+     "id": "o-hedgehogs-2",
+     "name": "Hedgehogs",
+     "side": "de",
+     "kind": "obstacles",
+     "sized": "class",
+     "art": "hedgehog",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3754053,
+       "lon": -0.8889576,
+       "face": 61.9,
+       "len": 677,
+       "depth": 8,
+       "row": "o-hedgehogs",
+       "ruling": "A belt is drawn as the kit's pictures of the obstacles the row names, each scattered one every 34 m in three loose lanes, a reading density; the rows give no count. The first band draws Element C, whose lashed Teller mines the picture does not show apart; the second draws both its mine-tipped logs and its mined log ramps, so it is twice as dense; the third draws hedgehogs. The kit's steel stake with a mine is not drawn, as no row places steel stakes. The belts draw dark and quiet in the side's own color with no outline, the owner's ruling of 2026-12-11, so they are exempt from the 3:1 kit contrast check; their worst measured casing is 1.77:1. A band is laid at the row's distance seaward of today's mapped high-water line, in pieces about 700 m long that follow the shore, from 600 m west of Dog Green to the east end of Fox Green. The rows say the bands were not continuous and give no gaps' places for 0630, so the pieces join."
+      }
+     ],
+     "named": [
+      [
+       12913,
+       23981,
+       600,
+       800
+      ]
+     ],
+     "alpha": [
+      [
+       12913,
+       0.4
+      ],
+      [
+       13713,
+       1
+      ],
+      [
+       23981,
+       1
+      ],
+      [
+       25481,
+       0.4
+      ]
+     ]
+    },
+    {
+     "id": "o-hedgehogs-3",
+     "name": "",
+     "side": "de",
+     "kind": "obstacles",
+     "sized": "class",
+     "art": "hedgehog",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3725776,
+       "lon": -0.8807716,
+       "face": 62.3,
+       "len": 666,
+       "depth": 8,
+       "row": "o-hedgehogs",
+       "ruling": "A belt is drawn as the kit's pictures of the obstacles the row names, each scattered one every 34 m in three loose lanes, a reading density; the rows give no count. The first band draws Element C, whose lashed Teller mines the picture does not show apart; the second draws both its mine-tipped logs and its mined log ramps, so it is twice as dense; the third draws hedgehogs. The kit's steel stake with a mine is not drawn, as no row places steel stakes. The belts draw dark and quiet in the side's own color with no outline, the owner's ruling of 2026-12-11, so they are exempt from the 3:1 kit contrast check; their worst measured casing is 1.77:1. A band is laid at the row's distance seaward of today's mapped high-water line, in pieces about 700 m long that follow the shore, from 600 m west of Dog Green to the east end of Fox Green. The rows say the bands were not continuous and give no gaps' places for 0630, so the pieces join."
+      }
+     ],
+     "alpha": [
+      [
+       12913,
+       0.4
+      ],
+      [
+       13713,
+       1
+      ],
+      [
+       23981,
+       1
+      ],
+      [
+       25481,
+       0.4
+      ]
+     ]
+    },
+    {
+     "id": "o-hedgehogs-4",
+     "name": "",
+     "side": "de",
+     "kind": "obstacles",
+     "sized": "class",
+     "art": "hedgehog",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3698866,
+       "lon": -0.8725904,
+       "face": 64.1,
+       "len": 662,
+       "depth": 8,
+       "row": "o-hedgehogs",
+       "ruling": "A belt is drawn as the kit's pictures of the obstacles the row names, each scattered one every 34 m in three loose lanes, a reading density; the rows give no count. The first band draws Element C, whose lashed Teller mines the picture does not show apart; the second draws both its mine-tipped logs and its mined log ramps, so it is twice as dense; the third draws hedgehogs. The kit's steel stake with a mine is not drawn, as no row places steel stakes. The belts draw dark and quiet in the side's own color with no outline, the owner's ruling of 2026-12-11, so they are exempt from the 3:1 kit contrast check; their worst measured casing is 1.77:1. A band is laid at the row's distance seaward of today's mapped high-water line, in pieces about 700 m long that follow the shore, from 600 m west of Dog Green to the east end of Fox Green. The rows say the bands were not continuous and give no gaps' places for 0630, so the pieces join."
+      }
+     ],
+     "alpha": [
+      [
+       12913,
+       0.4
+      ],
+      [
+       13713,
+       1
+      ],
+      [
+       23981,
+       1
+      ],
+      [
+       25481,
+       0.4
+      ]
+     ]
+    },
+    {
+     "id": "o-hedgehogs-5",
+     "name": "",
+     "side": "de",
+     "kind": "obstacles",
+     "sized": "class",
+     "art": "hedgehog",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3673936,
+       "lon": -0.8641407,
+       "face": 67.1,
+       "len": 683,
+       "depth": 8,
+       "row": "o-hedgehogs",
+       "ruling": "A belt is drawn as the kit's pictures of the obstacles the row names, each scattered one every 34 m in three loose lanes, a reading density; the rows give no count. The first band draws Element C, whose lashed Teller mines the picture does not show apart; the second draws both its mine-tipped logs and its mined log ramps, so it is twice as dense; the third draws hedgehogs. The kit's steel stake with a mine is not drawn, as no row places steel stakes. The belts draw dark and quiet in the side's own color with no outline, the owner's ruling of 2026-12-11, so they are exempt from the 3:1 kit contrast check; their worst measured casing is 1.77:1. A band is laid at the row's distance seaward of today's mapped high-water line, in pieces about 700 m long that follow the shore, from 600 m west of Dog Green to the east end of Fox Green. The rows say the bands were not continuous and give no gaps' places for 0630, so the pieces join."
+      }
+     ],
+     "alpha": [
+      [
+       12913,
+       0.4
+      ],
+      [
+       13713,
+       1
+      ],
+      [
+       23981,
+       1
+      ],
+      [
+       25481,
+       0.4
+      ]
+     ]
+    },
+    {
+     "id": "o-hedgehogs-6",
+     "name": "",
+     "side": "de",
+     "kind": "obstacles",
+     "sized": "class",
+     "art": "hedgehog",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3650567,
+       "lon": -0.8554851,
+       "face": 67.9,
+       "len": 675,
+       "depth": 8,
+       "row": "o-hedgehogs",
+       "ruling": "A belt is drawn as the kit's pictures of the obstacles the row names, each scattered one every 34 m in three loose lanes, a reading density; the rows give no count. The first band draws Element C, whose lashed Teller mines the picture does not show apart; the second draws both its mine-tipped logs and its mined log ramps, so it is twice as dense; the third draws hedgehogs. The kit's steel stake with a mine is not drawn, as no row places steel stakes. The belts draw dark and quiet in the side's own color with no outline, the owner's ruling of 2026-12-11, so they are exempt from the 3:1 kit contrast check; their worst measured casing is 1.77:1. A band is laid at the row's distance seaward of today's mapped high-water line, in pieces about 700 m long that follow the shore, from 600 m west of Dog Green to the east end of Fox Green. The rows say the bands were not continuous and give no gaps' places for 0630, so the pieces join."
+      }
+     ],
+     "alpha": [
+      [
+       12913,
+       0.4
+      ],
+      [
+       13713,
+       1
+      ],
+      [
+       23981,
+       1
+      ],
+      [
+       25481,
+       0.4
+      ]
+     ]
+    },
+    {
+     "id": "o-hedgehogs-7",
+     "name": "",
+     "side": "de",
+     "kind": "obstacles",
+     "sized": "class",
+     "art": "hedgehog",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3628205,
+       "lon": -0.8468683,
+       "face": 68.7,
+       "len": 669,
+       "depth": 8,
+       "row": "o-hedgehogs",
+       "ruling": "A belt is drawn as the kit's pictures of the obstacles the row names, each scattered one every 34 m in three loose lanes, a reading density; the rows give no count. The first band draws Element C, whose lashed Teller mines the picture does not show apart; the second draws both its mine-tipped logs and its mined log ramps, so it is twice as dense; the third draws hedgehogs. The kit's steel stake with a mine is not drawn, as no row places steel stakes. The belts draw dark and quiet in the side's own color with no outline, the owner's ruling of 2026-12-11, so they are exempt from the 3:1 kit contrast check; their worst measured casing is 1.77:1. A band is laid at the row's distance seaward of today's mapped high-water line, in pieces about 700 m long that follow the shore, from 600 m west of Dog Green to the east end of Fox Green. The rows say the bands were not continuous and give no gaps' places for 0630, so the pieces join."
+      }
+     ],
+     "alpha": [
+      [
+       12913,
+       0.4
+      ],
+      [
+       13713,
+       1
+      ],
+      [
+       23981,
+       1
+      ],
+      [
+       25481,
+       0.4
+      ]
+     ]
+    },
+    {
+     "id": "o-hedgehogs-8",
+     "name": "",
+     "side": "de",
+     "kind": "obstacles",
+     "sized": "class",
+     "art": "hedgehog",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3608406,
+       "lon": -0.8382069,
+       "face": 72.7,
+       "len": 662,
+       "depth": 8,
+       "row": "o-hedgehogs",
+       "ruling": "A belt is drawn as the kit's pictures of the obstacles the row names, each scattered one every 34 m in three loose lanes, a reading density; the rows give no count. The first band draws Element C, whose lashed Teller mines the picture does not show apart; the second draws both its mine-tipped logs and its mined log ramps, so it is twice as dense; the third draws hedgehogs. The kit's steel stake with a mine is not drawn, as no row places steel stakes. The belts draw dark and quiet in the side's own color with no outline, the owner's ruling of 2026-12-11, so they are exempt from the 3:1 kit contrast check; their worst measured casing is 1.77:1. A band is laid at the row's distance seaward of today's mapped high-water line, in pieces about 700 m long that follow the shore, from 600 m west of Dog Green to the east end of Fox Green. The rows say the bands were not continuous and give no gaps' places for 0630, so the pieces join."
+      }
+     ],
+     "alpha": [
+      [
+       12913,
+       0.4
+      ],
+      [
+       13713,
+       1
+      ],
+      [
+       23981,
+       1
+      ],
+      [
+       25481,
+       0.4
+      ]
+     ]
+    },
+    {
+     "id": "d1-cas",
+     "name": "D-1 strongpoint",
+     "side": "de",
+     "kind": "strongpoint",
+     "sized": "class",
+     "art": "casemate",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3791726,
+       "lon": -0.9028576,
+       "face": -35.3,
+       "len": 16,
+       "depth": 11,
+       "row": "g-sp-d1-casemate",
+       "ruling": "Drawn with the kit's casemate picture, its embrasures turned east along the shore, as the row's caption says its gun fired eastward across the draw's mouth and down Dog Green; 16 by 11 m is the mapped structure's footprint. The kit's picture is a casemate's general plan, not this one's."
+      }
+     ],
+     "named": [
+      [
+       23981,
+       42320,
+       600,
+       800
+      ]
+     ]
+    },
+    {
+     "id": "e1-cas",
+     "name": "",
+     "side": "de",
+     "kind": "strongpoint",
+     "sized": "class",
+     "art": "casemate",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3644837,
+       "lon": -0.8636777,
+       "face": -24.7,
+       "len": 16,
+       "depth": 11,
+       "row": "g-sp-e1-west",
+       "ruling": "The row is gathered for chapter 3; the work it places stands on the beach at 0630. Its 1945 caption says it protected E-1 draw from the draw's west side, and the heavier guns were sited for lateral fire along the beach (row g-ob-mg-basic), so its embrasures face east along the shore, across the draw's mouth."
+      }
+     ]
+    },
+    {
+     "id": "lm-w-pill",
+     "name": "",
+     "side": "de",
+     "kind": "strongpoint",
+     "sized": "class",
+     "art": "casemate",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3716307,
+       "lon": -0.8817055,
+       "face": 63.3,
+       "len": 8,
+       "depth": 8,
+       "row": "g-m2-lm-w-pill",
+       "ruling": "The map draws a pillbox with a fire arrow here; it is drawn with the kit's casemate picture, its embrasures along the arrow. The kit has no pillbox picture, and the map gives no gun."
+      }
+     ]
+    },
+    {
+     "id": "lm-w-mg1",
+     "name": "",
+     "side": "de",
+     "kind": "strongpoint",
+     "sized": "class",
+     "art": "mg-pit",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3720124,
+       "lon": -0.8829588,
+       "face": 78.1,
+       "len": 5,
+       "depth": 5,
+       "row": "g-m2-lm-w-mg1",
+       "ruling": "The map draws a fire arrow from the fire trench here. A machine-gun position is drawn at the arrow's foot with the kit's machine-gun pit, its gun along the arrow: machine guns were the basic weapon of every emplacement and trench systems usually held machine-gun positions (row g-ob-mg-basic). The map draws no pit of its own."
+      }
+     ]
+    },
+    {
+     "id": "lm-w-mg2",
+     "name": "",
+     "side": "de",
+     "kind": "strongpoint",
+     "sized": "class",
+     "art": "mg-pit",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3717965,
+       "lon": -0.8823006,
+       "face": 63.3,
+       "len": 5,
+       "depth": 5,
+       "row": "g-m2-lm-w-mg2",
+       "ruling": "The map draws a fire arrow from the fire trench here. A machine-gun position is drawn at the arrow's foot with the kit's machine-gun pit, its gun along the arrow: machine guns were the basic weapon of every emplacement and trench systems usually held machine-gun positions (row g-ob-mg-basic). The map draws no pit of its own."
+      }
+     ]
+    },
+    {
+     "id": "lm-e-pill1",
+     "name": "",
+     "side": "de",
+     "kind": "strongpoint",
+     "sized": "class",
+     "art": "casemate",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3705726,
+       "lon": -0.8789292,
+       "face": 63.3,
+       "len": 8,
+       "depth": 8,
+       "row": "g-m2-lm-e-pill1",
+       "ruling": "The map draws a pillbox with a fire arrow here; it is drawn with the kit's casemate picture, its embrasures along the arrow. The kit has no pillbox picture, and the map gives no gun."
+      }
+     ]
+    },
+    {
+     "id": "lm-e-pill2",
+     "name": "",
+     "side": "de",
+     "kind": "strongpoint",
+     "sized": "class",
+     "art": "casemate",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3702624,
+       "lon": -0.8782307,
+       "face": 63.3,
+       "len": 8,
+       "depth": 8,
+       "row": "g-m2-lm-e-pill2",
+       "ruling": "The map draws a pillbox with a fire arrow here; it is drawn with the kit's casemate picture, its embrasures along the arrow. The kit has no pillbox picture, and the map gives no gun."
+      }
+     ]
+    },
+    {
+     "id": "lm-wb-pill1",
+     "name": "",
+     "side": "de",
+     "kind": "strongpoint",
+     "sized": "class",
+     "art": "casemate",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3705563,
+       "lon": -0.8836185,
+       "face": 63.3,
+       "len": 8,
+       "depth": 8,
+       "row": "g-m2-lm-wb-pill1",
+       "ruling": "The map draws a pillbox with a fire arrow here; it is drawn with the kit's casemate picture, its embrasures along the arrow. The kit has no pillbox picture, and the map gives no gun."
+      }
+     ]
+    },
+    {
+     "id": "lm-wb-pill2",
+     "name": "",
+     "side": "de",
+     "kind": "strongpoint",
+     "sized": "class",
+     "art": "casemate",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3697886,
+       "lon": -0.8840635,
+       "face": -12.2,
+       "len": 8,
+       "depth": 8,
+       "row": "g-m2-lm-wb-pill2",
+       "ruling": "The map draws a pillbox with a fire arrow here; it is drawn with the kit's casemate picture, its embrasures along the arrow. The kit has no pillbox picture, and the map gives no gun."
+      }
+     ]
+    },
+    {
+     "id": "lm-wb-mg1",
+     "name": "",
+     "side": "de",
+     "kind": "strongpoint",
+     "sized": "class",
+     "art": "mg-pit",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3706111,
+       "lon": -0.8848413,
+       "face": 83.7,
+       "len": 5,
+       "depth": 5,
+       "row": "g-m2-lm-wb-mg1",
+       "ruling": "The map draws a fire arrow from the fire trench here. A machine-gun position is drawn at the arrow's foot with the kit's machine-gun pit, its gun along the arrow: machine guns were the basic weapon of every emplacement and trench systems usually held machine-gun positions (row g-ob-mg-basic). The map draws no pit of its own."
+      }
+     ]
+    },
+    {
+     "id": "lm-wb-mg2",
+     "name": "",
+     "side": "de",
+     "kind": "strongpoint",
+     "sized": "class",
+     "art": "mg-pit",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3704689,
+       "lon": -0.8842732,
+       "face": 63.3,
+       "len": 5,
+       "depth": 5,
+       "row": "g-m2-lm-wb-mg2",
+       "ruling": "The map draws a fire arrow from the fire trench here. A machine-gun position is drawn at the arrow's foot with the kit's machine-gun pit, its gun along the arrow: machine guns were the basic weapon of every emplacement and trench systems usually held machine-gun positions (row g-ob-mg-basic). The map draws no pit of its own."
+      }
+     ]
+    },
+    {
+     "id": "lm-eb-mg1",
+     "name": "",
+     "side": "de",
+     "kind": "strongpoint",
+     "sized": "class",
+     "art": "mg-pit",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3678684,
+       "lon": -0.8777159,
+       "face": 73.0,
+       "len": 5,
+       "depth": 5,
+       "row": "g-m2-lm-eb-mg1",
+       "ruling": "The map draws a fire arrow from the fire trench here. A machine-gun position is drawn at the arrow's foot with the kit's machine-gun pit, its gun along the arrow: machine guns were the basic weapon of every emplacement and trench systems usually held machine-gun positions (row g-ob-mg-basic). The map draws no pit of its own."
+      }
+     ]
+    },
+    {
+     "id": "lm-eb-mg2",
+     "name": "",
+     "side": "de",
+     "kind": "strongpoint",
+     "sized": "class",
+     "art": "mg-pit",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3676428,
+       "lon": -0.8764891,
+       "face": 26.2,
+       "len": 5,
+       "depth": 5,
+       "row": "g-m2-lm-eb-mg2",
+       "ruling": "The map draws a fire arrow from the fire trench here. A machine-gun position is drawn at the arrow's foot with the kit's machine-gun pit, its gun along the arrow: machine guns were the basic weapon of every emplacement and trench systems usually held machine-gun positions (row g-ob-mg-basic). The map draws no pit of its own."
+      }
+     ]
+    },
+    {
+     "id": "b743-0",
+     "name": "",
+     "side": "us",
+     "kind": "armor",
+     "sized": "class",
+     "art": "sherman",
+     "keys": [
+      {
+       "t": 25181,
+       "lat": 49.3833186,
+       "lon": -0.9030619,
+       "face": -117.5,
+       "len": 3,
+       "depth": 6,
+       "row": "s1-b743",
+       "ruling": "Each tank mark comes off the bow of its craft, which grounds 115 m seaward of the edge, and crawls in to the shallows over 4 s, facing its way; the row says the tanks landed and gives no distance."
+      },
+      {
+       "t": 29181,
+       "lat": 49.3829638,
+       "lon": -0.9033454,
+       "face": -117.5,
+       "len": 3,
+       "depth": 6,
+       "ease": "linear",
+       "row": "s1-b743",
+       "ruling": "In face of the Vierville draw is read as the water's edge on the line square to the shore from the draw's mouth, the row's point. Four tank marks stand for the eight tanks that landed, two each side of the draw's line, 200 and 300 m off it, so Company A's block, landing on the same line, does not cover them; the row gives no spacing. The marks sit in the shallows 40 m seaward of the edge, clear of the outer band, where they read against the water. The water's edge at H Hour is set 245 m seaward of today's mapped high-water line, just seaward of the outer band of obstacles, 250 yards out (row o-element-c): the tide was low and rising and reached the obstacle belt by 0700 (row n-tide-rise), and Company A's craft grounded about 30 yards short of the outer band (row s1-a116-text). No source read gives the 1944 water's edge as a coordinate."
+      },
+      {
+       "t": 30381,
+       "lat": 49.3829638,
+       "lon": -0.9033454,
+       "face": -85.2,
+       "len": 3,
+       "depth": 6,
+       "row": "s1-b743",
+       "ruling": "Each tank turns its hull to the D-1 casemate over 1.2 s once it stops in the shallows, before its first round: the row says the tanks fired from the water's edge on enemy positions, and the fire is drawn on the work the row's draw faces."
+      }
+     ],
+     "alpha": [
+      [
+       25181,
+       0
+      ],
+      [
+       25681,
+       1
+      ]
+     ],
+     "states": [
+      {
+       "kind": "fight",
+       "from": 29181,
+       "to": 90479,
+       "row": "s1-b743"
+      }
+     ]
+    },
+    {
+     "id": "b743-1",
+     "name": "Company B, 743d",
+     "side": "us",
+     "kind": "armor",
+     "sized": "class",
+     "art": "sherman",
+     "keys": [
+      {
+       "t": 25181,
+       "lat": 49.3829583,
+       "lon": -0.9021146,
+       "face": -97.4,
+       "len": 3,
+       "depth": 6,
+       "row": "s1-b743",
+       "ruling": "Each tank mark comes off the bow of its craft, which grounds 115 m seaward of the edge, and crawls in to the shallows over 4 s, facing its way; the row says the tanks landed and gives no distance."
+      },
+      {
+       "t": 29181,
+       "lat": 49.3825477,
+       "lon": -0.9021962,
+       "face": -97.4,
+       "len": 3,
+       "depth": 6,
+       "ease": "linear",
+       "row": "s1-b743",
+       "ruling": "In face of the Vierville draw is read as the water's edge on the line square to the shore from the draw's mouth, the row's point. Four tank marks stand for the eight tanks that landed, two each side of the draw's line, 200 and 300 m off it, so Company A's block, landing on the same line, does not cover them; the row gives no spacing. The marks sit in the shallows 40 m seaward of the edge, clear of the outer band, where they read against the water. The water's edge at H Hour is set 245 m seaward of today's mapped high-water line, just seaward of the outer band of obstacles, 250 yards out (row o-element-c): the tide was low and rising and reached the obstacle belt by 0700 (row n-tide-rise), and Company A's craft grounded about 30 yards short of the outer band (row s1-a116-text). No source read gives the 1944 water's edge as a coordinate."
+      },
+      {
+       "t": 30381,
+       "lat": 49.3825477,
+       "lon": -0.9021962,
+       "face": -97.3,
+       "len": 3,
+       "depth": 6,
+       "row": "s1-b743",
+       "ruling": "Each tank turns its hull to the D-1 casemate over 1.2 s once it stops in the shallows, before its first round: the row says the tanks fired from the water's edge on enemy positions, and the fire is drawn on the work the row's draw faces."
+      }
+     ],
+     "alpha": [
+      [
+       25181,
+       0
+      ],
+      [
+       25681,
+       1
+      ]
+     ],
+     "states": [
+      {
+       "kind": "fight",
+       "from": 29181,
+       "to": 90479,
+       "row": "s1-b743"
+      }
+     ],
+     "named": [
+      [
+       25181,
+       32937,
+       600,
+       800
+      ]
+     ]
+    },
+    {
+     "id": "b743-2",
+     "name": "",
+     "side": "us",
+     "kind": "armor",
+     "sized": "class",
+     "art": "sherman",
+     "keys": [
+      {
+       "t": 25181,
+       "lat": 49.3809351,
+       "lon": -0.8977551,
+       "face": -149.6,
+       "len": 3,
+       "depth": 6,
+       "row": "s1-b743",
+       "ruling": "Each tank mark comes off the bow of its craft, which grounds 115 m seaward of the edge, and crawls in to the shallows over 4 s, facing its way; the row says the tanks landed and gives no distance."
+      },
+      {
+       "t": 29181,
+       "lat": 49.3807029,
+       "lon": -0.8983623,
+       "face": -149.6,
+       "len": 3,
+       "depth": 6,
+       "ease": "linear",
+       "row": "s1-b743",
+       "ruling": "In face of the Vierville draw is read as the water's edge on the line square to the shore from the draw's mouth, the row's point. Four tank marks stand for the eight tanks that landed, two each side of the draw's line, 200 and 300 m off it, so Company A's block, landing on the same line, does not cover them; the row gives no spacing. The marks sit in the shallows 40 m seaward of the edge, clear of the outer band, where they read against the water. The water's edge at H Hour is set 245 m seaward of today's mapped high-water line, just seaward of the outer band of obstacles, 250 yards out (row o-element-c): the tide was low and rising and reached the obstacle belt by 0700 (row n-tide-rise), and Company A's craft grounded about 30 yards short of the outer band (row s1-a116-text). No source read gives the 1944 water's edge as a coordinate."
+      },
+      {
+       "t": 30381,
+       "lat": 49.3807029,
+       "lon": -0.8983623,
+       "face": -152.4,
+       "len": 3,
+       "depth": 6,
+       "row": "s1-b743",
+       "ruling": "Each tank turns its hull to the D-1 casemate over 1.2 s once it stops in the shallows, before its first round: the row says the tanks fired from the water's edge on enemy positions, and the fire is drawn on the work the row's draw faces."
+      }
+     ],
+     "alpha": [
+      [
+       25181,
+       0
+      ],
+      [
+       25681,
+       1
+      ]
+     ],
+     "states": [
+      {
+       "kind": "fight",
+       "from": 29181,
+       "to": 90479,
+       "row": "s1-b743"
+      }
+     ]
+    },
+    {
+     "id": "b743-3",
+     "name": "",
+     "side": "us",
+     "kind": "armor",
+     "sized": "class",
+     "art": "sherman",
+     "keys": [
+      {
+       "t": 25181,
+       "lat": 49.3805536,
+       "lon": -0.8968682,
+       "face": -129.5,
+       "len": 3,
+       "depth": 6,
+       "row": "s1-b743",
+       "ruling": "Each tank mark comes off the bow of its craft, which grounds 115 m seaward of the edge, and crawls in to the shallows over 4 s, facing its way; the row says the tanks landed and gives no distance."
+      },
+      {
+       "t": 29181,
+       "lat": 49.3802396,
+       "lon": -0.8972644,
+       "face": -129.5,
+       "len": 3,
+       "depth": 6,
+       "ease": "linear",
+       "row": "s1-b743",
+       "ruling": "In face of the Vierville draw is read as the water's edge on the line square to the shore from the draw's mouth, the row's point. Four tank marks stand for the eight tanks that landed, two each side of the draw's line, 200 and 300 m off it, so Company A's block, landing on the same line, does not cover them; the row gives no spacing. The marks sit in the shallows 40 m seaward of the edge, clear of the outer band, where they read against the water. The water's edge at H Hour is set 245 m seaward of today's mapped high-water line, just seaward of the outer band of obstacles, 250 yards out (row o-element-c): the tide was low and rising and reached the obstacle belt by 0700 (row n-tide-rise), and Company A's craft grounded about 30 yards short of the outer band (row s1-a116-text). No source read gives the 1944 water's edge as a coordinate."
+      },
+      {
+       "t": 30381,
+       "lat": 49.3802396,
+       "lon": -0.8972644,
+       "face": -163.7,
+       "len": 3,
+       "depth": 6,
+       "row": "s1-b743",
+       "ruling": "Each tank turns its hull to the D-1 casemate over 1.2 s once it stops in the shallows, before its first round: the row says the tanks fired from the water's edge on enemy positions, and the fire is drawn on the work the row's draw faces."
+      }
+     ],
+     "alpha": [
+      [
+       25181,
+       0
+      ],
+      [
+       25681,
+       1
+      ]
+     ],
+     "states": [
+      {
+       "kind": "fight",
+       "from": 29181,
+       "to": 90479,
+       "row": "s1-b743"
+      }
+     ]
+    },
+    {
+     "id": "b743-lct-0",
+     "name": "",
+     "side": "us",
+     "kind": "craft",
+     "sized": "class",
+     "art": "lct",
+     "wake": true,
+     "keys": [
+      {
+       "t": 2400,
+       "lat": 49.3865653,
+       "lon": -0.9013232,
+       "face": -112.5,
+       "len": 10,
+       "depth": 35,
+       "ruling": "Two LCTs stand for the craft that landed the company's tanks, one each side of the draw's line, each grounding 115 m seaward of the edge, and a third for the command LCT the row says sank just off shore, 250 m west of the western one, in a lane of its own; the row gives no craft's count or place. A craft starts its run 700 m seaward of its landing, on the wave's heading, as the chapter opens at H Hour, and runs in a straight line. A strong current ran east along the shore and most boats landed east of their sectors (sentence 4, row s1-g116-text). Every craft of the wave runs in on one rule, its landing's line square to the shore turned 12 degrees east for the set, starting on that line 700 m out, so the wave comes in together, each craft in its own lane in the order it lands, and no two craft cross. No row gives the set's angle or a craft's lane."
+      },
+      {
+       "t": 24881,
+       "lat": 49.3836756,
+       "lon": -0.9031582,
+       "face": -112.5,
+       "len": 10,
+       "depth": 35,
+       "ease": "linear",
+       "row": "s1-b743",
+       "ruling": "Two LCTs stand for the craft that landed the company's tanks, one each side of the draw's line, each grounding 115 m seaward of the edge, and a third for the command LCT the row says sank just off shore, 250 m west of the western one, in a lane of its own; the row gives no craft's count or place. A craft starts its run 700 m seaward of its landing, on the wave's heading, as the chapter opens at H Hour, and runs in a straight line. A strong current ran east along the shore and most boats landed east of their sectors (sentence 4, row s1-g116-text). Every craft of the wave runs in on one rule, its landing's line square to the shore turned 12 degrees east for the set, starting on that line 700 m out, so the wave comes in together, each craft in its own lane in the order it lands, and no two craft cross. No row gives the set's angle or a craft's lane."
+      }
+     ],
+     "alpha": [
+      [
+       29181,
+       1
+      ],
+      [
+       30881,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "b743-lct-1",
+     "name": "",
+     "side": "us",
+     "kind": "craft",
+     "sized": "class",
+     "art": "lct",
+     "wake": true,
+     "keys": [
+      {
+       "t": 2400,
+       "lat": 49.3874963,
+       "lon": -0.9032222,
+       "face": -116.2,
+       "len": 10,
+       "depth": 35,
+       "ruling": "Two LCTs stand for the craft that landed the company's tanks, one each side of the draw's line, each grounding 115 m seaward of the edge, and a third for the command LCT the row says sank just off shore, 250 m west of the western one, in a lane of its own; the row gives no craft's count or place. A craft starts its run 700 m seaward of its landing, on the wave's heading, as the chapter opens at H Hour, and runs in a straight line. A strong current ran east along the shore and most boats landed east of their sectors (sentence 4, row s1-g116-text). Every craft of the wave runs in on one rule, its landing's line square to the shore turned 12 degrees east for the set, starting on that line 700 m out, so the wave comes in together, each craft in its own lane in the order it lands, and no two craft cross. No row gives the set's angle or a craft's lane."
+      },
+      {
+       "t": 24881,
+       "lat": 49.3858867,
+       "lon": -0.9044364,
+       "face": -116.2,
+       "len": 10,
+       "depth": 35,
+       "ease": "linear",
+       "row": "s1-b743",
+       "ruling": "Two LCTs stand for the craft that landed the company's tanks, one each side of the draw's line, each grounding 115 m seaward of the edge, and a third for the command LCT the row says sank just off shore, 250 m west of the western one, in a lane of its own; the row gives no craft's count or place. A craft starts its run 700 m seaward of its landing, on the wave's heading, as the chapter opens at H Hour, and runs in a straight line. A strong current ran east along the shore and most boats landed east of their sectors (sentence 4, row s1-g116-text). Every craft of the wave runs in on one rule, its landing's line square to the shore turned 12 degrees east for the set, starting on that line 700 m out, so the wave comes in together, each craft in its own lane in the order it lands, and no two craft cross. No row gives the set's angle or a craft's lane."
+      }
+     ],
+     "states": [
+      {
+       "kind": "broken",
+       "from": 24881,
+       "to": 27281,
+       "row": "s1-b743"
+      }
+     ],
+     "alpha": [
+      [
+       24881,
+       1
+      ],
+      [
+       27281,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "b743-lct-2",
+     "name": "",
+     "side": "us",
+     "kind": "craft",
+     "sized": "class",
+     "art": "lct",
+     "wake": true,
+     "keys": [
+      {
+       "t": 2400,
+       "lat": 49.3836028,
+       "lon": -0.8947328,
+       "face": -110.1,
+       "len": 10,
+       "depth": 35,
+       "ruling": "Two LCTs stand for the craft that landed the company's tanks, one each side of the draw's line, each grounding 115 m seaward of the edge, and a third for the command LCT the row says sank just off shore, 250 m west of the western one, in a lane of its own; the row gives no craft's count or place. A craft starts its run 700 m seaward of its landing, on the wave's heading, as the chapter opens at H Hour, and runs in a straight line. A strong current ran east along the shore and most boats landed east of their sectors (sentence 4, row s1-g116-text). Every craft of the wave runs in on one rule, its landing's line square to the shore turned 12 degrees east for the set, starting on that line 700 m out, so the wave comes in together, each craft in its own lane in the order it lands, and no two craft cross. No row gives the set's angle or a craft's lane."
+      },
+      {
+       "t": 24881,
+       "lat": 49.3806655,
+       "lon": -0.8963807,
+       "face": -110.1,
+       "len": 10,
+       "depth": 35,
+       "ease": "linear",
+       "row": "s1-b743",
+       "ruling": "Two LCTs stand for the craft that landed the company's tanks, one each side of the draw's line, each grounding 115 m seaward of the edge, and a third for the command LCT the row says sank just off shore, 250 m west of the western one, in a lane of its own; the row gives no craft's count or place. A craft starts its run 700 m seaward of its landing, on the wave's heading, as the chapter opens at H Hour, and runs in a straight line. A strong current ran east along the shore and most boats landed east of their sectors (sentence 4, row s1-g116-text). Every craft of the wave runs in on one rule, its landing's line square to the shore turned 12 degrees east for the set, starting on that line 700 m out, so the wave comes in together, each craft in its own lane in the order it lands, and no two craft cross. No row gives the set's angle or a craft's lane."
+      }
+     ],
+     "alpha": [
+      [
+       29181,
+       1
+      ],
+      [
+       30881,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "a116",
+     "name": "Company A, 116th",
+     "side": "us",
+     "kind": "company",
+     "sized": "class",
+     "margin": 540,
+     "keys": [
+      {
+       "t": 33537,
+       "lat": 49.3814059,
+       "lon": -0.9008731,
+       "face": -124.1,
+       "len": 150,
+       "depth": 25,
+       "row": "s1-a116-text",
+       "ruling": "The company's block forms where its craft ground, 30 yards short of the outer band (row s1-a116-text), and wades in to the water's edge; the rows give no time for the wade. The rows time only Company A's touch-down (H+6, 0636) in the first wave, due at H Hour. Each other first-wave company is drawn touching down as its sentence begins, a few minutes either side; no row gives those minutes. The company is drawn as a filled block at a company's class frontage, 150 m, and depth, 25 m, never smaller on screen than 56 by 18 px on a desktop or 44 by 15 px on a phone, so it reads as a body at the chapter's zoom; the depth on screen is a reading size, not the formation's. The faint wash around it is the sector stretch the row allows, its margin either way."
+      },
+      {
+       "t": 35537,
+       "lat": 49.3812941,
+       "lon": -0.9009891,
+       "face": -124.1,
+       "len": 150,
+       "depth": 25,
+       "row": "s1-a116-text",
+       "ruling": "The water's edge at H Hour is set 245 m seaward of today's mapped high-water line, just seaward of the outer band of obstacles, 250 yards out (row o-element-c): the tide was low and rising and reached the obstacle belt by 0700 (row n-tide-rise), and Company A's craft grounded about 30 yards short of the outer band (row s1-a116-text). No source read gives the 1944 water's edge as a coordinate. The rows time only Company A's touch-down (H+6, 0636) in the first wave, due at H Hour. Each other first-wave company is drawn touching down as its sentence begins, a few minutes either side; no row gives those minutes. The company is drawn as a filled block at a company's class frontage, 150 m, and depth, 25 m, never smaller on screen than 56 by 18 px on a desktop or 44 by 15 px on a phone, so it reads as a body at the chapter's zoom; the depth on screen is a reading size, not the formation's. The faint wash around it is the sector stretch the row allows, its margin either way."
+      },
+      {
+       "t": 77679,
+       "lat": 49.3808098,
+       "lon": -0.9014918,
+       "face": -124.1,
+       "len": 150,
+       "depth": 25,
+       "ease": "march",
+       "row": "s1-a116-text",
+       "ruling": "The company's progress across the sand is drawn from the rows' words, with no row placing it between the water's edge and the shingle. The rows time only Company A's touch-down (H+6, 0636) in the first wave, due at H Hour. Each other first-wave company is drawn touching down as its sentence begins, a few minutes either side; no row gives those minutes. The company is drawn as a filled block at a company's class frontage, 150 m, and depth, 25 m, never smaller on screen than 56 by 18 px on a desktop or 44 by 15 px on a phone, so it reads as a body at the chapter's zoom; the depth on screen is a reading size, not the formation's. The faint wash around it is the sector stretch the row allows, its margin either way."
+      }
+     ],
+     "alpha": [
+      [
+       33737,
+       0
+      ],
+      [
+       34437,
+       1
+      ]
+     ],
+     "states": [
+      {
+       "kind": "waver",
+       "from": 36037,
+       "to": 77679,
+       "row": "n-a116-losses",
+       "losses": 0.667,
+       "ruling": "The block loses parts as fire takes the company, two thirds of it by the time it is out of action, the row's highest estimate; no row says where in the company the losses fell, so they fall from its middle out."
+      },
+      {
+       "kind": "broken",
+       "from": 77679,
+       "to": 90479,
+       "row": "n-a116-losses"
+      }
+     ],
+     "named": [
+      [
+       33537,
+       42320,
+       600,
+       800
+      ],
+      [
+       77679,
+       90479
+      ]
+     ]
+    },
+    {
+     "id": "a116-lcvp-0",
+     "name": "",
+     "side": "us",
+     "kind": "craft",
+     "sized": "class",
+     "art": "lcvp",
+     "wake": true,
+     "keys": [
+      {
+       "t": 2400,
+       "lat": 49.3857227,
+       "lon": -0.8992607,
+       "face": -112.5,
+       "len": 3,
+       "depth": 11,
+       "ruling": "A craft starts its run 700 m seaward of its landing, on the wave's heading, as the chapter opens at H Hour, and runs in a straight line; no row places a craft before it grounds, and 700 m keeps the run-in in the opening frame beside the bluffs. Two craft stand for a company's boat sections, 200 m apart, so their pictures keep clear water between them at the phone's opening zoom; Company A rode British LCAs, drawn with the kit's LCVP picture, which has no LCA. The kit has no picture of a lowered ramp, so a craft that grounds shows surf at its bow and the company's block forms ahead of it. A craft draws with the kit's picture from above, turned so its bow leads along its run; in frames of the run-in and the Dog Green beat its side picture turned on end read as a sliver, so the side picture is not drawn. Its long side is its true length, or the kit's mark where that is longer, and its beam follows the picture. A strong current ran east along the shore and most boats landed east of their sectors (sentence 4, row s1-g116-text). Every craft of the wave runs in on one rule, its landing's line square to the shore turned 12 degrees east for the set, starting on that line 700 m out, so the wave comes in together, each craft in its own lane in the order it lands, and no two craft cross. No row gives the set's angle or a craft's lane."
+      },
+      {
+       "t": 33537,
+       "lat": 49.3819406,
+       "lon": -0.9016625,
+       "face": -112.5,
+       "len": 3,
+       "depth": 11,
+       "ease": "linear",
+       "row": "s1-a116-text",
+       "ruling": "A craft starts its run 700 m seaward of its landing, on the wave's heading, as the chapter opens at H Hour, and runs in a straight line; no row places a craft before it grounds, and 700 m keeps the run-in in the opening frame beside the bluffs. Two craft stand for a company's boat sections, 200 m apart, so their pictures keep clear water between them at the phone's opening zoom; Company A rode British LCAs, drawn with the kit's LCVP picture, which has no LCA. The kit has no picture of a lowered ramp, so a craft that grounds shows surf at its bow and the company's block forms ahead of it. A craft draws with the kit's picture from above, turned so its bow leads along its run; in frames of the run-in and the Dog Green beat its side picture turned on end read as a sliver, so the side picture is not drawn. Its long side is its true length, or the kit's mark where that is longer, and its beam follows the picture. A strong current ran east along the shore and most boats landed east of their sectors (sentence 4, row s1-g116-text). Every craft of the wave runs in on one rule, its landing's line square to the shore turned 12 degrees east for the set, starting on that line 700 m out, so the wave comes in together, each craft in its own lane in the order it lands, and no two craft cross. No row gives the set's angle or a craft's lane. The rows time only Company A's touch-down (H+6, 0636) in the first wave, due at H Hour. Each other first-wave company is drawn touching down as its sentence begins, a few minutes either side; no row gives those minutes."
+      }
+     ],
+     "alpha": [
+      [
+       35537,
+       1
+      ],
+      [
+       37037,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "a116-lcvp-1",
+     "name": "",
+     "side": "us",
+     "kind": "craft",
+     "sized": "class",
+     "art": "lcvp",
+     "wake": true,
+     "keys": [
+      {
+       "t": 2400,
+       "lat": 49.3846189,
+       "lon": -0.8971162,
+       "face": -113.8,
+       "len": 3,
+       "depth": 11,
+       "ruling": "A craft starts its run 700 m seaward of its landing, on the wave's heading, as the chapter opens at H Hour, and runs in a straight line; no row places a craft before it grounds, and 700 m keeps the run-in in the opening frame beside the bluffs. Two craft stand for a company's boat sections, 200 m apart, so their pictures keep clear water between them at the phone's opening zoom; Company A rode British LCAs, drawn with the kit's LCVP picture, which has no LCA. The kit has no picture of a lowered ramp, so a craft that grounds shows surf at its bow and the company's block forms ahead of it. A craft draws with the kit's picture from above, turned so its bow leads along its run; in frames of the run-in and the Dog Green beat its side picture turned on end read as a sliver, so the side picture is not drawn. Its long side is its true length, or the kit's mark where that is longer, and its beam follows the picture. A strong current ran east along the shore and most boats landed east of their sectors (sentence 4, row s1-g116-text). Every craft of the wave runs in on one rule, its landing's line square to the shore turned 12 degrees east for the set, starting on that line 700 m out, so the wave comes in together, each craft in its own lane in the order it lands, and no two craft cross. No row gives the set's angle or a craft's lane."
+      },
+      {
+       "t": 33537,
+       "lat": 49.3808733,
+       "lon": -0.8996489,
+       "face": -113.8,
+       "len": 3,
+       "depth": 11,
+       "ease": "linear",
+       "row": "s1-a116-text",
+       "ruling": "A craft starts its run 700 m seaward of its landing, on the wave's heading, as the chapter opens at H Hour, and runs in a straight line; no row places a craft before it grounds, and 700 m keeps the run-in in the opening frame beside the bluffs. Two craft stand for a company's boat sections, 200 m apart, so their pictures keep clear water between them at the phone's opening zoom; Company A rode British LCAs, drawn with the kit's LCVP picture, which has no LCA. The kit has no picture of a lowered ramp, so a craft that grounds shows surf at its bow and the company's block forms ahead of it. A craft draws with the kit's picture from above, turned so its bow leads along its run; in frames of the run-in and the Dog Green beat its side picture turned on end read as a sliver, so the side picture is not drawn. Its long side is its true length, or the kit's mark where that is longer, and its beam follows the picture. A strong current ran east along the shore and most boats landed east of their sectors (sentence 4, row s1-g116-text). Every craft of the wave runs in on one rule, its landing's line square to the shore turned 12 degrees east for the set, starting on that line 700 m out, so the wave comes in together, each craft in its own lane in the order it lands, and no two craft cross. No row gives the set's angle or a craft's lane. The rows time only Company A's touch-down (H+6, 0636) in the first wave, due at H Hour. Each other first-wave company is drawn touching down as its sentence begins, a few minutes either side; no row gives those minutes."
+      }
+     ],
+     "alpha": [
+      [
+       35537,
+       1
+      ],
+      [
+       37037,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "g116",
+     "name": "Company G, 116th",
+     "side": "us",
+     "kind": "company",
+     "sized": "class",
+     "margin": 395,
+     "keys": [
+      {
+       "t": 43520,
+       "lat": 49.3712662,
+       "lon": -0.8729204,
+       "face": -116.1,
+       "len": 150,
+       "depth": 25,
+       "row": "s1-g116-text",
+       "ruling": "The company's block forms where its craft ground, 30 yards short of the outer band (row s1-a116-text), and wades in to the water's edge; the rows give no time for the wade. The rows time only Company A's touch-down (H+6, 0636) in the first wave, due at H Hour. Each other first-wave company is drawn touching down as its sentence begins, a few minutes either side; no row gives those minutes. The company is drawn as a filled block at a company's class frontage, 150 m, and depth, 25 m, never smaller on screen than 56 by 18 px on a desktop or 44 by 15 px on a phone, so it reads as a body at the chapter's zoom; the depth on screen is a reading size, not the formation's. The faint wash around it is the sector stretch the row allows, its margin either way."
+      },
+      {
+       "t": 45320,
+       "lat": 49.3711449,
+       "lon": -0.8730113,
+       "face": -116.1,
+       "len": 150,
+       "depth": 25,
+       "row": "s1-g116-text",
+       "ruling": "The water's edge at H Hour is set 245 m seaward of today's mapped high-water line, just seaward of the outer band of obstacles, 250 yards out (row o-element-c): the tide was low and rising and reached the obstacle belt by 0700 (row n-tide-rise), and Company A's craft grounded about 30 yards short of the outer band (row s1-a116-text). No source read gives the 1944 water's edge as a coordinate. The rows time only Company A's touch-down (H+6, 0636) in the first wave, due at H Hour. Each other first-wave company is drawn touching down as its sentence begins, a few minutes either side; no row gives those minutes. The company is drawn as a filled block at a company's class frontage, 150 m, and depth, 25 m, never smaller on screen than 56 by 18 px on a desktop or 44 by 15 px on a phone, so it reads as a body at the chapter's zoom; the depth on screen is a reading size, not the formation's. The faint wash around it is the sector stretch the row allows, its margin either way."
+      },
+      {
+       "t": 58023,
+       "lat": 49.3693264,
+       "lon": -0.8743756,
+       "face": -116.1,
+       "len": 150,
+       "depth": 25,
+       "ease": "march",
+       "row": "s1-g116-text",
+       "ruling": "The company's progress across the sand is drawn from the rows' words, with no row placing it between the water's edge and the shingle. The rows time only Company A's touch-down (H+6, 0636) in the first wave, due at H Hour. Each other first-wave company is drawn touching down as its sentence begins, a few minutes either side; no row gives those minutes. The company is drawn as a filled block at a company's class frontage, 150 m, and depth, 25 m, never smaller on screen than 56 by 18 px on a desktop or 44 by 15 px on a phone, so it reads as a body at the chapter's zoom; the depth on screen is a reading size, not the formation's. The faint wash around it is the sector stretch the row allows, its margin either way."
+      }
+     ],
+     "alpha": [
+      [
+       43720,
+       0
+      ],
+      [
+       44420,
+       1
+      ]
+     ],
+     "states": [],
+     "named": [
+      [
+       43520,
+       52023,
+       600,
+       800
+      ]
+     ]
+    },
+    {
+     "id": "g116-lcvp-0",
+     "name": "",
+     "side": "us",
+     "kind": "craft",
+     "sized": "class",
+     "art": "lcvp",
+     "wake": true,
+     "keys": [
+      {
+       "t": 2400,
+       "lat": 49.3755766,
+       "lon": -0.8724146,
+       "face": -105.4,
+       "len": 3,
+       "depth": 11,
+       "ruling": "A craft starts its run 700 m seaward of its landing, on the wave's heading, as the chapter opens at H Hour, and runs in a straight line; no row places a craft before it grounds, and 700 m keeps the run-in in the opening frame beside the bluffs. Two craft stand for a company's boat sections, 200 m apart, so their pictures keep clear water between them at the phone's opening zoom; Company A rode British LCAs, drawn with the kit's LCVP picture, which has no LCA. The kit has no picture of a lowered ramp, so a craft that grounds shows surf at its bow and the company's block forms ahead of it. A craft draws with the kit's picture from above, turned so its bow leads along its run; in frames of the run-in and the Dog Green beat its side picture turned on end read as a sliver, so the side picture is not drawn. Its long side is its true length, or the kit's mark where that is longer, and its beam follows the picture. A strong current ran east along the shore and most boats landed east of their sectors (sentence 4, row s1-g116-text). Every craft of the wave runs in on one rule, its landing's line square to the shore turned 12 degrees east for the set, starting on that line 700 m out, so the wave comes in together, each craft in its own lane in the order it lands, and no two craft cross. No row gives the set's angle or a craft's lane."
+      },
+      {
+       "t": 43520,
+       "lat": 49.3716298,
+       "lon": -0.8740812,
+       "face": -105.4,
+       "len": 3,
+       "depth": 11,
+       "ease": "linear",
+       "row": "s1-g116-text",
+       "ruling": "A craft starts its run 700 m seaward of its landing, on the wave's heading, as the chapter opens at H Hour, and runs in a straight line; no row places a craft before it grounds, and 700 m keeps the run-in in the opening frame beside the bluffs. Two craft stand for a company's boat sections, 200 m apart, so their pictures keep clear water between them at the phone's opening zoom; Company A rode British LCAs, drawn with the kit's LCVP picture, which has no LCA. The kit has no picture of a lowered ramp, so a craft that grounds shows surf at its bow and the company's block forms ahead of it. A craft draws with the kit's picture from above, turned so its bow leads along its run; in frames of the run-in and the Dog Green beat its side picture turned on end read as a sliver, so the side picture is not drawn. Its long side is its true length, or the kit's mark where that is longer, and its beam follows the picture. A strong current ran east along the shore and most boats landed east of their sectors (sentence 4, row s1-g116-text). Every craft of the wave runs in on one rule, its landing's line square to the shore turned 12 degrees east for the set, starting on that line 700 m out, so the wave comes in together, each craft in its own lane in the order it lands, and no two craft cross. No row gives the set's angle or a craft's lane. The rows time only Company A's touch-down (H+6, 0636) in the first wave, due at H Hour. Each other first-wave company is drawn touching down as its sentence begins, a few minutes either side; no row gives those minutes."
+      }
+     ],
+     "alpha": [
+      [
+       45520,
+       1
+      ],
+      [
+       47020,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "g116-lcvp-1",
+     "name": "",
+     "side": "us",
+     "kind": "craft",
+     "sized": "class",
+     "art": "lcvp",
+     "wake": true,
+     "keys": [
+      {
+       "t": 2400,
+       "lat": 49.3748852,
+       "lon": -0.8702894,
+       "face": -103.2,
+       "len": 3,
+       "depth": 11,
+       "ruling": "A craft starts its run 700 m seaward of its landing, on the wave's heading, as the chapter opens at H Hour, and runs in a straight line; no row places a craft before it grounds, and 700 m keeps the run-in in the opening frame beside the bluffs. Two craft stand for a company's boat sections, 200 m apart, so their pictures keep clear water between them at the phone's opening zoom; Company A rode British LCAs, drawn with the kit's LCVP picture, which has no LCA. The kit has no picture of a lowered ramp, so a craft that grounds shows surf at its bow and the company's block forms ahead of it. A craft draws with the kit's picture from above, turned so its bow leads along its run; in frames of the run-in and the Dog Green beat its side picture turned on end read as a sliver, so the side picture is not drawn. Its long side is its true length, or the kit's mark where that is longer, and its beam follows the picture. A strong current ran east along the shore and most boats landed east of their sectors (sentence 4, row s1-g116-text). Every craft of the wave runs in on one rule, its landing's line square to the shore turned 12 degrees east for the set, starting on that line 700 m out, so the wave comes in together, each craft in its own lane in the order it lands, and no two craft cross. No row gives the set's angle or a craft's lane."
+      },
+      {
+       "t": 43520,
+       "lat": 49.3708996,
+       "lon": -0.8717225,
+       "face": -103.2,
+       "len": 3,
+       "depth": 11,
+       "ease": "linear",
+       "row": "s1-g116-text",
+       "ruling": "A craft starts its run 700 m seaward of its landing, on the wave's heading, as the chapter opens at H Hour, and runs in a straight line; no row places a craft before it grounds, and 700 m keeps the run-in in the opening frame beside the bluffs. Two craft stand for a company's boat sections, 200 m apart, so their pictures keep clear water between them at the phone's opening zoom; Company A rode British LCAs, drawn with the kit's LCVP picture, which has no LCA. The kit has no picture of a lowered ramp, so a craft that grounds shows surf at its bow and the company's block forms ahead of it. A craft draws with the kit's picture from above, turned so its bow leads along its run; in frames of the run-in and the Dog Green beat its side picture turned on end read as a sliver, so the side picture is not drawn. Its long side is its true length, or the kit's mark where that is longer, and its beam follows the picture. A strong current ran east along the shore and most boats landed east of their sectors (sentence 4, row s1-g116-text). Every craft of the wave runs in on one rule, its landing's line square to the shore turned 12 degrees east for the set, starting on that line 700 m out, so the wave comes in together, each craft in its own lane in the order it lands, and no two craft cross. No row gives the set's angle or a craft's lane. The rows time only Company A's touch-down (H+6, 0636) in the first wave, due at H Hour. Each other first-wave company is drawn touching down as its sentence begins, a few minutes either side; no row gives those minutes."
+      }
+     ],
+     "alpha": [
+      [
+       45520,
+       1
+      ],
+      [
+       47020,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "f116",
+     "name": "Company F, 116th",
+     "side": "us",
+     "kind": "company",
+     "sized": "class",
+     "margin": 245,
+     "keys": [
+      {
+       "t": 53223,
+       "lat": 49.3736125,
+       "lon": -0.8799967,
+       "face": -116.9,
+       "len": 150,
+       "depth": 25,
+       "row": "s1-f116-text",
+       "ruling": "The company's block forms where its craft ground, 30 yards short of the outer band (row s1-a116-text), and wades in to the water's edge; the rows give no time for the wade. The rows time only Company A's touch-down (H+6, 0636) in the first wave, due at H Hour. Each other first-wave company is drawn touching down as its sentence begins, a few minutes either side; no row gives those minutes. The company is drawn as a filled block at a company's class frontage, 150 m, and depth, 25 m, never smaller on screen than 56 by 18 px on a desktop or 44 by 15 px on a phone, so it reads as a body at the chapter's zoom; the depth on screen is a reading size, not the formation's. The faint wash around it is the sector stretch the row allows, its margin either way."
+      },
+      {
+       "t": 55023,
+       "lat": 49.3734921,
+       "lon": -0.8800903,
+       "face": -116.9,
+       "len": 150,
+       "depth": 25,
+       "row": "s1-f116-text",
+       "ruling": "The water's edge at H Hour is set 245 m seaward of today's mapped high-water line, just seaward of the outer band of obstacles, 250 yards out (row o-element-c): the tide was low and rising and reached the obstacle belt by 0700 (row n-tide-rise), and Company A's craft grounded about 30 yards short of the outer band (row s1-a116-text). No source read gives the 1944 water's edge as a coordinate. The rows time only Company A's touch-down (H+6, 0636) in the first wave, due at H Hour. Each other first-wave company is drawn touching down as its sentence begins, a few minutes either side; no row gives those minutes. The company is drawn as a filled block at a company's class frontage, 150 m, and depth, 25 m, never smaller on screen than 56 by 18 px on a desktop or 44 by 15 px on a phone, so it reads as a body at the chapter's zoom; the depth on screen is a reading size, not the formation's. The faint wash around it is the sector stretch the row allows, its margin either way."
+      },
+      {
+       "t": 90479,
+       "lat": 49.3725289,
+       "lon": -0.8808385,
+       "face": -116.9,
+       "len": 150,
+       "depth": 25,
+       "ease": "march",
+       "row": "s1-f116-text",
+       "ruling": "The company's progress across the sand is drawn from the rows' words, with no row placing it between the water's edge and the shingle. The rows time only Company A's touch-down (H+6, 0636) in the first wave, due at H Hour. Each other first-wave company is drawn touching down as its sentence begins, a few minutes either side; no row gives those minutes. The company is drawn as a filled block at a company's class frontage, 150 m, and depth, 25 m, never smaller on screen than 56 by 18 px on a desktop or 44 by 15 px on a phone, so it reads as a body at the chapter's zoom; the depth on screen is a reading size, not the formation's. The faint wash around it is the sector stretch the row allows, its margin either way."
+      }
+     ],
+     "alpha": [
+      [
+       53423,
+       0
+      ],
+      [
+       54123,
+       1
+      ]
+     ],
+     "states": [
+      {
+       "kind": "waver",
+       "from": 55723,
+       "to": 90479,
+       "row": "s1-f116-text",
+       "losses": 0.11,
+       "lossAt": -0.4,
+       "ruling": "The row's three eastern sections lost half their number over the 45 minutes they took to cross; the chapter ends about 20 minutes after they land, so the block loses 0.11 of its strength, drawn as one part going out at its east end."
+      }
+     ],
+     "named": [
+      [
+       53223,
+       65864,
+       600,
+       800
+      ]
+     ]
+    },
+    {
+     "id": "f116-lcvp-0",
+     "name": "",
+     "side": "us",
+     "kind": "craft",
+     "sized": "class",
+     "art": "lcvp",
+     "wake": true,
+     "keys": [
+      {
+       "t": 2400,
+       "lat": 49.3779721,
+       "lon": -0.8794434,
+       "face": -105.6,
+       "len": 3,
+       "depth": 11,
+       "ruling": "A craft starts its run 700 m seaward of its landing, on the wave's heading, as the chapter opens at H Hour, and runs in a straight line; no row places a craft before it grounds, and 700 m keeps the run-in in the opening frame beside the bluffs. Two craft stand for a company's boat sections, 200 m apart, so their pictures keep clear water between them at the phone's opening zoom; Company A rode British LCAs, drawn with the kit's LCVP picture, which has no LCA. The kit has no picture of a lowered ramp, so a craft that grounds shows surf at its bow and the company's block forms ahead of it. A craft draws with the kit's picture from above, turned so its bow leads along its run; in frames of the run-in and the Dog Green beat its side picture turned on end read as a sliver, so the side picture is not drawn. Its long side is its true length, or the kit's mark where that is longer, and its beam follows the picture. A strong current ran east along the shore and most boats landed east of their sectors (sentence 4, row s1-g116-text). Every craft of the wave runs in on one rule, its landing's line square to the shore turned 12 degrees east for the set, starting on that line 700 m out, so the wave comes in together, each craft in its own lane in the order it lands, and no two craft cross. No row gives the set's angle or a craft's lane."
+      },
+      {
+       "t": 53223,
+       "lat": 49.3740292,
+       "lon": -0.8811312,
+       "face": -105.6,
+       "len": 3,
+       "depth": 11,
+       "ease": "linear",
+       "row": "s1-f116-text",
+       "ruling": "A craft starts its run 700 m seaward of its landing, on the wave's heading, as the chapter opens at H Hour, and runs in a straight line; no row places a craft before it grounds, and 700 m keeps the run-in in the opening frame beside the bluffs. Two craft stand for a company's boat sections, 200 m apart, so their pictures keep clear water between them at the phone's opening zoom; Company A rode British LCAs, drawn with the kit's LCVP picture, which has no LCA. The kit has no picture of a lowered ramp, so a craft that grounds shows surf at its bow and the company's block forms ahead of it. A craft draws with the kit's picture from above, turned so its bow leads along its run; in frames of the run-in and the Dog Green beat its side picture turned on end read as a sliver, so the side picture is not drawn. Its long side is its true length, or the kit's mark where that is longer, and its beam follows the picture. A strong current ran east along the shore and most boats landed east of their sectors (sentence 4, row s1-g116-text). Every craft of the wave runs in on one rule, its landing's line square to the shore turned 12 degrees east for the set, starting on that line 700 m out, so the wave comes in together, each craft in its own lane in the order it lands, and no two craft cross. No row gives the set's angle or a craft's lane. The rows time only Company A's touch-down (H+6, 0636) in the first wave, due at H Hour. Each other first-wave company is drawn touching down as its sentence begins, a few minutes either side; no row gives those minutes."
+      }
+     ],
+     "alpha": [
+      [
+       55223,
+       1
+      ],
+      [
+       56723,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "f116-lcvp-1",
+     "name": "",
+     "side": "us",
+     "kind": "craft",
+     "sized": "class",
+     "art": "lcvp",
+     "wake": true,
+     "keys": [
+      {
+       "t": 2400,
+       "lat": 49.3771181,
+       "lon": -0.8768239,
+       "face": -106.8,
+       "len": 3,
+       "depth": 11,
+       "ruling": "A craft starts its run 700 m seaward of its landing, on the wave's heading, as the chapter opens at H Hour, and runs in a straight line; no row places a craft before it grounds, and 700 m keeps the run-in in the opening frame beside the bluffs. Two craft stand for a company's boat sections, 200 m apart, so their pictures keep clear water between them at the phone's opening zoom; Company A rode British LCAs, drawn with the kit's LCVP picture, which has no LCA. The kit has no picture of a lowered ramp, so a craft that grounds shows surf at its bow and the company's block forms ahead of it. A craft draws with the kit's picture from above, turned so its bow leads along its run; in frames of the run-in and the Dog Green beat its side picture turned on end read as a sliver, so the side picture is not drawn. Its long side is its true length, or the kit's mark where that is longer, and its beam follows the picture. A strong current ran east along the shore and most boats landed east of their sectors (sentence 4, row s1-g116-text). Every craft of the wave runs in on one rule, its landing's line square to the shore turned 12 degrees east for the set, starting on that line 700 m out, so the wave comes in together, each craft in its own lane in the order it lands, and no two craft cross. No row gives the set's angle or a craft's lane."
+      },
+      {
+       "t": 53223,
+       "lat": 49.3731992,
+       "lon": -0.8786378,
+       "face": -106.8,
+       "len": 3,
+       "depth": 11,
+       "ease": "linear",
+       "row": "s1-f116-text",
+       "ruling": "A craft starts its run 700 m seaward of its landing, on the wave's heading, as the chapter opens at H Hour, and runs in a straight line; no row places a craft before it grounds, and 700 m keeps the run-in in the opening frame beside the bluffs. Two craft stand for a company's boat sections, 200 m apart, so their pictures keep clear water between them at the phone's opening zoom; Company A rode British LCAs, drawn with the kit's LCVP picture, which has no LCA. The kit has no picture of a lowered ramp, so a craft that grounds shows surf at its bow and the company's block forms ahead of it. A craft draws with the kit's picture from above, turned so its bow leads along its run; in frames of the run-in and the Dog Green beat its side picture turned on end read as a sliver, so the side picture is not drawn. Its long side is its true length, or the kit's mark where that is longer, and its beam follows the picture. A strong current ran east along the shore and most boats landed east of their sectors (sentence 4, row s1-g116-text). Every craft of the wave runs in on one rule, its landing's line square to the shore turned 12 degrees east for the set, starting on that line 700 m out, so the wave comes in together, each craft in its own lane in the order it lands, and no two craft cross. No row gives the set's angle or a craft's lane. The rows time only Company A's touch-down (H+6, 0636) in the first wave, due at H Hour. Each other first-wave company is drawn touching down as its sentence begins, a few minutes either side; no row gives those minutes."
+      }
+     ],
+     "alpha": [
+      [
+       55223,
+       1
+      ],
+      [
+       56723,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "f16",
+     "name": "Company F, 16th",
+     "side": "us",
+     "kind": "company",
+     "sized": "class",
+     "margin": 460,
+     "keys": [
+      {
+       "t": 67064,
+       "lat": 49.3619032,
+       "lon": -0.8371841,
+       "face": -107.4,
+       "len": 150,
+       "depth": 25,
+       "row": "s1-f16-text",
+       "ruling": "The company's block forms where its craft ground, 30 yards short of the outer band (row s1-a116-text), and wades in to the water's edge; the rows give no time for the wade. The rows time only Company A's touch-down (H+6, 0636) in the first wave, due at H Hour. Each other first-wave company is drawn touching down as its sentence begins, a few minutes either side; no row gives those minutes. The company is drawn as a filled block at a company's class frontage, 150 m, and depth, 25 m, never smaller on screen than 56 by 18 px on a desktop or 44 by 15 px on a phone, so it reads as a body at the chapter's zoom; the depth on screen is a reading size, not the formation's. The faint wash around it is the sector stretch the row allows, its margin either way."
+      },
+      {
+       "t": 68864,
+       "lat": 49.3617745,
+       "lon": -0.8372461,
+       "face": -107.4,
+       "len": 150,
+       "depth": 25,
+       "row": "s1-f16-text",
+       "ruling": "The water's edge at H Hour is set 245 m seaward of today's mapped high-water line, just seaward of the outer band of obstacles, 250 yards out (row o-element-c): the tide was low and rising and reached the obstacle belt by 0700 (row n-tide-rise), and Company A's craft grounded about 30 yards short of the outer band (row s1-a116-text). No source read gives the 1944 water's edge as a coordinate. The rows time only Company A's touch-down (H+6, 0636) in the first wave, due at H Hour. Each other first-wave company is drawn touching down as its sentence begins, a few minutes either side; no row gives those minutes. The company is drawn as a filled block at a company's class frontage, 150 m, and depth, 25 m, never smaller on screen than 56 by 18 px on a desktop or 44 by 15 px on a phone, so it reads as a body at the chapter's zoom; the depth on screen is a reading size, not the formation's. The faint wash around it is the sector stretch the row allows, its margin either way."
+      },
+      {
+       "t": 88979,
+       "lat": 49.3599716,
+       "lon": -0.8381139,
+       "face": -107.4,
+       "len": 150,
+       "depth": 25,
+       "ease": "march",
+       "row": "s1-f16-text",
+       "ruling": "The company's progress across the sand is drawn from the rows' words, with no row placing it between the water's edge and the shingle. The rows time only Company A's touch-down (H+6, 0636) in the first wave, due at H Hour. Each other first-wave company is drawn touching down as its sentence begins, a few minutes either side; no row gives those minutes. The company is drawn as a filled block at a company's class frontage, 150 m, and depth, 25 m, never smaller on screen than 56 by 18 px on a desktop or 44 by 15 px on a phone, so it reads as a body at the chapter's zoom; the depth on screen is a reading size, not the formation's. The faint wash around it is the sector stretch the row allows, its margin either way."
+      }
+     ],
+     "alpha": [
+      [
+       67264,
+       0
+      ],
+      [
+       67964,
+       1
+      ]
+     ],
+     "states": [
+      {
+       "kind": "waver",
+       "from": 69564,
+       "to": 88979,
+       "row": "s1-f16-text",
+       "losses": 0.133,
+       "lossAt": 0.4,
+       "ruling": "The row's two sections in front of E-3 lost about a third before the shingle; of the five sections that landed that is 0.133 of the company, drawn as one part going out at the block's west end, nearest the draw."
+      }
+     ],
+     "named": [
+      [
+       67064,
+       77679,
+       600,
+       800
+      ]
+     ]
+    },
+    {
+     "id": "f16-lcvp-0",
+     "name": "",
+     "side": "us",
+     "kind": "craft",
+     "sized": "class",
+     "art": "lcvp",
+     "wake": true,
+     "keys": [
+      {
+       "t": 2400,
+       "lat": 49.3662591,
+       "lon": -0.8378495,
+       "face": -95.7,
+       "len": 3,
+       "depth": 11,
+       "ruling": "A craft starts its run 700 m seaward of its landing, on the wave's heading, as the chapter opens at H Hour, and runs in a straight line; no row places a craft before it grounds, and 700 m keeps the run-in in the opening frame beside the bluffs. Two craft stand for a company's boat sections, 200 m apart, so their pictures keep clear water between them at the phone's opening zoom; Company A rode British LCAs, drawn with the kit's LCVP picture, which has no LCA. The kit has no picture of a lowered ramp, so a craft that grounds shows surf at its bow and the company's block forms ahead of it. A craft draws with the kit's picture from above, turned so its bow leads along its run; in frames of the run-in and the Dog Green beat its side picture turned on end read as a sliver, so the side picture is not drawn. Its long side is its true length, or the kit's mark where that is longer, and its beam follows the picture. A strong current ran east along the shore and most boats landed east of their sectors (sentence 4, row s1-g116-text). Every craft of the wave runs in on one rule, its landing's line square to the shore turned 12 degrees east for the set, starting on that line 700 m out, so the wave comes in together, each craft in its own lane in the order it lands, and no two craft cross. No row gives the set's angle or a craft's lane."
+      },
+      {
+       "t": 67064,
+       "lat": 49.3621856,
+       "lon": -0.8384728,
+       "face": -95.7,
+       "len": 3,
+       "depth": 11,
+       "ease": "linear",
+       "row": "s1-f16-text",
+       "ruling": "A craft starts its run 700 m seaward of its landing, on the wave's heading, as the chapter opens at H Hour, and runs in a straight line; no row places a craft before it grounds, and 700 m keeps the run-in in the opening frame beside the bluffs. Two craft stand for a company's boat sections, 200 m apart, so their pictures keep clear water between them at the phone's opening zoom; Company A rode British LCAs, drawn with the kit's LCVP picture, which has no LCA. The kit has no picture of a lowered ramp, so a craft that grounds shows surf at its bow and the company's block forms ahead of it. A craft draws with the kit's picture from above, turned so its bow leads along its run; in frames of the run-in and the Dog Green beat its side picture turned on end read as a sliver, so the side picture is not drawn. Its long side is its true length, or the kit's mark where that is longer, and its beam follows the picture. A strong current ran east along the shore and most boats landed east of their sectors (sentence 4, row s1-g116-text). Every craft of the wave runs in on one rule, its landing's line square to the shore turned 12 degrees east for the set, starting on that line 700 m out, so the wave comes in together, each craft in its own lane in the order it lands, and no two craft cross. No row gives the set's angle or a craft's lane. The rows time only Company A's touch-down (H+6, 0636) in the first wave, due at H Hour. Each other first-wave company is drawn touching down as its sentence begins, a few minutes either side; no row gives those minutes."
+      }
+     ],
+     "alpha": [
+      [
+       69064,
+       1
+      ],
+      [
+       70564,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "f16-lcvp-1",
+     "name": "",
+     "side": "us",
+     "kind": "craft",
+     "sized": "class",
+     "art": "lcvp",
+     "wake": true,
+     "keys": [
+      {
+       "t": 2400,
+       "lat": 49.3657049,
+       "lon": -0.835316,
+       "face": -95.2,
+       "len": 3,
+       "depth": 11,
+       "ruling": "A craft starts its run 700 m seaward of its landing, on the wave's heading, as the chapter opens at H Hour, and runs in a straight line; no row places a craft before it grounds, and 700 m keeps the run-in in the opening frame beside the bluffs. Two craft stand for a company's boat sections, 200 m apart, so their pictures keep clear water between them at the phone's opening zoom; Company A rode British LCAs, drawn with the kit's LCVP picture, which has no LCA. The kit has no picture of a lowered ramp, so a craft that grounds shows surf at its bow and the company's block forms ahead of it. A craft draws with the kit's picture from above, turned so its bow leads along its run; in frames of the run-in and the Dog Green beat its side picture turned on end read as a sliver, so the side picture is not drawn. Its long side is its true length, or the kit's mark where that is longer, and its beam follows the picture. A strong current ran east along the shore and most boats landed east of their sectors (sentence 4, row s1-g116-text). Every craft of the wave runs in on one rule, its landing's line square to the shore turned 12 degrees east for the set, starting on that line 700 m out, so the wave comes in together, each craft in its own lane in the order it lands, and no two craft cross. No row gives the set's angle or a craft's lane."
+      },
+      {
+       "t": 67064,
+       "lat": 49.3616281,
+       "lon": -0.8358848,
+       "face": -95.2,
+       "len": 3,
+       "depth": 11,
+       "ease": "linear",
+       "row": "s1-f16-text",
+       "ruling": "A craft starts its run 700 m seaward of its landing, on the wave's heading, as the chapter opens at H Hour, and runs in a straight line; no row places a craft before it grounds, and 700 m keeps the run-in in the opening frame beside the bluffs. Two craft stand for a company's boat sections, 200 m apart, so their pictures keep clear water between them at the phone's opening zoom; Company A rode British LCAs, drawn with the kit's LCVP picture, which has no LCA. The kit has no picture of a lowered ramp, so a craft that grounds shows surf at its bow and the company's block forms ahead of it. A craft draws with the kit's picture from above, turned so its bow leads along its run; in frames of the run-in and the Dog Green beat its side picture turned on end read as a sliver, so the side picture is not drawn. Its long side is its true length, or the kit's mark where that is longer, and its beam follows the picture. A strong current ran east along the shore and most boats landed east of their sectors (sentence 4, row s1-g116-text). Every craft of the wave runs in on one rule, its landing's line square to the shore turned 12 degrees east for the set, starting on that line 700 m out, so the wave comes in together, each craft in its own lane in the order it lands, and no two craft cross. No row gives the set's angle or a craft's lane. The rows time only Company A's touch-down (H+6, 0636) in the first wave, due at H Hour. Each other first-wave company is drawn touching down as its sentence begins, a few minutes either side; no row gives those minutes."
+      }
+     ],
+     "alpha": [
+      [
+       69064,
+       1
+      ],
+      [
+       70564,
+       0
+      ]
+     ]
+    }
+   ],
+   "fixtures": [
+    {
+     "id": "d1-wall",
+     "kind": "antitank-wall",
+     "side": "de",
+     "row": "g-d1-wall",
+     "line": [
+      [
+       49.3790378,
+       -0.9031083
+      ],
+      [
+       49.3788816,
+       -0.9027707
+      ]
+     ],
+     "ruling": "Drawn 30 m long through the plaque that marks its site, along the shore and so square to the draw road, closing it; row g-bigot-d1-wall says it crossed the road, 12 to 14 feet high, and no row gives its length."
+    },
+    {
+     "id": "d1-wire",
+     "kind": "wire",
+     "side": "de",
+     "row": "g-ob-wire-seawall",
+     "line": [
+      [
+       49.3805809,
+       -0.9048497
+      ],
+      [
+       49.3804812,
+       -0.9045242
+      ],
+      [
+       49.3803797,
+       -0.9042471
+      ],
+      [
+       49.3802557,
+       -0.9040017
+      ],
+      [
+       49.3801178,
+       -0.9037632
+      ],
+      [
+       49.3799739,
+       -0.9035312
+      ],
+      [
+       49.3798276,
+       -0.9032976
+      ],
+      [
+       49.3796635,
+       -0.9030693
+      ],
+      [
+       49.3794915,
+       -0.9028211
+      ],
+      [
+       49.3793387,
+       -0.9025059
+      ],
+      [
+       49.3791959,
+       -0.9021758
+      ],
+      [
+       49.3790624,
+       -0.9018347
+      ],
+      [
+       49.3789299,
+       -0.9014927
+      ],
+      [
+       49.3787999,
+       -0.9011483
+      ],
+      [
+       49.3786685,
+       -0.9008049
+      ],
+      [
+       49.3785364,
+       -0.9004623
+      ],
+      [
+       49.3783988,
+       -0.9001244
+      ],
+      [
+       49.3782566,
+       -0.8997907
+      ],
+      [
+       49.3781125,
+       -0.8994586
+      ],
+      [
+       49.3779681,
+       -0.8991267
+      ],
+      [
+       49.3778235,
+       -0.8987952
+      ],
+      [
+       49.3776787,
+       -0.8984638
+      ],
+      [
+       49.377534,
+       -0.8981323
+      ],
+      [
+       49.3773906,
+       -0.8977997
+      ],
+      [
+       49.377248,
+       -0.8974661
+      ],
+      [
+       49.3771074,
+       -0.8971306
+      ],
+      [
+       49.3769687,
+       -0.8967934
+      ],
+      [
+       49.3768325,
+       -0.8964538
+      ],
+      [
+       49.3766998,
+       -0.8961107
+      ],
+      [
+       49.3765695,
+       -0.8957657
+      ],
+      [
+       49.3764428,
+       -0.8954175
+      ],
+      [
+       49.3763212,
+       -0.8950653
+      ],
+      [
+       49.3762038,
+       -0.8947099
+      ],
+      [
+       49.3760853,
+       -0.8943583
+      ],
+      [
+       49.3759593,
+       -0.8940185
+      ],
+      [
+       49.3758349,
+       -0.8936766
+      ],
+      [
+       49.3757093,
+       -0.8933372
+      ],
+      [
+       49.3755829,
+       -0.8929959
+      ],
+      [
+       49.3754527,
+       -0.89266
+      ],
+      [
+       49.3753234,
+       -0.8923203
+      ],
+      [
+       49.3752041,
+       -0.8919659
+      ]
+     ],
+     "ruling": "The row puts the wire on top of the sea wall at the beach's western end, and row g-seawall puts the wall in the Vierville sector; the wire is drawn on today's mapped high-water line from 250 m west of D-1 to the east end of Dog Green. No row gives its ends."
+    },
+    {
+     "id": "lm-w-trench",
+     "kind": "fire-trench",
+     "side": "de",
+     "row": "g-m2-lm-w-trench",
+     "line": [
+      [
+       49.3719653,
+       -0.8829725
+      ],
+      [
+       49.3714744,
+       -0.8814759
+      ]
+     ]
+    },
+    {
+     "id": "lm-w-wire",
+     "kind": "wire",
+     "side": "de",
+     "row": "g-m2-lm-w-wire",
+     "line": [
+      [
+       49.3721303,
+       -0.8830261
+      ],
+      [
+       49.3715476,
+       -0.88125
+      ]
+     ]
+    },
+    {
+     "id": "lm-e-trench",
+     "kind": "fire-trench",
+     "side": "de",
+     "row": "g-m2-lm-e-trench",
+     "line": [
+      [
+       49.3704407,
+       -0.8793133
+      ],
+      [
+       49.3703286,
+       -0.8791512
+      ],
+      [
+       49.3701812,
+       -0.8790163
+      ],
+      [
+       49.3700661,
+       -0.8788452
+      ],
+      [
+       49.3700365,
+       -0.8786874
+      ],
+      [
+       49.3700421,
+       -0.8785249
+      ],
+      [
+       49.3700477,
+       -0.8783624
+      ],
+      [
+       49.3701123,
+       -0.8782448
+      ]
+     ]
+    },
+    {
+     "id": "lm-e-wire",
+     "kind": "wire",
+     "side": "de",
+     "row": "g-m2-lm-e-wire",
+     "line": [
+      [
+       49.3708211,
+       -0.8797091
+      ],
+      [
+       49.3701115,
+       -0.8776807
+      ]
+     ]
+    },
+    {
+     "id": "lm-wb-trench",
+     "kind": "fire-trench",
+     "side": "de",
+     "row": "g-m2-lm-wb-trench",
+     "line": [
+      [
+       49.3706111,
+       -0.8848413
+      ],
+      [
+       49.3705843,
+       -0.8846248
+      ],
+      [
+       49.3704749,
+       -0.8843364
+      ],
+      [
+       49.3703716,
+       -0.8841562
+      ],
+      [
+       49.3702685,
+       -0.8840889
+      ],
+      [
+       49.3701478,
+       -0.8840803
+      ],
+      [
+       49.3699889,
+       -0.8841576
+      ],
+      [
+       49.3698684,
+       -0.8842393
+      ],
+      [
+       49.3698068,
+       -0.884411
+      ]
+     ]
+    },
+    {
+     "id": "lm-wb-wire",
+     "kind": "wire",
+     "side": "de",
+     "row": "g-m2-lm-wb-wire",
+     "line": [
+      [
+       49.3711024,
+       -0.884632
+      ],
+      [
+       49.3705535,
+       -0.8837674
+      ]
+     ]
+    },
+    {
+     "id": "lm-eb-trench",
+     "kind": "fire-trench",
+     "side": "de",
+     "row": "g-m2-lm-eb-trench",
+     "line": [
+      [
+       49.3681109,
+       -0.8784551
+      ],
+      [
+       49.3679126,
+       -0.8777608
+      ],
+      [
+       49.3678057,
+       -0.8771429
+      ],
+      [
+       49.3676428,
+       -0.8764891
+      ]
+     ]
+    },
+    {
+     "id": "lbl-d1",
+     "kind": "label",
+     "at": [
+      49.3770465,
+      -0.9053968
+     ],
+     "label": "Vierville draw",
+     "labels": [
+      [
+       23981,
+       42320
+      ]
+     ],
+     "row": "g-d1-exit",
+     "ruling": "The label sits 330 m inland of the draw's mouth, clear of the beach."
+    },
+    {
+     "id": "lbl-dog-green",
+     "kind": "label",
+     "at": [
+      49.379757,
+      -0.8950324
+     ],
+     "label": "Dog Green",
+     "labels": [
+      [
+       32937,
+       42320
+      ]
+     ],
+     "row": "s1-a116-text",
+     "ruling": "The label sits on the sector's middle, 330 m seaward of today's high-water line, clear of the beach."
+    },
+    {
+     "id": "lbl-dog-white",
+     "kind": "label",
+     "at": [
+      49.3765123,
+      -0.8860414
+     ],
+     "label": "Dog White",
+     "labels": [
+      [
+       42320,
+       52023
+      ]
+     ],
+     "row": "s1-f116-text",
+     "ruling": "The label sits on the sector's middle, 330 m seaward of today's high-water line, clear of the beach. The sector's ends come from rows s1-a116-text and s1-f116-text."
+    },
+    {
+     "id": "lbl-d3",
+     "kind": "label",
+     "at": [
+      49.368676,
+      -0.8838314
+     ],
+     "label": "Les Moulins draw",
+     "labels": [
+      [
+       52023,
+       65864
+      ]
+     ],
+     "row": "g-d3-exit",
+     "ruling": "The label sits 360 m inland of the draw's mouth, clear of the smoke and the beach."
+    },
+    {
+     "id": "lbl-d3-sp",
+     "kind": "label",
+     "at": [
+      49.3701431,
+      -0.8818065
+     ],
+     "label": "Strongpoints",
+     "labels": [
+      [
+       52023,
+       65864
+      ]
+     ],
+     "row": "g-m2-lm-w-trench",
+     "ruling": "The label sits in the draw between the strongpoints Map No. 2 draws either side of it, 150 m inland."
+    },
+    {
+     "id": "lbl-fox-green",
+     "kind": "label",
+     "at": [
+      49.3631467,
+      -0.8397523
+     ],
+     "label": "Fox Green",
+     "labels": [
+      [
+       65864,
+       77679
+      ]
+     ],
+     "row": "s1-f16-text",
+     "ruling": "The label sits on the sector's middle, 330 m seaward of today's high-water line, clear of the beach."
+    },
+    {
+     "id": "lbl-e3",
+     "kind": "label",
+     "at": [
+      49.3581218,
+      -0.8455602
+     ],
+     "label": "E-3 draw",
+     "labels": [
+      [
+       65864,
+       77679
+      ]
+     ],
+     "row": "g-e3-exit",
+     "ruling": "The label sits 330 m inland of the draw's mouth."
+    }
+   ],
+   "guns": [],
+   "effects": [
+    {
+     "kind": "fire",
+     "weapon": "indirect",
+     "target": "b743-lct-1",
+     "from": 17881,
+     "ms": 7000,
+     "every": 1400,
+     "row": "s1-b743",
+     "ruling": "The row says the company suffered from artillery fire and its command LCT sank just off shore; the shells are drawn as near misses falling beside that craft over its last 7 s, one every 1.4 s, a reading rate. Row g-percee places much of the artillery at this end of the beach toward Pointe de la Percee, off the frame, so the fire has no line."
+    },
+    {
+     "kind": "fire",
+     "weapon": "indirect",
+     "target": "b743-lct-0",
+     "from": 19881,
+     "ms": 5000,
+     "every": 1900,
+     "row": "s1-b743",
+     "ruling": "Near misses beside the western tank craft on its run in, from the same row and at a reading rate."
+    },
+    {
+     "kind": "fire",
+     "weapon": "indirect",
+     "target": "a116-lcvp-0",
+     "from": 28337,
+     "ms": 5000,
+     "every": 1250,
+     "row": "s1-a116-har",
+     "ruling": "The row says one craft was hit four times by mortar fire; four rounds fall beside one craft over its last 5 s, drawn as near misses, since the kit has no hit on a craft."
+    },
+    {
+     "kind": "fire",
+     "weapon": "gun",
+     "piece": "d1-cas",
+     "target": "a116",
+     "from": 35737,
+     "ms": 41942,
+     "every": 2400,
+     "row": "g-sp-d1-casemate",
+     "ruling": "The casemate's gun fires east down Dog Green, as the row's caption says, into Company A. The interval is a reading rate; no row gives one."
+    },
+    {
+     "kind": "fire",
+     "weapon": "mg",
+     "piece": "d1-cas",
+     "target": "a116",
+     "from": 34737,
+     "ms": 42942,
+     "every": 260,
+     "row": "s1-a116-text",
+     "ruling": "The rows place one work at the draw's mouth, the casemate on the beach flat, and no machine gun; machine guns were the basic weapon in every emplacement (row g-ob-mg-basic), so the casemate's machine guns fire on Company A, in bursts of eight rounds that graze along and across the company and the open sand either side, one burst every 260 ms in this stream, a reading rate; no row gives one. The three streams keep the volume the draw's mouth fired with before the parts were sourced."
+    },
+    {
+     "kind": "fire",
+     "weapon": "mg",
+     "piece": "d1-cas",
+     "target": "a116",
+     "from": 34737,
+     "ms": 42942,
+     "every": 340,
+     "row": "s1-a116-text",
+     "ruling": "The rows place one work at the draw's mouth, the casemate on the beach flat, and no machine gun; machine guns were the basic weapon in every emplacement (row g-ob-mg-basic), so the casemate's machine guns fire on Company A, in bursts of eight rounds that graze along and across the company and the open sand either side, one burst every 340 ms in this stream, a reading rate; no row gives one. The three streams keep the volume the draw's mouth fired with before the parts were sourced."
+    },
+    {
+     "kind": "fire",
+     "weapon": "mg",
+     "piece": "d1-cas",
+     "target": "a116",
+     "from": 35137,
+     "ms": 42542,
+     "every": 300,
+     "row": "s1-a116-text",
+     "ruling": "The rows place one work at the draw's mouth, the casemate on the beach flat, and no machine gun; machine guns were the basic weapon in every emplacement (row g-ob-mg-basic), so the casemate's machine guns fire on Company A, in bursts of eight rounds that graze along and across the company and the open sand either side, one burst every 300 ms in this stream, a reading rate; no row gives one. The three streams keep the volume the draw's mouth fired with before the parts were sourced."
+    },
+    {
+     "kind": "fire",
+     "weapon": "mg",
+     "piece": "d1-cas",
+     "target": "a116-lcvp-0",
+     "from": 31037,
+     "ms": 5800,
+     "every": 420,
+     "row": "s1-a116-text",
+     "ruling": "The casemate's machine guns fire among Company A's craft as they ground and lower their ramps, drawn as near misses splashing beside them, one burst every 420 ms, a reading rate."
+    },
+    {
+     "kind": "fire",
+     "weapon": "mg",
+     "piece": "d1-cas",
+     "target": "a116-lcvp-1",
+     "from": 31337,
+     "ms": 5800,
+     "every": 420,
+     "row": "s1-a116-text",
+     "ruling": "The casemate's machine guns fire among Company A's craft as they ground and lower their ramps, drawn as near misses splashing beside them, one burst every 420 ms, a reading rate."
+    },
+    {
+     "kind": "fire",
+     "weapon": "indirect",
+     "target": "a116",
+     "from": 35037,
+     "ms": 42642,
+     "every": 900,
+     "row": "s1-a116-har",
+     "ruling": "The row names mortar fire on Company A's craft; mortar rounds keep falling on the company as it crosses, one every 900 ms, a reading rate."
+    },
+    {
+     "kind": "fire",
+     "weapon": "indirect",
+     "target": "a116",
+     "from": 35637,
+     "ms": 42042,
+     "every": 1700,
+     "row": "g-percee",
+     "ruling": "The row says much of the artillery fire at this end of the beach came from toward Pointe de la Percee, off the frame, so it falls with no line, one round every 1.7 s, a reading rate."
+    },
+    {
+     "kind": "fire",
+     "weapon": "gun",
+     "piece": "b743-0",
+     "target": "d1-cas",
+     "from": 30681,
+     "ms": 59598,
+     "every": 3400,
+     "row": "s1-b743",
+     "ruling": "The row says the tanks fired from the water's edge on enemy positions; each mark fires on the D-1 casemate, the work the row's draw faces. The interval is a reading rate; no row gives one."
+    },
+    {
+     "kind": "fire",
+     "weapon": "gun",
+     "piece": "b743-1",
+     "target": "d1-cas",
+     "from": 31481,
+     "ms": 58798,
+     "every": 3400,
+     "row": "s1-b743",
+     "ruling": "The row says the tanks fired from the water's edge on enemy positions; each mark fires on the D-1 casemate, the work the row's draw faces. The interval is a reading rate; no row gives one."
+    },
+    {
+     "kind": "fire",
+     "weapon": "gun",
+     "piece": "b743-2",
+     "target": "d1-cas",
+     "from": 32281,
+     "ms": 57998,
+     "every": 3400,
+     "row": "s1-b743",
+     "ruling": "The row says the tanks fired from the water's edge on enemy positions; each mark fires on the D-1 casemate, the work the row's draw faces. The interval is a reading rate; no row gives one."
+    },
+    {
+     "kind": "fire",
+     "weapon": "gun",
+     "piece": "b743-3",
+     "target": "d1-cas",
+     "from": 33081,
+     "ms": 57198,
+     "every": 3400,
+     "row": "s1-b743",
+     "ruling": "The row says the tanks fired from the water's edge on enemy positions; each mark fires on the D-1 casemate, the work the row's draw faces. The interval is a reading rate; no row gives one."
+    },
+    {
+     "kind": "fire",
+     "weapon": "mg",
+     "piece": "lm-w-mg2",
+     "target": "f116",
+     "from": 55723,
+     "ms": 34756,
+     "every": 840,
+     "row": "s1-f116-text",
+     "ruling": "The row says the eastern sections came under concentrated fire in front of the fortified draw without placing its guns; the fire comes from the two beach works Map No. 2 draws with fire arrows nearest the company, the west trench's machine gun and the east pillbox, one burst every 840 ms from each, the volume of one stream every 420 ms. The interval is a reading rate; no row gives one."
+    },
+    {
+     "kind": "fire",
+     "weapon": "mg",
+     "piece": "lm-e-pill1",
+     "target": "f116",
+     "from": 55723,
+     "ms": 34756,
+     "every": 840,
+     "row": "s1-f116-text",
+     "ruling": "The row says the eastern sections came under concentrated fire in front of the fortified draw without placing its guns; the fire comes from the two beach works Map No. 2 draws with fire arrows nearest the company, the west trench's machine gun and the east pillbox, one burst every 840 ms from each, the volume of one stream every 420 ms. The interval is a reading rate; no row gives one."
+    },
+    {
+     "kind": "fire",
+     "weapon": "mg",
+     "at": [
+      49.3589583,
+      -0.8453793
+     ],
+     "target": "f16",
+     "from": 69564,
+     "ms": 19415,
+     "every": 450,
+     "row": "s1-f16-text",
+     "ruling": "The row puts two sections in front of the strongpoints defending E-3 without placing them; the machine-gun fire comes from the draw's mouth, the point of row g-e3-exit. The interval is a reading rate; no row gives one."
+    },
+    {
+     "kind": "fire",
+     "weapon": "indirect",
+     "target": "f16",
+     "from": 70064,
+     "ms": 18915,
+     "every": 1300,
+     "row": "s1-f16-text",
+     "ruling": "The row names mortars as well as machine guns; mortar rounds fall on the block. The interval is a reading rate; no row gives one."
+    },
+    {
+     "kind": "smoke",
+     "route": [
+      [
+       49.3724085,
+       -0.8889028
+      ],
+      [
+       49.3718403,
+       -0.8872166
+      ],
+      [
+       49.371275,
+       -0.8854903
+      ],
+      [
+       49.3705938,
+       -0.88374
+      ]
+     ],
+     "from": 42920,
+     "ms": 47559,
+     "row": "c-smoke-dog-red",
+     "ruling": "Several hundred yards of bluff west of les Moulins draw is drawn as a line 430 m long, 170 m inland of today's high-water line, ending 90 m west of the draw's road; the smoke drifts east along it, as the row's note reads. It is shown from Company G's run-in; the row gives no time."
+    },
+    {
+     "kind": "surf",
+     "route": [
+      [
+       49.3892813,
+       -0.9189334
+      ],
+      [
+       49.3890751,
+       -0.9186627
+      ],
+      [
+       49.3888705,
+       -0.9183874
+      ],
+      [
+       49.3886628,
+       -0.9181667
+      ],
+      [
+       49.3884553,
+       -0.9180151
+      ],
+      [
+       49.388202,
+       -0.9179344
+      ],
+      [
+       49.3879667,
+       -0.9179042
+      ],
+      [
+       49.3877468,
+       -0.9178662
+      ],
+      [
+       49.3875464,
+       -0.9177348
+      ],
+      [
+       49.3873319,
+       -0.9174969
+      ],
+      [
+       49.387193,
+       -0.917231
+      ],
+      [
+       49.3870713,
+       -0.9168905
+      ],
+      [
+       49.3869893,
+       -0.9165219
+      ],
+      [
+       49.3869231,
+       -0.9161771
+      ],
+      [
+       49.3868555,
+       -0.915836
+      ],
+      [
+       49.386803,
+       -0.9154889
+      ],
+      [
+       49.3867685,
+       -0.9151082
+      ],
+      [
+       49.3867148,
+       -0.9146528
+      ],
+      [
+       49.3866601,
+       -0.9142138
+      ],
+      [
+       49.3866001,
+       -0.9137336
+      ],
+      [
+       49.3865206,
+       -0.9132438
+      ],
+      [
+       49.3864245,
+       -0.9128108
+      ],
+      [
+       49.386276,
+       -0.912333
+      ],
+      [
+       49.3861328,
+       -0.9119026
+      ],
+      [
+       49.3859993,
+       -0.9115087
+      ],
+      [
+       49.385802,
+       -0.9110656
+      ],
+      [
+       49.3856184,
+       -0.9106762
+      ],
+      [
+       49.3854607,
+       -0.9103059
+      ],
+      [
+       49.3852786,
+       -0.9099147
+      ],
+      [
+       49.3850852,
+       -0.9095237
+      ],
+      [
+       49.3849211,
+       -0.9091607
+      ],
+      [
+       49.3847832,
+       -0.908813
+      ],
+      [
+       49.38464,
+       -0.9084265
+      ],
+      [
+       49.3845053,
+       -0.9080417
+      ],
+      [
+       49.384362,
+       -0.9076521
+      ],
+      [
+       49.384249,
+       -0.9072843
+      ],
+      [
+       49.3841424,
+       -0.9069068
+      ],
+      [
+       49.3840096,
+       -0.9065783
+      ],
+      [
+       49.3838485,
+       -0.9062574
+      ],
+      [
+       49.3836934,
+       -0.9059338
+      ],
+      [
+       49.3835501,
+       -0.905634
+      ],
+      [
+       49.3833809,
+       -0.9052868
+      ],
+      [
+       49.3832073,
+       -0.9049167
+      ],
+      [
+       49.38309,
+       -0.9046602
+      ],
+      [
+       49.3829068,
+       -0.9042375
+      ],
+      [
+       49.3827046,
+       -0.9037637
+      ],
+      [
+       49.3825471,
+       -0.9033437
+      ],
+      [
+       49.3824098,
+       -0.9029846
+      ],
+      [
+       49.382285,
+       -0.9026239
+      ],
+      [
+       49.3821829,
+       -0.9022992
+      ],
+      [
+       49.3820606,
+       -0.9020592
+      ],
+      [
+       49.3819182,
+       -0.901817
+      ],
+      [
+       49.3817495,
+       -0.9015505
+      ],
+      [
+       49.3815775,
+       -0.9012823
+      ],
+      [
+       49.3813762,
+       -0.9010082
+      ],
+      [
+       49.3811851,
+       -0.9006574
+      ],
+      [
+       49.3810158,
+       -0.9002759
+      ],
+      [
+       49.3808602,
+       -0.8998802
+      ],
+      [
+       49.3806719,
+       -0.8994122
+      ],
+      [
+       49.3805489,
+       -0.899074
+      ],
+      [
+       49.3804583,
+       -0.8988095
+      ],
+      [
+       49.3803182,
+       -0.8984546
+      ],
+      [
+       49.3801632,
+       -0.8980841
+      ],
+      [
+       49.3800031,
+       -0.8977149
+      ],
+      [
+       49.3798433,
+       -0.8973482
+      ],
+      [
+       49.3796783,
+       -0.8969699
+      ],
+      [
+       49.3795087,
+       -0.8965814
+      ],
+      [
+       49.3793408,
+       -0.8961949
+      ],
+      [
+       49.3791842,
+       -0.8958311
+      ],
+      [
+       49.3790353,
+       -0.8954805
+      ],
+      [
+       49.37889,
+       -0.8951301
+      ],
+      [
+       49.3787405,
+       -0.89476
+      ],
+      [
+       49.3785765,
+       -0.8943362
+      ],
+      [
+       49.3784367,
+       -0.8939639
+      ],
+      [
+       49.3783025,
+       -0.8935871
+      ],
+      [
+       49.3781739,
+       -0.8932058
+      ],
+      [
+       49.3780512,
+       -0.8928249
+      ],
+      [
+       49.3779144,
+       -0.8924521
+      ],
+      [
+       49.3777774,
+       -0.8920769
+      ],
+      [
+       49.3776385,
+       -0.891701
+      ],
+      [
+       49.3774967,
+       -0.8913229
+      ],
+      [
+       49.3773507,
+       -0.8909433
+      ],
+      [
+       49.3772076,
+       -0.8905487
+      ],
+      [
+       49.3770709,
+       -0.8901436
+      ],
+      [
+       49.3769287,
+       -0.8897243
+      ],
+      [
+       49.3767854,
+       -0.8893036
+      ],
+      [
+       49.376645,
+       -0.8888934
+      ],
+      [
+       49.3765286,
+       -0.8885553
+      ],
+      [
+       49.3763891,
+       -0.8881547
+      ],
+      [
+       49.3762488,
+       -0.8877549
+      ],
+      [
+       49.3761076,
+       -0.8873557
+      ],
+      [
+       49.3759658,
+       -0.8869571
+      ],
+      [
+       49.3758255,
+       -0.8865593
+      ],
+      [
+       49.3756868,
+       -0.8861604
+      ],
+      [
+       49.3755503,
+       -0.8857628
+      ],
+      [
+       49.3754163,
+       -0.885367
+      ],
+      [
+       49.3752843,
+       -0.8849716
+      ],
+      [
+       49.3751299,
+       -0.8845079
+      ],
+      [
+       49.3749901,
+       -0.8840874
+      ],
+      [
+       49.3748559,
+       -0.8836817
+      ],
+      [
+       49.374723,
+       -0.8832752
+      ],
+      [
+       49.3745922,
+       -0.8828698
+      ],
+      [
+       49.3744626,
+       -0.882484
+      ],
+      [
+       49.3743187,
+       -0.8821201
+      ],
+      [
+       49.3741744,
+       -0.8817544
+      ],
+      [
+       49.3740284,
+       -0.8813854
+      ],
+      [
+       49.3738781,
+       -0.8810267
+      ],
+      [
+       49.37373,
+       -0.8806576
+      ],
+      [
+       49.3735962,
+       -0.8802601
+      ],
+      [
+       49.3734783,
+       -0.8798878
+      ],
+      [
+       49.3733373,
+       -0.879431
+      ],
+      [
+       49.3731992,
+       -0.8789718
+      ],
+      [
+       49.373085,
+       -0.8785763
+      ],
+      [
+       49.3729771,
+       -0.8782103
+      ],
+      [
+       49.3728649,
+       -0.8778122
+      ],
+      [
+       49.3727319,
+       -0.8773794
+      ],
+      [
+       49.3726013,
+       -0.8769948
+      ],
+      [
+       49.3724547,
+       -0.8765954
+      ],
+      [
+       49.3723061,
+       -0.8762111
+      ],
+      [
+       49.3721625,
+       -0.8758231
+      ],
+      [
+       49.372006,
+       -0.8754459
+      ],
+      [
+       49.3718577,
+       -0.8750649
+      ],
+      [
+       49.3717254,
+       -0.8746746
+      ],
+      [
+       49.3715964,
+       -0.8742758
+      ],
+      [
+       49.37145,
+       -0.8738414
+      ],
+      [
+       49.371337,
+       -0.8734822
+      ],
+      [
+       49.3712262,
+       -0.8731156
+      ],
+      [
+       49.3711099,
+       -0.872734
+      ],
+      [
+       49.3709943,
+       -0.8723562
+      ],
+      [
+       49.3708667,
+       -0.8719397
+      ],
+      [
+       49.3707495,
+       -0.8715573
+      ],
+      [
+       49.37062,
+       -0.8711346
+      ],
+      [
+       49.3704962,
+       -0.8707307
+      ],
+      [
+       49.3703767,
+       -0.8703176
+      ],
+      [
+       49.3702589,
+       -0.8699073
+      ],
+      [
+       49.3701481,
+       -0.8695193
+      ],
+      [
+       49.3700328,
+       -0.8691344
+      ],
+      [
+       49.3699188,
+       -0.8687489
+      ],
+      [
+       49.3698048,
+       -0.8683676
+      ],
+      [
+       49.3696864,
+       -0.8679885
+      ],
+      [
+       49.3695695,
+       -0.8675929
+      ],
+      [
+       49.3694566,
+       -0.8671707
+      ],
+      [
+       49.3693511,
+       -0.8667437
+      ],
+      [
+       49.3692446,
+       -0.8662861
+      ],
+      [
+       49.3691511,
+       -0.8658478
+      ],
+      [
+       49.3690647,
+       -0.8654176
+      ],
+      [
+       49.3689736,
+       -0.8649969
+      ],
+      [
+       49.3688686,
+       -0.8645585
+      ],
+      [
+       49.3687584,
+       -0.864133
+      ],
+      [
+       49.3686405,
+       -0.8637132
+      ],
+      [
+       49.3685078,
+       -0.863278
+      ],
+      [
+       49.3683716,
+       -0.8628437
+      ],
+      [
+       49.3682362,
+       -0.8624128
+      ],
+      [
+       49.3681012,
+       -0.8619833
+      ],
+      [
+       49.3679663,
+       -0.8615536
+      ],
+      [
+       49.3678335,
+       -0.8611269
+      ],
+      [
+       49.3677029,
+       -0.8607032
+      ],
+      [
+       49.3675749,
+       -0.8602818
+      ],
+      [
+       49.3674588,
+       -0.8598875
+      ],
+      [
+       49.3673458,
+       -0.859491
+      ],
+      [
+       49.3672354,
+       -0.8590929
+      ],
+      [
+       49.367122,
+       -0.8586971
+      ],
+      [
+       49.3670027,
+       -0.858308
+      ],
+      [
+       49.3668871,
+       -0.8579155
+      ],
+      [
+       49.3667708,
+       -0.8575232
+      ],
+      [
+       49.3666548,
+       -0.857121
+      ],
+      [
+       49.3665434,
+       -0.8567152
+      ],
+      [
+       49.3664394,
+       -0.8563003
+      ],
+      [
+       49.3663371,
+       -0.8558722
+      ],
+      [
+       49.3662348,
+       -0.8554441
+      ],
+      [
+       49.3661317,
+       -0.8550167
+      ],
+      [
+       49.366034,
+       -0.8546144
+      ],
+      [
+       49.3659362,
+       -0.8542176
+      ],
+      [
+       49.3658274,
+       -0.8537855
+      ],
+      [
+       49.3657167,
+       -0.8533545
+      ],
+      [
+       49.3656044,
+       -0.8529245
+      ],
+      [
+       49.3654913,
+       -0.8524949
+      ],
+      [
+       49.3653773,
+       -0.8520658
+      ],
+      [
+       49.365263,
+       -0.851637
+      ],
+      [
+       49.365142,
+       -0.8511833
+      ],
+      [
+       49.3650281,
+       -0.8507561
+      ],
+      [
+       49.3649142,
+       -0.8503294
+      ],
+      [
+       49.3648005,
+       -0.849903
+      ],
+      [
+       49.3646875,
+       -0.8494794
+      ],
+      [
+       49.3645784,
+       -0.8490892
+      ],
+      [
+       49.3644662,
+       -0.8486951
+      ],
+      [
+       49.3643498,
+       -0.8482909
+      ],
+      [
+       49.3642312,
+       -0.84788
+      ],
+      [
+       49.364111,
+       -0.8474638
+      ],
+      [
+       49.3639951,
+       -0.8470465
+      ],
+      [
+       49.3638897,
+       -0.8466233
+      ],
+      [
+       49.3637921,
+       -0.8461974
+      ],
+      [
+       49.3636981,
+       -0.8457746
+      ],
+      [
+       49.3636065,
+       -0.8453714
+      ],
+      [
+       49.3635245,
+       -0.8449928
+      ],
+      [
+       49.3634259,
+       -0.8445893
+      ],
+      [
+       49.3633205,
+       -0.8441839
+      ],
+      [
+       49.3632126,
+       -0.84378
+      ],
+      [
+       49.3631081,
+       -0.8433742
+      ],
+      [
+       49.3630054,
+       -0.8429428
+      ],
+      [
+       49.3629091,
+       -0.8425141
+      ],
+      [
+       49.3628186,
+       -0.8420928
+      ],
+      [
+       49.3627341,
+       -0.8416785
+      ],
+      [
+       49.3626506,
+       -0.8412614
+      ],
+      [
+       49.3625645,
+       -0.8408271
+      ],
+      [
+       49.3624823,
+       -0.8404254
+      ],
+      [
+       49.3624005,
+       -0.8400289
+      ],
+      [
+       49.362324,
+       -0.8396237
+      ],
+      [
+       49.3622454,
+       -0.8392039
+      ],
+      [
+       49.3621552,
+       -0.8387803
+      ],
+      [
+       49.3620648,
+       -0.838348
+      ],
+      [
+       49.3619725,
+       -0.8379224
+      ],
+      [
+       49.3618786,
+       -0.8374975
+      ],
+      [
+       49.3617833,
+       -0.8370731
+      ],
+      [
+       49.3616849,
+       -0.8366226
+      ],
+      [
+       49.3616001,
+       -0.8362129
+      ],
+      [
+       49.361514,
+       -0.8357862
+      ],
+      [
+       49.3614278,
+       -0.8353565
+      ],
+      [
+       49.3613424,
+       -0.8349286
+      ],
+      [
+       49.3612702,
+       -0.834568
+      ],
+      [
+       49.3611881,
+       -0.8341495
+      ],
+      [
+       49.3611117,
+       -0.8337441
+      ],
+      [
+       49.3610383,
+       -0.8333391
+      ],
+      [
+       49.3609632,
+       -0.8329088
+      ],
+      [
+       49.3608963,
+       -0.8324778
+      ],
+      [
+       49.3608138,
+       -0.8320534
+      ],
+      [
+       49.3606117,
+       -0.8316714
+      ],
+      [
+       49.3604155,
+       -0.8312873
+      ],
+      [
+       49.3602222,
+       -0.8309046
+      ],
+      [
+       49.3600239,
+       -0.8305207
+      ],
+      [
+       49.3598176,
+       -0.8301319
+      ],
+      [
+       49.3596088,
+       -0.8297309
+      ],
+      [
+       49.3593948,
+       -0.8293333
+      ],
+      [
+       49.3591768,
+       -0.8289401
+      ],
+      [
+       49.3589593,
+       -0.8285443
+      ],
+      [
+       49.3587476,
+       -0.8281787
+      ],
+      [
+       49.3585303,
+       -0.8277811
+      ],
+      [
+       49.3583107,
+       -0.8273856
+      ],
+      [
+       49.3580899,
+       -0.8269994
+      ],
+      [
+       49.3578698,
+       -0.8266186
+      ],
+      [
+       49.3576613,
+       -0.8262331
+      ]
+     ],
+     "from": 0,
+     "ms": 90479,
+     "ruling": "Surf breaks along the water's edge the scene draws at H Hour, the tidal flat's outer edge; how it breaks is a look ruling. The water's edge at H Hour is set 245 m seaward of today's mapped high-water line, just seaward of the outer band of obstacles, 250 yards out (row o-element-c): the tide was low and rising and reached the obstacle belt by 0700 (row n-tide-rise), and Company A's craft grounded about 30 yards short of the outer band (row s1-a116-text). No source read gives the 1944 water's edge as a coordinate."
+    }
+   ],
+   "intents": [
+    {
+     "piece": "g116-lcvp-1",
+     "to": [
+      49.3738839,
+      -0.8881598
+     ],
+     "from": 42320,
+     "until": 52023,
+     "row": "s1-g116-text",
+     "ruling": "The planned landing is the middle of Dog White, between the sector ends the rows' derivations give (rows s1-a116-text and s1-f116-text)."
+    }
+   ],
+   "places": [
+    {
+     "at": [
+      49.37256,
+      -0.904829
+     ],
+     "text": "Vierville",
+     "size": 12.5
+    },
+    {
+     "at": [
+      49.348686,
+      -0.847809
+     ],
+     "text": "Colleville",
+     "size": 12.5
+    },
+    {
+     "at": [
+      49.3685578,
+      -0.8556996
+     ],
+     "text": "Omaha Beach",
+     "size": 17
+    }
+   ],
+   "camera": {
+    "views": {
+     "wide": {
+      "top": {
+       "c": [
+        -0.8694266,
+        49.3679937
+       ],
+       "z": 14.1,
+       "p": 0,
+       "b": 210,
+       "n": 1.2,
+       "nc": [
+        -0.8683215,
+        49.3697404
+       ]
+      },
+      "tilt": {
+       "c": [
+        -0.8711632,
+        49.3652488
+       ],
+       "z": 14.2,
+       "p": 45,
+       "b": 210
+      }
+     },
+     "flat": {
+      "top": {
+       "c": [
+        -0.893678,
+        49.377877
+       ],
+       "z": 14.7,
+       "p": 0,
+       "b": 210
+      },
+      "tilt": {
+       "c": [
+        -0.895475,
+        49.3758523
+       ],
+       "z": 14.9,
+       "p": 50,
+       "b": 210
+      }
+     },
+     "d1": {
+      "top": {
+       "c": [
+        -0.8980199,
+        49.3791084
+       ],
+       "z": 14.9,
+       "p": 0,
+       "b": 210
+      },
+      "tilt": {
+       "c": [
+        -0.8988262,
+        49.3782698
+       ],
+       "z": 15.0,
+       "p": 52,
+       "b": 210
+      }
+     },
+     "white": {
+      "top": {
+       "c": [
+        -0.8817857,
+        49.3731856
+       ],
+       "z": 14.4,
+       "p": 0,
+       "b": 210
+      },
+      "tilt": {
+       "c": [
+        -0.8831295,
+        49.3715115
+       ],
+       "z": 14.5,
+       "p": 50,
+       "b": 210
+      }
+     },
+     "moulins": {
+      "top": {
+       "c": [
+        -0.878765,
+        49.3722034
+       ],
+       "z": 14.8,
+       "p": 0,
+       "b": 210
+      },
+      "tilt": {
+       "c": [
+        -0.8794563,
+        49.3713222
+       ],
+       "z": 14.8,
+       "p": 50,
+       "b": 210
+      }
+     },
+     "fox": {
+      "top": {
+       "c": [
+        -0.8437158,
+        49.3622791
+       ],
+       "z": 14.5,
+       "p": 0,
+       "b": 210
+      },
+      "tilt": {
+       "c": [
+        -0.844655,
+        49.3604915
+       ],
+       "z": 14.5,
+       "p": 50,
+       "b": 210
+      }
+     },
+     "end": {
+      "top": {
+       "c": [
+        -0.8994918,
+        49.378775
+       ],
+       "z": 14.6,
+       "p": 0,
+       "b": 210
+      },
+      "tilt": {
+       "c": [
+        -0.9008281,
+        49.3774098
+       ],
+       "z": 14.7,
+       "p": 48,
+       "b": 210
+      }
+     }
+    },
+    "beats": [
+     {
+      "view": "wide",
+      "t": 0
+     },
+     {
+      "view": "flat",
+      "from": 12913,
+      "to": 15913
+     },
+     {
+      "view": "d1",
+      "from": 23981,
+      "to": 26581
+     },
+     {
+      "view": "white",
+      "from": 42320,
+      "to": 45120
+     },
+     {
+      "view": "moulins",
+      "from": 52023,
+      "to": 54623
+     },
+     {
+      "view": "fox",
+      "from": 65864,
+      "to": 68864
+     },
+     {
+      "view": "end",
+      "from": 77679,
+      "to": 81179
+     }
+    ],
+    "tilt": [
+     {
+      "in": [
+       16413,
+       20913
+      ],
+      "out": [
+       77679,
+       81679
+      ]
+     }
+    ],
+    "drift": [
+     {
+      "from": 3000,
+      "to": 12913,
+      "dz": 0.15
+     },
+     {
+      "from": 15913,
+      "to": 23981,
+      "dz": 0.1
+     },
+     {
+      "from": 26581,
+      "to": 42320,
+      "dz": 0.25
+     },
+     {
+      "from": 45120,
+      "to": 52023,
+      "dz": 0.15
+     },
+     {
+      "from": 54623,
+      "to": 65864,
+      "dz": 0.15
+     },
+     {
+      "from": 68864,
+      "to": 77679,
+      "dz": 0.15
+     },
+     {
+      "from": 81179,
+      "to": 90479,
+      "dz": 0.1
+     }
+    ],
+    "narrow": 0.8
+   }
+  }
+ ]
+}

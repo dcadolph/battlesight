@@ -22,6 +22,10 @@ import (
 // testSceneDir is the fixture folder of scenes, one folder per battle.
 const testSceneDir = "testdata/scenes"
 
+// testKitDir is the folder of era kit scenes that never ship: the 1914 kit's drill and Omaha's
+// first minute.
+const testKitDir = "testdata/kits"
+
 // intPtr returns a pointer to n.
 func intPtr(n int) *int {
 	return &n
@@ -293,6 +297,8 @@ func TestValidateScene(t *testing.T) { //nolint:funlen // Test function.
 		WantRules: []string{"S10"}, Change: func(in *SceneCheck) {
 			in.Scene.Chapters[0].Sentences[1].Refs = []SentenceRef{{Text: "Blue", Mark: "m1", Person: &Person{Name: "Colonel Blue", Link: "https://example.org/b"}}}
 		},
+	}, { // Test 42: S13 gunfire from a battery that does not exist.
+		WantRules: []string{"S13"}, Change: func(in *SceneCheck) { in.Scene.Chapters[0].Effects[0].Gun = "g9" },
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
@@ -813,7 +819,7 @@ func TestSceneRoute(t *testing.T) {
 // TestCheckScenes runs every rule over the fixture folder and over the shipped scenes.
 func TestCheckScenes(t *testing.T) {
 	t.Parallel()
-	for _, dir := range []string{testSceneDir, "../../data/scenes"} {
+	for _, dir := range []string{testSceneDir, testKitDir, "../../data/scenes"} {
 		reports, err := CheckScenes(dir, filepath.Join(dir, "..", "nowhere"), nil)
 		if err != nil {
 			t.Fatalf("%s: %v", dir, err)
@@ -907,5 +913,360 @@ func TestKeyAtEases(t *testing.T) {
 					test.WantLat, test.WantLon, math.Hypot(dx, dy))
 			}
 		})
+	}
+}
+
+// kitDrill reads the 1914 kit's drill scene and its rows from the kit folder.
+func kitDrill(t *testing.T) SceneCheck {
+	t.Helper()
+	dir := filepath.Join(testKitDir, "kit-drill")
+	sc, ok, err := ReadScene(filepath.Join(dir, sceneFileName))
+	if err != nil || !ok {
+		t.Fatalf("read drill: %v %v", ok, err)
+	}
+	rows, err := ReadSourceRows(filepath.Join(dir, rowsFileName))
+	if err != nil {
+		t.Fatalf("read drill rows: %v", err)
+	}
+	return SceneCheck{Scene: sc, Rows: rows}
+}
+
+// kitPiece returns the drill piece with the id, or fails the test.
+func kitPiece(t *testing.T, in *SceneCheck, id string) *Piece {
+	t.Helper()
+	ch := &in.Scene.Chapters[0]
+	for i := range ch.Pieces {
+		if ch.Pieces[i].ID == id {
+			return &ch.Pieces[i]
+		}
+	}
+	t.Fatalf("no drill piece %q", id)
+	return nil
+}
+
+// kitEffect returns the drill's first effect of the kind, or fails the test.
+func kitEffect(t *testing.T, in *SceneCheck, kind string) *Effect {
+	t.Helper()
+	ch := &in.Scene.Chapters[0]
+	for i := range ch.Effects {
+		if ch.Effects[i].Kind == kind {
+			return &ch.Effects[i]
+		}
+	}
+	t.Fatalf("no drill effect %q", kind)
+	return nil
+}
+
+// kitFixture returns the kit drill's fixture with the given id.
+func kitFixture(t *testing.T, in *SceneCheck, id string) *Fixture {
+	t.Helper()
+	ch := &in.Scene.Chapters[0]
+	for i := range ch.Fixtures {
+		if ch.Fixtures[i].ID == id {
+			return &ch.Fixtures[i]
+		}
+	}
+	t.Fatalf("no drill fixture %q", id)
+	return nil
+}
+
+// TestValidateKit checks the 1914 kit's drill passes and that each new kind's and effect's rule
+// fails by name.
+func TestValidateKit(t *testing.T) { //nolint:funlen // Test function.
+	t.Parallel()
+	tests := []struct {
+		WantRules []string
+		Change    func(t *testing.T, in *SceneCheck)
+	}{{ // Test 0: The drill passes.
+		Change: func(*testing.T, *SceneCheck) {},
+	}, { // Test 1: S12 a kind outside the vocabulary.
+		WantRules: []string{"S12"}, Change: func(t *testing.T, in *SceneCheck) { kitPiece(t, in, "us-tank").Kind = "tank" },
+	}, { // Test 2: S12 armor drawn with a landing craft's picture.
+		WantRules: []string{"S12"}, Change: func(t *testing.T, in *SceneCheck) { kitPiece(t, in, "us-tank").Art = "lcvp" },
+	}, { // Test 3: S12 a landing craft with no picture.
+		WantRules: []string{"S12"}, Change: func(t *testing.T, in *SceneCheck) { kitPiece(t, in, "us-lct").Art = "" },
+	}, { // Test 4: S12 a company given a picture.
+		WantRules: []string{"S12"}, Change: func(t *testing.T, in *SceneCheck) { kitPiece(t, in, "us-coy").Art = "sherman" },
+	}, { // Test 5: S12 a strongpoint given a picture that is not a work's.
+		WantRules: []string{"S12"}, Change: func(t *testing.T, in *SceneCheck) { kitPiece(t, in, "de-sp").Art = "sherman" },
+	}, { // Test 6: S12 an obstacle belt given a picture that is not an obstacle.
+		WantRules: []string{"S12"}, Change: func(t *testing.T, in *SceneCheck) { kitPiece(t, in, "de-hedgehog").Art = "sherman" },
+	}, { // Test 7: S12 a warship drawn as a tank.
+		WantRules: []string{"S12"}, Change: func(t *testing.T, in *SceneCheck) { kitPiece(t, in, "us-dd").Art = "sherman" },
+	}, { // Test 8: S12 a side color that is not #rrggbb.
+		WantRules: []string{"S12"}, Change: func(_ *testing.T, in *SceneCheck) {
+			s := in.Scene.Sides["us"]
+			s.Color = "blue"
+			in.Scene.Sides["us"] = s
+		},
+	}, { // Test 9: S13 naval gunfire from a piece that is not a warship.
+		WantRules: []string{"S13"}, Change: func(t *testing.T, in *SceneCheck) { kitEffect(t, in, "naval").Piece = "us-lct" },
+	}, { // Test 10: S13 naval gunfire that falls on no point.
+		WantRules: []string{"S13"}, Change: func(t *testing.T, in *SceneCheck) { kitEffect(t, in, "naval").At = nil },
+	}, { // Test 11: S13 naval gunfire that repeats with no interval.
+		WantRules: []string{"S13"}, Change: func(t *testing.T, in *SceneCheck) { kitEffect(t, in, "naval").Every = 0 },
+	}, { // Test 12: S13 a sortie with one route point.
+		WantRules: []string{"S13"}, Change: func(t *testing.T, in *SceneCheck) {
+			e := kitEffect(t, in, "sortie")
+			e.Route = e.Route[:1]
+		},
+	}, { // Test 13: S13 a sortie drawn with a landing craft.
+		WantRules: []string{"S13"}, Change: func(t *testing.T, in *SceneCheck) { kitEffect(t, in, "sortie").Art = "lcvp" },
+	}, { // Test 14: S13 a sortie of six aircraft.
+		WantRules: []string{"S13"}, Change: func(t *testing.T, in *SceneCheck) { kitEffect(t, in, "sortie").Count = 6 },
+	}, { // Test 15: S13 a sortie for a side the scene does not have.
+		WantRules: []string{"S13"}, Change: func(t *testing.T, in *SceneCheck) { kitEffect(t, in, "sortie").Side = "uk" },
+	}, { // Test 16: S13 a sortie that lasts no time.
+		WantRules: []string{"S13"}, Change: func(t *testing.T, in *SceneCheck) { kitEffect(t, in, "sortie").Ms = 0 },
+	}, { // Test 17: S13 an effect kind misspelled.
+		WantRules: []string{"S13"}, Change: func(t *testing.T, in *SceneCheck) { kitEffect(t, in, "naval").Kind = "navel" },
+	}, { // Test 18: S3 a sortie with no row and no ruling.
+		WantRules: []string{"S3"}, Change: func(t *testing.T, in *SceneCheck) { kitEffect(t, in, "sortie").Ruling = "" },
+	}, { // Test 19: S3 naval gunfire citing a row that does not resolve.
+		WantRules: []string{"S3"}, Change: func(t *testing.T, in *SceneCheck) { kitEffect(t, in, "naval").Row = "r-none" },
+	}, { // Test 20: S2 a sortie route point with two digits swapped.
+		WantRules: []string{"S2"}, Change: func(t *testing.T, in *SceneCheck) {
+			e := kitEffect(t, in, "sortie")
+			e.Route[0][0] = 43.9374
+		},
+	}, { // Test 21: S2 naval gunfire falling 20 km away.
+		WantRules: []string{"S2"}, Change: func(t *testing.T, in *SceneCheck) { kitEffect(t, in, "naval").At[0] += 0.18 },
+	}, { // Test 22: S1 a sortie that flies past the chapter's end.
+		WantRules: []string{"S1"}, Change: func(t *testing.T, in *SceneCheck) { kitEffect(t, in, "sortie").Ms = 30000 },
+	}, { // Test 23: S1 naval gunfire whose last shot falls past the chapter's end.
+		WantRules: []string{"S1"}, Change: func(t *testing.T, in *SceneCheck) { kitEffect(t, in, "naval").Count = 12 },
+	}, { // Test 24: S12 a margin on a piece that is not a company.
+		WantRules: []string{"S12"}, Change: func(t *testing.T, in *SceneCheck) { kitPiece(t, in, "us-tank").Margin = 300 },
+	}, { // Test 25: S12 a negative margin.
+		WantRules: []string{"S12"}, Change: func(t *testing.T, in *SceneCheck) { kitPiece(t, in, "us-coy").Margin = -50 },
+	}, { // Test 26: A company placed by sector with its margin passes.
+		Change: func(t *testing.T, in *SceneCheck) { kitPiece(t, in, "us-coy").Margin = 400 },
+	}, { // Test 27: An enemy obstacle belt under a company is no overlap fault.
+		Change: func(t *testing.T, in *SceneCheck) {
+			coy, belt := kitPiece(t, in, "us-coy"), kitPiece(t, in, "de-hedgehog")
+			last := coy.Keys[len(coy.Keys)-1]
+			belt.Keys[0].Lat, belt.Keys[0].Lon = last.Lat, last.Lon
+		},
+	}, { // Test 28: S5 the same place under an enemy strongpoint is, and S14 the tank aims off.
+		WantRules: []string{"S5", "S14"}, Change: func(t *testing.T, in *SceneCheck) {
+			coy, work := kitPiece(t, in, "us-coy"), kitPiece(t, in, "de-sp")
+			last := coy.Keys[len(coy.Keys)-1]
+			work.Keys[0].Lat, work.Keys[0].Lon = last.Lat, last.Lon
+		},
+	}, { // Test 29: S13 smoke along one point.
+		WantRules: []string{"S13"}, Change: func(t *testing.T, in *SceneCheck) {
+			e := kitEffect(t, in, "smoke")
+			e.Route = e.Route[:1]
+		},
+	}, { // Test 30: S13 smoke that hangs no time.
+		WantRules: []string{"S13"}, Change: func(t *testing.T, in *SceneCheck) { kitEffect(t, in, "smoke").Ms = 0 },
+	}, { // Test 31: S3 smoke with no row and no ruling.
+		WantRules: []string{"S3"}, Change: func(t *testing.T, in *SceneCheck) { kitEffect(t, in, "smoke").Ruling = "" },
+	}, { // Test 32: S1 smoke that hangs past the chapter's end.
+		WantRules: []string{"S1"}, Change: func(t *testing.T, in *SceneCheck) { kitEffect(t, in, "smoke").Ms = 30000 },
+	}, { // Test 33: S2 smoke 20 km away.
+		WantRules: []string{"S2"}, Change: func(t *testing.T, in *SceneCheck) { kitEffect(t, in, "smoke").Route[0][0] += 0.18 },
+	}, { // Test 34: S13 fire with a weapon outside the vocabulary.
+		WantRules: []string{"S13"}, Change: func(t *testing.T, in *SceneCheck) { kitEffect(t, in, "fire").Weapon = "rifle" },
+	}, { // Test 35: S13 fire that falls on no piece.
+		WantRules: []string{"S13"}, Change: func(t *testing.T, in *SceneCheck) { kitEffect(t, in, "fire").Target = "us-none" },
+	}, { // Test 36: S13 machine-gun fire from no piece and no point.
+		WantRules: []string{"S13"}, Change: func(t *testing.T, in *SceneCheck) { kitEffect(t, in, "fire").Piece = "" },
+	}, { // Test 37: S13 machine-gun fire from a piece and a point both.
+		WantRules: []string{"S13"}, Change: func(t *testing.T, in *SceneCheck) {
+			kitEffect(t, in, "fire").At = &LatLon{49.37, -0.88}
+		},
+	}, { // Test 38: S13 machine-gun fire from a piece that does not exist.
+		WantRules: []string{"S13"}, Change: func(t *testing.T, in *SceneCheck) { kitEffect(t, in, "fire").Piece = "de-none" },
+	}, { // Test 39: S13 indirect fire drawn from a piece.
+		WantRules: []string{"S13"}, Change: func(t *testing.T, in *SceneCheck) { kitEffect(t, in, "fire").Weapon = "indirect" },
+	}, { // Test 40: S13 fire with no interval.
+		WantRules: []string{"S13"}, Change: func(t *testing.T, in *SceneCheck) { kitEffect(t, in, "fire").Every = 0 },
+	}, { // Test 41: S3 fire with no row and no ruling.
+		WantRules: []string{"S3"}, Change: func(t *testing.T, in *SceneCheck) { kitEffect(t, in, "fire").Ruling = "" },
+	}, { // Test 42: S1 fire that lasts past the chapter's end.
+		WantRules: []string{"S1"}, Change: func(t *testing.T, in *SceneCheck) { kitEffect(t, in, "fire").Ms = 30000 },
+	}, { // Test 43: S12 losses on a state that is not a waver.
+		WantRules: []string{"S12"}, Change: func(t *testing.T, in *SceneCheck) {
+			kitPiece(t, in, "us-coy").States[0].Losses = 0.3
+		},
+	}, { // Test 44: S12 losses on a piece that is not a company.
+		WantRules: []string{"S12"}, Change: func(t *testing.T, in *SceneCheck) {
+			p := kitPiece(t, in, "us-tank")
+			p.States = append(p.States, PieceState{Kind: "waver", From: 1000, To: 2000, Losses: 0.3})
+		},
+	}, { // Test 45: S12 losses over the whole body.
+		WantRules: []string{"S12"}, Change: func(t *testing.T, in *SceneCheck) {
+			p := kitPiece(t, in, "us-sec")
+			p.States[len(p.States)-1].Losses = 1.2
+		},
+	}, { // Test 46: S12 losses falling past the end of the front.
+		WantRules: []string{"S12"}, Change: func(t *testing.T, in *SceneCheck) {
+			p := kitPiece(t, in, "us-sec")
+			p.States[len(p.States)-1].LossAt = 0.7
+		},
+	}, { // Test 47: S12 a landing craft that runs in broadside to its track.
+		WantRules: []string{"S12"}, Change: func(t *testing.T, in *SceneCheck) {
+			p := kitPiece(t, in, "us-lcvp")
+			p.Keys[0].Face += 90
+			p.Keys[1].Face += 90
+		},
+	}, { // Test 48: A landing craft a few degrees off its track passes.
+		Change: func(t *testing.T, in *SceneCheck) {
+			p := kitPiece(t, in, "us-lct")
+			p.Keys[0].Face += 8
+			p.Keys[1].Face -= 6
+		},
+	}, { // Test 49: A warship's heading is its own, whatever its track.
+		Change: func(t *testing.T, in *SceneCheck) {
+			p := kitPiece(t, in, "us-dd")
+			p.Keys[0].Face += 90
+			p.Keys[1].Face += 90
+		},
+	}, { // Test 50: S13 surf along one point.
+		WantRules: []string{"S13"}, Change: func(t *testing.T, in *SceneCheck) {
+			e := kitEffect(t, in, "surf")
+			e.Route = e.Route[:1]
+		},
+	}, { // Test 51: S3 surf with no row and no ruling.
+		WantRules: []string{"S3"}, Change: func(t *testing.T, in *SceneCheck) { kitEffect(t, in, "surf").Ruling = "" },
+	}, { // Test 52: S1 surf that breaks past the chapter's end.
+		WantRules: []string{"S1"}, Change: func(t *testing.T, in *SceneCheck) { kitEffect(t, in, "surf").Ms = 30000 },
+	}, { // Test 53: S14 two craft that swap landings, each still facing its track, cross.
+		WantRules: []string{"S14"}, Change: func(t *testing.T, in *SceneCheck) {
+			a, b := kitPiece(t, in, "us-lcvp"), kitPiece(t, in, "us-lct")
+			a.Keys[1].Lat, b.Keys[1].Lat = b.Keys[1].Lat, a.Keys[1].Lat
+			a.Keys[1].Lon, b.Keys[1].Lon = b.Keys[1].Lon, a.Keys[1].Lon
+			faceTrack(a)
+			faceTrack(b)
+		},
+	}, { // Test 54: S14 a craft run in 15 m beside another, in a lane of its own, is too close.
+		WantRules: []string{"S14"}, Change: func(t *testing.T, in *SceneCheck) {
+			a, b := kitPiece(t, in, "us-lcvp"), kitPiece(t, in, "us-lct")
+			for i := range b.Keys {
+				b.Keys[i].Lat, b.Keys[i].Lon = a.Keys[i].Lat+15/metersPerDegLat, a.Keys[i].Lon
+				b.Keys[i].Face = a.Keys[i].Face
+			}
+		},
+	}, { // Test 55: S14 a tank that fires without turning to its target.
+		WantRules: []string{"S14"}, Change: func(t *testing.T, in *SceneCheck) {
+			p := kitPiece(t, in, "us-tank")
+			p.Keys = p.Keys[:len(p.Keys)-1]
+		},
+	}, { // Test 56: A tank 15 degrees off its target passes.
+		Change: func(t *testing.T, in *SceneCheck) {
+			p := kitPiece(t, in, "us-tank")
+			p.Keys[len(p.Keys)-1].Face += 15
+		},
+	}, { // Test 57: S12 a tank that drives in broadside to its track.
+		WantRules: []string{"S12"}, Change: func(t *testing.T, in *SceneCheck) {
+			p := kitPiece(t, in, "us-tank")
+			p.Keys[0].Face += 90
+			p.Keys[1].Face += 90
+		},
+	}, { // Test 58: S12 a fire trench of one point.
+		WantRules: []string{"S12"}, Change: func(t *testing.T, in *SceneCheck) { kitFixture(t, in, "de-trench").Line = []LatLon{{49.3684, -0.888}} },
+	}, { // Test 59: S12 wire that names no side of the scene.
+		WantRules: []string{"S12"}, Change: func(t *testing.T, in *SceneCheck) { kitFixture(t, in, "de-wire").Side = "fr" },
+	}, { // Test 60: S12 an antitank wall with no side.
+		WantRules: []string{"S12"}, Change: func(t *testing.T, in *SceneCheck) { kitFixture(t, in, "de-wall").Side = "" },
+	}, { // Test 61: A machine-gun pit drawn as a casemate passes.
+		Change: func(t *testing.T, in *SceneCheck) { kitPiece(t, in, "de-pit").Art = "casemate" },
+	}}
+	for testNum, test := range tests {
+		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
+			t.Parallel()
+			in := kitDrill(t)
+			test.Change(t, &in)
+			var got []string
+			for _, p := range ValidateScene(in) {
+				if !slices.Contains(got, p.Rule) {
+					got = append(got, p.Rule)
+				}
+			}
+			if diff := cmp.Diff(test.WantRules, got, cmpopts.EquateEmpty()); diff != "" {
+				t.Errorf("rules mismatch (-want +got):\n%s\nproblems: %v", diff, ValidateScene(in))
+			}
+		})
+	}
+}
+
+// faceTrack turns each of a piece's keys to the track of the leg it ends, and its first key to
+// the first leg's.
+func faceTrack(p *Piece) {
+	for i := 1; i < len(p.Keys); i++ {
+		a, b := p.Keys[i-1], p.Keys[i]
+		f := bearingDeg(LatLon{a.Lat, a.Lon}, LatLon{b.Lat, b.Lon})
+		p.Keys[i].Face = f
+		if i == 1 {
+			p.Keys[0].Face = f
+		}
+	}
+}
+
+// TestLegsCross checks two legs cross only at a point inside both.
+func TestLegsCross(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		P, Q, R, S [2]float64
+		Want       bool
+	}{{ // Test 0: Two legs in an X cross.
+		P: [2]float64{0, 0}, Q: [2]float64{10, 10}, R: [2]float64{0, 10}, S: [2]float64{10, 0}, Want: true,
+	}, { // Test 1: Two parallel legs do not.
+		P: [2]float64{0, 0}, Q: [2]float64{10, 0}, R: [2]float64{0, 5}, S: [2]float64{10, 5},
+	}, { // Test 2: A leg that would cross another only past its end does not.
+		P: [2]float64{0, 0}, Q: [2]float64{4, 4}, R: [2]float64{0, 10}, S: [2]float64{10, 0},
+	}, { // Test 3: A leg that ends on another touches it without crossing.
+		P: [2]float64{0, 0}, Q: [2]float64{5, 5}, R: [2]float64{0, 10}, S: [2]float64{10, 0},
+	}, { // Test 4: Two legs along one line do not cross.
+		P: [2]float64{0, 0}, Q: [2]float64{10, 0}, R: [2]float64{5, 0}, S: [2]float64{15, 0},
+	}}
+	for testNum, test := range tests {
+		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
+			t.Parallel()
+			if got := legsCross(test.P, test.Q, test.R, test.S); got != test.Want {
+				t.Errorf("legsCross = %v, want %v", got, test.Want)
+			}
+		})
+	}
+}
+
+// TestKitDrillCoversKit checks the drill holds every kit kind on both sides, every picture, and
+// both new effects, so a kind added to the kit without a drill piece is caught.
+func TestKitDrillCoversKit(t *testing.T) {
+	t.Parallel()
+	in := kitDrill(t)
+	ch := in.Scene.Chapters[0]
+	seen, arts := map[string]bool{}, map[string]bool{}
+	for _, p := range ch.Pieces {
+		seen[p.Kind+"/"+p.Side] = true
+		arts[p.Art] = true
+	}
+	for _, e := range ch.Effects {
+		seen[e.Kind] = true
+		arts[e.Art] = true
+	}
+	var missing []string
+	for kind, set := range sceneKitArt {
+		for _, side := range []string{"us", "de"} {
+			if !seen[kind+"/"+side] {
+				missing = append(missing, kind+"/"+side)
+			}
+		}
+		for _, a := range set {
+			if !arts[a] {
+				missing = append(missing, a)
+			}
+		}
+	}
+	for _, need := range append([]string{"company/us", "company/de", "strongpoint/us", "strongpoint/de",
+		"obstacles/us", "obstacles/de", "naval", "sortie", "smoke", "fire", "surf"}, sceneSortieArt...) {
+		if !seen[need] && !arts[need] {
+			missing = append(missing, need)
+		}
+	}
+	slices.Sort(missing)
+	if len(missing) > 0 {
+		t.Errorf("the drill lacks %v", missing)
 	}
 }

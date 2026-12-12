@@ -1,0 +1,40 @@
+// Tests for direction on the stage: where east and west lie for a camera's bearing, and which
+// sentences bring up the edge words and when.
+
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+
+import { EDGE_IN_MS, EDGE_OUT_MS, edgesFor, edgeWordAlpha, eastOf, namesDirection } from './compass.ts';
+
+test('east and west lie on the edges a camera at each bearing puts them', () => {
+  const cases: [string, number, string, string][] = [
+    ['north-facing', 0, 'right', 'left'],
+    ['south-facing', 180, 'left', 'right'],
+    ['east-facing', 90, 'top', 'bottom'],
+    ['west-facing', 270, 'bottom', 'top'],
+    ['the Omaha camera, south-southwest from the sea', 210, 'left', 'right'],
+  ];
+  for (const [name, bearing, east, west] of cases) {
+    assert.deepEqual(edgesFor(bearing), { east, west }, name);
+  }
+  const [x, y] = eastOf(180);
+  assert.ok(Math.abs(x + 1) < 1e-9 && Math.abs(y) < 1e-9, 'a south-facing camera puts east straight left');
+});
+
+test('only a sentence naming east or west brings up the edge words', () => {
+  const yes = ['At the western end, in front of the Vierville draw', 'Farther east, Company E', 'They drift West.', 'the EASTERN half'];
+  const no = ['Company G lands on Easy Red', 'toward the northeast corner', 'the westward drift', 'Company A grounds on Dog Green'];
+  for (const s of yes) assert.ok(namesDirection(s), s);
+  for (const s of no) assert.ok(!namesDirection(s), s);
+});
+
+test('the edge words come in with their sentence and go after it', () => {
+  const ss = [{ at: 0, text: 'It is half past six.' }, { at: 10000, text: 'At the western end, a tank company.' }, { at: 20000, text: 'Company A grounds.' }];
+  assert.equal(edgeWordAlpha(ss, 5000), 0, 'nothing before the sentence');
+  assert.equal(edgeWordAlpha(ss, 10000), 0, 'starts at nothing');
+  assert.equal(edgeWordAlpha(ss, 10000 + EDGE_IN_MS / 2), 0.5, 'halfway in');
+  assert.equal(edgeWordAlpha(ss, 15000), 1, 'full through the sentence');
+  assert.equal(edgeWordAlpha(ss, 20000 + EDGE_OUT_MS / 2), 0.5, 'halfway out after the next starts');
+  assert.equal(edgeWordAlpha(ss, 20000 + EDGE_OUT_MS), 0, 'gone');
+  assert.equal(edgeWordAlpha([{ at: 0, text: 'Farther east.' }], 99999), 1, 'the last sentence holds to the end');
+});

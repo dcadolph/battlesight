@@ -5,6 +5,7 @@
 // the replay's own, so they are not drawn here.
 
 import { luminance } from '../look';
+import { bodyRing, markRing } from './body';
 import type { CompiledPhase, CompiledScene, Ribbon } from './compile';
 import { Drawer, drawGround, LabelLayer } from './draw';
 import { frameOf, io, pieceAt, seg } from './engine';
@@ -247,38 +248,10 @@ export function drawCompiled(input: CompiledDrawInput, fs: CompiledFrameState): 
   // Area names rank under the pieces' names and over the ground's.
   for (const n of areaNames) L.add(d, n.text, n.at[0], n.at[1], { serif: true, caps: true, size: 11, alpha: n.a, avoid: true, alts: [-18, 18] }, 1.5);
 
-  L.flush(d, input.chrome, d.outlines.splice(0));
+  L.flush(d, input.chrome, d.outlines.splice(0), d.lines.splice(0));
 
   const vg = g.createRadialGradient(W * 0.5, H * 0.45, Math.min(W, H) * 0.32, W * 0.5, H * 0.45, Math.max(W, H) * 0.85);
   vg.addColorStop(0, 'rgba(10,14,26,0)'); vg.addColorStop(1, 'rgba(10,14,26,0.45)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
-}
-
-/** faceVector returns the unit screen vector a piece faces along. */
-function faceVector(d: Drawer, st: PieceAt, at: Pt): Pt {
-  const a = (st.face * Math.PI) / 180, step = 20 / Math.max(d.ppm, 1e-9);
-  const q = d.P(st.x + Math.cos(a) * step, st.y + Math.sin(a) * step);
-  const dx = q[0] - at[0], dy = q[1] - at[1], n = Math.hypot(dx, dy) || 1;
-  return [dx / n, dy / n];
-}
-
-/** markRing returns a fixed mark's outline on screen, front edge first, facing as the piece does. */
-function markRing(d: Drawer, st: PieceAt, at: Pt, w: number, dep: number): Pt[] {
-  const [fx, fy] = faceVector(d, st, at), lx = -fy, ly = fx;
-  const hw = w / 2, hd = dep / 2;
-  // Front left, front right, rear right, rear left.
-  return [
-    [at[0] + fx * hd + lx * hw, at[1] + fy * hd + ly * hw],
-    [at[0] + fx * hd - lx * hw, at[1] + fy * hd - ly * hw],
-    [at[0] - fx * hd - lx * hw, at[1] - fy * hd - ly * hw],
-    [at[0] - fx * hd + lx * hw, at[1] - fy * hd + ly * hw],
-  ];
-}
-
-/** bodyRing returns a piece's outline at its class frontage, front edge first. */
-function bodyRing(d: Drawer, st: PieceAt): Pt[] {
-  const a = (st.face * Math.PI) / 180, ca = Math.cos(a), sa = Math.sin(a), hl = st.len / 2, hd = st.depth / 2;
-  const at = (fwd: number, lat: number) => d.P(st.x + fwd * ca - lat * sa, st.y + fwd * sa + lat * ca);
-  return [at(hd, hl), at(hd, -hl), at(-hd, -hl), at(-hd, hl)];
 }
 
 /** ribbonEnds returns a movement's tail and head on screen. The head stops short of the first

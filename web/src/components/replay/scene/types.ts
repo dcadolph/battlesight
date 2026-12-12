@@ -15,10 +15,17 @@ export interface Scene {
   version: number;
   frame: LatLon;
   ground: SceneGround;
-  sides: Record<string, { name: string }>;
+  sides: Record<string, SceneSide>;
   /** The chapter a war walk plays. */
   decisive?: string;
   chapters: Chapter[];
+}
+
+/** One side's display data. */
+export interface SceneSide {
+  name: string;
+  /** The side's color as #rrggbb, which tints its era kit pieces. */
+  color?: string;
 }
 
 /** The terrain a scene is drawn on. */
@@ -29,6 +36,9 @@ export interface SceneGround {
   /** A GeoJSON bundle of period layers in the battle's public folder. */
   period?: string;
   modern?: boolean;
+  /** A folder of Terrarium height tiles in the battle's public folder, z/x/y.png to zoom 14,
+   * read in place of the shared terrain tiles. */
+  heights?: string;
   credit: string;
 }
 
@@ -69,7 +79,12 @@ export interface Cited {
   ruling?: string;
 }
 
-export type PieceKind = 'foot' | 'horse' | 'guns' | 'staff';
+/** The line era's kinds, which Gettysburg proved. */
+export type LineKind = 'foot' | 'horse' | 'guns' | 'staff';
+/** The 1914 kit's kinds: companies as small bars, armor, landing craft, warships, strongpoints
+ * as their casemates and machine-gun pits, and obstacle belts as rows of obstacles. */
+export type KitKind = 'company' | 'armor' | 'craft' | 'warship' | 'strongpoint' | 'obstacles';
+export type PieceKind = LineKind | KitKind;
 export type Ease = 'inout' | 'march' | 'stop' | 'linear';
 export type StateKind = 'fight' | 'waver' | 'broken' | 'surrendered';
 
@@ -88,6 +103,17 @@ export interface Piece {
   named?: ([number, number] | [number, number, number, number])[];
   /** The piece trails a wake from its first key to its body. */
   wake?: boolean;
+  /** The picture a kit piece draws, from its kind's set in kit.ts: sherman or sherman-dd for
+   * armor, lcvp, lct, or lci for craft, destroyer or battleship for a warship, casemate or
+   * mg-pit for a strongpoint's part, and hedgehog, belgian-gate, or log-ramp for an obstacle belt
+   * drawn as a scatter of that obstacle. A company and a plain belt have none, and a strongpoint
+   * with none is a dark work. For a vehicle or ship the key's depth is
+   * its length and len its beam. */
+  art?: string;
+  /** margin is, for a company the rows place only by beach sector, how far either way along its
+   * front the row allows it to be, in meters. Such a company draws as a soft span of that reach,
+   * not as a bar at one point. */
+  margin?: number;
 }
 
 /** A window in which a piece fights, wavers, breaks, or surrenders. States overlap: fight adds,
@@ -104,6 +130,12 @@ export interface PieceState extends Cited {
   stragglers?: boolean;
   /** Broken only: how many pieces the body splits into. Absent, it frays and fades whole. */
   shards?: number;
+  /** A company's waver only: the share of it lost across the waver, 0 to 1, drawn as parts of
+   * its block going out one by one. */
+  losses?: number;
+  /** A company's waver only: where along its front the losses fall first, from -0.5 at its left
+   * end to 0.5 at its right, facing its front. */
+  lossAt?: number;
 }
 
 /** A piece's place at one time. */
@@ -132,6 +164,8 @@ export interface Fixture extends Cited {
   label?: string;
   /** Windows as [from, to] when the label shows. Absent, it always shows. */
   labels?: [number, number][];
+  /** The side whose work a fire trench, antitank wall, or wire is, which sets its color. */
+  side?: string;
 }
 
 /** A name laid along the ground between two points. */
@@ -167,11 +201,70 @@ export interface Mark extends Cited {
   person?: { name: string; link: string };
 }
 
-/** Smoke at a gun on a schedule, or one shot that bites a piece's front. */
+/** Smoke at a gun on a schedule, one shot that bites a piece's front, a warship's fire on a
+ * point, a flight of aircraft that flies a route to a target and, unless returns is false,
+ * comes home, smoke that hangs along a line, fire into a piece, or surf along the water's edge. */
 export type Effect =
   | { kind: 'gunfire'; gun: string; from: number; every: number; count: number }
-  | { kind: 'salvo'; gun: string; piece: string; t: number; u: number };
+  | { kind: 'salvo'; gun: string; piece: string; t: number; u: number }
+  | NavalFire
+  | Sortie
+  | Smoke
+  | Fire
+  | Surf;
 
+/** Naval gunfire: count shots from a warship piece at a point, one every every ms from from. */
+export interface NavalFire extends Cited {
+  kind: 'naval';
+  piece: string;
+  at: LatLon;
+  from: number;
+  every: number;
+  count: number;
+}
+
+/** An air sortie: count aircraft of one art fly in a V along route, from its first point to its
+ * last, where they strike, across ms from from. A flight that returns spends half of ms going
+ * out and half coming home. */
+export interface Sortie extends Cited {
+  kind: 'sortie';
+  side: string;
+  art: string;
+  count: number;
+  route: LatLon[];
+  from: number;
+  ms: number;
+  returns?: boolean;
+}
+
+/** Smoke that lies along route, drifting in its order, risen at from and cleared by from + ms. */
+export interface Smoke extends Cited {
+  kind: 'smoke';
+  route: LatLon[];
+  from: number;
+  ms: number;
+}
+
+/** Surf that breaks along route, the water's edge with the land on its right, from from for ms. */
+export interface Surf extends Cited {
+  kind: 'surf';
+  route: LatLon[];
+  from: number;
+  ms: number;
+}
+/** Fire into a piece from from for ms, one shot every every ms: tracer from a machine gun, a
+ * shell from a gun, or indirect mortar or artillery bursts that fall with no line. Machine-gun
+ * and gun fire come from piece, or from at when no piece stands there. */
+export interface Fire extends Cited {
+  kind: 'fire';
+  weapon: 'mg' | 'gun' | 'indirect';
+  piece?: string;
+  at?: LatLon;
+  target: string;
+  from: number;
+  ms: number;
+  every: number;
+}
 /** A dashed line from a piece to where it means to go. */
 export interface Intent extends Cited {
   piece: string;
@@ -199,6 +292,10 @@ export interface Rig {
   z: number;
   p: number;
   b: number;
+  /** n is how hard a narrow screen pulls this rig's zoom out, in place of the chapter's narrow. */
+  n?: number;
+  /** nc is the center a narrow screen frames instead of c, for a view too wide for a phone. */
+  nc?: LonLat;
 }
 
 /** A set beat takes effect at t. An eased beat moves across from to to. */

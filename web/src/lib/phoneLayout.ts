@@ -19,10 +19,10 @@ export const PHONE_CHIP_ROW_BOTTOM = 'calc(116px + env(safe-area-inset-bottom, 0
 export const PHONE_FEATURED_BOTTOM = 'calc(168px + env(safe-area-inset-bottom, 0px))';
 
 // SCENE_ROW is the height of one row of the scene stage's bottom bar, in px:
-// the chapter rail, or one row of the joined controls.
+// the chapter rail, or the row of controls.
 export const SCENE_ROW = 44;
 
 // SCENE_BAR_PHONE is the height of the scene stage's bottom bar on a phone,
-// in px, before the home indicator: the rail and the two control rows with
-// 8 px above and below and 6 px between them.
-export const SCENE_BAR_PHONE = 8 + SCENE_ROW + 6 + SCENE_ROW + 6 + SCENE_ROW + 8;
+// in px, before the home indicator: the panel's rail and control rows, 2 px
+// apart inside its 1 px border and 4 px padding, with 8 px above and below.
+export const SCENE_BAR_PHONE = 8 + 1 + 4 + SCENE_ROW + 2 + SCENE_ROW + 4 + 1 + 8;

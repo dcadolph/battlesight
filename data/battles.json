@@ -1367,5 +1367,34 @@
     "summary": "Colonel John Chivington's volunteer cavalry attacked Black Kettle's village of Cheyenne and Arapaho camped under a US flag of truce near Sand Creek in southeastern Colorado at dawn. Despite Black Kettle raising the Stars and Stripes and a white flag, Chivington ordered the camp scoured. Soldiers killed and scalped roughly 150-230 inhabitants over seven hours, almost all women, children, and elderly men. Scalps and mutilated remains were paraded in Denver to public acclaim.",
     "significance": "One of the most infamous atrocities of the American Indian Wars. A congressional investigation condemned Chivington but he resigned before court-martial. The massacre triggered Cheyenne and Sioux uprisings that consumed the Great Plains for the next quarter century, including the Powder River Wars and the Battle of the Little Bighorn.",
     "wikipediaTitle": "Sand Creek massacre"
+  },
+  {
+    "id": "omaha-1944",
+    "name": "Omaha Beach",
+    "year": 1944,
+    "date": "6 June 1944",
+    "lat": 49.37,
+    "lng": -0.872,
+    "era": "world-war-2",
+    "war": "World War II",
+    "battleType": "amphibious",
+    "wikipediaTitle": "Omaha Beach",
+    "sides": [
+      {
+        "name": "United States (with British, Canadian, and Free French naval and air support)",
+        "commander": "Leonard T. Gerow, John L. Hall Jr., Clarence R. Huebner, Charles H. Gerhardt, Norman Cota",
+        "strength": "43,250 infantry of V Corps (1st and 29th Infantry Divisions, Rangers). 2 battleships, 3 cruisers, 13 destroyers, 1,010 other vessels",
+        "casualties": "About 2,400 on 6 June"
+      },
+      {
+        "name": "Nazi Germany",
+        "commander": "Dietrich Kraiss",
+        "strength": "7,800 infantry of the 352nd and 716th Infantry Divisions, in bunkers, pillboxes, and machine-gun nests along the bluffs",
+        "casualties": "About 1,200"
+      }
+    ],
+    "victor": "Allied victory",
+    "summary": "The American landing on the eastern of the two U.S. beaches of D-Day. The first wave comes ashore below bluffs a hundred feet high, into fire from strongpoints guarding the draws, and the assault nearly fails on the sand. Small groups work their way up the bluffs, and by the end of the day the Americans have landed 34,000 troops.",
+    "significance": "The costliest of the five Normandy landing beaches, with about 2,400 American casualties on the first day."
   }
 ]

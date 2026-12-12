@@ -1,5 +1,5 @@
 // The studies' ground: the stretched color ramp over the field's own height range, the
-// three-light hillshade, the 1863 period layers, terrain, and the warm wash. Ported from the
+// three-light hillshade, the period layers, terrain, and the warm wash. Ported from the
 // Gettysburg study pages, whose map setup is the same in both.
 
 import type maplibregl from 'maplibre-gl';
@@ -22,16 +22,28 @@ export const TERRAIN_SOURCE = 'dem3';
 export const WARM_WASH =
   'linear-gradient(135deg, rgba(255,214,150,0.28) 0%, rgba(255,214,150,0) 55%, rgba(20,40,90,0.22) 100%)';
 
-/** dem returns a Terrarium height source. The studies load it three times: tint, shade, mesh. */
-function dem(): maplibregl.RasterDEMSourceSpecification {
+/** SHARED_HEIGHTS is the shared Terrarium height tile template. */
+const SHARED_HEIGHTS = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
+
+/** HEIGHTS_MAXZOOM is the deepest zoom a scene's own height tiles are cut to. */
+const HEIGHTS_MAXZOOM = 14;
+
+/** dem returns a Terrarium height source, read up to maxzoom from tiles, the shared tiles unless
+ * given. The studies load it three times: tint, shade, mesh. */
+function dem(maxzoom = 15, tiles = SHARED_HEIGHTS): maplibregl.RasterDEMSourceSpecification {
   return {
     type: 'raster-dem',
-    tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],
+    tiles: [tiles],
     encoding: 'terrarium',
     tileSize: 256,
-    maxzoom: 15,
+    maxzoom,
   };
 }
+
+/** COAST_MAXZOOM is the zoom a coastal ground's hillshade and shore read their heights at. The
+ * tiles cut the coast in 30 m stairs, which the hillshade lights as a fence of blocks; read at
+ * about 25 m a pixel they average into a smooth ramp. */
+const COAST_MAXZOOM = 12;
 
 /** shadeLayer is the three-light hillshade over the second height source. */
 function shadeLayer(): LayerSpecification {
@@ -45,19 +57,45 @@ function shadeLayer(): LayerSpecification {
   } as LayerSpecification;
 }
 
-/** groundStyle returns the map style: background, height tint, and hillshade. */
-export function groundStyle(ground: SceneGround): StyleSpecification {
+/** SEA_M is the height at and under which the shore layer lays flat water, and SEA_EDGE_M the
+ * height by which the water has faded into the ground's own tint. */
+const SEA_M = 0.5;
+const SEA_EDGE_M = 1.5;
+
+/** SEA_FLAT is the color of open water. */
+const SEA_FLAT = '#16303f';
+
+/** shoreLayer lays flat water over the hillshade at sea level, read from the coarse coastal
+ * heights so the water's edge runs smooth. */
+function shoreLayer(): LayerSpecification {
+  return {
+    id: 'shore', type: 'color-relief', source: 'dem2', paint: {
+      'color-relief-color': ['interpolate', ['linear'], ['elevation'], SEA_M, SEA_FLAT, SEA_EDGE_M, 'rgba(22,48,63,0)'],
+      'color-relief-opacity': 1,
+    },
+  } as LayerSpecification;
+}
+
+/** groundStyle returns the map style: background, height tint, and hillshade. A coastal ground,
+ * one whose low reaches sea level, reads its tint and hillshade from coarser heights, whose 30 m
+ * cells would otherwise tint a plateau in blocks, and adds flat water. A ground with its own
+ * height tiles, at heights, reads all three sources from them at full depth. */
+export function groundStyle(ground: SceneGround, heights?: string): StyleSpecification {
   const relief = [
     'interpolate', ['linear'], ['elevation'],
     ...RAMP.flatMap(([u, c]) => [ground.low + u * (ground.high - ground.low), c]),
   ] as unknown as ExpressionSpecification;
+  const coast = ground.low <= 0;
   return {
     version: 8,
-    sources: { dem: dem(), dem2: dem(), [TERRAIN_SOURCE]: dem() },
+    sources: heights
+      ? { dem: dem(HEIGHTS_MAXZOOM, heights), dem2: dem(HEIGHTS_MAXZOOM, heights), [TERRAIN_SOURCE]: dem(HEIGHTS_MAXZOOM, heights) }
+      : { dem: dem(), dem2: dem(coast ? COAST_MAXZOOM : 15), [TERRAIN_SOURCE]: dem() },
     layers: [
       { id: 'bg', type: 'background', paint: { 'background-color': '#33452a' } },
-      { id: 'tint', type: 'color-relief', source: 'dem', paint: { 'color-relief-color': relief, 'color-relief-opacity': 1 } },
+      { id: 'tint', type: 'color-relief', source: coast ? 'dem2' : 'dem', paint: { 'color-relief-color': relief, 'color-relief-opacity': 1 } },
       shadeLayer(),
+      ...(coast ? [shoreLayer()] : []),
     ] as LayerSpecification[],
   };
 }
@@ -309,15 +347,39 @@ function houseIcon(): ImageData {
   });
 }
 
+/** A fitted period sheet laid over the ground as a picture. */
+export interface PeriodSheet {
+  /** url is the picture's path, relative to the scene's folder. */
+  url: string;
+  /** corners are the picture's top left, top right, bottom right, and bottom left as [lon, lat]. */
+  corners: [[number, number], [number, number], [number, number], [number, number]];
+  /** opacity is how strongly the sheet shows, 0 to 1. */
+  opacity: number;
+}
+
 /** The period bundle a scene's `ground.period` names. */
 export interface PeriodBundle {
   rights: string;
   layers: Record<string, GeoJSON.FeatureCollection>;
+  /** sheet is an optional fitted period map drawn over the ground, under the pieces. */
+  sheet?: PeriodSheet;
 }
 
-/** addPeriodLayers adds the 1863 ground once the style has loaded. Layers whose source the
- * bundle lacks are skipped. */
-export function addPeriodLayers(map: maplibregl.Map, period: PeriodBundle): void {
+/** SEA_FILL is the open water a coastal bundle's `sea` layer lays seaward of the shoreline, and
+ * FLAT_FILL the wet sand its `flat` layer lays between the water's edge and the shore. LAND_FILL is
+ * the wash its `land` layer lays over the tint and hillshade, where height tiles too coarse for the
+ * frame would otherwise light the ground in blocks; LAND_OPACITY is how much of them it covers. */
+const SEA_FILL = '#0a1a26';
+const FLAT_FILL = '#655d46';
+const LAND_FILL = '#5a663f';
+const LAND_OPACITY = 0.5;
+
+/** addPeriodLayers adds the period ground once the style has loaded. Layers whose source the
+ * bundle lacks are skipped. A coastal bundle may carry `sea` and `flat` polygons, which cover the
+ * height tiles' stepped waterline, a `land` polygon, which mutes coarse height tiles' blocks, and
+ * a fitted sheet, drawn over them; base is the scene's
+ * folder the sheet's path is read from. */
+export function addPeriodLayers(map: maplibregl.Map, period: PeriodBundle, base = ''): void {
   map.addImage('wood', woodPattern(), { pixelRatio: 2 });
   map.addImage('orchard', orchardPattern(), { pixelRatio: 2 });
   map.addImage('house', houseIcon(), { pixelRatio: 2 });
@@ -345,6 +407,14 @@ export function addPeriodLayers(map: maplibregl.Map, period: PeriodBundle): void
   L({ id: 'works', type: 'line', source: 'p-damageln', filter: ['==', ['get', 'TYPE'], 2], paint: { 'line-color': '#5a3d22', 'line-width': 2.4, 'line-opacity': 0.9 } });
   L({ id: 'wood-edge', type: 'line', source: 'p-cover63', filter: ['==', ['get', 'COVER'], 'woods'], paint: { 'line-color': '#0a140c', 'line-width': 1.6, 'line-opacity': 0.75 } });
   L({ id: 'tree', type: 'circle', source: 'p-tree63', paint: { 'circle-radius': zoomed(13, 1.4, 16, 4.5), 'circle-color': '#2f5a34', 'circle-stroke-color': '#0b1810', 'circle-stroke-width': 0.8 } });
+  L({ id: 'land', type: 'fill', source: 'p-land', paint: { 'fill-color': LAND_FILL, 'fill-opacity': LAND_OPACITY, 'fill-antialias': false } });
+  L({ id: 'sea', type: 'fill', source: 'p-sea', paint: { 'fill-color': SEA_FILL, 'fill-opacity': 1, 'fill-antialias': false } });
+  L({ id: 'flat', type: 'fill', source: 'p-flat', paint: { 'fill-color': FLAT_FILL, 'fill-opacity': 0.9, 'fill-antialias': false } });
+  if (period.sheet) {
+    const { url, corners, opacity } = period.sheet;
+    map.addSource('p-sheet', { type: 'image', url: base ? `${base}/${url}` : url, coordinates: corners });
+    map.addLayer({ id: 'sheet', type: 'raster', source: 'p-sheet', paint: { 'raster-opacity': opacity, 'raster-fade-duration': 0, 'raster-resampling': 'linear' } });
+  }
   L({ id: 'bldg', type: 'symbol', source: 'p-bldghist', layout: { 'icon-image': 'house', 'icon-allow-overlap': true, 'icon-size': houseSize } });
   L({ id: 'burned', type: 'symbol', source: 'p-damagept', layout: { 'icon-image': 'house', 'icon-allow-overlap': true, 'icon-size': houseSize }, paint: { 'icon-opacity': 0.55 } });
 }

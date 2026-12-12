@@ -1,0 +1,65 @@
+/// <reference types="node" />
+// Tests for the period ground's coastal layers: the sea and flat polygons and the fitted sheet.
+// Run with Node's own runner, which strips the types:
+// node --test web/src/components/replay/scene/ground.test.ts
+
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+
+import { addPeriodLayers, groundStyle } from './ground.ts';
+import type { PeriodBundle } from './ground.ts';
+
+// The period patterns paint on a canvas, so a context that takes any call stands in for one.
+const anyCall = new Proxy({}, { get: () => () => ({}), set: () => true });
+(globalThis as unknown as { document: unknown }).document = { createElement: () => ({ getContext: () => anyCall }) };
+
+/** fakeMap records the sources and layers a call adds, in order. */
+function fakeMap() {
+  const sources: Record<string, Record<string, unknown>> = {};
+  const layers: string[] = [];
+  const map = {
+    addImage: () => {},
+    addSource: (id: string, s: Record<string, unknown>) => { sources[id] = s; },
+    addLayer: (l: { id: string }, before?: string) => { if (before) layers.splice(layers.indexOf(before), 0, l.id); else layers.push(l.id); },
+    getLayer: (id: string) => layers.includes(id),
+  };
+  return { map: map as unknown as Parameters<typeof addPeriodLayers>[0], sources, layers };
+}
+
+const empty: GeoJSON.FeatureCollection = { type: 'FeatureCollection', features: [] };
+const corners: [[number, number], [number, number], [number, number], [number, number]] = [[0, 1], [1, 1], [1, 0], [0, 0]];
+
+test('a coastal bundle lays land, sea, flat, and the sheet over the shade, the sheet read from the scene folder', () => {
+  const f = fakeMap();
+  f.layers.push('shade');
+  const p: PeriodBundle = { rights: 'r', layers: { land: empty, sea: empty, flat: empty }, sheet: { url: 'sheet.png', corners, opacity: 0.8 } };
+  addPeriodLayers(f.map, p, '/scenes/x');
+  assert.deepEqual(f.layers, ['shade', 'land', 'sea', 'flat', 'sheet']);
+  assert.equal(f.sources['p-sheet'].url, '/scenes/x/sheet.png');
+  assert.deepEqual(f.sources['p-sheet'].coordinates, corners);
+});
+
+test('a bundle with no coastal layers and no sheet adds none of them', () => {
+  const f = fakeMap();
+  addPeriodLayers(f.map, { rights: 'r', layers: { tree63: empty } });
+  assert.deepEqual(f.layers, ['tree']);
+  assert.equal(f.sources['p-sheet'], undefined);
+});
+
+test('a coastal ground tints from the coarse heights, and an inland ground from the fine', () => {
+  const src = (low: number) => (groundStyle({ low, high: 90 } as Parameters<typeof groundStyle>[0]).layers.find((l) => l.id === 'tint') as { source: string }).source;
+  assert.equal(src(0), 'dem2');
+  assert.equal(src(140), 'dem');
+});
+
+test('a ground with its own height tiles reads every height source from them, to zoom 14', () => {
+  const g = { low: 0, high: 80 } as Parameters<typeof groundStyle>[0];
+  const url = 'http://x/scenes/b/heights/{z}/{x}/{y}.png';
+  const own = groundStyle(g, url).sources as Record<string, { tiles: string[]; maxzoom: number }>;
+  for (const id of ['dem', 'dem2', 'dem3']) {
+    assert.deepEqual(own[id].tiles, [url], id);
+    assert.equal(own[id].maxzoom, 14, id);
+  }
+  const shared = groundStyle(g).sources as Record<string, { tiles: string[] }>;
+  assert.notDeepEqual(shared.dem.tiles, [url]);
+});

@@ -89,3 +89,9 @@ export function railPlace(L: RailLayout, x: number): { i: number; t: number } {
   const w = best.x1 - best.x0, u = w > 0 ? Math.max(0, Math.min(1, (x - best.x0) / w)) : 0;
   return { i: best.i, t: Math.round(u * best.ms) };
 }
+
+/** clock returns a time in ms as minutes and seconds, such as 1:05, rounded down to the second. */
+export function clock(ms: number): string {
+  const s = Math.max(0, Math.floor(ms / 1000));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+}

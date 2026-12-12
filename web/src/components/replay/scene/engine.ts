@@ -24,7 +24,8 @@ const SALVO_DEPTH_LOSS = 0.05;
 const BROKEN_FADE_MS = 2000;
 /** The wavering sway's period: sin(3πt / 1000). */
 const SWAY_RATE = (3 * Math.PI) / 1000;
-/** Below this width the camera narrows by the chapter's `narrow` factor. */
+/** Below this width the camera narrows by its rig's narrow pull, or the chapter's, and frames its
+ * rig's narrow center where it has one. */
 const NARROW_BELOW_PX = 520;
 const NARROW_REF_PX = 900;
 
@@ -236,14 +237,22 @@ export function tiltWeight(ch: Chapter, t: number, mode: CamMode): number {
   return w;
 }
 
-/** mixRig blends rig a toward rig b by u. */
+/** mixRig blends rig a toward rig b by u, the narrow pull and center with the rest. */
 function mixRig(a: Rig, b: Rig, u: number): Rig {
-  return { c: [lerp(a.c[0], b.c[0], u), lerp(a.c[1], b.c[1], u)], z: lerp(a.z, b.z, u), p: lerp(a.p, b.p, u), b: lerp(a.b, b.b, u) };
+  const anc = a.nc ?? a.c, bnc = b.nc ?? b.c;
+  return {
+    c: [lerp(a.c[0], b.c[0], u), lerp(a.c[1], b.c[1], u)], z: lerp(a.z, b.z, u), p: lerp(a.p, b.p, u), b: lerp(a.b, b.b, u),
+    n: lerp(a.n ?? 0, b.n ?? 0, u), nc: [lerp(anc[0], bnc[0], u), lerp(anc[1], bnc[1], u)],
+  };
 }
 
 /** rigFor walks the chapter's beats and drifts in time order for one family of views. */
 function rigFor(ch: Chapter, family: 'top' | 'tilt', t: number): Rig {
-  const views = ch.camera.views;
+  // Each view's rig carries its narrow pull, its own or the chapter's, so a move blends it.
+  const views = Object.fromEntries(Object.entries(ch.camera.views).map(([k, v]) => [k, {
+    top: { ...v.top, n: v.top.n ?? ch.camera.narrow ?? 0 },
+    tilt: { ...v.tilt, n: v.tilt.n ?? ch.camera.narrow ?? 0 },
+  }]));
   type Step = { from: number; apply: (v: Rig) => Rig };
   const steps: Step[] = [];
   let v: Rig | undefined;
@@ -269,7 +278,10 @@ function rigFor(ch: Chapter, family: 'top' | 'tilt', t: number): Rig {
 export function camAt(ch: Chapter, t: number, mode: CamMode, widthPx: number): Rig {
   const w = tiltWeight(ch, t, mode);
   const rig = mixRig(rigFor(ch, 'top', t), rigFor(ch, 'tilt', t), w);
-  if (ch.camera.narrow && widthPx < NARROW_BELOW_PX) rig.z += Math.log2(widthPx / NARROW_REF_PX) * ch.camera.narrow;
+  if (widthPx < NARROW_BELOW_PX) {
+    if (rig.n) rig.z += Math.log2(widthPx / NARROW_REF_PX) * rig.n;
+    if (rig.nc) rig.c = [...rig.nc];
+  }
   return rig;
 }
 
@@ -278,4 +290,13 @@ export function sentenceAt(sentences: Sentence[], t: number): number {
   let i = -1;
   for (let k = 0; k < sentences.length; k++) if (sentences[k].at <= t) i = k;
   return i;
+}
+
+/** windowAlpha returns 0 to 1 for a label shown inside any of its windows, fading over ms unless a
+ * window gives its own fades. A window that runs to the chapter's end holds on the last frame. */
+export function windowAlpha(windows: number[][] | undefined, t: number, ms: number, end: number): number {
+  if (!windows) return 1;
+  let a = 0;
+  for (const [from, to, fin = ms, fout = ms] of windows) a = Math.max(a, seg(t, from, from + fin) * (to >= end ? 1 : 1 - seg(t, to - fout, to)));
+  return a;
 }

@@ -26,7 +26,13 @@ const (
 	sceneLabelWords   = 4
 	scenePresentAlpha = 0.05
 	sceneFightReachM  = 1000.0
+	sceneSortieMax    = 5
+	sceneMarginMax    = 5000.0
+	sceneCraftYawDeg  = 25.0
+	sceneCraftMoveM   = 1.0
 	scenePivotLandM   = 1.0
+	sceneCraftGapM    = 20.0
+	sceneAimDeg       = 20.0
 	metersPerDegLat   = 111132.0
 	metersPerDegLon   = 111320.0
 	marchStartMs      = 800.0
@@ -38,9 +44,32 @@ const (
 var (
 	sceneEases      = []string{"", "inout", "march", "stop", "linear"}
 	sceneStateKinds = []string{"fight", "waver", "broken", "surrendered"}
-	scenePieceKinds = []string{"foot", "horse", "guns", "staff"}
-	sceneSized      = []string{"class", "row"}
+	scenePieceKinds = []string{"foot", "horse", "guns", "staff", "company", "armor", "craft", "warship",
+		"strongpoint", "obstacles"}
+	sceneSized       = []string{"class", "row"}
+	sceneEffectKinds = []string{"gunfire", "salvo", "naval", "sortie", "smoke", "fire", "surf"}
+	// sceneFireWeapons lists how fire may reach its target.
+	sceneFireWeapons = []string{"mg", "gun", "indirect"}
+	// sceneKitArt lists the pictures each 1914 kit kind that draws one may draw. A company draws
+	// none: it is a bar. A strongpoint's part draws a casemate or a machine-gun pit, or none as a
+	// dark work. An obstacle belt draws a ticked band with no picture, or a scatter of one
+	// obstacle along its line.
+	sceneKitArt = map[string][]string{
+		"armor":       {"sherman", "sherman-dd"},
+		"craft":       {"lcvp", "lct", "lci"},
+		"warship":     {"destroyer", "battleship"},
+		"strongpoint": {"", "casemate", "mg-pit"},
+		"obstacles":   {"", "hedgehog", "belgian-gate", "log-ramp", "mine-stake", "mine-ramp", "mine-post"},
+	}
+	// sceneWorkLines lists the fixture kinds drawn as a side's works, each a line in its side's
+	// color.
+	sceneWorkLines = []string{"fire-trench", "antitank-wall", "wire"}
+	// sceneSortieArt lists the pictures a sortie's aircraft may draw.
+	sceneSortieArt = []string{"p47", "b26"}
 )
+
+// sceneSideColor matches a side color written as #rrggbb.
+var sceneSideColor = regexp.MustCompile(`^#[0-9a-fA-F]{6}$`)
 
 // sceneNamedPlace finds proper names of features in narration: one or more capitalized words
 // followed by a feature word, such as "Willoughby Run" or "Cemetery Ridge".
@@ -88,7 +117,7 @@ func TextHash(text string) string {
 	return hex.EncodeToString(sum[:])
 }
 
-// ValidateScene checks a scene against rules S1 to S12 and returns every problem found.
+// ValidateScene checks a scene against rules S1 to S14 and returns every problem found.
 func ValidateScene(in SceneCheck) []SceneProblem {
 	var out []SceneProblem
 	add := func(rule, where, format string, args ...any) {
@@ -115,7 +144,12 @@ func ValidateScene(in SceneCheck) []SceneProblem {
 		checkPersons(ch, add)
 		checkLabels(ch, add)
 		checkShape(ch, add)
+		checkWorkLines(sc, ch, add)
+		checkEffects(sc, ch, add)
+		checkLanes(sc.Frame, ch, add)
+		checkAim(ch, add)
 	}
+	checkSides(sc, add)
 	if sc.Decisive != "" && !chapterIDs[sc.Decisive] {
 		add("S9", "scene", "decisive chapter %q does not exist", sc.Decisive)
 	}
@@ -173,6 +207,12 @@ func checkTimes(ch Chapter, add adder) {
 	for _, e := range ch.Effects {
 		in("effect "+e.Kind, e.T)
 		in("effect "+e.Kind, e.From)
+		switch e.Kind {
+		case "naval":
+			in("effect naval last shot", e.From+max(0, e.Count-1)*e.Every)
+		case "sortie", "smoke", "fire", "surf":
+			in("effect "+e.Kind+" end", e.From+e.Ms)
+		}
 	}
 	windows := func(where string, ws [][2]int) {
 		for _, w := range ws {
@@ -252,9 +292,22 @@ func checkPlaces(frame LatLon, catalog *LatLon, ch Chapter, add adder) {
 	for _, p := range ch.Places {
 		at(p.Text, p.At)
 	}
+	for _, e := range ch.Effects {
+		if e.At != nil {
+			at("effect "+e.Kind, *e.At)
+		}
+		for _, p := range e.Route {
+			at("effect "+e.Kind+" route", p)
+		}
+	}
 	for name, v := range ch.Camera.Views {
 		at("view "+name, LatLon{v.Top.C[1], v.Top.C[0]})
 		at("view "+name, LatLon{v.Tilt.C[1], v.Tilt.C[0]})
+		for _, r := range []Rig{v.Top, v.Tilt} {
+			if r.NC != nil {
+				at("view "+name+" narrow center", LatLon{r.NC[1], r.NC[0]})
+			}
+		}
 	}
 }
 
@@ -297,6 +350,11 @@ func checkRows(rows map[string]SourceRow, ch Chapter, add adder) {
 	for _, it := range ch.Intents {
 		cite("intent "+it.Piece, it.Row, it.Ruling)
 	}
+	for i, e := range ch.Effects {
+		if e.Kind == "naval" || e.Kind == "sortie" || e.Kind == "smoke" || e.Kind == "fire" || e.Kind == "surf" {
+			cite(fmt.Sprintf("effect %d %s", i, e.Kind), e.Row, e.Ruling)
+		}
+	}
 }
 
 // checkSpeed applies S4: no piece covers more than the speed limit between two keys.
@@ -325,6 +383,10 @@ func checkOverlap(frame LatLon, ch Chapter, add adder) {
 		for j := i + 1; j < len(ch.Pieces); j++ {
 			a, b := ch.Pieces[i], ch.Pieces[j]
 			if a.Side == b.Side || len(a.Keys) == 0 || len(b.Keys) == 0 {
+				continue
+			}
+			// Troops and craft pass through an obstacle belt, so overlapping one is no fault.
+			if a.Kind == "obstacles" || b.Kind == "obstacles" {
 				continue
 			}
 			run, worst := 0, 0
@@ -630,14 +692,25 @@ func checkLabels(ch Chapter, add adder) {
 }
 
 // checkShape applies S12: eases, state kinds, piece kinds, and sizing come from the scene's
-// vocabularies, a key turns about a pivot or bends toward a via but not both, a pivot key lands
-// where the turn puts it, a march leg lasts at least its start, ramp, sway, and stragglers belong
-// to a waver, shards belong to a broken state, and a stop lasts its squash and spring.
+// vocabularies, a kit piece draws a picture from its kind's set and no other piece draws one, a
+// key turns about a pivot or bends toward a via but not both, a pivot key lands where the turn
+// puts it, a march leg lasts at least its start, ramp, sway, and stragglers belong to a waver,
+// shards belong to a broken state, and a stop lasts its squash and spring.
 func checkShape(ch Chapter, add adder) {
 	for _, p := range ch.Pieces {
 		where := ch.ID + "/" + p.ID
 		if !slices.Contains(scenePieceKinds, p.Kind) {
-			add("S12", where, "kind %q is not foot, horse, guns, or staff", p.Kind)
+			add("S12", where, "kind %q is not one of %s", p.Kind, strings.Join(scenePieceKinds, ", "))
+		}
+		if set, kit := sceneKitArt[p.Kind]; kit && !slices.Contains(set, p.Art) {
+			add("S12", where, "%s art %q is not one of %s", p.Kind, p.Art, strings.Join(set, ", "))
+		} else if !kit && p.Art != "" {
+			add("S12", where, "a %s draws no picture, but art is %q", p.Kind, p.Art)
+		}
+		if p.Margin < 0 || p.Margin > sceneMarginMax {
+			add("S12", where, "margin %.0f m is outside 0 to %.0f m", p.Margin, sceneMarginMax)
+		} else if p.Margin > 0 && p.Kind != "company" {
+			add("S12", where, "a %s has a margin; only a company placed by sector does", p.Kind)
 		}
 		if !slices.Contains(sceneSized, p.Sized) {
 			add("S12", where, "sized %q is not class or row", p.Sized)
@@ -656,6 +729,9 @@ func checkShape(ch Chapter, add adder) {
 				continue
 			}
 			prev := p.Keys[i-1]
+			if (p.Kind == "craft" || p.Kind == "armor") && k.Via == nil && k.Pivot == nil {
+				checkCraftCourse(where, i, prev, k, add)
+			}
 			if k.Pivot != nil {
 				lat, lon := wheelAt(prev, k, 1)
 				if d := distanceM(LatLon{lat, lon}, LatLon{k.Lat, k.Lon}); d > scenePivotLandM {
@@ -680,7 +756,254 @@ func checkShape(ch Chapter, add adder) {
 				add("S12", where, "state %s has %d shards; only a broken state splits, into 2 or more",
 					st.Kind, st.Shards)
 			}
+			if (st.Losses != 0 || st.LossAt != 0) && (st.Kind != "waver" || p.Kind != "company") {
+				add("S12", where, "state %s of a %s has losses, which belong to a company's waver", st.Kind, p.Kind)
+			}
+			if st.Losses < 0 || st.Losses > 1 || math.Abs(st.LossAt) > 0.5 {
+				add("S12", where, "losses %.2f at %.2f are outside 0 to 1 at -0.5 to 0.5", st.Losses, st.LossAt)
+			}
 		}
+	}
+}
+
+// checkCraftCourse applies S12 to one leg of a landing craft or a tank: one that moves between two
+// keys faces along its track at both, within sceneCraftYawDeg, so it never runs in broadside.
+func checkCraftCourse(where string, i int, a, b Key, add adder) {
+	if distanceM(LatLon{a.Lat, a.Lon}, LatLon{b.Lat, b.Lon}) < sceneCraftMoveM {
+		return
+	}
+	dy := (b.Lat - a.Lat) * metersPerDegLat
+	dx := (b.Lon - a.Lon) * metersPerDegLon * math.Cos((a.Lat+b.Lat)/2*math.Pi/180)
+	track := math.Atan2(dy, dx) * 180 / math.Pi
+	for _, face := range []float64{a.Face, b.Face} {
+		if off := math.Abs(math.Remainder(face-track, 360)); off > sceneCraftYawDeg {
+			add("S12", where, "key %d runs on a track of %.0f degrees facing %.0f, %.0f off", i, track, face, off)
+		}
+	}
+}
+
+// checkLanes applies S14 to the craft: while two craft both show, their footprints stay
+// sceneCraftGapM apart and their tracks never cross, so each keeps its own lane and its place in
+// the wave.
+func checkLanes(frame LatLon, ch Chapter, add adder) {
+	var craft []Piece
+	for _, p := range ch.Pieces {
+		if p.Kind == "craft" && len(p.Keys) > 0 {
+			craft = append(craft, p)
+		}
+	}
+	for i := range craft {
+		for j := i + 1; j < len(craft); j++ {
+			a, b := craft[i], craft[j]
+			where := ch.ID + "/" + a.ID + "+" + b.ID
+			near := -1
+			var ta, tb [][2]float64
+			for t := 0; t <= ch.EndMs; t += sceneSampleMs {
+				if alphaAt(a, t) < scenePresentAlpha || alphaAt(b, t) < scenePresentAlpha {
+					continue
+				}
+				ka, kb := keyAt(a, t), keyAt(b, t)
+				if near < 0 && polygonGap(pieceRect(frame, ka), pieceRect(frame, kb)) < sceneCraftGapM {
+					near = t
+				}
+				ta = trackAdd(ta, toXY(frame, LatLon{ka.Lat, ka.Lon}))
+				tb = trackAdd(tb, toXY(frame, LatLon{kb.Lat, kb.Lon}))
+			}
+			if near >= 0 {
+				add("S14", where, "craft come within %.0f m of each other at %d ms", sceneCraftGapM, near)
+			}
+			if tracksCross(ta, tb) {
+				add("S14", where, "craft tracks cross while both show")
+			}
+		}
+	}
+}
+
+// trackAdd appends p to a track when it lies sceneCraftMoveM or more from the track's last point.
+func trackAdd(track [][2]float64, p [2]float64) [][2]float64 {
+	if n := len(track); n > 0 && math.Hypot(p[0]-track[n-1][0], p[1]-track[n-1][1]) < sceneCraftMoveM {
+		return track
+	}
+	return append(track, p)
+}
+
+// tracksCross reports whether any leg of track a crosses any leg of track b.
+func tracksCross(a, b [][2]float64) bool {
+	for i := 1; i < len(a); i++ {
+		for j := 1; j < len(b); j++ {
+			if legsCross(a[i-1], a[i], b[j-1], b[j]) {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+// legsCross reports whether the legs from p to q and from r to s cross at a point inside both.
+func legsCross(p, q, r, s [2]float64) bool {
+	turn := func(a, b, c [2]float64) float64 { return (b[0]-a[0])*(c[1]-a[1]) - (b[1]-a[1])*(c[0]-a[0]) }
+	d1, d2 := turn(r, s, p), turn(r, s, q)
+	d3, d4 := turn(p, q, r), turn(p, q, s)
+	return d1*d2 < 0 && d3*d4 < 0
+}
+
+// checkAim applies S14 to the tanks: a tank that fires from its own place faces its target,
+// within sceneAimDeg, at every moment of the fire that it shows.
+func checkAim(ch Chapter, add adder) {
+	pieces := map[string]Piece{}
+	for _, p := range ch.Pieces {
+		pieces[p.ID] = p
+	}
+	for i, e := range ch.Effects {
+		src, ok := pieces[e.Piece]
+		if e.Kind != "fire" || !ok || src.Kind != "armor" || len(src.Keys) == 0 {
+			continue
+		}
+		dst, ok := pieces[e.Target]
+		if !ok || len(dst.Keys) == 0 {
+			continue
+		}
+		for t := e.From; t <= e.From+e.Ms; t += sceneSampleMs {
+			if alphaAt(src, t) < scenePresentAlpha {
+				continue
+			}
+			ks, kt := keyAt(src, t), keyAt(dst, t)
+			want := bearingDeg(LatLon{ks.Lat, ks.Lon}, LatLon{kt.Lat, kt.Lon})
+			if off := math.Abs(math.Remainder(ks.Face-want, 360)); off > sceneAimDeg {
+				add("S14", fmt.Sprintf("%s/effect %d", ch.ID, i), "tank %s fires on %s facing %.0f degrees, %.0f off its bearing of %.0f, at %d ms",
+					src.ID, dst.ID, ks.Face, off, want, t)
+				break
+			}
+		}
+	}
+}
+
+// bearingDeg returns the direction from a to b in degrees, 0 east and 90 north.
+func bearingDeg(a, b LatLon) float64 {
+	dy := (b[0] - a[0]) * metersPerDegLat
+	dx := (b[1] - a[1]) * metersPerDegLon * math.Cos((a[0]+b[0])/2*math.Pi/180)
+	return math.Atan2(dy, dx) * 180 / math.Pi
+}
+
+// checkWorkLines applies S12 to a side's trenches, walls, and wire: each is a line of two or more
+// points and names a side of the scene.
+func checkWorkLines(sc Scene, ch Chapter, add adder) {
+	for _, f := range ch.Fixtures {
+		if !slices.Contains(sceneWorkLines, f.Kind) {
+			continue
+		}
+		where := ch.ID + "/" + f.ID
+		if len(f.Line) < 2 {
+			add("S12", where, "%s has %d points, not a line", f.Kind, len(f.Line))
+		}
+		if _, ok := sc.Sides[f.Side]; !ok {
+			add("S12", where, "%s names side %q, which the scene does not have", f.Kind, f.Side)
+		}
+	}
+}
+
+// checkSides applies S12 to the sides: a side's color is written as #rrggbb.
+func checkSides(sc Scene, add adder) {
+	keys := make([]string, 0, len(sc.Sides))
+	for k := range sc.Sides {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
+	for _, k := range keys {
+		if c := sc.Sides[k].Color; c != "" && !sceneSideColor.MatchString(c) {
+			add("S12", "side "+k, "color %q is not written as #rrggbb", c)
+		}
+	}
+}
+
+// checkEffects applies S13: an effect's kind comes from the vocabulary and what it names exists.
+// Gunfire and a salvo name a battery, and a salvo the piece it strikes. Naval gunfire comes from
+// a warship piece, falls on a point, and fires at least once, at a set interval when it fires
+// more. A sortie flies for a side of the scene, draws an aircraft picture, flies one to five
+// aircraft along a route of two or more points, and lasts some time. Smoke lies along a line of
+// two or more points and lasts some time, and so does surf. Fire names its weapon and falls on a piece that exists,
+// at a set interval for some time; machine-gun and gun fire come from a piece or a point, and
+// indirect fire from neither.
+func checkEffects(sc Scene, ch Chapter, add adder) {
+	guns, pieces := map[string]bool{}, map[string]Piece{}
+	for _, g := range ch.Guns {
+		guns[g.ID] = true
+	}
+	for _, p := range ch.Pieces {
+		pieces[p.ID] = p
+	}
+	for i, e := range ch.Effects {
+		where := fmt.Sprintf("%s/effect %d", ch.ID, i)
+		switch e.Kind {
+		case "gunfire", "salvo":
+			if !guns[e.Gun] {
+				add("S13", where, "%s from battery %q, which does not exist", e.Kind, e.Gun)
+			}
+			if _, ok := pieces[e.Piece]; e.Kind == "salvo" && !ok {
+				add("S13", where, "salvo strikes piece %q, which does not exist", e.Piece)
+			}
+		case "naval":
+			if p, ok := pieces[e.Piece]; !ok || p.Kind != "warship" {
+				add("S13", where, "naval gunfire from %q, which is not a warship piece", e.Piece)
+			}
+			if e.At == nil {
+				add("S13", where, "naval gunfire falls on no point")
+			}
+			if e.Count < 1 || (e.Count > 1 && e.Every <= 0) {
+				add("S13", where, "naval gunfire fires %d times every %d ms", e.Count, e.Every)
+			}
+		case "sortie":
+			if _, ok := sc.Sides[e.Side]; !ok {
+				add("S13", where, "sortie flies for side %q, which is not in the scene", e.Side)
+			}
+			if !slices.Contains(sceneSortieArt, e.Art) {
+				add("S13", where, "sortie art %q is not one of %s", e.Art, strings.Join(sceneSortieArt, ", "))
+			}
+			if e.Count < 1 || e.Count > sceneSortieMax {
+				add("S13", where, "sortie flies %d aircraft, not 1 to %d", e.Count, sceneSortieMax)
+			}
+			if len(e.Route) < 2 {
+				add("S13", where, "sortie route has %d points, under 2", len(e.Route))
+			}
+			if e.Ms <= 0 {
+				add("S13", where, "sortie lasts %d ms", e.Ms)
+			}
+		case "fire":
+			checkFire(where, e, pieces, add)
+		case "smoke", "surf":
+			if len(e.Route) < 2 {
+				add("S13", where, "%s lies along %d points, under 2", e.Kind, len(e.Route))
+			}
+			if e.Ms <= 0 {
+				add("S13", where, "%s lasts %d ms", e.Kind, e.Ms)
+			}
+		default:
+			add("S13", where, "kind %q is not one of %s", e.Kind, strings.Join(sceneEffectKinds, ", "))
+		}
+	}
+}
+
+// checkFire applies S13 to one fire effect.
+func checkFire(where string, e Effect, pieces map[string]Piece, add adder) {
+	if !slices.Contains(sceneFireWeapons, e.Weapon) {
+		add("S13", where, "fire weapon %q is not one of %s", e.Weapon, strings.Join(sceneFireWeapons, ", "))
+	}
+	if _, ok := pieces[e.Target]; !ok {
+		add("S13", where, "fire falls on piece %q, which does not exist", e.Target)
+	}
+	_, fromPiece := pieces[e.Piece]
+	switch {
+	case e.Weapon == "indirect" && (e.Piece != "" || e.At != nil):
+		add("S13", where, "indirect fire comes from a piece or a point; it falls with no line")
+	case e.Weapon != "indirect" && e.Piece != "" && e.At != nil:
+		add("S13", where, "fire comes from both piece %q and a point", e.Piece)
+	case e.Weapon != "indirect" && e.Piece != "" && !fromPiece:
+		add("S13", where, "fire comes from piece %q, which does not exist", e.Piece)
+	case e.Weapon != "indirect" && e.Piece == "" && e.At == nil:
+		add("S13", where, "%s fire comes from no piece and no point", e.Weapon)
+	}
+	if e.Every <= 0 || e.Ms <= 0 {
+		add("S13", where, "fire every %d ms for %d ms", e.Every, e.Ms)
 	}
 }
 

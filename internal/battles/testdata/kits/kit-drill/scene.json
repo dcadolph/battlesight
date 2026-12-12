@@ -1,0 +1,1233 @@
+{
+  "battleId": "kit-drill",
+  "version": 1,
+  "frame": [
+    49.374,
+    -0.889
+  ],
+  "ground": {
+    "low": 0,
+    "high": 50,
+    "exaggeration": 1.8,
+    "modern": true,
+    "credit": "Kit drill on modern ground at Omaha Beach. Never ships."
+  },
+  "sides": {
+    "us": {
+      "name": "United States",
+      "color": "#6aa8ff"
+    },
+    "de": {
+      "name": "Germany",
+      "color": "#b8352b"
+    }
+  },
+  "chapters": [
+    {
+      "id": "drill",
+      "day": "Drill",
+      "title": "The 1914 kit",
+      "kicker": "Kit drill",
+      "endMs": 20000,
+      "sentences": [
+        {
+          "at": 0,
+          "text": "Every kind of the kit, on both sides, moving."
+        },
+        {
+          "at": 10000,
+          "text": "The same kinds, standing still."
+        }
+      ],
+      "pieces": [
+        {
+          "id": "us-dd",
+          "name": "US destroyer",
+          "side": "us",
+          "kind": "warship",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 1000,
+              "lat": 49.38286,
+              "lon": -0.8933212,
+              "face": -25.0,
+              "len": 11,
+              "depth": 106,
+              "ruling": "Kit drill, never ships."
+            },
+            {
+              "t": 9000,
+              "lat": 49.3813389,
+              "lon": -0.8883197,
+              "face": -25.0,
+              "len": 11,
+              "depth": 106,
+              "ease": "linear",
+              "ruling": "Kit drill, never ships."
+            }
+          ],
+          "named": [
+            [
+              0,
+              20000
+            ]
+          ],
+          "art": "destroyer"
+        },
+        {
+          "id": "us-bb",
+          "name": "US battleship",
+          "side": "us",
+          "kind": "warship",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 49.3802259,
+              "lon": -0.8807432,
+              "face": -25.0,
+              "len": 32,
+              "depth": 175,
+              "ruling": "Kit drill, never ships."
+            }
+          ],
+          "named": [
+            [
+              0,
+              20000
+            ]
+          ],
+          "art": "battleship"
+        },
+        {
+          "id": "de-dd",
+          "name": "German destroyer",
+          "side": "de",
+          "kind": "warship",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 49.3767754,
+              "lon": -0.8733156,
+              "face": 155.0,
+              "len": 11,
+              "depth": 106,
+              "ruling": "Kit drill, never ships."
+            }
+          ],
+          "named": [
+            [
+              0,
+              20000
+            ]
+          ],
+          "art": "destroyer"
+        },
+        {
+          "id": "de-bb",
+          "name": "German battleship",
+          "side": "de",
+          "kind": "warship",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 1000,
+              "lat": 49.3754723,
+              "lon": -0.8651139,
+              "face": 155.0,
+              "len": 32,
+              "depth": 175,
+              "ruling": "Kit drill, never ships."
+            },
+            {
+              "t": 9000,
+              "lat": 49.3769935,
+              "lon": -0.8701153,
+              "face": 155.0,
+              "len": 32,
+              "depth": 175,
+              "ease": "linear",
+              "ruling": "Kit drill, never ships."
+            }
+          ],
+          "named": [
+            [
+              0,
+              20000
+            ]
+          ],
+          "art": "battleship"
+        },
+        {
+          "id": "us-lcvp",
+          "name": "US LCVP",
+          "side": "us",
+          "kind": "craft",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 1000,
+              "lat": 49.3813379,
+              "lon": -0.8928871,
+              "face": 245.0,
+              "len": 3,
+              "depth": 11,
+              "ruling": "Kit drill, never ships."
+            },
+            {
+              "t": 9000,
+              "lat": 49.3795438,
+              "lon": -0.8941699,
+              "face": 245.0,
+              "len": 3,
+              "depth": 11,
+              "ruling": "Kit drill, never ships."
+            }
+          ],
+          "named": [
+            [
+              0,
+              20000
+            ]
+          ],
+          "art": "lcvp",
+          "wake": true
+        },
+        {
+          "id": "de-lcvp",
+          "name": "German LCVP",
+          "side": "de",
+          "kind": "craft",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 49.3747641,
+              "lon": -0.8732313,
+              "face": 155.0,
+              "len": 3,
+              "depth": 11,
+              "ruling": "Kit drill, never ships."
+            }
+          ],
+          "named": [
+            [
+              0,
+              20000
+            ]
+          ],
+          "art": "lcvp"
+        },
+        {
+          "id": "us-lct",
+          "name": "US LCT",
+          "side": "us",
+          "kind": "craft",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 1000,
+              "lat": 49.3806534,
+              "lon": -0.8906365,
+              "face": 245.0,
+              "len": 10,
+              "depth": 35,
+              "ruling": "Kit drill, never ships."
+            },
+            {
+              "t": 9000,
+              "lat": 49.3788593,
+              "lon": -0.8919193,
+              "face": 245.0,
+              "len": 10,
+              "depth": 35,
+              "ruling": "Kit drill, never ships."
+            }
+          ],
+          "named": [
+            [
+              0,
+              20000
+            ]
+          ],
+          "art": "lct",
+          "wake": true
+        },
+        {
+          "id": "de-lct",
+          "name": "German LCT",
+          "side": "de",
+          "kind": "craft",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 49.3740795,
+              "lon": -0.8709806,
+              "face": 155.0,
+              "len": 10,
+              "depth": 35,
+              "ruling": "Kit drill, never ships."
+            }
+          ],
+          "states": [
+            {
+              "kind": "broken",
+              "from": 12000,
+              "to": 20000
+            }
+          ],
+          "named": [
+            [
+              0,
+              20000
+            ]
+          ],
+          "art": "lct"
+        },
+        {
+          "id": "us-lci",
+          "name": "US LCI",
+          "side": "us",
+          "kind": "craft",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 1000,
+              "lat": 49.3799689,
+              "lon": -0.8883858,
+              "face": 245.0,
+              "len": 7,
+              "depth": 48,
+              "ruling": "Kit drill, never ships."
+            },
+            {
+              "t": 9000,
+              "lat": 49.3781748,
+              "lon": -0.8896686,
+              "face": 245.0,
+              "len": 7,
+              "depth": 48,
+              "ruling": "Kit drill, never ships."
+            }
+          ],
+          "named": [
+            [
+              0,
+              20000
+            ]
+          ],
+          "art": "lci"
+        },
+        {
+          "id": "de-lci",
+          "name": "German LCI",
+          "side": "de",
+          "kind": "craft",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 49.373395,
+              "lon": -0.86873,
+              "face": 155.0,
+              "len": 7,
+              "depth": 48,
+              "ruling": "Kit drill, never ships."
+            }
+          ],
+          "named": [
+            [
+              0,
+              20000
+            ]
+          ],
+          "art": "lci"
+        },
+        {
+          "id": "us-dd-tank",
+          "name": "US DD tank",
+          "side": "us",
+          "kind": "armor",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 1000,
+              "lat": 49.378621,
+              "lon": -0.8872185,
+              "face": 245.0,
+              "len": 3,
+              "depth": 6,
+              "ruling": "Kit drill, never ships."
+            },
+            {
+              "t": 9000,
+              "lat": 49.376256,
+              "lon": -0.8889093,
+              "face": 245.0,
+              "len": 3,
+              "depth": 6,
+              "ruling": "Kit drill, never ships."
+            }
+          ],
+          "named": [
+            [
+              0,
+              20000
+            ]
+          ],
+          "art": "sherman-dd"
+        },
+        {
+          "id": "us-tank",
+          "name": "US tank",
+          "side": "us",
+          "kind": "armor",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 1000,
+              "lat": 49.3731304,
+              "lon": -0.8880994,
+              "face": 245.0,
+              "len": 3,
+              "depth": 6,
+              "ruling": "Kit drill, never ships."
+            },
+            {
+              "t": 9000,
+              "lat": 49.3714993,
+              "lon": -0.8892656,
+              "face": 245.0,
+              "len": 3,
+              "depth": 6,
+              "ruling": "Kit drill, never ships."
+            },
+            {
+              "t": 10000,
+              "lat": 49.3714993,
+              "lon": -0.8892656,
+              "face": 279.0,
+              "len": 3,
+              "depth": 6,
+              "ruling": "Kit drill, never ships."
+            }
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 10000,
+              "to": 16000
+            }
+          ],
+          "named": [
+            [
+              0,
+              20000
+            ]
+          ],
+          "art": "sherman"
+        },
+        {
+          "id": "de-dd-tank",
+          "name": "German DD tank",
+          "side": "de",
+          "kind": "armor",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 49.3739477,
+              "lon": -0.8783816,
+              "face": -25.0,
+              "len": 3,
+              "depth": 6,
+              "ruling": "Kit drill, never ships."
+            }
+          ],
+          "named": [
+            [
+              0,
+              20000
+            ]
+          ],
+          "art": "sherman-dd"
+        },
+        {
+          "id": "de-tank",
+          "name": "German tank",
+          "side": "de",
+          "kind": "armor",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 1000,
+              "lat": 49.367506,
+              "lon": -0.8784202,
+              "face": 155.0,
+              "len": 3,
+              "depth": 6,
+              "ruling": "Kit drill, never ships."
+            },
+            {
+              "t": 9000,
+              "lat": 49.3684567,
+              "lon": -0.8815461,
+              "face": 155.0,
+              "len": 3,
+              "depth": 6,
+              "ruling": "Kit drill, never ships."
+            }
+          ],
+          "named": [
+            [
+              0,
+              20000
+            ]
+          ],
+          "art": "sherman"
+        },
+        {
+          "id": "us-coy",
+          "name": "US company",
+          "side": "us",
+          "kind": "company",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 1000,
+              "lat": 49.3754121,
+              "lon": -0.8956018,
+              "face": 245.0,
+              "len": 160,
+              "depth": 30,
+              "ruling": "Kit drill, never ships."
+            },
+            {
+              "t": 9000,
+              "lat": 49.3734548,
+              "lon": -0.8970012,
+              "face": 245.0,
+              "len": 160,
+              "depth": 30,
+              "ruling": "Kit drill, never ships."
+            }
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 10000,
+              "to": 16000
+            }
+          ],
+          "named": [
+            [
+              0,
+              20000
+            ]
+          ]
+        },
+        {
+          "id": "us-sec",
+          "name": "US section",
+          "side": "us",
+          "kind": "company",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 1000,
+              "lat": 49.3744614,
+              "lon": -0.8924758,
+              "face": 245.0,
+              "len": 12,
+              "depth": 6,
+              "ruling": "Kit drill, never ships."
+            },
+            {
+              "t": 9000,
+              "lat": 49.3728303,
+              "lon": -0.893642,
+              "face": 245.0,
+              "len": 12,
+              "depth": 6,
+              "ruling": "Kit drill, never ships."
+            }
+          ],
+          "named": [
+            [
+              0,
+              20000
+            ]
+          ],
+          "states": [
+            {
+              "kind": "waver",
+              "from": 4000,
+              "to": 12000,
+              "losses": 0.5,
+              "lossAt": -0.3,
+              "ruling": "Kit drill, never ships."
+            }
+          ]
+        },
+        {
+          "id": "de-coy",
+          "name": "German company",
+          "side": "de",
+          "kind": "company",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 49.372123,
+              "lon": -0.8971923,
+              "face": 65.0,
+              "len": 160,
+              "depth": 30,
+              "ruling": "Kit drill, never ships."
+            }
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 10000,
+              "to": 16000
+            }
+          ],
+          "named": [
+            [
+              0,
+              20000
+            ]
+          ]
+        },
+        {
+          "id": "de-sec",
+          "name": "German section",
+          "side": "de",
+          "kind": "company",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 49.3711723,
+              "lon": -0.8940663,
+              "face": 65.0,
+              "len": 12,
+              "depth": 6,
+              "ruling": "Kit drill, never ships."
+            }
+          ],
+          "states": [
+            {
+              "kind": "surrendered",
+              "from": 14000,
+              "to": 20000
+            }
+          ],
+          "named": [
+            [
+              0,
+              20000
+            ]
+          ]
+        },
+        {
+          "id": "de-sp",
+          "name": "German strongpoint",
+          "side": "de",
+          "kind": "strongpoint",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 49.3691348,
+              "lon": -0.8886726,
+              "face": 65.0,
+              "len": 160,
+              "depth": 110,
+              "ruling": "Kit drill, never ships."
+            }
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 10000,
+              "to": 16000
+            }
+          ],
+          "named": [
+            [
+              0,
+              20000
+            ]
+          ]
+        },
+        {
+          "id": "de-pit",
+          "name": "German machine-gun pit",
+          "side": "de",
+          "kind": "strongpoint",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 49.3681841,
+              "lon": -0.8855467,
+              "face": 65.0,
+              "len": 6,
+              "depth": 6,
+              "ruling": "Kit drill, never ships."
+            }
+          ],
+          "named": [
+            [
+              0,
+              20000
+            ]
+          ],
+          "art": "mg-pit"
+        },
+        {
+          "id": "de-casemate",
+          "name": "German casemate",
+          "side": "de",
+          "kind": "strongpoint",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 49.3686,
+              "lon": -0.8868,
+              "face": -25.0,
+              "len": 16,
+              "depth": 12,
+              "ruling": "Kit drill, never ships."
+            }
+          ],
+          "named": [
+            [
+              0,
+              20000
+            ]
+          ],
+          "art": "casemate"
+        },
+        {
+          "id": "us-sp",
+          "name": "US strongpoint",
+          "side": "us",
+          "kind": "strongpoint",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 49.3733179,
+              "lon": -0.9024271,
+              "face": 65.0,
+              "len": 160,
+              "depth": 110,
+              "ruling": "Kit drill, never ships."
+            }
+          ],
+          "named": [
+            [
+              0,
+              20000
+            ]
+          ]
+        },
+        {
+          "id": "us-pit",
+          "name": "US gun pit",
+          "side": "us",
+          "kind": "strongpoint",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 49.3725574,
+              "lon": -0.8999263,
+              "face": 65.0,
+              "len": 14,
+              "depth": 12,
+              "ruling": "Kit drill, never ships."
+            }
+          ],
+          "named": [
+            [
+              0,
+              20000
+            ]
+          ]
+        },
+        {
+          "id": "de-belgian-gate",
+          "name": "German belgian gates",
+          "side": "de",
+          "kind": "obstacles",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 49.374816,
+              "lon": -0.8861332,
+              "face": 65.0,
+              "len": 700,
+              "depth": 12,
+              "ruling": "Kit drill, never ships."
+            }
+          ],
+          "named": [
+            [
+              0,
+              20000
+            ]
+          ],
+          "art": "belgian-gate"
+        },
+        {
+          "id": "de-log-ramp",
+          "name": "German log ramps",
+          "side": "de",
+          "kind": "obstacles",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 49.3744082,
+              "lon": -0.8864247,
+              "face": 65.0,
+              "len": 700,
+              "depth": 12,
+              "ruling": "Kit drill, never ships."
+            }
+          ],
+          "named": [
+            [
+              0,
+              20000
+            ]
+          ],
+          "art": "log-ramp"
+        },
+        {
+          "id": "de-mine-stake",
+          "name": "",
+          "side": "de",
+          "kind": "obstacles",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 49.374008,
+              "lon": -0.8864247,
+              "face": 65.0,
+              "len": 700,
+              "depth": 12,
+              "ruling": "Kit drill, never ships."
+            }
+          ],
+          "art": "mine-stake"
+        },
+        {
+          "id": "de-mine-ramp",
+          "name": "",
+          "side": "de",
+          "kind": "obstacles",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 49.373608,
+              "lon": -0.8864247,
+              "face": 65.0,
+              "len": 700,
+              "depth": 12,
+              "ruling": "Kit drill, never ships."
+            }
+          ],
+          "art": "mine-ramp"
+        },
+        {
+          "id": "de-mine-post",
+          "name": "",
+          "side": "de",
+          "kind": "obstacles",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 49.373208,
+              "lon": -0.8864247,
+              "face": 65.0,
+              "len": 700,
+              "depth": 12,
+              "ruling": "Kit drill, never ships."
+            }
+          ],
+          "art": "mine-post"
+        },
+        {
+          "id": "de-hedgehog",
+          "name": "German hedgehogs",
+          "side": "de",
+          "kind": "obstacles",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 49.3740005,
+              "lon": -0.8867163,
+              "face": 65.0,
+              "len": 700,
+              "depth": 12,
+              "ruling": "Kit drill, never ships."
+            }
+          ],
+          "named": [
+            [
+              0,
+              20000
+            ]
+          ],
+          "art": "hedgehog"
+        },
+        {
+          "id": "us-hedgehog",
+          "name": "US hedgehog",
+          "side": "us",
+          "kind": "obstacles",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 49.3704152,
+              "lon": -0.8732958,
+              "face": 65.0,
+              "len": 10,
+              "depth": 5,
+              "ruling": "Kit drill, never ships."
+            }
+          ],
+          "named": [
+            [
+              0,
+              20000
+            ]
+          ]
+        },
+        {
+          "id": "de-gate-one",
+          "name": "German gate",
+          "side": "de",
+          "kind": "obstacles",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 49.3698448,
+              "lon": -0.8714203,
+              "face": 65.0,
+              "len": 10,
+              "depth": 5,
+              "ruling": "Kit drill, never ships."
+            }
+          ],
+          "named": [
+            [
+              0,
+              20000
+            ]
+          ]
+        },
+        {
+          "id": "de-ramp-one",
+          "name": "German ramp",
+          "side": "de",
+          "kind": "obstacles",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 49.3692743,
+              "lon": -0.8695447,
+              "face": 65.0,
+              "len": 10,
+              "depth": 5,
+              "ruling": "Kit drill, never ships."
+            }
+          ],
+          "named": [
+            [
+              0,
+              20000
+            ]
+          ]
+        },
+        {
+          "id": "de-hedgehog-one",
+          "name": "German hedgehog",
+          "side": "de",
+          "kind": "obstacles",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 49.3690293,
+              "lon": -0.8720033,
+              "face": 65.0,
+              "len": 10,
+              "depth": 5,
+              "ruling": "Kit drill, never ships."
+            }
+          ],
+          "named": [
+            [
+              0,
+              20000
+            ]
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "kind": "naval",
+          "piece": "us-bb",
+          "at": [
+            49.3691348,
+            -0.8886726
+          ],
+          "from": 2000,
+          "every": 2200,
+          "count": 6,
+          "ruling": "Kit drill, never ships."
+        },
+        {
+          "kind": "naval",
+          "piece": "de-dd",
+          "at": [
+            49.3734548,
+            -0.8970012
+          ],
+          "from": 3000,
+          "every": 2600,
+          "count": 5,
+          "ruling": "Kit drill, never ships."
+        },
+        {
+          "kind": "sortie",
+          "side": "us",
+          "art": "p47",
+          "count": 4,
+          "route": [
+            [
+              49.3863383,
+              -0.8969231
+            ],
+            [
+              49.3772072,
+              -0.8897516
+            ],
+            [
+              49.3683742,
+              -0.8861719
+            ]
+          ],
+          "from": 2000,
+          "ms": 16000,
+          "ruling": "Kit drill, never ships."
+        },
+        {
+          "kind": "sortie",
+          "side": "de",
+          "art": "b26",
+          "count": 3,
+          "route": [
+            [
+              49.3618265,
+              -0.8718244
+            ],
+            [
+              49.370495,
+              -0.8823723
+            ],
+            [
+              49.3807396,
+              -0.8948372
+            ]
+          ],
+          "from": 3000,
+          "ms": 9000,
+          "returns": false,
+          "ruling": "Kit drill, never ships."
+        },
+        {
+          "kind": "smoke",
+          "route": [
+            [
+              49.3762,
+              -0.8955
+            ],
+            [
+              49.3748,
+              -0.8912
+            ]
+          ],
+          "from": 4000,
+          "ms": 12000,
+          "ruling": "Kit drill, never ships."
+        },
+        {
+          "kind": "fire",
+          "weapon": "mg",
+          "piece": "de-sp",
+          "target": "us-coy",
+          "from": 3000,
+          "ms": 9000,
+          "every": 900,
+          "ruling": "Kit drill, never ships."
+        },
+        {
+          "kind": "fire",
+          "weapon": "gun",
+          "piece": "us-tank",
+          "target": "de-sp",
+          "from": 10000,
+          "ms": 6000,
+          "every": 1500,
+          "ruling": "Kit drill, never ships."
+        },
+        {
+          "kind": "fire",
+          "weapon": "mg",
+          "at": [
+            49.37,
+            -0.88
+          ],
+          "target": "us-sec",
+          "from": 2000,
+          "ms": 8000,
+          "every": 1100,
+          "ruling": "Kit drill, never ships."
+        },
+        {
+          "kind": "fire",
+          "weapon": "indirect",
+          "target": "us-lcvp",
+          "from": 1500,
+          "ms": 7000,
+          "every": 1300,
+          "ruling": "Kit drill, never ships."
+        },
+        {
+          "kind": "surf",
+          "route": [
+            [
+              49.376,
+              -0.899
+            ],
+            [
+              49.375,
+              -0.895
+            ],
+            [
+              49.3742,
+              -0.8905
+            ]
+          ],
+          "from": 0,
+          "ms": 20000,
+          "ruling": "Kit drill, never ships."
+        }
+      ],
+      "camera": {
+        "views": {
+          "wide": {
+            "top": {
+              "c": [
+                -0.8837076,
+                49.3743761
+              ],
+              "z": 14.25,
+              "p": 0,
+              "b": 25
+            },
+            "tilt": {
+              "c": [
+                -0.8877889,
+                49.3686675
+              ],
+              "z": 14.35,
+              "p": 45,
+              "b": 25
+            }
+          }
+        },
+        "beats": [
+          {
+            "view": "wide",
+            "t": 0
+          }
+        ],
+        "narrow": 1.0
+      },
+      "fixtures": [
+        {
+          "id": "de-trench",
+          "kind": "fire-trench",
+          "side": "de",
+          "line": [
+            [
+              49.3684,
+              -0.888
+            ],
+            [
+              49.3681,
+              -0.8866
+            ],
+            [
+              49.3677,
+              -0.8852
+            ]
+          ],
+          "ruling": "Kit drill, never ships."
+        },
+        {
+          "id": "de-wall",
+          "kind": "antitank-wall",
+          "side": "de",
+          "line": [
+            [
+              49.3696,
+              -0.889
+            ],
+            [
+              49.3693,
+              -0.8884
+            ]
+          ],
+          "ruling": "Kit drill, never ships."
+        },
+        {
+          "id": "de-wire",
+          "kind": "wire",
+          "side": "de",
+          "line": [
+            [
+              49.3699,
+              -0.888
+            ],
+            [
+              49.3694,
+              -0.886
+            ]
+          ],
+          "ruling": "Kit drill, never ships."
+        }
+      ]
+    }
+  ]
+}

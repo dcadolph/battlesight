@@ -1,17 +1,20 @@
 // The stage a curated scene plays on: the map with the scene's ground, the overlay drawn inside
 // the map's own render so pieces and ground share one camera, the narration, and the frame
 // around it: a top row with the chapter, the side panel of people the chapter has named, and a
-// bottom bar with the chapter rail, which is also the scrub bar, and one joined bar of controls.
+// bottom bar: one raised panel holding the play, speed, and sound buttons, the chapter rail, which
+// is also the scrub bar, and the camera's segmented control. One quiet line across the top credits
+// the sources.
 // Everything on screen is a pure function of scene time, so it scrubs. Ported from the
 // Gettysburg study pages. URL switches: ?ch= picks a chapter by id, ?t= starts at a time,
 // ?mode= story, top, or tilt, ?off= turns parts off (ov, terrain, period), ?autoplay=0 skips
 // the start button, ?fps=1 measures frames and shows the readout at the end, ?slow=1 forces the
 // flat fallback. ?gate=1 hands the screen gate a handle
-// on window.__scene. Six ?off= values exist only as the gates' failing controls: exag reads the
-// overlay's heights unexaggerated, fastproj puts back the per-point projection, layout turns
-// off the ranked label layout, pure adds an effect that keeps state between frames, rows
-// forces the phone's control rows into one, and fallback raises the flat fallback's 50 ms to
-// 10,000.
+// on window.__scene. ?off=kit hides the era kit's pieces and effects, so the kit gate can read
+// the ground under them. Seven ?off= values exist only as the gates' failing controls: exag
+// reads the overlay's heights unexaggerated, fastproj puts back the per-point projection, layout
+// turns off the ranked label layout, pure adds an effect that keeps state between frames, rows
+// forces the phone's control rows into one, fallback raises the flat fallback's 50 ms to 10,000,
+// and kitsame draws armor with the landing craft's picture, two kinds with one mark.
 
 import type { CSSProperties } from 'react';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -25,6 +28,7 @@ import { OVERLAY_BAND, OVERLAY_HOME_CLEARANCE, OVERLAY_RIGHT_INSET } from '../..
 import { SCENE_BAR_PHONE, SCENE_ROW } from '../../../lib/phoneLayout';
 
 import { drawFrame, newFrameState } from './draw';
+import { kitDrawn, kitSwitch, loadKitArt, onKitArt } from './draw-kit';
 import type { FrameState, Hotspot } from './draw';
 import { camAt, tiltWeight } from './engine';
 import type { CamMode } from './engine';
@@ -32,7 +36,9 @@ import { addPeriodLayers, applyTerrain, groundStyle, TERRAIN_EXAGGERATION, WARM_
 import type { PeriodBundle } from './ground';
 import { makeProjector } from './project';
 import type { Project } from './project';
-import { railLayout, railPlace, railX } from './rail';
+import { CreditLine, PauseGlyph, PlayGlyph, SpeakerGlyph } from './chrome';
+import { escapeCloses } from './keys';
+import { clock, railLayout, railPlace, railX } from './rail';
 import type { RailLayout } from './rail';
 import { Narration } from './sound';
 import type { Chapter, ClipInfo, Scene } from './types';
@@ -99,6 +105,8 @@ interface Loop {
   rec: ((list: string[]) => void) | null;
   /** zoom is the zoom the scale bar was last set for. */
   zoom: number;
+  /** bearing is the camera bearing the compass was last turned for. */
+  bearing: number;
   /** flat is true once the visit plays flat: the Story camera overhead with terrain off. */
   flat: boolean;
   /** firstFrames holds the first playing frame times, which decide the flat fallback. */
@@ -107,10 +115,10 @@ interface Loop {
   projections: number;
 }
 
-const MODES: { id: CamMode; label: string }[] = [
-  { id: 'story', label: 'Story camera' },
-  { id: 'top', label: 'Overhead' },
-  { id: 'tilt', label: 'Tilted' },
+const MODES: { id: CamMode; label: string; short: string }[] = [
+  { id: 'story', label: 'Story camera', short: 'Story' },
+  { id: 'top', label: 'Overhead', short: 'Overhead' },
+  { id: 'tilt', label: 'Tilted', short: 'Tilted' },
 ];
 
 /** Switches holds the URL switches the stage reads once. */
@@ -271,8 +279,10 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
   const railEl = useRef<HTMLDivElement>(null);
   const headEl = useRef<HTMLDivElement>(null);
   const fillEl = useRef<HTMLDivElement>(null);
+  const timeEl = useRef<HTMLSpanElement>(null);
   const scaleBarEl = useRef<HTMLDivElement>(null);
   const scaleTextEl = useRef<HTMLSpanElement>(null);
+  const compassEl = useRef<SVGGElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const narrRef = useRef<Narration | null>(null);
   const projRef = useRef<Project | null>(null);
@@ -292,6 +302,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
     carry: 0,
     rec: null,
     zoom: -1,
+    bearing: Number.NaN,
     flat: q.get('slow') === '1',
     firstFrames: [],
     projections: 0,
@@ -345,6 +356,30 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
     everyoneRef.current = everyone;
   }, [everyone]);
   const people = useMemo(() => everyone.slice(0, named), [everyone, named]);
+
+  // Escape leaves the scene as the close button does, unless the focus is in a text field or an
+  // open popover such as the source credit has already used the press to close itself.
+  const closeRef = useRef(onClose);
+  useEffect(() => {
+    closeRef.current = onClose;
+  }, [onClose]);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const el = document.activeElement;
+      const press = {
+        key: e.key,
+        handled: e.defaultPrevented,
+        tag: el?.tagName ?? '',
+        type: el?.getAttribute('type') ?? '',
+        editable: el instanceof HTMLElement && el.isContentEditable,
+      };
+      if (!escapeCloses(press)) return;
+      e.preventDefault();
+      closeRef.current();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   const setPlaying = useCallback((v: boolean) => {
     loop.current.playing = v;
@@ -432,7 +467,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
       maxPitch: 70,
       attributionControl: false,
       fadeDuration: 0,
-      style: groundStyle(scene.ground),
+      style: groundStyle(scene.ground, scene.ground.heights ? `${window.location.origin}/scenes/${battleId}/${scene.ground.heights}/{z}/{x}/{y}.png` : undefined),
       pixelRatio: devicePixelRatio || 1,
     });
     mapRef.current = map;
@@ -456,6 +491,10 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
         return project(ll);
       };
     }
+    kitSwitch.off = off.has('kit');
+    kitSwitch.same = off.has('kitsame');
+    // A kit picture that arrives after a still frame draws that frame again.
+    const offArt = onKitArt(() => map.triggerRepaint());
     const fast = makeProjector(map, off.has('exag') ? 1 / TERRAIN_EXAGGERATION : 1);
     const stop = fast.stop;
     const project: Project = off.has('fastproj')
@@ -479,7 +518,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
     const ro = new ResizeObserver(resize);
     ro.observe(cv);
     map.on('load', () => {
-      if (period && !off.has('period')) addPeriodLayers(map, period);
+      if (period && !off.has('period')) addPeriodLayers(map, period, `/scenes/${battleId}`);
       applyTerrain(map, camMode(L) === 'top' || off.has('terrain'));
       map.once('idle', () => {
         L.ready = true;
@@ -499,7 +538,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
       const d0 = performance.now();
       const list: string[] | null = L.rec ? [] : null;
       const gg = list ? recorder(g, list) : g;
-      L.hot = drawFrame({ g: gg, width: W, height: H, project, scene, chapter: ch, t: L.t, chrome: L.chrome }, L.fs);
+      L.hot = drawFrame({ g: gg, width: W, height: H, project, scene, chapter: ch, t: L.t, chrome: L.chrome, bearing: map.getBearing() }, L.fs);
       // The pure control: a puff that drifts with play time summed across frames, so a scrubbed
       // frame and a played one at the same time differ.
       if (off.has('pure')) {
@@ -529,13 +568,14 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
     });
     map.on('mousemove', (e) => setPointer(!!hit(e.point.x, e.point.y)));
     return () => {
+      offArt();
       ro.disconnect();
       stop();
       map.remove();
       mapRef.current = null;
       L.ready = false;
     };
-  }, [scene, period, off, q, setPlaying, measuring, walk]);
+  }, [scene, period, off, q, setPlaying, measuring, walk, battleId]);
 
   // Each chapter gets its own narration, and opens at its start with fresh labels.
   useEffect(() => {
@@ -629,6 +669,8 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
       }
       const sec = String(Math.round(L.t / 1000));
       if (railEl.current && railEl.current.getAttribute('aria-valuenow') !== sec) railEl.current.setAttribute('aria-valuenow', sec);
+      const shown = `${clock(L.t)} / ${clock(ch.endMs)}`;
+      if (timeEl.current && timeEl.current.textContent !== shown) timeEl.current.textContent = shown;
       setNamed(everyoneRef.current.filter((n) => L.t >= n.t).length);
       const z = map.getZoom();
       if (Math.abs(z - L.zoom) > 0.002 && scaleBarEl.current && scaleTextEl.current) {
@@ -637,6 +679,12 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
         scaleBarEl.current.style.width = `${px}px`;
         scaleTextEl.current.textContent = text;
         measureChrome();
+      }
+      // The compass's needle points north on the screen as the camera turns.
+      const b = map.getBearing();
+      if (!(Math.abs(b - L.bearing) <= 0.05) && compassEl.current) {
+        L.bearing = b;
+        compassEl.current.style.transform = `rotate(${-b}deg)`;
       }
     };
     raf = requestAnimationFrame(frame);
@@ -742,15 +790,15 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
       terrain: () => !!mapRef.current?.getTerrain(),
       pitch: () => mapRef.current?.getPitch() ?? -1,
       readout: () => fps.current,
+      kit: () => kitDrawn.map((k) => ({ ...k, box: [...k.box] })),
+      kitArt: () => loadKitArt(),
     };
     return () => {
       delete w.__scene;
     };
   }, [q]);
 
-  const seg = 'h-11 min-w-[44px] whitespace-nowrap border-y border-r border-[#39404d] px-3 text-sm first:rounded-l-full first:border-l last:rounded-r-full';
-  const idle = `${seg} bg-[#161a22] text-[#efe4c8]`;
-  const on = `${seg} bg-[#efe4c8] text-[#0b0e14]`;
+  const ghost = 'grid h-11 min-w-11 shrink-0 place-items-center rounded-full px-2 outline-none transition-colors hover:bg-white/[0.08] hover:text-[#efe4c8] focus-visible:ring-2 focus-visible:ring-[#f0d36a]/70';
 
   if (error) {
     return (
@@ -832,16 +880,22 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
                 </div>
               )}
               <div className="relative">
-                {/* The scale bar and the ground credit share one row. */}
-                <div data-credit-row className={`flex items-start justify-between gap-3 ${!wide && panelOpen ? 'invisible' : ''}`} style={{ textShadow: '0 1px 2px rgba(0,0,0,0.85)' }}>
+                {/* The scale bar and the one-line source credit share one row. */}
+                <div data-credit-row className={`flex items-start justify-between gap-4 ${!wide && panelOpen ? 'invisible' : ''}`} style={{ textShadow: '0 1px 2px rgba(0,0,0,0.85)' }}>
                   <div data-ui data-chrome="" className="flex shrink-0 flex-col items-start gap-0.5 pt-0.5" aria-label="Scale">
                     <span ref={scaleTextEl} className="text-[10px] font-semibold text-[#efe4c8]/85 sm:text-[11px]" />
                     <div ref={scaleBarEl} className="h-[5px] border-x-2 border-b-2 border-[#efe4c8]/85 shadow-[0_1px_2px_rgba(0,0,0,0.6)]" style={{ width: 0 }} />
+                    {/* The compass: a needle and its N, turned with the camera so the N marks north. */}
+                    <svg width="32" height="32" viewBox="-16 -16 32 32" className="mt-1 opacity-85 drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]" role="img" aria-label="Compass">
+                      <circle r="15" fill="rgba(10,14,26,0.45)" stroke="rgba(239,228,200,0.35)" strokeWidth="1" />
+                      <g ref={compassEl} style={{ transformOrigin: '0 0' }}>
+                        <path d="M0 -7 L2.6 0 L-2.6 0 Z" fill="#efe4c8" />
+                        <path d="M0 7 L2.6 0 L-2.6 0 Z" fill="rgba(239,228,200,0.35)" />
+                        <text x="0" y="-8.6" textAnchor="middle" fontSize="6.5" fontWeight="700" fill="#efe4c8">N</text>
+                      </g>
+                    </svg>
                   </div>
-                  <div data-ui data-chrome="" className="min-w-0 max-w-[420px] text-right text-[10px] text-[#efe4c8]/65 sm:text-[11px]">
-                    {scene.ground.credit}
-                    {silent ? ' Some narration is muted because its text changed.' : ''}
-                  </div>
+                  <CreditLine text={`${scene.ground.credit}${silent ? ' Some narration is muted because its text changed.' : ''}`} onLayout={measureChrome} />
                 </div>
                 {!wide && panelOpen && (
                   <div
@@ -925,90 +979,129 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
       </div>
       <div
         data-scene-bar
-        className={`flex shrink-0 border-t ${forceRow ? '' : 'min-h-[var(--bar)]'} sm:min-h-0 border-[#1f2430] bg-[#0b0e14] px-2.5 pb-[calc(8px+env(safe-area-inset-bottom))] pt-2 sm:h-16 sm:flex-row sm:items-center sm:gap-3 sm:px-3.5 sm:py-0 ${forceRow ? 'flex-row items-center gap-2' : 'flex-col gap-1.5'}`}
+        className={`shrink-0 bg-[#0a0e1a] px-2 pb-[calc(8px+env(safe-area-inset-bottom))] pt-2 sm:flex sm:h-16 sm:min-h-0 sm:items-center sm:px-3 sm:py-1.5 ${forceRow ? '' : 'min-h-[var(--bar)]'}`}
         style={{ '--bar': phoneBar } as CSSProperties}
       >
-        <div data-controls className={`flex shrink-0 gap-1.5 sm:order-1 sm:gap-0 ${forceRow ? 'flex-row' : 'order-2 flex-col'} sm:flex-row`}>
-          <div className="flex sm:mr-0">
-            <button type="button" data-ui className={`${idle} flex-1 sm:flex-none`} onClick={togglePlay}>{playing ? 'Pause' : 'Play'}</button>
+        {/* One raised panel: the buttons, the rail, and the camera, in a row on a wide screen and
+            with the rail above the rest on a phone. */}
+        <div
+          data-controls-panel
+          className={`grid w-full items-center gap-x-1 gap-y-0.5 rounded-[24px] border border-white/[0.07] bg-[linear-gradient(180deg,rgba(31,36,47,0.97),rgba(17,20,28,0.97))] p-1 shadow-[0_8px_28px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.06)] sm:p-[3px] ${forceRow ? "grid-cols-[auto_minmax(0,1fr)_auto] [grid-template-areas:'btns_rail_cams']" : "grid-cols-[auto_minmax(0,1fr)] [grid-template-areas:'rail_rail'_'btns_cams'] sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:[grid-template-areas:'btns_rail_cams']"}`}
+        >
+          <div data-controls className="flex items-center gap-0.5 [grid-area:btns]">
             <button
               type="button"
               data-ui
-              className={`${idle} flex-1 sm:flex-none`}
+              aria-label={playing ? 'Pause' : 'Play'}
+              title={playing ? 'Pause' : 'Play'}
+              className="group/play grid h-11 w-11 shrink-0 place-items-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-[#f0d36a]/70"
+              onClick={togglePlay}
+            >
+              <span className="grid h-10 w-10 place-items-center rounded-full bg-[#efe4c8] text-[#0b0e14] shadow-[0_2px_10px_rgba(0,0,0,0.45)] transition-transform group-hover/play:scale-105 group-active/play:scale-95">
+                {playing ? <PauseGlyph /> : <span className="ml-0.5 grid"><PlayGlyph /></span>}
+              </span>
+            </button>
+            <button
+              type="button"
+              data-ui
+              aria-label={rate === 1 ? 'Speed, normal' : 'Speed, half'}
+              title="Speed"
+              className={`${ghost} text-[13px] font-semibold tabular-nums ${rate === 1 ? 'text-[#efe4c8]/80' : 'text-[#f0d36a]'}`}
               onClick={() => {
                 const r = rate === 1 ? 0.5 : 1;
                 loop.current.rate = r;
                 setRateState(r);
               }}
             >
-              {rate === 1 ? '1x' : '1/2x'}
+              {rate === 1 ? '1×' : '½×'}
             </button>
-            <button type="button" data-ui className={`${soundOn ? on : idle} flex-1 sm:flex-none sm:rounded-r-none`} aria-pressed={soundOn} onClick={toggleSound}>Sound</button>
+            <button
+              type="button"
+              data-ui
+              aria-label="Sound"
+              aria-pressed={soundOn}
+              title={soundOn ? 'Sound on' : 'Sound off'}
+              className={`${ghost} ${soundOn ? 'text-[#efe4c8]/85' : 'text-[#efe4c8]/50'}`}
+              onClick={toggleSound}
+            >
+              <SpeakerGlyph on={soundOn} />
+            </button>
+            <span ref={timeEl} aria-hidden="true" className="hidden whitespace-nowrap px-1.5 text-[12px] tabular-nums text-[#efe4c8]/60 sm:inline" style={{ fontFamily: SANS }} />
           </div>
-          <div className="flex">
-            {MODES.map((m) => (
-              <button key={m.id} type="button" data-ui onClick={() => pickMode(m.id)} className={`${mode === m.id ? on : idle} flex-1 sm:flex-none sm:first:rounded-l-none sm:first:border-l-0`}>
-                {m.label}
-              </button>
-            ))}
+          <div
+            ref={railEl}
+            role="slider"
+            tabIndex={0}
+            aria-label="Chapters and time"
+            aria-valuemin={0}
+            aria-valuemax={Math.round((chapter?.endMs ?? 0) / 1000)}
+            aria-valuenow={0}
+            aria-valuetext={chapter ? `${chapter.day}, ${chapter.title}` : undefined}
+            data-rail
+            className={`group relative min-w-0 cursor-pointer touch-none select-none rounded-lg outline-none [grid-area:rail] focus-visible:ring-2 focus-visible:ring-[#f0d36a]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#181c25] sm:mx-2 ${forceRow ? 'mx-2' : 'mx-3'}`}
+            style={{ height: SCENE_ROW, minHeight: SCENE_ROW, maxHeight: SCENE_ROW }}
+            onPointerDown={(e) => {
+              e.currentTarget.setPointerCapture(e.pointerId);
+              railScrub(e.clientX);
+            }}
+            onPointerMove={(e) => {
+              if (e.currentTarget.hasPointerCapture(e.pointerId)) railScrub(e.clientX);
+            }}
+            onKeyDown={(e) => {
+              const ch = chRef.current;
+              if (!ch) return;
+              const t = loop.current.t;
+              const to = e.key === 'ArrowLeft' ? t - 2000 : e.key === 'ArrowRight' ? t + 2000 : e.key === 'Home' ? 0 : e.key === 'End' ? ch.endMs : null;
+              if (to === null) return;
+              e.preventDefault();
+              setPlaying(false);
+              jump(Math.max(0, Math.min(ch.endMs, to)));
+            }}
+          >
+            {rail?.segs.map((s, k) => {
+              const c = scene!.chapters[s.i], w = s.x1 - s.x0, cur = s.i === chIdx;
+              const day = rail.segs.findIndex((q) => q.day === s.day) === k;
+              const titleW = textWidth(c.title, railFont), dayW = textWidth(s.day.toUpperCase(), dayFont) * 1.15;
+              const both = day && dayW + 6 + titleW + 4 <= w, fits = titleW + 4 <= w;
+              return (
+                <div key={s.id} data-rail-seg={s.id} className="pointer-events-none absolute inset-y-0" style={{ left: s.x0, width: w }}>
+                  {(both || fits) && (
+                    <div data-ui className="absolute left-0 top-[5px] flex items-baseline gap-1.5 whitespace-nowrap leading-[14px]" style={{ fontFamily: SANS }}>
+                      {both && <span className="text-[10px] font-semibold uppercase tracking-[0.1em] text-[#efe4c8]/45">{s.day}</span>}
+                      <span className={`text-[11px] font-semibold ${cur ? 'text-[#efe4c8]' : 'text-[#efe4c8]/55'}`}>{c.title}</span>
+                    </div>
+                  )}
+                  <div className={`absolute inset-x-0 top-[27px] h-1 rounded-full transition-[height,top] group-hover:top-[26px] group-hover:h-1.5 ${cur ? 'bg-white/25' : 'bg-white/[0.13]'}`} />
+                </div>
+              );
+            })}
+            <div ref={fillEl} className="pointer-events-none absolute top-[27px] h-1 rounded-full bg-[#f0d36a] transition-[height,top] group-hover:top-[26px] group-hover:h-1.5" />
+            <div ref={headEl} className="pointer-events-none absolute left-[-7px] top-[22px]">
+              <div className="h-3.5 w-3.5 rounded-full bg-[#f7e9b0] shadow-[0_0_0_4px_rgba(240,211,106,0.22),0_1px_4px_rgba(0,0,0,0.7)] transition-transform group-hover:scale-125 group-focus-visible:scale-125" />
+            </div>
           </div>
-        </div>
-        <div
-          ref={railEl}
-          role="slider"
-          tabIndex={0}
-          aria-label="Chapters and time"
-          aria-valuemin={0}
-          aria-valuemax={Math.round((chapter?.endMs ?? 0) / 1000)}
-          aria-valuenow={0}
-          aria-valuetext={chapter ? `${chapter.day}, ${chapter.title}` : undefined}
-          data-rail
-          className={`relative min-w-0 flex-1 cursor-pointer touch-none select-none sm:order-2 ${forceRow ? '' : 'order-1'}`}
-          style={{ height: SCENE_ROW, minHeight: SCENE_ROW, maxHeight: SCENE_ROW }}
-          onPointerDown={(e) => {
-            e.currentTarget.setPointerCapture(e.pointerId);
-            railScrub(e.clientX);
-          }}
-          onPointerMove={(e) => {
-            if (e.currentTarget.hasPointerCapture(e.pointerId)) railScrub(e.clientX);
-          }}
-          onKeyDown={(e) => {
-            const ch = chRef.current;
-            if (!ch) return;
-            const t = loop.current.t;
-            const to = e.key === 'ArrowLeft' ? t - 2000 : e.key === 'ArrowRight' ? t + 2000 : e.key === 'Home' ? 0 : e.key === 'End' ? ch.endMs : null;
-            if (to === null) return;
-            e.preventDefault();
-            setPlaying(false);
-            jump(Math.max(0, Math.min(ch.endMs, to)));
-          }}
-        >
-          {rail?.days.map((d) =>
-            textWidth(d.day.toUpperCase(), dayFont) * 1.15 + 4 <= d.x1 - d.x0 ? (
-              <div key={d.day} data-ui className="pointer-events-none absolute top-0 whitespace-nowrap text-[10px] font-semibold uppercase leading-[14px] tracking-[0.1em] text-[#efe4c8]/60" style={{ left: d.x0, fontFamily: SANS }}>
-                {d.day}
-              </div>
-            ) : null,
-          )}
-          {rail?.segs.map((s) => {
-            const c = scene!.chapters[s.i], w = s.x1 - s.x0, fits = textWidth(c.title, railFont) + 14 <= w;
-            return (
-              <div
-                key={s.id}
-                data-rail-seg={s.id}
-                className={`pointer-events-none absolute top-[16px] flex h-[26px] items-center overflow-hidden rounded-md border px-1.5 ${s.i === chIdx ? 'border-[#efe4c8]/70 bg-[#1d2330]' : 'border-[#39404d] bg-[#121620]'}`}
-                style={{ left: s.x0, width: w }}
-              >
-                {fits && (
-                  <span data-ui className="whitespace-nowrap text-[11px] font-semibold text-[#efe4c8]" style={{ fontFamily: SANS }}>
-                    {c.title}
+          <div role="group" aria-label="Camera" data-camera className="flex h-11 min-w-0 rounded-full bg-black/30 ring-1 ring-inset ring-white/[0.06] [grid-area:cams]">
+            {MODES.map((m) => {
+              const sel = mode === m.id;
+              return (
+                <button
+                  key={m.id}
+                  type="button"
+                  data-ui
+                  aria-pressed={sel}
+                  aria-label={m.label}
+                  onClick={() => pickMode(m.id)}
+                  className="group/seg relative h-11 min-w-11 flex-1 whitespace-nowrap rounded-full px-3 text-[13px] outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#f0d36a]/70 sm:flex-none lg:px-3.5"
+                >
+                  <span className={`absolute inset-[3px] rounded-full transition-colors ${sel ? 'bg-[#efe4c8] shadow-[0_1px_6px_rgba(0,0,0,0.35)]' : 'group-hover/seg:bg-white/[0.07]'}`} />
+                  <span className={`relative ${sel ? 'font-semibold text-[#0b0e14]' : 'font-medium text-[#efe4c8]/70 group-hover/seg:text-[#efe4c8]'}`}>
+                    <span className="lg:hidden">{m.short}</span>
+                    <span className="hidden lg:inline">{m.label}</span>
                   </span>
-                )}
-              </div>
-            );
-          })}
-          <div ref={fillEl} className="pointer-events-none absolute top-[16px] h-[26px] rounded-l-md bg-[#efe4c8]/20" />
-          <div ref={headEl} className="pointer-events-none absolute left-[-1.5px] top-[12px] h-[32px] w-[3px] rounded bg-[#f0d36a] shadow-[0_0_6px_rgba(240,211,106,0.8)]" />
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
     </div>

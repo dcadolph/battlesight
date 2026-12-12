@@ -15,7 +15,7 @@ import type { LngLat, StageBox, StageCamera, StageFrame, StagePadding } from '..
 import { frameOf, toXY } from './engine';
 import { moveVerdict, MOVES_AT_ONCE, shortName, spokenUnit } from './names';
 import type { Frame } from './engine';
-import type { Camera, Chapter, GroundName, Key, LatLon, Piece, PieceKind, PieceState, Place, Rig, Scene } from './types';
+import type { Camera, Chapter, GroundName, Key, LatLon, LineKind, Piece, PieceState, Place, Rig, Scene } from './types';
 
 /** One phase as a stretch of scene time, with the pieces its data holds. */
 export interface CompiledPhase {
@@ -107,7 +107,7 @@ const MOVE_SHARE = 0.5;
 const FADE_MS = 600;
 // FRONTAGE_M is each kind's class frontage at strength 3, in meters. No row gives a frontage, so
 // every compiled piece is sized by class.
-const FRONTAGE_M: Record<PieceKind, number> = { foot: 700, horse: 450, guns: 260, staff: 140 };
+const FRONTAGE_M: Record<LineKind, number> = { foot: 700, horse: 450, guns: 260, staff: 140 };
 // FIGHT, WAVER, and BROKEN sort a unit's status into the stage's states.
 const FIGHT: UnitStatus[] = ['pressing', 'pursuing'];
 const WAVER: UnitStatus[] = ['pressed', 'encircled', 'isolated', 'thinning', 'exposed', 'gap', 'bait'];
@@ -119,7 +119,7 @@ const ADVANCING = new Set(['advance', 'charge', 'flank', 'breakout', 'envelopmen
 const RIBBON_REACH = 0.35;
 
 /** kindOf returns the piece kind for a unit type. */
-function kindOf(t: UnitType | undefined): PieceKind {
+function kindOf(t: UnitType | undefined): LineKind {
   if (t === 'cavalry' || t === 'recon') return 'horse';
   if (t === 'artillery') return 'guns';
   if (t === 'command') return 'staff';

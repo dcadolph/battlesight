@@ -49,6 +49,9 @@ type SceneGround struct {
 	Period string `json:"period,omitempty"`
 	// Modern reports that the scene shows modern terrain and water only.
 	Modern bool `json:"modern,omitempty"`
+	// Heights names a folder of Terrarium height tiles in the battle's public folder, laid out as
+	// z/x/y.png to zoom 14, read in place of the shared terrain tiles.
+	Heights string `json:"heights,omitempty"`
 	// Credit is the ground and placement credit line shown on the stage.
 	Credit string `json:"credit"`
 }
@@ -57,6 +60,8 @@ type SceneGround struct {
 type SceneSide struct {
 	// Name is the side's display name.
 	Name string `json:"name"`
+	// Color is the side's color as #rrggbb, which tints its era kit pieces.
+	Color string `json:"color,omitempty"`
 }
 
 // Chapter is one playable chapter of a scene.
@@ -126,7 +131,8 @@ type Piece struct {
 	Name string `json:"name"`
 	// Side is the side key.
 	Side string `json:"side"`
-	// Kind is foot, horse, guns, or staff.
+	// Kind is foot, horse, guns, or staff for the line era, or company, armor, craft, warship,
+	// strongpoint, or obstacles for the 1914 kit.
 	Kind string `json:"kind"`
 	// Sized is class when no row gives a frontage, or row when one does.
 	Sized string `json:"sized"`
@@ -141,6 +147,15 @@ type Piece struct {
 	Named [][]int `json:"named,omitempty"`
 	// Wake reports that the piece trails a wake from its first key to its body.
 	Wake bool `json:"wake,omitempty"`
+	// Art is the picture a kit piece draws, from its kind's set: sherman or sherman-dd for
+	// armor, lcvp, lct, or lci for craft, and destroyer or battleship for a warship. A company,
+	// a strongpoint, and an obstacle belt have none. For a vehicle or ship the key's Depth is its
+	// length and Len its beam.
+	Art string `json:"art,omitempty"`
+	// Margin is, for a company the rows place only by beach sector, how far either way along its
+	// front the row allows it to be, in meters. Such a company draws as a soft span of that
+	// reach, not as a bar at one point.
+	Margin float64 `json:"margin,omitempty"`
 }
 
 // Key is a piece's place at one time.
@@ -186,6 +201,12 @@ type PieceState struct {
 	Stragglers bool `json:"stragglers,omitempty"`
 	// Shards is how many pieces a broken body splits into, or 0 when it frays and fades whole.
 	Shards int `json:"shards,omitempty"`
+	// Losses is the share of a wavering company lost across the waver, from 0 to 1, drawn as
+	// parts of its block going out one by one.
+	Losses float64 `json:"losses,omitempty"`
+	// LossAt is where along a wavering company's front its losses fall first, from -0.5 at its
+	// left end to 0.5 at its right, facing its front.
+	LossAt float64 `json:"lossAt,omitempty"`
 	// Row is the source row the state is read from.
 	Row string `json:"row,omitempty"`
 	// Ruling is the owner ruling that set the state.
@@ -196,7 +217,8 @@ type PieceState struct {
 type Fixture struct {
 	// ID is the fixture id, unique within the chapter.
 	ID string `json:"id"`
-	// Kind is the fixture kind, such as trench, wall, copse, or house.
+	// Kind is the fixture kind, such as trench, wall, copse, house, or a side's fire-trench,
+	// antitank-wall, or wire.
 	Kind string `json:"kind"`
 	// Line holds the fixture's points when it is a line or an area.
 	Line []LatLon `json:"line,omitempty"`
@@ -210,6 +232,8 @@ type Fixture struct {
 	Row string `json:"row,omitempty"`
 	// Ruling is the owner ruling that set the fixture when no row does.
 	Ruling string `json:"ruling,omitempty"`
+	// Side is the side whose work a fire trench, antitank wall, or wire is, which sets its color.
+	Side string `json:"side,omitempty"`
 }
 
 // GroundName is a name laid along the ground between two points.
@@ -274,24 +298,54 @@ type Person struct {
 	Link string `json:"link"`
 }
 
-// Effect is smoke or fire.
+// Effect is smoke or fire: gunfire at a battery, a salvo into a piece, naval gunfire from a
+// warship at a point, an air sortie that flies a route to a target, fire from a piece or a point
+// into a piece, or surf breaking along the water's edge.
 type Effect struct {
-	// Kind is gunfire or salvo.
+	// Kind is gunfire, salvo, naval, sortie, smoke, fire, or surf.
 	Kind string `json:"kind"`
+	// Weapon is how fire reaches its target: mg as tracer from its source, gun as a shell from
+	// its source, or indirect as mortar or artillery bursts that fall with no line from a source.
+	Weapon string `json:"weapon,omitempty"`
+	// Target is the id of the piece fire falls on.
+	Target string `json:"target,omitempty"`
 	// Gun is the id of the battery that fires.
 	Gun string `json:"gun,omitempty"`
-	// Piece is the id of the piece a salvo strikes.
+	// Piece is the id of the piece a salvo strikes, of the warship naval gunfire comes from, or of
+	// the piece fire comes from.
 	Piece string `json:"piece,omitempty"`
+	// Side is the side key a sortie flies for.
+	Side string `json:"side,omitempty"`
+	// Art is the picture a sortie's aircraft draw, p47 or b26.
+	Art string `json:"art,omitempty"`
+	// At is the point naval gunfire falls on, or the point fire comes from when no piece stands
+	// there.
+	At *LatLon `json:"at,omitempty"`
+	// Route holds a sortie's track from its origin through any turn points to its target, the
+	// line smoke lies along, in the order it drifts, or the water's edge surf breaks along.
+	Route []LatLon `json:"route,omitempty"`
+	// Ms is how long a sortie flies, out and, unless Returns is false, home, how long smoke
+	// hangs, how long fire lasts, or how long surf breaks.
+	Ms int `json:"ms,omitempty"`
+	// Returns is false for a sortie that does not come home. Absent, it comes home.
+	Returns *bool `json:"returns,omitempty"`
 	// T is when a salvo lands.
 	T int `json:"t,omitempty"`
 	// U is where along the struck piece's line a salvo lands, from 0 to 1.
 	U float64 `json:"u,omitempty"`
-	// From is when gunfire starts.
+	// From is when gunfire, naval gunfire, or fire starts, when a sortie takes off, when smoke
+	// rises, or when surf starts to break.
 	From int `json:"from,omitempty"`
-	// Every is the gunfire interval.
+	// Every is the interval between shots of gunfire, naval gunfire, or fire.
 	Every int `json:"every,omitempty"`
-	// Count is how many times the gunfire repeats.
+	// Count is how many times gunfire or naval gunfire repeats, or how many aircraft a sortie
+	// flies.
 	Count int `json:"count,omitempty"`
+	// Row is the source row naval gunfire, a sortie, smoke, fire, or surf is read from.
+	Row string `json:"row,omitempty"`
+	// Ruling is the owner ruling that set naval gunfire, a sortie, smoke, fire, or surf when no row
+	// does.
+	Ruling string `json:"ruling,omitempty"`
 }
 
 // Intent is a dashed line from a piece to where it means to go.
@@ -360,6 +414,12 @@ type Rig struct {
 	P float64 `json:"p"`
 	// B is the bearing in degrees.
 	B float64 `json:"b"`
+	// N is how hard a narrow screen pulls this rig's zoom out, in place of the camera's Narrow.
+	// Absent, the camera's Narrow applies.
+	N *float64 `json:"n,omitempty"`
+	// NC is the center a narrow screen frames instead of C, as longitude then latitude, for a
+	// view too wide to show whole on a phone. Absent, a narrow screen frames C.
+	NC *LonLat `json:"nc,omitempty"`
 }
 
 // Beat is one camera move. A beat with T sets the view at that time. A beat with From and To

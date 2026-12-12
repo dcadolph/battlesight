@@ -3,8 +3,14 @@
 // Ported from the two Gettysburg studies. Every chapter-specific flourish there is a rule here,
 // keyed only to the scene's data and its times, so the same code draws any curated scene.
 
-import { clamp, frameOf, hash, io, lerp, pieceAt, seg, sentenceAt, spring, toLatLon, toXY } from './engine';
+import { bodyPoints, frontPoint } from './body';
+import type { Outline } from './body';
+import { edgesFor, edgeWordAlpha } from './compass';
+import { drawKitEffects, drawKitMovers, drawKitWorks } from './draw-kit';
+import type { KitFrame } from './draw-kit';
+import { clamp, frameOf, hash, io, lerp, pieceAt, seg, sentenceAt, spring, toLatLon, toXY, windowAlpha } from './engine';
 import type { Frame, PieceAt } from './engine';
+import { isKit, kitSize } from './kit';
 import { inPoly, leadLine, segHitsBox, segHitsPoly, segsCross } from './leads';
 import type { Project } from './project';
 import type { Chapter, Fixture, LatLon, Mark, Piece, Scene } from './types';
@@ -30,6 +36,8 @@ export interface DrawInput {
   t: number;
   /** Screen boxes labels keep clear of, such as panels over the stage. */
   chrome?: [number, number, number, number][];
+  /** bearing is the camera's compass heading in degrees, which places the east and west words. */
+  bearing?: number;
 }
 
 type Pt = [number, number];
@@ -70,10 +78,14 @@ interface Queued {
 
 const SERIF = '"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif';
 const SANS = '-apple-system, Inter, Arial, sans-serif';
+// EDGE_WORD_A is the east and west words' strength at full, kept low so they read as a quiet aid.
+const EDGE_WORD_A = 0.62;
 /** TITLE_MARGIN is the least room left at each side of the opening title, and TITLE_GAP the
  * room between the chrome above it and the title's top, in px. */
 const TITLE_MARGIN = 14;
 const TITLE_GAP = 14;
+/** ARMOR_SMOKE_CLEAR_PX is the least room in px between a tank's picture and its smoke's edge. */
+const ARMOR_SMOKE_CLEAR_PX = 14;
 const BLUE = '#3f7de8';
 const PHONE_PX = 520;
 
@@ -91,6 +103,8 @@ export class LabelLayer {
   layout = true;
   /** drawn holds last frame's upright labels shown at over half strength, for the label sweep. */
   drawn: { text: string; box: Box }[] = [];
+  /** shown holds the boxes of every label last frame showed at all, which the edge words keep off. */
+  shown: Box[] = [];
   /** unplaced holds the ids of last frame's labels that found no room, so none drops in silence. */
   unplaced: string[] = [];
   /** leads holds last frame's leader lines shown at over half strength, with their labels' boxes. */
@@ -107,8 +121,9 @@ export class LabelLayer {
     }
   }
 
-  /** flush lays out the queue against the chrome and the bodies, then draws what is not ground. */
-  flush(d: Drawer, chrome: Box[], bodies: Pt[][]): void {
+  /** flush lays out the queue against the chrome, the bodies, and the long thin marks in bands,
+   * then draws what is not ground. A label keeps off a band, but a leader line may cross one. */
+  flush(d: Drawer, chrome: Box[], bodies: Pt[][], bands: Pt[][] = []): void {
     const now = performance.now(), step = this.clock ? Math.min(1, (now - this.clock) / 180) : 1;
     this.clock = now;
     const items = this.queue.splice(0).sort((a, b) => b.rank - a.rank || a.i - b.i);
@@ -142,7 +157,7 @@ export class LabelLayer {
           return [0, ...out.filter((sx) => Math.abs(sx) <= (b[2] - b[0]) / 2 && b[0] + sx >= 4 && b[2] + sx <= d.W - 4)];
         };
         ok = false;
-        const free = (b: Box) => !edgeCut && !hit(b) && !lines.some(([a, c]) => segHitsBox(a, c, b)) && !((q.rank === 1 || q.o.avoid) && bodies.some((p) => rectHitsPoly(b, p)));
+        const free = (b: Box) => !edgeCut && !hit(b) && !lines.some(([a, c]) => segHitsBox(a, c, b)) && !((q.rank === 1 || q.o.avoid) && (bodies.some((p) => rectHitsPoly(b, p)) || bands.some((p) => rectHitsPoly(b, p))));
         if (q.o.spots) {
           const w = raw[2] - raw[0], cx = (raw[0] + raw[2]) / 2, cy = (raw[1] + raw[3]) / 2;
           spot: for (const [sx, sy, al] of q.o.spots) {
@@ -212,8 +227,10 @@ export class LabelLayer {
     this.unplaced = items.filter((q) => q.o.id && !q.ok && (q.o.alpha ?? 1) > 0.02).map((q) => q.o.id!);
     this.drawn = [];
     this.leads = [];
+    this.shown = [];
     for (const q of items.sort((a, b) => a.i - b.i)) {
       const la = (q.o.alpha ?? 1) * (q.s?.v ?? 0);
+      if (q.s && la > 0.01) this.shown.push(d.labelBox(q.text, q.x + q.s.dx, q.y + q.s.dy, q.o));
       if (!q.ground && q.s?.lead && la > 0.01) {
         const [[ax, ay], [bx, by]] = q.s.lead, g = d.g;
         g.save(); g.globalAlpha = la; g.lineCap = 'round'; g.beginPath(); g.moveTo(q.x + ax, q.y + ay); g.lineTo(q.x + bx, q.y + by);
@@ -264,12 +281,6 @@ function rectHitsPoly(b: Box, pts: Pt[]): boolean {
   return false;
 }
 
-/** A body's outline as front and rear lines in frame meters. */
-interface Outline {
-  front: Pt[];
-  rear: Pt[];
-}
-
 /** Drawer holds one frame's canvas, size, and projection, and the drawing primitives. */
 export class Drawer {
   readonly g: CanvasRenderingContext2D;
@@ -280,6 +291,9 @@ export class Drawer {
   /** Pixels per meter near the middle of the screen. */
   ppm = 0.2;
   readonly outlines: Pt[][] = [];
+  /** lines holds the outlines of long thin marks, such as obstacle bands, that labels keep off
+   * but leader lines may cross. */
+  readonly lines: Pt[][] = [];
   private readonly project: Project;
 
   constructor(g: CanvasRenderingContext2D, W: number, H: number, project: Project, f: Frame) {
@@ -320,8 +334,8 @@ export class Drawer {
     if (close) g.closePath();
   }
 
-  /** fillBody fills an outline with its side's stroke and a soft shadow. */
-  fillBody(pts: Outline, fill: string, alpha: number, dashed: boolean, side: string): void {
+  /** fillBody fills an outline with its side's stroke, or the stroke given, and a soft shadow. */
+  fillBody(pts: Outline, fill: string, alpha: number, dashed: boolean, side: string, stroke?: string): void {
     const g = this.g, ring = [...pts.front, ...pts.rear.slice().reverse()];
     if (alpha > 0.3) this.outlines.push(ring.map((p) => this.P(p[0], p[1])));
     g.save();
@@ -329,7 +343,7 @@ export class Drawer {
     this.poly(ring);
     g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 7; g.shadowOffsetX = 3; g.shadowOffsetY = 3.5;
     g.fillStyle = fill; g.fill(); g.shadowColor = 'transparent';
-    g.lineJoin = 'round'; g.lineWidth = 2.2; g.strokeStyle = side === 'u' ? '#0d1b3d' : '#2a0b08';
+    g.lineJoin = 'round'; g.lineWidth = 2.2; g.strokeStyle = stroke ?? (side === 'u' ? '#0d1b3d' : '#2a0b08');
     if (dashed) g.setLineDash([5, 4]);
     g.stroke();
     g.restore();
@@ -396,44 +410,6 @@ export class Drawer {
 function upright(a: number): number {
   while (a > Math.PI / 2) a -= Math.PI;
   while (a < -Math.PI / 2) a += Math.PI;
-  return a;
-}
-
-/** bodyPoints returns a body's outline: frayed at the rear as it wavers, bitten at the front by
- * salvos, between shares u0 and u1 of its line. back moves the front and rear backward. */
-function bodyPoints(ch: Chapter, p: Piece, st: PieceAt, t: number, k: number, u0 = -0.5, u1 = 0.5, back?: (u: number) => [number, number]): Outline {
-  const N = 28, front: Pt[] = [], rear: Pt[] = [], a = (st.face * Math.PI) / 180, ca = Math.cos(a), sa = Math.sin(a);
-  for (let i = 0; i <= N; i++) {
-    const u = lerp(u0, u1, i / N);
-    let bite = 0;
-    for (const e of ch.effects ?? []) {
-      if (e.kind !== 'salvo' || e.piece !== p.id) continue;
-      const age = t - (e.t + 130);
-      if (age < 0 || age > 730) continue;
-      const open = age < 130 ? age / 130 : 1 - (age - 130) / 600, d = Math.abs(u - (e.u - 0.5));
-      if (d < 0.09) bite = Math.max(bite, open * 0.75 * st.depth * (1 - d / 0.09));
-    }
-    const fray = st.waver * st.depth * 0.55 * hash(i * 7 + k * 31) * (i % 2 ? 1 : 0.35);
-    const [bf, br] = back ? back(u) : [0, 0];
-    const lat = u * st.len, f = st.depth / 2 - bite - bf, r = -st.depth / 2 + fray - br;
-    front.push([st.x + f * ca - lat * sa, st.y + f * sa + lat * ca]);
-    rear.push([st.x + r * ca - lat * sa, st.y + r * sa + lat * ca]);
-  }
-  return { front, rear };
-}
-
-/** frontPoint returns a point on a body's front at share u, out meters ahead of it. */
-function frontPoint(st: PieceAt, u: number, out: number): Pt {
-  const a = (st.face * Math.PI) / 180, ca = Math.cos(a), sa = Math.sin(a), f = st.depth / 2 + out;
-  return [st.x + f * ca - u * st.len * sa, st.y + f * sa + u * st.len * ca];
-}
-
-/** windowAlpha returns 0 to 1 for a label shown inside any of its windows, fading over ms unless a
- * window gives its own fades. A window that runs to the chapter's end holds on the last frame. */
-function windowAlpha(windows: number[][] | undefined, t: number, ms: number, end: number): number {
-  if (!windows) return 1;
-  let a = 0;
-  for (const [from, to, fin = ms, fout = ms] of windows) a = Math.max(a, seg(t, from, from + fin) * (to >= end ? 1 : 1 - seg(t, to - fout, to)));
   return a;
 }
 
@@ -629,6 +605,8 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   const centre = shown.length ? shown.reduce<Pt>((a, p) => [a[0] + states.get(p.id)!.x / shown.length, a[1] + states.get(p.id)!.y / shown.length], [0, 0]) : ([0, 0] as Pt);
   d.measure(centre);
   drawGround(d, L, ch, t, f);
+  const kit: KitFrame = { d, L, scene, ch, f, t, states, chrome: input.chrome ?? [] };
+  drawKitWorks(kit);
 
   const brokenAt = (p: Piece) => p.states?.find((s) => s.kind === 'broken')?.from;
 
@@ -647,7 +625,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   // Wakes: where a body has walked from its first key, widest at the body. A body that marches
   // also leaves streaks, men walking, dashed once it breaks.
   for (const p of ch.pieces) {
-    if (!p.wake) continue;
+    if (!p.wake || isKit(p.kind)) continue;
     const st = states.get(p.id)!, k0 = p.keys[0], s = toXY(f, [k0.lat, k0.lon]);
     const a = (st.face * Math.PI) / 180, ca = Math.cos(a), sa = Math.sin(a);
     const hx = st.x - (st.depth / 2) * ca, hy = st.y - (st.depth / 2) * sa;
@@ -725,8 +703,10 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   });
 
   // The bodies. The side that attacks (its pieces carry intents) draws over the side that holds.
+  // Era kit pieces draw by their own rules after the line era's bodies.
   const attacks = new Set((ch.intents ?? []).map((it) => ch.pieces.find((q) => q.id === it.piece)?.side));
-  for (const p of [...ch.pieces.filter((q) => !attacks.has(q.side)), ...ch.pieces.filter((q) => attacks.has(q.side))]) {
+  const line = ch.pieces.filter((q) => !isKit(q.kind));
+  for (const p of [...line.filter((q) => !attacks.has(q.side)), ...line.filter((q) => attacks.has(q.side))]) {
     const st = states.get(p.id)!, al = st.alpha, k = idx.get(p.id)!;
     if (al <= 0.01) continue;
     const fight = p.states?.find((s) => s.kind === 'fight' && t >= s.from && t < s.to);
@@ -782,6 +762,8 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
     }
   }
 
+  drawKitMovers(kit);
+
   // Salvos: a fan of canister from the battery, then the bite and the smoke.
   for (const e of ch.effects ?? []) {
     if (e.kind !== 'salvo') continue;
@@ -799,17 +781,23 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
     d.smoke(gp[0] + Math.cos(fa) * ahead + Math.sin(fa) * side, gp[1] + Math.sin(fa) * ahead - Math.cos(fa) * side, 24 + u * 50, 0.6 * (1 - u));
   }
 
-  // Musketry: smoke along each engaged front away from a wall, carbines thinner than rifles.
+  // Musketry: smoke along each engaged front away from a wall, carbines thinner than rifles. Of
+  // the kit, companies, works, and armor fire this way.
   ch.pieces.forEach((p, n) => {
-    if (atWall(p)) return;
+    if (atWall(p) || p.kind === 'craft' || p.kind === 'warship' || p.kind === 'obstacles') return;
     const horse = p.kind === 'horse', gap = horse ? 520 : 300;
     for (const s of p.states ?? []) {
       if (s.kind !== 'fight') continue;
       for (let i = 0; s.from + i * gap < s.to; i++) {
         const born = s.from + i * gap, age = t - born, life = 2400;
         if (age < 0 || age > life) continue;
-        const st = pieceAt(f, ch, p, born), u = age / life, pt = frontPoint(st, (hash(i * 3 + n * 17) - 0.5) * 0.9, 8 + u * 14);
-        d.smoke(pt[0], pt[1], (horse ? 10 : 16) + u * (horse ? 16 : 26), (horse ? 0.3 : 0.42) * (1 - u) * states.get(p.id)!.alpha);
+        const st = pieceAt(f, ch, p, born), u = age / life;
+        // A tank drawn larger than life fires from its picture's edge, and its smoke's whole puff
+        // stands ARMOR_SMOKE_CLEAR_PX off the picture, so the smoke does not bury it.
+        const rM = (horse ? 10 : 16) + u * (horse ? 16 : 26);
+        const edge = p.kind === 'armor' ? Math.max(0, kitSize('armor', st.len, st.depth, d.ppm, d.phone).px / 2 / d.ppm - st.depth / 2) + Math.max(rM, 6 / d.ppm) + ARMOR_SMOKE_CLEAR_PX / d.ppm : 0;
+        const pt = frontPoint(st, (hash(i * 3 + n * 17) - 0.5) * 0.9, 8 + u * 14 + edge);
+        d.smoke(pt[0], pt[1], rM, (horse ? 0.3 : 0.42) * (1 - u) * states.get(p.id)!.alpha);
       }
     }
   });
@@ -825,6 +813,8 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
       d.smoke(lerp(a[0], b[0], h) + u * 50, lerp(a[1], b[1], h) + u * 40, (i < 7 ? 45 : 32) + u * 60, (i < 7 ? 0.6 : 0.42) * (1 - u));
     }
   }
+
+  drawKitEffects(kit);
 
   // Marks. A mark's symbol rests on its cited place. A mark that rides a piece carries that
   // piece's flag, which falls at the event. Every mark about a person carries its badge.
@@ -855,7 +845,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   }
 
   // Unit names inside their windows, behind each body.
-  for (const p of ch.pieces) {
+  for (const p of line) {
     if (!p.name) continue;
     const st = states.get(p.id)!, al = st.alpha * windowAlpha(p.named ?? [], t, 500, ch.endMs);
     if (al <= 0.02 || (p.side === 'c' && st.broken)) continue;
@@ -865,7 +855,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
 
   const chrome: Box[] = [...(input.chrome ?? [])];
   if (fs.captionBox) chrome.push(fs.captionBox);
-  L.flush(d, chrome, d.outlines.splice(0));
+  L.flush(d, chrome, d.outlines.splice(0), d.lines.splice(0));
 
   // Edge light: dim the ground a little away from the middle.
   const vg = g.createRadialGradient(W * 0.5, H * 0.45, Math.min(W, H) * 0.32, W * 0.5, H * 0.45, Math.max(W, H) * 0.85);
@@ -906,7 +896,41 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
     g.font = `600 ${kickPx}px ${SANS}`; g.letterSpacing = `${spacing}em`;
     g.fillText(kicker, W / 2, ty + Math.round((30 * titlePx) / (d.phone ? 30 : 50))); g.restore();
   }
+  if (input.bearing !== undefined) drawEdgeWords(d, ch, t, input.bearing, [...chrome, ...L.shown]);
   const cap = drawCaption(d, ch, t, marks);
   fs.captionBox = cap.box;
   return [...hot, ...cap.hot];
+}
+
+/** drawEdgeWords writes a faint WEST and EAST at the screen edges they lie toward while a
+ * sentence names either, in the caption's type at low emphasis. Each tries spots along its edge
+ * and draws at the first clear of the chrome and every label, or not at all, so it never lands on
+ * a label. */
+function drawEdgeWords(d: Drawer, ch: Chapter, t: number, bearing: number, keep: Box[]): void {
+  const a = edgeWordAlpha(ch.sentences, t);
+  if (a <= 0.01) return;
+  const g = d.g, sides = edgesFor(bearing), fs = d.phone ? 11 : 12, pad = d.phone ? 10 : 16;
+  g.save();
+  g.font = `600 ${fs}px ${SANS}`;
+  g.letterSpacing = '0.32em';
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  for (const [word, edge] of [['WEST', sides.west], ['EAST', sides.east]] as const) {
+    const w = g.measureText(word).width, h = fs + 6;
+    const steps = [0, -1, 1, -2, 2, -3, 3].map((k) => k * (h + 10));
+    const spots: Pt[] = edge === 'left' || edge === 'right'
+      ? steps.map((s) => [edge === 'left' ? pad + w / 2 : d.W - pad - w / 2, d.H * 0.42 + s])
+      : steps.map((s) => [d.W / 2 + s * 2.5, edge === 'top' ? d.H * 0.2 : d.H * 0.66]);
+    const at = spots.find(([x, y]) => {
+      const b: Box = [x - w / 2 - 4, y - h / 2, x + w / 2 + 4, y + h / 2];
+      return b[0] >= 0 && b[2] <= d.W && b[1] >= 0 && b[3] <= d.H && !keep.some((c) => Math.min(b[2], c[2]) > Math.max(b[0], c[0]) && Math.min(b[3], c[3]) > Math.max(b[1], c[1]));
+    });
+    if (!at) continue;
+    g.globalAlpha = a * EDGE_WORD_A;
+    g.shadowColor = 'rgba(0,0,0,0.85)';
+    g.shadowBlur = 4;
+    g.fillStyle = '#efe4c8';
+    g.fillText(word, at[0], at[1]);
+  }
+  g.restore();
 }

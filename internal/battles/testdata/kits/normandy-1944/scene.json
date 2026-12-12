@@ -1,0 +1,997 @@
+{
+  "battleId": "normandy-1944",
+  "version": 1,
+  "frame": [
+    49.3718964,
+    -0.867905
+  ],
+  "ground": {
+    "low": 0,
+    "high": 55,
+    "exaggeration": 1.8,
+    "modern": true,
+    "credit": "Modern ground. Landings by beach sector from Omaha Beachhead (1945); works and shore from OpenStreetMap. A kit look, not for release."
+  },
+  "sides": {
+    "us": {
+      "name": "United States",
+      "color": "#6aa8ff"
+    },
+    "de": {
+      "name": "Germany",
+      "color": "#b8352b"
+    }
+  },
+  "chapters": [
+    {
+      "id": "first-minute",
+      "day": "June 6",
+      "title": "Omaha Beach, 0630",
+      "kicker": "Kit look · Omaha Beach · 6 June 1944",
+      "endMs": 30000,
+      "sentences": [
+        {
+          "at": 0,
+          "text": "At 0630 the tanks and the first boats touch down."
+        },
+        {
+          "at": 18000,
+          "text": "At 0636 Company A grounds in front of the Vierville draw."
+        },
+        {
+          "at": 21000,
+          "text": "Kit look: the ship and the flight are placed to show their kinds."
+        }
+      ],
+      "pieces": [
+        {
+          "id": "a-116",
+          "name": "Company A, 116th",
+          "side": "us",
+          "kind": "company",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 18000,
+              "lat": 49.381834,
+              "lon": -0.9008138,
+              "face": 240.2,
+              "len": 120,
+              "depth": 25,
+              "row": "s1-a116-text",
+              "ruling": "Kit look only, not an owner ruling: the company stands 300 m seaward of the row's coastline point, on the beach at low tide; its span is the row's margin."
+            }
+          ],
+          "alpha": [
+            [
+              18000,
+              0
+            ],
+            [
+              18500,
+              1
+            ]
+          ],
+          "named": [
+            [
+              18000,
+              30000
+            ]
+          ],
+          "margin": 540.0
+        },
+        {
+          "id": "a-116-lcvp",
+          "name": "",
+          "side": "us",
+          "kind": "craft",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 49.3898363,
+              "lon": -0.8937812,
+              "face": 240.2,
+              "len": 3,
+              "depth": 11,
+              "ruling": "Kit look only, not an owner ruling: a craft starts its run seaward of its landing on the line square to the shore, as far as scene time allows up to 1,000 m; no row places it."
+            },
+            {
+              "t": 18000,
+              "lat": 49.3820292,
+              "lon": -0.9006423,
+              "face": 240.2,
+              "len": 3,
+              "depth": 11,
+              "ease": "linear",
+              "row": "s1-a116-text"
+            }
+          ],
+          "alpha": [
+            [
+              18000,
+              1
+            ],
+            [
+              18500,
+              0
+            ]
+          ],
+          "art": "lcvp"
+        },
+        {
+          "id": "f-116",
+          "name": "Company F, 116th",
+          "side": "us",
+          "kind": "company",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 1500,
+              "lat": 49.3720177,
+              "lon": -0.8811872,
+              "face": 240.2,
+              "len": 120,
+              "depth": 25,
+              "row": "s1-f116-text",
+              "ruling": "Kit look only, not an owner ruling: the company stands 60 m seaward of the row's coastline point, on the beach at low tide; its span is the row's margin."
+            }
+          ],
+          "alpha": [
+            [
+              1500,
+              0
+            ],
+            [
+              2000,
+              1
+            ]
+          ],
+          "named": [
+            [
+              1500,
+              30000
+            ]
+          ],
+          "margin": 245.0
+        },
+        {
+          "id": "f-116-lcvp",
+          "name": "",
+          "side": "us",
+          "kind": "craft",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 49.3751405,
+              "lon": -0.8784433,
+              "face": 240.2,
+              "len": 3,
+              "depth": 11,
+              "ruling": "Kit look only, not an owner ruling: a craft starts its run seaward of its landing on the line square to the shore, as far as scene time allows up to 1,000 m; no row places it."
+            },
+            {
+              "t": 1500,
+              "lat": 49.3722129,
+              "lon": -0.8810157,
+              "face": 240.2,
+              "len": 3,
+              "depth": 11,
+              "ease": "linear",
+              "row": "s1-f116-text"
+            }
+          ],
+          "alpha": [
+            [
+              1500,
+              1
+            ],
+            [
+              2000,
+              0
+            ]
+          ],
+          "art": "lcvp"
+        },
+        {
+          "id": "g-116",
+          "name": "Company G, 116th",
+          "side": "us",
+          "kind": "company",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 1500,
+              "lat": 49.3716577,
+              "lon": -0.8727363,
+              "face": 245.3,
+              "len": 120,
+              "depth": 25,
+              "row": "s1-g116-text",
+              "ruling": "Kit look only, not an owner ruling: the company stands 300 m seaward of the row's coastline point, on the beach at low tide; its span is the row's margin."
+            }
+          ],
+          "alpha": [
+            [
+              1500,
+              0
+            ],
+            [
+              2000,
+              1
+            ]
+          ],
+          "named": [
+            [
+              1500,
+              30000
+            ]
+          ],
+          "margin": 395.0
+        },
+        {
+          "id": "g-116-lcvp",
+          "name": "",
+          "side": "us",
+          "kind": "craft",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 49.3749274,
+              "lon": -0.8704294,
+              "face": 245.3,
+              "len": 3,
+              "depth": 11,
+              "ruling": "Kit look only, not an owner ruling: a craft starts its run seaward of its landing on the line square to the shore, as far as scene time allows up to 1,000 m; no row places it."
+            },
+            {
+              "t": 1500,
+              "lat": 49.3718621,
+              "lon": -0.8725921,
+              "face": 245.3,
+              "len": 3,
+              "depth": 11,
+              "ease": "linear",
+              "row": "s1-g116-text"
+            }
+          ],
+          "alpha": [
+            [
+              1500,
+              1
+            ],
+            [
+              2000,
+              0
+            ]
+          ],
+          "art": "lcvp"
+        },
+        {
+          "id": "f-16",
+          "name": "Company F, 16th",
+          "side": "us",
+          "kind": "company",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 1500,
+              "lat": 49.3623012,
+              "lon": -0.8371164,
+              "face": 254.2,
+              "len": 120,
+              "depth": 25,
+              "row": "s1-f16-text",
+              "ruling": "Kit look only, not an owner ruling: the company stands 300 m seaward of the row's coastline point, on the beach at low tide; its span is the row's margin."
+            }
+          ],
+          "alpha": [
+            [
+              1500,
+              0
+            ],
+            [
+              2000,
+              1
+            ]
+          ],
+          "named": [
+            [
+              1500,
+              30000
+            ]
+          ],
+          "margin": 460.0
+        },
+        {
+          "id": "f-16-lcvp",
+          "name": "",
+          "side": "us",
+          "kind": "craft",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 49.3657643,
+              "lon": -0.8356131,
+              "face": 254.2,
+              "len": 3,
+              "depth": 11,
+              "ruling": "Kit look only, not an owner ruling: a craft starts its run seaward of its landing on the line square to the shore, as far as scene time allows up to 1,000 m; no row places it."
+            },
+            {
+              "t": 1500,
+              "lat": 49.3625176,
+              "lon": -0.8370224,
+              "face": 254.2,
+              "len": 3,
+              "depth": 11,
+              "ease": "linear",
+              "row": "s1-f16-text"
+            }
+          ],
+          "alpha": [
+            [
+              1500,
+              1
+            ],
+            [
+              2000,
+              0
+            ]
+          ],
+          "art": "lcvp"
+        },
+        {
+          "id": "b-743",
+          "name": "Company B, 743d",
+          "side": "us",
+          "kind": "armor",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 600,
+              "lat": 49.380459,
+              "lon": -0.9021217,
+              "face": 240.2,
+              "len": 3,
+              "depth": 6,
+              "row": "s1-b743",
+              "ruling": "Kit look only, not an owner ruling: in face of the draw is read as on the beach 190 m seaward of the draw mouth, between the hedgehogs and the log ramps, the row's point."
+            }
+          ],
+          "alpha": [
+            [
+              600,
+              0
+            ],
+            [
+              1100,
+              1
+            ]
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 1800,
+              "to": 30000,
+              "row": "s1-b743"
+            }
+          ],
+          "named": [
+            [
+              600,
+              30000
+            ]
+          ],
+          "art": "sherman"
+        },
+        {
+          "id": "b-743-lct",
+          "name": "",
+          "side": "us",
+          "kind": "craft",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 49.3819424,
+              "lon": -0.9008181,
+              "face": 240.2,
+              "len": 10,
+              "depth": 35,
+              "ruling": "Kit look only, not an owner ruling: a craft starts its run seaward of its landing on the line square to the shore, as far as scene time allows up to 1,000 m; no row places it."
+            },
+            {
+              "t": 600,
+              "lat": 49.3807713,
+              "lon": -0.9018473,
+              "face": 240.2,
+              "len": 10,
+              "depth": 35,
+              "ease": "linear",
+              "row": "s1-b743"
+            }
+          ],
+          "alpha": [
+            [
+              600,
+              1
+            ],
+            [
+              1100,
+              0
+            ]
+          ],
+          "art": "lct"
+        },
+        {
+          "id": "b-743-lct-cp",
+          "name": "Command LCT sunk",
+          "side": "us",
+          "kind": "craft",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 49.3823618,
+              "lon": -0.898541,
+              "face": 240.2,
+              "len": 10,
+              "depth": 35,
+              "ruling": "Kit look only, not an owner ruling: a craft starts its run seaward of its landing on the line square to the shore, as far as scene time allows up to 1,000 m; no row places it."
+            },
+            {
+              "t": 450,
+              "lat": 49.3814835,
+              "lon": -0.8993129,
+              "face": 240.2,
+              "len": 10,
+              "depth": 35,
+              "row": "s1-b743",
+              "ruling": "Kit look only, not an owner ruling: the sunk LCT is set 260 m off shore and 120 m east of the company; the row says only just off shore."
+            }
+          ],
+          "alpha": [
+            [
+              450,
+              1
+            ],
+            [
+              8000,
+              0.35
+            ]
+          ],
+          "states": [
+            {
+              "kind": "broken",
+              "from": 450,
+              "to": 30000,
+              "row": "s1-b743"
+            }
+          ],
+          "named": [
+            [
+              600,
+              6000
+            ]
+          ],
+          "art": "lct"
+        },
+        {
+          "id": "dd-741",
+          "name": "741st DD tanks",
+          "side": "us",
+          "kind": "armor",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 49.3716806,
+              "lon": -0.8480205,
+              "face": 247.8,
+              "len": 3,
+              "depth": 6,
+              "ruling": "Kit look only, not an owner ruling: a craft starts its run seaward of its landing on the line square to the shore, as far as scene time allows up to 1,000 m; no row places it."
+            },
+            {
+              "t": 4500,
+              "lat": 49.363350049999994,
+              "lon": -0.8532349,
+              "face": 247.8,
+              "len": 3,
+              "depth": 6,
+              "ease": "linear",
+              "row": "s1-741",
+              "ruling": "Kit look only, not an owner ruling: the DD tanks land on the coastline midway between E-1 and E-3; row s1-741 names the 16th RCT zone and gives no place."
+            }
+          ],
+          "named": [
+            [
+              0,
+              30000
+            ]
+          ],
+          "art": "sherman-dd"
+        },
+        {
+          "id": "d1-sp",
+          "name": "D-1 strongpoint",
+          "side": "de",
+          "kind": "strongpoint",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 49.3791726,
+              "lon": -0.9028576,
+              "face": 60.2,
+              "len": 120,
+              "depth": 80,
+              "row": "g-sp-d1-casemate"
+            }
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 0,
+              "to": 30000,
+              "row": "s1-b743"
+            }
+          ],
+          "named": [
+            [
+              0,
+              30000
+            ]
+          ]
+        },
+        {
+          "id": "e1-sp",
+          "name": "E-1 strongpoint",
+          "side": "de",
+          "kind": "strongpoint",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 49.3644837,
+              "lon": -0.8636777,
+              "face": 65.3,
+              "len": 120,
+              "depth": 80,
+              "row": "g-sp-e1-west"
+            }
+          ],
+          "named": [
+            [
+              0,
+              30000
+            ]
+          ]
+        },
+        {
+          "id": "o-element-c-0",
+          "name": "Element C",
+          "side": "de",
+          "kind": "obstacles",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 49.3773308,
+              "lon": -0.89072,
+              "face": 60.2,
+              "len": 1789,
+              "depth": 8,
+              "row": "o-element-c"
+            }
+          ],
+          "named": [
+            [
+              0,
+              30000
+            ]
+          ]
+        },
+        {
+          "id": "o-element-c-1",
+          "name": "Element C",
+          "side": "de",
+          "kind": "obstacles",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 49.3705557,
+              "lon": -0.8707442,
+              "face": 65.3,
+              "len": 1519,
+              "depth": 8,
+              "row": "o-element-c"
+            }
+          ],
+          "named": [
+            [
+              0,
+              30000
+            ]
+          ]
+        },
+        {
+          "id": "o-element-c-2",
+          "name": "Element C",
+          "side": "de",
+          "kind": "obstacles",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 49.3652544,
+              "lon": -0.8520429,
+              "face": 67.8,
+              "len": 1458,
+              "depth": 8,
+              "row": "o-element-c"
+            }
+          ],
+          "named": [
+            [
+              0,
+              30000
+            ]
+          ]
+        },
+        {
+          "id": "o-element-c-3",
+          "name": "Element C",
+          "side": "de",
+          "kind": "obstacles",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 49.3616402,
+              "lon": -0.836521,
+              "face": 74.2,
+              "len": 987,
+              "depth": 8,
+              "row": "o-element-c"
+            }
+          ],
+          "named": [
+            [
+              0,
+              30000
+            ]
+          ]
+        },
+        {
+          "id": "o-logs-0",
+          "name": "Log ramps",
+          "side": "de",
+          "kind": "obstacles",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 49.3771702,
+              "lon": -0.8908611,
+              "face": 60.2,
+              "len": 1789,
+              "depth": 8,
+              "row": "o-logs"
+            }
+          ],
+          "named": [
+            [
+              0,
+              30000
+            ]
+          ]
+        },
+        {
+          "id": "o-logs-1",
+          "name": "Log ramps",
+          "side": "de",
+          "kind": "obstacles",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 49.3703875,
+              "lon": -0.8708629,
+              "face": 65.3,
+              "len": 1519,
+              "depth": 8,
+              "row": "o-logs"
+            }
+          ],
+          "named": [
+            [
+              0,
+              30000
+            ]
+          ]
+        },
+        {
+          "id": "o-logs-2",
+          "name": "Log ramps",
+          "side": "de",
+          "kind": "obstacles",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 49.365083,
+              "lon": -0.8521502,
+              "face": 67.8,
+              "len": 1458,
+              "depth": 8,
+              "row": "o-logs"
+            }
+          ],
+          "named": [
+            [
+              0,
+              30000
+            ]
+          ]
+        },
+        {
+          "id": "o-logs-3",
+          "name": "Log ramps",
+          "side": "de",
+          "kind": "obstacles",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 49.3614621,
+              "lon": -0.8365983,
+              "face": 74.2,
+              "len": 987,
+              "depth": 8,
+              "row": "o-logs"
+            }
+          ],
+          "named": [
+            [
+              0,
+              30000
+            ]
+          ]
+        },
+        {
+          "id": "o-hedgehogs-0",
+          "name": "Hedgehogs",
+          "side": "de",
+          "kind": "obstacles",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 49.3764741,
+              "lon": -0.8914727,
+              "face": 60.2,
+              "len": 1789,
+              "depth": 8,
+              "row": "o-hedgehogs"
+            }
+          ],
+          "named": [
+            [
+              0,
+              30000
+            ]
+          ]
+        },
+        {
+          "id": "o-hedgehogs-1",
+          "name": "Hedgehogs",
+          "side": "de",
+          "kind": "obstacles",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 49.3696587,
+              "lon": -0.871377,
+              "face": 65.3,
+              "len": 1519,
+              "depth": 8,
+              "row": "o-hedgehogs"
+            }
+          ],
+          "named": [
+            [
+              0,
+              30000
+            ]
+          ]
+        },
+        {
+          "id": "o-hedgehogs-2",
+          "name": "Hedgehogs",
+          "side": "de",
+          "kind": "obstacles",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 49.3643403,
+              "lon": -0.8526151,
+              "face": 67.8,
+              "len": 1458,
+              "depth": 8,
+              "row": "o-hedgehogs"
+            }
+          ],
+          "named": [
+            [
+              0,
+              30000
+            ]
+          ]
+        },
+        {
+          "id": "o-hedgehogs-3",
+          "name": "Hedgehogs",
+          "side": "de",
+          "kind": "obstacles",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 49.3606902,
+              "lon": -0.8369334,
+              "face": 74.2,
+              "len": 987,
+              "depth": 8,
+              "row": "o-hedgehogs"
+            }
+          ],
+          "named": [
+            [
+              0,
+              30000
+            ]
+          ]
+        },
+        {
+          "id": "carmick",
+          "name": "USS Carmick",
+          "side": "us",
+          "kind": "warship",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 49.3861144,
+              "lon": -0.8971518,
+              "face": -29.8,
+              "len": 11,
+              "depth": 106,
+              "row": "f-destroyers",
+              "ruling": "Kit look only, not an owner ruling: Carmick set a thousand yards off Dog Green; the row is for 1000 to 1100."
+            }
+          ],
+          "named": [
+            [
+              0,
+              30000
+            ]
+          ],
+          "art": "destroyer"
+        }
+      ],
+      "effects": [
+        {
+          "kind": "naval",
+          "piece": "carmick",
+          "at": [
+            49.3791726,
+            -0.9028576
+          ],
+          "from": 10500,
+          "every": 2400,
+          "count": 5,
+          "row": "f-carmick",
+          "ruling": "Kit look only, not an owner ruling: row f-carmick gives no time; the fire is set in the first minute to show the kind."
+        },
+        {
+          "kind": "sortie",
+          "side": "us",
+          "art": "p47",
+          "count": 4,
+          "route": [
+            [
+              49.3906416,
+              -0.8452256
+            ],
+            [
+              49.3644837,
+              -0.8636777
+            ]
+          ],
+          "from": 21500,
+          "ms": 8000,
+          "ruling": "Kit look only, not an owner ruling: no row places aircraft over the beach in this minute; the flight shows the kind."
+        }
+      ],
+      "camera": {
+        "views": {
+          "wide": {
+            "top": {
+              "c": [
+                -0.867905,
+                49.3718964
+              ],
+              "z": 13.05,
+              "p": 0,
+              "b": 24,
+              "n": 0.4,
+              "nc": [
+                -0.8884129,
+                49.3787647
+              ]
+            },
+            "tilt": {
+              "c": [
+                -0.8782859,
+                49.3571826
+              ],
+              "z": 13.4,
+              "p": 50,
+              "b": 24,
+              "n": 0.4,
+              "nc": [
+                -0.8987952,
+                49.3640509
+              ]
+            }
+          },
+          "dog": {
+            "top": {
+              "c": [
+                -0.8964418,
+                49.38021
+              ],
+              "z": 14.0,
+              "p": 0,
+              "b": 24,
+              "n": 0.45
+            },
+            "tilt": {
+              "c": [
+                -0.9016331,
+                49.3728531
+              ],
+              "z": 14.2,
+              "p": 50,
+              "b": 24,
+              "n": 0.45
+            }
+          }
+        },
+        "beats": [
+          {
+            "view": "wide",
+            "t": 0
+          },
+          {
+            "view": "dog",
+            "t": 8000
+          },
+          {
+            "view": "wide",
+            "t": 21000
+          }
+        ],
+        "narrow": 1.4
+      }
+    }
+  ]
+}

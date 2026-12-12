@@ -201,7 +201,24 @@ function parseHash(): { battleId?: string; phase?: number; replay?: boolean; cha
   return out;
 }
 
-function writeHash(state: { battleId?: string; phase?: number; replay?: boolean; chapter?: string }) {
+// HashState is what the URL hash records: the open battle, and the replay,
+// phase, and scene chapter on screen.
+type HashState = { battleId?: string; phase?: number; replay?: boolean; chapter?: string };
+
+// REPLAY_ENTRY marks the history entry pushed when the viewer opens a
+// replay, so the browser's Back button closes the replay and lands on the
+// battle instead of leaving the site.
+const REPLAY_ENTRY = 'battlesight-replay';
+
+// onReplayEntry reports whether the current history entry is one a replay
+// pushed.
+function onReplayEntry(): boolean {
+  return (history.state as { entry?: string } | null)?.entry === REPLAY_ENTRY;
+}
+
+// writeHash records state in the URL hash of the current history entry,
+// keeping the entry's own state.
+function writeHash(state: HashState) {
   const params = new URLSearchParams();
   if (state.battleId) params.set('b', state.battleId);
   if (state.replay) params.set('replay', '1');
@@ -210,7 +227,7 @@ function writeHash(state: { battleId?: string; phase?: number; replay?: boolean;
   const hash = params.toString();
   const newHash = hash ? `#${hash}` : '';
   if (window.location.hash !== newHash) {
-    history.replaceState(null, '', `${window.location.pathname}${window.location.search}${newHash}`);
+    history.replaceState(history.state, '', `${window.location.pathname}${window.location.search}${newHash}`);
   }
 }
 
@@ -449,16 +466,53 @@ export default function App() {
       .catch(() => {});
   }, []);
 
+  // replayEntryRef is true while a replay the viewer opened owns the
+  // current history entry.
+  const replayEntryRef = useRef(false);
+
+  // Give a replay the viewer opens its own history entry, so Back closes
+  // it. A replay the war cinematic steps through gets none, or Back would
+  // walk the viewer through every battle of the war. This runs before the
+  // hash mirror below, which then writes the replay into the new entry.
+  useEffect(() => {
+    if (!replayBattle || replayCinematic) return;
+    if (!onReplayEntry()) {
+      // The entry left behind names only the battle, so Back lands there
+      // even when a link opened the replay.
+      const url = window.location.href;
+      writeHash({ battleId: replayBattle.id });
+      history.pushState({ entry: REPLAY_ENTRY }, '', url);
+    }
+    replayEntryRef.current = true;
+  }, [replayBattle, replayCinematic]);
+
+  // hashState is the state the URL hash mirrors for sharable links.
+  const hashState = useMemo<HashState>(() => {
+    if (replayBattle) {
+      return { battleId: replayBattle.id, replay: true, phase: replayPhase, chapter: opensScene && !replayCinematic ? replayChapter ?? undefined : undefined };
+    }
+    return selectedBattle ? { battleId: selectedBattle.id } : {};
+  }, [selectedBattle, replayBattle, replayPhase, opensScene, replayCinematic, replayChapter]);
+  const hashStateRef = useRef(hashState);
+
   // Mirror state into URL hash for sharable links.
   useEffect(() => {
-    if (replayBattle) {
-      writeHash({ battleId: replayBattle.id, replay: true, phase: replayPhase, chapter: opensScene && !replayCinematic ? replayChapter ?? undefined : undefined });
-    } else if (selectedBattle) {
-      writeHash({ battleId: selectedBattle.id });
-    } else {
-      writeHash({});
-    }
-  }, [selectedBattle, replayBattle, replayPhase, opensScene, replayCinematic, replayChapter]);
+    hashStateRef.current = hashState;
+    writeHash(hashState);
+  }, [hashState]);
+
+  // A replay closed by its own button, Escape, or any other way than Back
+  // leaves its history entry behind. Step back off it, so the next Back
+  // does not land on a replay that is no longer open. poppingRef tells the
+  // popstate handler the step was ours.
+  const poppingRef = useRef(false);
+  useEffect(() => {
+    if (replayBattle || !replayEntryRef.current) return;
+    replayEntryRef.current = false;
+    if (!onReplayEntry()) return;
+    poppingRef.current = true;
+    history.back();
+  }, [replayBattle]);
 
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
@@ -601,6 +655,42 @@ export default function App() {
     if (replayCinematic) setCinematicHaltTick((t) => t + 1);
     setReplayCinematic(false);
   }, [replayCinematic]);
+
+  // Back from a replay closes it and leaves the viewer on the battle.
+  // Forward, or a hash edited by hand, that names the replay of the battle
+  // on screen opens it again. The step back the app takes itself only
+  // rewrites the hash, since the entry it lands on can name a battle that
+  // has since closed.
+  const replayOpenRef = useRef(false);
+  const selectedRef = useRef(selectedBattle);
+  const closeReplayRef = useRef(handleCloseReplay);
+  useEffect(() => {
+    replayOpenRef.current = !!replayBattle;
+    selectedRef.current = selectedBattle;
+    closeReplayRef.current = handleCloseReplay;
+  }, [replayBattle, selectedBattle, handleCloseReplay]);
+  useEffect(() => {
+    const onPop = () => {
+      if (poppingRef.current) {
+        poppingRef.current = false;
+        writeHash(hashStateRef.current);
+        return;
+      }
+      const wanted = parseHash();
+      if (replayOpenRef.current && !wanted.replay) {
+        closeReplayRef.current();
+        return;
+      }
+      const selected = selectedRef.current;
+      if (!replayOpenRef.current && wanted.replay && selected?.hasReplay && wanted.battleId === selected.id) {
+        setReplayBattle(selected);
+        setReplayPhase(0);
+        setReplayCinematic(false);
+      }
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
 
   // Stable references for WarPlayback's cinematic auto-step. Inline arrows
   // would get a fresh identity on every App render, which thrashes the dwell

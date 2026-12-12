@@ -3,6 +3,7 @@ import type { GlobeMethods } from 'react-globe.gl';
 import * as THREE from 'three';
 
 import { HI_RES_EARTH, TOPOLOGY_BUMP } from '../../data/cities';
+import { allSettled, capLifted, levelBase, levelThresholds } from './levels';
 
 // IMAGERY_LAYER is the EOX Sentinel-2 cloudless WMTS layer the globe streams.
 // EOX publishes the 2016 and 2017 layers under CC BY 4.0 and later years under
@@ -133,8 +134,13 @@ export function useImageryReady(): boolean {
 }
 
 // TileEngine is the slice of the three-slippy-map-globe instance this app
-// touches: the group that receives tile meshes, and its level controls.
-export type TileEngine = THREE.Object3D & { thresholds: number[]; maxLevel: number };
+// touches: the group that receives tile meshes, its level controls, and the
+// call that tells it where the camera is.
+export type TileEngine = THREE.Object3D & {
+  thresholds: number[];
+  maxLevel: number;
+  updatePov: (camera: THREE.Camera) => void;
+};
 
 // tileEngineOf finds the three-slippy-map-globe instance in the scene. It is
 // the only object carrying both a thresholds array and a maxLevel.
@@ -172,31 +178,10 @@ function stockSphereHasMap(scene: THREE.Scene): boolean {
 const PLANET_FIRST_LEVEL = 4;
 const PLANET_CAP_LEVEL = 5;
 
-// levelBase returns the altitude, in globe radii, at which tile level 0 puts
-// one texel on each device pixel at the center of the view. Level idx meets
-// that at levelBase / 2^idx.
-//
-// At altitude a the surface point under the camera is a radii away, so one
-// device pixel spans 2 a tan(fov / 2) / H radii there, where H is the canvas
-// height in device pixels. Level L lays 256 x 2^L texels around a
-// circumference of 2 pi radii. Texels per pixel is then
-// 256 x 2^L x a x tan(fov / 2) / (pi x H), which is 1 at
-// a = pi H / (256 tan(fov / 2)) / 2^L.
-function levelBase(globe: GlobeMethods): number {
-  const height = globe.renderer().domElement.height;
+// globeLevelBase returns the level base of a globe's canvas and camera.
+function globeLevelBase(globe: GlobeMethods): number {
   const camera = globe.camera() as THREE.PerspectiveCamera;
-  const half = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
-  return (Math.PI * height) / (256 * half);
-}
-
-// tileThreshold returns the camera altitude, in globe radii, at or above which
-// tile level idx is chosen: the highest altitude where the level still gives
-// one texel a device pixel. The engine picks the lowest level whose threshold
-// the altitude meets, so capping level cap's threshold at 1 keeps every
-// framing a radius or more out at that level or below.
-function tileThreshold(base: number, idx: number, cap: number): number {
-  const t = base / 2 ** idx;
-  return idx === cap ? Math.min(t, 1) : t;
+  return levelBase(globe.renderer().domElement.height, camera.fov);
 }
 
 // TILE_RETRIES and TILE_RETRY_MS set how a failed tile load is retried: up
@@ -223,8 +208,20 @@ function tileLevel(url: string): number {
 // levelFilled reports whether every tile asked for at level has settled,
 // with at least one asked.
 function levelFilled(level: number): boolean {
-  const asked = tilesAsked.get(level) ?? 0;
-  return asked > 0 && (tilesSettled.get(level) ?? 0) >= asked;
+  return allSettled(tilesAsked.get(level) ?? 0, tilesSettled.get(level) ?? 0);
+}
+
+// planetCapLifted records that level 4 has filled once, which lifts the
+// planet cap for the rest of the session. The counts are shared by every
+// globe, so a replay globe asking for level 4 tiles later would otherwise
+// put the cap back the next time thresholds are set, and the engine drops
+// every tile above the level it falls to.
+let planetCapLifted = false;
+
+// planetCap returns the level a whole-planet framing is capped at now.
+function planetCap(): number {
+  planetCapLifted = capLifted(planetCapLifted, levelFilled(PLANET_FIRST_LEVEL));
+  return planetCapLifted ? PLANET_CAP_LEVEL : PLANET_FIRST_LEVEL;
 }
 
 // tuned holds the globes tuneGlobe has set up, so the far-side gate can ask
@@ -305,17 +302,54 @@ function settleTile(level: number): void {
   settleListeners.forEach((fn) => fn());
 }
 
-// installTileRetry hooks imagery tile loads in two ways. A failed load tries
-// again: the tile engine marks a tile as loading when it asks for it and
-// clears the mark only on success, so without a retry one dropped request
-// leaves a hole in the globe for the rest of the session. And a tile on the
-// far side of the planet waits until it turns toward a camera: the engine
-// tests tiles against the view frustum only, which takes in the whole
-// planet, back included, at every whole-planet framing. The engine creates
-// its own TextureLoader, so the hook goes on the prototype, and it touches
-// only URLs on the imagery host. The engine ignores the texture load
-// returns. Only a tile that runs out of retries counts toward the fallback
-// trip.
+// UPLOAD_RETRIES caps how many fresh copies of a tile whose upload failed
+// are fetched.
+const UPLOAD_RETRIES = 3;
+
+// uploadFailed reports whether the last WebGL call on any tuned globe
+// raised INVALID_VALUE, the error Chrome raises when it cannot read an
+// image's pixels at upload ("bad image data"). Reading the error also
+// clears it.
+function uploadFailed(): boolean {
+  let failed = false;
+  for (const globe of tuned) {
+    const gl = globe.renderer().getContext();
+    if (gl.getError() === gl.INVALID_VALUE) failed = true;
+  }
+  return failed;
+}
+
+// watchUpload replaces a tile texture's image with a fresh copy when its
+// upload fails. Chrome now and then refuses the pixels of a tile image that
+// loaded and decodes fine, the same image fails every upload after, and
+// three.js marks the texture uploaded all the same, so the tile would stay
+// black for the rest of the session. The copy comes from a new URL, so the
+// browser fetches and decodes it anew. three.js calls onUpdate at the end
+// of each upload, while the error the upload raised is still pending.
+function watchUpload(texture: THREE.Texture<HTMLImageElement>, url: string): void {
+  let copies = 0;
+  texture.onUpdate = () => {
+    if (!uploadFailed() || copies >= UPLOAD_RETRIES) return;
+    copies++;
+    new THREE.ImageLoader().load(`${url}?copy=${copies}`, (image) => {
+      texture.image = image;
+      texture.needsUpdate = true;
+    });
+  };
+}
+
+// installTileRetry hooks imagery tile loads in three ways. A failed load
+// tries again: the tile engine marks a tile as loading when it asks for it
+// and clears the mark only on success, so without a retry one dropped
+// request leaves a hole in the globe for the rest of the session. A tile
+// whose upload fails gets a fresh copy of its image (watchUpload). And a tile
+// on the far side of the planet waits until it turns toward a camera:
+// the engine tests tiles against the view frustum only, which takes in the
+// whole planet, back included, at every whole-planet framing. The engine
+// creates its own TextureLoader, so the hook goes on the prototype, and it
+// touches only URLs on the imagery host. The engine ignores the texture
+// load returns. Only a tile that runs out of retries counts toward the
+// fallback trip.
 function installTileRetry(): void {
   if (retryInstalled) return;
   retryInstalled = true;
@@ -326,22 +360,23 @@ function installTileRetry(): void {
       return load.call(this, url, onLoad, onProgress, onError);
     }
     const level = tileLevel(url);
+    let tries = 0;
+    const failed = (err: unknown) => {
+      tries++;
+      if (tilesFailed || tries > TILE_RETRIES) {
+        onError?.(err);
+        countTileFailure();
+        settleTile(level);
+        return;
+      }
+      setTimeout(attempt, TILE_RETRY_MS * 2 ** (tries - 1));
+    };
     const loaded = (texture: THREE.Texture<HTMLImageElement>) => {
+      watchUpload(texture, url);
       onLoad?.(texture);
       settleTile(level);
     };
-    let tries = 0;
-    const attempt = (): THREE.Texture<HTMLImageElement> =>
-      load.call(this, url, loaded, onProgress, (err) => {
-        tries++;
-        if (tilesFailed || tries > TILE_RETRIES) {
-          onError?.(err);
-          countTileFailure();
-          settleTile(level);
-          return;
-        }
-        setTimeout(attempt, TILE_RETRY_MS * 2 ** (tries - 1));
-      });
+    const attempt = (): THREE.Texture<HTMLImageElement> => load.call(this, url, loaded, onProgress, failed);
     const start = () => {
       tilesAsked.set(level, (tilesAsked.get(level) ?? 0) + 1);
       attempt();
@@ -385,16 +420,20 @@ function addUnderlay(engine: TileEngine, radius: number): void {
   engine.add(underlay);
 }
 
-// resizeHooked holds the engines whose thresholds already follow resizes, so
-// a second tuneGlobe on the same globe adds no second listener.
-const resizeHooked = new WeakSet<TileEngine>();
+// relevelers holds, for each tuned globe, the function that sets its level
+// thresholds again and has its tile engine pick its level at once.
+const relevelers = new WeakMap<GlobeMethods, () => void>();
 
 // tuneGlobe applies the camera floor, the tile engine's level limits, and
 // the underlay to a ready globe. The globe reports ready before its layers
 // join the scene, so the engine lookup retries every frame, which also
 // catches it before the first tiles are requested. The level thresholds
-// follow the canvas height, so they are set again on every resize, and once
-// more when level 4 has filled, to lift the planet level cap.
+// follow the canvas height, so they are set again whenever the canvas
+// changes size, and once more when level 4 has filled, to lift the planet
+// level cap. The engine picks its level only when told where the camera is,
+// which the globe does only when the camera moves, so each change of
+// thresholds tells it at once: a camera at rest would otherwise keep the old
+// level until the viewer touches the globe.
 export function tuneGlobe(globe: GlobeMethods | undefined): void {
   if (!globe) return;
   installTileRetry();
@@ -414,31 +453,43 @@ export function tuneGlobe(globe: GlobeMethods | undefined): void {
         else console.warn('globe imagery: tile engine not found: default levels kept');
         return;
       }
+      if (relevelers.has(globe)) return;
       engine.maxLevel = IMAGERY_MAX_LEVEL;
       const setLevels = () => {
-        const base = levelBase(globe);
-        const cap = levelFilled(PLANET_FIRST_LEVEL) ? PLANET_CAP_LEVEL : PLANET_FIRST_LEVEL;
-        engine.thresholds = engine.thresholds.map((_, idx) => tileThreshold(base, idx, cap));
+        const thresholds = levelThresholds(engine.thresholds.length, globeLevelBase(globe), planetCap());
+        if (!thresholds) return;
+        engine.thresholds = thresholds;
+        engine.updatePov(globe.camera());
       };
+      relevelers.set(globe, setLevels);
       setLevels();
-      if (!levelFilled(PLANET_FIRST_LEVEL)) {
+      if (planetCap() === PLANET_FIRST_LEVEL) {
         const sharpen = () => {
-          if (!levelFilled(PLANET_FIRST_LEVEL)) return;
+          if (planetCap() === PLANET_FIRST_LEVEL) return;
           settleListeners.delete(sharpen);
           setLevels();
         };
         settleListeners.add(sharpen);
       }
-      if (!resizeHooked.has(engine)) {
-        resizeHooked.add(engine);
-        window.addEventListener('resize', () => requestAnimationFrame(setLevels));
-      }
+      let frame = 0;
+      new ResizeObserver(() => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(setLevels);
+      }).observe(globe.renderer().domElement);
       addUnderlay(engine, globe.getGlobeRadius());
     } catch (err) {
       console.warn('globe imagery: tile tuning skipped:', err);
     }
   };
   tryEngine();
+}
+
+// relevelGlobe sets a tuned globe's level thresholds again and has its tile
+// engine pick its level for the camera where it is now. A globe whose
+// render loop was halted calls it when the loop resumes, since nothing it
+// missed while halted told the engine where the camera is.
+export function relevelGlobe(globe: GlobeMethods | undefined): void {
+  if (globe) relevelers.get(globe)?.();
 }
 
 // ImageryStage is where a globe is in the fallback sequence: streaming tiles,

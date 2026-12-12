@@ -17,7 +17,7 @@ import { featureName, useCountryMount } from '../../lib/globe/country-mount';
 import { hexToRgba, darkenHex } from '../../lib/globe/colors';
 import { buildFactionLabelElement } from '../../lib/globe/faction-label';
 import { enhanceGlobe } from '../../lib/globe/cinematic';
-import { tuneGlobe, useGlobeImagery } from '../../lib/globe/imagery';
+import { relevelGlobe, tuneGlobe, useGlobeImagery } from '../../lib/globe/imagery';
 import type { ImageryStage } from '../../lib/globe/imagery';
 import { isCurrentConflict } from '../../lib/current-wars';
 
@@ -791,12 +791,18 @@ export default function PersistentGlobe({ battles, yearRange, onBattleClick, sel
 
   // Halt the render loop while an opaque replay covers the screen. Two
   // concurrent WebGL contexts were rasterizing during every battle
-  // replay; the hidden one is pure waste.
+  // replay; the hidden one is pure waste. On resume the tile engine is told
+  // where the camera is, so it picks up any level change it missed while
+  // halted instead of waiting for the viewer to move the globe.
   useEffect(() => {
     const globe = globeRef.current;
     if (!globe) return;
-    if (paused) globe.pauseAnimation();
-    else globe.resumeAnimation();
+    if (paused) {
+      globe.pauseAnimation();
+      return;
+    }
+    globe.resumeAnimation();
+    relevelGlobe(globe);
   }, [paused]);
 
   // cameraPov tracks the globe camera's facing at a coarse cadence so
@@ -902,7 +908,11 @@ export default function PersistentGlobe({ battles, yearRange, onBattleClick, sel
     // battle clusters live — with a gentle settle to the resting frame.
     controls.autoRotate = false;
     globe.pointOfView({ lat: 48, lng: 16, altitude: portraitAltitude(2.6) });
+    // A link that names a battle can select it before the settle starts.
+    // The settle would then end the flight to the battle and carry the
+    // camera back to Europe, so it yields to the selection.
     const introTimer = setTimeout(() => {
+      if (selectedBattleRef.current) return;
       globe.pointOfView({ lat: 42, lng: 22, altitude: portraitAltitude(2.05) }, 2800);
     }, 220);
     const resumeRotateTimer = setTimeout(resumeRotation, 4200);

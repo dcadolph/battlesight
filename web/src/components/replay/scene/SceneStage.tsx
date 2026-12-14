@@ -36,6 +36,8 @@ import { addPeriodLayers, applyTerrain, groundStyle, TERRAIN_EXAGGERATION, WARM_
 import type { PeriodBundle } from './ground';
 import { makeProjector } from './project';
 import type { Project } from './project';
+import { actOf, chipText, railLabels, titleLines } from './acts';
+import type { TitleLines } from './acts';
 import { CreditLine, PauseGlyph, PlayGlyph, SpeakerGlyph } from './chrome';
 import { escapeCloses } from './keys';
 import { clock, railLayout, railPlace, railX } from './rail';
@@ -57,6 +59,8 @@ interface SceneStageProps {
   walk?: boolean;
   /** onEnded hears that a walk's chapter has finished, so the walk can move on. */
   onEnded?: () => void;
+  /** name is the battle's name, shown with the scene's span in the top bar and on the opening card. */
+  name?: string;
 }
 
 /** Frame times kept only while ?fps=1 is on, split by whether the ground is tilted. */
@@ -268,7 +272,7 @@ function PeopleList({ people, onOpen }: { people: Named[]; onOpen: () => void })
 /** WALK_OUTRO_MS is how long a walk's last frame holds before the walk moves on. */
 const WALK_OUTRO_MS = 400;
 
-export default function SceneStage({ battleId, chapter: chapter0, onChapter, onClose, walk = false, onEnded }: SceneStageProps) {
+export default function SceneStage({ battleId, chapter: chapter0, onChapter, onClose, walk = false, onEnded, name }: SceneStageProps) {
   const [{ q, off, t: t0, mode: mode0 }] = useState(readSwitches);
   const measuring = !!q.get('fps');
   const [want] = useState(() => q.get('ch') ?? chapter0 ?? null);
@@ -329,6 +333,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
   const [panelOpen, setPanelOpen] = useState(false);
   const [railW, setRailW] = useState(0);
   const [mapH, setMapH] = useState(0);
+  const [chip, setChip] = useState('');
 
   const chapter: Chapter | null = scene ? scene.chapters[chIdx] ?? null : null;
   const chRef = useRef<Chapter | null>(null);
@@ -340,9 +345,15 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
   useEffect(() => {
     if (chapter) onChapter?.(chapter.id);
   }, [chapter, onChapter]);
+  // The title card's lines for the open chapter: the span on the opening, the day card when it
+  // opens an act, and the kicker otherwise.
+  const cardRef = useRef<TitleLines | null>(null);
+  useEffect(() => {
+    cardRef.current = scene ? titleLines(scene, chIdx, name) : null;
+  }, [scene, chIdx, name]);
 
   const rail: RailLayout | null = useMemo(
-    () => (scene ? railLayout(scene.chapters.map((c) => ({ id: c.id, day: c.day, ms: c.endMs })), railW) : null),
+    () => (scene ? railLayout(scene.chapters.map((c) => ({ id: c.id, day: actOf(c), ms: c.endMs })), railW) : null),
     [scene, railW],
   );
   const railRef = useRef<RailLayout | null>(null);
@@ -395,6 +406,8 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
         const r = await fetch(`/api/battles/${encodeURIComponent(battleId)}/scene`);
         if (!r.ok) throw new Error(r.status === 404 ? 'This battle has no scene yet.' : `The scene did not load (${r.status}).`);
         const sc = (await r.json()) as Scene;
+        // The server leaves an effect's start out when it is 0, so a missing start is 0.
+        for (const c of sc.chapters) for (const e of c.effects ?? []) (e as { from?: number }).from ??= 0;
         const base = `/scenes/${battleId}`;
         const [m, p] = await Promise.all([
           fetch(`${base}/audio.json`).then((x) => (x.ok ? x.json() : null)).catch(() => null),
@@ -535,10 +548,12 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
         return;
       }
       L.fs.labels.layout = !off.has('layout');
+      L.fs.labels.owned = !off.has('owned');
+      L.fs.keepCard = !off.has('card');
       const d0 = performance.now();
       const list: string[] | null = L.rec ? [] : null;
       const gg = list ? recorder(g, list) : g;
-      L.hot = drawFrame({ g: gg, width: W, height: H, project, scene, chapter: ch, t: L.t, chrome: L.chrome, bearing: map.getBearing() }, L.fs);
+      L.hot = drawFrame({ g: gg, width: W, height: H, project, scene, chapter: ch, t: L.t, chrome: L.chrome, bearing: map.getBearing(), card: cardRef.current ?? undefined }, L.fs);
       // The pure control: a puff that drifts with play time summed across frames, so a scrubbed
       // frame and a played one at the same time differ.
       if (off.has('pure')) {
@@ -672,6 +687,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
       const shown = `${clock(L.t)} / ${clock(ch.endMs)}`;
       if (timeEl.current && timeEl.current.textContent !== shown) timeEl.current.textContent = shown;
       setNamed(everyoneRef.current.filter((n) => L.t >= n.t).length);
+      setChip(chipText(ch, L.t));
       const z = map.getZoom();
       if (Math.abs(z - L.zoom) > 0.002 && scaleBarEl.current && scaleTextEl.current) {
         L.zoom = z;
@@ -767,6 +783,9 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
       play: (v: boolean) => gate.current.setPlaying(v),
       t: () => L.t,
       labels: () => L.fs.labels.drawn,
+      visible: () => L.fs.labels.visible,
+      bodies: () => L.fs.labels.bodies,
+      card: () => L.fs.card,
       draws: () => fps.current.draw,
       ready: () => L.ready,
       chapter: () => chRef.current?.id ?? null,
@@ -817,10 +836,10 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
   const title = chapter && (
     <div data-ui data-chrome={wide ? undefined : ''} className={wide ? 'flex min-w-0 items-baseline gap-3' : 'flex min-w-0 flex-col rounded-2xl border border-[#39404d] bg-[#0a0c10]/80 px-3 py-1'}>
       <h2 className={wide ? 'shrink-0 text-base font-semibold text-white' : 'text-[13px] font-semibold leading-tight text-white'}>{chapter.title}</h2>
-      <span className={wide ? 'inline-flex h-6 shrink-0 items-center rounded-full border border-[#39404d] bg-[#161a22] px-2 text-[11px] font-semibold text-[#efe4c8]' : 'text-[11px] leading-tight text-[#efe4c8]/75'}>
-        {chapter.day}
+      <span data-chip className={wide ? 'inline-flex h-6 shrink-0 items-center whitespace-nowrap rounded-full border border-[#39404d] bg-[#161a22] px-2 text-[11px] font-semibold text-[#efe4c8]' : 'truncate text-[11px] leading-tight text-[#efe4c8]/75'}>
+        {chip || chapter.day}
       </span>
-      {wide && <span className="hidden truncate text-xs text-[#efe4c8]/55 xl:block">{chapter.kicker}</span>}
+      {wide && <span data-span className="truncate text-xs text-[#efe4c8]/55">{scene?.span ? (name ? `${name} · ${scene.span}` : scene.span) : chapter.kicker}</span>}
     </div>
   );
 
@@ -1036,7 +1055,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
             aria-valuemin={0}
             aria-valuemax={Math.round((chapter?.endMs ?? 0) / 1000)}
             aria-valuenow={0}
-            aria-valuetext={chapter ? `${chapter.day}, ${chapter.title}` : undefined}
+            aria-valuetext={chapter ? `${chip || chapter.day}, ${chapter.title}` : undefined}
             data-rail
             className={`group relative min-w-0 cursor-pointer touch-none select-none rounded-lg outline-none [grid-area:rail] focus-visible:ring-2 focus-visible:ring-[#f0d36a]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#181c25] sm:mx-2 ${forceRow ? 'mx-2' : 'mx-3'}`}
             style={{ height: SCENE_ROW, minHeight: SCENE_ROW, maxHeight: SCENE_ROW }}
@@ -1058,23 +1077,33 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
               jump(Math.max(0, Math.min(ch.endMs, to)));
             }}
           >
-            {rail?.segs.map((s, k) => {
-              const c = scene!.chapters[s.i], w = s.x1 - s.x0, cur = s.i === chIdx;
-              const day = rail.segs.findIndex((q) => q.day === s.day) === k;
-              const titleW = textWidth(c.title, railFont), dayW = textWidth(s.day.toUpperCase(), dayFont) * 1.15;
-              const both = day && dayW + 6 + titleW + 4 <= w, fits = titleW + 4 <= w;
-              return (
-                <div key={s.id} data-rail-seg={s.id} className="pointer-events-none absolute inset-y-0" style={{ left: s.x0, width: w }}>
-                  {(both || fits) && (
-                    <div data-ui className="absolute left-0 top-[5px] flex items-baseline gap-1.5 whitespace-nowrap leading-[14px]" style={{ fontFamily: SANS }}>
-                      {both && <span className="text-[10px] font-semibold uppercase tracking-[0.1em] text-[#efe4c8]/45">{s.day}</span>}
-                      <span className={`text-[11px] font-semibold ${cur ? 'text-[#efe4c8]' : 'text-[#efe4c8]/55'}`}>{c.title}</span>
-                    </div>
-                  )}
-                  <div className={`absolute inset-x-0 top-[27px] h-1 rounded-full transition-[height,top] group-hover:top-[26px] group-hover:h-1.5 ${cur ? 'bg-white/25' : 'bg-white/[0.13]'}`} />
-                </div>
+            {rail && scene && (() => {
+              const labels = railLabels(
+                rail.days,
+                rail.segs,
+                (act) => textWidth(act.toUpperCase(), dayFont) * 1.15,
+                (i) => textWidth(scene.chapters[i].title, railFont) + 4,
               );
-            })}
+              return (
+                <>
+                  {rail.segs.map((s) => (
+                    <div key={s.id} data-rail-seg={s.id} className="pointer-events-none absolute inset-y-0" style={{ left: s.x0, width: s.x1 - s.x0 }}>
+                      <div className={`absolute inset-x-0 top-[27px] h-1 rounded-full transition-[height,top] group-hover:top-[26px] group-hover:h-1.5 ${s.i === chIdx ? 'bg-white/25' : 'bg-white/[0.13]'}`} />
+                    </div>
+                  ))}
+                  {labels.acts.map((a) => (
+                    <span key={`act-${a.text}`} data-ui data-rail-act={a.text} className="pointer-events-none absolute top-[5px] whitespace-nowrap text-[10px] font-semibold uppercase leading-[14px] tracking-[0.1em] text-[#efe4c8]/45" style={{ left: a.x, fontFamily: SANS }}>
+                      {a.text}
+                    </span>
+                  ))}
+                  {labels.titles.map((l) => (
+                    <span key={`title-${l.i}`} data-ui className={`pointer-events-none absolute top-[5px] whitespace-nowrap text-[11px] font-semibold leading-[14px] ${l.i === chIdx ? 'text-[#efe4c8]' : 'text-[#efe4c8]/55'}`} style={{ left: l.x, fontFamily: SANS }}>
+                      {scene.chapters[l.i].title}
+                    </span>
+                  ))}
+                </>
+              );
+            })()}
             <div ref={fillEl} className="pointer-events-none absolute top-[27px] h-1 rounded-full bg-[#f0d36a] transition-[height,top] group-hover:top-[26px] group-hover:h-1.5" />
             <div ref={headEl} className="pointer-events-none absolute left-[-7px] top-[22px]">
               <div className="h-3.5 w-3.5 rounded-full bg-[#f7e9b0] shadow-[0_0_0_4px_rgba(240,211,106,0.22),0_1px_4px_rgba(0,0,0,0.7)] transition-transform group-hover:scale-125 group-focus-visible:scale-125" />

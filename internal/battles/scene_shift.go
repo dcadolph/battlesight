@@ -129,6 +129,9 @@ func ShiftScene(sc Scene, sh Shift) (Scene, error) {
 	for i := range ch.Holds {
 		mv(&ch.Holds[i].T)
 	}
+	for i := range ch.Clock {
+		mv(&ch.Clock[i].At)
+	}
 	cam := &ch.Camera
 	for i := range cam.Beats {
 		if cam.Beats[i].T != nil {

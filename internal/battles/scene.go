@@ -27,8 +27,33 @@ type Scene struct {
 	Sides map[string]SceneSide `json:"sides"`
 	// Decisive is the id of the chapter a war walk plays.
 	Decisive string `json:"decisive,omitempty"`
+	// Span is the whole battle's dates, such as "July 1 to 3, 1863", shown on the opening card
+	// and beside the battle's name in the top bar.
+	Span string `json:"span,omitempty"`
+	// Acts holds the day cards of the acts the chapters are grouped in, in the order the chapters
+	// reach them.
+	Acts []SceneAct `json:"acts,omitempty"`
 	// Chapters holds the scene's chapters in viewing order.
 	Chapters []Chapter `json:"chapters"`
+}
+
+// SceneAct is one act of a scene, such as "Day 1", and the card shown when play enters it.
+type SceneAct struct {
+	// Name is the act's name as chapters give it, and the rail's label over its chapters.
+	Name string `json:"name"`
+	// Card is the line the title card shows when play enters the act from another, such as
+	// "Day three. Friday, July 3, 1863."
+	Card string `json:"card"`
+}
+
+// ClockLabel is the day and hour the chapter's chip shows from a moment of scene time on.
+type ClockLabel struct {
+	// At is when the label takes over the chip.
+	At int `json:"at"`
+	// Text is the chip's words, such as "July 1 · about 10 a.m.".
+	Text string `json:"text"`
+	// Row is the source row the day and hour are read from.
+	Row string `json:"row"`
 }
 
 // LatLon is a point as latitude then longitude.
@@ -70,6 +95,12 @@ type Chapter struct {
 	ID string `json:"id"`
 	// Day is the day the chapter happens, as shown on the opening card.
 	Day string `json:"day"`
+	// Act is the act the chapter belongs to, such as "Before", "Day 1", or "After". The rail
+	// groups chapters by it.
+	Act string `json:"act,omitempty"`
+	// Clock holds the chip's timed labels in rising time. The latest at scene time replaces Day
+	// on the chip.
+	Clock []ClockLabel `json:"clock,omitempty"`
 	// Title is the chapter title.
 	Title string `json:"title"`
 	// Kicker is the line under the title on the opening card.
@@ -324,6 +355,13 @@ type Effect struct {
 	// Route holds a sortie's track from its origin through any turn points to its target, the
 	// line smoke lies along, in the order it drifts, or the water's edge surf breaks along.
 	Route []LatLon `json:"route,omitempty"`
+	// Rise holds, for surf on a rising tide, the water's edge at later times, each point for point
+	// with Route, which is the edge at From. The edge moves evenly from one to the next and holds
+	// at the last.
+	Rise []SurfRise `json:"rise,omitempty"`
+	// Flood is, for surf on a rising tide, the line out to which open water is laid seaward of the
+	// moving edge, over the sand the period ground draws there.
+	Flood []LatLon `json:"flood,omitempty"`
 	// Ms is how long a sortie flies, out and, unless Returns is false, home, how long smoke
 	// hangs, how long fire lasts, or how long surf breaks.
 	Ms int `json:"ms,omitempty"`
@@ -346,6 +384,14 @@ type Effect struct {
 	// Ruling is the owner ruling that set naval gunfire, a sortie, smoke, fire, or surf when no row
 	// does.
 	Ruling string `json:"ruling,omitempty"`
+}
+
+// SurfRise is the water's edge a rising tide has reached at one time.
+type SurfRise struct {
+	// T is when the edge stands on Route.
+	T int `json:"t"`
+	// Route is the edge, point for point with the surf's own route.
+	Route []LatLon `json:"route"`
 }
 
 // Intent is a dashed line from a piece to where it means to go.

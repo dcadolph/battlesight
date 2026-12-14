@@ -2,7 +2,7 @@
 // footprint and when as its fixed mark, and where an air sortie's aircraft fly. No canvas and no
 // map. The pictures are the owner's art, cut into masks under web/public/kits/ww2/ and tinted
 // by side color when drawn. Vehicles, ships, aircraft, and obstacle belts given a picture draw
-// one, and so does a strongpoint's casemate or machine-gun pit: companies, plain belts, and the
+// one, and so does each part of a strongpoint, from casemate to shelter: companies, plain belts, and the
 // works' trenches, walls, and wire draw as map symbols. No picture is drawn in code.
 
 import type { KitKind, PieceKind } from './types';
@@ -35,7 +35,13 @@ export const KIT_ART: Record<string, KitView> = {
   p47: 'top',
   b26: 'top',
   casemate: 'top',
+  h677: 'top',
+  pillbox: 'top',
   'mg-pit': 'top',
+  tobruk: 'top',
+  'gun-pit': 'top',
+  'mortar-pit': 'top',
+  shelter: 'top',
 };
 
 /** KIT_ART_TURN is how far clockwise of up, in degrees, a top view's front sits as cut, where it
@@ -51,16 +57,18 @@ export function artTurn(name: string, fx: number, fy: number): number {
 }
 
 /** KIT_SETS lists the pictures each kit kind may draw. A company draws none: it is a bar. A
- * strongpoint's part draws a casemate, turned so its embrasure faces its field of fire, or a
- * machine-gun pit, its gun turned the same way; one with no picture is a dark work set into the
- * ground. An obstacle belt with no picture
- * is a band ticked on its enemy side, and with one is a scatter of that obstacle along its line. */
+ * strongpoint's part draws a casemate, an H677 casemate, or a pillbox, turned so its embrasure or
+ * slit faces its field of fire, a machine-gun pit, a Tobruk, an open gun pit, or a mortar pit, its
+ * weapon or opening turned the same way, or a shelter; one with no picture is a dark work set into
+ * the ground. Every work but the machine-gun pit is cut with its front straight up. An obstacle
+ * belt with no picture is a band ticked on its enemy side, and with one is a scatter of that
+ * obstacle along its line. */
 export const KIT_SETS: Record<KitKind, string[]> = {
   company: [],
   armor: ['sherman', 'sherman-dd'],
   craft: ['lcvp', 'lct', 'lci'],
   warship: ['destroyer', 'battleship'],
-  strongpoint: ['casemate', 'mg-pit'],
+  strongpoint: ['casemate', 'h677', 'pillbox', 'mg-pit', 'tobruk', 'gun-pit', 'mortar-pit', 'shelter'],
   obstacles: ['hedgehog', 'belgian-gate', 'log-ramp', 'mine-stake', 'mine-ramp', 'mine-post'],
 };
 
@@ -99,11 +107,18 @@ export const KIT_MARK_PX: Record<KitKind, [number, number]> = {
 /** KIT_ART_MARK_PX is a picture's own mark size in px, on a desk and on a phone, where it differs
  * from its kind's: a landing craft for a boat section is a third an LCT's length, so its mark
  * sits between a tank's and an LCT's, and the craft of one company read apart. A casemate and a
- * machine-gun pit mark large enough to show their embrasure and gun on a phone. */
+ * machine-gun pit mark large enough to show their embrasure and gun on a phone, and so do the other
+ * works: a pillbox its slit, a Tobruk its ring, a gun or mortar pit its weapon, a shelter its door. */
 export const KIT_ART_MARK_PX: Record<string, [number, number]> = {
   lcvp: [34, 28],
   casemate: [26, 24],
+  h677: [26, 24],
+  pillbox: [22, 20],
   'mg-pit': [20, 18],
+  tobruk: [20, 18],
+  'gun-pit': [24, 22],
+  'mortar-pit': [22, 20],
+  shelter: [22, 20],
 };
 
 /** KIT_MARK_DEPTH_PX is a company mark's depth in px, on a desk and on a phone. A thinner bar
@@ -508,4 +523,20 @@ export function zigzag(pts: Pt[], step: number, amp: number): Pt[] {
   }
   out.push(pts[pts.length - 1]);
   return out;
+}
+
+/** tideEdge returns a rising tide's water's edge at time t: route until from, then moving evenly
+ * point for point through each risen edge at its time, and holding at the last. */
+export function tideEdge(route: Pt[], from: number, rise: { t: number; route: Pt[] }[], t: number): Pt[] {
+  let at = from, edge = route;
+  for (const r of rise) {
+    if (t <= at) return edge;
+    if (t < r.t) {
+      const u = (t - at) / (r.t - at);
+      return edge.map((p, i) => [p[0] + (r.route[i][0] - p[0]) * u, p[1] + (r.route[i][1] - p[1]) * u]);
+    }
+    at = r.t;
+    edge = r.route;
+  }
+  return edge;
 }

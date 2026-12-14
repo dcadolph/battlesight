@@ -18,7 +18,24 @@ export interface Scene {
   sides: Record<string, SceneSide>;
   /** The chapter a war walk plays. */
   decisive?: string;
+  /** The whole battle's dates, such as "July 1 to 3, 1863". */
+  span?: string;
+  /** The day cards of the acts the chapters are grouped in, in the order the chapters reach them. */
+  acts?: SceneAct[];
   chapters: Chapter[];
+}
+
+/** One act of a scene, such as "Day 1", and the line its title card shows when play enters it. */
+export interface SceneAct {
+  name: string;
+  card: string;
+}
+
+/** The day and hour the chip shows from a moment of scene time on, read from a source row. */
+export interface ClockLabel {
+  at: number;
+  text: string;
+  row: string;
 }
 
 /** One side's display data. */
@@ -46,6 +63,10 @@ export interface SceneGround {
 export interface Chapter {
   id: string;
   day: string;
+  /** The act the chapter belongs to, such as "Day 1". The rail groups chapters by it. */
+  act?: string;
+  /** The chip's timed labels in rising time. The latest at scene time replaces day on the chip. */
+  clock?: ClockLabel[];
   title: string;
   kicker: string;
   endMs: number;
@@ -82,7 +103,7 @@ export interface Cited {
 /** The line era's kinds, which Gettysburg proved. */
 export type LineKind = 'foot' | 'horse' | 'guns' | 'staff';
 /** The 1914 kit's kinds: companies as small bars, armor, landing craft, warships, strongpoints
- * as their casemates and machine-gun pits, and obstacle belts as rows of obstacles. */
+ * as their casemates, pillboxes, and pits, and obstacle belts as rows of obstacles. */
 export type KitKind = 'company' | 'armor' | 'craft' | 'warship' | 'strongpoint' | 'obstacles';
 export type PieceKind = LineKind | KitKind;
 export type Ease = 'inout' | 'march' | 'stop' | 'linear';
@@ -104,8 +125,8 @@ export interface Piece {
   /** The piece trails a wake from its first key to its body. */
   wake?: boolean;
   /** The picture a kit piece draws, from its kind's set in kit.ts: sherman or sherman-dd for
-   * armor, lcvp, lct, or lci for craft, destroyer or battleship for a warship, casemate or
-   * mg-pit for a strongpoint's part, and hedgehog, belgian-gate, or log-ramp for an obstacle belt
+   * armor, lcvp, lct, or lci for craft, destroyer or battleship for a warship, casemate, h677,
+   * pillbox, mg-pit, tobruk, gun-pit, mortar-pit, or shelter for a strongpoint's part, and hedgehog, belgian-gate, or log-ramp for an obstacle belt
    * drawn as a scatter of that obstacle. A company and a plain belt have none, and a strongpoint
    * with none is a dark work. For a vehicle or ship the key's depth is
    * its length and len its beam. */
@@ -245,12 +266,17 @@ export interface Smoke extends Cited {
   ms: number;
 }
 
-/** Surf that breaks along route, the water's edge with the land on its right, from from for ms. */
+/** Surf that breaks along route, the water's edge with the land on its right, from from for ms. On
+ * a rising tide, rise holds the edge at later times, point for point with route; the edge moves
+ * evenly from one to the next and holds at the last, and open water covers the sand between it
+ * and the flood line. */
 export interface Surf extends Cited {
   kind: 'surf';
   route: LatLon[];
   from: number;
   ms: number;
+  rise?: { t: number; route: LatLon[] }[];
+  flood?: LatLon[];
 }
 /** Fire into a piece from from for ms, one shot every every ms: tracer from a machine gun, a
  * shell from a gun, or indirect mortar or artillery bursts that fall with no line. Machine-gun

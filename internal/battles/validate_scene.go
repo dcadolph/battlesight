@@ -51,14 +51,14 @@ var (
 	// sceneFireWeapons lists how fire may reach its target.
 	sceneFireWeapons = []string{"mg", "gun", "indirect"}
 	// sceneKitArt lists the pictures each 1914 kit kind that draws one may draw. A company draws
-	// none: it is a bar. A strongpoint's part draws a casemate or a machine-gun pit, or none as a
-	// dark work. An obstacle belt draws a ticked band with no picture, or a scatter of one
+	// none: it is a bar. A strongpoint's part draws a casemate, a pillbox, a machine-gun pit, a
+	// Tobruk pit, an open gun pit, a mortar pit, or a shelter, or none as a dark work. An obstacle belt draws a ticked band with no picture, or a scatter of one
 	// obstacle along its line.
 	sceneKitArt = map[string][]string{
 		"armor":       {"sherman", "sherman-dd"},
 		"craft":       {"lcvp", "lct", "lci"},
 		"warship":     {"destroyer", "battleship"},
-		"strongpoint": {"", "casemate", "mg-pit"},
+		"strongpoint": {"", "casemate", "h677", "pillbox", "mg-pit", "tobruk", "gun-pit", "mortar-pit", "shelter"},
 		"obstacles":   {"", "hedgehog", "belgian-gate", "log-ramp", "mine-stake", "mine-ramp", "mine-post"},
 	}
 	// sceneWorkLines lists the fixture kinds drawn as a side's works, each a line in its side's
@@ -117,7 +117,7 @@ func TextHash(text string) string {
 	return hex.EncodeToString(sum[:])
 }
 
-// ValidateScene checks a scene against rules S1 to S14 and returns every problem found.
+// ValidateScene checks a scene against rules S1 to S15 and returns every problem found.
 func ValidateScene(in SceneCheck) []SceneProblem {
 	var out []SceneProblem
 	add := func(rule, where, format string, args ...any) {
@@ -150,6 +150,7 @@ func ValidateScene(in SceneCheck) []SceneProblem {
 		checkAim(ch, add)
 	}
 	checkSides(sc, add)
+	checkActs(in.Rows, sc, add)
 	if sc.Decisive != "" && !chapterIDs[sc.Decisive] {
 		add("S9", "scene", "decisive chapter %q does not exist", sc.Decisive)
 	}
@@ -298,6 +299,14 @@ func checkPlaces(frame LatLon, catalog *LatLon, ch Chapter, add adder) {
 		}
 		for _, p := range e.Route {
 			at("effect "+e.Kind+" route", p)
+		}
+		for _, r := range e.Rise {
+			for _, p := range r.Route {
+				at("effect "+e.Kind+" rise", p)
+			}
+		}
+		for _, p := range e.Flood {
+			at("effect "+e.Kind+" flood", p)
 		}
 	}
 	for name, v := range ch.Camera.Views {
@@ -921,9 +930,9 @@ func checkSides(sc Scene, add adder) {
 // a warship piece, falls on a point, and fires at least once, at a set interval when it fires
 // more. A sortie flies for a side of the scene, draws an aircraft picture, flies one to five
 // aircraft along a route of two or more points, and lasts some time. Smoke lies along a line of
-// two or more points and lasts some time, and so does surf. Fire names its weapon and falls on a piece that exists,
-// at a set interval for some time; machine-gun and gun fire come from a piece or a point, and
-// indirect fire from neither.
+// two or more points and lasts some time, and so does surf, whose edge may rise with the tide.
+// Fire names its weapon and falls on a piece that exists, at a set interval for some time;
+// machine-gun and gun fire come from a piece or a point, and indirect fire from neither.
 func checkEffects(sc Scene, ch Chapter, add adder) {
 	guns, pieces := map[string]bool{}, map[string]Piece{}
 	for _, g := range ch.Guns {
@@ -977,9 +986,35 @@ func checkEffects(sc Scene, ch Chapter, add adder) {
 			if e.Ms <= 0 {
 				add("S13", where, "%s lasts %d ms", e.Kind, e.Ms)
 			}
+			checkRise(where, e, add)
 		default:
 			add("S13", where, "kind %q is not one of %s", e.Kind, strings.Join(sceneEffectKinds, ", "))
 		}
+	}
+}
+
+// checkRise applies S13 to a rising tide: only surf rises or floods, each risen edge has as many
+// points as the surf's route and comes later than the one before inside the surf's window, and a
+// flood line has two or more points and goes with a rise.
+func checkRise(where string, e Effect, add adder) {
+	if e.Kind != "surf" {
+		if len(e.Rise) > 0 || len(e.Flood) > 0 {
+			add("S13", where, "%s has a rise or a flood, which only surf has", e.Kind)
+		}
+		return
+	}
+	last := e.From
+	for i, r := range e.Rise {
+		if len(r.Route) != len(e.Route) {
+			add("S13", where, "rise %d has %d points, not the route's %d", i, len(r.Route), len(e.Route))
+		}
+		if r.T <= last || r.T > e.From+e.Ms {
+			add("S13", where, "rise %d at %d is not after %d inside the surf's window", i, r.T, last)
+		}
+		last = r.T
+	}
+	if len(e.Flood) > 0 && (len(e.Flood) < 2 || len(e.Rise) == 0) {
+		add("S13", where, "flood of %d points with %d rises; it needs 2 or more points and a rise", len(e.Flood), len(e.Rise))
 	}
 }
 

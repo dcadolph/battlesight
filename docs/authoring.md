@@ -170,6 +170,36 @@ the left, as the piece faces. The side whose pieces carry intents draws over the
 and each side draws in the order its pieces are listed. Fray patterns seed on a piece's order in
 the chapter, so reordering pieces changes how they fray.
 
+### Days, acts, and the clock
+
+A battle of more than one day tells the viewer which day and hour it is in four places, all
+read from the scene file.
+
+| Field                 | Where it goes                                                                                                                                  |
+|-----------------------|------------------------------------------------------------------------------------------------------------------------------------------------|
+| Chapter `act`         | The act the chapter belongs to: `Before`, `Day 1`, `Day 2`, `Day 3`, or `After`. The rail groups chapters by act and writes the act's name over the whole group, so it shows on a phone when no chapter title fits. A chapter with no act groups by its `day`. |
+| Chapter `clock`       | Timed chip labels, each `{ "at": ms, "text": "July 1 · about 10 a.m.", "row": "u-wadsworth-tablet" }`. The chip beside the title reads the latest label at scene time, and shows `day` before the first one. The hour is as exact as the row and no more. |
+| Scene `span`          | The whole battle's dates, such as `July 1 to 3, 1863`. It shows on the opening card, after the battle's name, and beside the battle's name in the top bar. |
+| Scene `acts`          | The day card of each act, `{ "name": "Day 3", "card": "Day three. Friday, July 3, 1863." }`, listed in the order the chapters reach them. The title card of the first chapter of an act shows the card above the title, in place of the kicker. An act with no entry has no card. |
+
+A kicker writes the month before the day: `Gettysburg · July 1, 1863 · Morning`.
+
+```json
+{
+  "span": "July 1 to 3, 1863",
+  "acts": [{ "name": "Day 1", "card": "Day one. Wednesday, July 1, 1863." }],
+  "chapters": [{
+    "id": "july1-morning", "day": "July 1", "act": "Day 1",
+    "clock": [
+      { "at": 0, "text": "July 1 · 8 to 9 a.m.", "row": "u-gamble-tablet" },
+      { "at": 20400, "text": "July 1 · about 10 a.m.", "row": "u-wadsworth-tablet" }
+    ]
+  }]
+}
+```
+
+A shift moves a chapter's clock labels with its other times.
+
 ### Every placement cites a source
 
 A key, fixture, gun, mark, or intent carries a `row` (a row id from `rows.json`) or a
@@ -227,6 +257,7 @@ the build.
 | S11  | A label is over four words, or two pieces or chapters share an id                                                                                                                                                                                                       |
 | S12  | An ease, state, piece kind, or sizing is not in the vocabulary, a key has a via and a pivot, a pivot key misses its turn by over 1 m, a march leg is under 800 ms, a stop leg under 520 ms, a non-waver has ramp, sway, or stragglers, or a non-broken state has shards, or a fire trench, antitank wall, or wire is not a line or names no side of the scene |
 | S14  | Two landing craft come within 20 m of each other or their tracks cross while both show, or a tank that fires faces over 20 degrees off its target                                                                                                                       |
+| S15  | A clock label has no words, no row, a row that does not resolve, or a grade 3 row, or its time does not follow the label before it or is outside 0 to `endMs`; a scene that names acts leaves a chapter without one, or an act's chapters do not sit together; a scene of more than one act has no `span`; or a day card has no words or names an act the chapters do not reach in that order |
 | R1   | A row has no source title, no place in the source, or (unless grade 3) no address                                                                                                                                                                                       |
 | R2   | A row quotes nothing, or says it was placed from memory                                                                                                                                                                                                                 |
 | R3   | A row's grade is not 1, 2, R, C, T, or 3                                                                                                                                                                                                                                |

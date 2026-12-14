@@ -12,6 +12,7 @@ import { clamp, frameOf, hash, io, lerp, pieceAt, seg, sentenceAt, spring, toLat
 import type { Frame, PieceAt } from './engine';
 import { isKit, kitSize } from './kit';
 import { inPoly, leadLine, segHitsBox, segHitsPoly, segsCross } from './leads';
+import type { TitleLines } from './acts';
 import type { Project } from './project';
 import type { Chapter, Fixture, LatLon, Mark, Piece, Scene } from './types';
 
@@ -38,6 +39,8 @@ export interface DrawInput {
   chrome?: [number, number, number, number][];
   /** bearing is the camera's compass heading in degrees, which places the east and west words. */
   bearing?: number;
+  /** card holds the lines the title card draws around the title. Absent, it draws the kicker. */
+  card?: TitleLines;
 }
 
 type Pt = [number, number];
@@ -54,6 +57,8 @@ interface LabelOpts {
   alts?: number[];
   /** avoid keeps the label off the bodies, as place names are. */
   avoid?: boolean;
+  /** owner names the piece a unit's name belongs to: the name keeps off every other unit's body. */
+  owner?: string;
   /** spots, when given, are the only places tried, each as a shift from x and y and an
    * alignment: -1 sets the label's right edge on the spot, 1 its left edge, 0 its center. */
   spots?: [number, number, number][];
@@ -101,6 +106,14 @@ export class LabelLayer {
   ground = false;
   /** layout is off only in the label sweep's control, which places every label as it lands. */
   layout = true;
+  /** owned is off only in the label sweep's body control, which lets a unit's name land on
+   * another unit's body. */
+  owned = true;
+  /** visible holds last frame's upright labels shown at over a sixth of full strength, with the
+   * piece each names, for the label sweep's body and title card rules. */
+  visible: { text: string; box: Box; owner?: string }[] = [];
+  /** bodies holds last frame's unit bodies with the piece each belongs to, for the label sweep. */
+  bodies: { owner: string; poly: Pt[] }[] = [];
   /** drawn holds last frame's upright labels shown at over half strength, for the label sweep. */
   drawn: { text: string; box: Box }[] = [];
   /** shown holds the boxes of every label last frame showed at all, which the edge words keep off. */
@@ -157,7 +170,9 @@ export class LabelLayer {
           return [0, ...out.filter((sx) => Math.abs(sx) <= (b[2] - b[0]) / 2 && b[0] + sx >= 4 && b[2] + sx <= d.W - 4)];
         };
         ok = false;
-        const free = (b: Box) => !edgeCut && !hit(b) && !lines.some(([a, c]) => segHitsBox(a, c, b)) && !((q.rank === 1 || q.o.avoid) && (bodies.some((p) => rectHitsPoly(b, p)) || bands.some((p) => rectHitsPoly(b, p))));
+        const owner = this.owned ? q.o.owner : undefined;
+        const onOther = (b: Box) => owner !== undefined && bodies.some((p) => { const o = d.ownerOf.get(p); return o !== undefined && o !== owner && rectHitsPoly(b, p); });
+        const free = (b: Box) => !edgeCut && !hit(b) && !lines.some(([a, c]) => segHitsBox(a, c, b)) && !onOther(b) && !((q.rank === 1 || q.o.avoid) && (bodies.some((p) => rectHitsPoly(b, p)) || bands.some((p) => rectHitsPoly(b, p))));
         if (q.o.spots) {
           const w = raw[2] - raw[0], cx = (raw[0] + raw[2]) / 2, cy = (raw[1] + raw[3]) / 2;
           spot: for (const [sx, sy, al] of q.o.spots) {
@@ -228,6 +243,8 @@ export class LabelLayer {
     this.drawn = [];
     this.leads = [];
     this.shown = [];
+    this.visible = [];
+    this.bodies = bodies.flatMap((poly) => { const owner = d.ownerOf.get(poly); return owner === undefined ? [] : [{ owner, poly }]; });
     for (const q of items.sort((a, b) => a.i - b.i)) {
       const la = (q.o.alpha ?? 1) * (q.s?.v ?? 0);
       if (q.s && la > 0.01) this.shown.push(d.labelBox(q.text, q.x + q.s.dx, q.y + q.s.dy, q.o));
@@ -239,6 +256,7 @@ export class LabelLayer {
       }
       if (!q.ground && q.s && q.s.v > 0.01) d.drawLabel(q.text, q.x + q.s.dx, q.y + q.s.dy, { ...q.o, alpha: (q.o.alpha ?? 1) * q.s.v });
       if (q.s && q.o.rot === undefined && (q.o.alpha ?? 1) * q.s.v > 0.5) this.drawn.push({ text: q.text, box: d.labelBox(q.text, q.x + q.s.dx, q.y + q.s.dy, q.o) });
+      if (q.s && q.o.rot === undefined && (q.o.alpha ?? 1) * q.s.v > 0.16) this.visible.push({ text: q.text, box: d.labelBox(q.text, q.x + q.s.dx, q.y + q.s.dy, q.o), owner: q.o.owner });
     }
   }
 }
@@ -291,6 +309,10 @@ export class Drawer {
   /** Pixels per meter near the middle of the screen. */
   ppm = 0.2;
   readonly outlines: Pt[][] = [];
+  /** owner names the unit whose body is being drawn, and ownerOf the unit each body outline
+   * belongs to, so a unit's name keeps off every body but its own. */
+  owner: string | undefined;
+  readonly ownerOf = new WeakMap<Pt[], string>();
   /** lines holds the outlines of long thin marks, such as obstacle bands, that labels keep off
    * but leader lines may cross. */
   readonly lines: Pt[][] = [];
@@ -337,7 +359,11 @@ export class Drawer {
   /** fillBody fills an outline with its side's stroke, or the stroke given, and a soft shadow. */
   fillBody(pts: Outline, fill: string, alpha: number, dashed: boolean, side: string, stroke?: string): void {
     const g = this.g, ring = [...pts.front, ...pts.rear.slice().reverse()];
-    if (alpha > 0.3) this.outlines.push(ring.map((p) => this.P(p[0], p[1])));
+    if (alpha > 0.3) {
+      const o = ring.map((p) => this.P(p[0], p[1]));
+      this.outlines.push(o);
+      if (this.owner !== undefined) this.ownerOf.set(o, this.owner);
+    }
     g.save();
     g.globalAlpha = alpha;
     this.poly(ring);
@@ -582,11 +608,16 @@ export interface FrameState {
   labels: LabelLayer;
   /** The caption's box last frame, which labels keep clear of. */
   captionBox: Box | null;
+  /** The title card's box and strength last frame, or null with no card, for the label sweep. */
+  card: { box: Box; alpha: number } | null;
+  /** keepCard is off only in the label sweep's card control, which lets labels lie under the
+   * title card. */
+  keepCard: boolean;
 }
 
 /** newFrameState returns the state a stage keeps between frames. */
 export function newFrameState(): FrameState {
-  return { labels: new LabelLayer(), captionBox: null };
+  return { labels: new LabelLayer(), captionBox: null, card: null, keepCard: true };
 }
 
 /** drawFrame draws one frame of a chapter at scene time t and returns the person hotspots. */
@@ -708,6 +739,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   const line = ch.pieces.filter((q) => !isKit(q.kind));
   for (const p of [...line.filter((q) => !attacks.has(q.side)), ...line.filter((q) => attacks.has(q.side))]) {
     const st = states.get(p.id)!, al = st.alpha, k = idx.get(p.id)!;
+    d.owner = p.id;
     if (al <= 0.01) continue;
     const fight = p.states?.find((s) => s.kind === 'fight' && t >= s.from && t < s.to);
     if (p.side === 'u') {
@@ -762,6 +794,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
     }
   }
 
+  d.owner = undefined;
   drawKitMovers(kit);
 
   // Salvos: a fan of canister from the battery, then the bite and the smoke.
@@ -850,56 +883,125 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
     const st = states.get(p.id)!, al = st.alpha * windowAlpha(p.named ?? [], t, 500, ch.endMs);
     if (al <= 0.02 || (p.side === 'c' && st.broken)) continue;
     const a = (st.face * Math.PI) / 180, back = st.depth / 2 + 46, [x, y] = d.P(st.x - Math.cos(a) * back, st.y - Math.sin(a) * back);
-    L.add(d, p.name, x, y, { alpha: al }, 2);
+    L.add(d, p.name, x, y, { alpha: al, owner: p.id }, 2);
   }
 
+  // The title over the wide shot, until the first camera move ends its fade. While it shows,
+  // the labels under it give way, so no place or unit name prints through it.
+  const first = ch.camera.beats.find((b) => 'from' in b) as { from: number } | undefined;
+  const ta = first ? 1 - seg(t, first.from, first.from + 600) : 0;
+  const card = ta > 0 ? layoutTitleCard(d, ch, input.card ?? { top: null, day: null, kicker: ch.kicker || null }, input.chrome ?? []) : null;
+  fs.card = card ? { box: card.box, alpha: ta } : null;
   const chrome: Box[] = [...(input.chrome ?? [])];
   if (fs.captionBox) chrome.push(fs.captionBox);
+  if (card && fs.keepCard && ta > 0.05) chrome.push(card.box);
   L.flush(d, chrome, d.outlines.splice(0), d.lines.splice(0));
 
   // Edge light: dim the ground a little away from the middle.
   const vg = g.createRadialGradient(W * 0.5, H * 0.45, Math.min(W, H) * 0.32, W * 0.5, H * 0.45, Math.max(W, H) * 0.85);
   vg.addColorStop(0, 'rgba(10,14,26,0)'); vg.addColorStop(1, 'rgba(10,14,26,0.5)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
 
-  // The title over the wide shot, until the first camera move ends its fade.
-  const first = ch.camera.beats.find((b) => 'from' in b) as { from: number } | undefined;
-  const ta = first ? 1 - seg(t, first.from, first.from + 600) : 0;
-  if (ta > 0) {
-    g.save(); g.globalAlpha = ta; g.textAlign = 'center';
-    g.fillStyle = 'rgba(10,14,26,0.35)'; g.fillRect(0, 0, W, H);
-    // Both lines shrink to fit the screen less a margin, and the pair sits below any chrome over
-    // its span, such as the ground credit, so the title never prints on other text.
-    const room = W - 2 * TITLE_MARGIN;
-    let titlePx = d.phone ? 30 : 50;
-    g.font = `${titlePx}px ${SERIF}`;
-    const tw = g.measureText(ch.title).width;
-    if (tw > room) titlePx = Math.max(18, Math.floor((titlePx * room) / tw));
-    let kickPx = d.phone ? 11 : 13, spacing = 0.28;
-    const kicker = ch.kicker.toUpperCase();
-    const kickW = () => {
-      g.font = `600 ${kickPx}px ${SANS}`; g.letterSpacing = `${spacing}em`;
-      return g.measureText(kicker).width;
-    };
-    if (kickW() > room) spacing = 0.12;
-    const kw = kickW();
-    if (kw > room) kickPx = Math.max(8, Math.floor((kickPx * room) / kw));
-    g.letterSpacing = '0px';
-    g.font = `${titlePx}px ${SERIF}`;
-    const half = Math.min(room, Math.max(g.measureText(ch.title).width, kickW())) / 2;
-    const clear = (input.chrome ?? [])
-      .filter((b) => b[1] > -1000 && b[3] > 0 && b[3] < H * 0.5 && b[2] > W / 2 - half && b[0] < W / 2 + half)
-      .reduce((m, b) => Math.max(m, b[3]), 0);
-    const ty = Math.max(H * 0.24, clear + titlePx + TITLE_GAP);
-    g.letterSpacing = '0px';
-    g.fillStyle = '#f4f1e8'; g.font = `${titlePx}px ${SERIF}`;
-    g.shadowColor = 'rgba(0,0,0,0.85)'; g.shadowBlur = 16; g.fillText(ch.title, W / 2, ty);
-    g.font = `600 ${kickPx}px ${SANS}`; g.letterSpacing = `${spacing}em`;
-    g.fillText(kicker, W / 2, ty + Math.round((30 * titlePx) / (d.phone ? 30 : 50))); g.restore();
-  }
+  if (card) drawTitleCard(d, card, ta);
   if (input.bearing !== undefined) drawEdgeWords(d, ch, t, input.bearing, [...chrome, ...L.shown]);
   const cap = drawCaption(d, ch, t, marks);
   fs.captionBox = cap.box;
   return [...hot, ...cap.hot];
+}
+
+/** capsFit returns the font size and letter spacing that fit a line of small capitals in room
+ * px: the wide spacing first, then the narrow, then a smaller size. */
+function capsFit(g: CanvasRenderingContext2D, text: string, px: number, room: number): [number, number] {
+  const width = (size: number, spacing: number) => {
+    g.font = `600 ${size}px ${SANS}`; g.letterSpacing = `${spacing}em`;
+    return g.measureText(text).width;
+  };
+  const spacing = width(px, 0.28) > room ? 0.12 : 0.28;
+  const w = width(px, spacing);
+  g.letterSpacing = '0px';
+  return [w > room ? Math.max(8, Math.floor((px * room) / w)) : px, spacing];
+}
+
+/** CARD_PAD is the room in px kept clear around the title card's lines, which labels give way to. */
+const CARD_PAD = 10;
+
+/** TitleCard holds the title card's lines laid out: each line's text, font, letter spacing, and
+ * baseline, and the box the stack covers. */
+interface TitleCard {
+  /** rows holds each line to draw, the top line dimmer than the rest. */
+  rows: { text: string; font: string; spacing: number; y: number; dim: boolean }[];
+  /** box is the screen box the lines cover, with a margin. */
+  box: Box;
+}
+
+/** layoutTitleCard lays out the title over the wide shot with its lines: the battle's name and
+ * dates above on the opening card, the day card above when the chapter opens an act, and the
+ * kicker under it otherwise. Every line shrinks to fit the screen less a margin, and the stack sits
+ * below any chrome over its span, such as the ground credit, so it never prints on other text. */
+function layoutTitleCard(d: Drawer, ch: Chapter, lines: TitleLines, chromeBoxes: Box[]): TitleCard {
+  const g = d.g, W = d.W, H = d.H;
+  g.save();
+  const room = W - 2 * TITLE_MARGIN;
+  const fit = (font: (px: number) => string, text: string, px: number, min: number) => {
+    g.font = font(px);
+    const w = g.measureText(text).width;
+    return w > room ? Math.max(min, Math.floor((px * room) / w)) : px;
+  };
+  const serif = (px: number) => `${px}px ${SERIF}`, italic = (px: number) => `italic ${px}px ${SERIF}`;
+  const titlePx = fit(serif, ch.title, d.phone ? 30 : 50, 18);
+  const dayPx = lines.day ? fit(italic, lines.day, Math.round(titlePx * 0.46), 11) : 0;
+  const caps = (text: string | null) => (text ? text.toUpperCase() : null);
+  const top = caps(lines.top), kicker = caps(lines.kicker);
+  const capsPx = d.phone ? 11 : 13;
+  const [topPx, topSp] = top ? capsFit(g, top, capsPx, room) : [0, 0];
+  const [kickPx, kickSp] = kicker ? capsFit(g, kicker, capsPx, room) : [0, 0];
+  const widths: number[] = [];
+  const measure = (font: string, spacing: number, text: string | null) => {
+    if (!text) return;
+    g.font = font; g.letterSpacing = `${spacing}em`;
+    widths.push(g.measureText(text).width);
+    g.letterSpacing = '0px';
+  };
+  measure(serif(titlePx), 0, ch.title);
+  measure(italic(dayPx), 0, lines.day);
+  measure(`600 ${topPx}px ${SANS}`, topSp, top);
+  measure(`600 ${kickPx}px ${SANS}`, kickSp, kicker);
+  g.restore();
+  const half = Math.min(room, Math.max(...widths)) / 2;
+  // up is how far the stack reaches above the title's baseline.
+  let up = titlePx;
+  const dayY = lines.day ? -up - Math.round(titlePx * 0.2) : 0;
+  if (lines.day) up = -dayY + dayPx;
+  const topY = top ? -up - Math.round(capsPx * 0.9) : 0;
+  if (top) up = -topY + topPx;
+  const clear = chromeBoxes
+    .filter((b) => b[1] > -1000 && b[3] > 0 && b[3] < H * 0.5 && b[2] > W / 2 - half && b[0] < W / 2 + half)
+    .reduce((m, b) => Math.max(m, b[3]), 0);
+  const ty = Math.max(H * 0.24 + up - titlePx, clear + up + TITLE_GAP);
+  const rows: TitleCard['rows'] = [{ text: ch.title, font: serif(titlePx), spacing: 0, y: ty, dim: false }];
+  if (lines.day) rows.push({ text: lines.day, font: italic(dayPx), spacing: 0, y: ty + dayY, dim: false });
+  if (top) rows.push({ text: top, font: `600 ${topPx}px ${SANS}`, spacing: topSp, y: ty + topY, dim: true });
+  let down = Math.round(titlePx * 0.25);
+  if (kicker) {
+    const ky = Math.round((30 * titlePx) / (d.phone ? 30 : 50));
+    rows.push({ text: kicker, font: `600 ${kickPx}px ${SANS}`, spacing: kickSp, y: ty + ky, dim: false });
+    down = ky + Math.round(kickPx * 0.3);
+  }
+  return { rows, box: [W / 2 - half - CARD_PAD, ty - up - CARD_PAD, W / 2 + half + CARD_PAD, ty + down + CARD_PAD] };
+}
+
+/** drawTitleCard draws a laid out title card over a dim wash at the given strength. */
+function drawTitleCard(d: Drawer, card: TitleCard, alpha: number): void {
+  const g = d.g;
+  g.save(); g.globalAlpha = alpha; g.textAlign = 'center';
+  g.fillStyle = 'rgba(10,14,26,0.35)'; g.fillRect(0, 0, d.W, d.H);
+  g.fillStyle = '#f4f1e8';
+  g.shadowColor = 'rgba(0,0,0,0.85)'; g.shadowBlur = 16;
+  for (const r of card.rows) {
+    g.globalAlpha = alpha * (r.dim ? 0.75 : 1);
+    g.font = r.font; g.letterSpacing = `${r.spacing}em`;
+    g.fillText(r.text, d.W / 2, r.y);
+  }
+  g.restore();
 }
 
 /** drawEdgeWords writes a faint WEST and EAST at the screen edges they lie toward while a

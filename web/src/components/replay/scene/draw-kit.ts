@@ -10,9 +10,9 @@ import { bodyPoints, bodyRing, faceVector, markRing } from './body';
 import type { Drawer, LabelLayer } from './draw';
 import { hash, io, pieceAt, seg, toXY, windowAlpha } from './engine';
 import type { Frame, PieceAt } from './engine';
-import { artTurn, blockDepthPx, blockHalf, craftYaw, DECK_LIFT, grazeAt, hullTurn, isKit, KIT_ART, KIT_MARK_DEPTH_PX, KIT_PLAN, KIT_TWO_TONE, kitSize, LOSS_PARTS, lostParts, noise, shotsAt, smokeAt, SORTIE_PX, sortieAt, spanRing, wakeFoam, zigzag } from './kit';
+import { artTurn, blockDepthPx, blockHalf, craftYaw, DECK_LIFT, grazeAt, hullTurn, isKit, KIT_ART, KIT_MARK_DEPTH_PX, KIT_PLAN, KIT_TWO_TONE, kitSize, LOSS_PARTS, lostParts, noise, shotsAt, smokeAt, SORTIE_PX, sortieAt, spanRing, tideEdge, wakeFoam, zigzag } from './kit';
 import { leadSpots } from './leads';
-import type { Chapter, Fire, KitKind, Piece, Scene, Surf } from './types';
+import type { Chapter, Fire, KitKind, LatLon, Piece, Scene, Surf } from './types';
 
 type Pt = [number, number];
 type Box = [number, number, number, number];
@@ -83,7 +83,7 @@ const INK_LIGHT_MIN = 0.43;
 const WORK_EDGE_MIN = 0.3;
 // BAR_HALO_PX is the halo around a bar or a work's area. A thin bar has little casing to hold
 // against sand, so its halo is heavier than a picture's.
-const BAR_HALO_PX = 3;
+const BAR_HALO_PX = 5.5;
 // BAR_CASE_PX is a bar's casing width. On sand the dark ring carries a bar and on water the light
 // one, and a bar's casing is one of the two, so it is as heavy as the halo.
 const BAR_CASE_PX = 2.8;
@@ -126,6 +126,14 @@ const LINE_CASE_PX = 1.2;
 // tone, a little lighter than the light casing, so the picture holds 3:1 on dim grass.
 const WORK_RING_PX = 2.4;
 const RING_LIGHT = 'rgb(252,247,234)';
+// RING_KEY_PX is the dark keyline outside a tank's or a broken craft's light outline, so the
+// picture also holds where the ground around it is pale, under smoke or fire. ARMOR_RING_PX is the light
+// outline a tank's picture, or a broken craft's under its own smoke, stands in, which holds it on
+// dark water, pale sand, and smoke alike.
+const RING_KEY_PX = 3.6;
+const ARMOR_RING_PX = 5;
+// BROKEN_ALPHA is the strength a broken piece's picture fades to.
+const BROKEN_ALPHA = 0.75;
 const WORK_EDGE_PX = 1.6;
 const WORK_ROUND = 0.3;
 // BELT_NAME_PX is the least length of a belt's line in frame that earns it a name.
@@ -167,6 +175,9 @@ const SURF_IN_MS = 500;
 const FOAM = '238,244,246';
 const DUST = '232,216,178';
 const SEA = '12,30,42';
+// TIDE_FILL is the open water a rising tide lays over the flat, matched to the map's sea as it
+// shows on screen under the stage's warm wash.
+const TIDE_FILL = 'rgb(10,25,36)';
 // Fire: MG_ROUNDS tracer rounds a burst, MG_GAP_MS apart, each flying MG_FLIGHT_MS, and the sand
 // each throws up lasting KICK_MS. A shell flies SHELL_FLIGHT_MS. A splash rises and falls over
 // SPLASH_MS. A shot at a craft is a near miss NEAR_MISS_PX to twice that from it. TRACER_PX is a
@@ -415,8 +426,11 @@ function artOf(p: Piece): string {
  * rot, over a thin dark drop shadow cast lift times as far as a
  * grounded piece's, and returns its screen box. A two-tone picture's hull takes the ink and its
  * deck a lighter tone of it. With ring over 0 it stands in a light outline ring px wide, which
- * holds a work's picture on dark grass and sand. It draws nothing until the picture has loaded. */
-export function drawPicture(g: CanvasRenderingContext2D, name: string, fill: string, x: number, y: number, longPx: number, rot: number, alpha: number, lift = 1, ring = 0): Box | null {
+ * holds a work's picture on dark grass and sand; with key over 0 a dark keyline key px wide goes
+ * outside that, which holds a tank's or a broken craft's picture on pale sand and smoke too. The
+ * outline and keyline draw at full strength down to the faded alpha of a broken piece, so a
+ * broken picture fades and its outline does not. It draws nothing until the picture has loaded. */
+export function drawPicture(g: CanvasRenderingContext2D, name: string, fill: string, x: number, y: number, longPx: number, rot: number, alpha: number, lift = 1, ring = 0, key = 0): Box | null {
   const im = image(name);
   if (!im || alpha <= 0.01) return null;
   const ar = im.naturalWidth / im.naturalHeight, w = ar >= 1 ? longPx : longPx * ar, h = ar >= 1 ? longPx / ar : longPx;
@@ -432,15 +446,24 @@ export function drawPicture(g: CanvasRenderingContext2D, name: string, fill: str
     // The outline is the picture's own mask in the light casing tone, set out ring px all round.
     // The first pass casts the shadow, the second lays the whole outline clean over it, and the
     // picture goes on top with none.
+    // With a keyline, it goes outside first and casts the shadow itself.
     const light = tint(name, im, RING_LIGHT);
-    for (const pass of [0, 1]) {
+    if (key > 0) {
+      g.globalAlpha = Math.min(1, alpha / BROKEN_ALPHA);
+      const dark = tint(name, im, CASE_DARK), out = ring + key;
+      for (let i = 0; i < 16; i++) g.drawImage(dark, -w / 2 + out * Math.cos((i * Math.PI) / 8), -h / 2 + out * Math.sin((i * Math.PI) / 8), w, h);
+      g.shadowColor = 'transparent';
+    }
+    for (const pass of key > 0 ? [1] : [0, 1]) {
       if (pass) g.shadowColor = 'transparent';
       for (let i = 0; i < 8; i++) g.drawImage(light, -w / 2 + ring * Math.cos((i * Math.PI) / 4), -h / 2 + ring * Math.sin((i * Math.PI) / 4), w, h);
     }
+    g.globalAlpha = alpha;
   }
   g.drawImage(KIT_TWO_TONE.has(name) ? tintTwo(name, im, ink(fill)) : tint(name, im, ink(fill)), -w / 2, -h / 2, w, h);
   g.restore();
-  const cs = Math.abs(Math.cos(rot)), sn = Math.abs(Math.sin(rot)), hw = (w * cs + h * sn) / 2 + SHADOW_PAD_PX * lift + ring, hh = (w * sn + h * cs) / 2 + SHADOW_PAD_PX * lift + ring;
+  const pad = ring + key;
+  const cs = Math.abs(Math.cos(rot)), sn = Math.abs(Math.sin(rot)), hw = (w * cs + h * sn) / 2 + SHADOW_PAD_PX * lift + pad, hh = (w * sn + h * cs) / 2 + SHADOW_PAD_PX * lift + pad;
   return [x - hw, y - hh, x + hw, y + hh];
 }
 
@@ -630,22 +653,49 @@ function kitPieces(k: KitFrame, kinds: KitKind[]): Piece[] {
   return k.ch.pieces.filter((p) => isKit(p.kind) && kinds.includes(p.kind as KitKind) && (k.states.get(p.id)?.alpha ?? 0) > 0.01);
 }
 
-/** SurfLine is a surf effect's line in frame meters and its strength this frame. */
+/** SurfLine is a surf effect's line in frame meters and its strength this frame, and on a rising
+ * tide the flood line its open water runs out to. */
 interface SurfLine {
   line: Pt[];
   a: number;
+  flood?: Pt[];
 }
 
 /** surfLines returns the surf effects breaking at the frame's time, as lines in frame meters,
- * each coming in and going out over 1.5 s. */
+ * each coming in and going out over 1.5 s, a rising tide's at the edge it has reached. */
 function surfLines(k: KitFrame): SurfLine[] {
   const out: SurfLine[] = [];
   for (const e of k.ch.effects ?? []) {
-    if (e.kind !== 'surf' || k.t < e.from || k.t > e.from + e.ms) continue;
-    const s = e as Surf;
-    out.push({ line: s.route.map((q) => toXY(k.f, q) as Pt), a: Math.min(1, (k.t - s.from) / 1500, (s.from + s.ms - k.t) / 1500) });
+    if (e.kind !== 'surf') continue;
+    const s = e as Surf, from = s.from;
+    if (k.t < from || k.t > from + s.ms) continue;
+    const xy = (r: LatLon[]) => r.map((q) => toXY(k.f, q) as Pt);
+    const rise = (s.rise ?? []).map((r) => ({ t: r.t, route: xy(r.route) }));
+    out.push({
+      line: tideEdge(xy(s.route), from, rise, k.t),
+      a: Math.min(1, (k.t - from) / 1500, (from + s.ms - k.t) / 1500),
+      flood: s.flood ? xy(s.flood) : undefined,
+    });
   }
   return out;
+}
+
+/** drawFlood lays open water between a rising tide's edge and its flood line, the sand the tide
+ * has covered, in the tone the map's own sea shows on screen. */
+function drawFlood(k: KitFrame, s: SurfLine): void {
+  if (!s.flood || s.flood.length < 2) return;
+  const { d } = k, g = d.g;
+  g.save();
+  g.beginPath();
+  [...s.line, ...[...s.flood].reverse()].forEach((p, i) => {
+    const [x, y] = d.P(p[0], p[1]);
+    if (i) g.lineTo(x, y);
+    else g.moveTo(x, y);
+  });
+  g.closePath();
+  g.fillStyle = TIDE_FILL;
+  g.fill();
+  g.restore();
 }
 
 /** nearSurf returns how far a piece's middle lies from the nearest breaking surf, in meters. */
@@ -736,6 +786,7 @@ export function drawKitWorks(k: KitFrame): void {
   const { d, scene } = k, g = d.g;
   // Surf breaks along the water's edge under everything else.
   const surf = kitSwitch.off ? [] : surfLines(k);
+  for (const s of surf) drawFlood(k, s);
   for (const s of surf) drawSurf(k, s);
   // Each name goes on the belt of that name with the most of its line in frame, so a belt whose
   // middle is off screen still carries its name once. Parallel belts would all name themselves
@@ -769,7 +820,7 @@ export function drawKitWorks(k: KitFrame): void {
     if (p.art) {
       // A casemate or a machine-gun pit: its picture, its embrasure or gun turned to its field of fire.
       const sz = kitSize('strongpoint', st.len, st.depth, d.ppm, d.phone, p.art), [fx, fy] = faceVector(d, st, at);
-      const b = drawPicture(g, p.art, fill, at[0], at[1], sz.px, artTurn(p.art, fx, fy), st.alpha * (st.broken ? 0.75 : 1), 1, WORK_RING_PX);
+      const b = drawPicture(g, p.art, fill, at[0], at[1], sz.px, artTurn(p.art, fx, fy), st.alpha * (st.broken ? BROKEN_ALPHA : 1), 1, WORK_RING_PX);
       if (!b) continue;
       record(k, { id: p.id, kind: 'strongpoint', art: p.art, side: p.side, mark: sz.mark, box: b, px: sz.px }, st.alpha);
       nameKit(k, p, st, at, Math.max(b[2] - b[0], b[3] - b[1]) / 2);
@@ -816,7 +867,7 @@ export function drawKitMovers(k: KitFrame): void {
     if (!st || st.alpha <= 0.01) return;
     const kind = p.kind as KitKind, fill = fillOf(scene, p, st), at = d.P(st.x, st.y);
     const sz = kitSize(kitSwitch.same && kind === 'armor' ? 'craft' : kind, st.len, st.depth, d.ppm, d.phone, artOf(p));
-    const alpha = st.alpha * (st.broken ? 0.75 : 1);
+    const alpha = st.alpha * (st.broken ? BROKEN_ALPHA : 1);
     if (kind === 'company') {
       let ring: Pt[];
       const sector = (p.margin ?? 0) > 0, dep = blockDepthPx(st.depth, d.ppm, d.phone);
@@ -867,7 +918,7 @@ export function drawKitMovers(k: KitFrame): void {
     } else if (p.wake) {
       drawWake(k, p, at, [fx, fy], sz.px, travel(k, p, st, at).moving, alpha);
     }
-    const b = drawPicture(g, drawn, fill, at[0], at[1], sz.px, rot, alpha);
+    const b = drawPicture(g, drawn, fill, at[0], at[1], sz.px, rot, alpha, 1, kind === 'armor' || st.broken ? ARMOR_RING_PX : 0, kind === 'armor' || st.broken ? RING_KEY_PX : 0);
     if (!b) return;
     record(k, { id: p.id, kind, art: name, side: p.side, mark: sz.mark, box: b, px: sz.px }, alpha);
     nameKit(k, p, st, at, Math.max(b[2] - b[0], b[3] - b[1]) / 2);

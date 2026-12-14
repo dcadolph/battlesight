@@ -957,6 +957,20 @@ func kitEffect(t *testing.T, in *SceneCheck, kind string) *Effect {
 	return nil
 }
 
+// riseSurf gives the kit drill's surf a rise halfway through its window, or past its end when late
+// is 1, to its route moved 50 m inland, and floods back to the route, and returns it.
+func riseSurf(t *testing.T, in *SceneCheck, late int) *Effect {
+	t.Helper()
+	e := kitEffect(t, in, "surf")
+	up := make([]LatLon, len(e.Route))
+	for i, p := range e.Route {
+		up[i] = LatLon{p[0] - 0.00045, p[1]}
+	}
+	e.Rise = []SurfRise{{T: e.From + e.Ms/2 + late*e.Ms, Route: up}}
+	e.Flood = append([]LatLon(nil), e.Route...)
+	return e
+}
+
 // kitFixture returns the kit drill's fixture with the given id.
 func kitFixture(t *testing.T, in *SceneCheck, id string) *Fixture {
 	t.Helper()
@@ -1172,6 +1186,22 @@ func TestValidateKit(t *testing.T) { //nolint:funlen // Test function.
 		WantRules: []string{"S12"}, Change: func(t *testing.T, in *SceneCheck) { kitFixture(t, in, "de-wall").Side = "" },
 	}, { // Test 61: A machine-gun pit drawn as a casemate passes.
 		Change: func(t *testing.T, in *SceneCheck) { kitPiece(t, in, "de-pit").Art = "casemate" },
+	}, { // Test 62: A tide that rises inside its window over a flood line passes.
+		Change: func(t *testing.T, in *SceneCheck) { riseSurf(t, in, 0) },
+	}, { // Test 63: S13 a risen edge with fewer points than the route.
+		WantRules: []string{"S13"}, Change: func(t *testing.T, in *SceneCheck) {
+			e := riseSurf(t, in, 0)
+			e.Rise[0].Route = e.Rise[0].Route[:1]
+		},
+	}, { // Test 64: S13 a risen edge after the surf has stopped breaking.
+		WantRules: []string{"S13"}, Change: func(t *testing.T, in *SceneCheck) { riseSurf(t, in, 1) },
+	}, { // Test 65: S13 a flood line with no rise.
+		WantRules: []string{"S13"}, Change: func(t *testing.T, in *SceneCheck) { riseSurf(t, in, 0).Rise = nil },
+	}, { // Test 66: S13 smoke that rises like a tide.
+		WantRules: []string{"S13"}, Change: func(t *testing.T, in *SceneCheck) {
+			e := kitEffect(t, in, "smoke")
+			e.Rise = []SurfRise{{T: e.From + 1, Route: e.Route}}
+		},
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {

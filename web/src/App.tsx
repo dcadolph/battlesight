@@ -1509,9 +1509,9 @@ export default function App() {
       {replayBattle && opensScene && (
         <Suspense fallback={<ChunkFallback label="Preparing the scene" />}>
           {replayCinematic ? (
-            <SceneStage key={replayBattle.id} battleId={replayBattle.id} walk onEnded={handleCinematicBattleEnded} onClose={handleCloseReplay} />
+            <SceneStage key={replayBattle.id} battleId={replayBattle.id} name={replayBattle.name} walk onEnded={handleCinematicBattleEnded} onClose={handleCloseReplay} />
           ) : (
-            <SceneStage battleId={replayBattle.id} chapter={replayChapter} onChapter={setReplayChapter} onClose={handleCloseReplay} />
+            <SceneStage battleId={replayBattle.id} name={replayBattle.name} chapter={replayChapter} onChapter={setReplayChapter} onClose={handleCloseReplay} />
           )}
         </Suspense>
       )}

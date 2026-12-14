@@ -6,7 +6,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { artTurn, blockDepthPx, blockHalf, craftYaw, flightPath, GRAZE_DEPTH, GRAZE_REACH, grazeAt, hullTurn, isKit, KIT_ART, KIT_ART_MARK_PX, KIT_PLAN, KIT_TWO_TONE, wakeFoam, YAW_DEG, YAW_SWAY_DEG, KIT_MARK_DEPTH_PX, KIT_MARK_PX, KIT_MIN_PX, KIT_SETS, kitSize, lostParts, shotsAt, smokeAt, SMOKE_PUFFS, SORTIE_ART, SORTIE_PX, sortieAt, spanRing, zigzag } from './kit.ts';
+import { artTurn, blockDepthPx, blockHalf, craftYaw, flightPath, GRAZE_DEPTH, GRAZE_REACH, grazeAt, hullTurn, isKit, KIT_ART, KIT_ART_MARK_PX, KIT_PLAN, KIT_TWO_TONE, wakeFoam, YAW_DEG, YAW_SWAY_DEG, KIT_MARK_DEPTH_PX, KIT_MARK_PX, KIT_MIN_PX, KIT_SETS, kitSize, lostParts, shotsAt, smokeAt, SMOKE_PUFFS, SORTIE_ART, SORTIE_PX, sortieAt, spanRing, tideEdge, zigzag } from './kit.ts';
 import type { SortiePath } from './kit.ts';
 
 type Pt = [number, number];
@@ -231,8 +231,10 @@ test('grazing fire stays within its reach of the target and sweeps along it over
   assert.ok(lo < -1 && hi > 1, 'the sweep crosses past both ends');
 });
 
-test('a casemate or a machine-gun pit never draws under its mark, and a plain work keeps the old rule', () => {
-  for (const [art, i] of [['casemate', 0], ['casemate', 1], ['mg-pit', 0], ['mg-pit', 1]] as [string, number][]) {
+test('every pictured part of a work never draws under its mark, and a plain work keeps the old rule', () => {
+  const works = KIT_SETS.strongpoint;
+  assert.deepEqual(works, ['casemate', 'h677', 'pillbox', 'mg-pit', 'tobruk', 'gun-pit', 'mortar-pit', 'shelter']);
+  for (const [art, i] of works.flatMap((a) => [[a, 0], [a, 1]]) as [string, number][]) {
     const mark = KIT_ART_MARK_PX[art][i];
     // A 16 m casemate at 1.2 px a meter is 19 px, still under its mark.
     assert.deepEqual(kitSize('strongpoint', 16, 12, (mark - 1) / 16, i === 1, art), { mark: true, px: mark }, art);
@@ -240,7 +242,7 @@ test('a casemate or a machine-gun pit never draws under its mark, and a plain wo
   }
   assert.deepEqual(kitSize('strongpoint', 16, 12, 1, false), { mark: false, px: 16 });
   // A part's mark reads on a phone: at least 18 px, 36 device px.
-  assert.ok(KIT_ART_MARK_PX.casemate[1] >= 18 && KIT_ART_MARK_PX['mg-pit'][1] >= 18);
+  for (const art of works) assert.ok(KIT_ART_MARK_PX[art][1] >= 18, art);
 });
 
 test('a top view turns its front, the gun of a pit included, along its facing', () => {
@@ -251,7 +253,7 @@ test('a top view turns its front, the gun of a pit included, along its facing', 
     const x = Math.sin(cut), y = -Math.cos(cut);
     return [x * Math.cos(r) - y * Math.sin(r), x * Math.sin(r) + y * Math.cos(r)];
   };
-  for (const name of ['casemate', 'mg-pit', 'sherman']) {
+  for (const name of ['casemate', 'pillbox', 'gun-pit', 'mg-pit', 'sherman']) {
     for (const deg of [0, 37, 90, 180, 251, 300]) {
       const fx = Math.cos((deg * Math.PI) / 180), fy = Math.sin((deg * Math.PI) / 180), [x, y] = front(name, fx, fy);
       assert.ok(near([x, y], [fx, fy]) < 1e-9, `${name} at ${deg}`);
@@ -279,4 +281,15 @@ test('a trench zigzags either side of its line within its teeth, and keeps its e
   for (let i = 1; i < first.length; i++) assert.notEqual(first[i], first[i - 1]);
   // A line shorter than a tooth comes back as it is.
   assert.deepEqual(zigzag([[0, 0], [4, 0]], 6, 2.5), [[0, 0], [4, 0]]);
+});
+
+test('a rising tide holds before it starts, moves evenly between edges, and holds at the last', () => {
+  const low: Pt[] = [[0, 0], [10, 0]], mid: Pt[] = [[0, 4], [10, 6]], high: Pt[] = [[0, 8], [10, 8]];
+  const rise = [{ t: 2000, route: mid }, { t: 4000, route: high }];
+  assert.deepEqual(tideEdge(low, 1000, rise, 500), low);
+  assert.deepEqual(tideEdge(low, 1000, rise, 1500), [[0, 2], [10, 3]]);
+  assert.deepEqual(tideEdge(low, 1000, rise, 2000), mid);
+  assert.deepEqual(tideEdge(low, 1000, rise, 3000), [[0, 6], [10, 7]]);
+  assert.deepEqual(tideEdge(low, 1000, rise, 9000), high);
+  assert.deepEqual(tideEdge(low, 1000, [], 9000), low);
 });

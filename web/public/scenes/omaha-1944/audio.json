@@ -30,5 +30,37 @@
   "first-wave-n7.m4a": {
     "ms": 9600,
     "textHash": "64e62a7a299d3b944c3ff4c1c575515977b851ebacefb1f81bfbdcfa1ea7acc0"
+  },
+  "the-shingle-n0.m4a": {
+    "ms": 6293,
+    "textHash": "d01ce1936b207a50bbe19542ec1fcb4fa45adb3484a55d674ecbe88c79578246"
+  },
+  "the-shingle-n1.m4a": {
+    "ms": 10304,
+    "textHash": "87e4e048e724b1460fbba62e2e058a26884d760baeb37b067d45dbe600d1f9f9"
+  },
+  "the-shingle-n2.m4a": {
+    "ms": 12459,
+    "textHash": "6b4d2088494a45212ac2d9bc9bfcaff59592d4a22d73921fb269162a100a0d4f"
+  },
+  "the-shingle-n3.m4a": {
+    "ms": 11179,
+    "textHash": "37987b6ac8f1725c331c1d87faae186dfc84486eb41d492ecb61a1e11a3efd9f"
+  },
+  "the-shingle-n4.m4a": {
+    "ms": 8875,
+    "textHash": "0fff77f07435968f1c3615aa7fefecc2f3194e73e952d7e30369e896c928512f"
+  },
+  "the-shingle-n5.m4a": {
+    "ms": 12373,
+    "textHash": "6d8ac8b15505e271116cb54b9381b3a36b7b341a5e701fe7f4466a60c0197c3e"
+  },
+  "the-shingle-n6.m4a": {
+    "ms": 13035,
+    "textHash": "d6c034ecb87b8ab1e63d242cb8a4685dc84cf0ce916f0b7e9b14067dd00bc610"
+  },
+  "the-shingle-n7.m4a": {
+    "ms": 14251,
+    "textHash": "de3e2177d42a365fcf9aae08b8da61a91e444824207d763a94eadff99574a7ae"
   }
 }

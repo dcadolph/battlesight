@@ -2041,9 +2041,9 @@
     "chapter": 2,
     "piece": "Company C, 116th, on Dog White",
     "kind": "Formation",
-    "lat": null,
-    "lon": null,
-    "latlon_derivation": "No position given or derivable from this source.",
+    "lat": 49.3738826,
+    "lon": -0.8881609,
+    "latlon_derivation": "Placed by beach sector on today's coastline. Map V of this book draws each sector boundary as a solid blue line that ends on the drawn high-water line. Two readers read each line's shore end, and their reads agree within 0.7 px. The Map V fit bd00d94907ffd54989c6c19ce1fdbf808980a123223c25725dd580847463d786 (file omaha-2026-12-09-fit-map-v.json, 12 control points, all-point leave-one-out RMS 22.5 m) carries each line to the ground, where it meets the OpenStreetMap natural=coastline ways 34203298, 34175441, 34175358, and 1232131531 (today's high-water line). Dog White runs from 49.3752047, -0.8919654 to 49.3725996, -0.8843252, 625 m along today's coastline. The page puts it on Dog White and gives no spot, so the point is the middle of Dog White. err_m is half Dog White's length, rounded up to 5 m.",
     "time": "0710",
     "source": {
       "title": "Omaha Beachhead (6 June-13 June 1944), American Forces in Action series, Historical Division, War Department (1945), CMH Pub 100-11 facsimile reprint",
@@ -2053,7 +2053,7 @@
     },
     "read": "Company C came in at 0710 a thousand yards east of the Vierville exit, on Dog White, in a mislanding that was to work out to ultimate advantage. ... Bunched together on a front of about a hundred yards, Company C's men took shelter behind the four-foot timber sea wall and reorganized.",
     "grade": 2,
-    "note": "A thousand yards east of D-1 is about 914 m, past R7's 800 m from row g-d1-exit, so no named-ground coordinate is set. Harrison p. 318 agrees: 'mislanded 1,000 yards east of its planned beach'.",
+    "note": "A thousand yards east of D-1 is about 914 m, past R7's 800 m from row g-d1-exit, so no named-ground coordinate is set. Harrison p. 318 agrees: 'mislanded 1,000 yards east of its planned beach'. Placed by sector (section 6e): the middle of Dog White, where the page lands Company C. Hull reach rule (owner ruling 2026-12-09 13:57, as corrected): the placement rests on the Dog White and Dog Red boundary, a fitted point 17 m outside the Map V fit's control-point hull, within the 100 m reach, so err_m is 315 m plus that distance, rounded up to 335 m, and the row stays grade 2.",
     "role": "position",
     "pieceId": "c-116",
     "side": "us",
@@ -2062,7 +2062,10 @@
       "day": "1944-06-06",
       "from": "07:10",
       "precision": "minute"
-    }
+    },
+    "derive": "named-ground",
+    "at": "g-d3-exit",
+    "err_m": 335
   },
   {
     "id": "s2-b116",
@@ -2070,9 +2073,9 @@
     "chapter": 2,
     "piece": "Company B, 116th, scattered about Dog Green",
     "kind": "Formation",
-    "lat": null,
-    "lon": null,
-    "latlon_derivation": "No position given or derivable from this source.",
+    "lat": 49.3794915,
+    "lon": -0.9028711,
+    "latlon_derivation": "Named ground: today's coastline square to the shore from the D-1 draw's mouth, row g-d1-exit, the Vierville exit Company B was to land facing (p. 50: three companies of the 1st BLT were scheduled to land in reinforcement of Company A on Dog Green, facing the Vierville exit). err_m is half of 'nearly a mile', 805 m, the front the page says the craft beached on, to both sides of the target.",
     "time": "due in at 0700",
     "source": {
       "title": "Omaha Beachhead (6 June-13 June 1944), American Forces in Action series, Historical Division, War Department (1945), CMH Pub 100-11 facsimile reprint",
@@ -2080,9 +2083,9 @@
       "page": "p. 50",
       "url": "https://archive.org/details/OmahaBeachhead/page/n58/mode/1up"
     },
-    "read": "Company B was due in at 0700. Its craft failed to pick up landmarks, scattered badly, and beached on a front of nearly a mile to both sides of the target area.",
+    "read": "Company B was due in at 0700. Its craft failed to pick up landmarks, scattered badly, and beached on a front of nearly a mile to both sides of the target area. ... In the 116th zone three companies of the 1st BLT were scheduled to land in reinforcement of Company A on Dog Green, facing the Vierville exit.",
     "grade": 2,
-    "note": "",
+    "note": "Placed on named ground, the D-1 mouth, with the page's scattered front as its margin.",
     "role": "position",
     "pieceId": "b-116",
     "side": "us",
@@ -2091,7 +2094,10 @@
       "day": "1944-06-06",
       "from": "07:00",
       "precision": "hour"
-    }
+    },
+    "derive": "named-ground",
+    "at": "g-d1-exit",
+    "err_m": 805
   },
   {
     "id": "s2-hq1-116",
@@ -2128,9 +2134,9 @@
     "chapter": 2,
     "piece": "5th Ranger Battalion on Dog White",
     "kind": "Formation",
-    "lat": null,
-    "lon": null,
-    "latlon_derivation": "No position given or derivable from this source.",
+    "lat": 49.3738826,
+    "lon": -0.8881609,
+    "latlon_derivation": "Placed by beach sector on today's coastline. Map V of this book draws each sector boundary as a solid blue line that ends on the drawn high-water line. Two readers read each line's shore end, and their reads agree within 0.7 px. The Map V fit bd00d94907ffd54989c6c19ce1fdbf808980a123223c25725dd580847463d786 (file omaha-2026-12-09-fit-map-v.json, 12 control points, all-point leave-one-out RMS 22.5 m) carries each line to the ground, where it meets the OpenStreetMap natural=coastline ways 34203298, 34175441, 34175358, and 1232131531 (today's high-water line). Dog White runs from 49.3752047, -0.8919654 to 49.3725996, -0.8843252, 625 m along today's coastline. The page puts it on Dog White and gives no spot, so the point is the middle of Dog White. err_m is half Dog White's length, rounded up to 5 m.",
     "time": "just before 0800",
     "source": {
       "title": "Omaha Beachhead (6 June-13 June 1944), American Forces in Action series, Historical Division, War Department (1945), CMH Pub 100-11 facsimile reprint",
@@ -2140,7 +2146,7 @@
     },
     "read": "Only a few hundred yards further east, on the favored section of Dog White, 13 out of the 14 craft carrying the 5th Battalion touched down close together, in two waves. ... The 450 men of the battalion got across the beach and up to the sea wall with a loss of only 5 or 6 men to scattered small-arms fire.",
     "grade": 2,
-    "note": "Page 62: 'The battalion had reached the sea wall just before 0800'. A 1984 plaque for the battalion stands in Vierville (OpenStreetMap node 11356160369), not at the landing place.",
+    "note": "Page 62: 'The battalion had reached the sea wall just before 0800'. A 1984 plaque for the battalion stands in Vierville (OpenStreetMap node 11356160369), not at the landing place. Placed by sector (section 6e): the middle of Dog White, where the page lands the 5th Ranger Battalion. Hull reach rule (owner ruling 2026-12-09 13:57, as corrected): the placement rests on the Dog White and Dog Red boundary, a fitted point 17 m outside the Map V fit's control-point hull, within the 100 m reach, so err_m is 315 m plus that distance, rounded up to 335 m, and the row stays grade 2.",
     "role": "position",
     "pieceId": "5-rn",
     "side": "us",
@@ -2149,7 +2155,10 @@
       "day": "1944-06-06",
       "from": "07:50",
       "precision": "hour"
-    }
+    },
+    "derive": "named-ground",
+    "at": "g-d3-exit",
+    "err_m": 335
   },
   {
     "id": "s2-ab2rn",
@@ -2157,9 +2166,9 @@
     "chapter": 2,
     "piece": "Companies A and B, 2d Rangers, on the edge of Dog Green",
     "kind": "Formation",
-    "lat": null,
-    "lon": null,
-    "latlon_derivation": "No position given or derivable from this source.",
+    "lat": 49.377227,
+    "lon": -0.897441,
+    "latlon_derivation": "Placed by beach sector on today's coastline. Map V of this book draws each sector boundary as a solid blue line that ends on the drawn high-water line. Two readers read each line's shore end, and their reads agree within 0.7 px. The Map V fit bd00d94907ffd54989c6c19ce1fdbf808980a123223c25725dd580847463d786 (file omaha-2026-12-09-fit-map-v.json, 12 control points, all-point leave-one-out RMS 22.5 m) carries each line to the ground, where it meets the OpenStreetMap natural=coastline ways 34203298, 34175441, 34175358, and 1232131531 (today's high-water line). Dog Green runs from 49.3794499, -0.9027801 to 49.3752047, -0.8919654, 920 m along today's coastline. The page puts Companies A and B of the 2d Rangers on the edge of Dog Green and names no edge, so the point is the middle of Dog Green. err_m is half Dog Green's length, rounded up to 5 m.",
     "time": "about 0740",
     "source": {
       "title": "Omaha Beachhead (6 June-13 June 1944), American Forces in Action series, Historical Division, War Department (1945), CMH Pub 100-11 facsimile reprint",
@@ -2167,9 +2176,9 @@
       "page": "p. 53",
       "url": "https://archive.org/details/OmahaBeachhead/page/n61/mode/1up"
     },
-    "read": "Even so, Companies A and B of the 2d Rangers, on the right flank, came in on the edge of Dog Green and experienced what the 1st BLT of the 116th had already been through. ... some 35 in Company A and 27 in Company B got to the sea wall.",
+    "read": "Even so, Companies A and B of the 2d Rangers, on the right flank, came in on the edge of Dog Green and experienced what the 1st BLT of the 116th had already been through. One of their 5 craft was sunk by a mine in the outer obstacles, and the 34 men had to swim in under fire. Small-arms and mortar fire caught the other craft as they touched down. The small Ranger companies numbered about 65 officers and men each; some 35 in Company A and 27 in Company B got to the sea wall.",
     "grade": 2,
-    "note": "Page 77: 'Less than half of Companies A and B had reached the shelter of the sea wall, about 0740'.",
+    "note": "Page 77: 'Less than half of Companies A and B had reached the shelter of the sea wall, about 0740'. Placed by sector (section 6e): the middle of Dog Green. Hull reach rule (owner ruling 2026-12-09 13:57, as corrected): the placement rests on the Charlie and Dog Green boundary, a fitted point 73 m outside the Map V fit's control-point hull, within the 100 m reach, so err_m is 460 m plus that distance, rounded up to 535 m, and the row stays grade 2.",
     "role": "position",
     "pieceId": "ab-2rn",
     "side": "us",
@@ -2178,7 +2187,10 @@
       "day": "1944-06-06",
       "from": "07:40",
       "precision": "minute"
-    }
+    },
+    "derive": "named-ground",
+    "at": "g-d1-exit",
+    "err_m": 535
   },
   {
     "id": "p-cota-canham",
@@ -2186,9 +2198,9 @@
     "chapter": 2,
     "piece": "116th command group (Canham, Cota) lands on Dog White",
     "kind": "Person, mark",
-    "lat": null,
-    "lon": null,
-    "latlon_derivation": "No position given or derivable from this source.",
+    "lat": 49.3738826,
+    "lon": -0.8881609,
+    "latlon_derivation": "Placed by beach sector on today's coastline. Map V of this book draws each sector boundary as a solid blue line that ends on the drawn high-water line. Two readers read each line's shore end, and their reads agree within 0.7 px. The Map V fit bd00d94907ffd54989c6c19ce1fdbf808980a123223c25725dd580847463d786 (file omaha-2026-12-09-fit-map-v.json, 12 control points, all-point leave-one-out RMS 22.5 m) carries each line to the ground, where it meets the OpenStreetMap natural=coastline ways 34203298, 34175441, 34175358, and 1232131531 (today's high-water line). Dog White runs from 49.3752047, -0.8919654 to 49.3725996, -0.8843252, 625 m along today's coastline. The page puts it on Dog White and gives no spot, so the point is the middle of Dog White. err_m is half Dog White's length, rounded up to 5 m.",
     "time": "0730",
     "source": {
       "title": "Omaha Beachhead (6 June-13 June 1944), American Forces in Action series, Historical Division, War Department (1945), CMH Pub 100-11 facsimile reprint",
@@ -2198,14 +2210,17 @@
     },
     "read": "Beginning at 0730, regimental command parties began to arrive. The main command group of the 116th RCT included Col. Charles D. W. Canham and General Cota. LCVP 71 came in on Dog White",
     "grade": 2,
-    "note": "Harrison p. 318: 'shortly after 0730, by great good fortune, the regimental command group with Col. Charles D. W. Canham and Brig. Gen. Norman D. Cota ... came ashore.' The two agree.",
+    "note": "Harrison p. 318: 'shortly after 0730, by great good fortune, the regimental command group with Col. Charles D. W. Canham and Brig. Gen. Norman D. Cota ... came ashore.' The two agree. Placed by sector (section 6e): the middle of Dog White, where the page lands the 116th's main command group. Hull reach rule (owner ruling 2026-12-09 13:57, as corrected): the placement rests on the Dog White and Dog Red boundary, a fitted point 17 m outside the Map V fit's control-point hull, within the 100 m reach, so err_m is 315 m plus that distance, rounded up to 335 m, and the row stays grade 2.",
     "role": "person",
     "side": "us",
     "when": {
       "day": "1944-06-06",
       "from": "07:30",
       "precision": "minute"
-    }
+    },
+    "derive": "named-ground",
+    "at": "g-d3-exit",
+    "err_m": 335
   },
   {
     "id": "s2-k116-i116",
@@ -2213,9 +2228,9 @@
     "chapter": 2,
     "piece": "Companies K and I, 116th, east of les Moulins",
     "kind": "Formation",
-    "lat": null,
-    "lon": null,
-    "latlon_derivation": "No position given or derivable from this source.",
+    "lat": 49.3692054,
+    "lon": -0.8744666,
+    "latlon_derivation": "Placed by beach sector on today's coastline. Map V of this book draws each sector boundary as a solid blue line that ends on the drawn high-water line. Two readers read each line's shore end, and their reads agree within 0.7 px. The Map V fit bd00d94907ffd54989c6c19ce1fdbf808980a123223c25725dd580847463d786 (file omaha-2026-12-09-fit-map-v.json, 12 control points, all-point leave-one-out RMS 22.5 m) carries each line to the ground, where it meets the OpenStreetMap natural=coastline ways 34203298, 34175441, 34175358, and 1232131531 (today's high-water line). Easy Green runs from 49.3707748, -0.8789586 to 49.3677862, -0.8697452, 755 m along today's coastline. The page lands the battalion east of les Moulins, between D-3 and E-1, with Companies K and I on its right wing, and Map VI (row s2-map-vi) draws the I and K bracket on Easy Green; the point is the middle of Easy Green. err_m is half Easy Green's length, rounded up to 5 m.",
     "time": "0720-0730, five to ten minutes late",
     "source": {
       "title": "Omaha Beachhead (6 June-13 June 1944), American Forces in Action series, Historical Division, War Department (1945), CMH Pub 100-11 facsimile reprint",
@@ -2225,7 +2240,7 @@
     },
     "read": "The 3d BLT of the 116th was scheduled to land at 0720-0730 behind the 2d BLT, on Dog White, Dog Red, and Easy Green. Five to ten minutes late, the entire battalion came in to the east of les Moulins, with some elements on the edge of Easy Red. ... The craft of Companies K and I came in well bunched on the right wing.",
     "grade": 2,
-    "note": "'To the east of les Moulins' names ground but no distance, so no coordinate. Times are the schedule plus the stated delay.",
+    "note": "'To the east of les Moulins' names ground but no distance, so no coordinate. Times are the schedule plus the stated delay. Placed by sector (section 6e): the middle of Easy Green. Hull reach rule (owner ruling 2026-12-09 13:57, as corrected): the placement rests on the Dog Red and Easy Green boundary, a fitted point 12 m outside the Map V fit's control-point hull, within the 100 m reach, so err_m is 380 m plus that distance, rounded up to 395 m, and the row stays grade 2.",
     "role": "position",
     "pieceId": "3-116",
     "side": "us",
@@ -2235,7 +2250,10 @@
       "from": "07:25",
       "to": "07:40",
       "precision": "minute"
-    }
+    },
+    "derive": "named-ground",
+    "at": "g-d3-exit",
+    "err_m": 395
   },
   {
     "id": "s2-l116",
@@ -2243,9 +2261,9 @@
     "chapter": 2,
     "piece": "Company L, 116th, midway between D-3 and E-1",
     "kind": "Formation",
-    "lat": null,
-    "lon": null,
-    "latlon_derivation": "No position given or derivable from this source.",
+    "lat": 49.3685831,
+    "lon": -0.8724356,
+    "latlon_derivation": "Named ground: the point on today's coastline midway between the D-3 mouth (row g-d3-exit) and the E-1 mouth (row g-e1-exit), each projected square onto the coastline, 1500 m apart along it. err_m is a quarter of that, since the page says the craft came in rather scattered.",
     "time": null,
     "source": {
       "title": "Omaha Beachhead (6 June-13 June 1944), American Forces in Action series, Historical Division, War Department (1945), CMH Pub 100-11 facsimile reprint",
@@ -2255,7 +2273,7 @@
     },
     "read": "Company L came in midway between the draws, its craft rather scattered, and enemy fire was so light and ineffective that some of the troops had been several minutes on the open sand before they became aware of machine-gun fire.",
     "grade": 2,
-    "note": "Midway between D-3 and E-1 could be computed from the two ground rows, but it names no ground row of its own; left without a coordinate.",
+    "note": "Midway between D-3 and E-1 could be computed from the two ground rows, but it names no ground row of its own; left without a coordinate. Midway between the draws, as the page says.",
     "role": "position",
     "pieceId": "l-116",
     "side": "us",
@@ -2265,7 +2283,10 @@
       "from": "07:25",
       "to": "07:40",
       "precision": "minute"
-    }
+    },
+    "derive": "named-ground",
+    "at": "g-d3-exit",
+    "err_m": 375
   },
   {
     "id": "s2-m116",
@@ -2273,9 +2294,9 @@
     "chapter": 2,
     "piece": "Company M, 116th, near the E-1 strongpoints",
     "kind": "Formation",
-    "lat": null,
-    "lon": null,
-    "latlon_derivation": "No position given or derivable from this source.",
+    "lat": 49.3659545,
+    "lon": -0.8629387,
+    "latlon_derivation": "Named ground: today's coastline square to the shore from the E-1 mouth, row g-e1-exit. The page puts the company on Easy Red near the E-1 strongpoints, further east than Company L; err_m 300 m reads 'near' as within 300 m.",
     "time": null,
     "source": {
       "title": "Omaha Beachhead (6 June-13 June 1944), American Forces in Action series, Historical Division, War Department (1945), CMH Pub 100-11 facsimile reprint",
@@ -2285,7 +2306,7 @@
     },
     "read": "Company M's boat sections were still further east, on Easy Red, one craft arriving in sinking condition from a mine explosion which wounded three men. ... Enemy fire was more intense on this stretch of beach, near the E-1 strongpoints",
     "grade": 2,
-    "note": "Page 65: held in a gully near E-1 'until later in the morning'.",
+    "note": "Page 65: held in a gully near E-1 'until later in the morning'. Near E-1, as the page says.",
     "role": "position",
     "pieceId": "m-116",
     "side": "us",
@@ -2295,7 +2316,10 @@
       "from": "07:25",
       "to": "07:40",
       "precision": "minute"
-    }
+    },
+    "derive": "named-ground",
+    "at": "g-e1-exit",
+    "err_m": 300
   },
   {
     "id": "p-bingham",
@@ -2330,9 +2354,9 @@
     "chapter": 2,
     "piece": "Company G, 16th, on its target between E-1 and E-3",
     "kind": "Formation",
-    "lat": null,
-    "lon": null,
-    "latlon_derivation": "No position given or derivable from this source.",
+    "lat": 49.3633949,
+    "lon": -0.8535629,
+    "latlon_derivation": "Named ground: the point on today's coastline midway between the E-1 mouth (row g-e1-exit) and the E-3 mouth (row g-e3-exit), 1477 m apart along it. Page 53 puts the later 16th landings between E-1 and E-3 and Company G on its target area; the page gives no spot, so the point is the middle and err_m half the stretch. Map VI (row s2-map-vi) draws G's bracket near that middle.",
     "time": "0700",
     "source": {
       "title": "Omaha Beachhead (6 June-13 June 1944), American Forces in Action series, Historical Division, War Department (1945), CMH Pub 100-11 facsimile reprint",
@@ -2342,7 +2366,7 @@
     },
     "read": "Company G beached on its target area at 0700, all craft together except for one delayed by shipping water.",
     "grade": 2,
-    "note": "Page 53: the later 16th landings 'concentrated between exit draws E-1 and E-3 (Map No. VI)'. Page 54: 'most of its 63 casualties for D Day came here'.",
+    "note": "Page 53: the later 16th landings 'concentrated between exit draws E-1 and E-3 (Map No. VI)'. Page 54: 'most of its 63 casualties for D Day came here'. Placed between the draws by named ground.",
     "role": "position",
     "pieceId": "g-16",
     "side": "us",
@@ -2351,7 +2375,10 @@
       "day": "1944-06-06",
       "from": "07:00",
       "precision": "minute"
-    }
+    },
+    "derive": "named-ground",
+    "at": "g-e1-exit",
+    "err_m": 740
   },
   {
     "id": "s2-h16",
@@ -2359,9 +2386,9 @@
     "chapter": 2,
     "piece": "Company H, 16th, facing E-3",
     "kind": "Formation",
-    "lat": null,
-    "lon": null,
-    "latlon_derivation": "No position given or derivable from this source.",
+    "lat": 49.3624618,
+    "lon": -0.8500641,
+    "latlon_derivation": "Named ground, chained: 300 yards (274 m) east along today's coastline of row s2-g16's point, for 'a few hundred yards left of Company G' (left is east for troops facing the shore), on the stretch facing E-3 draw (row g-e3-exit). err_m 300 m covers 'a few hundred yards'.",
     "time": "20 minutes late (due 0710)",
     "source": {
       "title": "Omaha Beachhead (6 June-13 June 1944), American Forces in Action series, Historical Division, War Department (1945), CMH Pub 100-11 facsimile reprint",
@@ -2371,7 +2398,7 @@
     },
     "read": "Landing 20 minutes late a few hundred yards left of Company G, it lost a good deal of equipment including all radios in getting to the embankment. There, on a stretch facing E-3 draw where few troops had landed and enemy fire was heavy, the company was immobilized for the next few hours.",
     "grade": 2,
-    "note": "Due at 0710 (p. 54), so about 0730. 'Left' is east for troops facing the shore, so H lies between G and E-3. 'Facing E-3 draw' gives no distance from the draw, so no coordinate is set.",
+    "note": "Due at 0710 (p. 54), so about 0730. 'Left' is east for troops facing the shore, so H lies between G and E-3. 'Facing E-3 draw' gives no distance from the draw, so no coordinate is set. Chained from Company G's point; err_m allows for the page's 'a few hundred yards'.",
     "role": "position",
     "pieceId": "h-16",
     "side": "us",
@@ -2380,7 +2407,10 @@
       "day": "1944-06-06",
       "from": "07:30",
       "precision": "hour"
-    }
+    },
+    "derive": "named-ground",
+    "at": "g-e3-exit",
+    "err_m": 300
   },
   {
     "id": "s2-1-16",
@@ -2388,9 +2418,9 @@
     "chapter": 2,
     "piece": "1st Battalion, 16th, between E-1 and E-3",
     "kind": "Formation",
-    "lat": null,
-    "lon": null,
-    "latlon_derivation": "No position given or derivable from this source.",
+    "lat": 49.3645761,
+    "lon": -0.8583226,
+    "latlon_derivation": "Named ground: the point on today's coastline a quarter of the way from the E-1 mouth (row g-e1-exit) to the E-3 mouth (row g-e3-exit). The page lands the battalion between E-1 and E-3 with Companies A and B on the right, the western end, and page 73 puts Company A just east of E-1; the point is the middle of the western half, and err_m a quarter of the stretch.",
     "time": "about 0740 to 0800",
     "source": {
       "title": "Omaha Beachhead (6 June-13 June 1944), American Forces in Action series, Historical Division, War Department (1945), CMH Pub 100-11 facsimile reprint",
@@ -2400,7 +2430,7 @@
     },
     "read": "The 1st BLT, scheduled to reinforce and support the first assault units, came in on time about 0740 to 0800, between E-1 and E-3 draws, with Companies A and B on the right.",
     "grade": 2,
-    "note": "Page 73: 'Company A just east of E-1'.",
+    "note": "Page 73: 'Company A just east of E-1'. Placed on the western half between the draws, where the page puts its leading companies.",
     "role": "position",
     "pieceId": "1-16",
     "side": "us",
@@ -2410,7 +2440,10 @@
       "from": "07:40",
       "to": "08:00",
       "precision": "minute"
-    }
+    },
+    "derive": "named-ground",
+    "at": "g-e1-exit",
+    "err_m": 370
   },
   {
     "id": "s2-k16",
@@ -4008,5 +4041,561 @@
     "note": "A pre-invasion intelligence sheet from air photographs. It gives the wall's height and that it crosses the road, not its length.",
     "rights": "A 1944 US Navy task force map, in the public domain (Perry-Castaneda Library).",
     "role": "ground"
+  },
+  {
+    "id": "t-later-waves",
+    "battle": "normandy-1944",
+    "chapter": 2,
+    "piece": "The later assault waves land from 0700",
+    "kind": "Time",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "0700 to 0740",
+    "source": {
+      "title": "Omaha Beachhead (6 June-13 June 1944), American Forces in Action series, Historical Division, War Department (1945), CMH Pub 100-11 facsimile reprint",
+      "part": "D Day: The Later Assault Waves: 116th RCT",
+      "page": "p. 49",
+      "url": "https://archive.org/details/OmahaBeachhead/page/n57/mode/1up"
+    },
+    "read": "Beginning at 0700, the second group of assault waves touched down in a series of landings that lasted for 40 minutes, ending with the support battalions of the two regimental combat teams (Map No. VI).",
+    "grade": 2,
+    "note": "",
+    "rights": "A 1945 War Department publication, in the public domain.",
+    "role": "time",
+    "when": {
+      "day": "1944-06-06",
+      "from": "07:00",
+      "to": "07:40",
+      "precision": "minute"
+    }
+  },
+  {
+    "id": "s2-b116-remnants",
+    "battle": "normandy-1944",
+    "chapter": 2,
+    "piece": "Company B, 116th, on Dog Green, mingles with Company A",
+    "kind": "Formation",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "0700",
+    "source": {
+      "title": "Omaha Beachhead (6 June-13 June 1944), American Forces in Action series, Historical Division, War Department (1945), CMH Pub 100-11 facsimile reprint",
+      "part": "D Day: The Later Assault Waves: 116th RCT",
+      "page": "p. 50",
+      "url": "https://archive.org/details/OmahaBeachhead/page/n58/mode/1up"
+    },
+    "read": "The craft which touched down on or near Dog Green came under the same destructive fire which had wrecked Company A, and the remnants of the boat sections mingled with those of Company A in an effort for survival at the water's edge.",
+    "grade": 2,
+    "note": "",
+    "rights": "A 1945 War Department publication, in the public domain.",
+    "role": "position",
+    "pieceId": "b-116",
+    "side": "us",
+    "echelon": "company",
+    "when": {
+      "day": "1944-06-06",
+      "from": "07:00",
+      "precision": "minute"
+    }
+  },
+  {
+    "id": "s2-c116-smoke",
+    "battle": "normandy-1944",
+    "chapter": 2,
+    "piece": "Company C, 116th, crosses under the grass-fire smoke",
+    "kind": "Formation",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "0710",
+    "source": {
+      "title": "Omaha Beachhead (6 June-13 June 1944), American Forces in Action series, Historical Division, War Department (1945), CMH Pub 100-11 facsimile reprint",
+      "part": "D Day: The Later Assault Waves: 116th RCT",
+      "page": "p. 50",
+      "url": "https://archive.org/details/OmahaBeachhead/page/n58/mode/1up"
+    },
+    "read": "Enemy fire was surprisingly light, possibly because Company C was near the western end of the belt of smoke coming from grass fires on the bluff slopes. Only five or six casualties were suffered in disembarking and getting across the open sand.",
+    "grade": 2,
+    "note": "",
+    "rights": "A 1945 War Department publication, in the public domain.",
+    "role": "position",
+    "pieceId": "c-116",
+    "side": "us",
+    "echelon": "company",
+    "when": {
+      "day": "1944-06-06",
+      "from": "07:10",
+      "precision": "minute"
+    }
+  },
+  {
+    "id": "s2-g116-west",
+    "battle": "normandy-1944",
+    "chapter": 2,
+    "piece": "Company G, 116th, works west behind the shingle",
+    "kind": "Formation",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "0700 to 0830",
+    "source": {
+      "title": "Omaha Beachhead (6 June-13 June 1944), American Forces in Action series, Historical Division, War Department (1945), CMH Pub 100-11 facsimile reprint",
+      "part": "D Day: The Later Assault Waves: 116th RCT",
+      "page": "pp. 51-52",
+      "url": "https://archive.org/details/OmahaBeachhead/page/n59/mode/1up"
+    },
+    "read": "the only part of the 2d BLT which had arrived at the embankment in good condition, four sections of Company G, set out to reach their planned assault sector on Dog White. To do so meant a lateral movement of several hundred yards behind the now crowded shingle bank and under small-arms fire. Starting out together and working slowly west, the four sections gradually lost all cohesion. ... Only remnants were to reach Dog White, about 0830, after the main action on that sector was over.",
+    "grade": 2,
+    "note": "'During this period' is Bingham's first hour ashore, from 0700 (p. 51).",
+    "rights": "A 1945 War Department publication, in the public domain.",
+    "role": "path",
+    "pieceId": "g-116",
+    "side": "us",
+    "echelon": "company",
+    "when": {
+      "day": "1944-06-06",
+      "from": "07:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "s2-3-116-stall",
+    "battle": "normandy-1944",
+    "chapter": 2,
+    "piece": "3d Battalion, 116th, stops at the shingle",
+    "kind": "Formation",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Omaha Beachhead (6 June-13 June 1944), American Forces in Action series, Historical Division, War Department (1945), CMH Pub 100-11 facsimile reprint",
+      "part": "D Day: The Later Assault Waves: 116th RCT",
+      "page": "p. 52",
+      "url": "https://archive.org/details/OmahaBeachhead/page/n60/mode/1up"
+    },
+    "read": "Nevertheless, the men tended to become immobilized after reaching shelter, and reorganization of the boat teams was delayed by the fact that sections of different units had landed on top of each other.",
+    "grade": 2,
+    "note": "",
+    "rights": "A 1945 War Department publication, in the public domain.",
+    "role": "position",
+    "pieceId": "3-116",
+    "side": "us",
+    "echelon": "battalion",
+    "when": {
+      "day": "1944-06-06",
+      "from": "07:25",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "s2-m116-tide",
+    "battle": "normandy-1944",
+    "chapter": 2,
+    "piece": "Company M, 116th, waits at the water's edge until the tide moves it",
+    "kind": "Formation",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Omaha Beachhead (6 June-13 June 1944), American Forces in Action series, Historical Division, War Department (1945), CMH Pub 100-11 facsimile reprint",
+      "part": "D Day: The Later Assault Waves: 116th RCT",
+      "page": "p. 52",
+      "url": "https://archive.org/details/OmahaBeachhead/page/n60/mode/1up"
+    },
+    "read": "Enemy fire was more intense on this stretch of beach, near the E-1 strongpoints, and the sections hesitated near the water's edge, taking shelter behind obstacles. ... When the tide began to push them forward, the company made the move to the embankment as a body. Only a few were hit",
+    "grade": 2,
+    "note": "",
+    "rights": "A 1945 War Department publication, in the public domain.",
+    "role": "position",
+    "pieceId": "m-116",
+    "side": "us",
+    "echelon": "company",
+    "when": {
+      "day": "1944-06-06",
+      "from": "07:25",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "s2-g16-cost",
+    "battle": "normandy-1944",
+    "chapter": 2,
+    "piece": "Company G, 16th, crosses to the shingle at a walking pace",
+    "kind": "Formation",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "0700",
+    "source": {
+      "title": "Omaha Beachhead (6 June-13 June 1944), American Forces in Action series, Historical Division, War Department (1945), CMH Pub 100-11 facsimile reprint",
+      "part": "D Day: The Later Assault Waves: 16th RCT",
+      "page": "pp. 53-54",
+      "url": "https://archive.org/details/OmahaBeachhead/page/n61/mode/1up"
+    },
+    "read": "The short passage from ramps to shingle bank was costly for the company; most of its 63 casualties for D Day came here, from small-arms and mortar fire. There was no way to avoid these losses; the men were cramped by the trip in, were heavily loaded, and had to make the distance at a walking pace. ... In 15 minutes the supporting weapons were set up and were engaging enemy emplacements as soon as these could be spotted by their fire on later landings.",
+    "grade": 2,
+    "note": "",
+    "rights": "A 1945 War Department publication, in the public domain.",
+    "role": "position",
+    "pieceId": "g-16",
+    "side": "us",
+    "echelon": "company",
+    "when": {
+      "day": "1944-06-06",
+      "from": "07:00",
+      "precision": "minute"
+    }
+  },
+  {
+    "id": "s2-g16-dd",
+    "battle": "normandy-1944",
+    "chapter": 2,
+    "piece": "Three DD tanks disabled on the sand where Company G, 16th, lands",
+    "kind": "Formation",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "0700",
+    "source": {
+      "title": "Omaha Beachhead (6 June-13 June 1944), American Forces in Action series, Historical Division, War Department (1945), CMH Pub 100-11 facsimile reprint",
+      "part": "D Day: The Later Assault Waves: 16th RCT",
+      "page": "pp. 53-54",
+      "url": "https://archive.org/details/OmahaBeachhead/page/n61/mode/1up"
+    },
+    "read": "Engineers were still at work on the obstacles as Company G passed through, and three DD tanks on the sand were already disabled by enemy fire.",
+    "grade": 2,
+    "note": "",
+    "rights": "A 1945 War Department publication, in the public domain.",
+    "role": "position",
+    "pieceId": "dd-741",
+    "side": "us",
+    "echelon": "company",
+    "when": {
+      "day": "1944-06-06",
+      "from": "07:00",
+      "precision": "minute"
+    }
+  },
+  {
+    "id": "p-cota-canham-landing",
+    "battle": "normandy-1944",
+    "chapter": 2,
+    "piece": "LCVP 71 lands the 116th's command group on Dog White",
+    "kind": "Person, mark",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "0730",
+    "source": {
+      "title": "Omaha Beachhead (6 June-13 June 1944), American Forces in Action series, Historical Division, War Department (1945), CMH Pub 100-11 facsimile reprint",
+      "part": "D Day: The Later Assault Waves: 116th RCT",
+      "page": "p. 53",
+      "url": "https://archive.org/details/OmahaBeachhead/page/n61/mode/1up"
+    },
+    "read": "LCVP 71 came in on Dog White, bumping an obstacle and nudging the Teller mine until it dropped off, without exploding. Landing in three feet of water, the party lost one officer in getting across the exposed area. From the standpoint of influencing further operations, they could not have hit a better point in the 116th zone. To their right and left, Company C and some 2d Battalion elements were crowded against the embankment on a front of a few hundred yards, the main Ranger force was about to come into the same area, and enemy fire from the bluffs just ahead was masked by smoke and ineffective.",
+    "grade": 2,
+    "note": "",
+    "rights": "A 1945 War Department publication, in the public domain.",
+    "role": "person"
+  },
+  {
+    "id": "s2-5rn-lci",
+    "battle": "normandy-1944",
+    "chapter": 2,
+    "piece": "5th Rangers pass LCI 91 as it is hit",
+    "kind": "Formation",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "about 0740",
+    "source": {
+      "title": "Omaha Beachhead (6 June-13 June 1944), American Forces in Action series, Historical Division, War Department (1945), CMH Pub 100-11 facsimile reprint",
+      "part": "D Day: The Later Assault Waves: 116th RCT",
+      "page": "p. 53",
+      "url": "https://archive.org/details/OmahaBeachhead/page/n61/mode/1up"
+    },
+    "read": "LCI 91 was struck and set afire while the Rangers were passing through the obstacles beside it, but none of their craft was hit. The 450 men of the battalion got across the beach and up to the sea wall with a loss of only 5 or 6 men to scattered small-arms fire. They found the sea-wall shelter already fully occupied by 116th troops, and crowded in behind them.",
+    "grade": 2,
+    "note": "",
+    "rights": "A 1945 War Department publication, in the public domain.",
+    "role": "position",
+    "pieceId": "5-rn",
+    "side": "us",
+    "echelon": "battalion",
+    "when": {
+      "day": "1944-06-06",
+      "from": "07:40",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "c-lci91-hit",
+    "battle": "normandy-1944",
+    "chapter": 2,
+    "piece": "LCI 91 struck in the obstacles, and LCI 92 after it",
+    "kind": "Claim",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "about 0740",
+    "source": {
+      "title": "Omaha Beachhead (6 June-13 June 1944), American Forces in Action series, Historical Division, War Department (1945), CMH Pub 100-11 facsimile reprint",
+      "part": "D Day: Conditions on the Beach: 0730-0800",
+      "page": "pp. 55-56",
+      "url": "https://archive.org/details/OmahaBeachhead/page/n63/mode/1up"
+    },
+    "read": "the LCI was struck by artillery fire as it made a first attempt to get through the obstacles. Backing out, the craft came in again for a second try. Element 'C' was barely showing above the rising tide, and the LCI could not get past. The ramps were dropped in six feet of water. As some officers led the way off, an artillery shell (or rocket) hit the crowded forward deck and sent up a sheet of flame. ... A few minutes later LCI 92 came into the same sector and suffered almost the same fate, an underwater explosion setting off the fuel tanks. The two craft burned for hours. Much of the artillery fire at this end of the beach was coming from the enemy gun positions toward Pointe de la Percee.",
+    "grade": 2,
+    "note": "Page 56 note 13: the craft's report attributes the damage to mines; the history says there may have been both mine explosions and artillery (or rocket) hits. Row c-lci91 gives the time and sector.",
+    "rights": "A 1945 War Department publication, in the public domain.",
+    "role": "claim"
+  },
+  {
+    "id": "n-naval-ceased",
+    "battle": "normandy-1944",
+    "chapter": 2,
+    "piece": "Naval gunfire has practically ceased",
+    "kind": "Claim",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Omaha Beachhead (6 June-13 June 1944), American Forces in Action series, Historical Division, War Department (1945), CMH Pub 100-11 facsimile reprint",
+      "part": "D Day: Conditions on the Beach: 0730-0800",
+      "page": "p. 57",
+      "url": "https://archive.org/details/OmahaBeachhead/page/n65/mode/1up"
+    },
+    "read": "Naval gunfire had practically ceased when the infantry reached the beach; the ships were under orders not to fire, unless exceptionally definite targets offered, until liaison was established with fire control parties. Lacking this liaison, the destroyers did not dare bring fire on the strongpoints through which infantry might be advancing on the smoke-obscured bluffs.",
+    "grade": 2,
+    "note": "Why chapter two draws no naval fire. The destroyers close in during chapter three (row f-destroyers).",
+    "rights": "A 1945 War Department publication, in the public domain.",
+    "role": "claim"
+  },
+  {
+    "id": "n-shingle-line",
+    "battle": "normandy-1944",
+    "chapter": 2,
+    "piece": "The assault force lies behind the shingle along the whole beach",
+    "kind": "Claim",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "from 0730",
+    "source": {
+      "title": "Omaha Beachhead (6 June-13 June 1944), American Forces in Action series, Historical Division, War Department (1945), CMH Pub 100-11 facsimile reprint",
+      "part": "D Day: Conditions on the Beach: 0730-0800",
+      "page": "pp. 56-57",
+      "url": "https://archive.org/details/OmahaBeachhead/page/n64/mode/1up"
+    },
+    "read": "As headquarters groups arrived from 0730 on, they found much the same picture at whatever sector they landed. Along 6,000 yards of beach, behind sea wall or shingle embankment, elements of the assault force were immobilized in what might well appear to be hopeless confusion. ... In some areas, later arrivals found it impossible to find room behind the shingle and had to lie on the open sands behind. ... Behind them, the tide was drowning wounded men who had been cut down on the sands and was carrying bodies ashore just below the shingle.",
+    "grade": 2,
+    "note": "",
+    "rights": "A 1945 War Department publication, in the public domain.",
+    "role": "claim"
+  },
+  {
+    "id": "p-taylor-words",
+    "battle": "normandy-1944",
+    "chapter": 2,
+    "piece": "Col. George A. Taylor on the beach",
+    "kind": "Person, mark",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "0815",
+    "source": {
+      "title": "Omaha Beachhead (6 June-13 June 1944), American Forces in Action series, Historical Division, War Department (1945), CMH Pub 100-11 facsimile reprint",
+      "part": "D Day: The Advance from Easy Red",
+      "page": "p. 71",
+      "url": "https://archive.org/details/OmahaBeachhead/page/n79/mode/1up"
+    },
+    "read": "Col. George A. Taylor arrived in the second section at 0815 and found plenty to do on the beach. Men were still hugging the embankment, disorganized, and suffering casualties from mortar and artillery fire. Colonel Taylor summed up the situation in terse phrase: \"Two kinds of people are staying on this beach, the dead and those who are going to die - now let's get the hell out of here.\"",
+    "grade": 2,
+    "note": "The page's dash is written as a hyphen here. The script speaks the first half of the quote.",
+    "rights": "A 1945 War Department publication, in the public domain.",
+    "role": "person"
+  },
+  {
+    "id": "p-cota-har",
+    "battle": "normandy-1944",
+    "chapter": 2,
+    "piece": "Canham and Cota come ashore shortly after 0730 (Harrison)",
+    "kind": "Person, mark",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "shortly after 0730",
+    "source": {
+      "title": "Cross-Channel Attack, United States Army in World War II, The European Theater of Operations, by Gordon A. Harrison (1951), CMH Pub 7-4-1",
+      "part": "Chapter VIII, The Sixth of June",
+      "page": "p. 318",
+      "url": "https://archive.org/details/CMHPub741CrossChannelAttack/page/318/mode/1up"
+    },
+    "read": "Most hopeful was the situation roughly in the center of the regimental zone just west of les Moulins where enemy fire masked by smoke was light and ineffective, and where shortly after 0730, by great good fortune, the regimental command group with Col. Charles D. W. Canham and Brig. Gen. Norman D. Cota, the assistant division commander, came ashore.",
+    "grade": 2,
+    "note": "Agrees with row p-cota-canham.",
+    "rights": "A 1951 Department of the Army publication, in the public domain.",
+    "role": "person"
+  },
+  {
+    "id": "s2-5rn-wall",
+    "battle": "normandy-1944",
+    "chapter": 2,
+    "piece": "5th Rangers at the sea wall just before 0800",
+    "kind": "Formation",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "just before 0800",
+    "source": {
+      "title": "Omaha Beachhead (6 June-13 June 1944), American Forces in Action series, Historical Division, War Department (1945), CMH Pub 100-11 facsimile reprint",
+      "part": "D Day: The Advance from Dog White",
+      "page": "p. 62",
+      "url": "https://archive.org/details/OmahaBeachhead/page/n70/mode/1up"
+    },
+    "read": "The battalion had reached the sea wall just before 0800,",
+    "grade": 2,
+    "note": "",
+    "rights": "A 1945 War Department publication, in the public domain.",
+    "role": "position",
+    "pieceId": "5-rn",
+    "side": "us",
+    "echelon": "battalion",
+    "when": {
+      "day": "1944-06-06",
+      "from": "07:50",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "s2-tanks-dog",
+    "battle": "normandy-1944",
+    "chapter": 2,
+    "piece": "Tanks firing from the beach at the western end",
+    "kind": "Formation",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "about 0740",
+    "source": {
+      "title": "Omaha Beachhead (6 June-13 June 1944), American Forces in Action series, Historical Division, War Department (1945), CMH Pub 100-11 facsimile reprint",
+      "part": "D Day: The Advance from Dog White",
+      "page": "p. 77",
+      "url": "https://archive.org/details/OmahaBeachhead/page/n85/mode/1up"
+    },
+    "read": "Less than half of Companies A and B had reached the shelter of the sea wall, about 0740. Some tanks, firing at enemy emplacements, were scattered along the beach, but the Rangers saw no other troops and had the impression of being alone on the beach",
+    "grade": 2,
+    "note": "",
+    "rights": "A 1945 War Department publication, in the public domain.",
+    "role": "position",
+    "pieceId": "b-743",
+    "side": "us",
+    "echelon": "company",
+    "when": {
+      "day": "1944-06-06",
+      "from": "07:40",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "g-m2-lm-eb-gun1",
+    "battle": "normandy-1944",
+    "chapter": 1,
+    "piece": "Gun emplacement on the bluff east of the draw, its parapet arched to seaward, les Moulins (D-3)",
+    "kind": "Works",
+    "lat": 49.3688379,
+    "lon": -0.880312,
+    "latlon_derivation": "Read off Omaha Beachhead Map No. 2 (p. 22, 'Enemy Defenses at D-3 Draw (les Moulins)') at pixel 801, 1318 of the 1574 by 2036 px page scan (page 31 of the archive.org facsimile PDF, 200 ppi), placed through a similarity fit: the scale from the map's own bar, 375 px to 300 yards (0.7315 m a pixel); the map turned 26.7 degrees west of north so its drawn beach road lies along Boulevard de Cauvigny (OSM way 128073696) within 5 px end to end; and its drawn junction of the draw road with the beach road, pixel 503, 1026, set on row g-d3-exit. The along-shore place rests on that one anchor. The map's own north arrow reads about 24 degrees, within 3 degrees of the fit.",
+    "time": null,
+    "source": {
+      "title": "Omaha Beachhead (6 June-13 June 1944), American Forces in Action series, Historical Division, War Department (1945), CMH Pub 100-11 facsimile reprint",
+      "part": "Map No. 2, Enemy Defenses at D-3 Draw (les Moulins)",
+      "page": "p. 22",
+      "url": "https://archive.org/details/OmahaBeachhead/page/n30/mode/1up"
+    },
+    "read": "Map No. 2 legend: 'FIRE TRENCH', 'GUN EMPLACEMENT', 'CONCRETE SHELTER OR PILLBOX', 'ANTITANK DITCH', 'MINEFIELD', 'WIRE', with arrows drawn from works out over the beach. Symbol read here: gun emplacement on the bluff east of the draw, its parapet arched to seaward. The map draws no fire arrow from it; its parapet's arch faces 63.3 degrees from east, counterclockwise, on the ground.",
+    "grade": 2,
+    "note": "err_m 40 is a reading allowance for a one-anchor fit of a 1945 sketch map, not a measured residual: the draw road the map shows running straight up the draw is not today's road, which jogs east to a roundabout, so no second road junction could be matched. The map does not say whether it shows the works as found after D Day or as known before it.",
+    "rights": "A 1945 War Department publication, in the public domain.",
+    "role": "ground",
+    "derive": "sheet",
+    "err_m": 40
+  },
+  {
+    "id": "g-m2-lm-eb-gun2",
+    "battle": "normandy-1944",
+    "chapter": 1,
+    "piece": "Gun emplacement on the bluff east of the draw, its parapet arched to seaward, les Moulins (D-3)",
+    "kind": "Works",
+    "lat": 49.3686561,
+    "lon": -0.8807459,
+    "latlon_derivation": "Read off Omaha Beachhead Map No. 2 (p. 22, 'Enemy Defenses at D-3 Draw (les Moulins)') at pixel 775, 1362 of the 1574 by 2036 px page scan (page 31 of the archive.org facsimile PDF, 200 ppi), placed through a similarity fit: the scale from the map's own bar, 375 px to 300 yards (0.7315 m a pixel); the map turned 26.7 degrees west of north so its drawn beach road lies along Boulevard de Cauvigny (OSM way 128073696) within 5 px end to end; and its drawn junction of the draw road with the beach road, pixel 503, 1026, set on row g-d3-exit. The along-shore place rests on that one anchor. The map's own north arrow reads about 24 degrees, within 3 degrees of the fit.",
+    "time": null,
+    "source": {
+      "title": "Omaha Beachhead (6 June-13 June 1944), American Forces in Action series, Historical Division, War Department (1945), CMH Pub 100-11 facsimile reprint",
+      "part": "Map No. 2, Enemy Defenses at D-3 Draw (les Moulins)",
+      "page": "p. 22",
+      "url": "https://archive.org/details/OmahaBeachhead/page/n30/mode/1up"
+    },
+    "read": "Map No. 2 legend: 'FIRE TRENCH', 'GUN EMPLACEMENT', 'CONCRETE SHELTER OR PILLBOX', 'ANTITANK DITCH', 'MINEFIELD', 'WIRE', with arrows drawn from works out over the beach. Symbol read here: gun emplacement on the bluff east of the draw, its parapet arched to seaward. The map draws no fire arrow from it; its parapet's arch faces 63.3 degrees from east, counterclockwise, on the ground.",
+    "grade": 2,
+    "note": "err_m 40 is a reading allowance for a one-anchor fit of a 1945 sketch map, not a measured residual: the draw road the map shows running straight up the draw is not today's road, which jogs east to a roundabout, so no second road junction could be matched. The map does not say whether it shows the works as found after D Day or as known before it.",
+    "rights": "A 1945 War Department publication, in the public domain.",
+    "role": "ground",
+    "derive": "sheet",
+    "err_m": 40
+  },
+  {
+    "id": "g-m2-lm-eb-gun3",
+    "battle": "normandy-1944",
+    "chapter": 1,
+    "piece": "Gun emplacement on the bluff east of the draw, its parapet arched to seaward, les Moulins (D-3)",
+    "kind": "Works",
+    "lat": 49.3683156,
+    "lon": -0.8794834,
+    "latlon_derivation": "Read off Omaha Beachhead Map No. 2 (p. 22, 'Enemy Defenses at D-3 Draw (les Moulins)') at pixel 910, 1352 of the 1574 by 2036 px page scan (page 31 of the archive.org facsimile PDF, 200 ppi), placed through a similarity fit: the scale from the map's own bar, 375 px to 300 yards (0.7315 m a pixel); the map turned 26.7 degrees west of north so its drawn beach road lies along Boulevard de Cauvigny (OSM way 128073696) within 5 px end to end; and its drawn junction of the draw road with the beach road, pixel 503, 1026, set on row g-d3-exit. The along-shore place rests on that one anchor. The map's own north arrow reads about 24 degrees, within 3 degrees of the fit.",
+    "time": null,
+    "source": {
+      "title": "Omaha Beachhead (6 June-13 June 1944), American Forces in Action series, Historical Division, War Department (1945), CMH Pub 100-11 facsimile reprint",
+      "part": "Map No. 2, Enemy Defenses at D-3 Draw (les Moulins)",
+      "page": "p. 22",
+      "url": "https://archive.org/details/OmahaBeachhead/page/n30/mode/1up"
+    },
+    "read": "Map No. 2 legend: 'FIRE TRENCH', 'GUN EMPLACEMENT', 'CONCRETE SHELTER OR PILLBOX', 'ANTITANK DITCH', 'MINEFIELD', 'WIRE', with arrows drawn from works out over the beach. Symbol read here: gun emplacement on the bluff east of the draw, its parapet arched to seaward. The map draws no fire arrow from it; its parapet's arch faces 63.3 degrees from east, counterclockwise, on the ground.",
+    "grade": 2,
+    "note": "err_m 40 is a reading allowance for a one-anchor fit of a 1945 sketch map, not a measured residual: the draw road the map shows running straight up the draw is not today's road, which jogs east to a roundabout, so no second road junction could be matched. The map does not say whether it shows the works as found after D Day or as known before it.",
+    "rights": "A 1945 War Department publication, in the public domain.",
+    "role": "ground",
+    "derive": "sheet",
+    "err_m": 40
+  },
+  {
+    "id": "g-m2-lm-eb-gun4",
+    "battle": "normandy-1944",
+    "chapter": 1,
+    "piece": "Gun emplacement on the 40 m contour east of the draw, its parapet arched to seaward, les Moulins (D-3)",
+    "kind": "Works",
+    "lat": 49.368417,
+    "lon": -0.8803315,
+    "latlon_derivation": "Read off Omaha Beachhead Map No. 2 (p. 22, 'Enemy Defenses at D-3 Draw (les Moulins)') at pixel 828, 1376 of the 1574 by 2036 px page scan (page 31 of the archive.org facsimile PDF, 200 ppi), placed through a similarity fit: the scale from the map's own bar, 375 px to 300 yards (0.7315 m a pixel); the map turned 26.7 degrees west of north so its drawn beach road lies along Boulevard de Cauvigny (OSM way 128073696) within 5 px end to end; and its drawn junction of the draw road with the beach road, pixel 503, 1026, set on row g-d3-exit. The along-shore place rests on that one anchor. The map's own north arrow reads about 24 degrees, within 3 degrees of the fit.",
+    "time": null,
+    "source": {
+      "title": "Omaha Beachhead (6 June-13 June 1944), American Forces in Action series, Historical Division, War Department (1945), CMH Pub 100-11 facsimile reprint",
+      "part": "Map No. 2, Enemy Defenses at D-3 Draw (les Moulins)",
+      "page": "p. 22",
+      "url": "https://archive.org/details/OmahaBeachhead/page/n30/mode/1up"
+    },
+    "read": "Map No. 2 legend: 'FIRE TRENCH', 'GUN EMPLACEMENT', 'CONCRETE SHELTER OR PILLBOX', 'ANTITANK DITCH', 'MINEFIELD', 'WIRE', with arrows drawn from works out over the beach. Symbol read here: gun emplacement on the 40 m contour east of the draw, its parapet arched to seaward. The map draws no fire arrow from it; its parapet's arch faces 63.3 degrees from east, counterclockwise, on the ground.",
+    "grade": 2,
+    "note": "err_m 40 is a reading allowance for a one-anchor fit of a 1945 sketch map, not a measured residual: the draw road the map shows running straight up the draw is not today's road, which jogs east to a roundabout, so no second road junction could be matched. The map does not say whether it shows the works as found after D Day or as known before it.",
+    "rights": "A 1945 War Department publication, in the public domain.",
+    "role": "ground",
+    "derive": "sheet",
+    "err_m": 40
   }
 ]

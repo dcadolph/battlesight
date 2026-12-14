@@ -54,5 +54,45 @@
   "picketts-charge-n6.m4a": {
     "ms": 2987,
     "textHash": "288add148266b5ea5d0f6f44306f4ab7ee444a72d37c9075414a26854517f327"
+  },
+  "july1-morning-v2-n0.m4a": {
+    "ms": 4373,
+    "textHash": "9e72beeed9d6878a8da18aa4204884892070e05d934537887f3f830b771d6805"
+  },
+  "july1-morning-v2-n1.m4a": {
+    "ms": 12544,
+    "textHash": "8390ea9851fcdf975c35a684e65e4cac160092b37f16c42e00382d3d9946cecd"
+  },
+  "july1-morning-v2-n3.m4a": {
+    "ms": 6869,
+    "textHash": "e26f963b9803b9d0f95356aae338444463fed31f68cac210ab5101eaefa547e8"
+  },
+  "july1-morning-v2-n7.m4a": {
+    "ms": 9920,
+    "textHash": "7c71c8440d0ebdf1ab20c905b035963f9ebca0ef71cbb60327c7d1d64e5176dd"
+  },
+  "picketts-charge-v2-n0.m4a": {
+    "ms": 6933,
+    "textHash": "67d1dc1c88efc711c4454bf498472b12cb4f0fa3cfba87581a4d4cf7018986ee"
+  },
+  "picketts-charge-v2-n1.m4a": {
+    "ms": 9067,
+    "textHash": "538ad6fab14770285ba67183421ab94cf11f303d3d08a6315da2116958dcbd0a"
+  },
+  "picketts-charge-v2-n3.m4a": {
+    "ms": 8448,
+    "textHash": "30210b43e1c1d8b1187c030de6db5936c1b0d6132f5a413b66f95e37b519a53e"
+  },
+  "picketts-charge-v2-n6.m4a": {
+    "ms": 7595,
+    "textHash": "0c5a2334e21a0569ff443e76795f81128fd47fc2fc20fc19aa7121bd6066ae65"
+  },
+  "picketts-charge-v2-n7.m4a": {
+    "ms": 4117,
+    "textHash": "fb7e350c2cecff63e8a1433d47280aa72cb7d8733a89ca96b9c6c2464c6da7a1"
+  },
+  "picketts-charge-v2-n8.m4a": {
+    "ms": 4821,
+    "textHash": "6eff0c3494fe39e2a1aed8a8cd44df72f3c48a53f0d1d6869b8c59d1aba451a4"
   }
 }

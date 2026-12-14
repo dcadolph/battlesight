@@ -7163,5 +7163,113 @@
     "note": "Served as web/public/scenes/gettysburg-1863/period-1863.json, the same layers the two studies draw.",
     "rights": "Federal government data. Access constraints \"None.\" No license field and no required credit line.",
     "role": "ground"
+  },
+  {
+    "id": "q-hill-advance",
+    "battle": "gettysburg-1863",
+    "chapter": 1,
+    "piece": "Why Heth's division marched on July 1",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "the next morning",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Lieut. Gen. Ambrose P. Hill, commanding Third Army Corps (November, 1863)",
+      "page": "p. 607",
+      "url": "https://archive.org/details/warofrebellion272unit"
+    },
+    "read": "On arriving at Cashtown, General Heth, who had sent forward Pettigrew's brigade to Gettysburg, reported that Pettigrew had encountered the enemy at Gettysburg (principally cavalry), but in what force he could not determine. A courier was then dispatched with this information to the general commanding, and with orders to start Anderson early; also to General Ewell, informing him, and that I intended to advance the next morning and discover what was in my front. On July 1, at 5 a. m., Heth took up the line of march, with Pegram's battalion of artillery, followed by Pender",
+    "grade": 2,
+    "note": "Read in the archive.org full text of the University of Illinois scan, at the page headed 607. The OCR reads 'mv' for 'my' and 'J uly' for 'July'; the words above are corrected only there. Check the page image before quoting.",
+    "role": "claim",
+    "side": "c"
+  },
+  {
+    "id": "q-hancock-report",
+    "battle": "gettysburg-1863",
+    "chapter": 8,
+    "piece": "Hancock, commanding the Second Corps, wounded",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "toward the close of the main contest",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Reports of Maj. Gen. Winfield S. Hancock, U. S. Army, commanding Second Army Corps",
+      "page": "p. 366, 375",
+      "url": "https://archive.org/details/warofrebellion271unit"
+    },
+    "read": "Reports of Maj. Gen. Winfield S. Hancock, U. S. Army, commanding Second Army Corps. ... Toward the close of the main contest, I had the misfortune to lose the valuable services of a distinguished officer, Brig. Gen. John Gibbon, commanding Second Division, who was severely wounded. A short time afterward I was myself wounded, but was enabled to remain on the field until the action was entirely over, when I transferred the command to Brigadier-General Caldwell.",
+    "grade": 2,
+    "note": "Read in the archive.org full text of the University of Illinois scan: the report's heading at page 366 and the wounding at page 375. The place of the wounding is row x-hancock-wounded.",
+    "role": "person",
+    "side": "u",
+    "when": {
+      "day": "1863-07-03",
+      "precision": "order"
+    }
+  },
+  {
+    "id": "g-battery-d5-lrt",
+    "battle": "gettysburg-1863",
+    "chapter": 8,
+    "piece": "Battery D, 5th U.S. Artillery (Rittenhouse) on Little Round Top",
+    "kind": "Gun line, monument position",
+    "lat": 39.792056,
+    "lon": -77.236611,
+    "latlon_derivation": "Stone Sentinels coordinate converted: 39°47'31.4\"N 77°14'11.8\"W.",
+    "time": "July 3, in the afternoon",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: 5th United States Artillery, Battery D",
+      "part": "Monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/us-regulars/us-artillery/5th-us-artillery-battery-d/"
+    },
+    "read": "Battery D Fifth U.S. Artillery. Six Rifled 10 Pounders. Lieut. Charles E. Hazlett commanding. July 2. Marched to the left of the Union line about 4.30 p.m. ... Immediately upon taking position here at 5:45 opened fire upon the Confederates who were engaging the Division. ... Lieut. Hazlett was mortally wounded and the command devolved upon Lieut. Benjamin F. Rittenhouse. July 3. Remained in position and in the afternoon did effective service on the lines of infantry engaged in Longstreet's Assault. Page location: 'south of Gettysburg on the summit of Little Round Top. It is just to the west of the parking area. (39°47'31.4\"N 77°14'11.8\"W)'.",
+    "grade": 1,
+    "note": "Hunt (part 1 p. 238): 'Rittenhouse was in an excellent position for the service of his rifled guns, on the top of Round Top.' Peyton (row u-flank-guns-peyton) names a battery 'posted on the mountain, about 1 mile to our right, which enfiladed nearly our entire line'.",
+    "role": "gun",
+    "pieceId": "rittenhouse-battery",
+    "side": "u",
+    "echelon": "battery",
+    "when": {
+      "day": "1863-07-03",
+      "part": "afternoon",
+      "precision": "part"
+    },
+    "derive": "page-line"
+  },
+  {
+    "id": "g-battery-g4-cemetery",
+    "battle": "gettysburg-1863",
+    "chapter": 8,
+    "piece": "Battery G, 4th U.S. Artillery (Bancroft) in the cemetery on Cemetery Hill",
+    "kind": "Gun line, monument position",
+    "lat": 39.82,
+    "lon": -77.230667,
+    "latlon_derivation": "Stone Sentinels coordinate converted: 39°49'12.0\"N 77°13'50.4\"W, the monument in the National Cemetery.",
+    "time": "July 3, about 2 p.m. until the repulse",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: 4th United States Artillery, Battery G",
+      "part": "Monument text as transcribed on the page, with the page's own coordinate lines",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/us-regulars/us-artillery/4th-us-artillery-battery-g/"
+    },
+    "read": "Battery G Fourth U. S. Artillery. Six 12 Pounders. ... Lieut. Eugene A. Bancroft commanding [monument in the National Cemetery]. ... About 5 p.m. took position on Cemetery Hill. July 2. Moved to rear of Cemetery facing Baltimore Pike. In action at the Cemetery from 4.30 p.m. until 7 p.m. July 3. About 2 p.m. two sections were engaged in the Cemetery until the repulse o the Confederates. ... The second monument to Battery G is south of Gettysburg on the east side of the National Cemetery. (39°49'12.0\"N 77°13'50.4\"W)",
+    "grade": 1,
+    "note": "One of the Eleventh Corps batteries on Cemetery Hill; Osborn (row u-flank-guns-osborn) gives the fire from the hill into the left of the column. The monument stands on the east side of the cemetery; the tablet puts the two sections 'in the Cemetery' without a closer place.",
+    "role": "gun",
+    "pieceId": "bancroft-battery",
+    "side": "u",
+    "echelon": "battery",
+    "when": {
+      "day": "1863-07-03",
+      "from": "14:00",
+      "precision": "hour"
+    },
+    "derive": "page-line"
   }
 ]

@@ -1284,8 +1284,8 @@
             },
             "tilt": {
               "c": [
-                -77.248,
-                39.8404
+                -77.2492,
+                39.8412
               ],
               "z": 15.75,
               "p": 50,
@@ -1433,6 +1433,2680 @@
             "out": [
               62300,
               66300
+            ]
+          }
+        ],
+        "narrow": 0.8
+      }
+    },
+    {
+      "id": "july1-afternoon",
+      "day": "July 1",
+      "act": "Day 1",
+      "clock": [
+        {
+          "at": 0,
+          "text": "July 1 · about noon",
+          "row": "c-rodes-tablet"
+        },
+        {
+          "at": 12400,
+          "text": "July 1 · about 1 p.m.",
+          "row": "c-rout-nps"
+        },
+        {
+          "at": 27600,
+          "text": "July 1 · about 2:45 p.m.",
+          "row": "c-jones-tablet"
+        },
+        {
+          "at": 37800,
+          "text": "July 1 · about 3 p.m.",
+          "row": "c-gordon-tablet"
+        },
+        {
+          "at": 49800,
+          "text": "July 1 · about 4 p.m.",
+          "row": "u-doubleday-retire"
+        },
+        {
+          "at": 59600,
+          "text": "July 1 · about 4:10 p.m.",
+          "row": "u-howard-retreat"
+        },
+        {
+          "at": 71200,
+          "text": "July 1 · about 4:30 p.m.",
+          "row": "u-howard-retreat"
+        },
+        {
+          "at": 82600,
+          "text": "July 1 · about 5 p.m.",
+          "row": "c-rout-nps"
+        }
+      ],
+      "title": "The Line Breaks",
+      "kicker": "Gettysburg · July 1, 1863 · Afternoon",
+      "endMs": 98000,
+      "sentences": [
+        {
+          "at": 2400,
+          "text": "About noon, Rodes's Confederate division reaches Oak Hill, at the north end of Oak Ridge, and about one o'clock its guns open fire on the flank of the Union First Corps.",
+          "clip": "july1-afternoon-n0.m4a",
+          "refs": [
+            {
+              "text": "Rodes's",
+              "person": {
+                "name": "Robert E. Rodes",
+                "link": "https://en.wikipedia.org/wiki/Robert_E._Rodes"
+              }
+            }
+          ]
+        },
+        {
+          "at": 12400,
+          "text": "Iverson's North Carolina brigade advances on Union infantry behind a hidden stone wall on Oak Ridge. Iverson wrote that five hundred of his men were left lying dead and wounded on a line as straight as a dress parade.",
+          "clip": "july1-afternoon-n1.m4a",
+          "refs": [
+            {
+              "text": "Iverson's",
+              "person": {
+                "name": "Alfred Iverson Jr.",
+                "link": "https://en.wikipedia.org/wiki/Alfred_Iverson_Jr."
+              }
+            }
+          ]
+        },
+        {
+          "at": 27600,
+          "text": "That afternoon, Jubal Early's division comes down the Harrisburg Road from the northeast, against the open right flank of the Eleventh Corps.",
+          "clip": "july1-afternoon-n2.m4a",
+          "refs": [
+            {
+              "text": "Jubal Early's",
+              "person": {
+                "name": "Jubal Early",
+                "link": "https://en.wikipedia.org/wiki/Jubal_Early"
+              }
+            }
+          ]
+        },
+        {
+          "at": 37800,
+          "text": "About three o'clock, Gordon's Georgians and Doles's brigade strike Barlow's division on its knoll. Barlow falls severely wounded, and the Eleventh Corps line breaks.",
+          "clip": "july1-afternoon-n3.m4a",
+          "refs": [
+            {
+              "text": "Gordon's",
+              "person": {
+                "name": "John Brown Gordon",
+                "link": "https://en.wikipedia.org/wiki/John_Brown_Gordon"
+              }
+            },
+            {
+              "text": "Doles's",
+              "person": {
+                "name": "George P. Doles",
+                "link": "https://en.wikipedia.org/wiki/George_P._Doles"
+              }
+            },
+            {
+              "text": "Barlow falls",
+              "mark": "barlow-wounded"
+            }
+          ]
+        },
+        {
+          "at": 49800,
+          "text": "To the west, Hill's brigades push the First Corps off McPherson's Ridge. Its men make a last stand at the seminary, then fall back too.",
+          "clip": "july1-afternoon-n4.m4a",
+          "refs": [
+            {
+              "text": "Hill's",
+              "person": {
+                "name": "A. P. Hill",
+                "link": "https://en.wikipedia.org/wiki/A._P._Hill"
+              }
+            }
+          ]
+        },
+        {
+          "at": 59600,
+          "text": "A little after four, Howard orders both corps back to Cemetery Hill. They crowd through the streets of the town, while Coster's brigade stands beyond it to cover them.",
+          "clip": "july1-afternoon-n5.m4a",
+          "refs": [
+            {
+              "text": "Howard",
+              "person": {
+                "name": "Oliver O. Howard",
+                "link": "https://en.wikipedia.org/wiki/Oliver_O._Howard"
+              }
+            },
+            {
+              "text": "Coster's",
+              "person": {
+                "name": "Charles R. Coster",
+                "link": "https://en.wikipedia.org/wiki/Charles_R._Coster"
+              }
+            }
+          ]
+        },
+        {
+          "at": 71200,
+          "text": "As the troops fall back, Hancock arrives, sent by Meade, and helps rally them on Cemetery Hill, around Steinwehr's division, which Howard had posted there.",
+          "clip": "july1-afternoon-n6.m4a",
+          "refs": [
+            {
+              "text": "Hancock",
+              "person": {
+                "name": "Winfield Scott Hancock",
+                "link": "https://en.wikipedia.org/wiki/Winfield_Scott_Hancock"
+              }
+            },
+            {
+              "text": "Meade",
+              "person": {
+                "name": "George Meade",
+                "link": "https://en.wikipedia.org/wiki/George_Meade"
+              }
+            },
+            {
+              "text": "Steinwehr's",
+              "person": {
+                "name": "Adolph von Steinwehr",
+                "link": "https://en.wikipedia.org/wiki/Adolph_von_Steinwehr"
+              }
+            }
+          ]
+        },
+        {
+          "at": 82600,
+          "text": "Lee, who reached the field about three, later wrote that General Ewell was to carry the hill if he found it practicable. Ewell waits for Johnson's division, and that evening, Cemetery Hill is not attacked.",
+          "clip": "july1-afternoon-n7.m4a",
+          "refs": [
+            {
+              "text": "Lee",
+              "person": {
+                "name": "Robert E. Lee",
+                "link": "https://en.wikipedia.org/wiki/Robert_E._Lee"
+              }
+            },
+            {
+              "text": "General Ewell",
+              "person": {
+                "name": "Richard S. Ewell",
+                "link": "https://en.wikipedia.org/wiki/Richard_S._Ewell"
+              }
+            },
+            {
+              "text": "Johnson's",
+              "person": {
+                "name": "Edward Johnson",
+                "link": "https://en.wikipedia.org/wiki/Edward_Johnson_%28general%29"
+              }
+            }
+          ]
+        }
+      ],
+      "pieces": [
+        {
+          "id": "baxter",
+          "name": "Baxter",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.8436,
+              "lon": -77.2421,
+              "face": 90,
+              "len": 300,
+              "depth": 40,
+              "row": "u-baxter-tablet"
+            },
+            {
+              "t": 19000,
+              "lat": 39.8436,
+              "lon": -77.2421,
+              "face": 90,
+              "len": 300,
+              "depth": 40,
+              "row": "u-baxter-tablet"
+            },
+            {
+              "t": 21000,
+              "lat": 39.8431,
+              "lon": -77.2426,
+              "face": 165,
+              "len": 300,
+              "depth": 40,
+              "row": "u-baxter-tablet"
+            },
+            {
+              "t": 53500,
+              "lat": 39.8431,
+              "lon": -77.2426,
+              "face": 165,
+              "len": 300,
+              "depth": 40,
+              "row": "u-baxter-tablet"
+            },
+            {
+              "t": 56500,
+              "lat": 39.8392,
+              "lon": -77.2424,
+              "face": -90,
+              "len": 70,
+              "depth": 170,
+              "row": "u-doubleday-retire",
+              "ease": "linear"
+            },
+            {
+              "t": 59000,
+              "lat": 39.833,
+              "lon": -77.2398,
+              "face": -60,
+              "len": 70,
+              "depth": 170,
+              "row": "u-doubleday-retire",
+              "ease": "linear"
+            },
+            {
+              "t": 61000,
+              "lat": 39.8309,
+              "lon": -77.2367,
+              "face": 0,
+              "len": 70,
+              "depth": 170,
+              "row": "f-town-streets",
+              "ease": "linear"
+            },
+            {
+              "t": 62600,
+              "lat": 39.8309,
+              "lon": -77.2334,
+              "face": -45,
+              "len": 70,
+              "depth": 170,
+              "row": "f-town-streets",
+              "ease": "linear"
+            },
+            {
+              "t": 66400,
+              "lat": 39.8255,
+              "lon": -77.2332,
+              "face": -90,
+              "len": 70,
+              "depth": 170,
+              "row": "f-town-streets",
+              "ease": "linear"
+            },
+            {
+              "t": 69000,
+              "lat": 39.8226,
+              "lon": -77.232,
+              "face": -90,
+              "len": 70,
+              "depth": 170,
+              "row": "u-howard-retreat",
+              "ease": "linear"
+            },
+            {
+              "t": 71000,
+              "lat": 39.8222,
+              "lon": -77.2318,
+              "face": 90,
+              "len": 260,
+              "depth": 40,
+              "row": "u-howard-retreat",
+              "ease": "stop"
+            }
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 16000,
+              "to": 19500
+            },
+            {
+              "kind": "fight",
+              "from": 19800,
+              "to": 23800
+            },
+            {
+              "kind": "fight",
+              "from": 49500,
+              "to": 53500
+            },
+            {
+              "kind": "waver",
+              "from": 53500,
+              "to": 71500,
+              "ramp": 1500,
+              "stragglers": true
+            }
+          ],
+          "named": [
+            [
+              2600,
+              12000,
+              600,
+              1000
+            ],
+            [
+              19500,
+              25300
+            ],
+            [
+              71200,
+              80200
+            ]
+          ]
+        },
+        {
+          "id": "paul",
+          "name": "Paul",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.8336,
+              "lon": -77.2441,
+              "face": 180,
+              "len": 280,
+              "depth": 40,
+              "row": "u-paul-tablet"
+            },
+            {
+              "t": 29000,
+              "lat": 39.8336,
+              "lon": -77.2441,
+              "face": 180,
+              "len": 280,
+              "depth": 40,
+              "row": "u-paul-tablet"
+            },
+            {
+              "t": 33000,
+              "lat": 39.8417,
+              "lon": -77.243,
+              "face": 150,
+              "len": 280,
+              "depth": 40,
+              "row": "u-paul-tablet",
+              "ease": "march"
+            },
+            {
+              "t": 53500,
+              "lat": 39.8417,
+              "lon": -77.243,
+              "face": 150,
+              "len": 280,
+              "depth": 40,
+              "row": "u-paul-tablet"
+            },
+            {
+              "t": 56800,
+              "lat": 39.8378,
+              "lon": -77.2424,
+              "face": -90,
+              "len": 70,
+              "depth": 170,
+              "row": "u-doubleday-retire",
+              "ease": "linear"
+            },
+            {
+              "t": 59400,
+              "lat": 39.8322,
+              "lon": -77.2394,
+              "face": -60,
+              "len": 70,
+              "depth": 170,
+              "row": "u-doubleday-retire",
+              "ease": "linear"
+            },
+            {
+              "t": 61400,
+              "lat": 39.8308,
+              "lon": -77.2367,
+              "face": 0,
+              "len": 70,
+              "depth": 170,
+              "row": "f-town-streets",
+              "ease": "linear"
+            },
+            {
+              "t": 63000,
+              "lat": 39.8308,
+              "lon": -77.2334,
+              "face": -45,
+              "len": 70,
+              "depth": 170,
+              "row": "f-town-streets",
+              "ease": "linear"
+            },
+            {
+              "t": 67000,
+              "lat": 39.8255,
+              "lon": -77.2333,
+              "face": -90,
+              "len": 70,
+              "depth": 170,
+              "row": "f-town-streets",
+              "ease": "linear"
+            },
+            {
+              "t": 70000,
+              "lat": 39.8216,
+              "lon": -77.2338,
+              "face": -90,
+              "len": 70,
+              "depth": 170,
+              "row": "u-howard-retreat",
+              "ease": "linear"
+            },
+            {
+              "t": 72000,
+              "lat": 39.8212,
+              "lon": -77.234,
+              "face": 90,
+              "len": 240,
+              "depth": 40,
+              "row": "u-howard-retreat",
+              "ease": "stop"
+            }
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 49500,
+              "to": 53500
+            },
+            {
+              "kind": "waver",
+              "from": 53000,
+              "to": 72000,
+              "ramp": 1500
+            }
+          ],
+          "named": [
+            [
+              29000,
+              36000
+            ]
+          ]
+        },
+        {
+          "id": "stone",
+          "name": "Stone",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.8375,
+              "lon": -77.2515,
+              "face": 180,
+              "len": 300,
+              "depth": 40,
+              "row": "u-stone-tablet"
+            },
+            {
+              "t": 46800,
+              "lat": 39.8375,
+              "lon": -77.2515,
+              "face": 180,
+              "len": 300,
+              "depth": 40,
+              "row": "u-stone-tablet"
+            },
+            {
+              "t": 49800,
+              "lat": 39.834,
+              "lon": -77.2453,
+              "face": 180,
+              "len": 280,
+              "depth": 40,
+              "row": "u-seminary-last-stand",
+              "ease": "march"
+            },
+            {
+              "t": 55500,
+              "lat": 39.834,
+              "lon": -77.2453,
+              "face": 180,
+              "len": 280,
+              "depth": 40,
+              "row": "u-seminary-last-stand"
+            },
+            {
+              "t": 58000,
+              "lat": 39.8325,
+              "lon": -77.24,
+              "face": 0,
+              "len": 70,
+              "depth": 170,
+              "row": "u-doubleday-retire",
+              "ease": "linear"
+            },
+            {
+              "t": 60000,
+              "lat": 39.8309,
+              "lon": -77.2367,
+              "face": 0,
+              "len": 70,
+              "depth": 170,
+              "row": "f-town-streets",
+              "ease": "linear"
+            },
+            {
+              "t": 61800,
+              "lat": 39.8309,
+              "lon": -77.2334,
+              "face": -45,
+              "len": 70,
+              "depth": 170,
+              "row": "f-town-streets",
+              "ease": "linear"
+            },
+            {
+              "t": 65800,
+              "lat": 39.825,
+              "lon": -77.2332,
+              "face": -90,
+              "len": 70,
+              "depth": 170,
+              "row": "f-town-streets",
+              "ease": "linear"
+            },
+            {
+              "t": 68800,
+              "lat": 39.8212,
+              "lon": -77.2326,
+              "face": -90,
+              "len": 70,
+              "depth": 170,
+              "row": "u-howard-retreat",
+              "ease": "linear"
+            },
+            {
+              "t": 71000,
+              "lat": 39.8205,
+              "lon": -77.232,
+              "face": 90,
+              "len": 240,
+              "depth": 40,
+              "row": "u-howard-retreat",
+              "ease": "stop"
+            }
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 34000,
+              "to": 46500
+            },
+            {
+              "kind": "fight",
+              "from": 51500,
+              "to": 55500
+            },
+            {
+              "kind": "waver",
+              "from": 55500,
+              "to": 71500,
+              "ramp": 1500
+            }
+          ],
+          "named": [
+            [
+              2600,
+              12000,
+              600,
+              1000
+            ],
+            [
+              49800,
+              57500
+            ]
+          ]
+        },
+        {
+          "id": "iron",
+          "name": "Iron Brigade",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.835,
+              "lon": -77.2528,
+              "face": 180,
+              "len": 380,
+              "depth": 40,
+              "row": "u-meredith-tablet"
+            },
+            {
+              "t": 46800,
+              "lat": 39.835,
+              "lon": -77.2528,
+              "face": 180,
+              "len": 380,
+              "depth": 40,
+              "row": "u-meredith-tablet"
+            },
+            {
+              "t": 50000,
+              "lat": 39.8318,
+              "lon": -77.2455,
+              "face": 180,
+              "len": 300,
+              "depth": 40,
+              "row": "u-seminary-last-stand",
+              "ease": "march"
+            },
+            {
+              "t": 55500,
+              "lat": 39.8318,
+              "lon": -77.2455,
+              "face": 180,
+              "len": 300,
+              "depth": 40,
+              "row": "u-seminary-last-stand"
+            },
+            {
+              "t": 58200,
+              "lat": 39.832,
+              "lon": -77.24,
+              "face": 0,
+              "len": 70,
+              "depth": 170,
+              "row": "u-doubleday-retire",
+              "ease": "linear"
+            },
+            {
+              "t": 60300,
+              "lat": 39.8308,
+              "lon": -77.2367,
+              "face": 0,
+              "len": 70,
+              "depth": 170,
+              "row": "f-town-streets",
+              "ease": "linear"
+            },
+            {
+              "t": 62300,
+              "lat": 39.8308,
+              "lon": -77.2334,
+              "face": -45,
+              "len": 70,
+              "depth": 170,
+              "row": "f-town-streets",
+              "ease": "linear"
+            },
+            {
+              "t": 66500,
+              "lat": 39.8245,
+              "lon": -77.2333,
+              "face": -90,
+              "len": 70,
+              "depth": 170,
+              "row": "f-town-streets",
+              "ease": "linear"
+            },
+            {
+              "t": 69500,
+              "lat": 39.8203,
+              "lon": -77.233,
+              "face": -90,
+              "len": 70,
+              "depth": 170,
+              "row": "u-howard-retreat",
+              "ease": "linear"
+            },
+            {
+              "t": 72000,
+              "lat": 39.8197,
+              "lon": -77.2328,
+              "face": 90,
+              "len": 240,
+              "depth": 40,
+              "row": "u-howard-retreat",
+              "ease": "stop"
+            }
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 34000,
+              "to": 46500
+            },
+            {
+              "kind": "fight",
+              "from": 51500,
+              "to": 55500
+            },
+            {
+              "kind": "waver",
+              "from": 55500,
+              "to": 72000,
+              "ramp": 1500
+            }
+          ],
+          "named": [
+            [
+              2600,
+              12000,
+              600,
+              1000
+            ],
+            [
+              49800,
+              57500
+            ]
+          ]
+        },
+        {
+          "id": "amsberg",
+          "name": "Von Amsberg",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 11000,
+              "lat": 39.8372,
+              "lon": -77.2335,
+              "face": 90,
+              "len": 70,
+              "depth": 170,
+              "row": "u-schurz-report"
+            },
+            {
+              "t": 17000,
+              "lat": 39.8408,
+              "lon": -77.2348,
+              "face": 120,
+              "len": 350,
+              "depth": 40,
+              "row": "u-schimmelfennig-brigade-tablet",
+              "ease": "march"
+            },
+            {
+              "t": 46500,
+              "lat": 39.8408,
+              "lon": -77.2348,
+              "face": 120,
+              "len": 350,
+              "depth": 40,
+              "row": "u-schimmelfennig-brigade-tablet"
+            },
+            {
+              "t": 50000,
+              "lat": 39.8387,
+              "lon": -77.2334,
+              "face": -90,
+              "len": 70,
+              "depth": 170,
+              "row": "u-schimmelfennig-brigade-tablet",
+              "ease": "linear"
+            },
+            {
+              "t": 56000,
+              "lat": 39.8309,
+              "lon": -77.2333,
+              "face": -90,
+              "len": 70,
+              "depth": 170,
+              "row": "f-town-streets",
+              "ease": "linear"
+            },
+            {
+              "t": 58000,
+              "lat": 39.8287,
+              "lon": -77.2333,
+              "face": -90,
+              "len": 70,
+              "depth": 170,
+              "row": "f-town-streets",
+              "ease": "linear"
+            },
+            {
+              "t": 60000,
+              "lat": 39.8285,
+              "lon": -77.2311,
+              "face": 0,
+              "len": 70,
+              "depth": 170,
+              "row": "f-town-streets",
+              "ease": "linear"
+            },
+            {
+              "t": 64000,
+              "lat": 39.8235,
+              "lon": -77.231,
+              "face": -90,
+              "len": 70,
+              "depth": 170,
+              "row": "f-town-streets",
+              "ease": "linear"
+            },
+            {
+              "t": 67000,
+              "lat": 39.8226,
+              "lon": -77.229,
+              "face": -45,
+              "len": 70,
+              "depth": 170,
+              "row": "u-howard-retreat",
+              "ease": "linear"
+            },
+            {
+              "t": 69000,
+              "lat": 39.8226,
+              "lon": -77.2284,
+              "face": 90,
+              "len": 240,
+              "depth": 40,
+              "row": "u-schurz-cemetery",
+              "ease": "stop"
+            }
+          ],
+          "alpha": [
+            [
+              11000,
+              0
+            ],
+            [
+              12500,
+              1
+            ]
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 31000,
+              "to": 46500
+            },
+            {
+              "kind": "broken",
+              "from": 46500,
+              "to": 50000
+            },
+            {
+              "kind": "waver",
+              "from": 50000,
+              "to": 69000,
+              "ramp": 600,
+              "sway": 0.5,
+              "stragglers": true
+            }
+          ],
+          "named": [
+            [
+              17000,
+              26000
+            ],
+            [
+              59600,
+              66500
+            ]
+          ]
+        },
+        {
+          "id": "krzyz",
+          "name": "Krzyzanowski",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 11500,
+              "lat": 39.838,
+              "lon": -77.2311,
+              "face": 90,
+              "len": 70,
+              "depth": 170,
+              "row": "u-krzyzanowski-tablet"
+            },
+            {
+              "t": 18000,
+              "lat": 39.8434,
+              "lon": -77.229,
+              "face": 95,
+              "len": 340,
+              "depth": 40,
+              "row": "u-krzyzanowski-tablet",
+              "ease": "march"
+            },
+            {
+              "t": 46500,
+              "lat": 39.8434,
+              "lon": -77.229,
+              "face": 95,
+              "len": 340,
+              "depth": 40,
+              "row": "u-krzyzanowski-tablet"
+            },
+            {
+              "t": 49500,
+              "lat": 39.84,
+              "lon": -77.2311,
+              "face": -90,
+              "len": 70,
+              "depth": 170,
+              "row": "u-krzyzanowski-tablet",
+              "ease": "linear"
+            },
+            {
+              "t": 55000,
+              "lat": 39.834,
+              "lon": -77.2311,
+              "face": -90,
+              "len": 70,
+              "depth": 170,
+              "row": "f-town-streets",
+              "ease": "linear"
+            },
+            {
+              "t": 58500,
+              "lat": 39.8311,
+              "lon": -77.2311,
+              "face": -90,
+              "len": 70,
+              "depth": 170,
+              "row": "f-town-streets",
+              "ease": "linear"
+            },
+            {
+              "t": 63000,
+              "lat": 39.825,
+              "lon": -77.231,
+              "face": -90,
+              "len": 70,
+              "depth": 170,
+              "row": "f-town-streets",
+              "ease": "linear"
+            },
+            {
+              "t": 66500,
+              "lat": 39.8224,
+              "lon": -77.2297,
+              "face": -45,
+              "len": 70,
+              "depth": 170,
+              "row": "u-howard-retreat",
+              "ease": "linear"
+            },
+            {
+              "t": 69500,
+              "lat": 39.8232,
+              "lon": -77.2268,
+              "face": 90,
+              "len": 240,
+              "depth": 40,
+              "row": "u-schurz-cemetery",
+              "ease": "stop"
+            }
+          ],
+          "alpha": [
+            [
+              11500,
+              0
+            ],
+            [
+              13000,
+              1
+            ]
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 31000,
+              "to": 46500
+            },
+            {
+              "kind": "broken",
+              "from": 46500,
+              "to": 49500
+            },
+            {
+              "kind": "waver",
+              "from": 49500,
+              "to": 69500,
+              "ramp": 600,
+              "sway": 0.5,
+              "stragglers": true
+            }
+          ],
+          "named": [
+            [
+              17000,
+              26000
+            ],
+            [
+              59600,
+              66500
+            ]
+          ]
+        },
+        {
+          "id": "barlow",
+          "name": "Barlow",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 13500,
+              "lat": 39.8394,
+              "lon": -77.2266,
+              "face": 90,
+              "len": 70,
+              "depth": 170,
+              "row": "u-ames-report"
+            },
+            {
+              "t": 20000,
+              "lat": 39.8458,
+              "lon": -77.2262,
+              "face": 60,
+              "len": 380,
+              "depth": 40,
+              "row": "u-barlow-div-tablet",
+              "ease": "march"
+            },
+            {
+              "t": 44500,
+              "lat": 39.8458,
+              "lon": -77.2262,
+              "face": 60,
+              "len": 380,
+              "depth": 40,
+              "row": "u-barlow-div-tablet"
+            },
+            {
+              "t": 48500,
+              "lat": 39.8405,
+              "lon": -77.2259,
+              "face": -90,
+              "len": 70,
+              "depth": 170,
+              "row": "u-ames-report",
+              "ease": "linear"
+            },
+            {
+              "t": 50500,
+              "lat": 39.8389,
+              "lon": -77.227,
+              "face": -135,
+              "len": 70,
+              "depth": 170,
+              "row": "u-ames-report",
+              "ease": "linear"
+            },
+            {
+              "t": 53000,
+              "lat": 39.8372,
+              "lon": -77.229,
+              "face": -135,
+              "len": 70,
+              "depth": 170,
+              "row": "u-ames-report",
+              "ease": "linear"
+            },
+            {
+              "t": 56000,
+              "lat": 39.834,
+              "lon": -77.2311,
+              "face": -90,
+              "len": 70,
+              "depth": 170,
+              "row": "f-town-streets",
+              "ease": "linear"
+            },
+            {
+              "t": 59500,
+              "lat": 39.83,
+              "lon": -77.2311,
+              "face": -90,
+              "len": 70,
+              "depth": 170,
+              "row": "f-town-streets",
+              "ease": "linear"
+            },
+            {
+              "t": 63500,
+              "lat": 39.8245,
+              "lon": -77.2309,
+              "face": -90,
+              "len": 70,
+              "depth": 170,
+              "row": "f-town-streets",
+              "ease": "linear"
+            },
+            {
+              "t": 67000,
+              "lat": 39.8224,
+              "lon": -77.2288,
+              "face": -45,
+              "len": 70,
+              "depth": 170,
+              "row": "u-howard-retreat",
+              "ease": "linear"
+            },
+            {
+              "t": 70000,
+              "lat": 39.8219,
+              "lon": -77.2262,
+              "face": 90,
+              "len": 240,
+              "depth": 40,
+              "row": "u-schurz-cemetery",
+              "ease": "stop"
+            }
+          ],
+          "alpha": [
+            [
+              13500,
+              0
+            ],
+            [
+              15000,
+              1
+            ]
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 37500,
+              "to": 44500
+            },
+            {
+              "kind": "broken",
+              "from": 44500,
+              "to": 48500
+            },
+            {
+              "kind": "waver",
+              "from": 48500,
+              "to": 70000,
+              "ramp": 600,
+              "sway": 0.5,
+              "stragglers": true
+            }
+          ],
+          "named": [
+            [
+              20000,
+              26000
+            ],
+            [
+              37800,
+              44000
+            ],
+            [
+              59600,
+              66500
+            ]
+          ]
+        },
+        {
+          "id": "coster",
+          "name": "Coster",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 27000,
+              "lat": 39.8222,
+              "lon": -77.2285,
+              "face": 90,
+              "len": 260,
+              "depth": 40,
+              "row": "u-coster-tablet"
+            },
+            {
+              "t": 50500,
+              "lat": 39.8222,
+              "lon": -77.2285,
+              "face": 90,
+              "len": 260,
+              "depth": 40,
+              "row": "u-coster-tablet"
+            },
+            {
+              "t": 52000,
+              "lat": 39.8245,
+              "lon": -77.231,
+              "face": 90,
+              "len": 70,
+              "depth": 170,
+              "row": "u-coster-tablet",
+              "ease": "linear"
+            },
+            {
+              "t": 55500,
+              "lat": 39.8328,
+              "lon": -77.2311,
+              "face": 90,
+              "len": 70,
+              "depth": 170,
+              "row": "u-schurz-retreat",
+              "ease": "linear"
+            },
+            {
+              "t": 57000,
+              "lat": 39.8352,
+              "lon": -77.2282,
+              "face": 60,
+              "len": 260,
+              "depth": 40,
+              "row": "u-coster-cover",
+              "ease": "stop"
+            },
+            {
+              "t": 66000,
+              "lat": 39.8352,
+              "lon": -77.2282,
+              "face": 60,
+              "len": 260,
+              "depth": 40,
+              "row": "u-coster-tablet"
+            },
+            {
+              "t": 68000,
+              "lat": 39.833,
+              "lon": -77.2311,
+              "face": -90,
+              "len": 70,
+              "depth": 170,
+              "row": "u-coster-tablet",
+              "ease": "linear"
+            },
+            {
+              "t": 71500,
+              "lat": 39.825,
+              "lon": -77.231,
+              "face": -90,
+              "len": 70,
+              "depth": 170,
+              "row": "f-town-streets",
+              "ease": "linear"
+            },
+            {
+              "t": 74000,
+              "lat": 39.8227,
+              "lon": -77.2292,
+              "face": 90,
+              "len": 220,
+              "depth": 40,
+              "row": "u-coster-tablet",
+              "ease": "stop"
+            }
+          ],
+          "alpha": [
+            [
+              27000,
+              0
+            ],
+            [
+              28500,
+              1
+            ]
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 57000,
+              "to": 66000
+            },
+            {
+              "kind": "broken",
+              "from": 66000,
+              "to": 68000
+            },
+            {
+              "kind": "waver",
+              "from": 68000,
+              "to": 74000,
+              "ramp": 600,
+              "sway": 0.5,
+              "stragglers": true
+            }
+          ],
+          "named": [
+            [
+              57000,
+              71200
+            ]
+          ]
+        },
+        {
+          "id": "smith",
+          "name": "Steinwehr's reserve",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 27000,
+              "lat": 39.8199,
+              "lon": -77.2373,
+              "face": 135,
+              "len": 320,
+              "depth": 40,
+              "row": "u-smith-tablet"
+            }
+          ],
+          "alpha": [
+            [
+              27000,
+              0
+            ],
+            [
+              28500,
+              1
+            ]
+          ],
+          "named": [
+            [
+              71200,
+              80200
+            ]
+          ]
+        },
+        {
+          "id": "oneal",
+          "name": "O'Neal",
+          "side": "c",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 3500,
+              "lat": 39.8475,
+              "lon": -77.2433,
+              "face": -90,
+              "len": 300,
+              "depth": 40,
+              "row": "c-rodes-tablet"
+            },
+            {
+              "t": 9000,
+              "lat": 39.8462,
+              "lon": -77.243,
+              "face": -90,
+              "len": 300,
+              "depth": 40,
+              "row": "c-oneal-tablet"
+            },
+            {
+              "t": 13500,
+              "lat": 39.8462,
+              "lon": -77.243,
+              "face": -90,
+              "len": 300,
+              "depth": 40,
+              "row": "c-oneal-tablet"
+            },
+            {
+              "t": 16000,
+              "lat": 39.8449,
+              "lon": -77.2421,
+              "face": -80,
+              "len": 300,
+              "depth": 40,
+              "row": "c-oneal-tablet",
+              "ease": "march"
+            },
+            {
+              "t": 19500,
+              "lat": 39.8449,
+              "lon": -77.2421,
+              "face": -80,
+              "len": 300,
+              "depth": 40,
+              "row": "c-oneal-tablet"
+            },
+            {
+              "t": 22500,
+              "lat": 39.8466,
+              "lon": -77.2432,
+              "face": -90,
+              "len": 300,
+              "depth": 40,
+              "row": "c-oneal-tablet"
+            }
+          ],
+          "alpha": [
+            [
+              3500,
+              0
+            ],
+            [
+              5000,
+              1
+            ]
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 16000,
+              "to": 19500
+            },
+            {
+              "kind": "waver",
+              "from": 18000,
+              "to": 23500,
+              "ramp": 1200,
+              "sway": 1.0
+            }
+          ],
+          "named": [
+            [
+              12400,
+              22500
+            ]
+          ]
+        },
+        {
+          "id": "iverson",
+          "name": "Iverson",
+          "side": "c",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 3800,
+              "lat": 39.8482,
+              "lon": -77.2465,
+              "face": -55,
+              "len": 340,
+              "depth": 40,
+              "row": "c-rodes-tablet"
+            },
+            {
+              "t": 13000,
+              "lat": 39.8482,
+              "lon": -77.2465,
+              "face": -55,
+              "len": 340,
+              "depth": 40,
+              "row": "c-iverson-tablet"
+            },
+            {
+              "t": 19500,
+              "lat": 39.8443,
+              "lon": -77.2447,
+              "face": -40,
+              "len": 340,
+              "depth": 40,
+              "row": "f-iverson-pits",
+              "ease": "march"
+            },
+            {
+              "t": 23500,
+              "lat": 39.8443,
+              "lon": -77.2447,
+              "face": -40,
+              "len": 340,
+              "depth": 40,
+              "row": "q-iverson"
+            },
+            {
+              "t": 30000,
+              "lat": 39.8452,
+              "lon": -77.2455,
+              "face": -40,
+              "len": 340,
+              "depth": 40,
+              "row": "q-iverson",
+              "ease": "linear"
+            }
+          ],
+          "alpha": [
+            [
+              3800,
+              0
+            ],
+            [
+              5300,
+              1
+            ],
+            [
+              25500,
+              1
+            ],
+            [
+              34000,
+              0
+            ]
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 19500,
+              "to": 23500
+            },
+            {
+              "kind": "broken",
+              "from": 23500,
+              "to": 98000,
+              "shards": 3
+            }
+          ],
+          "named": [
+            [
+              12400,
+              23500
+            ]
+          ]
+        },
+        {
+          "id": "ramseur",
+          "name": "Ramseur",
+          "side": "c",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 4500,
+              "lat": 39.8484,
+              "lon": -77.2453,
+              "face": -90,
+              "len": 260,
+              "depth": 40,
+              "row": "c-ramseur-tablet"
+            },
+            {
+              "t": 46000,
+              "lat": 39.8484,
+              "lon": -77.2453,
+              "face": -90,
+              "len": 260,
+              "depth": 40,
+              "row": "c-ramseur-tablet"
+            },
+            {
+              "t": 50500,
+              "lat": 39.8452,
+              "lon": -77.243,
+              "face": -75,
+              "len": 260,
+              "depth": 40,
+              "row": "c-ramseur-tablet",
+              "ease": "march"
+            },
+            {
+              "t": 53500,
+              "lat": 39.8452,
+              "lon": -77.243,
+              "face": -75,
+              "len": 260,
+              "depth": 40,
+              "row": "c-ramseur-tablet"
+            },
+            {
+              "t": 60000,
+              "lat": 39.842,
+              "lon": -77.2428,
+              "face": -90,
+              "len": 260,
+              "depth": 40,
+              "row": "c-rodes-tablet"
+            }
+          ],
+          "alpha": [
+            [
+              4500,
+              0
+            ],
+            [
+              6000,
+              1
+            ]
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 49500,
+              "to": 53500
+            }
+          ],
+          "named": [
+            [
+              46000,
+              54000
+            ]
+          ]
+        },
+        {
+          "id": "doles",
+          "name": "Doles",
+          "side": "c",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 4000,
+              "lat": 39.8478,
+              "lon": -77.236,
+              "face": -90,
+              "len": 340,
+              "depth": 40,
+              "row": "c-doles-tablet"
+            },
+            {
+              "t": 27000,
+              "lat": 39.8478,
+              "lon": -77.236,
+              "face": -90,
+              "len": 340,
+              "depth": 40,
+              "row": "c-doles-tablet"
+            },
+            {
+              "t": 31000,
+              "lat": 39.8462,
+              "lon": -77.2305,
+              "face": -100,
+              "len": 340,
+              "depth": 40,
+              "row": "c-doles-tablet",
+              "ease": "march"
+            },
+            {
+              "t": 46500,
+              "lat": 39.8462,
+              "lon": -77.2305,
+              "face": -100,
+              "len": 340,
+              "depth": 40,
+              "row": "c-doles-tablet"
+            },
+            {
+              "t": 52000,
+              "lat": 39.8425,
+              "lon": -77.23,
+              "face": -90,
+              "len": 340,
+              "depth": 40,
+              "row": "c-doles-tablet"
+            }
+          ],
+          "alpha": [
+            [
+              4000,
+              0
+            ],
+            [
+              5500,
+              1
+            ]
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 31000,
+              "to": 46500
+            }
+          ],
+          "named": [
+            [
+              37800,
+              47400
+            ]
+          ]
+        },
+        {
+          "id": "gordon",
+          "name": "Gordon",
+          "side": "c",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 26000,
+              "lat": 39.8545,
+              "lon": -77.2152,
+              "face": -125,
+              "len": 80,
+              "depth": 220,
+              "row": "f-harrisburg-road"
+            },
+            {
+              "t": 31500,
+              "lat": 39.85,
+              "lon": -77.224,
+              "face": -110,
+              "len": 420,
+              "depth": 40,
+              "row": "c-gordon-tablet",
+              "ease": "march"
+            },
+            {
+              "t": 37800,
+              "lat": 39.85,
+              "lon": -77.224,
+              "face": -110,
+              "len": 420,
+              "depth": 40,
+              "row": "c-gordon-tablet"
+            },
+            {
+              "t": 41500,
+              "lat": 39.8471,
+              "lon": -77.2256,
+              "face": -110,
+              "len": 420,
+              "depth": 40,
+              "row": "c-gordon-report",
+              "ease": "march"
+            },
+            {
+              "t": 44500,
+              "lat": 39.8471,
+              "lon": -77.2256,
+              "face": -110,
+              "len": 420,
+              "depth": 40,
+              "row": "c-gordon-report"
+            },
+            {
+              "t": 50000,
+              "lat": 39.8422,
+              "lon": -77.2262,
+              "face": -95,
+              "len": 420,
+              "depth": 40,
+              "row": "c-early-report"
+            }
+          ],
+          "alpha": [
+            [
+              26000,
+              0
+            ],
+            [
+              27500,
+              1
+            ]
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 40500,
+              "to": 44500
+            }
+          ],
+          "named": [
+            [
+              27600,
+              47400
+            ]
+          ]
+        },
+        {
+          "id": "hays",
+          "name": "Hays",
+          "side": "c",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 26500,
+              "lat": 39.856,
+              "lon": -77.214,
+              "face": -125,
+              "len": 80,
+              "depth": 220,
+              "row": "f-harrisburg-road"
+            },
+            {
+              "t": 32500,
+              "lat": 39.851,
+              "lon": -77.2192,
+              "face": -125,
+              "len": 360,
+              "depth": 40,
+              "row": "c-early-report",
+              "ease": "march"
+            },
+            {
+              "t": 40000,
+              "lat": 39.851,
+              "lon": -77.2192,
+              "face": -125,
+              "len": 360,
+              "depth": 40,
+              "row": "c-early-report"
+            },
+            {
+              "t": 55500,
+              "lat": 39.8382,
+              "lon": -77.2252,
+              "face": -130,
+              "len": 360,
+              "depth": 40,
+              "row": "t-gordon-2pm",
+              "ease": "march"
+            },
+            {
+              "t": 66000,
+              "lat": 39.8382,
+              "lon": -77.2252,
+              "face": -130,
+              "len": 360,
+              "depth": 40,
+              "row": "u-coster-tablet"
+            },
+            {
+              "t": 72000,
+              "lat": 39.834,
+              "lon": -77.229,
+              "face": -120,
+              "len": 300,
+              "depth": 40,
+              "row": "c-hays-tablet"
+            },
+            {
+              "t": 80500,
+              "lat": 39.834,
+              "lon": -77.229,
+              "face": -120,
+              "len": 300,
+              "depth": 40,
+              "row": "c-hays-tablet"
+            },
+            {
+              "t": 84000,
+              "lat": 39.8291,
+              "lon": -77.23,
+              "face": -90,
+              "len": 220,
+              "depth": 40,
+              "row": "c-hays-tablet"
+            }
+          ],
+          "alpha": [
+            [
+              26500,
+              0
+            ],
+            [
+              28000,
+              1
+            ]
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 57000,
+              "to": 66000
+            }
+          ],
+          "named": [
+            [
+              27600,
+              36000
+            ],
+            [
+              56000,
+              63000
+            ],
+            [
+              82600,
+              92600
+            ]
+          ]
+        },
+        {
+          "id": "avery",
+          "name": "Avery",
+          "side": "c",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 27000,
+              "lat": 39.8555,
+              "lon": -77.212,
+              "face": -125,
+              "len": 80,
+              "depth": 200,
+              "row": "f-harrisburg-road"
+            },
+            {
+              "t": 33000,
+              "lat": 39.8488,
+              "lon": -77.216,
+              "face": -125,
+              "len": 340,
+              "depth": 40,
+              "row": "c-early-report",
+              "ease": "march"
+            },
+            {
+              "t": 40000,
+              "lat": 39.8488,
+              "lon": -77.216,
+              "face": -125,
+              "len": 340,
+              "depth": 40,
+              "row": "c-early-report"
+            },
+            {
+              "t": 55500,
+              "lat": 39.8372,
+              "lon": -77.2215,
+              "face": -150,
+              "len": 340,
+              "depth": 40,
+              "row": "u-coster-tablet",
+              "ease": "march"
+            },
+            {
+              "t": 66000,
+              "lat": 39.8372,
+              "lon": -77.2215,
+              "face": -150,
+              "len": 340,
+              "depth": 40,
+              "row": "u-coster-tablet"
+            },
+            {
+              "t": 71500,
+              "lat": 39.829,
+              "lon": -77.2225,
+              "face": -124,
+              "len": 340,
+              "depth": 40,
+              "row": "c-early-report"
+            }
+          ],
+          "alpha": [
+            [
+              27000,
+              0
+            ],
+            [
+              28500,
+              1
+            ]
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 57000,
+              "to": 66000
+            }
+          ],
+          "named": [
+            [
+              27600,
+              36000
+            ],
+            [
+              82600,
+              92600
+            ]
+          ]
+        },
+        {
+          "id": "pettigrew",
+          "name": "Pettigrew",
+          "side": "c",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.8345,
+              "lon": -77.261,
+              "face": 0,
+              "len": 380,
+              "depth": 40,
+              "row": "c-pettigrew-tablet"
+            },
+            {
+              "t": 30000,
+              "lat": 39.8345,
+              "lon": -77.261,
+              "face": 0,
+              "len": 380,
+              "depth": 40,
+              "row": "c-pettigrew-tablet"
+            },
+            {
+              "t": 34500,
+              "lat": 39.8348,
+              "lon": -77.2562,
+              "face": 0,
+              "len": 380,
+              "depth": 40,
+              "row": "c-pettigrew-tablet",
+              "ease": "march"
+            }
+          ],
+          "alpha": [
+            [
+              0,
+              1
+            ],
+            [
+              47000,
+              1
+            ],
+            [
+              50000,
+              0
+            ]
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 34500,
+              "to": 46500
+            }
+          ],
+          "named": [
+            [
+              2600,
+              12000,
+              600,
+              1000
+            ]
+          ]
+        },
+        {
+          "id": "perrin",
+          "name": "Perrin",
+          "side": "c",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 44000,
+              "lat": 39.8318,
+              "lon": -77.26,
+              "face": 0,
+              "len": 320,
+              "depth": 40,
+              "row": "c-perrin-tablet"
+            },
+            {
+              "t": 52000,
+              "lat": 39.8318,
+              "lon": -77.2485,
+              "face": 0,
+              "len": 320,
+              "depth": 40,
+              "row": "c-perrin-report",
+              "ease": "march"
+            },
+            {
+              "t": 55500,
+              "lat": 39.8318,
+              "lon": -77.2485,
+              "face": 0,
+              "len": 320,
+              "depth": 40,
+              "row": "c-perrin-report"
+            },
+            {
+              "t": 61000,
+              "lat": 39.8318,
+              "lon": -77.242,
+              "face": 0,
+              "len": 320,
+              "depth": 40,
+              "row": "c-perrin-report"
+            }
+          ],
+          "alpha": [
+            [
+              44000,
+              0
+            ],
+            [
+              45500,
+              1
+            ]
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 51500,
+              "to": 55500
+            }
+          ],
+          "named": [
+            [
+              49800,
+              57500
+            ]
+          ]
+        },
+        {
+          "id": "scales",
+          "name": "Scales",
+          "side": "c",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 44500,
+              "lat": 39.836,
+              "lon": -77.26,
+              "face": 0,
+              "len": 300,
+              "depth": 40,
+              "row": "c-scales-tablet"
+            },
+            {
+              "t": 52200,
+              "lat": 39.835,
+              "lon": -77.2485,
+              "face": 0,
+              "len": 300,
+              "depth": 40,
+              "row": "c-scales-tablet",
+              "ease": "march"
+            }
+          ],
+          "alpha": [
+            [
+              44500,
+              0
+            ],
+            [
+              46000,
+              1
+            ]
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 51700,
+              "to": 55500
+            }
+          ],
+          "named": [
+            [
+              49800,
+              57500
+            ]
+          ]
+        }
+      ],
+      "fixtures": [
+        {
+          "id": "seminary",
+          "kind": "house",
+          "at": [
+            39.8321258,
+            -77.2443793
+          ],
+          "label": "Lutheran Seminary",
+          "row": "f-seminary"
+        },
+        {
+          "id": "pits",
+          "kind": "label",
+          "at": [
+            39.8440613,
+            -77.2444873
+          ],
+          "label": "Iverson's Pits",
+          "row": "f-iverson-pits"
+        }
+      ],
+      "names": [
+        {
+          "kind": "ridge",
+          "a": [
+            39.8454,
+            -77.2417
+          ],
+          "b": [
+            39.8401,
+            -77.2427
+          ],
+          "at": [
+            39.8398,
+            -77.2408
+          ],
+          "text": "Oak Ridge"
+        },
+        {
+          "kind": "ridge",
+          "a": [
+            39.8295,
+            -77.2503
+          ],
+          "b": [
+            39.843,
+            -77.249
+          ],
+          "at": [
+            39.83,
+            -77.2502
+          ],
+          "text": "McPherson's Ridge"
+        },
+        {
+          "kind": "ridge",
+          "a": [
+            39.827,
+            -77.245
+          ],
+          "b": [
+            39.842,
+            -77.2438
+          ],
+          "at": [
+            39.8285,
+            -77.2449
+          ],
+          "text": "Seminary Ridge"
+        },
+        {
+          "kind": "road",
+          "a": [
+            39.8389,
+            -77.227
+          ],
+          "b": [
+            39.8516,
+            -77.2174
+          ],
+          "at": [
+            39.8532,
+            -77.216
+          ],
+          "text": "Harrisburg Road"
+        },
+        {
+          "kind": "run",
+          "a": [
+            39.84994,
+            -77.22717
+          ],
+          "b": [
+            39.83758,
+            -77.22144
+          ],
+          "at": [
+            39.8405,
+            -77.2206
+          ],
+          "text": "Rock Creek"
+        }
+      ],
+      "guns": [
+        {
+          "id": "carter",
+          "side": "c",
+          "at": [
+            39.848856,
+            -77.24513
+          ],
+          "face": -115,
+          "row": "c-carter-tablet"
+        },
+        {
+          "id": "carter-east",
+          "side": "c",
+          "at": [
+            39.8477961,
+            -77.2429395
+          ],
+          "face": -40,
+          "row": "c-carter-tablet"
+        },
+        {
+          "id": "jones",
+          "side": "c",
+          "at": [
+            39.850726,
+            -77.2150195
+          ],
+          "face": -153,
+          "row": "c-jones-tablet"
+        },
+        {
+          "id": "wiedrich",
+          "side": "u",
+          "at": [
+            39.821972,
+            -77.229083
+          ],
+          "face": 100,
+          "row": "u-wiedrich-monument"
+        }
+      ],
+      "marks": [
+        {
+          "id": "barlow-wounded",
+          "kind": "wounded",
+          "at": [
+            39.8461922,
+            -77.2259896
+          ],
+          "t": 44000,
+          "label": "Barlow wounded",
+          "labels": [
+            [
+              44000,
+              49000
+            ]
+          ],
+          "row": "x-barlow-wounded",
+          "person": {
+            "name": "Francis C. Barlow",
+            "link": "https://en.wikipedia.org/wiki/Francis_C._Barlow"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "kind": "gunfire",
+          "gun": "carter",
+          "from": 7000,
+          "every": 900,
+          "count": 14
+        },
+        {
+          "kind": "gunfire",
+          "gun": "carter-east",
+          "from": 29500,
+          "every": 1000,
+          "count": 14
+        },
+        {
+          "kind": "gunfire",
+          "gun": "jones",
+          "from": 32800,
+          "every": 800,
+          "count": 13
+        }
+      ],
+      "intents": [
+        {
+          "piece": "iverson",
+          "to": [
+            39.8432,
+            -77.2428
+          ],
+          "from": 12400,
+          "until": 19500,
+          "row": "c-iverson-tablet"
+        },
+        {
+          "piece": "gordon",
+          "to": [
+            39.8462,
+            -77.226
+          ],
+          "from": 30000,
+          "until": 41500,
+          "row": "c-gordon-tablet"
+        }
+      ],
+      "places": [
+        {
+          "at": [
+            39.8309,
+            -77.2311
+          ],
+          "text": "Gettysburg",
+          "size": 17
+        },
+        {
+          "at": [
+            39.8499423,
+            -77.2426163
+          ],
+          "text": "Oak Hill",
+          "size": 12.5
+        },
+        {
+          "at": [
+            39.8461922,
+            -77.2259896
+          ],
+          "text": "Barlow's Knoll",
+          "size": 11
+        },
+        {
+          "at": [
+            39.8213,
+            -77.2262
+          ],
+          "text": "Cemetery Hill",
+          "size": 12.5
+        }
+      ],
+      "camera": {
+        "views": {
+          "wide": {
+            "top": {
+              "c": [
+                -77.2365,
+                39.8395
+              ],
+              "z": 13.75,
+              "p": 0,
+              "b": 0
+            },
+            "tilt": {
+              "c": [
+                -77.2365,
+                39.8362
+              ],
+              "z": 13.9,
+              "p": 40,
+              "b": -15
+            }
+          },
+          "north": {
+            "top": {
+              "c": [
+                -77.2437,
+                39.8455
+              ],
+              "z": 15.1,
+              "p": 0,
+              "b": 0
+            },
+            "tilt": {
+              "c": [
+                -77.2437,
+                39.8442
+              ],
+              "z": 15.3,
+              "p": 36,
+              "b": -20
+            }
+          },
+          "plain": {
+            "top": {
+              "c": [
+                -77.229,
+                39.845
+              ],
+              "z": 14.7,
+              "p": 0,
+              "b": 0
+            },
+            "tilt": {
+              "c": [
+                -77.229,
+                39.8432
+              ],
+              "z": 14.75,
+              "p": 36,
+              "b": 20
+            }
+          },
+          "knoll": {
+            "top": {
+              "c": [
+                -77.2268,
+                39.8455
+              ],
+              "z": 15.5,
+              "p": 0,
+              "b": 0
+            },
+            "tilt": {
+              "c": [
+                -77.2268,
+                39.844
+              ],
+              "z": 15.5,
+              "p": 38,
+              "b": 25
+            }
+          },
+          "west": {
+            "top": {
+              "c": [
+                -77.2495,
+                39.8355
+              ],
+              "z": 15.0,
+              "p": 0,
+              "b": 0
+            },
+            "tilt": {
+              "c": [
+                -77.249,
+                39.8333
+              ],
+              "z": 15.0,
+              "p": 50,
+              "b": -40
+            }
+          },
+          "town": {
+            "top": {
+              "c": [
+                -77.2295,
+                39.828
+              ],
+              "z": 14.65,
+              "p": 0,
+              "b": 0
+            },
+            "tilt": {
+              "c": [
+                -77.2282,
+                39.8262
+              ],
+              "z": 14.6,
+              "p": 40,
+              "b": 0
+            }
+          },
+          "hill": {
+            "top": {
+              "c": [
+                -77.23,
+                39.8245
+              ],
+              "z": 15.3,
+              "p": 0,
+              "b": 0
+            },
+            "tilt": {
+              "c": [
+                -77.23,
+                39.8222
+              ],
+              "z": 15.3,
+              "p": 50,
+              "b": 0
+            }
+          },
+          "end": {
+            "top": {
+              "c": [
+                -77.2312,
+                39.8252
+              ],
+              "z": 14.8,
+              "p": 0,
+              "b": 0
+            },
+            "tilt": {
+              "c": [
+                -77.2295,
+                39.8228
+              ],
+              "z": 14.8,
+              "p": 45,
+              "b": -10
+            }
+          }
+        },
+        "beats": [
+          {
+            "view": "wide",
+            "t": 0
+          },
+          {
+            "view": "north",
+            "from": 1800,
+            "to": 6000
+          },
+          {
+            "view": "plain",
+            "from": 25800,
+            "to": 29800
+          },
+          {
+            "view": "knoll",
+            "from": 36000,
+            "to": 39500
+          },
+          {
+            "view": "west",
+            "from": 47600,
+            "to": 50800
+          },
+          {
+            "view": "town",
+            "from": 57200,
+            "to": 60800
+          },
+          {
+            "view": "hill",
+            "from": 69600,
+            "to": 72800
+          },
+          {
+            "view": "end",
+            "from": 80600,
+            "to": 84600
+          }
+        ],
+        "tilt": [
+          {
+            "in": [
+              8000,
+              12500
+            ],
+            "out": [
+              81000,
+              85000
             ]
           }
         ],
@@ -2547,9 +5221,9 @@
                 -77.235,
                 39.8128
               ],
-              "z": 15.3,
-              "p": 50,
-              "b": 82
+              "z": 15.0,
+              "p": 46,
+              "b": 68
             }
           },
           "wide": {
@@ -2558,7 +5232,7 @@
                 -77.238,
                 39.8085
               ],
-              "z": 13.25,
+              "z": 13.1,
               "p": 0,
               "b": 0
             },
@@ -2575,10 +5249,10 @@
           "work": {
             "top": {
               "c": [
-                -77.2432,
-                39.8126
+                -77.2445,
+                39.8145
               ],
-              "z": 14.55,
+              "z": 14.45,
               "p": 0,
               "b": 0
             },
@@ -2590,6 +5264,26 @@
               "z": 14.6,
               "p": 52,
               "b": 78
+            }
+          },
+          "turn": {
+            "top": {
+              "c": [
+                -77.2406,
+                39.8127
+              ],
+              "z": 14.9,
+              "p": 0,
+              "b": 0
+            },
+            "tilt": {
+              "c": [
+                -77.2368,
+                39.8127
+              ],
+              "z": 14.7,
+              "p": 44,
+              "b": 74
             }
           }
         },
@@ -2609,8 +5303,13 @@
             "to": 35700
           },
           {
-            "view": "work",
+            "view": "turn",
             "from": 49000,
+            "to": 52300
+          },
+          {
+            "view": "work",
+            "from": 52300,
             "to": 55600
           },
           {

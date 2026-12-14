@@ -2575,7 +2575,7 @@
     },
     "read": "About 4 p. m. the enemy, having been strongly re-enforced, advanced in large numbers, everywhere deploying into double and triple lines, overlapping our left for a third of a mile ... It became necessary to retreat.",
     "grade": 2,
-    "note": "",
+    "note": "The Line Breaks chapter's clock follows Doubleday's 'About 4 p. m.' for the fall back from the seminary, against Wadsworth's 3.45 (row u-wadsworth-retire).",
     "claim_group": "first-corps-retreat-time",
     "role": "time"
   },
@@ -2595,7 +2595,7 @@
       "page": "section hh9c1",
       "url": "https://npshistory.com/handbooks/historical/9/hh9c1.htm"
     },
-    "read": "Rodes brought his guns into position on Oak Ridge about 1 o'clock ... The remnants broke and turned southward through Gettysburg in the direction of Cemetery Hill. In this headlong and disorganized flight General Schimmelfenning was lost from his command, and, finding refuge in a shed, he lay 2 days concealed within the Confederate lines. ... The Union troops first withdrew to Seminary Ridge, then across the fields to Cemetery Hill. ... Thus, by 5 o'clock, the remnants of the Union forces (some 6,000 out of the 18,000 engaged in the first day's struggle) were on the hills south of Gettysburg.",
+    "read": "Rodes brought his guns into position on Oak Ridge about 1 o'clock and opened fire on the flank of Gen. Abner Doubleday, Reynolds' successor, on McPherson Ridge. ... The remnants broke and turned southward through Gettysburg in the direction of Cemetery Hill. In this headlong and disorganized flight General Schimmelfenning was lost from his command, and, finding refuge in a shed, he lay 2 days concealed within the Confederate lines. ... The Union troops first withdrew to Seminary Ridge, then across the fields to Cemetery Hill. ... Thus, by 5 o'clock, the remnants of the Union forces (some 6,000 out of the 18,000 engaged in the first day's struggle) were on the hills south of Gettysburg.",
     "grade": 2,
     "note": "",
     "role": "path",
@@ -2700,7 +2700,7 @@
     },
     "read": "Turning over the command of the Second Corps to Brigadier-General Gibbon, under instructions from General Meade, at 1.10 o'clock I was on the road to Gettysburg ... At 3 p. m. I arrived at Gettysburg and assumed the command. At this time the First and Eleventh Corps were retiring through the town, closely pursued by the enemy. The cavalry of General Buford was occupying a firm position on the plain to the left of Gettysburg ... Orders were at once given to establish a line of battle on Cemetery Hill ... Wadsworth's division, First Corps, and a battery (thought to be the Fifth Maine) were placed on the eminence just across the turnpike ... The rest of the First Corps, under Major-General Doubleday, was on the right and left of the Taneytown road",
     "grade": 2,
-    "note": "Hancock's 3 p. m. arrival against Howard's 4 p. m. (dispatch, p. 696) and 'about this time' after 4.30 (report, p. 704).",
+    "note": "Hancock's 3 p. m. arrival against Howard's 4 p. m. (dispatch, p. 696) and 'about this time' after 4.30 (report, p. 704). The Line Breaks chapter speaks no hour for Hancock's arrival. It follows the NPS handbook, 'just as the Union troops were falling back' (row q-nps-early-hancock).",
     "claim_group": "hancock-arrival",
     "role": "claim"
   },
@@ -2796,7 +2796,7 @@
     },
     "read": "General Ewell was, therefore, instructed to carry the hill occupied by the enemy, if he found it practicable, but to avoid a general engagement until the arrival of the other divisions of the army, which were ordered to hasten forward. He decided to await Johnson's division, which had marched from Carlisle by the road west of the mountains to guard the trains of his corps, and consequently did not reach Gettysburg until a late hour.",
     "grade": 2,
-    "note": "Exact words: 'if he found it practicable'. The bare phrase 'if practicable' does not occur in Lee's account of July 1; it is the Trust article's shortening (row q-abt-practicable). The sentence runs across the page break: 'Without information ... to' ends p. 317 and 'overwhelming numbers of fresh troops. General Ewell was, therefore, instructed' opens p. 318.",
+    "note": "Exact words: 'if he found it practicable'. The bare phrase 'if practicable' does not occur in Lee's account of July 1; it is the Trust article's shortening (row q-abt-practicable). The sentence runs across the page break: 'Without information ... to' ends p. 317 and 'overwhelming numbers of fresh troops. General Ewell was, therefore, instructed' opens p. 318. The Line Breaks chapter speaks this wording as what Lee later wrote in his report, not as the words of the order itself.",
     "claim_group": "lee-order-ewell",
     "role": "claim"
   },
@@ -7271,5 +7271,469 @@
       "precision": "hour"
     },
     "derive": "page-line"
+  },
+  {
+    "id": "q-iverson",
+    "battle": "gettysburg-1863",
+    "chapter": 2,
+    "piece": "Iverson's brigade at the stone wall",
+    "kind": "Formation",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 1, early afternoon",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Brig. Gen. Alfred Iverson, C. S. Army, commanding brigade, July 17, 1863",
+      "page": "p. 579",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/579/mode/1up"
+    },
+    "read": "Learning that the Alabama brigade, on my left, was moving, I advanced at once, and soon came in contact with the enemy, strongly posted in woods and behind a concealed stone wall. My brigade advanced to within 100 yards, and a most desperate fight took place. ... but when I found afterward that 500 of my men were left lying dead and wounded on a line as straight as a dress parade, I exonerated, with one or two disgraceful individual exceptions, the survivors",
+    "grade": 2,
+    "note": "The 500 is Iverson's own count, written after the battle. The brigade's losses are contested in later tables; the scene speaks his words as his.",
+    "role": "claim"
+  },
+  {
+    "id": "c-gordon-report",
+    "battle": "gettysburg-1863",
+    "chapter": 2,
+    "piece": "Gordon's brigade attack on the knoll",
+    "kind": "Formation",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 1, about 3 p. m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Brig. Gen. John B. Gordon, C. S. Army, commanding brigade",
+      "page": "p. 492-493",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/492/mode/1up"
+    },
+    "read": "About 3 p. m. I was ordered to move my brigade forward to the support of Major-General Rodes' left. ... It was upon this line, drawn up in a strong position on the crest of a hill, a portion of which was woodland, that my brigade charged. Moving forward under heavy fire over rail and plank fences, and crossing a creek whose banks were so abrupt as to prevent a passage excepting at certain points, this brigade rushed upon the enemy ... Among the latter was a division commander (General [F. C] Barlow), who was severely wounded. ... I carried into action about 1,200 men",
+    "grade": 2,
+    "note": "Gordon's 'about 3 p. m.' against Hays's 'a little after 2 o'clock' (row t-gordon-2pm). The scene follows about 3, with Gordon's tablet (row c-gordon-tablet).",
+    "claim_group": "gordon-advance",
+    "role": "position",
+    "pieceId": "gordon-brigade",
+    "side": "c",
+    "echelon": "brigade",
+    "when": {
+      "day": "1863-07-01",
+      "from": "15:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "t-gordon-2pm",
+    "battle": "gettysburg-1863",
+    "chapter": 2,
+    "piece": "Gordon's advance, per Hays",
+    "kind": "Formation",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "a little after 2 o'clock",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Brig. Gen. Harry T. Hays, C. S. Army, commanding brigade",
+      "page": "p. 479",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/479/mode/1up"
+    },
+    "read": "This arrangement being completed, Brigadier-General Gordon, a little after 2 o'clock, was ordered to advance. In a short time, Brigadier-General Gordon having encountered the enemy in force, I received an order to advance in support, Hoke's brigade moving forward at the same time on my left. ... I still continued to move on, however, succeeding in driving before me all the force opposed until I arrived at the railroad, which here runs from east to west, just striking the edge of the city of Gettysburg.",
+    "grade": 2,
+    "note": "Hays puts Gordon's order a little after 2; Gordon says about 3 (row c-gordon-report).",
+    "claim_group": "gordon-advance",
+    "role": "time"
+  },
+  {
+    "id": "x-barlow-wounded",
+    "battle": "gettysburg-1863",
+    "chapter": 2,
+    "piece": "Barlow wounded on the knoll",
+    "kind": "Formation",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 1, afternoon",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Maj. Gen. Carl Schurz, commanding Third Division, Eleventh Corps",
+      "page": "p. 729",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/729/mode/1up"
+    },
+    "read": "the Second Brigade, First Division, whose flank had been most exposed in consequence of the advance, fell back in considerable disorder. Unfortunately, General Barlow, who had been directing the movements of his troops with the most praiseworthy coolness and intrepidity, unmindful of the shower of bullets around, was severely wounded, and had to be carried off the battle-field. The command of the First Division devolved upon General Ames.",
+    "grade": 2,
+    "note": "Early and Gordon say Barlow was taken prisoner (rows c-early-report, c-gordon-report); Schurz and Ames say only that he was wounded. The scene says 'severely wounded', which all of them give.",
+    "role": "person"
+  },
+  {
+    "id": "u-coster-cover",
+    "battle": "gettysburg-1863",
+    "chapter": 2,
+    "piece": "Coster's brigade sent out to cover the retreat",
+    "kind": "Formation",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 1, late afternoon",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Maj. Gen. Oliver O. Howard, commanding Eleventh Corps",
+      "page": "p. 703",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/703/mode/1up"
+    },
+    "read": "Therefore I at first replied that I could not spare any troops, but did afterward permit General Steinwehr to push out Colonel Coster's brigade beyond the town, to cover the retreat.",
+    "grade": 2,
+    "note": "Schurz (row u-schurz-retreat) places the brigade 'on the right of the junction of the roads near the railroad depot'; Coster's tablet (row u-coster-tablet) gives about 3.30 to 4.30 P. M.",
+    "role": "position",
+    "pieceId": "coster-brigade",
+    "side": "u",
+    "echelon": "brigade",
+    "when": {
+      "day": "1863-07-01",
+      "part": "late afternoon",
+      "precision": "part"
+    }
+  },
+  {
+    "id": "u-schurz-cemetery",
+    "battle": "gettysburg-1863",
+    "chapter": 2,
+    "piece": "Eleventh Corps on Cemetery Hill",
+    "kind": "Formation",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "after 5 o'clock",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Maj. Gen. Carl Schurz, commanding Third Division, Eleventh Corps",
+      "page": "p. 730",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/730/mode/1up"
+    },
+    "read": "A considerable number of men, who became entangled in cross streets and alleys, were taken prisoners by the enemy, who entered the town immediately after us. General Schimmelfennig fell in this way into the hands of rebel skirmishers ... It was after 5 o'clock when the Eleventh Corps occupied the position on Cemetery Hill; the Second Division behind the stone walls inclosing the cemetery on the west side; the Third Division immediately opposite the town, and the First Division on the right.",
+    "grade": 2,
+    "note": "Schurz's 'after 5 o'clock' against Howard's '4.30 p. m.' for the columns reaching the hill (row u-howard-retreat) and the handbook's 'by 5 o'clock' (row c-rout-nps). The clock follows Howard for the arrival and the handbook for 5 p.m.",
+    "claim_group": "on-cemetery-hill",
+    "role": "position",
+    "pieceId": "eleventh-corps",
+    "side": "u",
+    "echelon": "corps",
+    "when": {
+      "day": "1863-07-01",
+      "from": "17:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "q-nps-early-hancock",
+    "battle": "gettysburg-1863",
+    "chapter": 2,
+    "piece": "Early from the northeast; Hancock helps rally (NPS handbook)",
+    "kind": "Formation",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "early afternoon to 6 o'clock",
+    "source": {
+      "title": "National Park Service Historical Handbook No. 9, Gettysburg National Military Park (1954, revised 1962), online edition",
+      "part": "The First Day (continued), 'The Battle of Oak Ridge' and 'Meade'",
+      "page": "section hh9c1",
+      "url": "https://npshistory.com/handbooks/historical/9/hh9c1.htm"
+    },
+    "read": "it was the opportune approach of Early's division from the northeast on the Harrisburg Road which rendered the Union position north of Gettysburg indefensible. Arriving in the early afternoon as the Union men were establishing their position. Early struck with tremendous force, first with his artillery and then with his infantry, against General Barlow. ... Meade then sent General Hancock to study and report on the situation. Hancock reached the field just as the Union troops were falling back to Cemetery Hill. He helped to rally the troops and left at 6 o'clock to report to Meade",
+    "grade": 2,
+    "note": "Hancock's hour is a claim group (hancock-arrival); this passage gives no hour for his arrival, only that it came as the troops fell back.",
+    "role": "claim"
+  },
+  {
+    "id": "c-oneal-tablet",
+    "battle": "gettysburg-1863",
+    "chapter": 2,
+    "piece": "O'Neal's brigade on Oak Hill",
+    "kind": "Marker (tablet) with position text",
+    "lat": 39.846217,
+    "lon": -77.243028,
+    "latlon_derivation": "Stone Sentinels page map pin (embedded map coordinate !3d39.846217 !2d-77.243028).",
+    "time": "July 1, soon after arriving",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: O'Neal's Brigade",
+      "part": "War Department tablet text as transcribed on the page, with the page's map pin",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/confederate-headquarters/oneals-brigade/"
+    },
+    "read": "July 1. Soon after arriving at this position three regiments attacked the Union flank ... repulsed with heavy loss",
+    "grade": 1,
+    "note": "The tablet says 'this position', so the pin is the brigade's start, on the south slope of Oak Hill.",
+    "role": "position",
+    "pieceId": "oneal-brigade",
+    "side": "c",
+    "echelon": "brigade",
+    "when": {
+      "day": "1863-07-01",
+      "part": "early afternoon",
+      "precision": "part"
+    },
+    "derive": "map-element"
+  },
+  {
+    "id": "c-ramseur-tablet",
+    "battle": "gettysburg-1863",
+    "chapter": 2,
+    "piece": "Ramseur's brigade on Oak Hill",
+    "kind": "Marker (tablet) with position text",
+    "lat": 39.848357,
+    "lon": -77.245307,
+    "latlon_derivation": "Stone Sentinels page map pin (embedded map coordinate !3d39.848357 !2d-77.245307).",
+    "time": "July 1, afternoon",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: Ramseur's Brigade",
+      "part": "War Department tablet text as transcribed on the page, with the page's map pin",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/confederate-headquarters/ramseurs-brigade/"
+    },
+    "read": "Ramseur's Brigade moved from its position here and vigorously assailed the right wing",
+    "grade": 1,
+    "note": "Rodes's tablet (row c-rodes-tablet) has Ramseur 'held in reserve' first.",
+    "role": "position",
+    "pieceId": "ramseur-brigade",
+    "side": "c",
+    "echelon": "brigade",
+    "when": {
+      "day": "1863-07-01",
+      "part": "afternoon",
+      "precision": "part"
+    },
+    "derive": "map-element"
+  },
+  {
+    "id": "c-carter-tablet",
+    "battle": "gettysburg-1863",
+    "chapter": 2,
+    "piece": "Carter's artillery battalion on Oak Hill",
+    "kind": "Marker (tablet) with position text",
+    "lat": 39.848856,
+    "lon": -77.24513,
+    "latlon_derivation": "Stone Sentinels page map pin (embedded map coordinate !3d39.84885605 !2d-77.24513014). Cross-check: OpenStreetMap node 6691429277 'CS HQ Carter Artillery Battalion' at 39.8477961, -77.2429395, 230 m away on the same hill.",
+    "time": "July 1, soon after noon",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: Carter's Artillery Battalion",
+      "part": "War Department tablet text as transcribed on the page, with the page's map pin",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/confederate-headquarters/carters-artillery-battalion/"
+    },
+    "read": "July 1. Arrived on the field soon after noon and rendered very effective service in the day's battle.",
+    "grade": 1,
+    "note": "Bachelder's first day sheet draws 'CARTER'S BATT'N' guns on the slope above the Mummasburg Road (row c-rodes-bachelder). The handbook has the guns opening about 1 o'clock (row c-rout-nps).",
+    "role": "gun",
+    "pieceId": "carter-battalion",
+    "side": "c",
+    "echelon": "battalion",
+    "when": {
+      "day": "1863-07-01",
+      "from": "12:00",
+      "precision": "hour"
+    },
+    "derive": "map-element"
+  },
+  {
+    "id": "c-jones-tablet",
+    "battle": "gettysburg-1863",
+    "chapter": 2,
+    "piece": "Jones's artillery battalion on the Harrisburg Road",
+    "kind": "Marker (tablet) with position text",
+    "lat": 39.850699,
+    "lon": -77.218586,
+    "latlon_derivation": "Stone Sentinels page map pin (embedded map coordinate !3d39.85069903 !2d-77.21858573). The tablet puts the guns '400 yards east of this position'; OpenStreetMap node 7448274730 'CS Jones Artillery Battalion' at 39.850726, -77.2150195 is 305 m east.",
+    "time": "July 1, about 2.45 P. M.",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: Jones's Artillery Battalion",
+      "part": "War Department tablet text as transcribed on the page, with the page's map pin",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/confederate-headquarters/jones-artillery-battalion/"
+    },
+    "read": "July 1. Arrived on the field with Early's Division about 2.45 P. M. Moved into battery 400 yards east of this position opened an effective enfilading fire on infantry retiring from Seminary Ridge. Ceased firing as the Confederate infantry advanced.",
+    "grade": 1,
+    "note": "The scene draws the battery at the OpenStreetMap node east of the tablet, as the text says. Barlow's division tablet (row u-barlow-div-tablet) names the battalion's enfilading fire on the knoll. The Line Breaks chapter's clock reads 'about 2:45 p.m.' for Early's arrival from this tablet. Early's and Ewell's tablets give earlier hours for the corps and division on the field (rows c-early-tablet, c-ewell-tablet), and Hays has Gordon ordered forward 'a little after 2' (row t-gordon-2pm).",
+    "role": "gun",
+    "pieceId": "jones-battalion",
+    "side": "c",
+    "echelon": "battalion",
+    "when": {
+      "day": "1863-07-01",
+      "from": "14:45",
+      "precision": "minute"
+    },
+    "derive": "map-element"
+  },
+  {
+    "id": "u-smith-tablet",
+    "battle": "gettysburg-1863",
+    "chapter": 2,
+    "piece": "Orland Smith's brigade on Cemetery Hill",
+    "kind": "Marker (tablet) with position text",
+    "lat": 39.819943,
+    "lon": -77.237304,
+    "latlon_derivation": "Stone Sentinels page map pin (embedded map coordinate !3d39.819943 !2d-77.237304).",
+    "time": "July 1, 2 P. M.",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: 2nd Brigade, 2nd Division, 11th Corps",
+      "part": "War Department tablet text as transcribed on the page, with the page's map pin",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/union-headquarters/2nd-brigade-2nd-division-11th-corps/"
+    },
+    "read": "July 1. Arrived at 2 P. M. and went into position on Cemetery Hill in line behind stone walls along Emmitsburg and Taneytown Roads facing northwest and supporting Battery I 1st New York .",
+    "grade": 1,
+    "note": "Steinwehr's reserve, the line the routed corps formed on (rows u-steinwehr-bachelder, u-howard-hq-cemetery).",
+    "role": "position",
+    "pieceId": "smith-brigade",
+    "side": "u",
+    "echelon": "brigade",
+    "when": {
+      "day": "1863-07-01",
+      "from": "14:00",
+      "precision": "hour"
+    },
+    "derive": "map-element"
+  },
+  {
+    "id": "u-wiedrich-monument",
+    "battle": "gettysburg-1863",
+    "chapter": 2,
+    "piece": "Wiedrich's battery on East Cemetery Hill",
+    "kind": "Monument with position text",
+    "lat": 39.821972,
+    "lon": -77.229083,
+    "latlon_derivation": "Stone Sentinels coordinate line '(39°49'19.1\"N 77°13'44.7\"W)' converted from degrees, minutes, seconds.",
+    "time": "July 1, midday onward",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: 1st New York Light Artillery, Battery I",
+      "part": "page text and the page's coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/union-monuments/new-york/new-york-artillery-and-engineers/1st-new-york-battery-i/"
+    },
+    "read": "The battery arrived at Gettysburg midday on July 1. It took a position on East Cemetery Hill while most of the 11th Corps moved north of the town. When the army withdrew to Cemetery Hill in the evening of July 1 four guns were left facing east.",
+    "grade": 1,
+    "note": "The page's location line reads 'Battery G' in error; the coordinate belongs to this battery's page and East Cemetery Hill.",
+    "role": "gun",
+    "pieceId": "wiedrich-battery",
+    "side": "u",
+    "echelon": "battery",
+    "when": {
+      "day": "1863-07-01",
+      "part": "afternoon",
+      "precision": "part"
+    },
+    "derive": "page-line"
+  },
+  {
+    "id": "f-iverson-pits",
+    "battle": "gettysburg-1863",
+    "chapter": 2,
+    "piece": "Iverson's Pits",
+    "kind": "Ground",
+    "lat": 39.8440613,
+    "lon": -77.2444873,
+    "latlon_derivation": "OpenStreetMap node 6691429286 position as mapped.",
+    "time": null,
+    "source": {
+      "title": "OpenStreetMap (ODbL)",
+      "part": "node 6691429286, name tag 'Iverson's Pits'",
+      "page": "map object",
+      "url": "https://www.openstreetmap.org/node/6691429286"
+    },
+    "read": "OpenStreetMap node 6691429286, name 'Iverson's Pits', in Forney field west of Oak Ridge.",
+    "grade": 1,
+    "note": "The burial ground of Iverson's dead, in front of the wall his report names (row q-iverson).",
+    "role": "ground",
+    "derive": "map-element"
+  },
+  {
+    "id": "f-oak-ridge",
+    "battle": "gettysburg-1863",
+    "chapter": 2,
+    "piece": "Oak Ridge",
+    "kind": "Ground",
+    "lat": 39.8453869,
+    "lon": -77.2416567,
+    "latlon_derivation": "OpenStreetMap node 7513892469 position as mapped; a second node 7513185285 'Oak Ridge' at 39.8401215, -77.2427098 marks the ridge farther south.",
+    "time": null,
+    "source": {
+      "title": "OpenStreetMap (ODbL)",
+      "part": "nodes 7513892469 and 7513185285, name tag 'Oak Ridge'",
+      "page": "map object",
+      "url": "https://www.openstreetmap.org/node/7513892469"
+    },
+    "read": "OpenStreetMap node 7513892469, name 'Oak Ridge', and node 7513185285, name 'Oak Ridge'. NPS handbook: 'Rodes brought his guns into position on Oak Ridge about 1 o'clock'.",
+    "grade": 1,
+    "note": "",
+    "role": "ground",
+    "derive": "map-element"
+  },
+  {
+    "id": "f-harrisburg-road",
+    "battle": "gettysburg-1863",
+    "chapter": 2,
+    "piece": "Harrisburg Road (Heidlersburg road)",
+    "kind": "Ground",
+    "lat": 39.8449339,
+    "lon": -77.222675,
+    "latlon_derivation": "OpenStreetMap way 369321162 center; the road's ways 493786789 to 493786773 run from 39.8389, -77.2270 to 39.8516, -77.2174.",
+    "time": null,
+    "source": {
+      "title": "OpenStreetMap (ODbL)",
+      "part": "ways 493786789, 487015174, 493786785, 493786788, 493786786, 11802563, 369321162, 493786783, 493786774, 493786773, name tag 'Old Harrisburg Road'",
+      "page": "map object",
+      "url": "https://www.openstreetmap.org/way/369321162"
+    },
+    "read": "OpenStreetMap ways named 'Old Harrisburg Road', geometry from 39.83889, -77.227 northeast to 39.85161, -77.21742. NPS handbook: 'Early's division from the northeast on the Harrisburg Road'. Early calls it the Heidlersburg road.",
+    "grade": 1,
+    "note": "",
+    "role": "ground",
+    "derive": "map-element"
+  },
+  {
+    "id": "f-rock-creek",
+    "battle": "gettysburg-1863",
+    "chapter": 2,
+    "piece": "Rock Creek north of the town",
+    "kind": "Ground",
+    "lat": 39.84771,
+    "lon": -77.22511,
+    "latlon_derivation": "A vertex of OpenStreetMap way 1212412879 east of Barlow's Knoll.",
+    "time": null,
+    "source": {
+      "title": "OpenStreetMap (ODbL)",
+      "part": "way 1212412879, name tag 'Rock Creek', waterway=river",
+      "page": "map object",
+      "url": "https://www.openstreetmap.org/way/1212412879"
+    },
+    "read": "OpenStreetMap way 1212412879, name 'Rock Creek', vertices including 39.84994, -77.22717; 39.84771, -77.22511; 39.84588, -77.22374; 39.84393, -77.22287.",
+    "grade": 1,
+    "note": "Gordon's 'creek whose banks were so abrupt' (row c-gordon-report).",
+    "role": "ground",
+    "derive": "map-element"
+  },
+  {
+    "id": "f-town-streets",
+    "battle": "gettysburg-1863",
+    "chapter": 2,
+    "piece": "Gettysburg streets: Carlisle, Baltimore, Chambersburg, Washington",
+    "kind": "Ground",
+    "lat": 39.8309,
+    "lon": -77.2311,
+    "latlon_derivation": "The Diamond, where Carlisle Street meets Baltimore Street at the end of Chambersburg Street, from the OpenStreetMap ways listed.",
+    "time": null,
+    "source": {
+      "title": "OpenStreetMap (ODbL)",
+      "part": "ways 487019055, 11809579, 487018887 (Carlisle Street), 55879982, 493786805, 11801101 (Baltimore Street), 11803239 (Chambersburg Street), 11819604, 1063700307, 55879983 (Washington Street)",
+      "page": "map object",
+      "url": "https://www.openstreetmap.org/way/11809579"
+    },
+    "read": "Carlisle Street runs along longitude -77.2311 from 39.8402 south to 39.8311. Baltimore Street continues it south to 39.8217, -77.2300. Chambersburg Street runs along latitude 39.8309 from -77.2367 east to -77.2313. Washington Street runs along longitude -77.2333 from 39.8387 south to 39.8202.",
+    "grade": 1,
+    "note": "These streets are on the 1863 street layer too (row g-period-1863). Schurz: 'the streets being filled with vehicles of every description' (row u-schurz-retreat).",
+    "role": "ground",
+    "derive": "map-element"
   }
 ]

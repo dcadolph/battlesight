@@ -5,8 +5,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { inPoly, LEAD_GAP, LEAD_RINGS, leadLine, leadSpots, segHitsBox, segHitsPoly, segsCross } from './leads.ts';
-import type { Box, Pt } from './leads.ts';
+import { inPoly, labelTries, LEAD_GAP, LEAD_RINGS, leadLine, leadSpots, segHitsBox, segHitsPoly, segsCross } from './leads.ts';
+import type { Box, LabelTry, Pt } from './leads.ts';
 
 test('leadSpots tries the near ring first, below before above, aligned away from the piece', () => {
   const s = leadSpots(10);
@@ -53,4 +53,14 @@ test('segHitsBox and segHitsPoly see a line through, into, or past a shape', () 
   assert.equal(segHitsPoly([0, 15], [30, 15], sq), true);
   assert.equal(segHitsPoly([0, 0], [30, 5], sq), false);
   assert.equal(segHitsPoly([12, 12], [18, 18], sq), true);
+});
+
+test('labelTries keeps a unit off its own body first, and a free label tries one line each way', () => {
+  const on = (dys: number[], strict: boolean): LabelTry[] => dys.map((dy) => ({ dy, strict }));
+  const cases: [string, number[], boolean, LabelTry[]][] = [
+    ['a free label', [], false, on([0, -10, 10], false)],
+    ['a free label with an alternative', [30], false, on([0, -10, 10, 30, 20, 40], false)],
+    ['a unit, off its body before on it', [], true, [...on([0, -10, 10, -20, 20], true), ...on([0, -10, 10, -20, 20], false)]],
+  ];
+  for (const [name, alts, owned, want] of cases) assert.deepEqual(labelTries(alts, 10, owned), want, name);
 });

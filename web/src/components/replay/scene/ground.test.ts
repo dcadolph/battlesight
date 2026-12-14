@@ -6,8 +6,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { addPeriodLayers, groundStyle } from './ground.ts';
-import type { PeriodBundle } from './ground.ts';
+import { FLOOR_SLACK_M, addPeriodLayers, applyTerrain, floorBounds, groundStyle } from './ground.ts';
+import type { MinMax, PeriodBundle } from './ground.ts';
 
 // The period patterns paint on a canvas, so a context that takes any call stands in for one.
 const anyCall = new Proxy({}, { get: () => () => ({}), set: () => true });
@@ -62,4 +62,25 @@ test('a ground with its own height tiles reads every height source from them, to
   }
   const shared = groundStyle(g).sources as Record<string, { tiles: string[] }>;
   assert.notDeepEqual(shared.dem.tiles, [url]);
+});
+
+test('a terrain tile range floors its slack below sea level, and keeps its own ceiling', () => {
+  const cases: [string, MinMax, MinMax][] = [
+    ['known high ground', { minElevation: 290, maxElevation: 330 }, { minElevation: -FLOOR_SLACK_M, maxElevation: 330 }],
+    ['ground under the sea', { minElevation: -40, maxElevation: 12 }, { minElevation: -40 - FLOOR_SLACK_M, maxElevation: 12 }],
+    ['unknown heights', { minElevation: null, maxElevation: null }, { minElevation: -FLOOR_SLACK_M, maxElevation: null }],
+  ];
+  for (const [name, range, want] of cases) assert.deepEqual(floorBounds(() => range)(undefined as never), want, name);
+});
+
+test('the tilted mesh takes the floor, and overhead clears the mesh', () => {
+  let terrain: { getMinMaxElevation: () => MinMax } | null = null;
+  const map = {
+    get terrain() { return terrain; },
+    setTerrain(spec: unknown) { terrain = spec ? { getMinMaxElevation: () => ({ minElevation: 200, maxElevation: 260 }) } : null; },
+  } as unknown as Parameters<typeof applyTerrain>[0];
+  applyTerrain(map, false);
+  assert.deepEqual(terrain!.getMinMaxElevation(), { minElevation: -FLOOR_SLACK_M, maxElevation: 260 });
+  applyTerrain(map, true);
+  assert.equal(terrain, null);
 });

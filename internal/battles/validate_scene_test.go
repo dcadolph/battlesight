@@ -299,6 +299,23 @@ func TestValidateScene(t *testing.T) { //nolint:funlen // Test function.
 		},
 	}, { // Test 42: S13 gunfire from a battery that does not exist.
 		WantRules: []string{"S13"}, Change: func(in *SceneCheck) { in.Scene.Chapters[0].Effects[0].Gun = "g9" },
+	}, { // Test 43: S10 a ref to a person whose link carries raw parentheses.
+		WantRules: []string{"S10"}, Change: func(in *SceneCheck) {
+			in.Scene.Chapters[0].Sentences[1].Refs = []SentenceRef{{Text: "Blue", Person: &Person{Name: "Colonel Blue", Link: "https://en.wikipedia.org/wiki/Blue_(colonel)"}}}
+		},
+	}, { // Test 44: The same link with the parentheses percent-encoded passes.
+		WantRules: nil, Change: func(in *SceneCheck) {
+			in.Scene.Chapters[0].Sentences[1].Refs = []SentenceRef{{Text: "Blue", Person: &Person{Name: "Colonel Blue", Link: "https://en.wikipedia.org/wiki/Blue_%28colonel%29"}}}
+		},
+	}, { // Test 45: S10 a mark about a person whose link carries a raw space.
+		WantRules: []string{"S10"}, Change: func(in *SceneCheck) {
+			in.Scene.Chapters[0].Marks[0].Person.Link = "https://example.org/a b"
+		},
+	}, { // Test 46: S10 one name with two links, which the people panel would list once.
+		WantRules: []string{"S10"}, Change: func(in *SceneCheck) {
+			ch := &in.Scene.Chapters[0]
+			ch.Sentences[1].Refs = []SentenceRef{{Text: "Blue", Person: &Person{Name: ch.Marks[0].Person.Name, Link: "https://example.org/other"}}}
+		},
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {

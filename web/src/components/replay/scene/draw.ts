@@ -11,9 +11,10 @@ import type { KitFrame } from './draw-kit';
 import { clamp, frameOf, hash, io, lerp, pieceAt, seg, sentenceAt, spring, toLatLon, toXY, windowAlpha } from './engine';
 import type { Frame, PieceAt } from './engine';
 import { isKit, kitSize } from './kit';
-import { inPoly, leadLine, segHitsBox, segHitsPoly, segsCross } from './leads';
+import { inPoly, labelTries, leadLine, segHitsBox, segHitsPoly, segsCross } from './leads';
 import type { TitleLines } from './acts';
 import type { Project } from './project';
+import { rallyAt, routColors } from './rout';
 import type { Chapter, Fixture, LatLon, Mark, Piece, Scene } from './types';
 
 /** A tappable spot on the overlay: a person link on a mark or in the caption. */
@@ -213,11 +214,14 @@ export class LabelLayer {
             break;
           }
         }
-        for (const dd of q.o.spots ? [] : [0, ...(q.o.alts ?? [])].flatMap((a) => [a, a - lh, a + lh])) {
+        // A unit's name first looks for a spot off its own body; labelTries gives the order.
+        const onOwn = (b: Box) => owner !== undefined && bodies.some((p) => d.ownerOf.get(p) === owner && rectHitsPoly(b, p));
+        const tries = q.o.spots ? [] : labelTries(q.o.alts ?? [], lh, owner !== undefined);
+        for (const { dy: dd, strict } of tries) {
           const b1: Box = [b0[0], b0[1] + dd, b0[2], b0[3] + dd];
           for (const sx of slides(b1)) {
             const b: Box = [b1[0] + sx, b1[1], b1[2] + sx, b1[3]];
-            if (free(b)) {
+            if (free(b) && !(strict && onOwn(b))) {
               placed.push(b);
               dy = dd;
               dx += sx;
@@ -522,7 +526,7 @@ export function drawGround(d: Drawer, L: LabelLayer, ch: Chapter, t: number, f: 
 }
 
 /** drawGuns draws each battery as four pieces across its facing. */
-function drawGuns(d: Drawer, ch: Chapter, f: Frame): void {
+function drawGuns(d: Drawer, ch: Chapter, f: Frame, card: { box: Box; alpha: number } | null): void {
   const g = d.g;
   for (const gun of ch.guns ?? []) {
     const p = toXY(f, gun.at), facing = (gun.face * Math.PI) / 180;
@@ -530,7 +534,12 @@ function drawGuns(d: Drawer, ch: Chapter, f: Frame): void {
     const lx = l[0] - c[0], ly = l[1] - c[1];
     const xs = [c[0] - lx * 1.5, c[0] + lx * 1.5], ys = [c[1] - ly * 1.5, c[1] + ly * 1.5];
     const x0 = Math.min(...xs) - 9, x1 = Math.max(...xs) + 9, y0 = Math.min(...ys) - 9, y1 = Math.max(...ys) + 9;
+    // A battery under the title card gives way while the card shows, as the map labels do.
+    const under = card && x1 > card.box[0] && x0 < card.box[2] && y1 > card.box[1] && y0 < card.box[3];
+    const ga = under ? 1 - card.alpha : 1;
+    if (ga <= 0.01) continue;
     d.outlines.push([[x0, y0], [x1, y0], [x1, y1], [x0, y1]]);
+    g.save(); g.globalAlpha *= ga;
     for (let k = -1.5; k <= 1.5; k++) {
       g.save(); g.translate(c[0] + lx * k, c[1] + ly * k); g.rotate(Math.atan2(ly, lx));
       g.fillStyle = '#111'; g.fillRect(-3.5, -4.5, 7, 9);
@@ -538,6 +547,7 @@ function drawGuns(d: Drawer, ch: Chapter, f: Frame): void {
       g.fillStyle = '#eee'; g.fillRect(-1, -7, 2, 4);
       g.restore();
     }
+    g.restore();
   }
 }
 
@@ -662,8 +672,8 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
     const hx = st.x - (st.depth / 2) * ca, hy = st.y - (st.depth / 2) * sa;
     if (Math.hypot(hx - s[0], hy - s[1]) < 40) continue;
     const br = brokenAt(p), wa = br !== undefined && t > br ? lerp(0.34, 0.13, seg(t, br, br + 1500)) : 0.34;
-    const a0 = d.P(s[0], s[1]), a1 = d.P(hx, hy), gr = g.createLinearGradient(a0[0], a0[1], a1[0], a1[1]);
-    gr.addColorStop(0, 'rgba(196,70,56,0)'); gr.addColorStop(0.3, `rgba(196,70,56,${wa * 0.45})`); gr.addColorStop(1, `rgba(196,70,56,${wa})`);
+    const a0 = d.P(s[0], s[1]), a1 = d.P(hx, hy), gr = g.createLinearGradient(a0[0], a0[1], a1[0], a1[1]), rgb = routColors(p.side).wake;
+    gr.addColorStop(0, `rgba(${rgb},0)`); gr.addColorStop(0.3, `rgba(${rgb},${wa * 0.45})`); gr.addColorStop(1, `rgba(${rgb},${wa})`);
     const dx = hx - s[0], dy = hy - s[1], len = Math.hypot(dx, dy), nx = -dy / len, ny = dx / len, L0 = k0.len;
     g.fillStyle = gr;
     d.poly([[s[0] + nx * L0 / 2, s[1] + ny * L0 / 2], [hx - sa * st.len / 2, hy + ca * st.len / 2], [hx + sa * st.len / 2, hy - ca * st.len / 2], [s[0] - nx * L0 / 2, s[1] - ny * L0 / 2]]);
@@ -681,7 +691,11 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
     }
   }
 
-  drawGuns(d, ch, f);
+  // The title over the wide shot, until the first camera move ends its fade.
+  const first = ch.camera.beats.find((b) => 'from' in b) as { from: number } | undefined;
+  const ta = first ? 1 - seg(t, first.from, first.from + 600) : 0;
+  const card = ta > 0 ? layoutTitleCard(d, ch, input.card ?? { top: null, day: null, kicker: ch.kicker || null }, input.chrome ?? []) : null;
+  drawGuns(d, ch, f, card ? { box: card.box, alpha: ta } : null);
 
   // Gunfire: smoke drifting ahead of a battery on its schedule.
   const gunSmoke = new Map<string, number>();
@@ -742,7 +756,9 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
     d.owner = p.id;
     if (al <= 0.01) continue;
     const fight = p.states?.find((s) => s.kind === 'fight' && t >= s.from && t < s.to);
-    if (p.side === 'u') {
+    // A body that has re-formed after breaking flashes its front once: the rally.
+    const rally = rallyAt(p, ch.endMs, t);
+    if (p.side === 'u' && !st.broken && !st.surrendered) {
       let back: ((u: number) => [number, number]) | undefined;
       let snap = 0;
       if (atWall(p)) {
@@ -770,10 +786,13 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
       d.edge(pts.front, 'rgba(207,224,255,0.85)', horse ? 1 : 1.4);
       if (fight) d.edge(pts.front, `rgba(255,232,170,${al * (0.5 + 0.3 * Math.sin(t / 60 + k))})`, 2.2);
       if (snap > 0) d.edge(pts.front, `rgba(255,255,255,${snap})`, 3);
+      if (rally > 0) d.edge(pts.front, `rgba(255,255,255,${al * rally})`, 3);
       continue;
     }
+    // Either side breaks and surrenders the same way, in its own colors.
+    const rout = routColors(p.side);
     if (st.surrendered) {
-      d.fillBody(bodyPoints(ch, p, st, t, k), 'rgb(196,190,182)', al, true, 'c');
+      d.fillBody(bodyPoints(ch, p, st, t, k), 'rgb(196,190,182)', al, true, p.side);
     } else if (st.broken && st.shards > 1) {
       // The broken body splits along its line; the keyed rectangle carries the pieces back.
       const br = brokenAt(p)!, from = pieceAt(f, ch, p, br), back = Math.hypot(st.x - from.x, st.y - from.y);
@@ -781,16 +800,17 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
       for (let s = 0; s < n; s++) {
         const u0 = -0.5 + s * (w + gap), u1 = u0 + w;
         const sh: PieceAt = { ...st, waver: 1, depth: st.depth * 0.8, y: st.y + (hash(s + k * 5) - 0.5) * back * 0.25, face: st.face + (((hash(s * 11 + k) - 0.5) * 0.28 * seg(t, br, br + 900)) * 180) / Math.PI };
-        d.fillBody(bodyPoints(ch, p, sh, t, k, u0, u1), 'rgb(168,90,80)', al * lerp(1, 0.6, seg(t, br, br + 1200)), true, 'c');
+        d.fillBody(bodyPoints(ch, p, sh, t, k, u0, u1), rout.broken, al * lerp(1, 0.6, seg(t, br, br + 1200)), true, p.side);
       }
     } else if (st.broken) {
-      d.fillBody(bodyPoints(ch, p, st, t, k), 'rgb(168,90,80)', al * 0.85, true, 'c');
+      d.fillBody(bodyPoints(ch, p, st, t, k), rout.broken, al * 0.85, true, p.side);
     } else {
       const fill = `rgb(${Math.round(lerp(220, 168, st.waver))},${Math.round(lerp(74, 88, st.waver))},${Math.round(lerp(60, 78, st.waver))})`;
       const pts = bodyPoints(ch, p, st, t, k);
       d.fillBody(pts, fill, al, false, 'c');
       d.edge(pts.front, 'rgba(255,217,210,0.8)', 1.2);
       if (fight) d.edge(pts.front, `rgba(255,232,170,${al * (0.5 + 0.3 * Math.sin(t / 60 + k))})`, 2.2);
+      if (rally > 0) d.edge(pts.front, `rgba(255,255,255,${al * rally})`, 3);
     }
   }
 
@@ -881,16 +901,13 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   for (const p of line) {
     if (!p.name) continue;
     const st = states.get(p.id)!, al = st.alpha * windowAlpha(p.named ?? [], t, 500, ch.endMs);
-    if (al <= 0.02 || (p.side === 'c' && st.broken)) continue;
+    if (al <= 0.02 || st.broken) continue;
     const a = (st.face * Math.PI) / 180, back = st.depth / 2 + 46, [x, y] = d.P(st.x - Math.cos(a) * back, st.y - Math.sin(a) * back);
     L.add(d, p.name, x, y, { alpha: al, owner: p.id }, 2);
   }
 
-  // The title over the wide shot, until the first camera move ends its fade. While it shows,
-  // the labels under it give way, so no place or unit name prints through it.
-  const first = ch.camera.beats.find((b) => 'from' in b) as { from: number } | undefined;
-  const ta = first ? 1 - seg(t, first.from, first.from + 600) : 0;
-  const card = ta > 0 ? layoutTitleCard(d, ch, input.card ?? { top: null, day: null, kicker: ch.kicker || null }, input.chrome ?? []) : null;
+  // While the title shows, the labels under it give way, so no place or unit name prints through
+  // it.
   fs.card = card ? { box: card.box, alpha: ta } : null;
   const chrome: Box[] = [...(input.chrome ?? [])];
   if (fs.captionBox) chrome.push(fs.captionBox);

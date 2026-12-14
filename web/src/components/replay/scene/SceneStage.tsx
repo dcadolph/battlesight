@@ -10,11 +10,13 @@
 // the start button, ?fps=1 measures frames and shows the readout at the end, ?slow=1 forces the
 // flat fallback. ?gate=1 hands the screen gate a handle
 // on window.__scene. ?off=kit hides the era kit's pieces and effects, so the kit gate can read
-// the ground under them. Seven ?off= values exist only as the gates' failing controls: exag
+// the ground under them. Nine ?off= values exist only as the gates' failing controls: exag
 // reads the overlay's heights unexaggerated, fastproj puts back the per-point projection, layout
 // turns off the ranked label layout, pure adds an effect that keeps state between frames, rows
 // forces the phone's control rows into one, fallback raises the flat fallback's 50 ms to 10,000,
-// and kitsame draws armor with the landing craft's picture, two kinds with one mark.
+// kitsame draws armor with the landing craft's picture, two kinds with one mark, floor drops the
+// terrain mesh's floor below sea level, so a tilted view can show past the ground's edge, and follow
+// stops the people panel scrolling to the person just named.
 
 import type { CSSProperties } from 'react';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -32,6 +34,8 @@ import { kitDrawn, kitSwitch, loadKitArt, onKitArt } from './draw-kit';
 import type { FrameState, Hotspot } from './draw';
 import { camAt, tiltWeight } from './engine';
 import type { CamMode } from './engine';
+import { namedPeople } from './people';
+import type { Named } from './people';
 import { addPeriodLayers, applyTerrain, groundStyle, TERRAIN_EXAGGERATION, WARM_WASH } from './ground';
 import type { PeriodBundle } from './ground';
 import { makeProjector } from './project';
@@ -225,31 +229,21 @@ function scaleFor(zoom: number, lat: number, maxPx: number): [number, string] {
   return [m / mpp, m >= 1000 ? `${m / 1000} km` : `${m} m`];
 }
 
-/** Named is a person a chapter names, with the time they are first named. */
-interface Named {
-  name: string;
-  link: string;
-  t: number;
-}
-
-/** namedPeople returns everyone a chapter names, by a mark about them or by a ref in a sentence,
- * once each, in the order they are first named. */
-function namedPeople(ch: Chapter): Named[] {
-  const first = new Map<string, Named>();
-  const add = (name: string, link: string, t: number) => {
-    const n = first.get(name);
-    if (!n || t < n.t) first.set(name, { name, link, t });
-  };
-  for (const m of ch.marks ?? []) if (m.person) add(m.person.name, m.person.link, m.t);
-  for (const s of ch.sentences) for (const r of s.refs ?? []) if (r.person) add(r.person.name, r.person.link, s.at);
-  return [...first.values()].sort((a, b) => a.t - b.t);
-}
-
-/** PeopleList lists the people a chapter has named so far, each with a link to a biography. */
-function PeopleList({ people, onOpen }: { people: Named[]; onOpen: () => void }) {
+/** PeopleList lists the people a chapter has named so far, each with a link to a biography. When
+ * the story names someone new, the panel scrolls down to that name, the newest at the foot of the
+ * list, so a long list never hides the person just spoken. follow false leaves the scroll alone,
+ * which only the people gate's control asks. */
+function PeopleList({ people, onOpen, follow }: { people: Named[]; onOpen: () => void; follow: boolean }) {
+  const listEl = useRef<HTMLUListElement>(null);
+  const seen = useRef(0);
+  useEffect(() => {
+    const panel = listEl.current?.closest<HTMLElement>('[data-people-panel]');
+    if (follow && panel && people.length > seen.current) panel.scrollTop = panel.scrollHeight;
+    seen.current = people.length;
+  }, [people.length, follow]);
   if (!people.length) return <p className="text-[14px] leading-relaxed text-[#efe4c8]/60">No one named yet. People appear here as the story names them.</p>;
   return (
-    <ul className="flex flex-col gap-2">
+    <ul ref={listEl} className="flex flex-col gap-2">
       {people.map((m) => (
         <li key={m.name} data-person={m.name} className="flex items-center justify-between gap-3 rounded-lg border border-[#2a303c] bg-[#121722] px-3 py-2">
           <span className="min-w-0 text-[14px] font-semibold text-[#f4f1e8]">{m.name}</span>
@@ -532,7 +526,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
     ro.observe(cv);
     map.on('load', () => {
       if (period && !off.has('period')) addPeriodLayers(map, period, `/scenes/${battleId}`);
-      applyTerrain(map, camMode(L) === 'top' || off.has('terrain'));
+      applyTerrain(map, camMode(L) === 'top' || off.has('terrain'), !off.has('floor'));
       map.once('idle', () => {
         L.ready = true;
         setLoading(false);
@@ -739,7 +733,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
     L.mode = m;
     L.follow = true;
     setModeState(m);
-    if (mapRef.current && L.ready) applyTerrain(mapRef.current, camMode(L) === 'top' || off.has('terrain'));
+    if (mapRef.current && L.ready) applyTerrain(mapRef.current, camMode(L) === 'top' || off.has('terrain'), !off.has('floor'));
   };
 
   const togglePlay = () => {
@@ -849,7 +843,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
       <h3 className="mb-1 mt-1 text-lg font-semibold text-white">{chapter.title}</h3>
       <p className="mb-5 text-[14px] text-[#efe4c8]/65">{chapter.kicker}</p>
       <div className="mb-2 text-[10px] uppercase tracking-[0.18em] text-[#efe4c8]/50">People named so far</div>
-      <PeopleList people={people} onOpen={() => setPlaying(false)} />
+      <PeopleList people={people} onOpen={() => setPlaying(false)} follow={!off.has('follow')} />
     </>
   );
 

@@ -3,6 +3,7 @@
 // to read draws as. Ported from the two Gettysburg studies.
 
 import { hash, lerp } from './engine';
+import { frayReach } from './rout';
 import type { PieceAt } from './engine';
 import type { Drawer } from './draw';
 import type { Chapter, Piece } from './types';
@@ -15,8 +16,9 @@ export interface Outline {
   rear: Pt[];
 }
 
-/** bodyPoints returns a body's outline: frayed at the rear as it wavers, bitten at the front by
- * salvos, between shares u0 and u1 of its line. back moves the front and rear backward. */
+/** bodyPoints returns a body's outline: frayed at the rear as it wavers, up to frayReach, bitten at
+ * the front by salvos, between shares u0 and u1 of its line. back moves the front and rear
+ * backward. */
 export function bodyPoints(ch: Chapter, p: Piece, st: PieceAt, t: number, k: number, u0 = -0.5, u1 = 0.5, back?: (u: number) => [number, number]): Outline {
   const N = 28, front: Pt[] = [], rear: Pt[] = [], a = (st.face * Math.PI) / 180, ca = Math.cos(a), sa = Math.sin(a);
   for (let i = 0; i <= N; i++) {
@@ -29,7 +31,7 @@ export function bodyPoints(ch: Chapter, p: Piece, st: PieceAt, t: number, k: num
       const open = age < 130 ? age / 130 : 1 - (age - 130) / 600, d = Math.abs(u - (e.u - 0.5));
       if (d < 0.09) bite = Math.max(bite, open * 0.75 * st.depth * (1 - d / 0.09));
     }
-    const fray = st.waver * st.depth * 0.55 * hash(i * 7 + k * 31) * (i % 2 ? 1 : 0.35);
+    const fray = frayReach(st) * hash(i * 7 + k * 31) * (i % 2 ? 1 : 0.35);
     const [bf, br] = back ? back(u) : [0, 0];
     const lat = u * st.len, f = st.depth / 2 - bite - bf, r = -st.depth / 2 + fray - br;
     front.push([st.x + f * ca - lat * sa, st.y + f * sa + lat * ca]);

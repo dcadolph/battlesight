@@ -419,7 +419,40 @@ export function addPeriodLayers(map: maplibregl.Map, period: PeriodBundle, base 
   L({ id: 'burned', type: 'symbol', source: 'p-damagept', layout: { 'icon-image': 'house', 'icon-allow-overlap': true, 'icon-size': houseSize }, paint: { 'icon-opacity': 0.55 } });
 }
 
-/** applyTerrain sets the terrain mesh for a camera mode: off overhead, on otherwise. */
-export function applyTerrain(map: maplibregl.Map, overhead: boolean): void {
+/** MinMax is a terrain tile's height range in exaggerated meters, null where its heights are
+ * unknown. */
+export type MinMax = { minElevation: number | null; maxElevation: number | null };
+
+/** FLOOR_SLACK_M is how far below sea level floorBounds sets every terrain tile's floor, in
+ * exaggerated meters. MapLibre's cull and its drawn mesh disagree by a few meters, and the top row
+ * of a tilted frame grazes the ground, so a few meters there is a long way across the far land: a
+ * floor at sea level still culled a far tile the top row touched, a notch past the ground's edge
+ * in Pickett's Charge. Thirty meters closed that notch and five did not; 200 leaves room. */
+export const FLOOR_SLACK_M = 200;
+
+/** floorBounds returns a terrain tile range lookup whose floor sits FLOOR_SLACK_M below sea level
+ * or below the tile's own low ground, whichever is lower. MapLibre culls a terrain tile whose
+ * height range misses the camera's view. Under a tilted camera it can read a far tile's range from
+ * heights that sit above the tile's own low ground, so the far row is culled and the frame shows
+ * past the ground's edge, as Gettysburg's tilted views did. A floor below sea level keeps any land
+ * in view drawn. */
+export function floorBounds(get: (id: never) => MinMax): (id: never) => MinMax {
+  return (id) => {
+    const r = get(id);
+    return { minElevation: Math.min(r.minElevation ?? 0, 0) - FLOOR_SLACK_M, maxElevation: r.maxElevation };
+  };
+}
+
+/** floored holds the terrains whose range lookup floorBounds already wraps. */
+const floored = new WeakSet<object>();
+
+/** applyTerrain sets the terrain mesh for a camera mode: off overhead, on otherwise. The mesh's
+ * tile ranges take floorBounds unless floor is false, which only the edge gate's control asks. */
+export function applyTerrain(map: maplibregl.Map, overhead: boolean, floor = true): void {
   map.setTerrain(overhead ? null : { source: TERRAIN_SOURCE, exaggeration: TERRAIN_EXAGGERATION });
+  const t = (map as unknown as { terrain?: { getMinMaxElevation: (id: never) => MinMax } | null }).terrain;
+  if (floor && t && !floored.has(t)) {
+    t.getMinMaxElevation = floorBounds(t.getMinMaxElevation.bind(t));
+    floored.add(t);
+  }
 }

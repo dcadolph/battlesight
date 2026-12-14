@@ -618,20 +618,41 @@ func checkCamera(ch Chapter, add adder) {
 	}
 }
 
-// checkPersons applies S10: a mark about a person links to the person over https and cites a
-// row, a sentence ref names words found once in its sentence and either a mark about a person or
-// a person of its own with an https link, and a sentence that names a person in the window of
-// that person's mark links the name.
+// linkRaw holds the characters a person link must carry percent-encoded. A raw parenthesis or
+// space ends a link early in Markdown and in many readers, so the panel's biography goes to the
+// wrong page or to none.
+const linkRaw = " ()<>\"'[]{}|\\^`"
+
+// cleanLink reports whether link is an https URL with a host and every character from linkRaw
+// percent-encoded.
+func cleanLink(link string) bool {
+	u, err := url.Parse(link)
+	return err == nil && u.Scheme == "https" && u.Host != "" && !strings.ContainsAny(link, linkRaw)
+}
+
+// checkPersons applies S10: a mark about a person links to the person with a clean https link
+// and cites a row, a sentence ref names words found once in its sentence and either a mark about
+// a person or a person of its own with a clean https link, a sentence that names a person in the
+// window of that person's mark links the name, and one name in a chapter keeps one link, since
+// the people panel lists each name once and would drop the second.
 func checkPersons(ch Chapter, add adder) {
 	marks := map[string]Mark{}
+	links := map[string]string{}
+	person := func(where string, p *Person) {
+		if prev, ok := links[p.Name]; ok && prev != p.Link {
+			add("S10", where, "%s carries two links, %s and %s", p.Name, prev, p.Link)
+		}
+		links[p.Name] = p.Link
+	}
 	for _, m := range ch.Marks {
 		marks[m.ID] = m
 		if m.Person == nil {
 			continue
 		}
-		if !strings.HasPrefix(m.Person.Link, "https://") {
-			add("S10", ch.ID+"/"+m.ID, "%s has no https link", m.Person.Name)
+		if !cleanLink(m.Person.Link) {
+			add("S10", ch.ID+"/"+m.ID, "%s has no clean https link: %q", m.Person.Name, m.Person.Link)
 		}
+		person(ch.ID+"/"+m.ID, m.Person)
 		if m.Row == "" {
 			add("S10", ch.ID+"/"+m.ID, "%s has no row", m.Person.Name)
 		}
@@ -647,9 +668,10 @@ func checkPersons(ch Chapter, add adder) {
 			case r.Mark != "" && r.Person != nil:
 				add("S10", where, "ref %q names both mark %q and a person", r.Text, r.Mark)
 			case r.Person != nil:
-				if r.Person.Name == "" || !strings.HasPrefix(r.Person.Link, "https://") {
-					add("S10", where, "ref %q names a person with no name or no https link", r.Text)
+				if r.Person.Name == "" || !cleanLink(r.Person.Link) {
+					add("S10", where, "ref %q names a person with no name or no clean https link: %q", r.Text, r.Person.Link)
 				}
+				person(where, r.Person)
 			default:
 				if m, ok := marks[r.Mark]; !ok || m.Person == nil {
 					add("S10", where, "ref %q names mark %q, which is not a mark about a person", r.Text, r.Mark)

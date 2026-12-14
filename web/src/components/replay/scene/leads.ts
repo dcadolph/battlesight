@@ -1,5 +1,6 @@
 // Leader lines: when a key unit's name finds no room touching its piece, it may sit further out
-// with a thin line back to the piece. The geometry here is pure so the checks can test it.
+// with a thin line back to the piece. The order a label tries its spots in lives here too. The
+// geometry here is pure so the checks can test it.
 
 export type Pt = [number, number];
 export type Box = [number, number, number, number];
@@ -66,4 +67,18 @@ export function segHitsPoly(a: Pt, b: Pt, pts: Pt[]): boolean {
   if (inPoly(a, pts) || inPoly(b, pts)) return true;
   for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) if (segsCross(a, b, pts[j], pts[i])) return true;
   return false;
+}
+
+/** LabelTry is one vertical offset a label tries, strict when the spot must also keep off the
+ * label's own body. */
+export type LabelTry = { dy: number; strict: boolean };
+
+/** labelTries returns the vertical offsets a label tries, in order. Its own spot and each authored
+ * alternative go first as they are, then one line up and down. An owned label, a unit's name, also
+ * tries two lines up and down, and walks the whole list twice: first keeping off its own body, so
+ * it never sits on its own bar when the ground beside the bar is free, then allowing it. */
+export function labelTries(alts: number[], lh: number, owned: boolean): LabelTry[] {
+  const steps = owned ? [-1, 1, -2, 2] : [-1, 1];
+  const dys = [0, ...alts].flatMap((a) => [a, ...steps.map((k) => a + k * lh)]);
+  return (owned ? [true, false] : [false]).flatMap((strict) => dys.map((dy) => ({ dy, strict })));
 }

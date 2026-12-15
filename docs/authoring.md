@@ -185,6 +185,11 @@ the left, as the piece faces. The side whose pieces carry intents draws over the
 and each side draws in the order its pieces are listed. Fray patterns seed on a piece's order in
 the chapter, so reordering pieces changes how they fray.
 
+Fire falls on a piece named by `target`, or on open ground: `land` is a point and `spread` how
+far from it each shot falls, over 0 and up to 400 m, spread evenly over the disk. Fire on open
+ground is gun or indirect fire, never a machine gun, never names a target too, and its row says
+what ground the source names. It shows shot that misses, such as fire passing over a crest.
+
 ### Days, acts, and the clock
 
 A battle of more than one day tells the viewer which day and hour it is in four places, all

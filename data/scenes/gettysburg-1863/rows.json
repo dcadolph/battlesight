@@ -7735,5 +7735,582 @@
     "note": "These streets are on the 1863 street layer too (row g-period-1863). Schurz: 'the streets being filled with vehicles of every description' (row u-schurz-retreat).",
     "role": "ground",
     "derive": "map-element"
+  },
+  {
+    "id": "f-little-round-top",
+    "battle": "gettysburg-1863",
+    "chapter": 7,
+    "piece": "Little Round Top",
+    "kind": "Ground",
+    "lat": 39.7910945,
+    "lon": -77.2357439,
+    "latlon_derivation": "OpenStreetMap node 6683539569 position as mapped.",
+    "time": null,
+    "source": {
+      "title": "OpenStreetMap (ODbL)",
+      "part": "node 6683539569, name tag 'Little Round Top'",
+      "page": "map object",
+      "url": "https://www.openstreetmap.org/node/6683539569"
+    },
+    "read": "OpenStreetMap peak node 6683539569, natural=peak, name 'Little Round Top', ele 200, GNIS 1192818.",
+    "grade": 1,
+    "note": "The summit point, not the hill's outline.",
+    "role": "ground",
+    "derive": "map-element"
+  },
+  {
+    "id": "can-hunt-post",
+    "battle": "gettysburg-1863",
+    "chapter": 7,
+    "piece": "Hunt with Rittenhouse's battery when the cannonade opens",
+    "kind": "Person, mark",
+    "lat": 39.792056,
+    "lon": -77.236611,
+    "latlon_derivation": "Placed at the tablet of Rittenhouse's battery (row g-battery-d5-lrt, Stone Sentinels coordinate 39°47'31.4\"N 77°14'11.8\"W), on the named ground of row f-little-round-top.",
+    "time": "about 1 p. m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Brig. Gen. Henry J. Hunt, Chief of Artillery, Army of the Potomac",
+      "page": "pp. 238-239",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/239/mode/1up"
+    },
+    "read": "I had just finished my inspection, and was with Lieutenant Rittenhouse on the top of Round Top, when the enemy opened, at about 1 p. m., along his whole right, a furious cannonade on the left of our line.",
+    "grade": 2,
+    "note": "Grade 2: the report names the officer and the hill, not a point. Lieutenant Benjamin F. Rittenhouse commanded Battery D, 5th U.S. on Little Round Top on July 3 (row g-battery-d5-lrt), so 'Round Top' here is read as Little Round Top and the point is that battery's tablet, 110 m from the summit node.",
+    "role": "person",
+    "when": {
+      "day": "1863-07-03",
+      "precision": "hour"
+    },
+    "derive": "named-ground",
+    "at": "f-little-round-top"
+  },
+  {
+    "id": "can-hunt-orders",
+    "battle": "gettysburg-1863",
+    "chapter": 7,
+    "piece": "Hunt's orders to the Union batteries before the cannonade",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 3, before about 1 p. m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Brig. Gen. Henry J. Hunt, Chief of Artillery, Army of the Potomac",
+      "page": "p. 238",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/238/mode/1up"
+    },
+    "read": "to watch the enemy closely, and when he opened to concentrate the fire of their guns on one battery at a time until it was silenced; under all circumstances to fire deliberately, and to husband their ammunition as much as possible.",
+    "grade": 2,
+    "note": "",
+    "role": "fire",
+    "when": {
+      "day": "1863-07-03",
+      "precision": "order"
+    }
+  },
+  {
+    "id": "can-hunt-withheld",
+    "battle": "gettysburg-1863",
+    "chapter": 7,
+    "piece": "The Union answer held until the first burst, then deliberate",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 3, after about 1 p. m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Brig. Gen. Henry J. Hunt, Chief of Artillery, Army of the Potomac",
+      "page": "p. 239",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/239/mode/1up"
+    },
+    "read": "Our fire was well withheld until the first burst was over, excepting from the extreme right and left of our positions. It was then opened deliberately and with excellent effect.",
+    "grade": 2,
+    "note": "",
+    "role": "fire",
+    "when": {
+      "day": "1863-07-03",
+      "precision": "order"
+    }
+  },
+  {
+    "id": "can-hunt-slope",
+    "battle": "gettysburg-1863",
+    "chapter": 7,
+    "piece": "Confederate shot falling on the slope behind the Union crest",
+    "kind": "Fire",
+    "lat": 39.8135,
+    "lon": -77.2322,
+    "latlon_derivation": "Named ground: the reverse slope behind the Second Corps crest, about 300 m east of row f-copse.",
+    "time": "July 3, during the cannonade",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Brig. Gen. Henry J. Hunt, Chief of Artillery, Army of the Potomac",
+      "page": "p. 240",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/240/mode/1up"
+    },
+    "read": "The whole slope behind our crest, although concealed from the enemy, was swept by his shot, and offered no protection to horses or carriages.",
+    "grade": 2,
+    "note": "Grade 2: the report names the ground, not a point. The fire is drawn falling within 250 m of a point on the reverse slope about 300 m east of the Copse of Trees, the ground behind the Second Corps crest that Hunt names. Hunt says horses and carriages, not men; the narration says only that the slope was swept by shot.",
+    "role": "fire",
+    "when": {
+      "day": "1863-07-03",
+      "part": "afternoon",
+      "precision": "part"
+    },
+    "derive": "named-ground",
+    "at": "f-copse"
+  },
+  {
+    "id": "can-hunt-stop",
+    "battle": "gettysburg-1863",
+    "chapter": 7,
+    "piece": "Hunt stops the Union fire, and the Confederate fire slackens",
+    "kind": "Time",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "about 2.30 p. m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Brig. Gen. Henry J. Hunt, Chief of Artillery, Army of the Potomac",
+      "page": "p. 239",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/239/mode/1up"
+    },
+    "read": "About 2.30 p. m., finding our ammunition running low and that it was very unsafe to bring up loads of it, a number of caissons and limbers having been exploded, I directed that the fire should be gradually stopped, which was done, and the enemy soon slackened his fire also.",
+    "grade": 2,
+    "note": "",
+    "claim_group": "cannonade-length",
+    "role": "time",
+    "when": {
+      "day": "1863-07-03",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "can-hunt-column",
+    "battle": "gettysburg-1863",
+    "chapter": 7,
+    "piece": "The Confederate column forms at the edge of the woods, and fresh Union batteries arrive",
+    "kind": "Time",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "about 3 p. m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Brig. Gen. Henry J. Hunt, Chief of Artillery, Army of the Potomac",
+      "page": "p. 239",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/239/mode/1up"
+    },
+    "read": "I then sent orders for such batteries as were necessary to replace exhausted ones, and all that were disposable were sent me. About 3 p. m., and soon after the enemy's fire had ceased, he formed a column of attack in the edge of the woods in front of the Second Corps. At this time Fitzhugh's (K, First New York, six 3-inch), Parsons' (A, First New Jersey, six 10-pounders), Weir's (C, Fifth United States, six 12-pounders), and Cowan's (First New York Independent, six 3-inch) batteries reached this point, and were put in position in front of the advancing enemy.",
+    "grade": 2,
+    "note": "",
+    "role": "time",
+    "when": {
+      "day": "1863-07-03",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "can-mcgilvery-high",
+    "battle": "gettysburg-1863",
+    "chapter": 7,
+    "piece": "Confederate fire passing over McGilvery's line",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 3, during the cannonade",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding First Volunteer Brigade, Artillery Reserve",
+      "page": "pp. 883-884",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/883/mode/1up"
+    },
+    "read": "This fire was very rapid and inaccurate, most of the projectiles passing from 20 to 100 feet over our lines.",
+    "grade": 2,
+    "note": "",
+    "role": "fire",
+    "when": {
+      "day": "1863-07-03",
+      "part": "afternoon",
+      "precision": "part"
+    }
+  },
+  {
+    "id": "can-mcgilvery-single",
+    "battle": "gettysburg-1863",
+    "chapter": 7,
+    "piece": "McGilvery's slow fire on single Confederate batteries",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 3, about an hour and a half into the cannonade",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding First Volunteer Brigade, Artillery Reserve",
+      "page": "pp. 883-884",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/884/mode/1up"
+    },
+    "read": "the commanders of batteries were repeatedly ordered that, in the event of the enemy opening a cannonading upon our lines, to cover their men as much as possible, and not return the fire until ordered. ... After the enemy had fired about one hour and a half ... a slow, well-directed fire from all the guns under my command was concentrated upon single batteries of the enemy of those best in view",
+    "grade": 2,
+    "note": "The Union fire on the Confederate guns is drawn falling at the Confederate battery points already cited, slow, from the guns' own rows.",
+    "role": "fire",
+    "when": {
+      "day": "1863-07-03",
+      "part": "afternoon",
+      "precision": "part"
+    }
+  },
+  {
+    "id": "can-phillips-smoke",
+    "battle": "gettysburg-1863",
+    "chapter": 7,
+    "piece": "Phillips's battery silent, then firing into the smoke",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "about 1 o'clock; the first half hour",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Capt. Charles A. Phillips, Battery E, Massachusetts Light Artillery",
+      "page": "p. 885",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/885/mode/1up"
+    },
+    "read": "About 1 o'clock the enemy opened a heavy fire from a long line of batteries, which was kept up for an hour, but beyond the noise which was made no great harm was done. Having received orders from General Hunt and from you not to reply to their batteries, I remained silent for the first half hour, when General Hancock ordered us to open. We then opened fire on the enemy's batteries, but in the thick smoke probably did very little damage.",
+    "grade": 2,
+    "note": "",
+    "role": "fire",
+    "when": {
+      "day": "1863-07-03",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "can-curtis-smoke",
+    "battle": "gettysburg-1863",
+    "chapter": 7,
+    "piece": "Smoke from the Confederate guns, cleared before the infantry advanced",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "at 1 p. m., to the advance",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Lieut. Col. Amos E. Steele, jr., and Maj. Sylvanus W. Curtis, Seventh Michigan Infantry",
+      "page": "p. 448",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/448/mode/1up"
+    },
+    "read": "At 1 p. m. the enemy, having massed their artillery at the edge of the woods, suddenly opened a heavy fire along our line ... The smoke from the enemy's guns had scarcely cleared away when their columns of infantry were seen advancing to the charge.",
+    "grade": 2,
+    "note": "Smoke is drawn along the Confederate gun line only, from the guns, and clears before the infantry forms. No source read here says the smoke lay in the valley, so none is drawn there.",
+    "role": "fire",
+    "when": {
+      "day": "1863-07-03",
+      "part": "afternoon",
+      "precision": "part"
+    }
+  },
+  {
+    "id": "can-lee-plan",
+    "battle": "gettysburg-1863",
+    "chapter": 7,
+    "piece": "Lee's plan for the cannonade",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 3",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of General Robert E. Lee, commanding Army of Northern Virginia",
+      "page": "p. 320",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/320/mode/1up"
+    },
+    "read": "A careful examination was made of the ground secured by Longstreet, and his batteries placed in positions, which, it was believed, would enable them to silence those of the enemy. Hill's artillery and part of Ewell's was ordered to open simultaneously, and the assaulting column to advance under cover of the combined fire of the three.",
+    "grade": 2,
+    "note": "",
+    "role": "claim",
+    "when": {
+      "day": "1863-07-03",
+      "precision": "day"
+    }
+  },
+  {
+    "id": "can-longstreet-fresh",
+    "battle": "gettysburg-1863",
+    "chapter": 7,
+    "piece": "Pickett's fresh division on sheltered ground behind the batteries",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "about 2 p. m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Lieut. Gen. James Longstreet, commanding First Army Corps",
+      "page": "p. 359",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/359/mode/1up"
+    },
+    "read": "the troops to be engaged in the assault had been in a severe battle two days previous, Pickett's division alone being fresh. ... About 2 p. m. General Pickett, who had been charged with the duty of arranging the lines behind our batteries, reported that the troops were in order and on the most sheltered ground.",
+    "grade": 2,
+    "note": "",
+    "role": "claim",
+    "when": {
+      "day": "1863-07-03",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "can-longstreet-alexander",
+    "battle": "gettysburg-1863",
+    "chapter": 7,
+    "piece": "Alexander given the moment of attack",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 3",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Lieut. Gen. James Longstreet, commanding First Army Corps",
+      "page": "p. 360",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/360/mode/1up"
+    },
+    "read": "Colonel Alexander was ordered to a point where he could best observe the effect of our fire, and to give notice of the most opportune moment for our attack.",
+    "grade": 2,
+    "note": "",
+    "role": "claim",
+    "when": {
+      "day": "1863-07-03",
+      "precision": "day"
+    }
+  },
+  {
+    "id": "can-longstreet-order",
+    "battle": "gettysburg-1863",
+    "chapter": 7,
+    "piece": "Longstreet gives Pickett the order; the guns too short to reopen",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 3",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Lieut. Gen. James Longstreet, commanding First Army Corps",
+      "page": "p. 360",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/360/mode/1up"
+    },
+    "read": "Upon riding over to Colonel Alexander's position, I found that he had advised General Pickett that the time had arrived for the attack, and I gave the order to General Pickett to advance to the assault. I found then that our supply of ammunition was so short that the batteries could not reopen. The order for this attack, which I could not favor under better auspices, would have been revoked had I felt that I had that privilege.",
+    "grade": 2,
+    "note": "",
+    "role": "claim",
+    "when": {
+      "day": "1863-07-03",
+      "precision": "day"
+    }
+  },
+  {
+    "id": "can-alexander-notes",
+    "battle": "gettysburg-1863",
+    "chapter": 7,
+    "piece": "Alexander's two notes to Pickett, in his letter of 1877",
+    "kind": "Claim",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "1 P. M. by his watch; the first note about half an hour later",
+    "source": {
+      "title": "Southern Historical Society Papers, vol. 4 (1877)",
+      "part": "Letter from General E. P. Alexander, late Chief of Artillery First Corps, A. N. V., Montgomery, Ala., March 17th, 1877 (letter begins p. 97)",
+      "page": "pp. 106-108",
+      "url": "https://archive.org/details/southernhistoric0004sout/page/107/mode/1up"
+    },
+    "read": "It was 1 P. M. by my watch when the signal guns were fired ... I wrote him a note to this effect: \"If you are coming at all you must come immediately or I cannot give you proper support; but the enemy's fire has not slackened materially, and at least 18 guns are still firing from the Cemetery itself.\" ... five minutes after I sent the above note to Pickett, the enemy's fire suddenly slackened materially, and the batteries in the Cemetery were limbered up and were withdrawn. ... At that time I sent my courier to Pickett with a note: \"For God's sake come quick; the 18 guns are gone\"",
+    "grade": "C",
+    "note": "Grade C: Alexander's own account fourteen years on. He says on p. 107 that he gives the first note's words as he recalls them and vouches for them. Other versions differ: the manuscripts at the Library of Congress give other wording and times, and Battles and Leaders vol. 3 (not read here) gives another. The narration quotes this version and names it as his account of 1877. Pages checked against the scan's page map: the letter starts on p. 97, the first note is on p. 107 and the second on p. 108.",
+    "claim_group": "alexander-notes",
+    "role": "claim",
+    "when": {
+      "day": "1863-07-03",
+      "precision": "order"
+    },
+    "claimant": "E. P. Alexander",
+    "claimed": "1877-03-17"
+  },
+  {
+    "id": "c-gun-miller",
+    "battle": "gettysburg-1863",
+    "chapter": 7,
+    "piece": "Miller's battery (Washington Artillery, Company C) north of the Peach Orchard",
+    "kind": "Gun line, tablet",
+    "lat": 39.80048,
+    "lon": -77.2479381,
+    "latlon_derivation": "Named ground: 100 yards (91 m) north of row f-peach-orchard, as the tablet says. The marker itself stands on West Confederate Avenue (39°48'09.5\"N 77°15'21.8\"W), away from the position it describes.",
+    "time": "July 3",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: Miller's (Louisiana) Battery",
+      "part": "War Department tablet or monument text as transcribed on the page, with the page's own coordinate line where it gives one",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/confederate-batteries/millers-louisiana-battery/"
+    },
+    "read": "July 3. Advanced before daylight into position about 100 yards north of the Peach Orchard. This battery fired the signal guns for the cannonade preceding Longstreet's assault took part therein and supported the charge of the infantry",
+    "grade": 2,
+    "note": "Grade 2: the tablet gives the ground by distance from the Peach Orchard, not by its own place.",
+    "role": "gun",
+    "pieceId": "miller-battery",
+    "side": "c",
+    "when": {
+      "day": "1863-07-03",
+      "precision": "day"
+    },
+    "derive": "named-ground",
+    "at": "f-peach-orchard"
+  },
+  {
+    "id": "c-gun-ross",
+    "battle": "gettysburg-1863",
+    "chapter": 7,
+    "piece": "Ross's battery (Sumter Artillery, Company A), Lane's battalion, on Seminary Ridge",
+    "kind": "Gun line, monument position",
+    "lat": 39.8188411,
+    "lon": -77.2473111,
+    "latlon_derivation": "OpenStreetMap node 6698082970, name 'Ross GA Battery The Sumter Artillery, Co A', the tablet that says 'Remained here'.",
+    "time": "July 3",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: Ross's (Georgia) Battery",
+      "part": "War Department tablet or monument text as transcribed on the page, with the page's own coordinate line where it gives one",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/confederate-batteries/rosss-georgia-battery/"
+    },
+    "read": "July 3. Remained here and participated in all the operations of the artillery including the cannonade preceding Longstreet's assault.",
+    "grade": 1,
+    "note": "",
+    "role": "gun",
+    "pieceId": "ross-battery",
+    "side": "c",
+    "when": {
+      "day": "1863-07-03",
+      "precision": "day"
+    },
+    "derive": "map-element"
+  },
+  {
+    "id": "c-gun-crenshaw",
+    "battle": "gettysburg-1863",
+    "chapter": 7,
+    "piece": "Crenshaw's battery, Pegram's battalion, on Seminary Ridge",
+    "kind": "Gun line, monument position",
+    "lat": 39.819833,
+    "lon": -77.246778,
+    "latlon_derivation": "Stone Sentinels coordinate line '(39°49'11.4\"N 77°14'48.4\"W)' converted. Cross-check: OpenStreetMap node 6698082968 at 39.8196852, -77.2467712 is 16 m away.",
+    "time": "July 3",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: Crenshaw's (Virginia) Battery",
+      "part": "War Department tablet or monument text as transcribed on the page, with the page's own coordinate line where it gives one",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/confederate-batteries/crenshaws-virginia-battery/"
+    },
+    "read": "July 2. Early in the morning all the guns took position here and were actively engaged throughout the day. ... July 3. Remained here and participated in all the operations of the artillery.",
+    "grade": 1,
+    "note": "",
+    "role": "gun",
+    "pieceId": "crenshaw-battery",
+    "side": "c",
+    "when": {
+      "day": "1863-07-03",
+      "precision": "day"
+    },
+    "derive": "page-line"
+  },
+  {
+    "id": "c-gun-mcgraw",
+    "battle": "gettysburg-1863",
+    "chapter": 7,
+    "piece": "McGraw's battery (Purcell Artillery), Pegram's battalion, on Seminary Ridge",
+    "kind": "Gun line, monument position",
+    "lat": 39.8212285,
+    "lon": -77.2457891,
+    "latlon_derivation": "OpenStreetMap node 6698082958, name 'Purcell VA Artillery “McGraw Battery”', the tablet that says 'Remained here'.",
+    "time": "July 3",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: Purcell (Virginia) Artillery",
+      "part": "War Department tablet or monument text as transcribed on the page, with the page's own coordinate line where it gives one",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/confederate-batteries/purcell-virginia-artillery/"
+    },
+    "read": "July 2. Early in the morning occupied this position and took part in the day's conflict with the Union batteries ... July 3. Remained here and actively participated in all the operations of the artillery.",
+    "grade": 1,
+    "note": "",
+    "role": "gun",
+    "pieceId": "mcgraw-battery",
+    "side": "c",
+    "when": {
+      "day": "1863-07-03",
+      "precision": "day"
+    },
+    "derive": "map-element"
+  },
+  {
+    "id": "u-gun-phillips",
+    "battle": "gettysburg-1863",
+    "chapter": 7,
+    "piece": "Phillips's battery (E, Massachusetts Light Artillery), McGilvery's line on Hancock Avenue",
+    "kind": "Gun line, monument position",
+    "lat": 39.805746,
+    "lon": -77.2349079,
+    "latlon_derivation": "OpenStreetMap node 6681632982, name '5th MA Artillery Battery Philips', on Hancock Avenue. The page's coordinate line is for the main monument on Wheatfield Road, not this tablet.",
+    "time": "July 3",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: 5th Massachusetts Battery",
+      "part": "War Department tablet or monument text as transcribed on the page, with the page's own coordinate line where it gives one",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/union-monuments/massachusetts/5th-massachusetts-battery/"
+    },
+    "read": "Hancock Avenue tablet: July 2. Withdrew at 5 p.m. from the field near the Peach Orchard and went into battery here. July 3. About 1:30 by order of Brig. Gen. H.J. Hunt fired on the Confederate batteries but did little damage.",
+    "grade": 1,
+    "note": "",
+    "role": "gun",
+    "pieceId": "phillips-battery",
+    "side": "u",
+    "when": {
+      "day": "1863-07-03",
+      "precision": "day"
+    },
+    "derive": "map-element"
+  },
+  {
+    "id": "can-osborn-cease",
+    "battle": "gettysburg-1863",
+    "chapter": 7,
+    "piece": "The guns on Cemetery Hill cease firing before the charge",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "About 2 p. m. (his reading of the opening)",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Maj. Thomas W. Osborn, First New York Light Artillery, commanding Artillery Brigade, Eleventh Army Corps",
+      "page": "p. 750",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/750/mode/1up"
+    },
+    "read": "About 2 p. m. they opened along our whole front with an unbroken line of artillery ... Our artillery endured this fire with surprising coolness and determination. No battery even showed a disposition to retire ... I ordered all our guns to cease firing, and the men to lie down to await developments. At the same time the artillery of our entire front ceased firing, and a few moments later the infantry of the enemy broke over the crest from where their artillery had been playing",
+    "grade": 2,
+    "note": "Osborn gives about 2 p. m. for the opening, against about 1 p. m. in Hunt and Lee (claim group cannonade-start). He says his guns ceased firing and none showed a disposition to retire, which differs from Alexander's account that the batteries in the Cemetery limbered up and withdrew (row can-alexander-notes). The narration gives Alexander's sight as his own account.",
+    "claim_group": "cannonade-start",
+    "role": "fire",
+    "when": {
+      "day": "1863-07-03",
+      "part": "afternoon",
+      "precision": "part"
+    }
   }
 ]

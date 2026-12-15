@@ -80,7 +80,7 @@ function misaims(f: Frame, ch: Chapter): string[] {
   const out: string[] = [];
   for (const e of ch.effects ?? []) {
     if (e.kind !== 'fire') continue;
-    const src = byId.get(e.piece ?? ''), dst = byId.get(e.target);
+    const src = byId.get(e.piece ?? ''), dst = byId.get(e.target ?? '');
     if (!src || src.kind !== 'armor' || !dst) continue;
     for (let t = e.from; t <= e.from + e.ms; t += STEP_MS) {
       const s = pieceAt(f, ch, src, t), d = pieceAt(f, ch, dst, t);

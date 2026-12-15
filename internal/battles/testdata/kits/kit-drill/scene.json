@@ -1265,6 +1265,23 @@
     },
     {
      "kind": "fire",
+     "weapon": "gun",
+     "at": [
+      49.37,
+      -0.88
+     ],
+     "land": [
+      49.3745,
+      -0.8895
+     ],
+     "spread": 60,
+     "from": 2500,
+     "ms": 6000,
+     "every": 1200,
+     "ruling": "Kit drill, never ships."
+    },
+    {
+     "kind": "fire",
      "weapon": "indirect",
      "target": "us-lcvp",
      "from": 1500,

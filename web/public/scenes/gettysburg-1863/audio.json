@@ -126,5 +126,45 @@
   "july1-afternoon-n7.m4a": {
     "ms": 11179,
     "textHash": "d7d8d98d3dcf7729935bf98980e139b6629d353a994aa9f85fbee4625cba648e"
+  },
+  "cannonade-n0.m4a": {
+    "ms": 9365,
+    "textHash": "3cac990802dbad5dad51928cd8e5d4a0756c597ce9f2bdf16c4e4d94908d97eb"
+  },
+  "cannonade-n1.m4a": {
+    "ms": 8021,
+    "textHash": "f78042513f35089096d7bcadfd142aabc13d1bd2e6fdcd9815af6e2f8b3bb880"
+  },
+  "cannonade-n2.m4a": {
+    "ms": 9771,
+    "textHash": "a8a28ca367d22a051da401b0484ead01efddd963fe484f5011d292627b176607"
+  },
+  "cannonade-n3.m4a": {
+    "ms": 8000,
+    "textHash": "4cd04fc71c8036c86d06bbb35eca7512af41ff746fd17b27b1d8e2a7d0c7e3f6"
+  },
+  "cannonade-n4.m4a": {
+    "ms": 7872,
+    "textHash": "407c1cc4e082e7bb813675171a9b55f90d15593efaddfdceff6a0ea1d8bba2aa"
+  },
+  "cannonade-n5.m4a": {
+    "ms": 12928,
+    "textHash": "b6c794666174862a288b965c3175c3f611694a8b7eb7b7fcc269bf3d8bface1b"
+  },
+  "cannonade-n6.m4a": {
+    "ms": 8533,
+    "textHash": "0883538a197f0d8a09da388209459e44d08722c3b0d4c6eb31d9fab924f2c45d"
+  },
+  "cannonade-n7.m4a": {
+    "ms": 11157,
+    "textHash": "c1d353fd9b0c495b0ddc39f34c90dc98d35e4ee13303e35caa5c9eecbaf9cd8a"
+  },
+  "cannonade-n8.m4a": {
+    "ms": 9131,
+    "textHash": "838937f24b448c0d7d81902dfa25f22f05fc77e5339dc3c9a9bc69abb456a68e"
+  },
+  "cannonade-n9.m4a": {
+    "ms": 9152,
+    "textHash": "2749d3f4f474af55fe53633ef166a71bd7aa32a75a6f950c47cb2421d854a13a"
   }
 }

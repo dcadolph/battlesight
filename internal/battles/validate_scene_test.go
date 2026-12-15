@@ -974,6 +974,19 @@ func kitEffect(t *testing.T, in *SceneCheck, kind string) *Effect {
 	return nil
 }
 
+// groundFire returns the kit drill's fire that falls on open ground, or fails the test.
+func groundFire(t *testing.T, in *SceneCheck) *Effect {
+	t.Helper()
+	ch := &in.Scene.Chapters[0]
+	for i := range ch.Effects {
+		if ch.Effects[i].Kind == "fire" && ch.Effects[i].Land != nil {
+			return &ch.Effects[i]
+		}
+	}
+	t.Fatalf("no drill fire on open ground")
+	return nil
+}
+
 // riseSurf gives the kit drill's surf a rise halfway through its window, or past its end when late
 // is 1, to its route moved 50 m inland, and floods back to the route, and returns it.
 func riseSurf(t *testing.T, in *SceneCheck, late int) *Effect {
@@ -1219,6 +1232,31 @@ func TestValidateKit(t *testing.T) { //nolint:funlen // Test function.
 			e := kitEffect(t, in, "smoke")
 			e.Rise = []SurfRise{{T: e.From + 1, Route: e.Route}}
 		},
+	}, { // Test 67: S13 fire that falls on a piece and on open ground both.
+		WantRules: []string{"S13"}, Change: func(t *testing.T, in *SceneCheck) { groundFire(t, in).Target = "us-coy" },
+	}, { // Test 68: S13 fire on open ground with no spread.
+		WantRules: []string{"S13"}, Change: func(t *testing.T, in *SceneCheck) { groundFire(t, in).Spread = 0 },
+	}, { // Test 69: S13 fire on open ground spread past the slope it stands for.
+		WantRules: []string{"S13"}, Change: func(t *testing.T, in *SceneCheck) { groundFire(t, in).Spread = 401 },
+	}, { // Test 70: S13 fire spread with no open ground to fall on.
+		WantRules: []string{"S13"}, Change: func(t *testing.T, in *SceneCheck) {
+			e := kitEffect(t, in, "fire")
+			e.Spread = 50
+		},
+	}, { // Test 71: S13 smoke that falls on open ground.
+		WantRules: []string{"S13"}, Change: func(t *testing.T, in *SceneCheck) {
+			kitEffect(t, in, "smoke").Land = &LatLon{49.3745, -0.8895}
+		},
+	}, { // Test 72: S2 fire on open ground 20 km away.
+		WantRules: []string{"S2"}, Change: func(t *testing.T, in *SceneCheck) {
+			groundFire(t, in).Land = &LatLon{49.55, -0.889}
+		},
+	}, { // Test 73: S13 fire with no target and no open ground.
+		WantRules: []string{"S13"}, Change: func(t *testing.T, in *SceneCheck) { groundFire(t, in).Land = nil },
+	}, { // Test 74: S3 fire on open ground with no row and no ruling.
+		WantRules: []string{"S3"}, Change: func(t *testing.T, in *SceneCheck) { groundFire(t, in).Ruling = "" },
+	}, { // Test 75: S13 machine-gun fire on open ground.
+		WantRules: []string{"S13"}, Change: func(t *testing.T, in *SceneCheck) { groundFire(t, in).Weapon = "mg" },
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {

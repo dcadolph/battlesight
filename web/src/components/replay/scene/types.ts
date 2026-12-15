@@ -280,13 +280,16 @@ export interface Surf extends Cited {
 }
 /** Fire into a piece from from for ms, one shot every every ms: tracer from a machine gun, a
  * shell from a gun, or indirect mortar or artillery bursts that fall with no line. Machine-gun
- * and gun fire come from piece, or from at when no piece stands there. */
+ * and gun fire come from piece, or from at when no piece stands there. Fire with land falls on
+ * open ground instead of a piece, each shot somewhere within spread meters of land. */
 export interface Fire extends Cited {
   kind: 'fire';
   weapon: 'mg' | 'gun' | 'indirect';
   piece?: string;
   at?: LatLon;
-  target: string;
+  target?: string;
+  land?: LatLon;
+  spread?: number;
   from: number;
   ms: number;
   every: number;

@@ -50,6 +50,9 @@ var (
 	sceneEffectKinds = []string{"gunfire", "salvo", "naval", "sortie", "smoke", "fire", "surf"}
 	// sceneFireWeapons lists how fire may reach its target.
 	sceneFireWeapons = []string{"mg", "gun", "indirect"}
+	// sceneFireSpreadM is the farthest fire on open ground may fall from its land point, in
+	// meters. Hunt's "whole slope behind our crest" at Gettysburg is about 400 m deep.
+	sceneFireSpreadM = 400.0
 	// sceneKitArt lists the pictures each 1914 kit kind that draws one may draw. A company draws
 	// none: it is a bar. A strongpoint's part draws a casemate, a pillbox, a machine-gun pit, a
 	// Tobruk pit, an open gun pit, a mortar pit, or a shelter, or none as a dark work. An obstacle belt draws a ticked band with no picture, or a scatter of one
@@ -296,6 +299,9 @@ func checkPlaces(frame LatLon, catalog *LatLon, ch Chapter, add adder) {
 	for _, e := range ch.Effects {
 		if e.At != nil {
 			at("effect "+e.Kind, *e.At)
+		}
+		if e.Land != nil {
+			at("effect "+e.Kind+" land", *e.Land)
 		}
 		for _, p := range e.Route {
 			at("effect "+e.Kind+" route", p)
@@ -953,8 +959,9 @@ func checkSides(sc Scene, add adder) {
 // more. A sortie flies for a side of the scene, draws an aircraft picture, flies one to five
 // aircraft along a route of two or more points, and lasts some time. Smoke lies along a line of
 // two or more points and lasts some time, and so does surf, whose edge may rise with the tide.
-// Fire names its weapon and falls on a piece that exists, at a set interval for some time;
-// machine-gun and gun fire come from a piece or a point, and indirect fire from neither.
+// Fire names its weapon and falls on a piece that exists, or within a spread of up to 400 m about
+// a point of open ground, at a set interval for some time; machine-gun and gun fire come from a
+// piece or a point, and indirect fire from neither. Only gun and indirect fire fall on open ground.
 func checkEffects(sc Scene, ch Chapter, add adder) {
 	guns, pieces := map[string]bool{}, map[string]Piece{}
 	for _, g := range ch.Guns {
@@ -965,6 +972,9 @@ func checkEffects(sc Scene, ch Chapter, add adder) {
 	}
 	for i, e := range ch.Effects {
 		where := fmt.Sprintf("%s/effect %d", ch.ID, i)
+		if e.Kind != "fire" && (e.Land != nil || e.Spread != 0) {
+			add("S13", where, "%s falls on open ground, which only fire does", e.Kind)
+		}
 		switch e.Kind {
 		case "gunfire", "salvo":
 			if !guns[e.Gun] {
@@ -1045,7 +1055,16 @@ func checkFire(where string, e Effect, pieces map[string]Piece, add adder) {
 	if !slices.Contains(sceneFireWeapons, e.Weapon) {
 		add("S13", where, "fire weapon %q is not one of %s", e.Weapon, strings.Join(sceneFireWeapons, ", "))
 	}
-	if _, ok := pieces[e.Target]; !ok {
+	switch _, ok := pieces[e.Target]; {
+	case e.Land != nil && e.Target != "":
+		add("S13", where, "fire falls on both piece %q and open ground", e.Target)
+	case e.Land != nil && e.Weapon == "mg":
+		add("S13", where, "machine-gun fire grazes a piece; it never falls on open ground")
+	case e.Land != nil && (e.Spread <= 0 || e.Spread > sceneFireSpreadM):
+		add("S13", where, "fire on open ground spreads %.0f m, not over 0 to %.0f", e.Spread, sceneFireSpreadM)
+	case e.Land == nil && e.Spread != 0:
+		add("S13", where, "fire spreads %.0f m with no open ground to fall on", e.Spread)
+	case e.Land == nil && !ok:
 		add("S13", where, "fire falls on piece %q, which does not exist", e.Target)
 	}
 	_, fromPiece := pieces[e.Piece]

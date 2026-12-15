@@ -6,7 +6,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { artTurn, blockDepthPx, blockHalf, craftYaw, flightPath, GRAZE_DEPTH, GRAZE_REACH, grazeAt, hullTurn, isKit, KIT_ART, KIT_ART_MARK_PX, KIT_PLAN, KIT_TWO_TONE, wakeFoam, YAW_DEG, YAW_SWAY_DEG, KIT_MARK_DEPTH_PX, KIT_MARK_PX, KIT_MIN_PX, KIT_SETS, kitSize, lostParts, shotsAt, smokeAt, SMOKE_PUFFS, SORTIE_ART, SORTIE_PX, sortieAt, spanRing, tideEdge, zigzag } from './kit.ts';
+import { artTurn, blockDepthPx, blockHalf, craftYaw, flightPath, GRAZE_DEPTH, GRAZE_REACH, grazeAt, groundShot, hullTurn, isKit, KIT_ART, KIT_ART_MARK_PX, KIT_PLAN, KIT_TWO_TONE, wakeFoam, YAW_DEG, YAW_SWAY_DEG, KIT_MARK_DEPTH_PX, KIT_MARK_PX, KIT_MIN_PX, KIT_SETS, kitSize, lostParts, shotsAt, smokeAt, SMOKE_PUFFS, SORTIE_ART, SORTIE_PX, sortieAt, spanRing, tideEdge, zigzag } from './kit.ts';
 import type { SortiePath } from './kit.ts';
 
 type Pt = [number, number];
@@ -292,4 +292,23 @@ test('a rising tide holds before it starts, moves evenly between edges, and hold
   assert.deepEqual(tideEdge(low, 1000, rise, 3000), [[0, 6], [10, 7]]);
   assert.deepEqual(tideEdge(low, 1000, rise, 9000), high);
   assert.deepEqual(tideEdge(low, 1000, [], 9000), low);
+});
+
+test('fire on open ground falls inside its spread, spread over the whole disk, the same each frame', () => {
+  const land: Pt = [500, -200], spread = 120, n = 4000;
+  let inner = 0, east = 0;
+  for (let seed = 0; seed < n; seed++) {
+    const p = groundShot(land, spread, seed);
+    assert.deepEqual(groundShot(land, spread, seed), p);
+    const r = near(p, land);
+    assert.ok(r <= spread + 1e-9, `shot ${seed} falls ${r} m out`);
+    if (r <= spread / Math.SQRT2) inner++;
+    if (p[0] > land[0]) east++;
+  }
+  // An even spread over the area puts half the shots inside the circle of half the area, and half
+  // on either side of the point.
+  assert.ok(Math.abs(inner / n - 0.5) < 0.03, `inner share ${inner / n}`);
+  assert.ok(Math.abs(east / n - 0.5) < 0.03, `east share ${east / n}`);
+  assert.notDeepEqual(groundShot(land, spread, 1), groundShot(land, spread, 2));
+  assert.deepEqual(groundShot(land, 0, 7), land);
 });

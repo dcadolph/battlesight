@@ -4040,9 +4040,9 @@
             "top": {
               "c": [
                 -77.2312,
-                39.8252
+                39.8232
               ],
-              "z": 14.8,
+              "z": 14.7,
               "p": 0,
               "b": 0
             },
@@ -4111,6 +4111,1434 @@
           }
         ],
         "narrow": 0.8
+      }
+    },
+    {
+      "id": "cannonade",
+      "day": "July 3",
+      "act": "Day 3",
+      "clock": [
+        {
+          "at": 0,
+          "text": "July 3 · about 1 p.m.",
+          "row": "t-can-lee"
+        },
+        {
+          "at": 62800,
+          "text": "July 3 · about 2:30 p.m.",
+          "row": "can-hunt-stop"
+        },
+        {
+          "at": 93900,
+          "text": "July 3 · about 3 p.m.",
+          "row": "can-hunt-column"
+        }
+      ],
+      "title": "The Cannonade",
+      "kicker": "Gettysburg · July 3, 1863 · About one in the afternoon",
+      "endMs": 106952,
+      "sentences": [
+        {
+          "at": 2400,
+          "text": "Friday, July third, about one in the afternoon. Two signal guns fire near the Peach Orchard, and more than a hundred Confederate guns open fire at once.",
+          "clip": "cannonade-n0.m4a"
+        },
+        {
+          "at": 12500,
+          "text": "Lee meant them to silence the Union batteries on Cemetery Ridge, so that his infantry could cross the open valley under cover of their fire.",
+          "clip": "cannonade-n1.m4a",
+          "refs": [
+            {
+              "text": "Lee",
+              "person": {
+                "name": "Robert E. Lee",
+                "link": "https://en.wikipedia.org/wiki/Robert_E._Lee"
+              }
+            }
+          ]
+        },
+        {
+          "at": 21300,
+          "text": "Henry Hunt, the Union chief of artillery, is with a battery on Little Round Top when the firing starts. He has told his gunners to fire slowly and save their ammunition.",
+          "clip": "cannonade-n2.m4a",
+          "refs": [
+            {
+              "text": "Henry Hunt",
+              "mark": "hunt"
+            }
+          ]
+        },
+        {
+          "at": 31800,
+          "text": "Much of the Confederate fire flies high, over the Union line on the crest. Hunt wrote that the whole slope behind it was swept by shot.",
+          "clip": "cannonade-n3.m4a"
+        },
+        {
+          "at": 40500,
+          "text": "Waiting to attack are Pickett's fresh division, behind the guns, and on its left the men of Pettigrew and Trimble, who had fought two days before.",
+          "clip": "cannonade-n4.m4a",
+          "refs": [
+            {
+              "text": "Pickett's",
+              "person": {
+                "name": "George Pickett",
+                "link": "https://en.wikipedia.org/wiki/George_Pickett"
+              }
+            },
+            {
+              "text": "Pettigrew",
+              "person": {
+                "name": "J. Johnston Pettigrew",
+                "link": "https://en.wikipedia.org/wiki/J._Johnston_Pettigrew"
+              }
+            },
+            {
+              "text": "Trimble",
+              "person": {
+                "name": "Isaac R. Trimble",
+                "link": "https://en.wikipedia.org/wiki/Isaac_R._Trimble"
+              }
+            }
+          ]
+        },
+        {
+          "at": 49100,
+          "text": "Longstreet has left the moment of attack to Colonel Edward Porter Alexander, who watches from the edge of the woods. As the Union guns keep firing, Alexander writes to Pickett that if he is coming at all, he must come at once.",
+          "clip": "cannonade-n5.m4a",
+          "refs": [
+            {
+              "text": "Longstreet",
+              "person": {
+                "name": "James Longstreet",
+                "link": "https://en.wikipedia.org/wiki/James_Longstreet"
+              }
+            },
+            {
+              "text": "Edward Porter Alexander",
+              "person": {
+                "name": "Edward Porter Alexander",
+                "link": "https://en.wikipedia.org/wiki/Edward_Porter_Alexander"
+              }
+            }
+          ]
+        },
+        {
+          "at": 62800,
+          "text": "About half past two, with ammunition running low, Hunt has the Union fire stopped little by little, and the Confederate fire soon slackens too.",
+          "clip": "cannonade-n6.m4a"
+        },
+        {
+          "at": 72100,
+          "text": "Alexander sees the Union guns in the cemetery limber up and pull back. In his account of 1877, he writes to Pickett again: \"For God's sake come quick; the 18 guns are gone.\"",
+          "clip": "cannonade-n7.m4a"
+        },
+        {
+          "at": 84000,
+          "text": "Longstreet, who wrote that he could not favor this attack, gives Pickett the order to advance. His batteries, he found, were now too short of ammunition to open again.",
+          "clip": "cannonade-n8.m4a"
+        },
+        {
+          "at": 93900,
+          "text": "About three o'clock, the Confederate infantry form at the edge of the woods. At the same time, fresh Union batteries that Hunt sent for reach the Union line.",
+          "clip": "cannonade-n9.m4a"
+        }
+      ],
+      "pieces": [
+        {
+          "id": "gibbon",
+          "name": "Gibbon",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.8119,
+              "lon": -77.2357,
+              "face": 180,
+              "len": 400,
+              "depth": 56,
+              "row": "u-hall-hq"
+            }
+          ],
+          "named": [
+            [
+              31800,
+              39800,
+              600,
+              1000
+            ]
+          ]
+        },
+        {
+          "id": "hays",
+          "name": "Hays",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.815,
+              "lon": -77.2348,
+              "face": 180,
+              "len": 340,
+              "depth": 56,
+              "row": "u-hays-div"
+            }
+          ],
+          "named": [
+            [
+              31800,
+              39800,
+              600,
+              1000
+            ]
+          ]
+        },
+        {
+          "id": "pickett",
+          "name": "Pickett",
+          "side": "c",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.8108,
+              "lon": -77.25,
+              "face": -3.3807708328229604,
+              "len": 520,
+              "depth": 62,
+              "row": "c-kemper-right-anchor"
+            }
+          ],
+          "alpha": [
+            [
+              40500,
+              0
+            ],
+            [
+              41700,
+              1
+            ]
+          ],
+          "named": [
+            [
+              40500,
+              48372,
+              600,
+              1000
+            ],
+            [
+              49100,
+              62028,
+              600,
+              1000
+            ],
+            [
+              84000,
+              93131,
+              600,
+              1000
+            ],
+            [
+              93900,
+              106952,
+              600,
+              1000
+            ]
+          ]
+        },
+        {
+          "id": "pettigrew",
+          "name": "Pettigrew",
+          "side": "c",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.818,
+              "lon": -77.2467,
+              "face": -22.410421209722617,
+              "len": 500,
+              "depth": 62,
+              "row": "c-pettigrew-bde-tablet"
+            }
+          ],
+          "alpha": [
+            [
+              40700,
+              0
+            ],
+            [
+              41900,
+              1
+            ]
+          ],
+          "named": [
+            [
+              40500,
+              48372,
+              600,
+              1000
+            ],
+            [
+              93900,
+              106952,
+              600,
+              1000
+            ]
+          ]
+        },
+        {
+          "id": "trimble",
+          "name": "Trimble",
+          "side": "c",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.8172,
+              "lon": -77.2485,
+              "face": -21.300284861482492,
+              "len": 320,
+              "depth": 62,
+              "row": "c-trimble-lane"
+            }
+          ],
+          "alpha": [
+            [
+              40900,
+              0
+            ],
+            [
+              42100,
+              1
+            ]
+          ],
+          "named": [
+            [
+              40500,
+              48372,
+              600,
+              1000
+            ],
+            [
+              93900,
+              106952,
+              600,
+              1000
+            ]
+          ]
+        }
+      ],
+      "fixtures": [
+        {
+          "id": "wall",
+          "kind": "wall",
+          "line": [
+            [
+              39.81257,
+              -77.23632
+            ],
+            [
+              39.81345,
+              -77.23635
+            ],
+            [
+              39.8135,
+              -77.23552
+            ],
+            [
+              39.81434,
+              -77.23539
+            ]
+          ],
+          "label": "Stone wall",
+          "labels": [
+            [
+              31800,
+              39800
+            ]
+          ],
+          "row": "f-wall-geometry"
+        },
+        {
+          "id": "copse",
+          "kind": "copse",
+          "at": [
+            39.81247,
+            -77.23589
+          ],
+          "label": "Copse of Trees",
+          "labels": [
+            [
+              31800,
+              39800
+            ]
+          ],
+          "row": "f-copse"
+        }
+      ],
+      "names": [
+        {
+          "kind": "ridge",
+          "a": [
+            39.8,
+            -77.2352
+          ],
+          "b": [
+            39.82,
+            -77.2336
+          ],
+          "at": [
+            39.804,
+            -77.2348
+          ],
+          "text": "Cemetery Ridge"
+        },
+        {
+          "kind": "ridge",
+          "a": [
+            39.8,
+            -77.2525
+          ],
+          "b": [
+            39.82,
+            -77.249
+          ],
+          "at": [
+            39.8078,
+            -77.2508
+          ],
+          "text": "Seminary Ridge"
+        },
+        {
+          "kind": "road",
+          "a": [
+            39.8011,
+            -77.252
+          ],
+          "b": [
+            39.8106,
+            -77.24
+          ],
+          "at": [
+            39.8066,
+            -77.2452
+          ],
+          "text": "Emmitsburg Road"
+        }
+      ],
+      "guns": [
+        {
+          "id": "woodruff",
+          "side": "u",
+          "at": [
+            39.81639,
+            -77.23474
+          ],
+          "face": 180,
+          "row": "u-woodruff"
+        },
+        {
+          "id": "arnold",
+          "side": "u",
+          "at": [
+            39.813556,
+            -77.235444
+          ],
+          "face": 180,
+          "row": "u-arnold"
+        },
+        {
+          "id": "cushing",
+          "side": "u",
+          "at": [
+            39.81317,
+            -77.23581
+          ],
+          "face": 180,
+          "row": "u-cushing"
+        },
+        {
+          "id": "brown",
+          "side": "u",
+          "at": [
+            39.812306,
+            -77.235417
+          ],
+          "face": 180,
+          "row": "u-brown"
+        },
+        {
+          "id": "rorty",
+          "side": "u",
+          "at": [
+            39.81064,
+            -77.23578
+          ],
+          "face": 180,
+          "row": "u-rorty"
+        },
+        {
+          "id": "phillips",
+          "side": "u",
+          "at": [
+            39.805746,
+            -77.2349079
+          ],
+          "face": 180,
+          "row": "u-gun-phillips"
+        },
+        {
+          "id": "rittenhouse",
+          "side": "u",
+          "at": [
+            39.792056,
+            -77.236611
+          ],
+          "face": 100,
+          "row": "g-battery-d5-lrt"
+        },
+        {
+          "id": "bancroft",
+          "side": "u",
+          "at": [
+            39.82,
+            -77.230667
+          ],
+          "face": 209,
+          "row": "g-battery-g4-cemetery"
+        },
+        {
+          "id": "miller",
+          "side": "c",
+          "at": [
+            39.80048,
+            -77.2479381
+          ],
+          "face": 45,
+          "row": "c-gun-miller"
+        },
+        {
+          "id": "alexander-middle",
+          "side": "c",
+          "at": [
+            39.805,
+            -77.2482
+          ],
+          "face": 0,
+          "row": "a-alexander-tablet"
+        },
+        {
+          "id": "alexander-spangler",
+          "side": "c",
+          "at": [
+            39.81,
+            -77.2488
+          ],
+          "face": 0,
+          "row": "a-alexander-tablet"
+        },
+        {
+          "id": "ross",
+          "side": "c",
+          "at": [
+            39.8188411,
+            -77.2473111
+          ],
+          "face": -30,
+          "row": "c-gun-ross"
+        },
+        {
+          "id": "crenshaw",
+          "side": "c",
+          "at": [
+            39.819833,
+            -77.246778
+          ],
+          "face": -30,
+          "row": "c-gun-crenshaw"
+        },
+        {
+          "id": "mcgraw",
+          "side": "c",
+          "at": [
+            39.8212285,
+            -77.2457891
+          ],
+          "face": -30,
+          "row": "c-gun-mcgraw"
+        }
+      ],
+      "marks": [
+        {
+          "id": "hunt",
+          "kind": "post",
+          "at": [
+            39.792056,
+            -77.236611
+          ],
+          "t": 21300,
+          "label": "Hunt",
+          "labels": [
+            [
+              21300,
+              31071
+            ]
+          ],
+          "row": "can-hunt-post",
+          "person": {
+            "name": "Henry Jackson Hunt",
+            "link": "https://en.wikipedia.org/wiki/Henry_Jackson_Hunt"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "kind": "gunfire",
+          "gun": "miller",
+          "from": 3200,
+          "every": 700,
+          "count": 2
+        },
+        {
+          "kind": "gunfire",
+          "gun": "miller",
+          "from": 4900,
+          "every": 750,
+          "count": 80
+        },
+        {
+          "kind": "gunfire",
+          "gun": "miller",
+          "from": 65600,
+          "every": 2400,
+          "count": 8
+        },
+        {
+          "kind": "gunfire",
+          "gun": "alexander-middle",
+          "from": 5070,
+          "every": 750,
+          "count": 80
+        },
+        {
+          "kind": "gunfire",
+          "gun": "alexander-middle",
+          "from": 66000,
+          "every": 2400,
+          "count": 8
+        },
+        {
+          "kind": "gunfire",
+          "gun": "alexander-spangler",
+          "from": 5240,
+          "every": 750,
+          "count": 80
+        },
+        {
+          "kind": "gunfire",
+          "gun": "alexander-spangler",
+          "from": 66400,
+          "every": 2400,
+          "count": 7
+        },
+        {
+          "kind": "gunfire",
+          "gun": "ross",
+          "from": 5410,
+          "every": 750,
+          "count": 79
+        },
+        {
+          "kind": "gunfire",
+          "gun": "ross",
+          "from": 66800,
+          "every": 2400,
+          "count": 7
+        },
+        {
+          "kind": "gunfire",
+          "gun": "crenshaw",
+          "from": 5580,
+          "every": 750,
+          "count": 79
+        },
+        {
+          "kind": "gunfire",
+          "gun": "crenshaw",
+          "from": 67200,
+          "every": 2400,
+          "count": 7
+        },
+        {
+          "kind": "gunfire",
+          "gun": "mcgraw",
+          "from": 5750,
+          "every": 750,
+          "count": 79
+        },
+        {
+          "kind": "gunfire",
+          "gun": "mcgraw",
+          "from": 67600,
+          "every": 2400,
+          "count": 7
+        },
+        {
+          "kind": "gunfire",
+          "gun": "rittenhouse",
+          "from": 6400,
+          "every": 1500,
+          "count": 38
+        },
+        {
+          "kind": "gunfire",
+          "gun": "bancroft",
+          "from": 6800,
+          "every": 1500,
+          "count": 38
+        },
+        {
+          "kind": "gunfire",
+          "gun": "woodruff",
+          "from": 24300,
+          "every": 1700,
+          "count": 23
+        },
+        {
+          "kind": "gunfire",
+          "gun": "arnold",
+          "from": 24630,
+          "every": 1700,
+          "count": 23
+        },
+        {
+          "kind": "gunfire",
+          "gun": "cushing",
+          "from": 24960,
+          "every": 1700,
+          "count": 23
+        },
+        {
+          "kind": "gunfire",
+          "gun": "brown",
+          "from": 25290,
+          "every": 1700,
+          "count": 23
+        },
+        {
+          "kind": "gunfire",
+          "gun": "rorty",
+          "from": 25620,
+          "every": 1700,
+          "count": 24
+        },
+        {
+          "kind": "gunfire",
+          "gun": "phillips",
+          "from": 25950,
+          "every": 1700,
+          "count": 24
+        },
+        {
+          "kind": "smoke",
+          "route": [
+            [
+              39.7998,
+              -77.2486
+            ],
+            [
+              39.805,
+              -77.2487
+            ],
+            [
+              39.81,
+              -77.2493
+            ],
+            [
+              39.8155,
+              -77.2483
+            ],
+            [
+              39.8189,
+              -77.2478
+            ],
+            [
+              39.8214,
+              -77.2462
+            ]
+          ],
+          "from": 4900,
+          "ms": 83100,
+          "row": "can-curtis-smoke"
+        },
+        {
+          "kind": "fire",
+          "weapon": "gun",
+          "at": [
+            39.805,
+            -77.2482
+          ],
+          "land": [
+            39.81064,
+            -77.23578
+          ],
+          "spread": 70,
+          "from": 5300,
+          "ms": 60400,
+          "every": 2000,
+          "row": "can-curtis-smoke"
+        },
+        {
+          "kind": "fire",
+          "weapon": "gun",
+          "at": [
+            39.81,
+            -77.2488
+          ],
+          "land": [
+            39.81317,
+            -77.23581
+          ],
+          "spread": 70,
+          "from": 5650,
+          "ms": 60400,
+          "every": 2000,
+          "row": "can-curtis-smoke"
+        },
+        {
+          "kind": "fire",
+          "weapon": "gun",
+          "at": [
+            39.8188411,
+            -77.2473111
+          ],
+          "land": [
+            39.81639,
+            -77.23474
+          ],
+          "spread": 70,
+          "from": 6000,
+          "ms": 60400,
+          "every": 2000,
+          "row": "can-curtis-smoke"
+        },
+        {
+          "kind": "fire",
+          "weapon": "gun",
+          "at": [
+            39.819833,
+            -77.246778
+          ],
+          "land": [
+            39.813556,
+            -77.235444
+          ],
+          "spread": 70,
+          "from": 6350,
+          "ms": 60400,
+          "every": 2000,
+          "row": "can-curtis-smoke"
+        },
+        {
+          "kind": "fire",
+          "weapon": "gun",
+          "at": [
+            39.80048,
+            -77.2479381
+          ],
+          "land": [
+            39.8135,
+            -77.2322
+          ],
+          "spread": 250,
+          "from": 5100,
+          "ms": 60400,
+          "every": 450,
+          "row": "can-hunt-slope"
+        },
+        {
+          "kind": "fire",
+          "weapon": "gun",
+          "at": [
+            39.80048,
+            -77.2479381
+          ],
+          "land": [
+            39.8135,
+            -77.2322
+          ],
+          "spread": 250,
+          "from": 65800,
+          "ms": 19700,
+          "every": 4800,
+          "row": "can-hunt-slope"
+        },
+        {
+          "kind": "fire",
+          "weapon": "gun",
+          "at": [
+            39.805,
+            -77.2482
+          ],
+          "land": [
+            39.8135,
+            -77.2322
+          ],
+          "spread": 250,
+          "from": 5360,
+          "ms": 60400,
+          "every": 450,
+          "row": "can-hunt-slope"
+        },
+        {
+          "kind": "fire",
+          "weapon": "gun",
+          "at": [
+            39.805,
+            -77.2482
+          ],
+          "land": [
+            39.8135,
+            -77.2322
+          ],
+          "spread": 250,
+          "from": 66200,
+          "ms": 19300,
+          "every": 4800,
+          "row": "can-hunt-slope"
+        },
+        {
+          "kind": "fire",
+          "weapon": "gun",
+          "at": [
+            39.81,
+            -77.2488
+          ],
+          "land": [
+            39.8135,
+            -77.2322
+          ],
+          "spread": 250,
+          "from": 5620,
+          "ms": 60400,
+          "every": 450,
+          "row": "can-hunt-slope"
+        },
+        {
+          "kind": "fire",
+          "weapon": "gun",
+          "at": [
+            39.81,
+            -77.2488
+          ],
+          "land": [
+            39.8135,
+            -77.2322
+          ],
+          "spread": 250,
+          "from": 66600,
+          "ms": 18900,
+          "every": 4800,
+          "row": "can-hunt-slope"
+        },
+        {
+          "kind": "fire",
+          "weapon": "gun",
+          "at": [
+            39.8188411,
+            -77.2473111
+          ],
+          "land": [
+            39.8135,
+            -77.2322
+          ],
+          "spread": 250,
+          "from": 5880,
+          "ms": 60400,
+          "every": 450,
+          "row": "can-hunt-slope"
+        },
+        {
+          "kind": "fire",
+          "weapon": "gun",
+          "at": [
+            39.8188411,
+            -77.2473111
+          ],
+          "land": [
+            39.8135,
+            -77.2322
+          ],
+          "spread": 250,
+          "from": 67000,
+          "ms": 18500,
+          "every": 4800,
+          "row": "can-hunt-slope"
+        },
+        {
+          "kind": "fire",
+          "weapon": "gun",
+          "at": [
+            39.819833,
+            -77.246778
+          ],
+          "land": [
+            39.8135,
+            -77.2322
+          ],
+          "spread": 250,
+          "from": 6140,
+          "ms": 60400,
+          "every": 450,
+          "row": "can-hunt-slope"
+        },
+        {
+          "kind": "fire",
+          "weapon": "gun",
+          "at": [
+            39.819833,
+            -77.246778
+          ],
+          "land": [
+            39.8135,
+            -77.2322
+          ],
+          "spread": 250,
+          "from": 67400,
+          "ms": 18100,
+          "every": 4800,
+          "row": "can-hunt-slope"
+        },
+        {
+          "kind": "fire",
+          "weapon": "gun",
+          "at": [
+            39.8212285,
+            -77.2457891
+          ],
+          "land": [
+            39.8135,
+            -77.2322
+          ],
+          "spread": 250,
+          "from": 6400,
+          "ms": 60400,
+          "every": 450,
+          "row": "can-hunt-slope"
+        },
+        {
+          "kind": "fire",
+          "weapon": "gun",
+          "at": [
+            39.8212285,
+            -77.2457891
+          ],
+          "land": [
+            39.8135,
+            -77.2322
+          ],
+          "spread": 250,
+          "from": 67800,
+          "ms": 17700,
+          "every": 4800,
+          "row": "can-hunt-slope"
+        },
+        {
+          "kind": "fire",
+          "weapon": "gun",
+          "at": [
+            39.805746,
+            -77.2349079
+          ],
+          "land": [
+            39.80048,
+            -77.2479381
+          ],
+          "spread": 60,
+          "from": 24600,
+          "ms": 38800,
+          "every": 3400,
+          "row": "can-mcgilvery-single"
+        },
+        {
+          "kind": "fire",
+          "weapon": "gun",
+          "at": [
+            39.81064,
+            -77.23578
+          ],
+          "land": [
+            39.805,
+            -77.2482
+          ],
+          "spread": 60,
+          "from": 24930,
+          "ms": 39270,
+          "every": 3400,
+          "row": "can-mcgilvery-single"
+        },
+        {
+          "kind": "fire",
+          "weapon": "gun",
+          "at": [
+            39.81317,
+            -77.23581
+          ],
+          "land": [
+            39.81,
+            -77.2488
+          ],
+          "spread": 60,
+          "from": 25260,
+          "ms": 39740,
+          "every": 3400,
+          "row": "can-mcgilvery-single"
+        },
+        {
+          "kind": "fire",
+          "weapon": "gun",
+          "at": [
+            39.813556,
+            -77.235444
+          ],
+          "land": [
+            39.8188411,
+            -77.2473111
+          ],
+          "spread": 60,
+          "from": 25590,
+          "ms": 40210,
+          "every": 3400,
+          "row": "can-mcgilvery-single"
+        },
+        {
+          "kind": "fire",
+          "weapon": "gun",
+          "at": [
+            39.81639,
+            -77.23474
+          ],
+          "land": [
+            39.819833,
+            -77.246778
+          ],
+          "spread": 60,
+          "from": 25920,
+          "ms": 40680,
+          "every": 3400,
+          "row": "can-mcgilvery-single"
+        },
+        {
+          "kind": "fire",
+          "weapon": "gun",
+          "at": [
+            39.82,
+            -77.230667
+          ],
+          "land": [
+            39.8212285,
+            -77.2457891
+          ],
+          "spread": 60,
+          "from": 26250,
+          "ms": 41150,
+          "every": 3400,
+          "row": "can-mcgilvery-single"
+        },
+        {
+          "kind": "fire",
+          "weapon": "gun",
+          "at": [
+            39.792056,
+            -77.236611
+          ],
+          "land": [
+            39.80048,
+            -77.2479381
+          ],
+          "spread": 60,
+          "from": 6700,
+          "ms": 56700,
+          "every": 3000,
+          "row": "can-hunt-withheld"
+        }
+      ],
+      "places": [
+        {
+          "at": [
+            39.8309,
+            -77.2311
+          ],
+          "text": "Gettysburg",
+          "size": 17
+        },
+        {
+          "at": [
+            39.8213,
+            -77.2262
+          ],
+          "text": "Cemetery Hill",
+          "size": 12.5
+        },
+        {
+          "at": [
+            39.8195,
+            -77.216
+          ],
+          "text": "Culp's Hill",
+          "size": 12.5
+        },
+        {
+          "at": [
+            39.7919,
+            -77.233
+          ],
+          "text": "Little Round Top",
+          "size": 12.5
+        },
+        {
+          "at": [
+            39.786,
+            -77.239
+          ],
+          "text": "Round Top",
+          "size": 12.5
+        },
+        {
+          "at": [
+            39.8011,
+            -77.252
+          ],
+          "text": "Peach Orchard",
+          "size": 11.5
+        },
+        {
+          "at": [
+            39.7914,
+            -77.246
+          ],
+          "text": "Devil's Den",
+          "size": 11.5
+        }
+      ],
+      "camera": {
+        "views": {
+          "wide": {
+            "top": {
+              "c": [
+                -77.238,
+                39.8085
+              ],
+              "z": 13.1,
+              "p": 0,
+              "b": 0
+            },
+            "tilt": {
+              "c": [
+                -77.239,
+                39.8085
+              ],
+              "z": 13.45,
+              "p": 45,
+              "b": 70
+            }
+          },
+          "field": {
+            "top": {
+              "c": [
+                -77.2415,
+                39.8102
+              ],
+              "z": 14.15,
+              "p": 0,
+              "b": 0,
+              "nc": [
+                -77.2437,
+                39.8098
+              ]
+            },
+            "tilt": {
+              "c": [
+                -77.2405,
+                39.8095
+              ],
+              "z": 14.2,
+              "p": 45,
+              "b": 70,
+              "nc": [
+                -77.2425,
+                39.8092
+              ]
+            }
+          },
+          "south": {
+            "top": {
+              "c": [
+                -77.2405,
+                39.7975
+              ],
+              "z": 14.0,
+              "p": 0,
+              "b": 0,
+              "nc": [
+                -77.2415,
+                39.7965
+              ]
+            },
+            "tilt": {
+              "c": [
+                -77.2395,
+                39.7985
+              ],
+              "z": 14.1,
+              "p": 45,
+              "b": 20,
+              "nc": [
+                -77.2405,
+                39.797
+              ]
+            }
+          },
+          "crest": {
+            "top": {
+              "c": [
+                -77.2345,
+                39.8132
+              ],
+              "z": 15.0,
+              "p": 0,
+              "b": 0,
+              "n": 0.45
+            },
+            "tilt": {
+              "c": [
+                -77.235,
+                39.8128
+              ],
+              "z": 15.0,
+              "p": 46,
+              "b": 68,
+              "n": 0.45
+            }
+          },
+          "confed": {
+            "top": {
+              "c": [
+                -77.2455,
+                39.8135
+              ],
+              "z": 14.4,
+              "p": 0,
+              "b": 0,
+              "nc": [
+                -77.247,
+                39.8138
+              ]
+            },
+            "tilt": {
+              "c": [
+                -77.2445,
+                39.8128
+              ],
+              "z": 14.5,
+              "p": 50,
+              "b": 75,
+              "nc": [
+                -77.2468,
+                39.8136
+              ]
+            }
+          },
+          "north": {
+            "top": {
+              "c": [
+                -77.2405,
+                39.8165
+              ],
+              "z": 14.3,
+              "p": 0,
+              "b": 0,
+              "nc": [
+                -77.2385,
+                39.8168
+              ]
+            },
+            "tilt": {
+              "c": [
+                -77.2395,
+                39.8155
+              ],
+              "z": 14.4,
+              "p": 48,
+              "b": 72,
+              "nc": [
+                -77.2385,
+                39.816
+              ]
+            }
+          }
+        },
+        "beats": [
+          {
+            "view": "wide",
+            "t": 0
+          },
+          {
+            "view": "field",
+            "from": 1800,
+            "to": 5800
+          },
+          {
+            "view": "south",
+            "from": 21000,
+            "to": 24000
+          },
+          {
+            "view": "crest",
+            "from": 31500,
+            "to": 34500
+          },
+          {
+            "view": "confed",
+            "from": 40200,
+            "to": 43200
+          },
+          {
+            "view": "field",
+            "from": 62500,
+            "to": 65500
+          },
+          {
+            "view": "north",
+            "from": 72200,
+            "to": 75200
+          },
+          {
+            "view": "wide",
+            "from": 93600,
+            "to": 97100
+          }
+        ],
+        "narrow": 0.75,
+        "tilt": [
+          {
+            "in": [
+              31500,
+              35500
+            ],
+            "out": [
+              62500,
+              66500
+            ]
+          }
+        ]
       }
     },
     {

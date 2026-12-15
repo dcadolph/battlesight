@@ -418,6 +418,13 @@ export function shotsAt(from: number, ms: number, every: number, life: number, t
   return out;
 }
 
+/** groundShot returns where shot seed of fire on open ground falls, in frame meters: a steady
+ * point inside the disk of spread meters about land, spread evenly over the disk's area. */
+export function groundShot(land: Pt, spread: number, seed: number): Pt {
+  const r = spread * Math.sqrt(noise(seed * 2 + 1)), th = noise(seed * 2 + 2) * Math.PI * 2;
+  return [land[0] + Math.cos(th) * r, land[1] + Math.sin(th) * r];
+}
+
 /** noise returns a steady pseudo-random number from 0 to 1 for a seed. */
 export function noise(seed: number): number {
   const s = Math.sin(seed * 12.9898 + 78.233) * 43758.5453;

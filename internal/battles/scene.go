@@ -331,7 +331,7 @@ type Person struct {
 
 // Effect is smoke or fire: gunfire at a battery, a salvo into a piece, naval gunfire from a
 // warship at a point, an air sortie that flies a route to a target, fire from a piece or a point
-// into a piece, or surf breaking along the water's edge.
+// into a piece or onto open ground, or surf breaking along the water's edge.
 type Effect struct {
 	// Kind is gunfire, salvo, naval, sortie, smoke, fire, or surf.
 	Kind string `json:"kind"`
@@ -340,6 +340,10 @@ type Effect struct {
 	Weapon string `json:"weapon,omitempty"`
 	// Target is the id of the piece fire falls on.
 	Target string `json:"target,omitempty"`
+	// Land is the point fire falls about when it falls on open ground, never with Target.
+	Land *LatLon `json:"land,omitempty"`
+	// Spread is how far from Land fire on open ground falls, in meters.
+	Spread float64 `json:"spread,omitempty"`
 	// Gun is the id of the battery that fires.
 	Gun string `json:"gun,omitempty"`
 	// Piece is the id of the piece a salvo strikes, of the warship naval gunfire comes from, or of

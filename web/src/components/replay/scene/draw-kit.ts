@@ -10,7 +10,7 @@ import { bodyPoints, bodyRing, faceVector, markRing } from './body';
 import type { Drawer, LabelLayer } from './draw';
 import { hash, io, pieceAt, seg, toXY, windowAlpha } from './engine';
 import type { Frame, PieceAt } from './engine';
-import { artTurn, blockDepthPx, blockHalf, craftYaw, DECK_LIFT, grazeAt, hullTurn, isKit, KIT_ART, KIT_MARK_DEPTH_PX, KIT_PLAN, KIT_TWO_TONE, kitSize, LOSS_PARTS, lostParts, noise, shotsAt, smokeAt, SORTIE_PX, sortieAt, spanRing, tideEdge, wakeFoam, zigzag } from './kit';
+import { artTurn, blockDepthPx, blockHalf, craftYaw, DECK_LIFT, grazeAt, groundShot, hullTurn, isKit, KIT_ART, KIT_MARK_DEPTH_PX, KIT_PLAN, KIT_TWO_TONE, kitSize, LOSS_PARTS, lostParts, noise, shotsAt, smokeAt, SORTIE_PX, sortieAt, spanRing, tideEdge, wakeFoam, zigzag } from './kit';
 import { leadSpots } from './leads';
 import type { Chapter, Fire, KitKind, LatLon, Piece, Scene, Surf } from './types';
 
@@ -1120,8 +1120,10 @@ function grazeTo(d: Drawer, p: Piece, st: PieceAt, seed: number, fired: number, 
  * shell that bursts or splashes, or indirect bursts and splashes with no line. Fire draws only
  * while its target shows, and from a piece only while that piece shows. */
 function drawFire(k: KitFrame, e: Fire, n: number, surf: SurfLine[]): void {
-  const { d, ch, t } = k, g = d.g, tp = ch.pieces.find((q) => q.id === e.target), ts = k.states.get(e.target);
-  if (!tp || !ts || ts.alpha < 0.05) return;
+  const { d, ch, t, f } = k, g = d.g;
+  const land = e.land ? (toXY(f, e.land) as Pt) : null;
+  const tp = land ? undefined : ch.pieces.find((q) => q.id === e.target), ts = tp ? k.states.get(tp.id) : undefined;
+  if (!land && (!tp || !ts || ts.alpha < 0.05)) return;
   let S: Pt | null = null;
   if (e.piece) {
     const s = k.states.get(e.piece);
@@ -1130,10 +1132,13 @@ function drawFire(k: KitFrame, e: Fire, n: number, surf: SurfLine[]): void {
   } else if (e.at) {
     S = d.PG(e.at);
   }
-  const water = tp.kind === 'craft' || tp.kind === 'warship';
+  const hull = !!tp && (tp.kind === 'craft' || tp.kind === 'warship');
   for (const s of shotsAt(e.from, e.ms, e.every, FIRE_LIFE[e.weapon], t)) {
     const seed = s.i * 7 + n * 131;
-    if (e.weapon === 'mg' && S) {
+    // Fire on open ground falls about its point, with no piece to graze or bite.
+    const ground = land ? groundShot(land, e.spread ?? 0, seed) : null;
+    const water = hull || (!!ground && seaward(ground, surf));
+    if (e.weapon === 'mg' && S && !ground) {
       const fired = e.from + s.i * e.every;
       if (s.age < (MG_ROUNDS - 1) * MG_GAP_MS + 60) {
         g.save(); puff(g, '255,226,160', S[0], S[1], 4, 4, 0.5 + 0.4 * noise(seed + Math.floor(s.age / 40))); g.restore();
@@ -1141,14 +1146,14 @@ function drawFire(k: KitFrame, e: Fire, n: number, surf: SurfLine[]): void {
       for (let r = 0; r < MG_ROUNDS; r++) {
         const a = s.age - r * MG_GAP_MS;
         if (a < 0) continue;
-        const aim = grazeTo(d, tp, ts, seed, fired, r), T = d.P(aim[0], aim[1]);
+        const aim = grazeTo(d, tp!, ts!, seed, fired, r), T = d.P(aim[0], aim[1]);
         if (a < MG_FLIGHT_MS) streak(g, S, T, a / MG_FLIGHT_MS, 0.3, TRACER_PX, 0, 'rgba(255,214,140,1)', 2);
         if (water || seaward(aim, surf)) splash(g, T, a - MG_FLIGHT_MS, 1);
         else kick(g, T, a - MG_FLIGHT_MS);
       }
       continue;
     }
-    const aim = aimAt(d, tp, ts, seed), T = d.P(aim[0], aim[1]);
+    const aim = ground ?? aimAt(d, tp!, ts!, seed), T = d.P(aim[0], aim[1]);
     if (e.weapon === 'gun' && S) {
       if (s.age < 180) {
         g.save(); puff(g, '255,240,200', S[0], S[1], 4 + 8 * (s.age / 180), 4 + 8 * (s.age / 180), 0.9 * (1 - s.age / 180)); g.restore();

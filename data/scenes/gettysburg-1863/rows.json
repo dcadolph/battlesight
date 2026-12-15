@@ -8312,5 +8312,378 @@
       "part": "afternoon",
       "precision": "part"
     }
+  },
+  {
+    "id": "cem-dedication",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Dedication of the Soldiers' National Cemetery",
+    "kind": "Time",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "November 19, 1863",
+    "source": {
+      "title": "National Park Service, 'Soldiers' National Cemetery' (places page, Gettysburg National Military Park, last updated September 21, 2022)",
+      "part": "page text, 'About the Soldiers' National Cemetery'",
+      "page": "web page",
+      "url": "https://www.nps.gov/places/soldiers-national-cemetery.htm"
+    },
+    "read": "This is the final resting place for more than 3,500 United States soldiers killed at Gettysburg. Lincoln delivered his Gettysburg Address at the cemetery’s dedication on November 19, 1863.",
+    "grade": 2,
+    "note": "Thursday by the calendar: July 1, 1863 was a Wednesday, so November 19 falls 141 days later, on a Thursday.",
+    "role": "time",
+    "when": {
+      "day": "1863-11-19",
+      "precision": "day"
+    }
+  },
+  {
+    "id": "cem-visitors",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Visitors in Gettysburg the day before the dedication",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "November 18, 1863",
+    "source": {
+      "title": "National Park Service, 'History of the Soldiers' National Cemetery' (article, Gettysburg National Military Park, last updated September 12, 2022)",
+      "part": "page text",
+      "page": "web page",
+      "url": "https://www.nps.gov/articles/000/soldiers-national-cemetery.htm"
+    },
+    "read": "Visitors poured into Gettysburg for the ceremony. Hotels and lodgings in and around Gettysburg were filled to capacity the day before the dedication.",
+    "grade": 2,
+    "note": "",
+    "role": "claim",
+    "when": {
+      "day": "1863-11-18",
+      "precision": "day"
+    }
+  },
+  {
+    "id": "cem-procession",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "The procession and the crowd at the platform",
+    "kind": "Time",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "10 am",
+    "source": {
+      "title": "National Park Service, 'History of the Soldiers' National Cemetery' (article, Gettysburg National Military Park, last updated September 12, 2022)",
+      "part": "page text",
+      "page": "web page",
+      "url": "https://www.nps.gov/articles/000/soldiers-national-cemetery.htm"
+    },
+    "read": "Morning dawned bright and clear on November 19, disturbed only by the booming of signal cannon from Cemetery Hill. The processional began at 10 am. The participants marched south on Baltimore Street to the cemetery grounds where a special platform had been constructed at the edge of the new cemetery. ... A massive crowd of over 10,000 people welcomed the officials.",
+    "grade": 2,
+    "note": "The article names no place for the platform beyond 'the edge of the new cemetery', so none is drawn.",
+    "role": "time",
+    "when": {
+      "day": "1863-11-19",
+      "from": "10:00",
+      "precision": "minute"
+    }
+  },
+  {
+    "id": "cem-union-loss",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Union loss at Gettysburg, killed, wounded, captured or missing",
+    "kind": "Number",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 1-3, 1863",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Return of Casualties in the Union forces, Recapitulation",
+      "page": "p. 187",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/187/mode/1up"
+    },
+    "read": "RECAPITULATION ... Total Army of the Potomac 246 2,909 1,145 13,384 183 5,182 23,049",
+    "grade": 2,
+    "note": "Read in the archive.org OCR text of the scan, whose page map gives p. 187. The columns are killed, wounded, and captured or missing, officers then men: 3,155 killed, 14,529 wounded, 5,365 captured or missing, 23,049 in all. The narration says about 23,000, the army's own count. NPS (row cem-loss-nps) gives US 23,000.",
+    "claim_group": "union-losses",
+    "role": "number"
+  },
+  {
+    "id": "cem-loss-nps",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Losses on both sides, the park's battle summary",
+    "kind": "Number",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 1-3, 1863",
+    "source": {
+      "title": "National Park Service, American Battlefield Protection Program, CWSAC Battle Summary: Gettysburg, PA (PA002)",
+      "part": "Estimated Casualties",
+      "page": "web page (Wayback Machine capture of December 23, 2008)",
+      "url": "https://web.archive.org/web/20081223144530/http://www.nps.gov/history/hps/abpp/battles/pa002.htm"
+    },
+    "read": "Forces Engaged: 158,300 total (US 83,289; CS 75,054) Estimated Casualties: 51,000 total (US 23,000; CS 28,000)",
+    "grade": 2,
+    "note": "The one numbers source for the Confederate loss and the total. The live NPS battle search page loads its text by script and gave none to an automated read, so the summary was read in the archived capture of the same page. The narration says about 51,000 in all and about 28,000 Confederate, by the park's count.",
+    "claim_group": "confederate-losses",
+    "role": "number"
+  },
+  {
+    "id": "cem-loss-trust",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Losses on both sides, the Trust's battle facts",
+    "kind": "Number",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 1-3, 1863",
+    "source": {
+      "title": "American Battlefield Trust, 'Gettysburg' (battle page)",
+      "part": "Aftermath; Battle Facts",
+      "page": "web page",
+      "url": "https://www.battlefields.org/learn/civil-war/battles/gettysburg"
+    },
+    "read": "Union 23,049 3,155 killed 14,529 wounded 5,365 missing & captured Estimated Casualties 51,112 Union 23,049 Confed. 28,063 Confederate 28,063 3,903 killed 18,735 wounded 5,425 missing & captured",
+    "grade": 2,
+    "note": "The Trust's Union figure is the Official Records total (row cem-union-loss). Its Confederate figure is the high end of the range with NPS.",
+    "claim_group": "confederate-losses",
+    "role": "number"
+  },
+  {
+    "id": "cem-loss-sentinels",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Confederate loss, the Stone Sentinels table",
+    "kind": "Number",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 1-3, 1863",
+    "source": {
+      "title": "Stone Sentinels, 'Detailed Strength and Casualty Numbers for the Army of Northern Virginia in the Battle of Gettysburg'",
+      "part": "table, The Army of Northern Virginia",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/battle-of-gettysburg-facts/strength-casualties-csa/"
+    },
+    "read": "These numbers are rounded approximations rather than a precise count. ... The different methods used by researchers to resolve the gaps in the information result in a large difference in estimates. The numbers in the table below are a middle ground. ... The Army of Northern Virginia 68,612 *4,400 *12,953 *5,356 *22,709 33%",
+    "grade": 2,
+    "note": "The low end of the range the narration gives as 'about 23,000'. The site marks the army total with an asterisk as underreported, because many Confederate units sent no figures. The full-arc plan lists other counts (Busey and Martin 23,231, Krick 22,587, Livermore 27,823) read only on a blog and forums; they were not read here and are not used.",
+    "claim_group": "confederate-losses",
+    "role": "number"
+  },
+  {
+    "id": "cem-graves",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "The dead buried on the field",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July to October 1863",
+    "source": {
+      "title": "National Park Service, 'Soldiers' National Cemetery' (places page, Gettysburg National Military Park, last updated September 21, 2022)",
+      "part": "page text, 'About the Soldiers' National Cemetery'",
+      "page": "web page",
+      "url": "https://www.nps.gov/places/soldiers-national-cemetery.htm"
+    },
+    "read": "After the battle, bodies lay scattered throughout Gettysburg’s farmlands. The dead were hastily buried in shallow graves on the battlefield, crudely identified by pencil writing on wooden boards. As weeks passed rain and wind eroded the impromptu graves.",
+    "grade": 2,
+    "note": "",
+    "role": "claim",
+    "when": {
+      "day": "1863-07-04",
+      "precision": "order"
+    }
+  },
+  {
+    "id": "cem-wills",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "David Wills, the state's agent",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "National Park Service, 'History of the Soldiers' National Cemetery' (article, Gettysburg National Military Park, last updated September 12, 2022)",
+      "part": "page text",
+      "page": "web page",
+      "url": "https://www.nps.gov/articles/000/soldiers-national-cemetery.htm"
+    },
+    "read": "Governor Curtin welcomed the proposal and agreed that the commonwealth of Pennsylvania would provide funds to establish the cemetery and help finance reburials of an estimated 3,600 bodies. He appointed David Wills, a Gettysburg attorney, as the state agent to arrange for the purchase of land on Cemetery Hill and to oversee improvements of the property.",
+    "grade": 2,
+    "note": "The narration calls Wills a Gettysburg lawyer sent by Pennsylvania's governor to buy ground on Cemetery Hill for the Union dead.",
+    "role": "claim"
+  },
+  {
+    "id": "cem-saunders",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "William Saunders's plan for the cemetery",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "National Park Service, 'Soldiers' National Cemetery' (places page, Gettysburg National Military Park, last updated September 21, 2022)",
+      "part": "page text, 'About the Soldiers' National Cemetery'",
+      "page": "web page",
+      "url": "https://www.nps.gov/places/soldiers-national-cemetery.htm"
+    },
+    "read": "Landscape architect William Saunders designed the cemetery as a wide semi-circle, radiating from a central point to be decorated with a grand monument. The cemetery’s sections were divided by state; smaller states closest to the monument and larger states along the outer portions.",
+    "grade": 2,
+    "note": "The NPS history article (cem-wills's source) adds: 'Wills hired landscape architect William Saunders to design the cemetery. ... United States dead would be buried in semi-circular rows in state plots that revolved around a central monument.'",
+    "role": "claim"
+  },
+  {
+    "id": "cem-reburial",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "The reburials: when they began, who was moved, when they ended",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "October 27, 1863 to March 1864",
+    "source": {
+      "title": "National Park Service, 'Soldiers' National Cemetery' (places page, Gettysburg National Military Park, last updated September 21, 2022)",
+      "part": "page text, 'About the Soldiers' National Cemetery'",
+      "page": "web page",
+      "url": "https://www.nps.gov/places/soldiers-national-cemetery.htm"
+    },
+    "read": "The reburial process began on October 27, 1863. Confederate burials did not receive placement in the national cemetery. ... Reinterments continued through March 1864.",
+    "grade": 2,
+    "note": "The NPS history article says 'The burials were far from complete when the cemetery's dedication ceremony arrived on November 19, 1863' and later 'Burials in the cemetery were completed six months after the dedication', which is May, not March. The narration says only that the work was far from done on the day of the dedication.",
+    "claim_group": "reburial-end",
+    "role": "claim",
+    "when": {
+      "day": "1863-10-27",
+      "precision": "day"
+    }
+  },
+  {
+    "id": "cem-speeches",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Everett for two hours, Lincoln for two minutes",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "November 19, 1863",
+    "source": {
+      "title": "National Park Service, 'Soldiers' National Cemetery' (places page, Gettysburg National Military Park, last updated September 21, 2022)",
+      "part": "page text, 'About the Soldiers' National Cemetery'",
+      "page": "web page",
+      "url": "https://www.nps.gov/places/soldiers-national-cemetery.htm"
+    },
+    "read": "The cemetery committee chose Massachusetts statesman and orator Edward Everett to deliver the main speech. The committee asked President Abraham Lincoln to deliver “a few appropriate remarks.” At the November 19 ceremony, Everett spoke for two hours on the causes of war and the events that led to the Battle of Gettysburg. After his remarks, Lincoln rose and spoke for two minutes; his brief speech today is known as the “Gettysburg Address.”",
+    "grade": 2,
+    "note": "The NPS history article agrees: 'Nearly exhausted after two hours of speaking' (Everett) and 'He spoke steadily for two minutes' (Lincoln). The Library of Congress exhibit the full-arc plan names was not read here.",
+    "role": "claim",
+    "when": {
+      "day": "1863-11-19",
+      "precision": "day"
+    }
+  },
+  {
+    "id": "cem-address-nicolay",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "The Gettysburg Address, the Nicolay copy",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "November 1863",
+    "source": {
+      "title": "Abraham Lincoln Online, 'The Gettysburg Address' (transcriptions of the five manuscript copies)",
+      "part": "Nicolay Copy",
+      "page": "web page",
+      "url": "https://www.abrahamlincolnonline.org/lincoln/speeches/gettysburg.htm"
+    },
+    "read": "Named for John G. Nicolay, President Lincoln's personal secretary, this is considered the \"first draft\" of the speech ... Lincoln gave this draft to Nicolay, who went to Gettysburg with Lincoln and witnessed the speech. The Library of Congress owns this manuscript. Four score and seven years ago our fathers brought forth, upon this continent, a new nation, conceived in liberty, and dedicated to the proposition that all men are created equal. ... and that government of the people, by the people, for the people, shall not perish from the earth.",
+    "grade": 2,
+    "note": "A transcription, not the manuscript: the Library of Congress page for the Nicolay copy was not opened (its pages refuse automated reads). The narration quotes the first sentence and the last clause of this copy, with its commas. Word count, counted here from this transcription by splitting on spaces and dashes: Nicolay copy 238 words, Hay copy on the same page 267, with 'battle field' and 'can not' each counted as two words. The count is not spoken.",
+    "role": "claim"
+  },
+  {
+    "id": "cem-lee-never",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Lee never again led his army into the North",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "after July 4, 1863",
+    "source": {
+      "title": "HISTORY.com Editors, 'Battle of Gettysburg ends' (This Day in History, July 3)",
+      "part": "article text",
+      "page": "web page",
+      "url": "https://www.history.com/this-day-in-history/july-3/battle-of-gettysburg-ends"
+    },
+    "read": "Both armies, exhausted, held their positions until the night of July 4, when Lee withdrew. The Army of the Potomac was too weak to pursue the Confederates, and Lee led his army out of the North, never to invade it again.",
+    "grade": 2,
+    "note": "Worded as the full-arc plan rules: 'Lee never again led his army into the North', never 'the Confederacy never again invaded the North', which is false (row cem-early-1864). Encyclopedia Virginia, 'Gettysburg Campaign and Battle of Gettysburg', agrees in other words: 'After retreating across the Potomac, the Army of Northern Virginia was never again an offensive force' (encyclopediavirginia.org/entries/gettysburg-campaign/). The same HISTORY.com page puts the Confederate loss at 'some 25,000', against the one numbers source, and that figure is not used.",
+    "claim_group": "never-again",
+    "role": "claim"
+  },
+  {
+    "id": "cem-early-1864",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Early's invasion of Maryland, 1864",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 1864",
+    "source": {
+      "title": "National Park Service, Monocacy National Battlefield, 'Audio-Described Brochure Text'",
+      "part": "page text",
+      "page": "web page",
+      "url": "https://www.nps.gov/mono/planyourvisit/audio-described-brochure-text.htm"
+    },
+    "read": "Monocacy National Battlefield preserves the site of a Civil War battle fought on July 9, 1864, south of Frederick, Maryland, during the third and final Confederate invasion of the North. ... Lee sent 15,000 troops under Lt. Gen. Jubal Early to secure the Shenandoah Valley and then invade Maryland. ... on July 12, under the cover of darkness, Early started to withdraw his army back into Virginia, ending the last Confederate invasion of the North.",
+    "grade": 2,
+    "note": "Why the narration says Lee himself never again led his army north: the third invasion was Early's, sent by Lee. The narration says 'a year later', July 1864 against July 1863.",
+    "claim_group": "never-again",
+    "role": "claim",
+    "when": {
+      "day": "1864-07-09",
+      "precision": "day"
+    }
+  },
+  {
+    "id": "f-soldiers-monument",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Center of Saunders's half circles (Soldiers' National Monument)",
+    "kind": "Ground",
+    "lat": 39.8197789,
+    "lon": -77.231212,
+    "latlon_derivation": "Centroid of OpenStreetMap way 783772697's four nodes.",
+    "time": null,
+    "source": {
+      "title": "OpenStreetMap (ODbL)",
+      "part": "way 783772697, name tag 'Soldiers' National Monument', historic=monument",
+      "page": "map object",
+      "url": "https://www.openstreetmap.org/way/783772697"
+    },
+    "read": "OpenStreetMap way 783772697: historic=monument, name 'Soldiers' National Monument', four nodes from 39.8197329 to 39.8198249 N and -77.2312725 to -77.2311516 E. NPS places page: 'The Soldiers' National Monument, at the center of the circle, was dedicated on July 1, 1869.'",
+    "grade": 1,
+    "note": "Used only as the center of the cemetery Saunders laid out, where its label stands. The monument itself was dedicated in 1869 and is not drawn. The cemetery's OpenStreetMap outline, way 131108963 'Soldiers' National Cemetery', runs 39.8167 to 39.8224 N and takes in the later annex to the north, so its centroid is not used.",
+    "role": "ground",
+    "derive": "map-element"
   }
 ]

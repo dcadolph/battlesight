@@ -288,6 +288,9 @@ the build.
 | R8   | A grade R row has no scholar or work, or a grade C row has no claimant or no claim date (`undated` counts as one)                                                                                                                                                                                                                                                                             |
 | R9   | A grade T row quotes nothing, its address is not an https en.wikipedia.org article with `oldid=`, its `claimed` is not a `YYYY-MM-DD` date, or it has a coordinate, points, or a `position`, `path`, `gun`, or `site` role                                                                                                                                                                    |
 
+A chapter may have no pieces, as Gettysburg's The Cemetery does. S7 then counts its marks,
+effects, and the camera beats that ease, so the camera moves under each sentence.
+
 A rule is loosened, or a key moved, only after the fault is seen on the page, never to make
 the checker pass. The 1,000 m fight reach in S5 is the long end of rifle-musket range. It was
 set by Buford's cavalry on July 1, whose dismounted skirmish holds Heth's brigades at 700 to

@@ -30,6 +30,10 @@
     {
       "name": "Day 3",
       "card": "Day three. Friday, July 3, 1863."
+    },
+    {
+      "name": "After",
+      "card": "After the battle. Thursday, November 19, 1863."
     }
   ],
   "chapters": [
@@ -6763,6 +6767,604 @@
             "from": 12800,
             "to": 34500,
             "dz": 0.08
+          }
+        ]
+      }
+    },
+    {
+      "id": "cemetery",
+      "day": "November 19",
+      "act": "After",
+      "clock": [
+        {
+          "at": 0,
+          "text": "November 19, 1863",
+          "row": "cem-dedication"
+        }
+      ],
+      "title": "The Cemetery",
+      "kicker": "Gettysburg · November 19, 1863 · The dedication",
+      "endMs": 109939,
+      "sentences": [
+        {
+          "at": 2400,
+          "text": "Thursday, November nineteenth, 1863. Four and a half months after the battle, visitors fill the town of Gettysburg.",
+          "clip": "cemetery-n0.m4a"
+        },
+        {
+          "at": 10600,
+          "text": "The three days had cost the two armies about 51,000 men killed, wounded, captured, or missing.",
+          "clip": "cemetery-n1.m4a"
+        },
+        {
+          "at": 17600,
+          "text": "About 23,000 were Union, by the army's own count. About 28,000 were Confederate, by the park's count, though other counts run as low as about 23,000.",
+          "clip": "cemetery-n2.m4a"
+        },
+        {
+          "at": 28500,
+          "text": "The dead had been buried in haste across the field, in shallow graves marked with boards, and rain and wind wore the graves away.",
+          "clip": "cemetery-n3.m4a"
+        },
+        {
+          "at": 36400,
+          "text": "Pennsylvania's governor sent a Gettysburg lawyer, David Wills, to buy ground on Cemetery Hill for the Union dead.",
+          "clip": "cemetery-n4.m4a",
+          "refs": [
+            {
+              "text": "David Wills",
+              "person": {
+                "name": "David Wills",
+                "link": "https://en.wikipedia.org/wiki/David_Wills_%28Gettysburg%29"
+              }
+            }
+          ]
+        },
+        {
+          "at": 44300,
+          "text": "Wills hired William Saunders, a landscape architect, who laid out the graves in half circles, a plot for each state, around one central point.",
+          "clip": "cemetery-n5.m4a",
+          "refs": [
+            {
+              "text": "William Saunders",
+              "person": {
+                "name": "William Saunders",
+                "link": "https://en.wikipedia.org/wiki/William_Saunders_%28botanist%29"
+              }
+            }
+          ]
+        },
+        {
+          "at": 53300,
+          "text": "Reburial began on October twenty-seventh. Only the Union dead were moved here, and the work was far from done on the day of the dedication.",
+          "clip": "cemetery-n6.m4a"
+        },
+        {
+          "at": 62100,
+          "text": "At ten in the morning, a procession marches to a platform at the edge of the new cemetery, where a crowd of more than ten thousand waits.",
+          "clip": "cemetery-n7.m4a"
+        },
+        {
+          "at": 70300,
+          "text": "The main speaker, Edward Everett, speaks for two hours. Then President Lincoln rises and speaks for two minutes.",
+          "clip": "cemetery-n8.m4a",
+          "refs": [
+            {
+              "text": "Edward Everett",
+              "person": {
+                "name": "Edward Everett",
+                "link": "https://en.wikipedia.org/wiki/Edward_Everett"
+              }
+            },
+            {
+              "text": "Lincoln",
+              "person": {
+                "name": "Abraham Lincoln",
+                "link": "https://en.wikipedia.org/wiki/Abraham_Lincoln"
+              }
+            }
+          ]
+        },
+        {
+          "at": 77700,
+          "text": "His first draft, the copy he gave his secretary John Nicolay, begins: \"Four score and seven years ago our fathers brought forth, upon this continent, a new nation, conceived in liberty, and dedicated to the proposition that all men are created equal.\"",
+          "clip": "cemetery-n9.m4a",
+          "refs": [
+            {
+              "text": "John Nicolay",
+              "person": {
+                "name": "John George Nicolay",
+                "link": "https://en.wikipedia.org/wiki/John_George_Nicolay"
+              }
+            }
+          ]
+        },
+        {
+          "at": 92600,
+          "text": "It ends: \"that government of the people, by the people, for the people, shall not perish from the earth.\"",
+          "clip": "cemetery-n10.m4a"
+        },
+        {
+          "at": 98700,
+          "text": "A year later, Jubal Early took part of the Confederate army into Maryland. But Lee never again led his army into the North.",
+          "clip": "cemetery-n11.m4a",
+          "refs": [
+            {
+              "text": "Jubal Early",
+              "person": {
+                "name": "Jubal Early",
+                "link": "https://en.wikipedia.org/wiki/Jubal_Early"
+              }
+            },
+            {
+              "text": "Lee",
+              "person": {
+                "name": "Robert E. Lee",
+                "link": "https://en.wikipedia.org/wiki/Robert_E._Lee"
+              }
+            }
+          ]
+        }
+      ],
+      "pieces": [],
+      "fixtures": [
+        {
+          "id": "national-cemetery",
+          "kind": "label",
+          "at": [
+            39.8197789,
+            -77.231212
+          ],
+          "label": "Soldiers' National Cemetery",
+          "labels": [
+            [
+              36400,
+              98700
+            ]
+          ],
+          "row": "f-soldiers-monument"
+        },
+        {
+          "id": "gatehouse",
+          "kind": "house",
+          "at": [
+            39.8207819,
+            -77.2293278
+          ],
+          "label": "Evergreen Cemetery",
+          "labels": [
+            [
+              36400,
+              98700
+            ]
+          ],
+          "row": "f-gatehouse"
+        }
+      ],
+      "names": [
+        {
+          "kind": "ridge",
+          "a": [
+            39.8,
+            -77.2352
+          ],
+          "b": [
+            39.82,
+            -77.2336
+          ],
+          "at": [
+            39.804,
+            -77.2348
+          ],
+          "text": "Cemetery Ridge"
+        },
+        {
+          "kind": "ridge",
+          "a": [
+            39.8,
+            -77.2525
+          ],
+          "b": [
+            39.82,
+            -77.249
+          ],
+          "at": [
+            39.8078,
+            -77.2508
+          ],
+          "text": "Seminary Ridge"
+        },
+        {
+          "kind": "road",
+          "a": [
+            39.8011,
+            -77.252
+          ],
+          "b": [
+            39.8106,
+            -77.24
+          ],
+          "at": [
+            39.8066,
+            -77.2452
+          ],
+          "text": "Emmitsburg Road"
+        }
+      ],
+      "places": [
+        {
+          "at": [
+            39.8309,
+            -77.2311
+          ],
+          "text": "Gettysburg",
+          "size": 17
+        },
+        {
+          "at": [
+            39.8213,
+            -77.2262
+          ],
+          "text": "Cemetery Hill",
+          "size": 12.5
+        },
+        {
+          "at": [
+            39.8195,
+            -77.216
+          ],
+          "text": "Culp's Hill",
+          "size": 12.5
+        },
+        {
+          "at": [
+            39.7919,
+            -77.233
+          ],
+          "text": "Little Round Top",
+          "size": 12.5
+        },
+        {
+          "at": [
+            39.786,
+            -77.239
+          ],
+          "text": "Round Top",
+          "size": 12.5
+        },
+        {
+          "at": [
+            39.8011,
+            -77.252
+          ],
+          "text": "Peach Orchard",
+          "size": 11.5
+        },
+        {
+          "at": [
+            39.7914,
+            -77.246
+          ],
+          "text": "Devil's Den",
+          "size": 11.5
+        }
+      ],
+      "camera": {
+        "views": {
+          "wide": {
+            "top": {
+              "c": [
+                -77.238,
+                39.8085
+              ],
+              "z": 13.1,
+              "p": 0,
+              "b": 0
+            },
+            "tilt": {
+              "c": [
+                -77.239,
+                39.8085
+              ],
+              "z": 13.45,
+              "p": 45,
+              "b": 70
+            }
+          },
+          "town": {
+            "top": {
+              "c": [
+                -77.2318,
+                39.8232
+              ],
+              "z": 14.3,
+              "p": 0,
+              "b": 0
+            },
+            "tilt": {
+              "c": [
+                -77.2335,
+                39.8165
+              ],
+              "z": 14.3,
+              "p": 45,
+              "b": 15
+            }
+          },
+          "field": {
+            "top": {
+              "c": [
+                -77.2415,
+                39.8102
+              ],
+              "z": 14.0,
+              "p": 0,
+              "b": 0,
+              "nc": [
+                -77.2437,
+                39.8098
+              ]
+            },
+            "tilt": {
+              "c": [
+                -77.2405,
+                39.8095
+              ],
+              "z": 14.1,
+              "p": 45,
+              "b": 70,
+              "nc": [
+                -77.2425,
+                39.8092
+              ]
+            }
+          },
+          "south": {
+            "top": {
+              "c": [
+                -77.2405,
+                39.7975
+              ],
+              "z": 14.0,
+              "p": 0,
+              "b": 0,
+              "nc": [
+                -77.2415,
+                39.7965
+              ]
+            },
+            "tilt": {
+              "c": [
+                -77.2395,
+                39.7985
+              ],
+              "z": 14.1,
+              "p": 45,
+              "b": 20,
+              "nc": [
+                -77.2405,
+                39.797
+              ]
+            }
+          },
+          "ridge": {
+            "top": {
+              "c": [
+                -77.2365,
+                39.811
+              ],
+              "z": 13.7,
+              "p": 0,
+              "b": 0
+            },
+            "tilt": {
+              "c": [
+                -77.237,
+                39.8045
+              ],
+              "z": 13.9,
+              "p": 48,
+              "b": 10
+            }
+          },
+          "hill": {
+            "top": {
+              "c": [
+                -77.2302,
+                39.8205
+              ],
+              "z": 15.2,
+              "p": 0,
+              "b": 0
+            },
+            "tilt": {
+              "c": [
+                -77.2302,
+                39.82
+              ],
+              "z": 15.3,
+              "p": 48,
+              "b": 15
+            }
+          },
+          "cemetery": {
+            "top": {
+              "c": [
+                -77.2309,
+                39.8199
+              ],
+              "z": 15.9,
+              "p": 0,
+              "b": 0
+            },
+            "tilt": {
+              "c": [
+                -77.231,
+                39.8198
+              ],
+              "z": 16.0,
+              "p": 50,
+              "b": 20
+            }
+          },
+          "plots": {
+            "top": {
+              "c": [
+                -77.2313,
+                39.8196
+              ],
+              "z": 15.7,
+              "p": 0,
+              "b": 0
+            },
+            "tilt": {
+              "c": [
+                -77.2312,
+                39.8198
+              ],
+              "z": 15.9,
+              "p": 50,
+              "b": 80
+            }
+          },
+          "approach": {
+            "top": {
+              "c": [
+                -77.2302,
+                39.8222
+              ],
+              "z": 15.4,
+              "p": 0,
+              "b": 0
+            },
+            "tilt": {
+              "c": [
+                -77.2302,
+                39.8205
+              ],
+              "z": 15.5,
+              "p": 50,
+              "b": 185
+            }
+          },
+          "rise": {
+            "top": {
+              "c": [
+                -77.2308,
+                39.8201
+              ],
+              "z": 15.5,
+              "p": 0,
+              "b": 0
+            },
+            "tilt": {
+              "c": [
+                -77.2308,
+                39.8199
+              ],
+              "z": 15.6,
+              "p": 46,
+              "b": 25
+            }
+          },
+          "rise2": {
+            "top": {
+              "c": [
+                -77.2315,
+                39.8195
+              ],
+              "z": 15.1,
+              "p": 0,
+              "b": 0
+            },
+            "tilt": {
+              "c": [
+                -77.2312,
+                39.8195
+              ],
+              "z": 15.1,
+              "p": 42,
+              "b": 30
+            }
+          }
+        },
+        "beats": [
+          {
+            "view": "wide",
+            "t": 0
+          },
+          {
+            "view": "town",
+            "from": 2600,
+            "to": 6600
+          },
+          {
+            "view": "field",
+            "from": 10800,
+            "to": 14800
+          },
+          {
+            "view": "south",
+            "from": 17800,
+            "to": 21800
+          },
+          {
+            "view": "ridge",
+            "from": 28700,
+            "to": 32700
+          },
+          {
+            "view": "hill",
+            "from": 36600,
+            "to": 40600
+          },
+          {
+            "view": "cemetery",
+            "from": 44500,
+            "to": 48500
+          },
+          {
+            "view": "plots",
+            "from": 53500,
+            "to": 57500
+          },
+          {
+            "view": "approach",
+            "from": 62300,
+            "to": 66300
+          },
+          {
+            "view": "rise",
+            "from": 70500,
+            "to": 74500
+          },
+          {
+            "view": "cemetery",
+            "from": 77900,
+            "to": 81900
+          },
+          {
+            "view": "rise2",
+            "from": 92800,
+            "to": 96800
+          },
+          {
+            "view": "wide",
+            "from": 98900,
+            "to": 102900
+          }
+        ],
+        "narrow": 0.75,
+        "tilt": [
+          {
+            "in": [
+              36600,
+              40600
+            ],
+            "out": [
+              92800,
+              96800
+            ]
           }
         ]
       }

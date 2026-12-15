@@ -166,5 +166,53 @@
   "cannonade-n9.m4a": {
     "ms": 9152,
     "textHash": "2749d3f4f474af55fe53633ef166a71bd7aa32a75a6f950c47cb2421d854a13a"
+  },
+  "cemetery-n0.m4a": {
+    "ms": 7403,
+    "textHash": "bea1d7ebbff8712842ad7c120ddf5daf4f23bf41e869c0fe7fd841ec70261c77"
+  },
+  "cemetery-n1.m4a": {
+    "ms": 6208,
+    "textHash": "6ca680d2c08e06a591009d97565058a61d88f18153f68e22f4008c0e74804743"
+  },
+  "cemetery-n2.m4a": {
+    "ms": 10197,
+    "textHash": "1be08f18b2e3e9e94539afbc795692a86dfacea765b061924eaa3fbeae1d0f8d"
+  },
+  "cemetery-n3.m4a": {
+    "ms": 7168,
+    "textHash": "463802a886cbcaeeb5f99c5256ae716b3651b181bbfde680a8269df4d93c17b7"
+  },
+  "cemetery-n4.m4a": {
+    "ms": 7104,
+    "textHash": "a50bb756707240e900389b92e352de07042373bb1e630ce1ada07ffccd6317e9"
+  },
+  "cemetery-n5.m4a": {
+    "ms": 8256,
+    "textHash": "a41277bf344f03df1cd33802b739d4fda62d3fbb72846b0f96623258083f69d8"
+  },
+  "cemetery-n6.m4a": {
+    "ms": 8043,
+    "textHash": "8b392f097199764b478866d4082d5f1ed582bbde4d11d150eaa2fd4a19c9c13f"
+  },
+  "cemetery-n7.m4a": {
+    "ms": 7403,
+    "textHash": "774eb9e8dfd9096cd1b0dafcdfd71628b0a97a8ad1f0eea57888fdb5bed4b913"
+  },
+  "cemetery-n8.m4a": {
+    "ms": 6656,
+    "textHash": "25881a7a944e423b099cd6d8adf1c80fb94f740ca57ce02b26a46ff2703f2882"
+  },
+  "cemetery-n9.m4a": {
+    "ms": 14144,
+    "textHash": "371df63e3cf833e35d26627da202206dc6e0560aa56489f8c9cde8946e71c98e"
+  },
+  "cemetery-n10.m4a": {
+    "ms": 5355,
+    "textHash": "5e945e86e4682c285879590a2ef2d045d3eff051d349808660fa135b9897a683"
+  },
+  "cemetery-n11.m4a": {
+    "ms": 7339,
+    "textHash": "0bed4afbb9043e7e1b807e37d7bae5f2fe23b01be85c56f0e39669c6e6d9aacc"
   }
 }

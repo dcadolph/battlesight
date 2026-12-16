@@ -32,11 +32,12 @@ import { SCENE_BAR_PHONE, SCENE_ROW } from '../../../lib/phoneLayout';
 import { drawFrame, newFrameState } from './draw';
 import { kitDrawn, kitSwitch, loadKitArt, onKitArt } from './draw-kit';
 import type { FrameState, Hotspot } from './draw';
-import { camAt, tiltWeight } from './engine';
+import { camAt, groundOf, tiltWeight } from './engine';
 import type { CamMode } from './engine';
 import { namedPeople } from './people';
 import type { Named } from './people';
-import { addPeriodLayers, applyTerrain, groundStyle, TERRAIN_EXAGGERATION, WARM_WASH } from './ground';
+import FarCard from './FarCard';
+import { addPeriodLayers, applyTerrain, groundKey, groundStyle, TERRAIN_EXAGGERATION, WARM_WASH } from './ground';
 import type { PeriodBundle } from './ground';
 import { makeProjector } from './project';
 import type { Project } from './project';
@@ -46,8 +47,9 @@ import { CreditLine, PauseGlyph, PlayGlyph, SpeakerGlyph } from './chrome';
 import { escapeCloses } from './keys';
 import { clock, railLayout, railPlace, railX } from './rail';
 import type { RailLayout } from './rail';
+import { routeNote } from './route';
 import { Narration } from './sound';
-import type { Chapter, ClipInfo, Scene } from './types';
+import type { Chapter, ClipInfo, Scene, SceneGround } from './types';
 
 /** SceneStageProps holds the battle to play, where to open, and how to leave. */
 interface SceneStageProps {
@@ -121,6 +123,33 @@ interface Loop {
   firstFrames: number[];
   /** projections counts map.project calls while terrain is on, read by the gate. */
   projections: number;
+  /** ground is the key of the ground the map's style is built from. */
+  ground: string;
+  /** swapping is true from a change of ground until the new ground's tiles are in. Scene time
+   * holds and the veil covers the map while it is. */
+  swapping: boolean;
+  /** swaps counts changes of ground, so a late event from an earlier change is ignored. */
+  swaps: number;
+}
+
+/** SWAP_FADE_MS is how long the veil over a change of ground takes to lift, at least the 300 ms
+ * a cut from a title card to the map takes. */
+const SWAP_FADE_MS = 400;
+
+/** groundURL returns the address of a file in a battle's public folder, or undefined with none. */
+function groundURL(battleId: string, file: string | undefined): string | undefined {
+  return file ? `${window.location.origin}/scenes/${battleId}/${file}` : undefined;
+}
+
+/** styleFor returns the map style a ground is drawn with. */
+function styleFor(battleId: string, g: SceneGround): maplibregl.StyleSpecification {
+  return groundStyle(g, g.heights ? `${groundURL(battleId, g.heights)}/{z}/{x}/{y}.png` : undefined, groundURL(battleId, g.rivers));
+}
+
+/** periodFiles returns every period bundle a scene's grounds name, the scene's and its chapters'. */
+function periodFiles(sc: Scene): string[] {
+  const all = [sc.ground.period, ...sc.chapters.map((c) => c.ground?.period)].filter((p): p is string => !!p);
+  return [...new Set(all)];
 }
 
 const MODES: { id: CamMode; label: string; short: string }[] = [
@@ -304,13 +333,18 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
     flat: q.get('slow') === '1',
     firstFrames: [],
     projections: 0,
+    ground: '',
+    swapping: false,
+    swaps: 0,
   }));
   const loop = useRef(loop0);
   const fps = useRef<FpsLog>({ top: [], tilt: [], draw: [], render: [], slow: 0 });
 
   const [scene, setScene] = useState<Scene | null>(null);
   const [manifest, setManifest] = useState<Record<string, ClipInfo> | null>(null);
-  const [period, setPeriod] = useState<PeriodBundle | null>(null);
+  const [periods, setPeriods] = useState<Record<string, PeriodBundle> | null>(null);
+  const [veil, setVeil] = useState(false);
+  const [farOn, setFarOn] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [chIdx, setChIdx] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -403,16 +437,22 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
         // The server leaves an effect's start out when it is 0, so a missing start is 0.
         for (const c of sc.chapters) for (const e of c.effects ?? []) (e as { from?: number }).from ??= 0;
         const base = `/scenes/${battleId}`;
-        const [m, p] = await Promise.all([
+        const files = periodFiles(sc);
+        const [m, ...ps] = await Promise.all([
           fetch(`${base}/audio.json`).then((x) => (x.ok ? x.json() : null)).catch(() => null),
-          sc.ground.period ? fetch(`${base}/${sc.ground.period}`).then((x) => (x.ok ? x.json() : null)).catch(() => null) : null,
+          ...files.map((f) => fetch(`${base}/${f}`).then((x) => (x.ok ? x.json() : null)).catch(() => null)),
         ]);
         if (!live) return;
         const pick = walk ? sc.decisive ?? want : want;
         const i = pick ? sc.chapters.findIndex((c) => c.id === pick) : -1;
+        const bundles: Record<string, PeriodBundle> = {};
+        files.forEach((f, k) => {
+          if (ps[k]) bundles[f] = ps[k] as PeriodBundle;
+        });
         setChIdx(i >= 0 ? i : 0);
+        chRef.current = sc.chapters[i >= 0 ? i : 0] ?? null;
         setManifest(m as Record<string, ClipInfo> | null);
-        setPeriod(p as PeriodBundle | null);
+        setPeriods(bundles);
         setScene(sc);
       } catch (e) {
         if (live) setError(e instanceof Error ? e.message : 'The scene did not load.');
@@ -459,12 +499,23 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
     return () => ro.disconnect();
   }, [scene, measureChrome]);
 
-  // Build the map once the scene is in. The overlay draws in the map's render.
+  // dressGround lays a ground's period layers and the terrain mesh on a map whose style has just
+  // loaded.
+  const dressGround = useCallback((map: maplibregl.Map, g: SceneGround) => {
+    const bundle = g.period ? periods?.[g.period] : undefined;
+    if (bundle && !off.has('period')) addPeriodLayers(map, bundle, `/scenes/${battleId}`);
+    applyTerrain(map, camMode(loop.current) === 'top' || off.has('terrain'), !off.has('floor'));
+  }, [periods, off, battleId]);
+
+  // Build the map once the scene is in, on the open chapter's ground. The overlay draws in the
+  // map's render.
   useEffect(() => {
-    if (!scene || !mapEl.current || !cvEl.current) return;
-    const ch0 = scene.chapters[0];
+    if (!scene || !periods || !mapEl.current || !cvEl.current) return;
+    const ch0 = chRef.current ?? scene.chapters[0];
+    const g0 = groundOf(scene, ch0);
     const L = loop.current;
-    const v0 = camAt(chRef.current ?? ch0, L.t, camMode(L), mapEl.current.clientWidth);
+    L.ground = groundKey(g0);
+    const v0 = camAt(ch0, L.t, camMode(L), mapEl.current.clientWidth);
     const map = new maplibregl.Map({
       container: mapEl.current,
       center: v0.c,
@@ -474,7 +525,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
       maxPitch: 70,
       attributionControl: false,
       fadeDuration: 0,
-      style: groundStyle(scene.ground, scene.ground.heights ? `${window.location.origin}/scenes/${battleId}/${scene.ground.heights}/{z}/{x}/{y}.png` : undefined),
+      style: styleFor(battleId, g0),
       pixelRatio: devicePixelRatio || 1,
     });
     mapRef.current = map;
@@ -525,8 +576,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
     const ro = new ResizeObserver(resize);
     ro.observe(cv);
     map.on('load', () => {
-      if (period && !off.has('period')) addPeriodLayers(map, period, `/scenes/${battleId}`);
-      applyTerrain(map, camMode(L) === 'top' || off.has('terrain'), !off.has('floor'));
+      dressGround(map, g0);
       map.once('idle', () => {
         L.ready = true;
         setLoading(false);
@@ -547,7 +597,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
       const d0 = performance.now();
       const list: string[] | null = L.rec ? [] : null;
       const gg = list ? recorder(g, list) : g;
-      L.hot = drawFrame({ g: gg, width: W, height: H, project, scene, chapter: ch, t: L.t, chrome: L.chrome, bearing: map.getBearing(), card: cardRef.current ?? undefined }, L.fs);
+      L.hot = drawFrame({ g: gg, width: W, height: H, project, scene, chapter: ch, t: L.t, chrome: L.chrome, bearing: map.getBearing(), card: cardRef.current ?? undefined, veiled: L.swapping }, L.fs);
       // The pure control: a puff that drifts with play time summed across frames, so a scrubbed
       // frame and a played one at the same time differ.
       if (off.has('pure')) {
@@ -583,8 +633,34 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
       map.remove();
       mapRef.current = null;
       L.ready = false;
+      L.swapping = false;
     };
-  }, [scene, period, off, q, setPlaying, measuring, walk, battleId]);
+  }, [scene, periods, off, q, setPlaying, measuring, walk, battleId, dressGround]);
+
+  // A chapter on other ground changes the map's style behind its title card, never by an
+  // animated move: the veil covers the map and scene time holds until the new ground's tiles are
+  // in, then the veil lifts over SWAP_FADE_MS. Light changes only under a title card, and so does
+  // ground.
+  useEffect(() => {
+    const map = mapRef.current, L = loop.current;
+    if (!scene || !chapter || !map || !L.ready) return;
+    const g = groundOf(scene, chapter), key = groundKey(g);
+    if (key === L.ground) return;
+    L.ground = key;
+    L.swapping = true;
+    const token = ++L.swaps;
+    setVeil(true);
+    map.once('style.load', () => {
+      if (token !== L.swaps) return;
+      dressGround(map, g);
+      map.once('idle', () => {
+        if (token !== L.swaps) return;
+        L.swapping = false;
+        setVeil(false);
+      });
+    });
+    map.setStyle(styleFor(battleId, g), { diff: false });
+  }, [scene, chapter, battleId, dressGround]);
 
   // Each chapter gets its own narration, and opens at its start with fresh labels.
   useEffect(() => {
@@ -628,7 +704,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
       if (!ch || !map) return;
       const dt = L.last ? now - L.last : 0;
       L.last = now;
-      const moving = L.ready && L.playing && now >= L.holdUntil;
+      const moving = L.ready && L.playing && now >= L.holdUntil && !L.swapping;
       if (moving && measuring) {
         if (dt >= 1000 && L.t >= (ch.sentences[0]?.at ?? 0)) fps.current.slow++;
         if (dt > 0 && dt < 1000) (tiltWeight(ch, L.t, camMode(L)) > 0.01 ? fps.current.tilt : fps.current.top).push(dt);
@@ -663,7 +739,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
       }
       if (L.ready) map.triggerRepaint();
       const n = narrRef.current;
-      if (n) L.t = n.sync(ch.sentences, L.t, moving ? dt * L.rate : 0, L.playing, L.rate, ch.endMs);
+      if (n) L.t = n.sync(ch.sentences, L.t, moving ? dt * L.rate : 0, L.playing && !L.swapping, L.rate, ch.endMs);
       if (L.stopAt !== null && L.t >= L.stopAt) {
         L.t = L.stopAt;
         L.stopAt = null;
@@ -682,6 +758,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
       if (timeEl.current && timeEl.current.textContent !== shown) timeEl.current.textContent = shown;
       setNamed(everyoneRef.current.filter((n) => L.t >= n.t).length);
       setChip(chipText(ch, L.t));
+      setFarOn(!!ch.far && L.t >= ch.far.from && L.t < ch.far.until);
       const z = map.getZoom();
       if (Math.abs(z - L.zoom) > 0.002 && scaleBarEl.current && scaleTextEl.current) {
         L.zoom = z;
@@ -721,6 +798,12 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
   const pickChapter = (i: number) => {
     if (!scene) return;
     setPlaying(false);
+    // A chapter on other ground veils the map at once, before the style changes under it.
+    const next = scene.chapters[i];
+    if (next && loop.current.ready && groundKey(groundOf(scene, next)) !== loop.current.ground) {
+      loop.current.swapping = true;
+      setVeil(true);
+    }
     setChIdx(i);
     chRef.current = scene.chapters[i] ?? null;
     chIdxRef.current = i;
@@ -799,6 +882,9 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
       caption: () => L.fs.captionBox,
       chrome: () => L.chrome,
       flat: () => L.flat,
+      swapping: () => L.swapping,
+      ground: () => L.ground,
+      pickChapter: (i: number) => gate.current.pickChapter(i),
       projections: () => L.projections,
       terrain: () => !!mapRef.current?.getTerrain(),
       pitch: () => mapRef.current?.getPitch() ?? -1,
@@ -869,6 +955,12 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
           {/* Inline position: MapLibre's own sheet sets its container to relative, which beats a class. */}
           <div ref={mapEl} style={{ position: 'absolute', inset: 0, cursor: pointer ? 'pointer' : undefined }} />
           <div className="pointer-events-none absolute inset-0" style={{ background: WARM_WASH, mixBlendMode: 'soft-light' }} />
+          {/* The veil covers a change of ground. The title card draws over it, on the canvas. */}
+          <div
+            data-ground-veil={veil ? 'on' : 'off'}
+            className="pointer-events-none absolute inset-0 bg-[#0a0e1a]"
+            style={{ opacity: veil ? 1 : 0, transition: `opacity ${veil ? 0 : SWAP_FADE_MS}ms ease-out` }}
+          />
           {/* The studies draw their text with the browser's own smoothing; the app's antialiased thins it. */}
           <canvas ref={cvEl} className="pointer-events-none absolute inset-0 h-full w-full subpixel-antialiased" />
           {scene && (
@@ -908,8 +1000,18 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
                       </g>
                     </svg>
                   </div>
-                  <CreditLine text={`${scene.ground.credit}${silent ? ' Some narration is muted because its text changed.' : ''}`} onLayout={measureChrome} />
+                  <CreditLine text={`${groundOf(scene, chapter).credit}${silent ? ' Some narration is muted because its text changed.' : ''}`} onLayout={measureChrome} />
                 </div>
+                {chapter && (routeNote(chapter.routes) || (chapter.far && farOn)) && (
+                  <div className={`mt-2 flex flex-col items-end gap-2 ${!wide && panelOpen ? 'invisible' : ''}`}>
+                    {routeNote(chapter.routes) && (
+                      <div data-ui data-chrome="" data-route-note className="rounded-full border border-[#39404d] bg-[#0a0c10]/80 px-2.5 py-1 text-[11px] font-semibold text-[#efe4c8]/85">
+                        {routeNote(chapter.routes)}
+                      </div>
+                    )}
+                    {chapter.far && farOn && <FarCard key={chapter.id} far={chapter.far} here={chapter.frame ?? scene.frame} compact={!wide} />}
+                  </div>
+                )}
                 {!wide && panelOpen && (
                   <div
                     data-ui

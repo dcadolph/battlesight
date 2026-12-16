@@ -57,7 +57,16 @@ export interface SceneGround {
    * read in place of the shared terrain tiles. */
   heights?: string;
   credit: string;
+  /** How wide the ground is: field, county (about 60 km), or region (about 300 km). Absent, a
+   * field. */
+  scale?: GroundScale;
+  /** A GeoJSON file of river lines in the battle's public folder, cut from a modern physical
+   * dataset that the credit names. */
+  rivers?: string;
 }
+
+/** The scales a ground is drawn at. */
+export type GroundScale = 'field' | 'county' | 'region';
 
 /** One playable chapter. */
 export interface Chapter {
@@ -69,6 +78,11 @@ export interface Chapter {
   clock?: ClockLabel[];
   title: string;
   kicker: string;
+  /** The origin of the chapter's own meter frame. Absent, the scene's. */
+  frame?: LatLon;
+  /** The ground the chapter is drawn on. Absent, the scene's. When the next chapter's ground
+   * differs, the stage changes the map behind the title card. */
+  ground?: SceneGround;
   endMs: number;
   sentences: Sentence[];
   pieces: Piece[];
@@ -80,7 +94,43 @@ export interface Chapter {
   intents?: Intent[];
   holds?: Hold[];
   places?: Place[];
+  /** Columns that march along dated towns, each drawn as a headed ribbon. */
+  routes?: MarchRoute[];
+  /** The far place a corner card shows while the chapter plays. */
+  far?: FarPlace;
   camera: Camera;
+}
+
+/** A column's march, drawn as a headed ribbon along the towns it reached. Each town is placed and
+ * dated by a source row. The path between two towns is drawn by us, and the stage says so. */
+export interface MarchRoute {
+  id: string;
+  /** The label at the ribbon's head. */
+  name: string;
+  side: string;
+  /** The towns the column reached, in rising time. */
+  towns: RouteTown[];
+}
+
+/** A town a march route reaches when its head gets there. */
+export interface RouteTown {
+  /** The town's name as it was in its day. */
+  name: string;
+  at: LatLon;
+  /** When the ribbon's head reaches the town. */
+  t: number;
+  row: string;
+}
+
+/** A place too far away for the map, shown on a corner card with its date and a small locator,
+ * from from until until. The end card's one far place uses the same card. */
+export interface FarPlace extends Cited {
+  text: string;
+  /** The day as the card shows it, such as "July 4, 1863". */
+  date: string;
+  at: LatLon;
+  from: number;
+  until: number;
 }
 
 /** One line of narration and its clip. */

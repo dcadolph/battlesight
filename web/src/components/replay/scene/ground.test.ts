@@ -6,7 +6,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { FLOOR_SLACK_M, addPeriodLayers, applyTerrain, floorBounds, groundStyle } from './ground.ts';
+import { FLOOR_SLACK_M, addPeriodLayers, applyTerrain, floorBounds, groundKey, groundStyle } from './ground.ts';
 import type { MinMax, PeriodBundle } from './ground.ts';
 
 // The period patterns paint on a canvas, so a context that takes any call stands in for one.
@@ -83,4 +83,32 @@ test('the tilted mesh takes the floor, and overhead clears the mesh', () => {
   assert.deepEqual(terrain!.getMinMaxElevation(), { minElevation: -FLOOR_SLACK_M, maxElevation: 260 });
   applyTerrain(map, true);
   assert.equal(terrain, null);
+});
+
+test('a ground with rivers draws them from its file over the hillshade, and one without has none', () => {
+  const g = { low: 90, high: 650, scale: 'region' } as Parameters<typeof groundStyle>[0];
+  const url = 'http://x/scenes/b/rivers.geojson';
+  const style = groundStyle(g, undefined, url);
+  assert.deepEqual((style.sources.rivers as { data: string }).data, url);
+  const ids = style.layers.map((l) => l.id);
+  assert.ok(ids.indexOf('river') > ids.indexOf('shade') && ids.indexOf('river-case') > ids.indexOf('shade'));
+  assert.equal(groundStyle(g).sources.rivers, undefined);
+  assert.ok(!groundStyle(g).layers.some((l) => l.id.startsWith('river')));
+});
+
+test("a region ground stretches its tint over its own range, not the field's", () => {
+  const stops = (g: Parameters<typeof groundStyle>[0]) => {
+    const e = (groundStyle(g).layers.find((l) => l.id === 'tint') as unknown as { paint: { 'color-relief-color': unknown[] } }).paint['color-relief-color'];
+    return [e[3], e[e.length - 2]];
+  };
+  assert.deepEqual(stops({ low: 140, high: 185 } as Parameters<typeof groundStyle>[0]), [140, 185]);
+  assert.deepEqual(stops({ low: 90, high: 650, scale: 'region' } as Parameters<typeof groundStyle>[0]), [90, 650]);
+});
+
+test('two chapters on one ground share a key, and a change of ground or rivers changes it', () => {
+  const field = { low: 140, high: 185, exaggeration: 1.8, credit: 'a' };
+  assert.equal(groundKey(field), groundKey({ ...field, credit: 'another credit' }));
+  assert.notEqual(groundKey(field), groundKey({ ...field, scale: 'region' }));
+  assert.notEqual(groundKey(field), groundKey({ ...field, rivers: 'rivers.geojson' }));
+  assert.notEqual(groundKey(field), groundKey({ ...field, low: 90, high: 650 }));
 });

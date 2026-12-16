@@ -76,11 +76,45 @@ function shoreLayer(): LayerSpecification {
   } as LayerSpecification;
 }
 
+/** RIVER is the blue a region ground's rivers are drawn in, the period streams' own, and
+ * RIVER_CASE the dark line under it that keeps it off the relief. */
+const RIVER = '#5d93ad';
+const RIVER_CASE = 'rgba(8,18,28,0.75)';
+
+/** riverWidth returns a river line's width by zoom, the main stems wider than their branches, and
+ * the casing wider again by case px. */
+function riverWidth(caseless: boolean): ExpressionSpecification {
+  const add = caseless ? 0 : 1.6;
+  return ['interpolate', ['linear'], ['zoom'],
+    6, ['match', ['get', 'weight'], 'main', 1.4 + add, 0.8 + add],
+    10, ['match', ['get', 'weight'], 'main', 3 + add, 1.8 + add],
+  ] as unknown as ExpressionSpecification;
+}
+
+/** riverLayers draws a region ground's rivers over the hillshade: a dark casing, then the water.
+ * They carry no names. The chapter names the rivers its story needs. */
+function riverLayers(): LayerSpecification[] {
+  const line = { type: 'line', source: 'rivers', layout: { 'line-cap': 'round', 'line-join': 'round' } } as const;
+  return [
+    { ...line, id: 'river-case', paint: { 'line-color': RIVER_CASE, 'line-width': riverWidth(false) } },
+    { ...line, id: 'river', paint: { 'line-color': RIVER, 'line-width': riverWidth(true) } },
+  ] as LayerSpecification[];
+}
+
+/** groundKey names what a ground's map style is built from, so two chapters whose keys match
+ * share a map and a change of key swaps the style. The credit is not part of it. */
+export function groundKey(g: SceneGround): string {
+  return JSON.stringify([g.low, g.high, g.exaggeration, g.period ?? '', !!g.modern, g.heights ?? '', g.scale ?? 'field', g.rivers ?? '']);
+}
+
 /** groundStyle returns the map style: background, height tint, and hillshade. A coastal ground,
  * one whose low reaches sea level, reads its tint and hillshade from coarser heights, whose 30 m
  * cells would otherwise tint a plateau in blocks, and adds flat water. A ground with its own
- * height tiles, at heights, reads all three sources from them at full depth. */
-export function groundStyle(ground: SceneGround, heights?: string): StyleSpecification {
+ * height tiles, at heights, reads all three sources from them at full depth. A ground with rivers
+ * draws the river lines read from that address over the hillshade. The tint's ramp runs from the
+ * ground's own low to its high, so a region ground sets one for its mountains and a field for its
+ * ridges. */
+export function groundStyle(ground: SceneGround, heights?: string, rivers?: string): StyleSpecification {
   const relief = [
     'interpolate', ['linear'], ['elevation'],
     ...RAMP.flatMap(([u, c]) => [ground.low + u * (ground.high - ground.low), c]),
@@ -88,14 +122,18 @@ export function groundStyle(ground: SceneGround, heights?: string): StyleSpecifi
   const coast = ground.low <= 0;
   return {
     version: 8,
-    sources: heights
-      ? { dem: dem(HEIGHTS_MAXZOOM, heights), dem2: dem(HEIGHTS_MAXZOOM, heights), [TERRAIN_SOURCE]: dem(HEIGHTS_MAXZOOM, heights) }
-      : { dem: dem(), dem2: dem(coast ? COAST_MAXZOOM : 15), [TERRAIN_SOURCE]: dem() },
+    sources: {
+      ...(heights
+        ? { dem: dem(HEIGHTS_MAXZOOM, heights), dem2: dem(HEIGHTS_MAXZOOM, heights), [TERRAIN_SOURCE]: dem(HEIGHTS_MAXZOOM, heights) }
+        : { dem: dem(), dem2: dem(coast ? COAST_MAXZOOM : 15), [TERRAIN_SOURCE]: dem() }),
+      ...(rivers ? { rivers: { type: 'geojson', data: rivers } as const } : {}),
+    },
     layers: [
       { id: 'bg', type: 'background', paint: { 'background-color': '#33452a' } },
       { id: 'tint', type: 'color-relief', source: coast ? 'dem2' : 'dem', paint: { 'color-relief-color': relief, 'color-relief-opacity': 1 } },
       shadeLayer(),
       ...(coast ? [shoreLayer()] : []),
+      ...(rivers ? riverLayers() : []),
     ] as LayerSpecification[],
   };
 }

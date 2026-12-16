@@ -15,6 +15,7 @@ import { inPoly, labelTries, leadLine, segHitsBox, segHitsPoly, segsCross } from
 import type { TitleLines } from './acts';
 import type { Project } from './project';
 import { rallyAt, routColors } from './rout';
+import { nameSide, routeAt } from './route';
 import type { Chapter, Fixture, LatLon, Mark, Piece, Scene } from './types';
 
 /** A tappable spot on the overlay: a person link on a mark or in the caption. */
@@ -42,6 +43,9 @@ export interface DrawInput {
   bearing?: number;
   /** card holds the lines the title card draws around the title. Absent, it draws the kicker. */
   card?: TitleLines;
+  /** veiled is true while a change of ground covers the map: only the title card and the caption
+   * draw, so nothing stands on the bare veil. */
+  veiled?: boolean;
 }
 
 type Pt = [number, number];
@@ -469,8 +473,8 @@ export function drawGround(d: Drawer, L: LabelLayer, ch: Chapter, t: number, f: 
   }
   for (const n of ch.names ?? []) {
     const a = d.PG(n.a), b = d.PG(n.b), [x, y] = d.PG(n.at ?? [(n.a[0] + n.b[0]) / 2, (n.a[1] + n.b[1]) / 2]);
-    const road = n.kind !== 'ridge';
-    L.add(d, n.text, x, y, { serif: true, italic: true, size: road ? 12 : 15, rot: upright(Math.atan2(b[1] - a[1], b[0] - a[0])), fill: road ? 'rgba(232,214,170,0.82)' : undefined }, 1);
+    const road = n.kind !== 'ridge', fill = n.kind === 'river' ? 'rgba(178,210,228,0.9)' : road ? 'rgba(232,214,170,0.82)' : undefined;
+    L.add(d, n.text, x, y, { serif: true, italic: true, size: road ? 12 : 15, rot: upright(Math.atan2(b[1] - a[1], b[0] - a[0])), fill }, 1);
   }
   const contact = ch.holds?.[0]?.t;
   for (const fx of ch.fixtures ?? []) {
@@ -523,6 +527,70 @@ export function drawGround(d: Drawer, L: LabelLayer, ch: Chapter, t: number, f: 
     }
   }
   L.ground = false;
+}
+
+/** ROUTE_DASH is the dash of a march route's path between towns, which is drawn by us. */
+const ROUTE_DASH = [9, 6];
+
+/** sideInk returns a side's color as r, g, b: the scene's own color for the side, or the line
+ * era's blue and red. */
+function sideInk(scene: Scene, side: string): [number, number, number] {
+  const c = scene.sides[side]?.color;
+  if (c && /^#[0-9a-f]{6}$/i.test(c)) return [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)) as [number, number, number];
+  return side === 'u' ? [63, 125, 232] : [220, 74, 60];
+}
+
+/** TOWN_RANK is a route town's name's rank: over a place name, so a town a row dates keeps its
+ * name where a nearby place would take the room, and under a unit's name. */
+const TOWN_RANK = 1.5;
+
+/** drawRoutes draws each march route as a headed ribbon: the path between reached towns dashed
+ * and lighter, since it is ours, each reached town a solid dot, since a row places it, and a
+ * solid head whose tip is the column's place, pointing the way it goes, with the route's name
+ * beside it. Every town's name lies on the ground from the start. */
+function drawRoutes(d: Drawer, L: LabelLayer, scene: Scene, ch: Chapter, t: number): void {
+  const g = d.g, wide = d.phone ? 4 : 5;
+  for (const r of ch.routes ?? []) {
+    const dots = r.towns.map((w) => d.PG(w.at));
+    r.towns.forEach((w, i) => {
+      const [x, y] = dots[i], o = { serif: true, caps: true };
+      const side = nameSide([x, y], [dots[i - 1], dots[i + 1]].filter((p): p is Pt => !!p));
+      const box = d.labelBox(w.name, x, y, o), half = (box[2] - box[0]) / 2;
+      const [lx, ly] = side === 'above' ? [x, y - 13] : side === 'below' ? [x, y + 15] : [x + (side === 'right' ? 1 : -1) * (half + 5), 2 * y - (box[1] + box[3]) / 2];
+      L.ground = true;
+      L.add(d, w.name, lx, ly, o, TOWN_RANK);
+      L.ground = false;
+    });
+    const at = routeAt(r, t);
+    if (!at.head) continue;
+    const [cr, cg, cb] = sideInk(scene, r.side), light = (k: number) => Math.round(k + (255 - k) * 0.35);
+    const pts = at.path.map((p) => d.PG(p));
+    g.save(); g.lineCap = 'butt'; g.lineJoin = 'round'; g.setLineDash(ROUTE_DASH);
+    g.strokeStyle = 'rgba(10,14,26,0.55)'; g.lineWidth = wide + 3;
+    g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke();
+    g.strokeStyle = `rgba(${light(cr)},${light(cg)},${light(cb)},0.85)`; g.lineWidth = wide;
+    g.stroke();
+    g.restore();
+    const [hx, hy] = d.PG(at.head);
+    const from = at.from ? d.PG(at.from) : null;
+    const a = from && Math.hypot(hx - from[0], hy - from[1]) > 0.5 ? Math.atan2(hy - from[1], hx - from[0]) : -Math.PI / 2;
+    const s = d.phone ? 12 : 15;
+    g.save(); g.translate(hx, hy); g.rotate(a);
+    g.beginPath(); g.moveTo(0, 0); g.lineTo(-s * 1.1, s * 0.55); g.lineTo(-s * 0.85, 0); g.lineTo(-s * 1.1, -s * 0.55); g.closePath();
+    g.fillStyle = `rgb(${cr},${cg},${cb})`; g.strokeStyle = '#0a0e1a'; g.lineWidth = 1.8; g.lineJoin = 'round';
+    g.fill(); g.stroke();
+    g.restore();
+    // The head's box, from its tip back along the way it came, which labels keep off.
+    const bx = hx - Math.cos(a) * s * 0.55, by = hy - Math.sin(a) * s * 0.55;
+    d.outlines.push([[bx - s * 0.7, by - s * 0.7], [bx + s * 0.7, by - s * 0.7], [bx + s * 0.7, by + s * 0.7], [bx - s * 0.7, by + s * 0.7]]);
+    for (let i = 0; i < at.reached; i++) {
+      const [x, y] = d.PG(r.towns[i].at);
+      g.fillStyle = `rgb(${cr},${cg},${cb})`; g.strokeStyle = '#0a0e1a'; g.lineWidth = 1.6;
+      g.beginPath(); g.arc(x, y, d.phone ? 4.5 : 5.5, 0, 7); g.fill(); g.stroke();
+      d.outlines.push([[x - 6, y - 6], [x + 6, y - 6], [x + 6, y + 6], [x - 6, y + 6]]);
+    }
+    if (r.name) L.add(d, r.name, bx, by + s + 8, { id: 'route-' + r.id }, 2);
+  }
 }
 
 /** drawGuns draws each battery as four pieces across its facing. */
@@ -633,11 +701,21 @@ export function newFrameState(): FrameState {
 /** drawFrame draws one frame of a chapter at scene time t and returns the person hotspots. */
 export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   const { g, width: W, height: H, project, scene, chapter: ch, t } = input;
-  const f = frameOf(scene);
+  const f = frameOf(scene, ch);
   const d = new Drawer(g, W, H, project, f);
   const L = fs.labels;
   const hot: Hotspot[] = [];
   g.clearRect(0, 0, W, H);
+
+  if (input.veiled) {
+    const first = ch.camera.beats.find((b) => 'from' in b) as { from: number } | undefined;
+    const ta = first ? 1 - seg(t, first.from, first.from + 600) : 0;
+    if (ta > 0) drawTitleCard(d, layoutTitleCard(d, ch, input.card ?? { top: null, day: null, kicker: ch.kicker || null }, input.chrome ?? []), ta);
+    const cap = drawCaption(d, ch, t, new Map((ch.marks ?? []).map((m) => [m.id, m])));
+    fs.captionBox = cap.box;
+    fs.card = null;
+    return cap.hot;
+  }
 
   const states = new Map<string, PieceAt>();
   ch.pieces.forEach((p) => states.set(p.id, pieceAt(f, ch, p, t)));
@@ -646,6 +724,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   const centre = shown.length ? shown.reduce<Pt>((a, p) => [a[0] + states.get(p.id)!.x / shown.length, a[1] + states.get(p.id)!.y / shown.length], [0, 0]) : ([0, 0] as Pt);
   d.measure(centre);
   drawGround(d, L, ch, t, f);
+  drawRoutes(d, L, scene, ch, t);
   const kit: KitFrame = { d, L, scene, ch, f, t, states, chrome: input.chrome ?? [] };
   drawKitWorks(kit);
 

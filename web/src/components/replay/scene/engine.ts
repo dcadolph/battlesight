@@ -2,7 +2,7 @@
 // and no canvas. Ported from the two Gettysburg studies, which stay the reference, and checked
 // against their golden traces.
 
-import type { Chapter, Effect, Key, LatLon, Piece, PieceState, Rig, Scene, Sentence } from './types';
+import type { Chapter, Effect, Key, LatLon, Piece, PieceState, Rig, Scene, SceneGround, Sentence } from './types';
 
 /** Meters to a degree of latitude, the studies' frame. */
 export const M_PER_DEG_LAT = 111132;
@@ -51,10 +51,17 @@ export interface Frame {
   mlon: number;
 }
 
-/** frameOf returns the scene's meter frame. */
-export function frameOf(scene: Pick<Scene, 'frame'>): Frame {
-  const [lat0, lon0] = scene.frame;
+/** frameOf returns the meter frame a chapter is drawn in, centered on its own frame point, or the
+ * scene's when the chapter has none or none is given. A region chapter has its own, so the flat
+ * frame's drift at its edges stays small. */
+export function frameOf(scene: Pick<Scene, 'frame'>, ch?: Pick<Chapter, 'frame'> | null): Frame {
+  const [lat0, lon0] = ch?.frame ?? scene.frame;
   return { lat0, lon0, mlat: M_PER_DEG_LAT, mlon: M_PER_DEG_LON_EQ * Math.cos((lat0 * Math.PI) / 180) };
+}
+
+/** groundOf returns the ground a chapter is drawn on: its own, or the scene's. */
+export function groundOf(scene: Pick<Scene, 'ground'>, ch?: Pick<Chapter, 'ground'> | null): SceneGround {
+  return ch?.ground ?? scene.ground;
 }
 
 /** toXY converts a point to meters in the frame. */

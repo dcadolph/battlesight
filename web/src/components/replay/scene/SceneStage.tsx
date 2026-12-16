@@ -659,6 +659,10 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
         setVeil(false);
       });
     });
+    // A tilted map keeps its terrain mesh through setStyle and can draw it before the new style
+    // has a projection, which throws. The veil is up, so the mesh goes until dressGround lays it
+    // again.
+    if (map.getTerrain()) map.setTerrain(null);
     map.setStyle(styleFor(battleId, g), { diff: false });
   }, [scene, chapter, battleId, dressGround]);
 

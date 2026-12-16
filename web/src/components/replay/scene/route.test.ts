@@ -63,4 +63,8 @@ test('a town name lies on the side its legs lean away from', () => {
   // A lone town, or a leg of no length, keeps the name above.
   assert.equal(nameSide([100, 100], []), 'above');
   assert.equal(nameSide([100, 100], [[100, 100]]), 'above');
+  // A last town reached from the north, where the head rests and its route's name lies below,
+  // takes its name on the side away from both.
+  assert.equal(nameSide([100, 100], [[120, 20]]), 'below');
+  assert.equal(nameSide([100, 100], [[120, 20]], true), 'left');
 });

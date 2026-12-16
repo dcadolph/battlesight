@@ -50,8 +50,10 @@ const NAME_SIDES: [NameSide, number, number][] = [['above', 0, -1], ['right', 1,
 
 /** nameSide returns the side of a town's dot its name takes: the one that leans least toward
  * either leg, so the dashed path never runs through the name. at is the dot and legs the
- * screen points of the towns before and after it, y down. */
-export function nameSide(at: [number, number], legs: [number, number][]): NameSide {
+ * screen points of the towns before and after it, y down. When the column's head rests on the
+ * town, its route's name lies below the dot, so that side counts as a leg too. */
+export function nameSide(at: [number, number], legs: [number, number][], headRests = false): NameSide {
+  if (headRests) legs = [...legs, [at[0], at[1] + 1]];
   const ways = legs.map(([x, y]) => [x - at[0], y - at[1]]).map(([x, y]) => {
     const n = Math.hypot(x, y);
     return n > 0 ? [x / n, y / n] : [0, 0];

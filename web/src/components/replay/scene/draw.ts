@@ -551,17 +551,18 @@ const TOWN_RANK = 1.5;
 function drawRoutes(d: Drawer, L: LabelLayer, scene: Scene, ch: Chapter, t: number): void {
   const g = d.g, wide = d.phone ? 4 : 5;
   for (const r of ch.routes ?? []) {
-    const dots = r.towns.map((w) => d.PG(w.at));
+    const dots = r.towns.map((w) => d.PG(w.at)), at = routeAt(r, t);
+    // The town the head rests on, if any: the last one reached, while the head has not left it.
+    const rests = at.head && at.path.length === at.reached ? at.reached - 1 : -1;
     r.towns.forEach((w, i) => {
       const [x, y] = dots[i], o = { serif: true, caps: true };
-      const side = nameSide([x, y], [dots[i - 1], dots[i + 1]].filter((p): p is Pt => !!p));
+      const side = nameSide([x, y], [dots[i - 1], dots[i + 1]].filter((p): p is Pt => !!p), i === rests);
       const box = d.labelBox(w.name, x, y, o), half = (box[2] - box[0]) / 2;
       const [lx, ly] = side === 'above' ? [x, y - 13] : side === 'below' ? [x, y + 15] : [x + (side === 'right' ? 1 : -1) * (half + 5), 2 * y - (box[1] + box[3]) / 2];
       L.ground = true;
       L.add(d, w.name, lx, ly, o, TOWN_RANK);
       L.ground = false;
     });
-    const at = routeAt(r, t);
     if (!at.head) continue;
     const [cr, cg, cb] = sideInk(scene, r.side), light = (k: number) => Math.round(k + (255 - k) * 0.35);
     const pts = at.path.map((p) => d.PG(p));
@@ -589,7 +590,10 @@ function drawRoutes(d: Drawer, L: LabelLayer, scene: Scene, ch: Chapter, t: numb
       g.beginPath(); g.arc(x, y, d.phone ? 4.5 : 5.5, 0, 7); g.fill(); g.stroke();
       d.outlines.push([[x - 6, y - 6], [x + 6, y - 6], [x + 6, y + 6], [x - 6, y + 6]]);
     }
-    if (r.name) L.add(d, r.name, bx, by + s + 8, { id: 'route-' + r.id }, 2);
+    // The route's name lies below the head, and below the dot when the head rests on a town, so
+    // it clears a town name set beside the dot. A head off the stage gets no name, so none is
+    // pinned to the edge away from its column.
+    if (r.name && hx >= 0 && hx <= d.W && hy >= 0 && hy <= d.H) L.add(d, r.name, bx, (rests >= 0 ? Math.max(by, hy) : by) + s + 8, { id: 'route-' + r.id }, 2);
   }
 }
 

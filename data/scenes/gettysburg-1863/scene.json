@@ -24,6 +24,10 @@
   "span": "July 1 to 3, 1863",
   "acts": [
     {
+      "name": "Before",
+      "card": "Before the battle. Forces engaged: about 83,000 Union, 75,000 Confederate."
+    },
+    {
       "name": "Day 1",
       "card": "Day one. Wednesday, July 1, 1863."
     },
@@ -38,28 +42,1224 @@
   ],
   "chapters": [
     {
+      "id": "ten-roads",
+      "day": "June 28 to 30",
+      "act": "Before",
+      "clock": [
+        {
+          "at": 0,
+          "text": "June 28 \u00b7 night",
+          "row": "p-scout-lee"
+        },
+        {
+          "at": 33000,
+          "text": "June 29",
+          "row": "q-concentrate"
+        },
+        {
+          "at": 50500,
+          "text": "June 30",
+          "row": "p-union-june30"
+        },
+        {
+          "at": 59800,
+          "text": "June 30 \u00b7 morning",
+          "row": "q-heth-report-shoes"
+        },
+        {
+          "at": 70000,
+          "text": "June 30 \u00b7 11 a.m.",
+          "row": "q-buford-june30"
+        },
+        {
+          "at": 85600,
+          "text": "June 30 \u00b7 10:30 p.m.",
+          "row": "q-buford-night"
+        }
+      ],
+      "title": "Ten Roads",
+      "kicker": "Gettysburg \u00b7 June 28 to 30, 1863",
+      "frame": [
+        39.895,
+        -77.195
+      ],
+      "ground": {
+        "low": 120,
+        "high": 620,
+        "exaggeration": 1.8,
+        "scale": "county",
+        "modern": true,
+        "period": "period-1863.json",
+        "credit": "Modern physical ground: relief from Mapzen terrain tiles (USGS, NASA SRTM). Towns are 1863 names only, at today's points from OpenStreetMap. Around Gettysburg only, 1863 woods, fences, roads, and buildings from National Park Service GIS. Columns from the Official Records; the route between towns drawn by us."
+      },
+      "endMs": 105957,
+      "sentences": [
+        {
+          "at": 2400,
+          "text": "Sunday night, June twenty-eighth, 1863. Lee's army is spread across southern Pennsylvania, from Chambersburg to Carlisle and York.",
+          "clip": "ten-roads-n0.m4a",
+          "refs": [
+            {
+              "text": "Lee's",
+              "mark": "lee"
+            }
+          ]
+        },
+        {
+          "at": 12000,
+          "text": "That night, Lee's report says, a scout brought word that the Union army had crossed the Potomac and was advancing north.",
+          "clip": "ten-roads-n1.m4a",
+          "refs": [
+            {
+              "text": "Lee's",
+              "person": {
+                "name": "Robert E. Lee",
+                "link": "https://en.wikipedia.org/wiki/Robert_E._Lee"
+              }
+            }
+          ]
+        },
+        {
+          "at": 20100,
+          "text": "Longstreet later named the scout as Harrison, and wrote that Lee would not see him.",
+          "clip": "ten-roads-n2.m4a",
+          "refs": [
+            {
+              "text": "Longstreet",
+              "person": {
+                "name": "James Longstreet",
+                "link": "https://en.wikipedia.org/wiki/James_Longstreet"
+              }
+            },
+            {
+              "text": "Harrison",
+              "person": {
+                "name": "Henry Thomas Harrison",
+                "link": "https://en.wikipedia.org/wiki/Henry_Thomas_Harrison"
+              }
+            },
+            {
+              "text": "Lee",
+              "person": {
+                "name": "Robert E. Lee",
+                "link": "https://en.wikipedia.org/wiki/Robert_E._Lee"
+              }
+            }
+          ]
+        },
+        {
+          "at": 26100,
+          "text": "Longstreet's staff officer, Moxley Sorrel, remembered it the other way: Lee heard the scout himself.",
+          "clip": "ten-roads-n3.m4a",
+          "refs": [
+            {
+              "text": "Longstreet's",
+              "person": {
+                "name": "James Longstreet",
+                "link": "https://en.wikipedia.org/wiki/James_Longstreet"
+              }
+            },
+            {
+              "text": "Moxley Sorrel",
+              "person": {
+                "name": "G. Moxley Sorrel",
+                "link": "https://en.wikipedia.org/wiki/Gilbert_Moxley_Sorrel"
+              }
+            },
+            {
+              "text": "Lee",
+              "person": {
+                "name": "Robert E. Lee",
+                "link": "https://en.wikipedia.org/wiki/Robert_E._Lee"
+              }
+            }
+          ]
+        },
+        {
+          "at": 33000,
+          "text": "Lee ordered his army to concentrate east of the mountains, and told Ewell to join it \"at Cashtown or Gettysburg, as circumstances might require.\"",
+          "clip": "ten-roads-n4.m4a",
+          "refs": [
+            {
+              "text": "Lee",
+              "person": {
+                "name": "Robert E. Lee",
+                "link": "https://en.wikipedia.org/wiki/Robert_E._Lee"
+              }
+            },
+            {
+              "text": "Ewell",
+              "person": {
+                "name": "Richard S. Ewell",
+                "link": "https://en.wikipedia.org/wiki/Richard_S._Ewell"
+              }
+            }
+          ]
+        },
+        {
+          "at": 42900,
+          "text": "Hill's corps marched for Cashtown, Longstreet followed, and Ewell's divisions turned back from Carlisle and York.",
+          "clip": "ten-roads-n5.m4a",
+          "refs": [
+            {
+              "text": "Hill's",
+              "person": {
+                "name": "A. P. Hill",
+                "link": "https://en.wikipedia.org/wiki/A._P._Hill"
+              }
+            },
+            {
+              "text": "Longstreet",
+              "person": {
+                "name": "James Longstreet",
+                "link": "https://en.wikipedia.org/wiki/James_Longstreet"
+              }
+            },
+            {
+              "text": "Ewell's",
+              "person": {
+                "name": "Richard S. Ewell",
+                "link": "https://en.wikipedia.org/wiki/Richard_S._Ewell"
+              }
+            }
+          ]
+        },
+        {
+          "at": 50500,
+          "text": "In Maryland, the Union army had a new commander, George Meade. By June thirtieth his seven corps were spread from Emmitsburg to Manchester.",
+          "clip": "ten-roads-n6.m4a",
+          "refs": [
+            {
+              "text": "George Meade",
+              "mark": "meade"
+            }
+          ]
+        },
+        {
+          "at": 59800,
+          "text": "On June 30, Heth sent Pettigrew's brigade toward Gettysburg to search the town for supplies, \"shoes especially,\" as Heth's report put it that September.",
+          "clip": "ten-roads-n7.m4a",
+          "refs": [
+            {
+              "text": "Pettigrew's",
+              "person": {
+                "name": "J. Johnston Pettigrew",
+                "link": "https://en.wikipedia.org/wiki/J._Johnston_Pettigrew"
+              }
+            },
+            {
+              "text": "Heth sent",
+              "person": {
+                "name": "Henry Heth",
+                "link": "https://en.wikipedia.org/wiki/Henry_Heth"
+              }
+            }
+          ]
+        },
+        {
+          "at": 70000,
+          "text": "About eleven that morning, Buford's Union cavalry rode into the town from the south.",
+          "clip": "ten-roads-n8.m4a",
+          "refs": [
+            {
+              "text": "Buford's",
+              "person": {
+                "name": "John Buford",
+                "link": "https://en.wikipedia.org/wiki/John_Buford"
+              }
+            }
+          ]
+        },
+        {
+          "at": 76200,
+          "text": "Pettigrew found Union cavalry at the edge of town and turned back, and the next morning Hill sent Heth's whole division down the pike to see what was there.",
+          "clip": "ten-roads-n9.m4a",
+          "refs": [
+            {
+              "text": "Pettigrew",
+              "person": {
+                "name": "J. Johnston Pettigrew",
+                "link": "https://en.wikipedia.org/wiki/J._Johnston_Pettigrew"
+              }
+            },
+            {
+              "text": "Hill",
+              "person": {
+                "name": "A. P. Hill",
+                "link": "https://en.wikipedia.org/wiki/A._P._Hill"
+              }
+            },
+            {
+              "text": "Heth's",
+              "person": {
+                "name": "Henry Heth",
+                "link": "https://en.wikipedia.org/wiki/Henry_Heth"
+              }
+            }
+          ]
+        },
+        {
+          "at": 85600,
+          "text": "That night Buford wrote that Hill's corps was massed back of Cashtown, nine miles away, and that Ewell's corps was coming from Carlisle.",
+          "clip": "ten-roads-n10.m4a",
+          "refs": [
+            {
+              "text": "Buford",
+              "person": {
+                "name": "John Buford",
+                "link": "https://en.wikipedia.org/wiki/John_Buford"
+              }
+            },
+            {
+              "text": "Hill's",
+              "person": {
+                "name": "A. P. Hill",
+                "link": "https://en.wikipedia.org/wiki/A._P._Hill"
+              }
+            },
+            {
+              "text": "Ewell's",
+              "person": {
+                "name": "Richard S. Ewell",
+                "link": "https://en.wikipedia.org/wiki/Richard_S._Ewell"
+              }
+            }
+          ]
+        },
+        {
+          "at": 94400,
+          "text": "Years later, in 1877, Heth wrote that he went to Gettysburg for shoes, but the battle came here because ten roads met here.",
+          "clip": "ten-roads-n11.m4a",
+          "refs": [
+            {
+              "text": "Heth",
+              "person": {
+                "name": "Henry Heth",
+                "link": "https://en.wikipedia.org/wiki/Henry_Heth"
+              }
+            }
+          ]
+        }
+      ],
+      "pieces": [
+        {
+          "id": "first-corps",
+          "name": "First Corps",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.7590861,
+              "lon": -77.2844323,
+              "face": 90,
+              "len": 2500,
+              "depth": 400,
+              "row": "u-first-june30"
+            }
+          ],
+          "alpha": [
+            [
+              50500,
+              0
+            ],
+            [
+              51700,
+              1
+            ],
+            [
+              59800,
+              1
+            ],
+            [
+              61300,
+              0
+            ]
+          ],
+          "named": [
+            [
+              51300,
+              59800,
+              600,
+              800
+            ]
+          ]
+        },
+        {
+          "id": "eleventh-corps",
+          "name": "Eleventh Corps",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.7045417,
+              "lon": -77.3269307,
+              "face": 90,
+              "len": 2500,
+              "depth": 400,
+              "row": "u-eleventh-june30"
+            }
+          ],
+          "alpha": [
+            [
+              50500,
+              0
+            ],
+            [
+              51700,
+              1
+            ],
+            [
+              59800,
+              1
+            ],
+            [
+              61300,
+              0
+            ]
+          ],
+          "named": [
+            [
+              51300,
+              59800,
+              600,
+              800
+            ]
+          ]
+        },
+        {
+          "id": "third-corps",
+          "name": "Third Corps",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.6792654,
+              "lon": -77.2377622,
+              "face": 90,
+              "len": 2500,
+              "depth": 400,
+              "row": "u-third-june30"
+            }
+          ],
+          "alpha": [
+            [
+              50500,
+              0
+            ],
+            [
+              51700,
+              1
+            ],
+            [
+              59800,
+              1
+            ],
+            [
+              61300,
+              0
+            ]
+          ],
+          "named": [
+            [
+              51300,
+              59800,
+              600,
+              800
+            ]
+          ]
+        },
+        {
+          "id": "twelfth-corps",
+          "name": "Twelfth Corps",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.7446302,
+              "lon": -77.0880163,
+              "face": 90,
+              "len": 2500,
+              "depth": 400,
+              "row": "u-twelfth-june30"
+            }
+          ],
+          "alpha": [
+            [
+              50500,
+              0
+            ],
+            [
+              51700,
+              1
+            ],
+            [
+              59800,
+              1
+            ],
+            [
+              61300,
+              0
+            ]
+          ],
+          "named": [
+            [
+              51300,
+              59800,
+              600,
+              800
+            ]
+          ]
+        },
+        {
+          "id": "second-corps",
+          "name": "Second Corps",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.5934339,
+              "lon": -77.1160936,
+              "face": 90,
+              "len": 2500,
+              "depth": 400,
+              "row": "u-second-june30"
+            }
+          ],
+          "alpha": [
+            [
+              50500,
+              0
+            ],
+            [
+              51700,
+              1
+            ],
+            [
+              59800,
+              1
+            ],
+            [
+              61300,
+              0
+            ]
+          ],
+          "named": [
+            [
+              51300,
+              59800,
+              600,
+              800
+            ]
+          ]
+        },
+        {
+          "id": "fifth-corps",
+          "name": "Fifth Corps",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.6698229,
+              "lon": -77.0247041,
+              "face": 90,
+              "len": 2500,
+              "depth": 400,
+              "row": "u-fifth-june30"
+            }
+          ],
+          "alpha": [
+            [
+              50500,
+              0
+            ],
+            [
+              51700,
+              1
+            ],
+            [
+              59800,
+              1
+            ],
+            [
+              61300,
+              0
+            ]
+          ],
+          "named": [
+            [
+              51300,
+              59800,
+              600,
+              800
+            ]
+          ]
+        },
+        {
+          "id": "sixth-corps",
+          "name": "Sixth Corps",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.6656092,
+              "lon": -76.8781927,
+              "face": 90,
+              "len": 2500,
+              "depth": 400,
+              "row": "u-sixth-june30"
+            }
+          ],
+          "alpha": [
+            [
+              50500,
+              0
+            ],
+            [
+              51700,
+              1
+            ],
+            [
+              59800,
+              1
+            ],
+            [
+              61300,
+              0
+            ]
+          ],
+          "named": [
+            [
+              51300,
+              59800,
+              600,
+              800
+            ]
+          ]
+        },
+        {
+          "id": "pettigrew",
+          "name": "Pettigrew's brigade",
+          "side": "c",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 60500,
+              "lat": 39.884538,
+              "lon": -77.3594303,
+              "face": 103,
+              "len": 500,
+              "depth": 80,
+              "row": "q-heth-report-shoes"
+            },
+            {
+              "t": 71500,
+              "lat": 39.8329,
+              "lon": -77.2405,
+              "face": 103,
+              "len": 500,
+              "depth": 80,
+              "row": "p-pettigrew-near-town",
+              "ease": "march"
+            },
+            {
+              "t": 77000,
+              "lat": 39.8329,
+              "lon": -77.2405,
+              "face": 283,
+              "len": 500,
+              "depth": 80,
+              "row": "p-pettigrew-near-town",
+              "ease": "stop"
+            },
+            {
+              "t": 87400,
+              "lat": 39.884538,
+              "lon": -77.3594303,
+              "face": 283,
+              "len": 500,
+              "depth": 80,
+              "row": "q-heth-report-shoes",
+              "ease": "march"
+            }
+          ],
+          "alpha": [
+            [
+              59800,
+              0
+            ],
+            [
+              60500,
+              1
+            ]
+          ],
+          "named": [
+            [
+              60700,
+              88100,
+              600,
+              800
+            ]
+          ]
+        }
+      ],
+      "names": [
+        {
+          "kind": "ridge",
+          "a": [
+            39.72,
+            -77.51
+          ],
+          "b": [
+            40.08,
+            -77.26
+          ],
+          "at": [
+            40.0,
+            -77.33
+          ],
+          "text": "South Mountain"
+        }
+      ],
+      "marks": [
+        {
+          "id": "lee",
+          "kind": "post",
+          "at": [
+            39.9375112,
+            -77.6612586
+          ],
+          "t": 3000,
+          "label": "Lee",
+          "labels": [
+            [
+              3000,
+              42900
+            ]
+          ],
+          "row": "q-lee-ewell-order",
+          "person": {
+            "name": "Robert E. Lee",
+            "link": "https://en.wikipedia.org/wiki/Robert_E._Lee"
+          }
+        },
+        {
+          "id": "meade",
+          "kind": "post",
+          "at": [
+            39.6593585,
+            -77.1756197
+          ],
+          "t": 51100,
+          "label": "Meade",
+          "labels": [
+            [
+              51100,
+              59800
+            ]
+          ],
+          "row": "u-meade-june30",
+          "person": {
+            "name": "George Meade",
+            "link": "https://en.wikipedia.org/wiki/George_Meade"
+          }
+        }
+      ],
+      "places": [
+        {
+          "at": [
+            39.9235112,
+            -77.6612586
+          ],
+          "text": "Chambersburg",
+          "size": 11.5
+        },
+        {
+          "at": [
+            39.6453585,
+            -77.1756197
+          ],
+          "text": "Taneytown",
+          "size": 11.5
+        },
+        {
+          "at": [
+            39.7446302,
+            -77.0880163
+          ],
+          "text": "Littlestown",
+          "size": 11.5
+        },
+        {
+          "at": [
+            39.5934339,
+            -77.1160936
+          ],
+          "text": "Uniontown",
+          "size": 11.5
+        },
+        {
+          "at": [
+            39.6698229,
+            -77.0247041
+          ],
+          "text": "Union Mills",
+          "size": 11.5
+        },
+        {
+          "at": [
+            39.6656092,
+            -76.8781927
+          ],
+          "text": "Manchester",
+          "size": 11.5
+        },
+        {
+          "at": [
+            39.6792654,
+            -77.2377622
+          ],
+          "text": "Bridgeport",
+          "size": 11.5
+        }
+      ],
+      "routes": [
+        {
+          "id": "hill",
+          "name": "Heth's division",
+          "side": "c",
+          "towns": [
+            {
+              "name": "Fayetteville",
+              "at": [
+                39.9111965,
+                -77.5500296
+              ],
+              "t": 34500,
+              "row": "p-hill-fayetteville"
+            },
+            {
+              "name": "Cashtown",
+              "at": [
+                39.884538,
+                -77.3594303
+              ],
+              "t": 42300,
+              "row": "p-heth-cashtown"
+            }
+          ]
+        },
+        {
+          "id": "rodes",
+          "name": "Rodes's division",
+          "side": "c",
+          "towns": [
+            {
+              "name": "Carlisle",
+              "at": [
+                40.201499,
+                -77.1890783
+              ],
+              "t": 43500,
+              "row": "p-ewell-carlisle"
+            },
+            {
+              "name": "Petersburg",
+              "at": [
+                40.0089827,
+                -77.1155359
+              ],
+              "t": 56500,
+              "row": "p-rodes-petersburg"
+            },
+            {
+              "name": "Heidlersburg",
+              "at": [
+                39.9492614,
+                -77.1460927
+              ],
+              "t": 88100,
+              "row": "p-rodes-heidlersburg"
+            }
+          ]
+        },
+        {
+          "id": "early",
+          "name": "Early's division",
+          "side": "c",
+          "towns": [
+            {
+              "name": "York",
+              "at": [
+                39.962493,
+                -76.7276989
+              ],
+              "t": 43800,
+              "row": "p-early-york"
+            },
+            {
+              "name": "East Berlin",
+              "at": [
+                39.937597,
+                -76.9785892
+              ],
+              "t": 57500,
+              "row": "p-early-east-berlin"
+            }
+          ]
+        },
+        {
+          "id": "buford",
+          "name": "Buford's cavalry",
+          "side": "u",
+          "towns": [
+            {
+              "name": "Emmitsburg",
+              "at": [
+                39.7045417,
+                -77.3269307
+              ],
+              "t": 53000,
+              "row": "p-buford-emmitsburg"
+            },
+            {
+              "name": "Gettysburg",
+              "at": [
+                39.8309,
+                -77.2311
+              ],
+              "t": 71500,
+              "row": "q-buford-june30"
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "views": {
+          "county": {
+            "top": {
+              "c": [
+                -77.19,
+                39.893
+              ],
+              "z": 9.15,
+              "p": 0,
+              "b": 0,
+              "n": 1.0
+            },
+            "tilt": {
+              "c": [
+                -77.19,
+                39.835
+              ],
+              "z": 9.25,
+              "p": 40,
+              "b": 0,
+              "n": 1.0
+            }
+          },
+          "west": {
+            "top": {
+              "c": [
+                -77.5,
+                39.92
+              ],
+              "z": 10.3,
+              "p": 0,
+              "b": 0,
+              "n": 1.0
+            },
+            "tilt": {
+              "c": [
+                -77.5,
+                39.89
+              ],
+              "z": 10.35,
+              "p": 42,
+              "b": 10,
+              "n": 1.0
+            }
+          },
+          "west2": {
+            "top": {
+              "c": [
+                -77.49,
+                39.915
+              ],
+              "z": 10.4,
+              "p": 0,
+              "b": 0,
+              "n": 1.0
+            },
+            "tilt": {
+              "c": [
+                -77.49,
+                39.885
+              ],
+              "z": 10.45,
+              "p": 42,
+              "b": 0,
+              "n": 1.0
+            }
+          },
+          "close": {
+            "top": {
+              "c": [
+                -77.17,
+                39.955
+              ],
+              "z": 9.5,
+              "p": 0,
+              "b": 0,
+              "n": 1.0,
+              "nc": [
+                -77.2,
+                40.005
+              ]
+            },
+            "tilt": {
+              "c": [
+                -77.17,
+                39.91
+              ],
+              "z": 9.55,
+              "p": 40,
+              "b": 0,
+              "n": 1.0,
+              "nc": [
+                -77.2,
+                39.96
+              ]
+            }
+          },
+          "night": {
+            "top": {
+              "c": [
+                -77.17,
+                39.955
+              ],
+              "z": 9.5,
+              "p": 0,
+              "b": 0,
+              "n": 0.3,
+              "nc": [
+                -77.24,
+                39.895
+              ]
+            },
+            "tilt": {
+              "c": [
+                -77.17,
+                39.91
+              ],
+              "z": 9.55,
+              "p": 40,
+              "b": 0,
+              "n": 0.3,
+              "nc": [
+                -77.24,
+                39.86
+              ]
+            }
+          },
+          "south": {
+            "top": {
+              "c": [
+                -77.12,
+                39.69
+              ],
+              "z": 9.95,
+              "p": 0,
+              "b": 0,
+              "n": 1.0,
+              "nc": [
+                -77.11,
+                39.7
+              ]
+            },
+            "tilt": {
+              "c": [
+                -77.12,
+                39.66
+              ],
+              "z": 10.0,
+              "p": 42,
+              "b": 0,
+              "n": 1.0,
+              "nc": [
+                -77.11,
+                39.67
+              ]
+            }
+          },
+          "approach": {
+            "top": {
+              "c": [
+                -77.29,
+                39.838
+              ],
+              "z": 11.1,
+              "p": 0,
+              "b": 0,
+              "n": 1.0
+            },
+            "tilt": {
+              "c": [
+                -77.29,
+                39.823
+              ],
+              "z": 11.15,
+              "p": 44,
+              "b": 10,
+              "n": 1.0
+            }
+          },
+          "meet": {
+            "top": {
+              "c": [
+                -77.25,
+                39.835
+              ],
+              "z": 12.4,
+              "p": 0,
+              "b": 0,
+              "n": 1.0
+            },
+            "tilt": {
+              "c": [
+                -77.25,
+                39.826
+              ],
+              "z": 12.45,
+              "p": 45,
+              "b": 10,
+              "n": 1.0
+            }
+          },
+          "town": {
+            "top": {
+              "c": [
+                -77.2311,
+                39.8309
+              ],
+              "z": 13.0,
+              "p": 0,
+              "b": 0,
+              "n": 1.0
+            },
+            "tilt": {
+              "c": [
+                -77.2311,
+                39.8265
+              ],
+              "z": 13.05,
+              "p": 45,
+              "b": 0,
+              "n": 1.0
+            }
+          }
+        },
+        "beats": [
+          {
+            "view": "county",
+            "t": 0
+          },
+          {
+            "view": "west",
+            "from": 12200,
+            "to": 15200
+          },
+          {
+            "view": "west2",
+            "from": 20300,
+            "to": 23100
+          },
+          {
+            "view": "west",
+            "from": 26300,
+            "to": 29100
+          },
+          {
+            "view": "county",
+            "from": 33200,
+            "to": 36200
+          },
+          {
+            "view": "close",
+            "from": 43100,
+            "to": 45900
+          },
+          {
+            "view": "south",
+            "from": 50700,
+            "to": 53700
+          },
+          {
+            "view": "approach",
+            "from": 60000,
+            "to": 63000
+          },
+          {
+            "view": "meet",
+            "from": 70200,
+            "to": 72600
+          },
+          {
+            "view": "approach",
+            "from": 76800,
+            "to": 79600
+          },
+          {
+            "view": "night",
+            "from": 85800,
+            "to": 88800
+          },
+          {
+            "view": "town",
+            "from": 94600,
+            "to": 98600
+          }
+        ],
+        "narrow": 1.0
+      }
+    },
+    {
       "id": "july1-morning",
       "day": "July 1",
       "act": "Day 1",
       "clock": [
         {
           "at": 0,
-          "text": "July 1 · 8 to 9 a.m.",
+          "text": "July 1 \u00b7 8 to 9 a.m.",
           "row": "u-gamble-tablet"
         },
         {
           "at": 20400,
-          "text": "July 1 · about 10 a.m.",
+          "text": "July 1 \u00b7 about 10 a.m.",
           "row": "u-wadsworth-tablet"
         },
         {
           "at": 61800,
-          "text": "July 1 · about noon",
+          "text": "July 1 \u00b7 about noon",
           "row": "c-rodes-tablet"
         }
       ],
       "title": "McPherson's Ridge",
-      "kicker": "Gettysburg · July 1, 1863 · Morning",
+      "kicker": "Gettysburg \u00b7 July 1, 1863 \u00b7 Morning",
       "endMs": 74500,
       "sentences": [
         {
@@ -1450,47 +2650,47 @@
       "clock": [
         {
           "at": 0,
-          "text": "July 1 · about noon",
+          "text": "July 1 \u00b7 about noon",
           "row": "c-rodes-tablet"
         },
         {
           "at": 12400,
-          "text": "July 1 · about 1 p.m.",
+          "text": "July 1 \u00b7 about 1 p.m.",
           "row": "c-rout-nps"
         },
         {
           "at": 27600,
-          "text": "July 1 · about 2:45 p.m.",
+          "text": "July 1 \u00b7 about 2:45 p.m.",
           "row": "c-jones-tablet"
         },
         {
           "at": 37800,
-          "text": "July 1 · about 3 p.m.",
+          "text": "July 1 \u00b7 about 3 p.m.",
           "row": "c-gordon-tablet"
         },
         {
           "at": 49800,
-          "text": "July 1 · about 4 p.m.",
+          "text": "July 1 \u00b7 about 4 p.m.",
           "row": "u-doubleday-retire"
         },
         {
           "at": 59600,
-          "text": "July 1 · about 4:10 p.m.",
+          "text": "July 1 \u00b7 about 4:10 p.m.",
           "row": "u-howard-retreat"
         },
         {
           "at": 71200,
-          "text": "July 1 · about 4:30 p.m.",
+          "text": "July 1 \u00b7 about 4:30 p.m.",
           "row": "u-howard-retreat"
         },
         {
           "at": 82600,
-          "text": "July 1 · about 5 p.m.",
+          "text": "July 1 \u00b7 about 5 p.m.",
           "row": "c-rout-nps"
         }
       ],
       "title": "The Line Breaks",
-      "kicker": "Gettysburg · July 1, 1863 · Afternoon",
+      "kicker": "Gettysburg \u00b7 July 1, 1863 \u00b7 Afternoon",
       "endMs": 98000,
       "sentences": [
         {
@@ -4124,22 +5324,22 @@
       "clock": [
         {
           "at": 0,
-          "text": "July 3 · about 1 p.m.",
+          "text": "July 3 \u00b7 about 1 p.m.",
           "row": "t-can-lee"
         },
         {
           "at": 62800,
-          "text": "July 3 · about 2:30 p.m.",
+          "text": "July 3 \u00b7 about 2:30 p.m.",
           "row": "can-hunt-stop"
         },
         {
           "at": 93900,
-          "text": "July 3 · about 3 p.m.",
+          "text": "July 3 \u00b7 about 3 p.m.",
           "row": "can-hunt-column"
         }
       ],
       "title": "The Cannonade",
-      "kicker": "Gettysburg · July 3, 1863 · About one in the afternoon",
+      "kicker": "Gettysburg \u00b7 July 3, 1863 \u00b7 About one in the afternoon",
       "endMs": 106952,
       "sentences": [
         {
@@ -5552,17 +6752,17 @@
       "clock": [
         {
           "at": 0,
-          "text": "July 3 · about 3 p.m.",
+          "text": "July 3 \u00b7 about 3 p.m.",
           "row": "u-hall-hq"
         },
         {
           "at": 54500,
-          "text": "July 3 · about 4 p.m.",
+          "text": "July 3 \u00b7 about 4 p.m.",
           "row": "n-loss-abt-map"
         }
       ],
       "title": "Pickett's Charge",
-      "kicker": "Gettysburg · July 3, 1863 · About three in the afternoon",
+      "kicker": "Gettysburg \u00b7 July 3, 1863 \u00b7 About three in the afternoon",
       "endMs": 66500,
       "sentences": [
         {
@@ -6783,7 +7983,7 @@
         }
       ],
       "title": "The Cemetery",
-      "kicker": "Gettysburg · November 19, 1863 · The dedication",
+      "kicker": "Gettysburg \u00b7 November 19, 1863 \u00b7 The dedication",
       "endMs": 109939,
       "sentences": [
         {

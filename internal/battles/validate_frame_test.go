@@ -1,0 +1,241 @@
+package battles
+
+import (
+	"fmt"
+	"path/filepath"
+	"slices"
+	"testing"
+
+	"github.com/google/go-cmp/cmp"
+	"github.com/google/go-cmp/cmp/cmpopts"
+)
+
+// testChapterDir is the folder of chapter frame drills that never ship.
+const testChapterDir = "testdata/chapters"
+
+// frameDrill reads the chapter frame drill and its rows: a region chapter with a march route and
+// a far place, then a field chapter on the scene's own ground.
+func frameDrill(t *testing.T) SceneCheck {
+	t.Helper()
+	dir := filepath.Join(testChapterDir, "frame-drill")
+	sc, ok, err := ReadScene(filepath.Join(dir, sceneFileName))
+	if err != nil || !ok {
+		t.Fatalf("read frame drill: %v %v", ok, err)
+	}
+	rows, err := ReadSourceRows(filepath.Join(dir, rowsFileName))
+	if err != nil {
+		t.Fatalf("read frame drill rows: %v", err)
+	}
+	return SceneCheck{Scene: sc, Rows: rows}
+}
+
+// region returns the drill's region chapter.
+func region(in *SceneCheck) *Chapter {
+	return &in.Scene.Chapters[0]
+}
+
+// field returns the drill's field chapter.
+func field(in *SceneCheck) *Chapter {
+	return &in.Scene.Chapters[1]
+}
+
+// moveRow moves a row's point dLat degrees north.
+func moveRow(in *SceneCheck, id string, dLat float64) {
+	r := in.Rows[id]
+	lat := *r.Lat + dLat
+	r.Lat = &lat
+	in.Rows[id] = r
+}
+
+// rulesOf returns the sorted distinct rules a check breaks.
+func rulesOf(in SceneCheck) []string {
+	var rules []string
+	for _, p := range ValidateScene(in) {
+		if !slices.Contains(rules, p.Rule) {
+			rules = append(rules, p.Rule)
+		}
+	}
+	slices.Sort(rules)
+	return rules
+}
+
+// TestValidateChapterFrame checks the frame drill passes, and that each broken input fails by the
+// rule meant to catch it.
+func TestValidateChapterFrame(t *testing.T) { //nolint:funlen // Test function.
+	t.Parallel()
+	tests := []struct {
+		WantRules []string
+		Change    func(in *SceneCheck)
+	}{{ // Test 0: The drill passes.
+		WantRules: nil, Change: func(*SceneCheck) {},
+	}, { // Test 1: S2 a region place 40 km out passes, but the same place fails once the chapter is a field.
+		WantRules: []string{"S2"}, Change: func(in *SceneCheck) { region(in).Ground.Scale = "field" },
+	}, { // Test 2: S2 a field chapter's place 40 km from its frame fails.
+		WantRules: []string{"S2"}, Change: func(in *SceneCheck) { field(in).Places[0].At = LatLon{40.2015, -77.1889} },
+	}, { // Test 3: S2 the same place passes once the field chapter takes a county ground of its own.
+		WantRules: nil, Change: func(in *SceneCheck) {
+			g := in.Scene.Ground
+			g.Scale = "county"
+			field(in).Ground = &g
+			field(in).Places[0].At = LatLon{40.2015, -77.1889}
+		},
+	}, { // Test 4: S2 a region town 400 km from the chapter's frame fails.
+		WantRules: []string{"S2"}, Change: func(in *SceneCheck) {
+			region(in).Routes[0].Towns[2].At = LatLon{43.80, -77.1889}
+			moveRow(in, "d-carlisle", 43.80-40.2015)
+		},
+	}, { // Test 5: S2 the box is measured from the chapter's frame, not the scene's.
+		WantRules: []string{"S2"}, Change: func(in *SceneCheck) { region(in).Frame = &LatLon{36.5, -77.45} },
+	}, { // Test 6: S4 a field piece at 1,000 m a second fails.
+		WantRules: []string{"S4"}, Change: func(in *SceneCheck) {
+			k := field(in).Pieces[1].Keys
+			k[0].T = k[1].T - 1000
+			k[1].Lon = k[0].Lon + 1000/(metersPerDegLon*0.768)
+		},
+	}, { // Test 7: S4 the same piece passes on a county ground, whose limit is four times the field's.
+		WantRules: nil, Change: func(in *SceneCheck) {
+			k := field(in).Pieces[1].Keys
+			k[0].T = k[1].T - 1000
+			k[1].Lon = k[0].Lon + 1000/(metersPerDegLon*0.768)
+			g := in.Scene.Ground
+			g.Scale = "county"
+			field(in).Ground = &g
+		},
+	}, { // Test 8: S12 a scale outside the vocabulary fails, and S2 as it takes the field's box.
+		WantRules: []string{"S12", "S2"}, Change: func(in *SceneCheck) { region(in).Ground.Scale = "continent" },
+	}, { // Test 9: S12 a chapter ground with no credit fails.
+		WantRules: []string{"S12"}, Change: func(in *SceneCheck) { region(in).Ground.Credit = "" },
+	}, { // Test 10: S16 a town with no row fails.
+		WantRules: []string{"S16"}, Change: func(in *SceneCheck) { region(in).Routes[0].Towns[1].Row = "" },
+	}, { // Test 11: S16 a town whose row does not resolve fails.
+		WantRules: []string{"S16"}, Change: func(in *SceneCheck) { region(in).Routes[0].Towns[1].Row = "d-nowhere" },
+	}, { // Test 12: S16 a town whose row is a grade 3 gap fails, and S15 for the chip that reads it.
+		WantRules: []string{"S15", "S16"}, Change: func(in *SceneCheck) {
+			r := in.Rows["d-chambersburg"]
+			r.Grade, r.Note = "3", "Gap."
+			in.Rows["d-chambersburg"] = r
+		},
+	}, { // Test 13: S16 a town whose row gives no day fails.
+		WantRules: []string{"S16"}, Change: func(in *SceneCheck) {
+			r := in.Rows["d-chambersburg"]
+			r.When = &RowWhen{Part: "morning", Precision: "part"}
+			in.Rows["d-chambersburg"] = r
+		},
+	}, { // Test 14: S16 a town drawn 5 km from its row's point fails.
+		WantRules: []string{"S16"}, Change: func(in *SceneCheck) { region(in).Routes[0].Towns[1].At[0] += 0.045 },
+	}, { // Test 15: S16 a leg that runs back in time fails.
+		WantRules: []string{"S16"}, Change: func(in *SceneCheck) {
+			r := in.Rows["d-carlisle"]
+			r.When = &RowWhen{Day: "1863-06-20", Precision: "day"}
+			in.Rows["d-carlisle"] = r
+		},
+	}, { // Test 16: S16 a chip that reads a different day from the town the head reaches fails.
+		WantRules: []string{"S16"}, Change: func(in *SceneCheck) { region(in).Clock[1].At = 15000 },
+	}, { // Test 17: S16 a route with one town fails, and S7 for the sentences its towns started.
+		WantRules: []string{"S16", "S7"}, Change: func(in *SceneCheck) {
+			region(in).Routes[0].Towns = region(in).Routes[0].Towns[:1]
+		},
+	}, { // Test 18: S16 towns out of time order fail, each where the chip reads another day.
+		WantRules: []string{"S16"}, Change: func(in *SceneCheck) {
+			tw := region(in).Routes[0].Towns
+			tw[0].T, tw[1].T = tw[1].T, tw[0].T
+		},
+	}, { // Test 19: S16 a route for a side the scene lacks fails.
+		WantRules: []string{"S16"}, Change: func(in *SceneCheck) { region(in).Routes[0].Side = "x" },
+	}, { // Test 20: S16 a town whose row is about the other side fails.
+		WantRules: []string{"S16"}, Change: func(in *SceneCheck) {
+			r := in.Rows["d-carlisle"]
+			r.Side = "u"
+			in.Rows["d-carlisle"] = r
+		},
+	}, { // Test 21: S16 a route with no name fails.
+		WantRules: []string{"S16"}, Change: func(in *SceneCheck) { region(in).Routes[0].Name = "" },
+	}, { // Test 22: S1 a town reached after the chapter ends fails, and S7 for the sentence it started.
+		WantRules: []string{"S1", "S7"}, Change: func(in *SceneCheck) { region(in).Routes[0].Towns[2].T = 40000 },
+	}, { // Test 23: S17 a far place inside the chapter's box fails.
+		WantRules: []string{"S17"}, Change: func(in *SceneCheck) { region(in).Far.At = LatLon{39.0, -77.0} },
+	}, { // Test 24: S17 a far place with no date fails.
+		WantRules: []string{"S17"}, Change: func(in *SceneCheck) { region(in).Far.Date = "" },
+	}, { // Test 25: S17 a far place whose window runs backward fails.
+		WantRules: []string{"S17"}, Change: func(in *SceneCheck) { region(in).Far.Until = region(in).Far.From },
+	}, { // Test 26: S3 a far place with no row and no ruling fails.
+		WantRules: []string{"S3"}, Change: func(in *SceneCheck) { region(in).Far.Ruling = "" },
+	}, { // Test 27: S1 a far place shown past the chapter's end fails.
+		WantRules: []string{"S1"}, Change: func(in *SceneCheck) { region(in).Far.Until = 40000 },
+	}}
+	for testNum, test := range tests {
+		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
+			t.Parallel()
+			in := frameDrill(t)
+			test.Change(&in)
+			got := rulesOf(in)
+			if diff := cmp.Diff(test.WantRules, got, cmpopts.EquateEmpty()); diff != "" {
+				t.Errorf("rules mismatch (-want +got):\n%s\nproblems: %v", diff, ValidateScene(in))
+			}
+		})
+	}
+}
+
+// TestRouteSpeed checks that a march route is not held to a piece's speed limit: a leg of 50 km
+// in 100 ms passes S4, while the same move made by a piece fails it.
+func TestRouteSpeed(t *testing.T) {
+	t.Parallel()
+	in := frameDrill(t)
+	ch := region(&in)
+	ch.Routes[0].Towns[1].T, ch.Clock[1].At = 20900, 20900
+	if got := rulesOf(in); slices.Contains(got, "S4") || slices.Contains(got, "S16") {
+		t.Errorf("a fast route leg broke %v: %v", got, ValidateScene(in))
+	}
+	a, b := ch.Routes[0].Towns[1], ch.Routes[0].Towns[2]
+	piece := Piece{ID: "column", Keys: []Key{{T: a.T, Lat: a.At[0], Lon: a.At[1]}, {T: b.T, Lat: b.At[0], Lon: b.At[1]}}}
+	var got []string
+	checkSpeed(Chapter{ID: "march", Pieces: []Piece{piece}}, scaleBoxKm("region"), func(rule, _, _ string, _ ...any) {
+		got = append(got, rule)
+	})
+	if diff := cmp.Diff([]string{"S4"}, got); diff != "" {
+		t.Errorf("the same move as a piece (-want +got):\n%s", diff)
+	}
+}
+
+// TestChapterFrameGround checks that a chapter takes its own frame and ground, and the scene's
+// when it has none.
+func TestChapterFrameGround(t *testing.T) {
+	t.Parallel()
+	in := frameDrill(t)
+	sc := in.Scene
+	tests := []struct {
+		WantFrame LatLon
+		WantScale string
+		Ch        Chapter
+	}{{ // Test 0: The region chapter's own frame and ground.
+		WantFrame: LatLon{39.85, -77.45}, WantScale: "region", Ch: sc.Chapters[0],
+	}, { // Test 1: The field chapter falls back to the scene's.
+		WantFrame: sc.Frame, WantScale: "", Ch: sc.Chapters[1],
+	}}
+	for testNum, test := range tests {
+		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
+			t.Parallel()
+			if diff := cmp.Diff(test.WantFrame, sc.ChapterFrame(test.Ch)); diff != "" {
+				t.Errorf("frame mismatch (-want +got):\n%s", diff)
+			}
+			if diff := cmp.Diff(test.WantScale, sc.ChapterGround(test.Ch).Scale); diff != "" {
+				t.Errorf("scale mismatch (-want +got):\n%s", diff)
+			}
+		})
+	}
+}
+
+// TestShiftRouteAndFar checks that a time shift moves route towns and the far place's window.
+func TestShiftRouteAndFar(t *testing.T) {
+	t.Parallel()
+	in := frameDrill(t)
+	got, err := ShiftScene(in.Scene, Shift{Chapter: "march", Sentence: 2, Ms: 500})
+	if err != nil {
+		t.Fatalf("shift: %v", err)
+	}
+	ch := got.Chapters[0]
+	gotTimes := []int{ch.Routes[0].Towns[0].T, ch.Routes[0].Towns[1].T, ch.Routes[0].Towns[2].T, ch.Far.From, ch.Far.Until}
+	if diff := cmp.Diff([]int{3000, 12000, 21500, 26500, 34500}, gotTimes); diff != "" {
+		t.Errorf("times mismatch (-want +got):\n%s", diff)
+	}
+}

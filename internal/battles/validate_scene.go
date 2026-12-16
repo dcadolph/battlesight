@@ -15,7 +15,6 @@ import (
 
 // Scene check bounds.
 const (
-	sceneBoxKm        = 15.0
 	sceneCatalogDeg   = 6.0
 	sceneMaxSpeedMps  = 300.0
 	sceneOverlapShare = 0.2
@@ -39,6 +38,27 @@ const (
 	marchStartShare   = 0.4
 	stopSpringMs      = 520
 )
+
+// sceneScaleKm maps each ground scale to how far from its frame a place may lie, in km. The
+// field box is Gettysburg's. A county reaches about from Chambersburg to York, and a region about
+// from Fredericksburg to Harrisburg. A ground with no scale is a field.
+var sceneScaleKm = map[string]float64{"": 15, "field": 15, "county": 60, "region": 300}
+
+// sceneScales lists the ground scales an author writes.
+var sceneScales = []string{"field", "county", "region"}
+
+// routeTownReachM is how far a route town's point may lie from the point its row gives, in
+// meters. At region scale a pixel is about 500 m, so a dot within 1 km sits on its row's town.
+const routeTownReachM = 1000.0
+
+// scaleBoxKm returns the box a ground's scale allows around its frame, in km. A scale outside the
+// vocabulary takes the field's box, and S12 reports it.
+func scaleBoxKm(scale string) float64 {
+	if km, ok := sceneScaleKm[scale]; ok {
+		return km
+	}
+	return sceneScaleKm[""]
+}
 
 // Scene vocabularies. A value outside them is a typo, not a new kind.
 var (
@@ -120,7 +140,9 @@ func TextHash(text string) string {
 	return hex.EncodeToString(sum[:])
 }
 
-// ValidateScene checks a scene against rules S1 to S15 and returns every problem found.
+// ValidateScene checks a scene against rules S1 to S17 and returns every problem found. A chapter
+// with its own frame or ground is checked against them, and the box and the speed limit grow with
+// the ground's scale.
 func ValidateScene(in SceneCheck) []SceneProblem {
 	var out []SceneProblem
 	add := func(rule, where, format string, args ...any) {
@@ -133,11 +155,12 @@ func ValidateScene(in SceneCheck) []SceneProblem {
 			add("S11", ch.ID, "two chapters share the id")
 		}
 		chapterIDs[ch.ID] = true
+		frame, boxKm := sc.ChapterFrame(ch), scaleBoxKm(sc.ChapterGround(ch).Scale)
 		checkTimes(ch, add)
-		checkPlaces(sc.Frame, in.Catalog, ch, add)
+		checkPlaces(frame, boxKm, ch.Frame != nil, in.Catalog, ch, add)
 		checkRows(in.Rows, ch, add)
-		checkSpeed(ch, add)
-		checkOverlap(sc.Frame, ch, add)
+		checkSpeed(ch, boxKm, add)
+		checkOverlap(frame, ch, add)
 		if in.Audio != nil {
 			checkClips(in.Audio, ch, add)
 		}
@@ -149,9 +172,15 @@ func ValidateScene(in SceneCheck) []SceneProblem {
 		checkShape(ch, add)
 		checkWorkLines(sc, ch, add)
 		checkEffects(sc, ch, add)
-		checkLanes(sc.Frame, ch, add)
+		checkLanes(frame, ch, add)
 		checkAim(ch, add)
+		if ch.Ground != nil {
+			checkGround(ch.ID+"/ground", *ch.Ground, true, add)
+		}
+		checkRoutes(in.Rows, sc, ch, add)
+		checkFar(frame, boxKm, ch, add)
 	}
+	checkGround("scene ground", sc.Ground, false, add)
 	checkSides(sc, add)
 	checkActs(in.Rows, sc, add)
 	if sc.Decisive != "" && !chapterIDs[sc.Decisive] {
@@ -241,17 +270,33 @@ func checkTimes(ch Chapter, add adder) {
 	for _, h := range ch.Holds {
 		in("hold", h.T)
 	}
+	for _, r := range ch.Routes {
+		for _, tw := range r.Towns {
+			in("route "+r.ID+" "+tw.Name, tw.T)
+		}
+	}
+	if ch.Far != nil {
+		in("far place", ch.Far.From)
+		in("far place", ch.Far.Until)
+	}
 	for _, d := range ch.Camera.Drift {
 		in("drift", d.From)
 		in("drift", d.To)
 	}
 }
 
-// checkPlaces applies S2: every point lies inside the scene's box and near the catalog point.
-func checkPlaces(frame LatLon, catalog *LatLon, ch Chapter, add adder) {
+// checkPlaces applies S2: every point lies inside the box the ground's scale sets around the
+// chapter's frame, its own or the scene's, and near the catalog point. A far place is not on the
+// map and is not checked here.
+func checkPlaces(frame LatLon, boxKm float64, own bool, catalog *LatLon, ch Chapter, add adder) {
+	whose := "scene's"
+	if own {
+		whose = "chapter's"
+	}
 	at := func(where string, p LatLon) {
-		if km := distanceM(frame, p) / 1000; km > sceneBoxKm {
-			add("S2", ch.ID+"/"+where, "%.5f, %.5f is %.1f km from the scene's frame", p[0], p[1], km)
+		if km := distanceM(frame, p) / 1000; km > boxKm {
+			add("S2", ch.ID+"/"+where, "%.5f, %.5f is %.1f km from the %s frame, over %.0f km", p[0], p[1], km,
+				whose, boxKm)
 		}
 		if catalog != nil && math.Hypot(p[0]-catalog[0], p[1]-catalog[1]) > sceneCatalogDeg {
 			add("S2", ch.ID+"/"+where, "%.5f, %.5f is over %.0f degrees from the catalog point",
@@ -295,6 +340,11 @@ func checkPlaces(frame LatLon, catalog *LatLon, ch Chapter, add adder) {
 	}
 	for _, p := range ch.Places {
 		at(p.Text, p.At)
+	}
+	for _, r := range ch.Routes {
+		for _, tw := range r.Towns {
+			at("route "+r.ID+" "+tw.Name, tw.At)
+		}
 	}
 	for _, e := range ch.Effects {
 		if e.At != nil {
@@ -365,6 +415,9 @@ func checkRows(rows map[string]SourceRow, ch Chapter, add adder) {
 	for _, it := range ch.Intents {
 		cite("intent "+it.Piece, it.Row, it.Ruling)
 	}
+	if ch.Far != nil {
+		cite("far place", ch.Far.Row, ch.Far.Ruling)
+	}
 	for i, e := range ch.Effects {
 		if e.Kind == "naval" || e.Kind == "sortie" || e.Kind == "smoke" || e.Kind == "fire" || e.Kind == "surf" {
 			cite(fmt.Sprintf("effect %d %s", i, e.Kind), e.Row, e.Ruling)
@@ -372,8 +425,11 @@ func checkRows(rows map[string]SourceRow, ch Chapter, add adder) {
 	}
 }
 
-// checkSpeed applies S4: no piece covers more than the speed limit between two keys.
-func checkSpeed(ch Chapter, add adder) {
+// checkSpeed applies S4: no piece covers more than the speed limit between two keys. The limit
+// grows with the ground's box, so a region chapter's pieces may move twenty times as fast as a
+// field's. A march route is not a piece: S16 bounds each of its legs by its towns' rows instead.
+func checkSpeed(ch Chapter, boxKm float64, add adder) {
+	limit := sceneMaxSpeedMps * boxKm / sceneScaleKm[""]
 	for _, p := range ch.Pieces {
 		for i := 1; i < len(p.Keys); i++ {
 			a, b := p.Keys[i-1], p.Keys[i]
@@ -382,7 +438,7 @@ func checkSpeed(ch Chapter, add adder) {
 				continue
 			}
 			d := distanceM(LatLon{a.Lat, a.Lon}, LatLon{b.Lat, b.Lon})
-			if d/dt > sceneMaxSpeedMps {
+			if d/dt > limit {
 				add("S4", ch.ID+"/"+p.ID, "moves %.0f m in %.1f s between keys %d and %d", d, dt, i-1, i)
 			}
 		}
@@ -524,6 +580,14 @@ func checkDeadSentences(ch Chapter, add adder) {
 	for _, it := range ch.Intents {
 		starts = append(starts, it.From)
 	}
+	for _, r := range ch.Routes {
+		for _, tw := range r.Towns {
+			starts = append(starts, tw.T)
+		}
+	}
+	if ch.Far != nil {
+		starts = append(starts, ch.Far.From)
+	}
 	for _, b := range ch.Camera.Beats {
 		if b.T == nil {
 			starts = append(starts, b.From)
@@ -567,6 +631,12 @@ func checkNamedPlaces(ch Chapter, add adder) {
 	}
 	for _, m := range ch.Marks {
 		keep(m.Label)
+	}
+	for _, r := range ch.Routes {
+		keep(r.Name)
+		for _, tw := range r.Towns {
+			keep(tw.Name)
+		}
 	}
 	drawn := func(name string) bool {
 		words := strings.Fields(strings.ToLower(norm(name)))

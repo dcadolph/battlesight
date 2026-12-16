@@ -220,9 +220,92 @@ A kicker writes the month before the day: `Gettysburg · July 1, 1863 · Morning
 
 A shift moves a chapter's clock labels with its other times.
 
+### Chapters on their own ground
+
+A battle's prologue and its retreat happen far from the field. A chapter there takes its own
+`frame` and `ground`, and every chapter without them uses the scene's.
+
+| Field&nbsp;&nbsp;&nbsp;&nbsp; | Meaning                                                                                                                                                                                                    |
+|-------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Chapter `frame`               | The origin of the chapter's meter frame, `[lat, lon]`. Put it at the middle of what the chapter shows. The overlay projects the chapter about it, so a flat frame's drift stays small at a region's edges. |
+| Chapter `ground`              | The ground the chapter is drawn on, every field of the scene's `ground`. It carries its own `credit`, which the stage shows while the chapter plays.                                                       |
+| Ground `scale`                | `field`, `county`, or `region`. A ground with none is a field. The scale sets the checker's box around the frame and its speed limit, below.                                                               |
+| Ground `low`, `high`          | The tint's height ramp. Set it for the chapter's own ground: a region with mountains needs a ramp that reaches them, or every ridge is the top color.                                                      |
+| Ground `rivers`               | A GeoJSON file of river lines in the battle's public folder. The stage draws them over the hillshade with no names.                                                                                        |
+
+| Scale    | Box around the frame | Speed limit for a piece | Sized for                                   |
+|----------|----------------------|-------------------------|---------------------------------------------|
+| `field`  | 15 km                | 300 m a scene second    | The battlefield itself                      |
+| `county` | 60 km                | 1,200 m a scene second  | Chambersburg to York, Carlisle to Taneytown |
+| `region` | 300 km               | 6,000 m a scene second  | Fredericksburg to Harrisburg                |
+
+When the next chapter's ground differs from the one on screen, the stage changes the map's
+style behind the title card. A veil covers the map, scene time and the narration hold until the
+new ground's tiles are in, and the veil lifts over 400 ms. There is no animated zoom from one
+ground to the other. Two chapters whose grounds differ only in their credit share the map.
+
+A region ground is modern physical data, credited as such: relief from the terrain tiles and
+rivers from Natural Earth, which is public domain and has no roads or modern towns in its
+physical theme. Towns of the day go on it as names only, in the chapter's `places`. It has no
+roads until a sourced period map of them exists. Name the rivers the story needs in `names`
+with `"kind": "river"`, laid along the river, so the narration may name them.
+
+Cut a region's rivers from the two Natural Earth files `ne_10m_rivers_lake_centerlines.geojson`
+and `ne_10m_rivers_north_america.geojson`, from the geojson folder of the Natural Earth vector
+repository, to a box as west, south, east, and north:
+
+```bash
+python3 scripts/cut_rivers.py -79.6 38.6 -75.6 41.0 web/public/scenes/<battle id>/rivers.geojson \
+  ne_10m_rivers_lake_centerlines.geojson ne_10m_rivers_north_america.geojson
+```
+
+#### March routes
+
+A column's march at county or region scale is a route in the chapter's `routes`: a headed
+ribbon along the towns it reached. Each town is a solid dot from the moment the head reaches
+it, placed and dated by its row. The path between two towns is ours, so it is drawn dashed and
+lighter, and the stage says "Route between towns drawn by us." while the chapter plays. The
+head moves evenly in scene time along a straight leg from one town to the next, and every
+town's name lies on the ground from the start, beside its dot on the side away from its legs.
+
+```json
+"routes": [{
+  "id": "ewell", "name": "Ewell's corps", "side": "c",
+  "towns": [
+    { "name": "Williamsport", "at": [39.6007, -77.8211], "t": 3000, "row": "p-crossings-rodes" },
+    { "name": "Chambersburg", "at": [39.9376, -77.6611], "t": 12000, "row": "p-ewell-chambersburg" }
+  ]
+}]
+```
+
+A town's `row` places the column at the town on a day: it carries the town's point, a `when`
+with a `day`, and the route's `side`. A row read from a report usually takes its point from the
+town's OpenStreetMap row, as `named-ground`. A town has no `ruling`. A route is not held to a
+piece's speed limit. Each leg is instead bounded by its two towns' rows: the later town's day
+never comes before the earlier's, and the chip's date at the moment the head reaches a town is
+that town's day. The chip's labels for a march are best the towns' own rows.
+
+#### The far place
+
+A place too far for the map, such as Vicksburg on July 4, is a corner card: its date, what
+happened there, and a small locator of the land between the map and the place, with a ring
+where the map is and a lit dot at the place. The chapter's `far` shows it from `from` until
+`until`. It cites a `row` or a `ruling` as any placement does. The card lies outside the
+chapter's box, since a place inside it belongs on the map. The end card's one far place uses
+the same card.
+
+```json
+"far": { "text": "Vicksburg surrenders to Grant.", "date": "July 4, 1863", "at": [32.3526, -90.8779],
+         "from": 26000, "until": 34000, "row": "f-vicksburg-surrender" }
+```
+
+`internal/battles/testdata/chapters/frame-drill` is a drill of all of this that never ships: a
+region chapter with a march of three dated towns and a far place, then a field chapter at
+Gettysburg.
+
 ### Every placement cites a source
 
-A key, fixture, gun, mark, or intent carries a `row` (a row id from `rows.json`) or a
+A key, fixture, gun, mark, intent, or far place carries a `row` (a row id from `rows.json`) or a
 `ruling` (the owner ruling that set it, e.g. "reading 2, 12-02 23:43"). A grade 3 row is a
 gap, and nothing may be drawn from it.
 
@@ -262,31 +345,33 @@ line per problem. A draft with an unknown field or two rows with one id is refus
 problem. `go test ./...` runs the same checks over every scene folder, so a bad scene fails
 the build.
 
-| Rule | It fails when                                                                                                                                                                                                                                                                                                                                                                                 |
-|------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| S1   | A piece's keys do not rise in time, a time is outside 0 to `endMs`, or a window runs backward                                                                                                                                                                                                                                                                                                 |
-| S2   | A place is over 15 km from the scene's frame, or over 6 degrees from the catalog point                                                                                                                                                                                                                                                                                                        |
-| S3   | A placement has no `row` and no `ruling`, its row does not resolve, or its row is grade 3                                                                                                                                                                                                                                                                                                     |
-| S4   | A piece covers over 300 m in one scene second                                                                                                                                                                                                                                                                                                                                                 |
-| S5   | Two enemy pieces overlap by over a fifth of the smaller one for over a second outside a fight, or a fight has no enemy within 1,000 m at any moment                                                                                                                                                                                                                                           |
-| S6   | A clip ends later than 400 ms before the next sentence, or its text hash does not match                                                                                                                                                                                                                                                                                                       |
-| S7   | Nothing starts in a sentence's window                                                                                                                                                                                                                                                                                                                                                         |
-| S8   | The narration names a feature that is not drawn in the chapter                                                                                                                                                                                                                                                                                                                                |
-| S9   | A beat names a missing view, beats overlap, pitch passes 60, or a tilt window leaves the chapter                                                                                                                                                                                                                                                                                              |
-| S10  | A person mark has no clean https link or no row, a ref is not found once in its sentence or names no person mark, a sentence names a person in their mark's window without a ref, or one name carries two links. A clean link has every space, parenthesis, quote, and bracket percent-encoded                                                                                                |
-| S11  | A label is over four words, or two pieces or chapters share an id                                                                                                                                                                                                                                                                                                                             |
-| S12  | An ease, state, piece kind, or sizing is not in the vocabulary, a key has a via and a pivot, a pivot key misses its turn by over 1 m, a march leg is under 800 ms, a stop leg under 520 ms, a non-waver has ramp, sway, or stragglers, or a non-broken state has shards, or a fire trench, antitank wall, or wire is not a line or names no side of the scene                                 |
-| S14  | Two landing craft come within 20 m of each other or their tracks cross while both show, or a tank that fires faces over 20 degrees off its target                                                                                                                                                                                                                                             |
-| S15  | A clock label has no words, no row, a row that does not resolve, or a grade 3 row, or its time does not follow the label before it or is outside 0 to `endMs`; a scene that names acts leaves a chapter without one, or an act's chapters do not sit together; a scene of more than one act has no `span`; or a day card has no words or names an act the chapters do not reach in that order |
-| R1   | A row has no source title, no place in the source, or (unless grade 3) no address                                                                                                                                                                                                                                                                                                             |
-| R2   | A row quotes nothing, or says it was placed from memory                                                                                                                                                                                                                                                                                                                                       |
-| R3   | A row's grade is not 1, 2, R, C, T, or 3                                                                                                                                                                                                                                                                                                                                                      |
-| R4   | A grade 3 row has no note saying why                                                                                                                                                                                                                                                                                                                                                          |
-| R5   | A role, echelon, or precision is outside the vocabulary, or a position row has no `pieceId`, `side`, or `when`                                                                                                                                                                                                                                                                                |
-| R6   | A row has a coordinate with no `derive`, a `derive` outside the vocabulary, or a latitude without a longitude                                                                                                                                                                                                                                                                                 |
-| R7   | A `named-ground` coordinate names no ground row with a coordinate, or lies over 800 m from it                                                                                                                                                                                                                                                                                                 |
-| R8   | A grade R row has no scholar or work, or a grade C row has no claimant or no claim date (`undated` counts as one)                                                                                                                                                                                                                                                                             |
-| R9   | A grade T row quotes nothing, its address is not an https en.wikipedia.org article with `oldid=`, its `claimed` is not a `YYYY-MM-DD` date, or it has a coordinate, points, or a `position`, `path`, `gun`, or `site` role                                                                                                                                                                    |
+| Rule | It fails when                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+|------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| S1   | A piece's keys do not rise in time, a time is outside 0 to `endMs`, or a window runs backward                                                                                                                                                                                                                                                                                                                                                                  |
+| S2   | A place is farther from the chapter's frame, its own or the scene's, than its ground's scale allows (field 15 km, county 60 km, region 300 km), or over 6 degrees from the catalog point. A far place is not checked here                                                                                                                                                                                                                                      |
+| S3   | A placement has no `row` and no `ruling`, its row does not resolve, or its row is grade 3                                                                                                                                                                                                                                                                                                                                                                      |
+| S4   | A piece covers over 300 m in one scene second on a field, 1,200 m on a county, or 6,000 m on a region. A march route is not a piece and is bounded by S16 instead                                                                                                                                                                                                                                                                                              |
+| S5   | Two enemy pieces overlap by over a fifth of the smaller one for over a second outside a fight, or a fight has no enemy within 1,000 m at any moment                                                                                                                                                                                                                                                                                                            |
+| S6   | A clip ends later than 400 ms before the next sentence, or its text hash does not match                                                                                                                                                                                                                                                                                                                                                                        |
+| S7   | Nothing starts in a sentence's window                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| S8   | The narration names a feature that is not drawn in the chapter                                                                                                                                                                                                                                                                                                                                                                                                 |
+| S9   | A beat names a missing view, beats overlap, pitch passes 60, or a tilt window leaves the chapter                                                                                                                                                                                                                                                                                                                                                               |
+| S10  | A person mark has no clean https link or no row, a ref is not found once in its sentence or names no person mark, a sentence names a person in their mark's window without a ref, or one name carries two links. A clean link has every space, parenthesis, quote, and bracket percent-encoded                                                                                                                                                                 |
+| S11  | A label is over four words, or two pieces or chapters share an id                                                                                                                                                                                                                                                                                                                                                                                              |
+| S12  | An ease, state, piece kind, or sizing is not in the vocabulary, a key has a via and a pivot, a pivot key misses its turn by over 1 m, a march leg is under 800 ms, a stop leg under 520 ms, a non-waver has ramp, sway, or stragglers, or a non-broken state has shards, or a fire trench, antitank wall, or wire is not a line or names no side of the scene; a ground's scale is not `field`, `county`, or `region`, or a chapter's own ground has no credit |
+| S14  | Two landing craft come within 20 m of each other or their tracks cross while both show, or a tank that fires faces over 20 degrees off its target                                                                                                                                                                                                                                                                                                              |
+| S15  | A clock label has no words, no row, a row that does not resolve, or a grade 3 row, or its time does not follow the label before it or is outside 0 to `endMs`; a scene that names acts leaves a chapter without one, or an act's chapters do not sit together; a scene of more than one act has no `span`; or a day card has no words or names an act the chapters do not reach in that order                                                                  |
+| S16  | A march route has no id of its own, no name, a side the scene lacks, or under two towns; its towns are unnamed or not in rising time; a town has no row, or its row does not resolve, is grade 3, gives no day as `YYYY-MM-DD`, gives no point or one over 1 km from the town's, or is about the other side; a later town's day comes before an earlier's; or the chip reads another day at a town's time                                                      |
+| S17  | A far place has no text or no date, its window does not run forward, its point is not on the globe, or it lies inside the chapter's box                                                                                                                                                                                                                                                                                                                        |
+| R1   | A row has no source title, no place in the source, or (unless grade 3) no address                                                                                                                                                                                                                                                                                                                                                                              |
+| R2   | A row quotes nothing, or says it was placed from memory                                                                                                                                                                                                                                                                                                                                                                                                        |
+| R3   | A row's grade is not 1, 2, R, C, T, or 3                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| R4   | A grade 3 row has no note saying why                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| R5   | A role, echelon, or precision is outside the vocabulary, or a position row has no `pieceId`, `side`, or `when`                                                                                                                                                                                                                                                                                                                                                 |
+| R6   | A row has a coordinate with no `derive`, a `derive` outside the vocabulary, or a latitude without a longitude                                                                                                                                                                                                                                                                                                                                                  |
+| R7   | A `named-ground` coordinate names no ground row with a coordinate, or lies over 800 m from it                                                                                                                                                                                                                                                                                                                                                                  |
+| R8   | A grade R row has no scholar or work, or a grade C row has no claimant or no claim date (`undated` counts as one)                                                                                                                                                                                                                                                                                                                                              |
+| R9   | A grade T row quotes nothing, its address is not an https en.wikipedia.org article with `oldid=`, its `claimed` is not a `YYYY-MM-DD` date, or it has a coordinate, points, or a `position`, `path`, `gun`, or `site` role                                                                                                                                                                                                                                     |
 
 A chapter may have no pieces, as Gettysburg's The Cemetery does. S7 then counts its marks,
 effects, and the camera beats that ease, so the camera moves under each sentence.
@@ -306,8 +391,8 @@ chapter at once rather than retyping them:
 go run ./cmd/quality -scenes -shift picketts-charge:3=+600
 ```
 
-This moves every time at or after sentence 3's start by 600 ms, and the chapter's end with
-them, then checks the scene again. A negative amount moves them earlier. Look at the chapter
+This moves every time at or after sentence 3's start by 600 ms, route towns and the far place's
+window among them, and the chapter's end with them, then checks the scene again. A negative amount moves them earlier. Look at the chapter
 again afterward.
 
 ## War narratives

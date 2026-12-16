@@ -1,0 +1,89 @@
+[
+  {
+    "id": "d-williamsport",
+    "battle": "frame-drill",
+    "chapter": 1,
+    "piece": "Drill column at Williamsport",
+    "kind": "Drill fixture",
+    "lat": 39.6007,
+    "lon": -77.8211,
+    "latlon_derivation": "Town center, written for the drill.",
+    "time": "1863-06-15",
+    "source": {
+      "title": "Frame drill fixture",
+      "part": "drill",
+      "page": "none",
+      "url": "https://example.org/frame-drill"
+    },
+    "read": "Drill row for Williamsport. Not a reading of any source.",
+    "grade": 2,
+    "note": "Never ships.",
+    "role": "position",
+    "pieceId": "drill-column",
+    "side": "c",
+    "echelon": "corps",
+    "when": {
+      "day": "1863-06-15",
+      "precision": "day"
+    },
+    "derive": "map-element"
+  },
+  {
+    "id": "d-chambersburg",
+    "battle": "frame-drill",
+    "chapter": 1,
+    "piece": "Drill column at Chambersburg",
+    "kind": "Drill fixture",
+    "lat": 39.9376,
+    "lon": -77.6611,
+    "latlon_derivation": "Town center, written for the drill.",
+    "time": "1863-06-22",
+    "source": {
+      "title": "Frame drill fixture",
+      "part": "drill",
+      "page": "none",
+      "url": "https://example.org/frame-drill"
+    },
+    "read": "Drill row for Chambersburg. Not a reading of any source.",
+    "grade": 2,
+    "note": "Never ships.",
+    "role": "position",
+    "pieceId": "drill-column",
+    "side": "c",
+    "echelon": "corps",
+    "when": {
+      "day": "1863-06-22",
+      "precision": "day"
+    },
+    "derive": "map-element"
+  },
+  {
+    "id": "d-carlisle",
+    "battle": "frame-drill",
+    "chapter": 1,
+    "piece": "Drill column at Carlisle",
+    "kind": "Drill fixture",
+    "lat": 40.2015,
+    "lon": -77.1889,
+    "latlon_derivation": "Town center, written for the drill.",
+    "time": "1863-06-27",
+    "source": {
+      "title": "Frame drill fixture",
+      "part": "drill",
+      "page": "none",
+      "url": "https://example.org/frame-drill"
+    },
+    "read": "Drill row for Carlisle. Not a reading of any source.",
+    "grade": 2,
+    "note": "Never ships.",
+    "role": "position",
+    "pieceId": "drill-column",
+    "side": "c",
+    "echelon": "corps",
+    "when": {
+      "day": "1863-06-27",
+      "precision": "day"
+    },
+    "derive": "map-element"
+  }
+]

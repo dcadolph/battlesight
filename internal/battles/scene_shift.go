@@ -132,6 +132,15 @@ func ShiftScene(sc Scene, sh Shift) (Scene, error) {
 	for i := range ch.Clock {
 		mv(&ch.Clock[i].At)
 	}
+	for i := range ch.Routes {
+		for k := range ch.Routes[i].Towns {
+			mv(&ch.Routes[i].Towns[k].T)
+		}
+	}
+	if ch.Far != nil {
+		mv(&ch.Far.From)
+		mv(&ch.Far.Until)
+	}
 	cam := &ch.Camera
 	for i := range cam.Beats {
 		if cam.Beats[i].T != nil {

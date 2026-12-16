@@ -1,0 +1,412 @@
+{
+  "battleId": "frame-drill",
+  "version": 1,
+  "frame": [
+    39.83,
+    -77.24
+  ],
+  "ground": {
+    "low": 140,
+    "high": 185,
+    "exaggeration": 1.8,
+    "modern": true,
+    "credit": "Frame drill on modern ground at Gettysburg, never ships. Ground: Mapzen terrain tiles (USGS, NASA SRTM)."
+  },
+  "sides": {
+    "u": {
+      "name": "Union"
+    },
+    "c": {
+      "name": "Confederate"
+    }
+  },
+  "chapters": [
+    {
+      "id": "march",
+      "day": "June 15 to 27",
+      "title": "The March",
+      "kicker": "Frame drill, region scale",
+      "frame": [
+        39.85,
+        -77.45
+      ],
+      "ground": {
+        "low": 90,
+        "high": 650,
+        "exaggeration": 1.8,
+        "scale": "region",
+        "rivers": "rivers.geojson",
+        "credit": "Frame drill, never ships. Modern physical ground: relief from Mapzen terrain tiles (USGS, NASA SRTM), rivers from Natural Earth (public domain). Towns are 1863 names only."
+      },
+      "clock": [
+        {
+          "at": 0,
+          "text": "June 15",
+          "row": "d-williamsport"
+        },
+        {
+          "at": 12000,
+          "text": "June 22",
+          "row": "d-chambersburg"
+        },
+        {
+          "at": 21000,
+          "text": "June 27",
+          "row": "d-carlisle"
+        }
+      ],
+      "endMs": 34000,
+      "sentences": [
+        {
+          "at": 0,
+          "text": "A drill column crosses the Potomac at Williamsport."
+        },
+        {
+          "at": 9000,
+          "text": "It marches north up the valley to Chambersburg."
+        },
+        {
+          "at": 18000,
+          "text": "By the last dated town it has reached Carlisle."
+        },
+        {
+          "at": 26000,
+          "text": "Far to the southwest, a card marks Vicksburg."
+        }
+      ],
+      "pieces": [],
+      "names": [
+        {
+          "kind": "river",
+          "a": [
+            39.62,
+            -77.95
+          ],
+          "b": [
+            39.5,
+            -77.6
+          ],
+          "at": [
+            39.535,
+            -77.62
+          ],
+          "text": "Potomac River"
+        },
+        {
+          "kind": "river",
+          "a": [
+            40.45,
+            -76.95
+          ],
+          "b": [
+            40.05,
+            -76.7
+          ],
+          "at": [
+            40.33,
+            -76.93
+          ],
+          "text": "Susquehanna River"
+        },
+        {
+          "kind": "ridge",
+          "a": [
+            39.55,
+            -77.62
+          ],
+          "b": [
+            40.05,
+            -77.38
+          ],
+          "text": "South Mountain"
+        }
+      ],
+      "places": [
+        {
+          "at": [
+            39.8309,
+            -77.2311
+          ],
+          "text": "Gettysburg"
+        },
+        {
+          "at": [
+            39.6418,
+            -77.72
+          ],
+          "text": "Hagerstown"
+        },
+        {
+          "at": [
+            39.4143,
+            -77.4105
+          ],
+          "text": "Frederick"
+        },
+        {
+          "at": [
+            39.9626,
+            -76.7277
+          ],
+          "text": "York"
+        },
+        {
+          "at": [
+            40.2732,
+            -76.8867
+          ],
+          "text": "Harrisburg"
+        }
+      ],
+      "routes": [
+        {
+          "id": "drill",
+          "name": "Drill column",
+          "side": "c",
+          "towns": [
+            {
+              "name": "Williamsport",
+              "at": [
+                39.6007,
+                -77.8211
+              ],
+              "t": 3000,
+              "row": "d-williamsport"
+            },
+            {
+              "name": "Chambersburg",
+              "at": [
+                39.9376,
+                -77.6611
+              ],
+              "t": 12000,
+              "row": "d-chambersburg"
+            },
+            {
+              "name": "Carlisle",
+              "at": [
+                40.2015,
+                -77.1889
+              ],
+              "t": 21000,
+              "row": "d-carlisle"
+            }
+          ]
+        }
+      ],
+      "far": {
+        "text": "Vicksburg surrenders, far to the southwest.",
+        "date": "July 4, 1863",
+        "at": [
+          32.3526,
+          -90.8779
+        ],
+        "from": 26000,
+        "until": 34000,
+        "ruling": "Frame drill, never ships."
+      },
+      "camera": {
+        "views": {
+          "region": {
+            "top": {
+              "c": [
+                -77.4,
+                39.86
+              ],
+              "z": 8.25,
+              "p": 0,
+              "b": 0,
+              "n": 1.0
+            },
+            "tilt": {
+              "c": [
+                -77.4,
+                39.86
+              ],
+              "z": 8.25,
+              "p": 0,
+              "b": 0,
+              "n": 1.0
+            }
+          },
+          "valley": {
+            "top": {
+              "c": [
+                -77.45,
+                39.9
+              ],
+              "z": 8.4,
+              "p": 0,
+              "b": 0,
+              "n": 1.0
+            },
+            "tilt": {
+              "c": [
+                -77.45,
+                39.9
+              ],
+              "z": 8.4,
+              "p": 0,
+              "b": 0,
+              "n": 1.0
+            }
+          }
+        },
+        "beats": [
+          {
+            "view": "region",
+            "t": 0
+          },
+          {
+            "view": "valley",
+            "from": 2000,
+            "to": 24000
+          }
+        ]
+      }
+    },
+    {
+      "id": "field",
+      "day": "July 1",
+      "title": "The Field",
+      "kicker": "Frame drill, field scale",
+      "endMs": 20000,
+      "sentences": [
+        {
+          "at": 0,
+          "text": "Back on the field, two drill lines face each other."
+        },
+        {
+          "at": 10000,
+          "text": "The gray line steps forward."
+        }
+      ],
+      "pieces": [
+        {
+          "id": "blue",
+          "name": "Blue line",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.8345,
+              "lon": -77.244,
+              "face": 270,
+              "len": 300,
+              "depth": 40,
+              "ruling": "Frame drill, never ships."
+            }
+          ],
+          "named": [
+            [
+              0,
+              20000
+            ]
+          ]
+        },
+        {
+          "id": "gray",
+          "name": "Gray line",
+          "side": "c",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.8345,
+              "lon": -77.26,
+              "face": 90,
+              "len": 300,
+              "depth": 40,
+              "ruling": "Frame drill, never ships."
+            },
+            {
+              "t": 16000,
+              "lat": 39.8345,
+              "lon": -77.253,
+              "face": 90,
+              "len": 300,
+              "depth": 40,
+              "ease": "inout",
+              "ruling": "Frame drill, never ships."
+            }
+          ],
+          "named": [
+            [
+              0,
+              20000
+            ]
+          ],
+          "wake": true
+        }
+      ],
+      "places": [
+        {
+          "at": [
+            39.8309,
+            -77.2311
+          ],
+          "text": "Gettysburg"
+        }
+      ],
+      "camera": {
+        "views": {
+          "wide": {
+            "top": {
+              "c": [
+                -77.248,
+                39.834
+              ],
+              "z": 13.6,
+              "p": 0,
+              "b": 0
+            },
+            "tilt": {
+              "c": [
+                -77.248,
+                39.834
+              ],
+              "z": 13.8,
+              "p": 45,
+              "b": 0
+            }
+          },
+          "close": {
+            "top": {
+              "c": [
+                -77.25,
+                39.834
+              ],
+              "z": 13.9,
+              "p": 0,
+              "b": 0
+            },
+            "tilt": {
+              "c": [
+                -77.25,
+                39.834
+              ],
+              "z": 14.1,
+              "p": 45,
+              "b": 0
+            }
+          }
+        },
+        "beats": [
+          {
+            "view": "wide",
+            "t": 0
+          },
+          {
+            "view": "close",
+            "from": 2000,
+            "to": 9000
+          }
+        ],
+        "narrow": 0.8
+      }
+    }
+  ]
+}

@@ -79,6 +79,12 @@ type SceneGround struct {
 	Heights string `json:"heights,omitempty"`
 	// Credit is the ground and placement credit line shown on the stage.
 	Credit string `json:"credit"`
+	// Scale is field, county, or region: how wide the ground is, which sets how far from the
+	// frame a place may lie and how fast a piece may move. Absent, it is field.
+	Scale string `json:"scale,omitempty"`
+	// Rivers names a GeoJSON file of river lines in the battle's public folder, cut from a modern
+	// physical dataset that the credit names.
+	Rivers string `json:"rivers,omitempty"`
 }
 
 // SceneSide is one side's display data.
@@ -105,6 +111,10 @@ type Chapter struct {
 	Title string `json:"title"`
 	// Kicker is the line under the title on the opening card.
 	Kicker string `json:"kicker"`
+	// Frame is the origin of the chapter's own meter frame. Absent, the chapter uses the scene's.
+	Frame *LatLon `json:"frame,omitempty"`
+	// Ground is the ground the chapter is drawn on. Absent, the chapter uses the scene's.
+	Ground *SceneGround `json:"ground,omitempty"`
 	// EndMs is the chapter length in milliseconds.
 	EndMs int `json:"endMs"`
 	// Sentences holds the narration in order.
@@ -127,6 +137,10 @@ type Chapter struct {
 	Holds []Hold `json:"holds,omitempty"`
 	// Places holds the wider field's place names.
 	Places []Place `json:"places,omitempty"`
+	// Routes holds the columns that march along dated towns.
+	Routes []MarchRoute `json:"routes,omitempty"`
+	// Far is the far place a corner card shows while the chapter plays.
+	Far *FarPlace `json:"far,omitempty"`
 	// Camera holds the chapter's camera views, beats, and tilt windows.
 	Camera Camera `json:"camera"`
 }
@@ -430,6 +444,66 @@ type Place struct {
 	Text string `json:"text"`
 	// Size is the label's font size, when it is not the default.
 	Size float64 `json:"size,omitempty"`
+}
+
+// MarchRoute is a column's march, drawn as a headed ribbon along the towns it reached. Each town is
+// placed and dated by a source row. The path between two towns is drawn by us.
+type MarchRoute struct {
+	// ID is the route id, unique within the chapter.
+	ID string `json:"id"`
+	// Name is the label at the ribbon's head, such as the corps that marches.
+	Name string `json:"name"`
+	// Side is the side key.
+	Side string `json:"side"`
+	// Towns holds the towns the column reached, in rising time.
+	Towns []RouteTown `json:"towns"`
+}
+
+// RouteTown is a town a march route reaches at a moment of scene time.
+type RouteTown struct {
+	// Name is the town's name as it was in its day.
+	Name string `json:"name"`
+	// At is the town's point.
+	At LatLon `json:"at"`
+	// T is when the ribbon's head reaches the town.
+	T int `json:"t"`
+	// Row is the source row that places the column at the town on a day.
+	Row string `json:"row"`
+}
+
+// FarPlace is a place too far away for the map, shown on a corner card with its date and a small
+// locator.
+type FarPlace struct {
+	// Text is what happened there.
+	Text string `json:"text"`
+	// Date is the day as the card shows it, such as "July 4, 1863".
+	Date string `json:"date"`
+	// At is the place's point, which the locator marks.
+	At LatLon `json:"at"`
+	// From is when the card shows.
+	From int `json:"from"`
+	// Until is when the card leaves.
+	Until int `json:"until"`
+	// Row is the source row the event and its date are read from.
+	Row string `json:"row,omitempty"`
+	// Ruling is the owner ruling that set the card when no row does.
+	Ruling string `json:"ruling,omitempty"`
+}
+
+// ChapterFrame returns the frame a chapter is drawn in: its own, or the scene's.
+func (sc Scene) ChapterFrame(ch Chapter) LatLon {
+	if ch.Frame != nil {
+		return *ch.Frame
+	}
+	return sc.Frame
+}
+
+// ChapterGround returns the ground a chapter is drawn on: its own, or the scene's.
+func (sc Scene) ChapterGround(ch Chapter) SceneGround {
+	if ch.Ground != nil {
+		return *ch.Ground
+	}
+	return sc.Ground
 }
 
 // Camera holds a chapter's camera views, beats, and tilt windows.

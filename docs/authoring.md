@@ -190,6 +190,56 @@ far from it each shot falls, over 0 and up to 400 m, spread evenly over the disk
 ground is gun or indirect fire, never a machine gun, never names a target too, and its row says
 what ground the source names. It shows shot that misses, such as fire passing over a crest.
 
+### The held line
+
+A held line is the position a side holds: a line in the side's color on a dark casing. It is a
+fixture with the role `held`, sharing the works' geometry, so it is a `line` of two or more
+points, names its `side`, has no `kind`, and cites a `row` or a `ruling` as any fixture does.
+Its `label` is its name on the ground, beside the middle of its longest stretch.
+
+Its `states` are the changes it goes through, in rising time, each from `from` to `to`. What a
+change leaves lasts after its window. Between changes the line holds, so holding is never
+written.
+
+| State     | What the viewer sees                                                                                                                                                                                                                               |
+|-----------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `forming` | The line draws on from its first point to its last, eased across the window, and is not drawn before it. A line with no `forming` is on the ground from the chapter's start.                                                                       |
+| `bent`    | Its points move to the bend's own `line`, point for point, eased across the window, and stay there. The stretch beside every moved point takes the seam on the face the press came from, flickering while it moves and dying out over 1.5 s after. |
+| `broken`  | A gap opens from its middle outward across the window, between the two shares of the line's length from its first point given as `gap`, and stays open. Each end of the gap frays.                                                                 |
+
+```json
+"fixtures": [{
+  "id": "blue-line", "role": "held", "side": "u", "label": "Blue line",
+  "line": [[39.845, -77.234], [39.83, -77.235], [39.815, -77.234]], "row": "h-blue-line",
+  "states": [
+    { "kind": "forming", "from": 2000, "to": 9000, "row": "h-blue-forms" },
+    { "kind": "bent", "from": 14000, "to": 18000,
+      "line": [[39.845, -77.234], [39.83, -77.2322], [39.815, -77.234]], "row": "h-blue-pressed" },
+    { "kind": "broken", "from": 22000, "to": 24000, "gap": [0.45, 0.6], "row": "h-blue-breaks" }
+  ]
+}]
+```
+
+In the field shot the line is 3 px in the side's color on a 6 px casing. In a close shot it
+thins to 1.5 px on a 3 px casing at 40 percent, and the bars carry the frame. The shot is read
+from the stage's pixels per meter: 0.35 or fewer is the field shot, 0.6 or more the close shot,
+eased between. At Gettysburg's latitude that is about map zoom 14.4 and 15.2. A phone pulls a
+view's zoom out by its narrow pull, so a close view meant to stay close on a phone sets a small
+`n` of its own. A line era bar of the line's own side replaces the line over its own length, at
+any shot. S18 holds all of this in the checker.
+
+A line forms once and first. A change starts after the one before it ends. Only a bend gives a
+`line`, with as many points as the held line's own, and it moves at least one of them. Only a
+break gives a `gap`, and two gaps do not overlap. An enemy piece never crosses the drawn line: it
+passes only through a gap that has opened, so an attack that breaks through is written as a break
+whose gap is open before the attacker reaches it. A shift moves a held line's changes with the
+chapter's other times.
+
+`internal/battles/testdata/chapters/held-drill` is a drill of all of this that never ships: a
+blue line that forms, holds, bends, and breaks, a gray line that holds from the start, a gray
+brigade that goes through the gap, and close shots of the gap and of a brigade standing on the
+line.
+
 ### Days, acts, and the clock
 
 A battle of more than one day tells the viewer which day and hour it is in four places, all
@@ -305,9 +355,9 @@ Gettysburg.
 
 ### Every placement cites a source
 
-A key, fixture, gun, mark, intent, or far place carries a `row` (a row id from `rows.json`) or a
-`ruling` (the owner ruling that set it, e.g. "reading 2, 12-02 23:43"). A grade 3 row is a
-gap, and nothing may be drawn from it.
+A key, fixture, held line change, gun, mark, intent, or far place carries a `row` (a row id from
+`rows.json`) or a `ruling` (the owner ruling that set it, e.g. "reading 2, 12-02 23:43"). A
+grade 3 row is a gap, and nothing may be drawn from it.
 
 A row gives the source's title, the part and page it was read from, its address, the words
 read, and a grade: 1, 2, R, C, T, or 3. A grade 3 row records what was searched and why nothing
@@ -363,6 +413,7 @@ the build.
 | S15  | A clock label has no words, no row, a row that does not resolve, or a grade 3 row, or its time does not follow the label before it or is outside 0 to `endMs`; a scene that names acts leaves a chapter without one, or an act's chapters do not sit together; a scene of more than one act has no `span`; or a day card has no words or names an act the chapters do not reach in that order                                                                  |
 | S16  | A march route has no id of its own, no name, a side the scene lacks, or under two towns; its towns are unnamed or not in rising time; a town has no row, or its row does not resolve, is grade 3, gives no day as `YYYY-MM-DD`, gives no point or one over 1 km from the town's, or is about the other side; a later town's day comes before an earlier's; or the chip reads another day at a town's time                                                      |
 | S17  | A far place has no text or no date, its window does not run forward, its point is not on the globe, or it lies inside the chapter's box                                                                                                                                                                                                                                                                                                                        |
+| S18  | Works have states, a role is not `held`, or a held line has a kind, is not a line, or names no side of the scene; a state is not `forming`, `bent`, or `broken`, does not run forward, or starts before the last ends; a line forms after another change; a bend has another count of points or moves none; a gap is missing, not two rising shares from 0 to 1, or over an earlier one; or an enemy piece crosses the drawn line outside an open gap          |
 | R1   | A row has no source title, no place in the source, or (unless grade 3) no address                                                                                                                                                                                                                                                                                                                                                                              |
 | R2   | A row quotes nothing, or says it was placed from memory                                                                                                                                                                                                                                                                                                                                                                                                        |
 | R3   | A row's grade is not 1, 2, R, C, T, or 3                                                                                                                                                                                                                                                                                                                                                                                                                       |

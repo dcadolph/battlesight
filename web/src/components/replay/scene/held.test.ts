@@ -1,0 +1,141 @@
+// Tests for the held line: what is drawn as it forms, holds, bends, and breaks, the pressed
+// stretch that takes the seam, the frayed ends at a gap, how it thins in a close shot, and the
+// drill's gray brigade going through the gap and nowhere else. The straight line cases match the
+// Go checker's TestHeldStretches, so the stage draws what the checker checks.
+// Run with Node's own runner, which strips the types:
+// node --test web/src/components/replay/scene/held.test.ts
+
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+
+import { frameOf, pieceAt } from './engine.ts';
+import { CLOSE_PPM, FIELD_PPM, heldAt, heldInk, isHeld, SEAM_FADE_MS } from './held.ts';
+import type { Fixture, LatLon, Scene } from './types.ts';
+
+type Pt = [number, number];
+
+const f = frameOf({ frame: [40, -77] });
+const east = (m: number): LatLon => [40, -77 + m / f.mlon];
+const north = (p: LatLon, m: number): LatLon => [p[0] + m / f.mlat, p[1]];
+
+/** line is the straight 1,000 m line east from the frame, which forms, bends its middle 100 m
+ * north, and breaks between 40 and 60 percent of its length. */
+const line: Fixture = {
+  id: 'line', kind: '', role: 'held', side: 'u', line: [east(0), east(500), east(1000)], ruling: 'test',
+  states: [
+    { kind: 'forming', from: 1000, to: 3000 },
+    { kind: 'bent', from: 4000, to: 6000, line: [east(0), north(east(500), 100), east(1000)] },
+    { kind: 'broken', from: 7000, to: 9000, gap: [0.4, 0.6] },
+  ],
+};
+
+/** ends returns each stretch's first and last x and its farthest y north, rounded. */
+function ends(t: number, fray = 0): number[][] {
+  return heldAt(f, line, t, fray).stretches.map((s) => [Math.round(s[0][0]), Math.round(s[s.length - 1][0]), Math.round(Math.max(...s.map((p) => p[1])))]);
+}
+
+/** near reports whether two lists of rounded numbers agree within tol. */
+function near(got: number[][], want: number[][], tol = 6): boolean {
+  return got.length === want.length && got.every((r, i) => r.every((v, k) => Math.abs(v - want[i][k]) <= tol));
+}
+
+test('only a fixture with the held role and two or more points is a held line', () => {
+  assert.equal(isHeld(line), true);
+  assert.equal(isHeld({ ...line, role: undefined }), false);
+  assert.equal(isHeld({ ...line, line: [east(0)] }), false);
+});
+
+test('the line draws nothing before it forms, then forms from its first point, eased', () => {
+  assert.deepEqual(ends(500), []);
+  assert.ok(near(ends(2000), [[0, 500, 0]]), JSON.stringify(ends(2000)));
+  assert.ok(near(ends(3500), [[0, 1000, 0]]), JSON.stringify(ends(3500)));
+});
+
+test('a line with no forming state is on the ground from the start and holds', () => {
+  const still: Fixture = { ...line, states: [] };
+  assert.deepEqual(heldAt(f, still, 0).stretches.length, 1);
+  assert.deepEqual(heldAt(f, still, 0), heldAt(f, still, 30000));
+});
+
+test('a bend moves the points across its window, and its shape lasts', () => {
+  assert.ok(near(ends(5000), [[0, 1000, 50]]), JSON.stringify(ends(5000)));
+  assert.ok(near(ends(6500), [[0, 1000, 100]]), JSON.stringify(ends(6500)));
+});
+
+test('a gap opens from its middle outward and stays open', () => {
+  assert.ok(near(ends(8000), [[0, 450, 90], [550, 1000, 90]]), JSON.stringify(ends(8000)));
+  assert.ok(near(ends(9500), [[0, 400, 80], [600, 1000, 80]]), JSON.stringify(ends(9500)));
+});
+
+test('the pressed stretch takes the seam while it bends, and the seam dies out after', () => {
+  const during = heldAt(f, line, 5000);
+  assert.equal(during.seams.length, 1);
+  assert.equal(during.seams[0].a, 1);
+  // The middle point moves north, so the press came from the south, and the seam lies on that face.
+  assert.ok(Math.abs(during.seams[0].toward[0]) < 1e-9 && Math.abs(during.seams[0].toward[1] + 1) < 1e-9);
+  // The middle point moved, so both segments beside it are pressed: the whole line here.
+  const s = during.seams[0].line;
+  assert.ok(Math.abs(s[0][0]) < 1 && Math.abs(s[s.length - 1][0] - 1000) < 1);
+  const fading = heldAt(f, line, 6000 + SEAM_FADE_MS / 2);
+  assert.ok(Math.abs(fading.seams[0].a - 0.5) < 1e-9);
+  assert.deepEqual(heldAt(f, line, 6000 + SEAM_FADE_MS + 1).seams, []);
+  assert.deepEqual(heldAt(f, line, 3500).seams, []);
+});
+
+test('only the segments beside a moved point are pressed', () => {
+  const four: Fixture = {
+    ...line, line: [east(0), east(300), east(600), east(900)],
+    states: [{ kind: 'bent', from: 0, to: 1000, line: [east(0), east(300), east(600), north(east(900), 50)] }],
+  };
+  const seam = heldAt(f, four, 500).seams[0].line;
+  assert.ok(Math.abs(seam[0][0] - 600) < 1, JSON.stringify(seam));
+  assert.ok(Math.abs(seam[seam.length - 1][0] - 900) < 1, JSON.stringify(seam));
+});
+
+test('a gap has two frayed ends that point into it, the solid line stopping short of each edge', () => {
+  const open = heldAt(f, line, 9500, 20);
+  assert.equal(open.ends.length, 2);
+  const [left, right] = open.ends;
+  // The bent line rises 100 m over its first 500 m, so 40 percent of its length lies at x 400.
+  assert.ok(Math.abs(left.edge[0] - 400) < 1 && Math.abs(right.edge[0] - 600) < 1);
+  assert.ok(left.into[0] > 0 && right.into[0] < 0, 'each end points into the gap');
+  assert.ok(Math.abs(Math.hypot(left.edge[0] - left.base[0], left.edge[1] - left.base[1]) - 20) < 0.5);
+  assert.ok(near(ends(9500, 20), [[0, 380, 76], [620, 1000, 76]], 2), JSON.stringify(ends(9500, 20)));
+  // Half open, the fray is half as long, and the ends report how far the gap has opened.
+  const half = heldAt(f, line, 8000, 20);
+  assert.equal(half.ends[0].open, 0.5);
+  assert.ok(Math.abs(Math.hypot(half.ends[0].edge[0] - half.ends[0].base[0], half.ends[0].edge[1] - half.ends[0].base[1]) - 10) < 0.5);
+  assert.deepEqual(heldAt(f, line, 6500, 20).ends, []);
+});
+
+test('the line is full in the field shot and thin and faint in the close shot', () => {
+  assert.deepEqual(heldInk(0.1), { line: 3, casing: 6, alpha: 1 });
+  assert.deepEqual(heldInk(FIELD_PPM), { line: 3, casing: 6, alpha: 1 });
+  assert.deepEqual(heldInk(CLOSE_PPM), { line: 1.5, casing: 3, alpha: 0.4 });
+  assert.deepEqual(heldInk(4), { line: 1.5, casing: 3, alpha: 0.4 });
+  const mid = heldInk((FIELD_PPM + CLOSE_PPM) / 2);
+  assert.ok(mid.line < 3 && mid.line > 1.5 && mid.alpha < 1 && mid.alpha > 0.4);
+});
+
+test('in the drill the gray brigade goes through the gap and crosses the blue line nowhere else', () => {
+  const sc = JSON.parse(readFileSync(new URL('../../../../../internal/battles/testdata/chapters/held-drill/scene.json', import.meta.url), 'utf8')) as Scene;
+  const ch = sc.chapters[0], fr = frameOf(sc, ch), blue = ch.fixtures!.find((x) => x.id === 'blue-line')!;
+  const gray = ch.pieces.find((p) => p.id === 'gray')!;
+  const cross = (p: Pt, q: Pt, r: Pt, s: Pt) => {
+    const turn = (a: Pt, b: Pt, c: Pt) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+    return turn(r, s, p) * turn(r, s, q) < 0 && turn(p, q, r) * turn(p, q, s) < 0;
+  };
+  let throughGap = -1;
+  for (let t = 100; t <= ch.endMs; t += 100) {
+    const a = pieceAt(fr, ch, gray, t - 100), b = pieceAt(fr, ch, gray, t);
+    const leg: [Pt, Pt] = [[a.x, a.y], [b.x, b.y]];
+    for (const s of heldAt(fr, blue, t).stretches) {
+      for (let i = 1; i < s.length; i++) assert.equal(cross(leg[0], leg[1], s[i - 1], s[i]), false, `crosses the drawn line at ${t}`);
+    }
+    // The whole shape, gap and all, is crossed once: that is the passage through the gap.
+    const whole = heldAt(fr, { ...blue, states: blue.states!.filter((st) => st.kind !== 'broken') }, t).stretches.flat();
+    for (let i = 1; i < whole.length; i++) if (cross(leg[0], leg[1], whole[i - 1], whole[i])) throughGap = t;
+  }
+  assert.ok(throughGap > 24000, `the gray brigade passes the line at ${throughGap}, after the gap opens`);
+});

@@ -1,0 +1,201 @@
+// A held line at one moment: the stretches drawn, the pressed stretch that takes the seam, and
+// the frayed ends at a gap, all in frame meters, and how the line thins in a close shot. Pure, so
+// the overlay and the checks share it. The Go checker in internal/battles/validate_held.go draws
+// the same stretches to find a body that crosses the line.
+
+import { io, lerp, seg, toXY } from './engine.ts';
+import type { Frame } from './engine.ts';
+import type { Fixture } from './types.ts';
+
+type Pt = [number, number];
+
+/** SEAM_FADE_MS is how long a bend's seam takes to die out after the bend ends. */
+export const SEAM_FADE_MS = 1500;
+/** MOVED_M is the least a point must move in a bend, in meters, for its stretch to be pressed. */
+export const MOVED_M = 1;
+/** FIELD_PPM and CLOSE_PPM bound the shot by its pixels per meter: at or under FIELD_PPM the
+ * line is drawn at its field width, at or over CLOSE_PPM at its close width, eased between. At
+ * Gettysburg's latitude they fall near map zoom 14.4 and 15.2. */
+export const FIELD_PPM = 0.35;
+export const CLOSE_PPM = 0.6;
+/** The line and its dark casing in px, and its strength, in the field shot and the close shot. */
+export const FIELD_LINE_PX = 3;
+export const FIELD_CASING_PX = 6;
+export const CLOSE_LINE_PX = 1.5;
+export const CLOSE_CASING_PX = 3;
+export const CLOSE_ALPHA = 0.4;
+
+/** A stretch's end at an open gap: edge is where the gap starts, base is where the solid line
+ * stops, short of the edge by the fray, and into points along the line into the gap. */
+export interface HeldEnd {
+  edge: Pt;
+  base: Pt;
+  into: Pt;
+  /** open is how far the gap has opened, 0 to 1. */
+  open: number;
+}
+
+/** A held line at one moment, in frame meters. */
+export interface HeldAt {
+  /** stretches are the solid runs of line drawn. */
+  stretches: Pt[][];
+  /** seams are the pressed runs of a bend, each with its strength from 0 to 1 and the unit
+   * direction the press came from, which is the face the seam lies on. */
+  seams: { line: Pt[]; a: number; toward: Pt }[];
+  /** ends are the frayed ends at every open gap. */
+  ends: HeldEnd[];
+}
+
+/** isHeld reports whether a fixture is a held line that can be drawn. */
+export function isHeld(fx: Fixture): boolean {
+  return fx.role === 'held' && (fx.line?.length ?? 0) > 1;
+}
+
+/** heldShape returns a held line's points at t, and the bend whose seam shows, if any: each bend
+ * moves the points from the shape before it to its own, eased in and out across its window, and
+ * the shape it leaves lasts. A pressed segment has a point that the bend moves. The press comes
+ * from the side the points move away from. */
+export function heldShape(f: Frame, fx: Fixture, t: number): { shape: Pt[]; pressed: number[]; seam: number; toward: Pt } {
+  let shape = (fx.line ?? []).map((p) => toXY(f, p));
+  let pressed: number[] = [], seam = 0, toward: Pt = [0, 0];
+  for (const s of fx.states ?? []) {
+    if (s.kind !== 'bent' || s.line?.length !== shape.length || t <= s.from) continue;
+    const to = s.line.map((p) => toXY(f, p)), u = io(seg(t, s.from, s.to));
+    const moved = to.map((q, i) => Math.hypot(q[0] - shape[i][0], q[1] - shape[i][1]) >= MOVED_M);
+    if (t < s.to + SEAM_FADE_MS) {
+      pressed = moved.slice(1).flatMap((m, i) => (m || moved[i] ? [i] : []));
+      seam = t <= s.to ? 1 : 1 - (t - s.to) / SEAM_FADE_MS;
+      const back = to.reduce<Pt>((m, q, i) => (moved[i] ? [m[0] + shape[i][0] - q[0], m[1] + shape[i][1] - q[1]] : m), [0, 0]);
+      const n = Math.hypot(back[0], back[1]) || 1;
+      toward = [back[0] / n, back[1] / n];
+    }
+    shape = shape.map((p, i) => [lerp(p[0], to[i][0], u), lerp(p[1], to[i][1], u)]);
+  }
+  return { shape, pressed, seam, toward };
+}
+
+/** heldKeep returns the shares of a held line's length drawn at t, as rising intervals from 0 to
+ * 1, and each gap open at t with how far it has opened. A line that forms is drawn from its
+ * first point to the share formed, eased across the window, and not at all before it. A gap
+ * opens from its middle outward, eased across its window. */
+export function heldKeep(fx: Fixture, t: number): { keep: [number, number][]; gaps: { a: number; b: number; open: number }[] } {
+  let formed = 1;
+  for (const s of fx.states ?? []) if (s.kind === 'forming') formed = io(seg(t, s.from, s.to));
+  if (formed <= 0) return { keep: [], gaps: [] };
+  let keep: [number, number][] = [[0, formed]];
+  const gaps: { a: number; b: number; open: number }[] = [];
+  for (const s of fx.states ?? []) {
+    if (s.kind !== 'broken' || !s.gap || t <= s.from) continue;
+    const open = io(seg(t, s.from, s.to)), mid = (s.gap[0] + s.gap[1]) / 2, half = ((s.gap[1] - s.gap[0]) / 2) * open;
+    if (half <= 0) continue;
+    keep = cutInterval(keep, mid - half, mid + half);
+    gaps.push({ a: mid - half, b: mid + half, open });
+  }
+  return { keep, gaps };
+}
+
+/** heldAt returns a held line at t. fray is how far short of a gap's edge the solid line stops,
+ * in meters, at a gap fully open. */
+export function heldAt(f: Frame, fx: Fixture, t: number, fray = 0): HeldAt {
+  const { shape, pressed, seam, toward } = heldShape(f, fx, t);
+  const { keep, gaps } = heldKeep(fx, t);
+  const cum = cumulative(shape), total = cum[cum.length - 1];
+  if (!total || !keep.length) return { stretches: [], seams: [], ends: [] };
+  const formed = keep[keep.length - 1][1];
+  // The solid line stops short of each open gap's edges by the fray, which grows as the gap opens.
+  let solid = keep;
+  const ends: HeldEnd[] = [];
+  for (const g of gaps) {
+    const trim = (fray * g.open) / total;
+    if (g.a > 0 && g.a < formed) {
+      const base = Math.max(0, g.a - trim);
+      solid = cutInterval(solid, base, g.a);
+      ends.push({ edge: pointAt(shape, cum, g.a * total), base: pointAt(shape, cum, base * total), into: dirAt(shape, cum, g.a * total, 1), open: g.open });
+    }
+    if (g.b < formed) {
+      const base = Math.min(formed, g.b + trim);
+      solid = cutInterval(solid, g.b, base);
+      ends.push({ edge: pointAt(shape, cum, g.b * total), base: pointAt(shape, cum, base * total), into: dirAt(shape, cum, g.b * total, -1), open: g.open });
+    }
+  }
+  const seams: { line: Pt[]; a: number; toward: Pt }[] = [];
+  if (seam > 0) {
+    for (const [a, b] of runs(pressed)) {
+      for (const k of keep) {
+        const lo = Math.max(k[0], cum[a] / total), hi = Math.min(k[1], cum[b + 1] / total);
+        if (hi > lo) seams.push({ line: cutShares(shape, cum, lo, hi), a: seam, toward });
+      }
+    }
+  }
+  return { stretches: solid.map(([a, b]) => cutShares(shape, cum, a, b)), seams, ends };
+}
+
+/** heldInk returns the line's width, its casing's width, and its strength for a shot drawn at
+ * ppm pixels per meter: full in the field shot, thin and faint in the close shot, where the bars
+ * carry the frame. */
+export function heldInk(ppm: number): { line: number; casing: number; alpha: number } {
+  const c = io(seg(ppm, FIELD_PPM, CLOSE_PPM));
+  return { line: lerp(FIELD_LINE_PX, CLOSE_LINE_PX, c), casing: lerp(FIELD_CASING_PX, CLOSE_CASING_PX, c), alpha: lerp(1, CLOSE_ALPHA, c) };
+}
+
+/** cutInterval removes the open stretch from a to b from rising intervals. */
+export function cutInterval(keep: [number, number][], a: number, b: number): [number, number][] {
+  if (b <= a) return keep;
+  const out: [number, number][] = [];
+  for (const [k0, k1] of keep) {
+    if (b <= k0 || a >= k1) {
+      out.push([k0, k1]);
+      continue;
+    }
+    if (a > k0) out.push([k0, a]);
+    if (b < k1) out.push([b, k1]);
+  }
+  return out;
+}
+
+/** cumulative returns the length along a polyline to each of its points. */
+function cumulative(shape: Pt[]): number[] {
+  const cum = [0];
+  for (let i = 1; i < shape.length; i++) cum.push(cum[i - 1] + Math.hypot(shape[i][0] - shape[i - 1][0], shape[i][1] - shape[i - 1][1]));
+  return cum;
+}
+
+/** pointAt returns the point d meters along a polyline. */
+function pointAt(shape: Pt[], cum: number[], d: number): Pt {
+  for (let i = 1; i < shape.length; i++) {
+    if (d <= cum[i] || i === shape.length - 1) {
+      const l = cum[i] - cum[i - 1], u = l > 0 ? Math.max(0, Math.min(1, (d - cum[i - 1]) / l)) : 0;
+      return [lerp(shape[i - 1][0], shape[i][0], u), lerp(shape[i - 1][1], shape[i][1], u)];
+    }
+  }
+  return shape[shape.length - 1];
+}
+
+/** dirAt returns the unit direction of a polyline d meters along it, forward for 1 and backward
+ * for -1. */
+function dirAt(shape: Pt[], cum: number[], d: number, way: 1 | -1): Pt {
+  let i = 1;
+  while (i < shape.length - 1 && d > cum[i]) i++;
+  const dx = shape[i][0] - shape[i - 1][0], dy = shape[i][1] - shape[i - 1][1], n = Math.hypot(dx, dy) || 1;
+  return [(way * dx) / n, (way * dy) / n];
+}
+
+/** cutShares returns the stretch of a polyline from share a to share b of its length: the point
+ * at a, the corners inside, and the point at b. */
+function cutShares(shape: Pt[], cum: number[], a: number, b: number): Pt[] {
+  const total = cum[cum.length - 1], out: Pt[] = [pointAt(shape, cum, a * total)];
+  for (let i = 1; i < shape.length - 1; i++) if (cum[i] > a * total && cum[i] < b * total) out.push(shape[i]);
+  out.push(pointAt(shape, cum, b * total));
+  return out;
+}
+
+/** runs groups rising segment indexes into runs of neighbors, each as its first and last. */
+function runs(idx: number[]): [number, number][] {
+  const out: [number, number][] = [];
+  for (const i of idx) {
+    const last = out[out.length - 1];
+    if (last && last[1] === i - 1) last[1] = i;
+    else out.push([i, i]);
+  }
+  return out;
+}

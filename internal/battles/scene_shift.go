@@ -114,6 +114,10 @@ func ShiftScene(sc Scene, sh Shift) (Scene, error) {
 			mv(&ch.Fixtures[i].Labels[k][0])
 			mv(&ch.Fixtures[i].Labels[k][1])
 		}
+		for k := range ch.Fixtures[i].States {
+			mv(&ch.Fixtures[i].States[k].From)
+			mv(&ch.Fixtures[i].States[k].To)
+		}
 	}
 	for i := range ch.Effects {
 		if ch.Effects[i].Kind == "salvo" {

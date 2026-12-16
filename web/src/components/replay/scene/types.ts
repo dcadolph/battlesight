@@ -235,8 +235,25 @@ export interface Fixture extends Cited {
   label?: string;
   /** Windows as [from, to] when the label shows. Absent, it always shows. */
   labels?: [number, number][];
-  /** The side whose work a fire trench, antitank wall, or wire is, which sets its color. */
+  /** The side whose work a fire trench, antitank wall, or wire is, or whose held line it is,
+   * which sets its color. */
   side?: string;
+  /** held when the line is the position a side holds, drawn in its side color. Absent, works. */
+  role?: 'held';
+  /** A held line's changes in rising time. Between them the line holds. */
+  states?: HeldState[];
+}
+
+/** One change to a held line across from to to. What it leaves lasts: a formed line stays
+ * formed, a bend stays bent, a gap stays open. A line forms from its first point to its last. A
+ * bend moves the points to line, point for point. A break opens gap, as shares of the line's
+ * length from its first point, from its middle outward. */
+export interface HeldState extends Cited {
+  kind: 'forming' | 'bent' | 'broken';
+  from: number;
+  to: number;
+  line?: LatLon[];
+  gap?: [number, number];
 }
 
 /** A name laid along the ground between two points. */

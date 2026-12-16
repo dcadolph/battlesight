@@ -1,0 +1,60 @@
+[
+  {
+    "id": "h-blue-line",
+    "battle": "held-drill",
+    "chapter": 1,
+    "piece": "Drill blue line",
+    "kind": "Drill fixture",
+    "lat": 39.83,
+    "lon": -77.235,
+    "latlon_derivation": "Written for the drill.",
+    "time": "1863-07-02",
+    "source": {
+      "title": "Held line drill fixture",
+      "part": "drill",
+      "page": "none",
+      "url": "https://example.org/held-drill"
+    },
+    "read": "Drill row for the blue line's ground. Not a reading of any source.",
+    "grade": 2,
+    "note": "Never ships.",
+    "role": "position",
+    "pieceId": "blue-line",
+    "side": "u",
+    "echelon": "army",
+    "when": {
+      "day": "1863-07-02",
+      "precision": "day"
+    },
+    "derive": "map-element"
+  },
+  {
+    "id": "h-blue-forms",
+    "battle": "held-drill",
+    "chapter": 1,
+    "piece": "Drill blue line forming",
+    "kind": "Drill fixture",
+    "lat": 39.845,
+    "lon": -77.234,
+    "latlon_derivation": "Written for the drill.",
+    "time": "1863-07-02",
+    "source": {
+      "title": "Held line drill fixture",
+      "part": "drill",
+      "page": "none",
+      "url": "https://example.org/held-drill"
+    },
+    "read": "Drill row for the blue line forming. Not a reading of any source.",
+    "grade": 2,
+    "note": "Never ships.",
+    "role": "position",
+    "pieceId": "blue-line",
+    "side": "u",
+    "echelon": "army",
+    "when": {
+      "day": "1863-07-02",
+      "precision": "day"
+    },
+    "derive": "map-element"
+  }
+]

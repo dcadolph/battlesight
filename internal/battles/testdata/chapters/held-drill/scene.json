@@ -1,0 +1,502 @@
+{
+  "battleId": "held-drill",
+  "version": 1,
+  "frame": [
+    39.83,
+    -77.24
+  ],
+  "ground": {
+    "low": 140,
+    "high": 185,
+    "exaggeration": 1.8,
+    "modern": true,
+    "credit": "Held line drill on modern ground at Gettysburg, never ships. Ground: Mapzen terrain tiles (USGS, NASA SRTM)."
+  },
+  "sides": {
+    "u": {
+      "name": "Union"
+    },
+    "c": {
+      "name": "Confederate"
+    }
+  },
+  "chapters": [
+    {
+      "id": "held",
+      "day": "July 2",
+      "title": "The Held Line",
+      "kicker": "Held line drill, field and close shots",
+      "endMs": 38000,
+      "sentences": [
+        {
+          "at": 0,
+          "text": "Two drill armies take their ground."
+        },
+        {
+          "at": 2000,
+          "text": "The blue line forms from north to south."
+        },
+        {
+          "at": 10000,
+          "text": "It holds as the gray brigade comes on."
+        },
+        {
+          "at": 14000,
+          "text": "The gray attack presses the middle back."
+        },
+        {
+          "at": 21500,
+          "text": "Then the blue line breaks."
+        },
+        {
+          "at": 25000,
+          "text": "The gray brigade goes through the gap."
+        },
+        {
+          "at": 29500,
+          "text": "Close in, the line thins and the bars carry it."
+        },
+        {
+          "at": 33500,
+          "text": "Farther north, a whole brigade stands on the line."
+        }
+      ],
+      "pieces": [
+        {
+          "id": "blue-north",
+          "name": "North brigade",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.8375,
+              "lon": -77.23475,
+              "face": 176,
+              "len": 400,
+              "depth": 50,
+              "ruling": "Held line drill, never ships."
+            }
+          ],
+          "alpha": [
+            [
+              0,
+              0
+            ],
+            [
+              4000,
+              0
+            ],
+            [
+              5000,
+              1
+            ]
+          ],
+          "named": [
+            [
+              5000,
+              38000
+            ]
+          ]
+        },
+        {
+          "id": "blue-middle",
+          "name": "Middle brigade",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.8282,
+              "lon": -77.2351,
+              "face": 180,
+              "len": 400,
+              "depth": 50,
+              "ruling": "Held line drill, never ships."
+            },
+            {
+              "t": 14000,
+              "lat": 39.8282,
+              "lon": -77.2351,
+              "face": 180,
+              "len": 400,
+              "depth": 50,
+              "ruling": "Held line drill, never ships."
+            },
+            {
+              "t": 18000,
+              "lat": 39.8282,
+              "lon": -77.2323,
+              "face": 180,
+              "len": 400,
+              "depth": 50,
+              "ruling": "Held line drill, never ships."
+            },
+            {
+              "t": 22000,
+              "lat": 39.8282,
+              "lon": -77.2323,
+              "face": 180,
+              "len": 400,
+              "depth": 50,
+              "ruling": "Held line drill, never ships."
+            },
+            {
+              "t": 26000,
+              "lat": 39.8282,
+              "lon": -77.2265,
+              "face": 180,
+              "len": 400,
+              "depth": 50,
+              "ruling": "Held line drill, never ships."
+            }
+          ],
+          "alpha": [
+            [
+              0,
+              0
+            ],
+            [
+              5500,
+              0
+            ],
+            [
+              6500,
+              1
+            ]
+          ],
+          "named": [
+            [
+              6500,
+              22000
+            ]
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 14000,
+              "to": 21000
+            },
+            {
+              "kind": "broken",
+              "from": 22000,
+              "to": 38000,
+              "shards": 4
+            }
+          ]
+        },
+        {
+          "id": "gray",
+          "name": "Gray brigade",
+          "side": "c",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.8282,
+              "lon": -77.246,
+              "face": 0,
+              "len": 260,
+              "depth": 60,
+              "ruling": "Held line drill, never ships."
+            },
+            {
+              "t": 10000,
+              "lat": 39.8282,
+              "lon": -77.246,
+              "face": 0,
+              "len": 260,
+              "depth": 60,
+              "ruling": "Held line drill, never ships."
+            },
+            {
+              "t": 14000,
+              "lat": 39.8282,
+              "lon": -77.2385,
+              "face": 0,
+              "len": 260,
+              "depth": 60,
+              "ruling": "Held line drill, never ships."
+            },
+            {
+              "t": 18000,
+              "lat": 39.8282,
+              "lon": -77.234,
+              "face": 0,
+              "len": 260,
+              "depth": 60,
+              "ruling": "Held line drill, never ships."
+            },
+            {
+              "t": 25000,
+              "lat": 39.8282,
+              "lon": -77.234,
+              "face": 0,
+              "len": 260,
+              "depth": 60,
+              "ruling": "Held line drill, never ships."
+            },
+            {
+              "t": 29000,
+              "lat": 39.8282,
+              "lon": -77.2285,
+              "face": 0,
+              "len": 260,
+              "depth": 60,
+              "ruling": "Held line drill, never ships."
+            }
+          ],
+          "named": [
+            [
+              0,
+              38000
+            ]
+          ],
+          "wake": true,
+          "states": [
+            {
+              "kind": "fight",
+              "from": 14000,
+              "to": 21000
+            }
+          ]
+        }
+      ],
+      "fixtures": [
+        {
+          "id": "blue-line",
+          "role": "held",
+          "side": "u",
+          "label": "Blue line",
+          "line": [
+            [
+              39.845,
+              -77.234
+            ],
+            [
+              39.84,
+              -77.2345
+            ],
+            [
+              39.835,
+              -77.235
+            ],
+            [
+              39.83,
+              -77.235
+            ],
+            [
+              39.825,
+              -77.2348
+            ],
+            [
+              39.82,
+              -77.2345
+            ],
+            [
+              39.815,
+              -77.234
+            ]
+          ],
+          "row": "h-blue-line",
+          "states": [
+            {
+              "kind": "forming",
+              "from": 2000,
+              "to": 9000,
+              "row": "h-blue-forms"
+            },
+            {
+              "kind": "bent",
+              "from": 14000,
+              "to": 18000,
+              "line": [
+                [
+                  39.845,
+                  -77.234
+                ],
+                [
+                  39.84,
+                  -77.2345
+                ],
+                [
+                  39.835,
+                  -77.235
+                ],
+                [
+                  39.83,
+                  -77.2322
+                ],
+                [
+                  39.825,
+                  -77.232
+                ],
+                [
+                  39.82,
+                  -77.2345
+                ],
+                [
+                  39.815,
+                  -77.234
+                ]
+              ],
+              "ruling": "Held line drill, never ships."
+            },
+            {
+              "kind": "broken",
+              "from": 22000,
+              "to": 24000,
+              "gap": [
+                0.51,
+                0.61
+              ],
+              "ruling": "Held line drill, never ships."
+            }
+          ]
+        },
+        {
+          "id": "gray-line",
+          "role": "held",
+          "side": "c",
+          "label": "Gray line",
+          "line": [
+            [
+              39.848,
+              -77.256
+            ],
+            [
+              39.84,
+              -77.257
+            ],
+            [
+              39.83,
+              -77.2575
+            ],
+            [
+              39.82,
+              -77.257
+            ],
+            [
+              39.812,
+              -77.2555
+            ]
+          ],
+          "ruling": "Held line drill, never ships."
+        }
+      ],
+      "camera": {
+        "views": {
+          "wide": {
+            "top": {
+              "c": [
+                -77.243,
+                39.83
+              ],
+              "z": 13.3,
+              "p": 0,
+              "b": 0
+            },
+            "tilt": {
+              "c": [
+                -77.243,
+                39.828
+              ],
+              "z": 13.5,
+              "p": 45,
+              "b": 0
+            }
+          },
+          "field": {
+            "top": {
+              "c": [
+                -77.242,
+                39.83
+              ],
+              "z": 13.6,
+              "p": 0,
+              "b": 0
+            },
+            "tilt": {
+              "c": [
+                -77.242,
+                39.828
+              ],
+              "z": 13.8,
+              "p": 45,
+              "b": 0
+            }
+          },
+          "close": {
+            "top": {
+              "c": [
+                -77.231,
+                39.8282
+              ],
+              "z": 15.7,
+              "p": 0,
+              "b": 0,
+              "n": 0.2
+            },
+            "tilt": {
+              "c": [
+                -77.231,
+                39.827
+              ],
+              "z": 15.8,
+              "p": 45,
+              "b": 0,
+              "n": 0.2
+            }
+          },
+          "north": {
+            "top": {
+              "c": [
+                -77.235,
+                39.8375
+              ],
+              "z": 16.0,
+              "p": 0,
+              "b": 0,
+              "n": 0.2
+            },
+            "tilt": {
+              "c": [
+                -77.235,
+                39.8365
+              ],
+              "z": 16.1,
+              "p": 45,
+              "b": 0,
+              "n": 0.2
+            }
+          }
+        },
+        "beats": [
+          {
+            "view": "wide",
+            "t": 0
+          },
+          {
+            "view": "field",
+            "from": 1000,
+            "to": 2500
+          },
+          {
+            "view": "close",
+            "from": 30000,
+            "to": 32500
+          },
+          {
+            "view": "north",
+            "from": 34000,
+            "to": 36000
+          }
+        ],
+        "narrow": 0.8
+      }
+    }
+  ]
+}

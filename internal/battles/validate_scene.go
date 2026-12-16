@@ -140,7 +140,7 @@ func TextHash(text string) string {
 	return hex.EncodeToString(sum[:])
 }
 
-// ValidateScene checks a scene against rules S1 to S17 and returns every problem found. A chapter
+// ValidateScene checks a scene against rules S1 to S18 and returns every problem found. A chapter
 // with its own frame or ground is checked against them, and the box and the speed limit grow with
 // the ground's scale.
 func ValidateScene(in SceneCheck) []SceneProblem {
@@ -171,6 +171,7 @@ func ValidateScene(in SceneCheck) []SceneProblem {
 		checkLabels(ch, add)
 		checkShape(ch, add)
 		checkWorkLines(sc, ch, add)
+		checkHeldLines(frame, sc, ch, add)
 		checkEffects(sc, ch, add)
 		checkLanes(frame, ch, add)
 		checkAim(ch, add)
@@ -262,6 +263,10 @@ func checkTimes(ch Chapter, add adder) {
 	}
 	for _, f := range ch.Fixtures {
 		windows(f.ID+" labels", f.Labels)
+		for _, s := range f.States {
+			in(f.ID+" "+s.Kind, s.From)
+			in(f.ID+" "+s.Kind, s.To)
+		}
 	}
 	for _, it := range ch.Intents {
 		in("intent "+it.Piece, it.From)
@@ -320,6 +325,11 @@ func checkPlaces(frame LatLon, boxKm float64, own bool, catalog *LatLon, ch Chap
 		}
 		if f.At != nil {
 			at(f.ID, *f.At)
+		}
+		for _, s := range f.States {
+			for _, p := range s.Line {
+				at(f.ID+" "+s.Kind, p)
+			}
 		}
 	}
 	for _, n := range ch.Names {
@@ -405,6 +415,9 @@ func checkRows(rows map[string]SourceRow, ch Chapter, add adder) {
 	}
 	for _, f := range ch.Fixtures {
 		cite(f.ID, f.Row, f.Ruling)
+		for _, s := range f.States {
+			cite(fmt.Sprintf("%s %s at %d", f.ID, s.Kind, s.From), s.Row, s.Ruling)
+		}
 	}
 	for _, g := range ch.Guns {
 		cite(g.ID, g.Row, g.Ruling)
@@ -576,6 +589,11 @@ func checkDeadSentences(ch Chapter, add adder) {
 	}
 	for _, m := range ch.Marks {
 		starts = append(starts, m.T)
+	}
+	for _, f := range ch.Fixtures {
+		for _, s := range f.States {
+			starts = append(starts, s.From)
+		}
 	}
 	for _, it := range ch.Intents {
 		starts = append(starts, it.From)

@@ -277,8 +277,34 @@ type Fixture struct {
 	Row string `json:"row,omitempty"`
 	// Ruling is the owner ruling that set the fixture when no row does.
 	Ruling string `json:"ruling,omitempty"`
-	// Side is the side whose work a fire trench, antitank wall, or wire is, which sets its color.
+	// Side is the side whose work a fire trench, antitank wall, or wire is, or whose held line
+	// it is, which sets its color.
 	Side string `json:"side,omitempty"`
+	// Role is held when the line is the position a side holds, drawn in its side color, or empty
+	// for works. A held line has no kind.
+	Role string `json:"role,omitempty"`
+	// States holds a held line's changes in rising time. Between them the line holds.
+	States []HeldState `json:"states,omitempty"`
+}
+
+// HeldState is one change to a held line across a window of scene time. What the change leaves
+// lasts after the window: a formed line stays formed, a bend stays bent, a gap stays open.
+type HeldState struct {
+	// Kind is forming, bent, or broken.
+	Kind string `json:"kind"`
+	// From is when the change starts.
+	From int `json:"from"`
+	// To is when the change is complete.
+	To int `json:"to"`
+	// Line is a bend's new shape, point for point with the held line's own points.
+	Line []LatLon `json:"line,omitempty"`
+	// Gap is a break's opening as shares of the line's length from its first point, such as
+	// [0.4, 0.5]. The gap opens from its middle outward.
+	Gap *[2]float64 `json:"gap,omitempty"`
+	// Row is the source row the change is read from.
+	Row string `json:"row,omitempty"`
+	// Ruling is the owner ruling that set the change when no row does.
+	Ruling string `json:"ruling,omitempty"`
 }
 
 // GroundName is a name laid along the ground between two points.

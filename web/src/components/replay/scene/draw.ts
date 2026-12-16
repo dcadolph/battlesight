@@ -1,11 +1,13 @@
-// The overlay a scene is drawn on: ground fixtures and names, guns, intents, wakes, bodies,
-// smoke, salvos, marks, the ranked label layout, the edge light, the title, and the caption.
+// The overlay a scene is drawn on: held lines, ground fixtures and names, guns, intents, wakes,
+// bodies, smoke, salvos, marks, the ranked label layout, the edge light, the title, and the
+// caption.
 // Ported from the two Gettysburg studies. Every chapter-specific flourish there is a rule here,
 // keyed only to the scene's data and its times, so the same code draws any curated scene.
 
 import { bodyPoints, frontPoint } from './body';
 import type { Outline } from './body';
 import { edgesFor, edgeWordAlpha } from './compass';
+import { drawHeldLines } from './draw-held';
 import { drawKitEffects, drawKitMovers, drawKitWorks } from './draw-kit';
 import type { KitFrame } from './draw-kit';
 import { clamp, frameOf, hash, io, lerp, pieceAt, seg, sentenceAt, spring, toLatLon, toXY, windowAlpha } from './engine';
@@ -727,6 +729,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   const shown = ch.pieces.filter((p) => states.get(p.id)!.alpha > 0.01);
   const centre = shown.length ? shown.reduce<Pt>((a, p) => [a[0] + states.get(p.id)!.x / shown.length, a[1] + states.get(p.id)!.y / shown.length], [0, 0]) : ([0, 0] as Pt);
   d.measure(centre);
+  drawHeldLines(d, L, ch, t, f, states, (side) => sideInk(scene, side));
   drawGround(d, L, ch, t, f);
   drawRoutes(d, L, scene, ch, t);
   const kit: KitFrame = { d, L, scene, ch, f, t, states, chrome: input.chrome ?? [] };

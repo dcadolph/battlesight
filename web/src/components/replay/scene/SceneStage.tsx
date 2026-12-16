@@ -295,6 +295,9 @@ function PeopleList({ people, onOpen, follow }: { people: Named[]; onOpen: () =>
 /** WALK_OUTRO_MS is how long a walk's last frame holds before the walk moves on. */
 const WALK_OUTRO_MS = 400;
 
+/** NEXT_IN_S is how many seconds the end card counts down before the next chapter plays. */
+const NEXT_IN_S = 5;
+
 export default function SceneStage({ battleId, chapter: chapter0, onChapter, onClose, walk = false, onEnded, name }: SceneStageProps) {
   const [{ q, off, t: t0, mode: mode0 }] = useState(readSwitches);
   const measuring = !!q.get('fps');
@@ -357,6 +360,9 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
   const [fpsText, setFpsText] = useState<string | null>(null);
   const [pointer, setPointer] = useState(false);
   const [ended, setEnded] = useState(false);
+  // nextIn counts down to the next chapter after one plays to its end; null when nothing is due.
+  const [nextIn, setNextIn] = useState<number | null>(null);
+  const goNextRef = useRef<() => void>(() => {});
   const [named, setNamed] = useState(0);
   const [panelOpen, setPanelOpen] = useState(false);
   const [railW, setRailW] = useState(0);
@@ -687,6 +693,20 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
     };
   }, [chapter, battleId, manifest, walk]);
 
+  // The end card counts down a second at a time, then the next chapter plays.
+  useEffect(() => {
+    if (nextIn === null) return;
+    const id = setTimeout(() => {
+      if (nextIn > 1) {
+        setNextIn(nextIn - 1);
+        return;
+      }
+      setNextIn(null);
+      goNextRef.current();
+    }, 1000);
+    return () => clearTimeout(id);
+  }, [nextIn]);
+
   // A walk moves on a moment after its chapter ends.
   useEffect(() => {
     if (!walk || !ended || !onEnded) return;
@@ -734,6 +754,8 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
         if (L.t >= ch.endMs) {
           setPlaying(false);
           setEnded(true);
+          // A chapter that plays to its end, not one scrubbed to, counts down to the next.
+          if (!walk && q.get('autoplay') !== '0' && chIdxRef.current + 1 < scene.chapters.length) setNextIn(NEXT_IN_S);
           if (measuring && !fpsText) setFpsText(fpsReport(fps.current, map, L.flat));
         }
       }
@@ -780,7 +802,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
     };
     raf = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(raf);
-  }, [scene, setPlaying, fpsText, measureChrome, measuring, off]);
+  }, [scene, setPlaying, fpsText, measureChrome, measuring, off, walk, q]);
 
   const unlock = () => {
     const n = narrRef.current;
@@ -797,6 +819,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
     L.fs.labels.snap = true;
     const ch = chRef.current;
     setEnded(!!ch && t >= ch.endMs);
+    setNextIn(null);
   };
 
   const pickChapter = (i: number) => {
@@ -814,6 +837,14 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
     loop.current.fs = newFrameState();
     jump(0);
   };
+
+  // goNextRef is how the end card's countdown starts the next chapter.
+  useEffect(() => {
+    goNextRef.current = () => {
+      pickChapter(chIdxRef.current + 1);
+      setPlaying(true);
+    };
+  });
 
   const pickMode = (m: CamMode) => {
     const L = loop.current;
@@ -1033,6 +1064,9 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
           {ended && !walk && !loading && !askStart && chapter && (
             <div data-ui data-chrome="" data-end-card className="absolute bottom-4 left-1/2 z-30 flex w-[min(92%,360px)] -translate-x-1/2 flex-col items-center gap-2 rounded-2xl border border-[#2a303c] bg-[#0a0c10]/90 px-4 py-3 text-center">
               <div className="text-[13px] text-[#efe4c8]/80">{chapter.title} ends here.</div>
+              {next && nextIn !== null && (
+                <div className="text-[13px] text-[#efe4c8]/80">The next chapter plays in {nextIn}.</div>
+              )}
               {next ? (
                 <button
                   type="button"
@@ -1047,6 +1081,15 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
               ) : (
                 <button type="button" className="min-h-11 w-full rounded-full bg-[#f0d36a] px-3 py-2 text-[14px] font-semibold text-[#1a1408]" onClick={onClose}>
                   Back to the battle
+                </button>
+              )}
+              {nextIn !== null && (
+                <button
+                  type="button"
+                  className="h-10 rounded-full border border-[#39404d] bg-[#161a22] px-4 text-sm"
+                  onClick={() => setNextIn(null)}
+                >
+                  Stay here
                 </button>
               )}
               <button

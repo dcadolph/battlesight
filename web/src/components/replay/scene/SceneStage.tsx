@@ -34,7 +34,7 @@ import { kitDrawn, kitSwitch, loadKitArt, onKitArt } from './draw-kit';
 import type { FrameState, Hotspot } from './draw';
 import { camAt, groundOf, tiltWeight } from './engine';
 import type { CamMode } from './engine';
-import { namedPeople } from './people';
+import { namedPeople, scrollToShow, spokenAt } from './people';
 import type { Named } from './people';
 import FarCard from './FarCard';
 import { addPeriodLayers, applyTerrain, groundKey, groundStyle, TERRAIN_EXAGGERATION, WARM_WASH } from './ground';
@@ -260,16 +260,24 @@ function scaleFor(zoom: number, lat: number, maxPx: number): [number, string] {
 
 /** PeopleList lists the people a chapter has named so far, each with a link to a biography. When
  * the story names someone new, the panel scrolls down to that name, the newest at the foot of the
- * list, so a long list never hides the person just spoken. follow false leaves the scroll alone,
- * which only the people gate's control asks. */
-function PeopleList({ people, onOpen, follow }: { people: Named[]; onOpen: () => void; follow: boolean }) {
+ * list, and when a sentence names someone already listed, it scrolls just far enough to show
+ * them, so a long list never hides a person just spoken. spoken holds the names the playing
+ * sentence speaks, joined by a bar. follow false leaves the scroll alone, which only the people
+ * gate's control asks. */
+function PeopleList({ people, spoken, onOpen, follow }: { people: Named[]; spoken: string; onOpen: () => void; follow: boolean }) {
   const listEl = useRef<HTMLUListElement>(null);
   const seen = useRef(0);
   useEffect(() => {
     const panel = listEl.current?.closest<HTMLElement>('[data-people-panel]');
     if (follow && panel && people.length > seen.current) panel.scrollTop = panel.scrollHeight;
     seen.current = people.length;
-  }, [people.length, follow]);
+    if (!follow || !panel || !listEl.current || !spoken) return;
+    const p = panel.getBoundingClientRect();
+    const rows = spoken.split('|').map((n) => listEl.current!.querySelector(`[data-person="${CSS.escape(n)}"]`)?.getBoundingClientRect()).filter((r): r is DOMRect => !!r);
+    if (!rows.length) return;
+    const top = Math.min(...rows.map((r) => r.top)) - p.top + panel.scrollTop, bottom = Math.max(...rows.map((r) => r.bottom)) - p.top + panel.scrollTop;
+    panel.scrollTop = scrollToShow(panel.scrollTop, panel.clientHeight, top, bottom);
+  }, [people.length, spoken, follow]);
   if (!people.length) return <p className="text-[14px] leading-relaxed text-[#efe4c8]/60">No one named yet. People appear here as the story names them.</p>;
   return (
     <ul ref={listEl} className="flex flex-col gap-2">
@@ -401,6 +409,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
     everyoneRef.current = everyone;
   }, [everyone]);
   const people = useMemo(() => everyone.slice(0, named), [everyone, named]);
+  const [spoken, setSpoken] = useState('');
 
   // Escape leaves the scene as the close button does, unless the focus is in a text field or an
   // open popover such as the source credit has already used the press to close itself.
@@ -783,6 +792,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
       const shown = `${clock(L.t)} / ${clock(ch.endMs)}`;
       if (timeEl.current && timeEl.current.textContent !== shown) timeEl.current.textContent = shown;
       setNamed(everyoneRef.current.filter((n) => L.t >= n.t).length);
+      setSpoken(spokenAt(ch, L.t).join('|'));
       setChip(chipText(ch, L.t));
       setFarOn(!!ch.far && L.t >= ch.far.from && L.t < ch.far.until);
       const z = map.getZoom();
@@ -964,7 +974,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
       <h3 className="mb-1 mt-1 text-lg font-semibold text-white">{chapter.title}</h3>
       <p className="mb-5 text-[14px] text-[#efe4c8]/65">{chapter.kicker}</p>
       <div className="mb-2 text-[10px] uppercase tracking-[0.18em] text-[#efe4c8]/50">People named so far</div>
-      <PeopleList people={people} onOpen={() => setPlaying(false)} follow={!off.has('follow')} />
+      <PeopleList people={people} spoken={spoken} onOpen={() => setPlaying(false)} follow={!off.has('follow')} />
     </>
   );
 

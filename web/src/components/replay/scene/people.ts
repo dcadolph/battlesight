@@ -32,3 +32,28 @@ export function namedPeople(ch: Pick<Chapter, 'marks' | 'sentences'>): Named[] {
   }
   return [...first.values()].sort((a, b) => a.t - b.t);
 }
+
+/** spokenAt returns the names of the people the sentence playing at t names by its refs, in the
+ * order it names them, or none before the first sentence. */
+export function spokenAt(ch: Pick<Chapter, 'marks' | 'sentences'>, t: number): string[] {
+  let s: Chapter['sentences'][number] | undefined;
+  for (const x of ch.sentences) if (t >= x.at) s = x;
+  if (!s) return [];
+  const marks = new Map((ch.marks ?? []).map((m) => [m.id, m]));
+  const out: string[] = [];
+  for (const r of s.refs ?? []) {
+    const p = r.person ?? (r.mark ? marks.get(r.mark)?.person : undefined);
+    if (p && !out.includes(p.name)) out.push(p.name);
+  }
+  return out;
+}
+
+/** scrollToShow returns the scroll that shows the rows from top to bottom, in the list's scroll
+ * space, in a panel height tall now scrolled to scroll. It moves as little as it can, and when the
+ * rows do not all fit it shows their top. */
+export function scrollToShow(scroll: number, height: number, top: number, bottom: number): number {
+  if (bottom - top > height) return top;
+  if (top < scroll) return top;
+  if (bottom > scroll + height) return bottom - height;
+  return scroll;
+}

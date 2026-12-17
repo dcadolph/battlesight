@@ -12071,5 +12071,1245 @@
     "note": "Read in the archive.org OCR text at the page headed 307 (leaf 321). The detailed report (p. 316): 'nothing having been heard from him since our entrance into Maryland, it was inferred that the enemy had not yet left Virginia.' The scout's news on the night of the 28th opens the next chapter (row p-scout-lee).",
     "role": "claim",
     "side": "c"
+  },
+  {
+    "id": "ret-town-fairfield",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Fairfield",
+    "kind": "Ground",
+    "lat": 39.7873173,
+    "lon": -77.3685984,
+    "latlon_derivation": "The point Nominatim gives for OpenStreetMap relation 188991, searched 2026-12-16.",
+    "time": null,
+    "source": {
+      "title": "OpenStreetMap (ODbL)",
+      "part": "relation 188991, name tag 'Fairfield'",
+      "page": "map object",
+      "url": "https://www.openstreetmap.org/relation/188991"
+    },
+    "read": "OpenStreetMap relation 188991, name 'Fairfield', at 39.7873173, -77.3685984 as the Nominatim search service gives its point.",
+    "grade": 1,
+    "note": "Fairfield in Adams County, Pennsylvania. A town of 1863 drawn as a name only, at today's town point.",
+    "role": "ground",
+    "derive": "map-element"
+  },
+  {
+    "id": "ret-town-greencastle",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Greencastle",
+    "kind": "Ground",
+    "lat": 39.790371,
+    "lon": -77.7277714,
+    "latlon_derivation": "The point Nominatim gives for OpenStreetMap relation 188849, searched 2026-12-16.",
+    "time": null,
+    "source": {
+      "title": "OpenStreetMap (ODbL)",
+      "part": "relation 188849, name tag 'Greencastle'",
+      "page": "map object",
+      "url": "https://www.openstreetmap.org/relation/188849"
+    },
+    "read": "OpenStreetMap relation 188849, name 'Greencastle', at 39.7903710, -77.7277714 as the Nominatim search service gives its point.",
+    "grade": 1,
+    "note": "Greencastle in Franklin County, Pennsylvania. A town of 1863 drawn as a name only, at today's town point.",
+    "role": "ground",
+    "derive": "map-element"
+  },
+  {
+    "id": "ret-town-williamsport",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Williamsport",
+    "kind": "Ground",
+    "lat": 39.5993627,
+    "lon": -77.8215298,
+    "latlon_derivation": "The point Nominatim gives for OpenStreetMap relation 133706, searched 2026-12-16.",
+    "time": null,
+    "source": {
+      "title": "OpenStreetMap (ODbL)",
+      "part": "relation 133706, name tag 'Williamsport'",
+      "page": "map object",
+      "url": "https://www.openstreetmap.org/relation/133706"
+    },
+    "read": "OpenStreetMap relation 133706, name 'Williamsport', at 39.5993627, -77.8215298 as the Nominatim search service gives its point.",
+    "grade": 1,
+    "note": "Williamsport in Washington County, Maryland, on the Potomac. A town of 1863 drawn as a name only, at today's town point.",
+    "role": "ground",
+    "derive": "map-element"
+  },
+  {
+    "id": "ret-town-hagerstown",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Hagerstown",
+    "kind": "Ground",
+    "lat": 39.6430455,
+    "lon": -77.7191081,
+    "latlon_derivation": "The point Nominatim gives for OpenStreetMap relation 133712, searched 2026-12-16.",
+    "time": null,
+    "source": {
+      "title": "OpenStreetMap (ODbL)",
+      "part": "relation 133712, name tag 'Hagerstown'",
+      "page": "map object",
+      "url": "https://www.openstreetmap.org/relation/133712"
+    },
+    "read": "OpenStreetMap relation 133712, name 'Hagerstown', at 39.6430455, -77.7191081 as the Nominatim search service gives its point.",
+    "grade": 1,
+    "note": "A town of 1863 drawn as a name only, at today's town point.",
+    "role": "ground",
+    "derive": "map-element"
+  },
+  {
+    "id": "ret-town-falling-waters",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Falling Waters",
+    "kind": "Ground",
+    "lat": 39.5592639,
+    "lon": -77.8908301,
+    "latlon_derivation": "The point Nominatim gives for OpenStreetMap node 158639635, searched 2026-12-16.",
+    "time": null,
+    "source": {
+      "title": "OpenStreetMap (ODbL)",
+      "part": "node 158639635, name tag 'Falling Waters'",
+      "page": "map object",
+      "url": "https://www.openstreetmap.org/node/158639635"
+    },
+    "read": "OpenStreetMap node 158639635, name 'Falling Waters', at 39.5592639, -77.8908301 as the Nominatim search service gives its point.",
+    "grade": 1,
+    "note": "Falling Waters in Berkeley County, West Virginia (Virginia in 1863), on the south bank of the Potomac below Williamsport. A town of 1863 drawn as a name only, at today's town point.",
+    "role": "ground",
+    "derive": "map-element"
+  },
+  {
+    "id": "ret-town-downsville",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Downsville",
+    "kind": "Ground",
+    "lat": 39.5484311,
+    "lon": -77.8016612,
+    "latlon_derivation": "The point Nominatim gives for OpenStreetMap node 158248856, searched 2026-12-16.",
+    "time": null,
+    "source": {
+      "title": "OpenStreetMap (ODbL)",
+      "part": "node 158248856, name tag 'Downsville'",
+      "page": "map object",
+      "url": "https://www.openstreetmap.org/node/158248856"
+    },
+    "read": "OpenStreetMap node 158248856, name 'Downsville', at 39.5484311, -77.8016612 as the Nominatim search service gives its point.",
+    "grade": 1,
+    "note": "Downsville in Washington County, Maryland. A town of 1863 drawn as a name only, at today's town point.",
+    "role": "ground",
+    "derive": "map-element"
+  },
+  {
+    "id": "ret-town-fairplay",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Fair Play",
+    "kind": "Ground",
+    "lat": 39.5364871,
+    "lon": -77.7474933,
+    "latlon_derivation": "The point Nominatim gives for OpenStreetMap node 158410394, searched 2026-12-16.",
+    "time": null,
+    "source": {
+      "title": "OpenStreetMap (ODbL)",
+      "part": "node 158410394, name tag 'Fairplay'",
+      "page": "map object",
+      "url": "https://www.openstreetmap.org/node/158410394"
+    },
+    "read": "OpenStreetMap node 158410394, name 'Fairplay', at 39.5364871, -77.7474933 as the Nominatim search service gives its point.",
+    "grade": 1,
+    "note": "Fairplay in Washington County, Maryland. Meade's dispatch spells it 'Fair Play'. A town of 1863 drawn as a name only, at today's town point.",
+    "role": "ground",
+    "derive": "map-element"
+  },
+  {
+    "id": "ret-town-frederick",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Frederick",
+    "kind": "Ground",
+    "lat": 39.415779,
+    "lon": -77.4127562,
+    "latlon_derivation": "The point Nominatim gives for OpenStreetMap relation 133229, searched 2026-12-16.",
+    "time": null,
+    "source": {
+      "title": "OpenStreetMap (ODbL)",
+      "part": "relation 133229, name tag 'Frederick'",
+      "page": "map object",
+      "url": "https://www.openstreetmap.org/relation/133229"
+    },
+    "read": "OpenStreetMap relation 133229, name 'Frederick', at 39.4157790, -77.4127562 as the Nominatim search service gives its point.",
+    "grade": 1,
+    "note": "Frederick in Frederick County, Maryland. A town of 1863 drawn as a name only, at today's town point.",
+    "role": "ground",
+    "derive": "map-element"
+  },
+  {
+    "id": "ret-town-middletown",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Middletown",
+    "kind": "Ground",
+    "lat": 39.4437567,
+    "lon": -77.5454038,
+    "latlon_derivation": "The point Nominatim gives for OpenStreetMap relation 133238, searched 2026-12-16.",
+    "time": null,
+    "source": {
+      "title": "OpenStreetMap (ODbL)",
+      "part": "relation 133238, name tag 'Middletown'",
+      "page": "map object",
+      "url": "https://www.openstreetmap.org/relation/133238"
+    },
+    "read": "OpenStreetMap relation 133238, name 'Middletown', at 39.4437567, -77.5454038 as the Nominatim search service gives its point.",
+    "grade": 1,
+    "note": "Middletown in Frederick County, Maryland. A town of 1863 drawn as a name only, at today's town point.",
+    "role": "ground",
+    "derive": "map-element"
+  },
+  {
+    "id": "ret-town-beaver-creek",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Beaver Creek",
+    "kind": "Ground",
+    "lat": 39.5746334,
+    "lon": -77.6466063,
+    "latlon_derivation": "The point Nominatim gives for OpenStreetMap node 157643352, searched 2026-12-16.",
+    "time": null,
+    "source": {
+      "title": "OpenStreetMap (ODbL)",
+      "part": "node 157643352, name tag 'Beaver Creek'",
+      "page": "map object",
+      "url": "https://www.openstreetmap.org/node/157643352"
+    },
+    "read": "OpenStreetMap node 157643352, name 'Beaver Creek', at 39.5746334, -77.6466063 as the Nominatim search service gives its point.",
+    "grade": 2,
+    "note": "The hamlet of Beaver Creek in Washington County, Maryland, on the road from Boonsboro to Hagerstown. The itinerary's 'Beaver Creek, beyond Boonsborough' may mean the stream there, so the point is grade 2. A town of 1863 drawn as a name only, at today's town point.",
+    "role": "ground",
+    "derive": "map-element"
+  },
+  {
+    "id": "ret-13mass-july4",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Meade's army at the center on July 4",
+    "kind": "Formation",
+    "lat": 39.813194,
+    "lon": -77.236056,
+    "latlon_derivation": "The place the source names, at the point of row f-angle-point.",
+    "time": "July 4",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, No. 43, Report of Lieut. Col. N. Walter Batchelder, Thirteenth Massachusetts Infantry (August 21, 1863)",
+      "page": "p. 298",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/298/mode/1up"
+    },
+    "read": "July 3. — ... Remained there until afternoon, when we were sent to support the center, which the enemy were making desperate efforts to break. Reached the point of attack as the enemy were handsomely forced back by the Second Corps. Relieved the troops that had been engaged, built earthworks in the edge of the woods, and, after detailing a strong picket, bivouacked. July 4. — Picket skirmishing was kept up all day, with very few casualties. Rain fell nearly all day. July 5. — At daylight discovered that the enemy had retreated.",
+    "grade": 2,
+    "note": "Read in the archive.org OCR text of the scan, at the page headed 298. OCR slips are corrected only where the page plainly reads otherwise. The plan named an NPS transcription of this report; the OR page was read instead. The regiment's report stands for the Union line at the center, where the July 3 attack was driven back, so the army is drawn there on July 4. The point is the Angle (row f-angle-point).",
+    "role": "position",
+    "pieceId": "meade-army",
+    "side": "u",
+    "echelon": "army",
+    "when": {
+      "day": "1863-07-04",
+      "precision": "day"
+    },
+    "derive": "named-ground",
+    "at": "f-angle-point"
+  },
+  {
+    "id": "ret-meade-july4",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Meade on July 4 and 5",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "the morning of the 4th",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Maj. Gen. George G. Meade, U. S. Army, commanding Army of the Potomac (October 1, 1863)",
+      "page": "p. 117",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/117/mode/1up"
+    },
+    "read": "On the morning of the 4th, reconnaissances developed that the enemy had drawn back his left flank, but maintained his position in front of our left, apparently assuming a new line parallel to the mountains. On the morning of the 5th, it was ascertained the enemy was in full retreat by the Fairfield and Cashtown roads.",
+    "grade": 2,
+    "note": "Read in the archive.org OCR text of the scan, at the page headed 117. OCR slips are corrected only where the page plainly reads otherwise.",
+    "role": "claim",
+    "side": "u",
+    "when": {
+      "day": "1863-07-04",
+      "part": "morning",
+      "precision": "part"
+    }
+  },
+  {
+    "id": "ret-ewell-july4",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Lee's army on the ridge west of town, July 4",
+    "kind": "Formation",
+    "lat": 39.8321258,
+    "lon": -77.2443793,
+    "latlon_derivation": "The place the source names, at the point of row f-seminary.",
+    "time": "July 4",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Lieut. Gen. Richard S. Ewell, C. S. Army, commanding Second Army Corps",
+      "page": "p. 448",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/n461/mode/1up"
+    },
+    "read": "At night my corps fell back, as ordered, to the range of hills west of the town, taken by us on Wednesday, where we remained unmolested during July 4.",
+    "grade": 2,
+    "note": "Read in the archive.org OCR text of the scan, at the page headed 448. OCR slips are corrected only where the page plainly reads otherwise. Ewell's corps drew back onto the ridge the rest of the army held (Meade, row ret-meade-july4: 'drawn back his left flank'). The ridge taken on Wednesday, July 1, is Seminary Ridge; the point is the seminary on it (row f-seminary). Lee's detailed report: 'The army retained its position until dark' (row ret-lee-trains).",
+    "role": "position",
+    "pieceId": "lee-army",
+    "side": "c",
+    "echelon": "army",
+    "when": {
+      "day": "1863-07-04",
+      "precision": "day"
+    },
+    "derive": "named-ground",
+    "at": "f-seminary"
+  },
+  {
+    "id": "ret-imboden-rain",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "The rain on July 4",
+    "kind": "Memoir",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "Shortly after noon of the 4th",
+    "source": {
+      "title": "Battles and Leaders of the Civil War, volume 3 (1888)",
+      "part": "John D. Imboden, 'The Confederate Retreat from Gettysburg'",
+      "page": "p. 423",
+      "url": "https://archive.org/details/battlesleadersof03john/page/423/mode/1up"
+    },
+    "read": "Shortly after noon of the 4th the very windows of heaven seemed to have opened. The rain fell in blinding sheets ; the meadows were soon overflowed, and fences gave way before the raging streams.",
+    "grade": 2,
+    "note": "Read in the archive.org OCR text at the page headed 423. A postwar memoir, grade 2 as the plan rates it.",
+    "role": "claim",
+    "side": "c",
+    "when": {
+      "day": "1863-07-04",
+      "part": "afternoon",
+      "precision": "part"
+    }
+  },
+  {
+    "id": "ret-lee-trains",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "The trains and the army leave Gettysburg",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 4",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Gen. Robert E. Lee, C. S. Army, commanding Army of Northern Virginia (detailed report, January 1864)",
+      "page": "p. 322",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/n335/mode/1up"
+    },
+    "read": "The trains, with such of the wounded as could bear removal, were ordered to Williamsport on July 4, part moving through Cashtown and Greencastle, escorted by General Imboden, and the remainder by the Fairfield road. The army retained its position until dark, when it was put in motion for the Potomac by the last-named route. A heavy rain continued throughout the night, and so much impeded its progress that Ewell's corps, which brought up the rear, did not leave Gettysburg until late in the forenoon of the following day.",
+    "grade": 2,
+    "note": "Read in the archive.org OCR text of the scan, at the page headed 322. OCR slips are corrected only where the page plainly reads otherwise.",
+    "role": "claim",
+    "side": "c",
+    "when": {
+      "day": "1863-07-04",
+      "precision": "day"
+    }
+  },
+  {
+    "id": "ret-imboden-cashtown",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Imboden's train starts from Cashtown",
+    "kind": "Formation",
+    "lat": 39.884538,
+    "lon": -77.3594303,
+    "latlon_derivation": "The place the source names, at the point of row g-town-cashtown.",
+    "time": "the afternoon of the 4th",
+    "source": {
+      "title": "Battles and Leaders of the Civil War, volume 3 (1888)",
+      "part": "John D. Imboden, 'The Confederate Retreat from Gettysburg'",
+      "page": "p. 423",
+      "url": "https://archive.org/details/battlesleadersof03john/page/423/mode/1up"
+    },
+    "read": "During the storm, wagons, ambulances, and artillery carriages by hundreds — nay, by thousands — were assembling in the fields along the road from Gettysburg to Cashtown, in one confused and apparently inextricable mass. As the afternoon wore on there was no abatement in the storm. ... the head of the column was put in motion near Cashtown, and began the ascent of the mountain in the direction of Chambersburg.",
+    "grade": 2,
+    "note": "Read in the archive.org OCR text at the page headed 423. The OCR gives the hour the head moved as 'About 1 p. m.', which the page image was not checked against, so the row is read as the afternoon only. Lee's detailed report (row ret-lee-trains) sends this part of the trains 'through Cashtown and Greencastle, escorted by General Imboden'.",
+    "role": "position",
+    "pieceId": "imboden-train",
+    "side": "c",
+    "echelon": "brigade",
+    "when": {
+      "day": "1863-07-04",
+      "part": "afternoon",
+      "precision": "part"
+    },
+    "derive": "named-ground",
+    "at": "g-town-cashtown"
+  },
+  {
+    "id": "ret-train-imboden",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "How long the train was: Imboden",
+    "kind": "Memoir",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "dawn of the 5th",
+    "source": {
+      "title": "Battles and Leaders of the Civil War, volume 3 (1888)",
+      "part": "John D. Imboden, 'The Confederate Retreat from Gettysburg'",
+      "page": "p. 423",
+      "url": "https://archive.org/details/battlesleadersof03john/page/423/mode/1up"
+    },
+    "read": "It was found from the position of the head of the column west of the mountain at dawn of the 5th — the hour at which Young's cavalry and Hart's battery began the ascent of the mountain near Cashtown — that the entire column was seventeen miles long when drawn out on the road and put in motion.",
+    "grade": "C",
+    "note": "Read in the archive.org OCR text at the page headed 423. His own estimate. The park's summary says 'more than fourteen miles' (row ret-train-nps); the narration gives both.",
+    "claim_group": "train-length",
+    "role": "number",
+    "side": "c",
+    "claimant": "John D. Imboden",
+    "claimed": "1888"
+  },
+  {
+    "id": "ret-train-nps",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "How long the train was: the park's summary",
+    "kind": "Number",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 4",
+    "source": {
+      "title": "National Park Service, American Battlefield Protection Program, CWSAC Battle Summary: Gettysburg, PA (PA002)",
+      "part": "Description",
+      "page": "web page (Wayback Machine capture of December 23, 2008)",
+      "url": "https://web.archive.org/web/20081223144530/http://www.nps.gov/history/hps/abpp/battles/pa002.htm"
+    },
+    "read": "On July 4, Lee began withdrawing his army toward Williamsport on the Potomac River. His train of wounded stretched more than fourteen miles.",
+    "grade": 2,
+    "note": "The same capture row n-forces-nps reads. Against Imboden's seventeen miles (row ret-train-imboden).",
+    "claim_group": "train-length",
+    "role": "number",
+    "when": {
+      "day": "1863-07-04",
+      "precision": "day"
+    }
+  },
+  {
+    "id": "ret-imboden-greencastle",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Imboden's train at Greencastle",
+    "kind": "Formation",
+    "lat": 39.790371,
+    "lon": -77.7277714,
+    "latlon_derivation": "The place the source names, at the point of row ret-town-greencastle.",
+    "time": "daybreak on the morning of the 5th of July",
+    "source": {
+      "title": "Battles and Leaders of the Civil War, volume 3 (1888)",
+      "part": "John D. Imboden, 'The Confederate Retreat from Gettysburg'",
+      "page": "p. 425",
+      "url": "https://archive.org/details/battlesleadersof03john/page/425/mode/1up"
+    },
+    "read": "Instead of going through Chambersburg, I decided to leave the main road ... after crossing the mountains, and take \" a near cut\" across the country to Greencastle, where daybreak on the morning of the 5th of July found the head of our column. We were now twelve or fifteen miles from the Potomac at Williamsport, our point of crossing into Virginia.",
+    "grade": 2,
+    "note": "Read in the archive.org OCR text at the page headed 425. The words cut from the first sentence name where he left the main road, as 'near Fairfield', which does not fit a road from Cashtown toward Chambersburg; the row does not use them. Lee's detailed report names Greencastle on this route (row ret-lee-trains).",
+    "role": "position",
+    "pieceId": "imboden-train",
+    "side": "c",
+    "echelon": "brigade",
+    "when": {
+      "day": "1863-07-05",
+      "part": "morning",
+      "precision": "part"
+    },
+    "derive": "named-ground",
+    "at": "ret-town-greencastle"
+  },
+  {
+    "id": "ret-imboden-williamsport",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Imboden's train at Williamsport",
+    "kind": "Formation",
+    "lat": 39.5993627,
+    "lon": -77.8215298,
+    "latlon_derivation": "The place the source names, at the point of row ret-town-williamsport.",
+    "time": "the afternoon of the 5th",
+    "source": {
+      "title": "Battles and Leaders of the Civil War, volume 3 (1888)",
+      "part": "John D. Imboden, 'The Confederate Retreat from Gettysburg'",
+      "page": "p. 425",
+      "url": "https://archive.org/details/battlesleadersof03john/page/425/mode/1up"
+    },
+    "read": "After a great deal of desultory fighting and harassments along the road during the day, nearly the whole of the immense train reached Williamsport on the afternoon of the 5th. A part of it, with Hart's battery, came in next day",
+    "grade": "C",
+    "note": "Read in the archive.org OCR text at the page headed 425. Lee's detailed report says the trains 'succeeded in reaching Williamsport on the 6th' (row ret-lee-williamsport-6th). The narration gives the fifth as Imboden's account.",
+    "claim_group": "train-williamsport",
+    "role": "position",
+    "pieceId": "imboden-train",
+    "side": "c",
+    "echelon": "brigade",
+    "when": {
+      "day": "1863-07-05",
+      "part": "afternoon",
+      "precision": "part"
+    },
+    "derive": "named-ground",
+    "at": "ret-town-williamsport",
+    "claimant": "John D. Imboden",
+    "claimed": "1888"
+  },
+  {
+    "id": "ret-lee-williamsport-6th",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "When the trains reached Williamsport: Lee",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "the 6th",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Gen. Robert E. Lee, C. S. Army, commanding Army of Northern Virginia (detailed report, January 1864)",
+      "page": "p. 322",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/n335/mode/1up"
+    },
+    "read": "The great length of our trains made it difficult to guard them effectually in passing through the mountains, and a number of wagons and ambulances were captured. They succeeded in reaching Williamsport on the 6th, but were unable to cross the Potomac on account of the high stage of water.",
+    "grade": 2,
+    "note": "Read in the archive.org OCR text of the scan, at the page headed 322. OCR slips are corrected only where the page plainly reads otherwise. The OCR reads 'the Gth'. Against Imboden's 'afternoon of the 5th' (row ret-imboden-williamsport). Lee's outline report (p. 309) says the trains 'were attacked at that place on the 6th'.",
+    "claim_group": "train-williamsport",
+    "role": "claim",
+    "side": "c",
+    "when": {
+      "day": "1863-07-06",
+      "precision": "day"
+    }
+  },
+  {
+    "id": "ret-lee-gettysburg",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Lee's army leaves Gettysburg",
+    "kind": "Report",
+    "lat": 39.8309,
+    "lon": -77.2311,
+    "latlon_derivation": "The place the source names, at the point of row f-town-streets.",
+    "time": "at night",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Gen. Robert E. Lee, C. S. Army, commanding Army of Northern Virginia (outline report, July 31, 1863)",
+      "page": "p. 309",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/n322/mode/1up"
+    },
+    "read": "The army remained at Gettysburg during the 4th, and at night began to retire by the road to Fairfield, carrying with it about 4,000 prisoners. Nearly 2,000 had previously been paroled, but the enemy's numerous wounded that had fallen into our hands after the first and second days' engagements were left behind.",
+    "grade": 2,
+    "note": "Read in the archive.org OCR text of the scan, at the page headed 309. OCR slips are corrected only where the page plainly reads otherwise. The route starts from the town's point (row f-town-streets) because the report names the town.",
+    "role": "position",
+    "pieceId": "lee-army",
+    "side": "c",
+    "echelon": "army",
+    "when": {
+      "day": "1863-07-04",
+      "part": "night",
+      "precision": "part"
+    },
+    "derive": "named-ground",
+    "at": "f-town-streets"
+  },
+  {
+    "id": "ret-ewell-fairfield",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Ewell's corps, the rear guard, at Fairfield",
+    "kind": "Formation",
+    "lat": 39.7873173,
+    "lon": -77.3685984,
+    "latlon_derivation": "The place the source names, at the point of row ret-town-fairfield.",
+    "time": "4 p. m. on the 5th",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Lieut. Gen. Richard S. Ewell, C. S. Army, commanding Second Army Corps",
+      "page": "p. 448",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/n461/mode/1up"
+    },
+    "read": "By order of the commanding general, the Third Corps was to move at dark on July 4, and the First to follow with the prisoners, mine being rear guard. ... At 10 a. m. on the 5th, the other corps were not all in the road, and, consequently, mine did not take up its march till near noon, and only reached Fairfield at 4 p. m.",
+    "grade": 2,
+    "note": "Read in the archive.org OCR text of the scan, at the page headed 448. OCR slips are corrected only where the page plainly reads otherwise.",
+    "role": "position",
+    "pieceId": "ewell-corps",
+    "side": "c",
+    "echelon": "corps",
+    "when": {
+      "day": "1863-07-05",
+      "from": "16:00",
+      "precision": "hour"
+    },
+    "derive": "named-ground",
+    "at": "ret-town-fairfield"
+  },
+  {
+    "id": "ret-lee-hagerstown",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Lee's army reaches Hagerstown",
+    "kind": "Formation",
+    "lat": 39.6430455,
+    "lon": -77.7191081,
+    "latlon_derivation": "The place the source names, at the point of row ret-town-hagerstown.",
+    "time": "morning of July 7",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Gen. Robert E. Lee, C. S. Army, commanding Army of Northern Virginia (detailed report, January 1864)",
+      "page": "p. 322",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/n335/mode/1up"
+    },
+    "read": "The enemy offered no serious interruption, and, after an arduous march, we arrived at Hagerstown in the afternoon of the 6th and morning of July 7.",
+    "grade": 2,
+    "note": "Read in the archive.org OCR text of the scan, at the page headed 322. OCR slips are corrected only where the page plainly reads otherwise. Dated the 7th, when the last of the army came in. Ewell (p. 448): 'reached Hagerstown about noon of July 7.'",
+    "role": "position",
+    "pieceId": "lee-army",
+    "side": "c",
+    "echelon": "army",
+    "when": {
+      "day": "1863-07-07",
+      "part": "morning",
+      "precision": "part"
+    },
+    "derive": "named-ground",
+    "at": "ret-town-hagerstown"
+  },
+  {
+    "id": "ret-lee-leaves-hagerstown",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Lee's army leaves Hagerstown, July 12",
+    "kind": "Formation",
+    "lat": 39.6430455,
+    "lon": -77.7191081,
+    "latlon_derivation": "The place the source names, at the point of row ret-town-hagerstown.",
+    "time": "July 12, 1863, this morning",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Correspondence: Meade to Halleck, Headquarters Army of the Potomac, July 12, 1863, 4.30 p. m.",
+      "page": "p. 91",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/91/mode/1up"
+    },
+    "read": "Upon advancing my right flank across the Antietam this morning, the enemy abandoned Funkstown and Hagerstown, and my line now extends from the latter place to Fair Play.",
+    "grade": 2,
+    "note": "Read in the archive.org OCR text of the scan, at the page headed 91. OCR slips are corrected only where the page plainly reads otherwise. Meade's dispatch of 4.30 p. m. The army's march route holds at Hagerstown until this day, then takes its last leg to Falling Waters.",
+    "role": "position",
+    "pieceId": "lee-army",
+    "side": "c",
+    "echelon": "army",
+    "when": {
+      "day": "1863-07-12",
+      "part": "morning",
+      "precision": "part"
+    },
+    "derive": "named-ground",
+    "at": "ret-town-hagerstown"
+  },
+  {
+    "id": "ret-lee-davis-july7",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Lee to Davis: the Potomac unfordable",
+    "kind": "Dispatch",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "Hagerstown, July 7, 1863",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Lee to Jefferson Davis, Hagerstown, July 7, 1863",
+      "page": "p. 299",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/n312/mode/1up"
+    },
+    "read": "Before leaving Gettysburg, such of the sick and wounded as could be removed were sent back to Williamsport, but the rains that have interfered so much with our general movements have so swollen the Potomac as to render it unfordable, and they are still on the north side.",
+    "grade": 2,
+    "note": "Read in the archive.org OCR text of the scan, at the page headed 299. OCR slips are corrected only where the page plainly reads otherwise. The narration's 'so swollen the Potomac' is this letter's.",
+    "role": "claim",
+    "side": "c",
+    "when": {
+      "day": "1863-07-07",
+      "precision": "day"
+    }
+  },
+  {
+    "id": "ret-imboden-river",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "The river above the fording stage",
+    "kind": "Memoir",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "the 5th",
+    "source": {
+      "title": "Battles and Leaders of the Civil War, volume 3 (1888)",
+      "part": "John D. Imboden, 'The Confederate Retreat from Gettysburg'",
+      "page": "p. 425",
+      "url": "https://archive.org/details/battlesleadersof03john/page/425/mode/1up"
+    },
+    "read": "All this became necessary because the tremendous rains had raised the river more than ten feet above the fording stage of water, and we could not possibly cross then.",
+    "grade": 2,
+    "note": "Read in the archive.org OCR text at the page headed 425. Not spoken.",
+    "role": "claim",
+    "side": "c",
+    "when": {
+      "day": "1863-07-05",
+      "precision": "day"
+    }
+  },
+  {
+    "id": "ret-vicksburg",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Vicksburg surrenders, July 4, 1863",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 4, 1863",
+    "source": {
+      "title": "National Park Service, Vicksburg National Military Park, 'Vicksburg Siege'",
+      "part": "Surrender",
+      "page": "web page (last updated February 1, 2018)",
+      "url": "https://www.nps.gov/vick/learn/historyculture/vicksburgsiege.htm"
+    },
+    "read": "Siege of Vicksburg: May 23-July 4, 1863. ... Surrender: July 4, 1863. After 47 days of siege, the Confederate Army surrendered to General Grant, ending the 18 month campaign for Vicksburg.",
+    "grade": 2,
+    "note": "Read 2026-12-16. The corner card's point is Vicksburg's OpenStreetMap relation 7146560 at 32.3528055, -90.8777342, as Nominatim gives it; the card lies outside the chapter's box, so the row carries no coordinate. Halleck's July 7 dispatch relays Lincoln: 'We have certain information that Vicksburg surrendered to General Grant on the 4th of July' (row ret-halleck-lincoln).",
+    "role": "claim",
+    "side": "u",
+    "when": {
+      "day": "1863-07-04",
+      "precision": "day"
+    }
+  },
+  {
+    "id": "ret-halleck-lincoln",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Halleck relays Lincoln's note",
+    "kind": "Dispatch",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "Washington, D. C., July 7, 1863",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Correspondence: Halleck to Meade, Washington, July 7, 1863",
+      "page": "p. 83",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/83/mode/1up"
+    },
+    "read": "I have received from the President the following note, which I respectfully communicate: Major-General HALLECK: We have certain information that Vicksburg surrendered to General Grant on the 4th of July. Now, if General Meade can complete his work, so gloriously prosecuted thus far, by the literal or substantial destruction of Lee's army, the rebellion will be over. Yours, truly. A. LINCOLN.",
+    "grade": 2,
+    "note": "Read in the archive.org OCR text of the scan, at the page headed 83. OCR slips are corrected only where the page plainly reads otherwise. Addressed to Meade, Army of the Potomac. The plan's 'You've got them in your grip' is a lecture's paraphrase; this is the nearest text.",
+    "role": "claim",
+    "side": "u",
+    "when": {
+      "day": "1863-07-07",
+      "precision": "day"
+    }
+  },
+  {
+    "id": "ret-meade-flank",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Meade follows by a flank movement",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 5 and 6",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Maj. Gen. George G. Meade, U. S. Army, commanding Army of the Potomac (October 1, 1863)",
+      "page": "p. 117",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/117/mode/1up"
+    },
+    "read": "Major-General Sedgwick, commanding the Sixth Corps, having pushed the pursuit of the enemy as far as the Fairfield Pass, in the mountains, and reporting that the pass was a very strong one, in which a small force of the enemy could hold in check and delay for a considerable time any pursuing force, I determined to follow the enemy by a flank movement",
+    "grade": 2,
+    "note": "Read in the archive.org OCR text of the scan, at the page headed 117. OCR slips are corrected only where the page plainly reads otherwise.",
+    "role": "claim",
+    "side": "u",
+    "when": {
+      "day": "1863-07-06",
+      "precision": "day"
+    }
+  },
+  {
+    "id": "ret-meade-frederick",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Meade's headquarters at Frederick",
+    "kind": "Itinerary",
+    "lat": 39.415779,
+    "lon": -77.4127562,
+    "latlon_derivation": "The place the source names, at the point of row ret-town-frederick.",
+    "time": "July 7",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, No. 7, Itinerary of the Army of the Potomac and co-operating forces, June 5-July 31, 1863",
+      "page": "p. 146",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/146/mode/1up"
+    },
+    "read": "July 7. — Headquarters Army of the Potomac moved from Gettysburg to Frederick",
+    "grade": 2,
+    "note": "Read in the archive.org OCR text of the scan, at the page headed 146. OCR slips are corrected only where the page plainly reads otherwise. Halleck's dispatches of the same day are addressed to Meade at 'Frederick, Md.' (p. 83).",
+    "role": "position",
+    "pieceId": "meade-hq",
+    "side": "u",
+    "echelon": "headquarters",
+    "when": {
+      "day": "1863-07-07",
+      "precision": "day"
+    },
+    "derive": "named-ground",
+    "at": "ret-town-frederick"
+  },
+  {
+    "id": "ret-meade-middletown",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Meade's headquarters at Middletown",
+    "kind": "Itinerary",
+    "lat": 39.4437567,
+    "lon": -77.5454038,
+    "latlon_derivation": "The place the source names, at the point of row ret-town-middletown.",
+    "time": "July 8",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, No. 7, Itinerary of the Army of the Potomac and co-operating forces, June 5-July 31, 1863",
+      "page": "p. 146",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/146/mode/1up"
+    },
+    "read": "July 8. — Headquarters Army of the Potomac moved from Frederick to Middletown",
+    "grade": 2,
+    "note": "Read in the archive.org OCR text of the scan, at the page headed 146. OCR slips are corrected only where the page plainly reads otherwise.",
+    "role": "position",
+    "pieceId": "meade-hq",
+    "side": "u",
+    "echelon": "headquarters",
+    "when": {
+      "day": "1863-07-08",
+      "precision": "day"
+    },
+    "derive": "named-ground",
+    "at": "ret-town-middletown"
+  },
+  {
+    "id": "ret-meade-beaver-creek",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Meade's headquarters at Beaver Creek",
+    "kind": "Itinerary",
+    "lat": 39.5746334,
+    "lon": -77.6466063,
+    "latlon_derivation": "The place the source names, at the point of row ret-town-beaver-creek.",
+    "time": "July 10",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, No. 7, Itinerary of the Army of the Potomac and co-operating forces, June 5-July 31, 1863",
+      "page": "p. 146-147",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/146/mode/1up"
+    },
+    "read": "July 9. — Headquarters Army of the Potomac moved from Middletown to Turner's Gap ... July 10. — Headquarters Army of the Potomac moved from Turner's Gap to Beaver Creek, beyond Boonsborough",
+    "grade": 2,
+    "note": "Read in the archive.org OCR text of the scan, at the page headed 146 and 147. OCR slips are corrected only where the page plainly reads otherwise. Turner's Gap, the pass over South Mountain, is not drawn as a town: no OpenStreetMap place carries the name. The route crosses the mountain on the straight leg from Middletown.",
+    "role": "position",
+    "pieceId": "meade-hq",
+    "side": "u",
+    "echelon": "headquarters",
+    "when": {
+      "day": "1863-07-10",
+      "precision": "day"
+    },
+    "derive": "named-ground",
+    "at": "ret-town-beaver-creek"
+  },
+  {
+    "id": "ret-meade-line-july12",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Meade's line, Hagerstown to Fair Play",
+    "kind": "Dispatch",
+    "lat": 39.58977,
+    "lon": -77.7333,
+    "latlon_derivation": "The middle of the line the dispatch names, halfway between Hagerstown's point (row ret-town-hagerstown) and Fair Play's (row ret-town-fairplay). The line is drawn about 12 km long between them.",
+    "time": "July 12, 1863—4.30 p. m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Correspondence: Meade to Halleck, Headquarters Army of the Potomac, July 12, 1863, 4.30 p. m.",
+      "page": "p. 91",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/91/mode/1up"
+    },
+    "read": "Upon advancing my right flank across the Antietam this morning, the enemy abandoned Funkstown and Hagerstown, and my line now extends from the latter place to Fair Play.",
+    "grade": 2,
+    "note": "Read in the archive.org OCR text of the scan, at the page headed 91. OCR slips are corrected only where the page plainly reads otherwise.",
+    "role": "position",
+    "pieceId": "meade-army",
+    "side": "u",
+    "echelon": "army",
+    "when": {
+      "day": "1863-07-12",
+      "from": "16:30",
+      "precision": "minute"
+    },
+    "derive": "page-line"
+  },
+  {
+    "id": "ret-lee-line-july12",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Lee's line, Downsville to near Hagerstown",
+    "kind": "Dispatch",
+    "lat": 39.59049,
+    "lon": -77.77269,
+    "latlon_derivation": "The middle of the line the dispatch names, halfway between Downsville's point (row ret-town-downsville) and a point 2.41 km (1½ miles) from Hagerstown's point straight toward Williamsport's, standing for 'on the Hagerstown and Williamsport road, about 1½ miles from Hagerstown' (39.63255, -77.74371). The line is drawn about 10.5 km long between them.",
+    "time": "July 12, 1863—4.30 p. m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Correspondence: Meade to Halleck, Headquarters Army of the Potomac, July 12, 1863, 4.30 p. m.",
+      "page": "p. 91",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/91/mode/1up"
+    },
+    "read": "The advance of the cavalry on the right showed the enemy to be strongly posted on the Hagerstown and Williamsport road, about 1½ miles from Hagerstown. On the left, the cavalry advance showed them to be in position back of Saint James' College and at Downsville. Their position runs along the high ground from Downsville to near Hagerstown. This position they are intrenching. Batteries are established on it.",
+    "grade": 2,
+    "note": "Read in the archive.org OCR text of the scan, at the page headed 91. OCR slips are corrected only where the page plainly reads otherwise. The OCR reads '1^ miles' and 'Dpwnsville'. Meade's dispatch of the 13th: 'strongly intrenched on a ridge running from the rear of Hagerstown past Downsville to the Potomac.' Lee's detailed report (row ret-lee-position) says the position covered 'the Potomac from Williamsport to Falling Waters'.",
+    "role": "position",
+    "pieceId": "lee-army",
+    "side": "c",
+    "echelon": "army",
+    "when": {
+      "day": "1863-07-12",
+      "from": "16:30",
+      "precision": "minute"
+    },
+    "derive": "page-line"
+  },
+  {
+    "id": "ret-lee-position",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Lee's position, selected beforehand",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "the 12th",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Gen. Robert E. Lee, C. S. Army, commanding Army of Northern Virginia (detailed report, January 1864)",
+      "page": "p. 323",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/n336/mode/1up"
+    },
+    "read": "With this exception, nothing but occasional skirmishing occurred until the 12th, when the main body of the enemy arrived. The army then took a position previously selected, covering the Potomac from Williamsport to Falling Waters, where it remained for two days, with the enemy immediately in front, manifesting no disposition to attack, but throwing up intrenchments along his whole line.",
+    "grade": 2,
+    "note": "Read in the archive.org OCR text of the scan, at the page headed 323. OCR slips are corrected only where the page plainly reads otherwise. Ewell (p. 448): 'On the 11th, we were moved into line between Hagerstown and Williamsport, our right joining the left of the Third Corps, and began fortifying'.",
+    "role": "claim",
+    "side": "c",
+    "when": {
+      "day": "1863-07-12",
+      "precision": "day"
+    }
+  },
+  {
+    "id": "ret-council",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Meade's corps commanders against an attack",
+    "kind": "Dispatch",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 13, 1863—5 p. m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Correspondence: Meade to Halleck, Headquarters Army of the Potomac, July 13, 1863, 5 p. m.",
+      "page": "p. 91",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/91/mode/1up"
+    },
+    "read": "In my dispatch of yesterday I stated that it was my intention to attack the enemy to-day, unless something intervened to prevent it. Upon calling my corps commanders together and submitting the question to them, five out of six were unqualifiedly opposed to it.",
+    "grade": 2,
+    "note": "Read in the archive.org OCR text of the scan, at the page headed 91. OCR slips are corrected only where the page plainly reads otherwise. Secondary accounts give the vote as five to two (plan, claim group council-july12); none was read in this pass. The narration says what Meade's dispatch says.",
+    "claim_group": "council-july12",
+    "role": "claim",
+    "side": "u",
+    "when": {
+      "day": "1863-07-13",
+      "from": "17:00",
+      "precision": "minute"
+    }
+  },
+  {
+    "id": "ret-halleck-council",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Halleck: call no council of war",
+    "kind": "Dispatch",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 13, 1863—9.30 p. m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Correspondence: Halleck to Meade, Washington, July 13, 1863, 9.30 p. m.",
+      "page": "p. 92",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/92/mode/1up"
+    },
+    "read": "Yours of 5 p. m. is received. You are strong enough to attack and defeat the enemy before he can effect a crossing. Act upon your own judgment and make your generals execute your orders. Call no council of war. It is proverbial that councils of war never fight.",
+    "grade": 2,
+    "note": "Read in the archive.org OCR text of the scan, at the page headed 92. OCR slips are corrected only where the page plainly reads otherwise.",
+    "role": "claim",
+    "side": "u",
+    "when": {
+      "day": "1863-07-13",
+      "from": "21:30",
+      "precision": "minute"
+    }
+  },
+  {
+    "id": "ret-crossing-orders",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Orders to cross that night",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "that night",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Gen. Robert E. Lee, C. S. Army, commanding Army of Northern Virginia (detailed report, January 1864)",
+      "page": "p. 323",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/n336/mode/1up"
+    },
+    "read": "Orders were accordingly given to cross the Potomac that night, Ewell's corps by the ford at Williamsport, and those of Longstreet and Hill on the bridge. The cavalry was directed to relieve the infantry skirmishers, and bring up the rear. The movement was much retarded by a severe rain storm and the darkness of the night.",
+    "grade": 2,
+    "note": "Read in the archive.org OCR text of the scan, at the page headed 323. OCR slips are corrected only where the page plainly reads otherwise.",
+    "role": "claim",
+    "side": "c",
+    "when": {
+      "day": "1863-07-13",
+      "part": "night",
+      "precision": "part"
+    }
+  },
+  {
+    "id": "ret-ewell-ford",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Ewell's corps fords at Williamsport",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "Just before midnight",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Lieut. Gen. Richard S. Ewell, C. S. Army, commanding Second Army Corps",
+      "page": "p. 449",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/n462/mode/1up"
+    },
+    "read": "Just before midnight, my advance (Rodes' division) commenced crossing. The men had directions to sling their cartridge-boxes over their shoulders, but many rounds of ammunition were necessarily lost, as the water was up to their armpits the whole way across, sometimes deeper. By 8 o'clock my whole corps was over",
+    "grade": 2,
+    "note": "Read in the archive.org OCR text of the scan, at the page headed 449. OCR slips are corrected only where the page plainly reads otherwise. No piece is drawn for Ewell's corps alone; the narration names the ford at Williamsport, a town on the map.",
+    "role": "claim",
+    "side": "c",
+    "when": {
+      "day": "1863-07-13",
+      "part": "night",
+      "precision": "part"
+    }
+  },
+  {
+    "id": "ret-crossing-done",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "The army across by 1 p.m., July 14",
+    "kind": "Report",
+    "lat": 39.5592639,
+    "lon": -77.8908301,
+    "latlon_derivation": "The place the source names, at the point of row ret-town-falling-waters.",
+    "time": "1 p. m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Gen. Robert E. Lee, C. S. Army, commanding Army of Northern Virginia (outline report, July 31, 1863)",
+      "page": "p. 310",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/n323/mode/1up"
+    },
+    "read": "Ewell's corps forded the river at Williamsport. Those of Longstreet and Hill crossed upon the bridge. Owing to the condition of the roads, the troops did not reach the bridge until after daylight on the 14th, and the crossing was not completed until 1 p. m., when the bridge was removed.",
+    "grade": 2,
+    "note": "Read in the archive.org OCR text of the scan, at the page headed 310. OCR slips are corrected only where the page plainly reads otherwise. Lee's outline report puts the bridge 'at Falling Waters' (p. 309). The bridge's own place is not given, so the army is drawn into the town the reports name, on the south bank, where it fades.",
+    "role": "position",
+    "pieceId": "lee-army",
+    "side": "c",
+    "echelon": "army",
+    "when": {
+      "day": "1863-07-14",
+      "from": "13:00",
+      "precision": "hour"
+    },
+    "derive": "named-ground",
+    "at": "ret-town-falling-waters"
+  },
+  {
+    "id": "ret-pettigrew",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Heth's rear guard and Pettigrew",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "about 11 a. m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Gen. Robert E. Lee, C. S. Army, commanding Army of Northern Virginia (detailed report, January 1864)",
+      "page": "p. 323",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/n336/mode/1up"
+    },
+    "read": "Heth's division was halted about a mile and a half from the bridge, to protect the passage of the column. No interruption was offered by the enemy until about 11 a. m., when his cavalry, supported by artillery, appeared in front of General Heth. A small number in advance of the main body was mistaken for our own cavalry retiring ... and was suffered to approach our lines. ... but Brigadier-General Pettigrew, an officer of great merit and promise, was mortally wounded in the encounter. He survived his removal to Virginia only a few days.",
+    "grade": 2,
+    "note": "Read in the archive.org OCR text of the scan, at the page headed 323. OCR slips are corrected only where the page plainly reads otherwise. Not drawn: the report gives a distance from a bridge whose place is not given, and no direction. The outline report (p. 310) has Pettigrew 'mortally wounded in an attack made by a small body of cavalry'.",
+    "role": "claim",
+    "side": "c",
+    "when": {
+      "day": "1863-07-14",
+      "from": "11:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "ret-meade-falling-waters",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "The cavalry overtakes the rear guard",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "the morning of the 14th",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Maj. Gen. George G. Meade, U. S. Army, commanding Army of the Potomac (October 1, 1863)",
+      "page": "p. 118",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/118/mode/1up"
+    },
+    "read": "The 13th was occupied in reconnaissances of the enemy's position and preparations for attack, but, on advancing on the morning of the 14th, it was ascertained he had retired the night previous by a bridge at Falling Waters and the ford at Williamsport. The cavalry in pursuit overtook the rear guard at Falling Waters, capturing two guns and numerous prisoners.",
+    "grade": 2,
+    "note": "Read in the archive.org OCR text of the scan, at the page headed 118. OCR slips are corrected only where the page plainly reads otherwise.",
+    "role": "claim",
+    "side": "u",
+    "when": {
+      "day": "1863-07-14",
+      "part": "morning",
+      "precision": "part"
+    }
+  },
+  {
+    "id": "ret-meade-july14",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Meade finds the lines empty",
+    "kind": "Dispatch",
+    "lat": 39.59049,
+    "lon": -77.77269,
+    "latlon_derivation": "The army is drawn onto the line it reached, the Confederate line of row ret-lee-line-july12, at that row's point.",
+    "time": "July 14, 1863— 11 a. m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Correspondence: Meade to Halleck, Headquarters Army of the Potomac, July 14, 1863, 11 a. m.",
+      "page": "p. 92",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/92/mode/1up"
+    },
+    "read": "On advancing my army this morning, with a view of ascertaining the exact position of the enemy and attacking him if the result of the examination should justify me, I found, on reaching his lines, that they were evacuated. I immediately put my army in pursuit, the cavalry in advance. At this period my forces occupy Williamsport, but I have not yet heard from the advance on Falling Waters, where it is reported he crossed his infantry on a bridge.",
+    "grade": 2,
+    "note": "Read in the archive.org OCR text of the scan, at the page headed 92. OCR slips are corrected only where the page plainly reads otherwise.",
+    "role": "position",
+    "pieceId": "meade-army",
+    "side": "u",
+    "echelon": "army",
+    "when": {
+      "day": "1863-07-14",
+      "from": "11:00",
+      "precision": "hour"
+    },
+    "derive": "page-line"
+  },
+  {
+    "id": "ret-lincoln-letter",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Lincoln's unsent letter to Meade",
+    "kind": "Letter",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 14, 1863",
+    "source": {
+      "title": "American Battlefield Trust, 'Lincoln's Unsent Letter to George Meade'",
+      "part": "From Abraham Lincoln to George G. Meade [Draft], July 14, 1863",
+      "page": "web page (primary source transcription)",
+      "url": "https://www.battlefields.org/learn/primary-sources/lincolns-unsent-letter-george-meade"
+    },
+    "read": "Executive Mansion, Washington, July 14, 1863. Major General Meade I have just seen your despatch to Gen. Halleck, asking to be relieved of your command, because of a supposed censure of mine ... Your golden opportunity is gone, and I am distressed immeasurably because of it-- ... [Endorsed on Envelope by Lincoln:] To Gen. Meade, never sent, or signed.",
+    "grade": 2,
+    "note": "Read 2026-12-16. The Library of Congress original (loc.gov/item/mal2480600/) was not opened: the site refuses automated reads. House Divided prints Lincoln's spelling, 'immeasureably' (row ret-lincoln-letter-hd); the caption follows the Trust's modern spelling.",
+    "role": "claim",
+    "side": "u",
+    "when": {
+      "day": "1863-07-14",
+      "precision": "day"
+    }
+  },
+  {
+    "id": "ret-lincoln-letter-hd",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Lincoln's unsent letter, House Divided text",
+    "kind": "Letter",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 14, 1863",
+    "source": {
+      "title": "House Divided Project, Dickinson College, Lincoln's Writings",
+      "part": "Letter to George Meade (July 14, 1863), searchable text",
+      "page": "web page",
+      "url": "https://housedivided.dickinson.edu/sites/lincoln/letter-to-george-meade-july-14-1863/"
+    },
+    "read": "It would be unreasonable to expect, and I do not expect you can now effect much. Your golden opportunity is gone, and I am distressed immeasureably because of it. I beg you will not consider this a prossecution, or persecution of yourself.",
+    "grade": 2,
+    "note": "Read 2026-12-16. Lincoln's own spellings kept; the page also gives the endorsement 'To Gen. Meade, never sent, or signed.'",
+    "role": "claim",
+    "side": "u",
+    "when": {
+      "day": "1863-07-14",
+      "precision": "day"
+    }
   }
 ]

@@ -37,7 +37,7 @@
     },
     {
       "name": "After",
-      "card": "After the battle. Thursday, November 19, 1863."
+      "card": "After the battle."
     }
   ],
   "chapters": [
@@ -9401,6 +9401,1006 @@
             "dz": 0.08
           }
         ]
+      }
+    },
+    {
+      "id": "road-south",
+      "day": "July 4 to 14",
+      "act": "After",
+      "clock": [
+        {
+          "at": 0,
+          "text": "July 4",
+          "row": "ret-13mass-july4"
+        },
+        {
+          "at": 11100,
+          "text": "July 4 \u00b7 afternoon",
+          "row": "ret-imboden-cashtown"
+        },
+        {
+          "at": 26900,
+          "text": "July 4 \u00b7 night",
+          "row": "ret-lee-gettysburg"
+        },
+        {
+          "at": 41400,
+          "text": "July 5",
+          "row": "ret-imboden-greencastle"
+        },
+        {
+          "at": 50900,
+          "text": "July 7",
+          "row": "ret-lee-hagerstown"
+        },
+        {
+          "at": 69200,
+          "text": "July 8",
+          "row": "ret-meade-middletown"
+        },
+        {
+          "at": 71200,
+          "text": "July 10",
+          "row": "ret-meade-beaver-creek"
+        },
+        {
+          "at": 73600,
+          "text": "July 12",
+          "row": "ret-meade-line-july12"
+        },
+        {
+          "at": 82500,
+          "text": "July 13",
+          "row": "ret-council"
+        },
+        {
+          "at": 91800,
+          "text": "July 13 \u00b7 night",
+          "row": "ret-crossing-orders"
+        },
+        {
+          "at": 100700,
+          "text": "July 14 \u00b7 about 11 a.m.",
+          "row": "ret-pettigrew"
+        },
+        {
+          "at": 105300,
+          "text": "July 14 \u00b7 1 p.m.",
+          "row": "ret-crossing-done"
+        }
+      ],
+      "title": "The Road South",
+      "kicker": "Gettysburg \u00b7 July 4 to 14, 1863",
+      "frame": [
+        39.65,
+        -77.56
+      ],
+      "ground": {
+        "low": 100,
+        "high": 620,
+        "exaggeration": 1.8,
+        "scale": "county",
+        "modern": true,
+        "period": "period-1863.json",
+        "rivers": "road-south-rivers.geojson",
+        "credit": "Modern physical ground: relief from Mapzen terrain tiles (USGS, NASA SRTM), rivers from Natural Earth (public domain). Towns are 1863 names only, at today's points from OpenStreetMap. Around Gettysburg only, 1863 woods, fences, roads, and buildings from National Park Service GIS. Columns and lines from the Official Records and Imboden's account; the route between towns drawn by us."
+      },
+      "endMs": 123227,
+      "sentences": [
+        {
+          "at": 2400,
+          "text": "Saturday, July fourth, 1863. The two armies still face each other at Gettysburg, and rain falls nearly all day.",
+          "clip": "road-south-n0.m4a"
+        },
+        {
+          "at": 11100,
+          "text": "Late that day, a train of wagons and ambulances full of wounded starts west from Cashtown, guarded by John Imboden's cavalry.",
+          "clip": "road-south-n1.m4a",
+          "refs": [
+            {
+              "text": "John Imboden's",
+              "person": {
+                "name": "John D. Imboden",
+                "link": "https://en.wikipedia.org/wiki/John_D._Imboden"
+              }
+            }
+          ]
+        },
+        {
+          "at": 19900,
+          "text": "Imboden later put the train at seventeen miles long. The park's own summary says more than fourteen.",
+          "clip": "road-south-n2.m4a",
+          "refs": [
+            {
+              "text": "Imboden",
+              "person": {
+                "name": "John D. Imboden",
+                "link": "https://en.wikipedia.org/wiki/John_D._Imboden"
+              }
+            }
+          ]
+        },
+        {
+          "at": 26900,
+          "text": "That night Lee's army began to retire by the road to Fairfield, carrying about four thousand prisoners.",
+          "clip": "road-south-n3.m4a",
+          "refs": [
+            {
+              "text": "Lee's",
+              "person": {
+                "name": "Robert E. Lee",
+                "link": "https://en.wikipedia.org/wiki/Robert_E._Lee"
+              }
+            }
+          ]
+        },
+        {
+          "at": 34200,
+          "text": "The same day, far to the southwest, Vicksburg surrendered to Grant after a siege of forty-seven days.",
+          "clip": "road-south-n4.m4a",
+          "refs": [
+            {
+              "text": "Grant",
+              "person": {
+                "name": "Ulysses S. Grant",
+                "link": "https://en.wikipedia.org/wiki/Ulysses_S._Grant"
+              }
+            }
+          ]
+        },
+        {
+          "at": 41400,
+          "text": "On July fifth, by Imboden's account, the train came through Greencastle to Williamsport, while Ewell's corps, the army's rear guard, reached Fairfield.",
+          "clip": "road-south-n5.m4a",
+          "refs": [
+            {
+              "text": "Ewell's",
+              "person": {
+                "name": "Richard S. Ewell",
+                "link": "https://en.wikipedia.org/wiki/Richard_S._Ewell"
+              }
+            }
+          ]
+        },
+        {
+          "at": 50900,
+          "text": "By July seventh the army was at Hagerstown, and Lee wrote that the rains had so swollen the Potomac that it could not be forded.",
+          "clip": "road-south-n6.m4a",
+          "refs": [
+            {
+              "text": "Lee",
+              "person": {
+                "name": "Robert E. Lee",
+                "link": "https://en.wikipedia.org/wiki/Robert_E._Lee"
+              }
+            }
+          ]
+        },
+        {
+          "at": 59600,
+          "text": "That day Halleck passed Meade a note from Lincoln: if Meade could destroy Lee's army, the rebellion would be over.",
+          "clip": "road-south-n7.m4a",
+          "refs": [
+            {
+              "text": "Halleck",
+              "person": {
+                "name": "Henry W. Halleck",
+                "link": "https://en.wikipedia.org/wiki/Henry_Halleck"
+              }
+            },
+            {
+              "text": "Meade a note",
+              "person": {
+                "name": "George Meade",
+                "link": "https://en.wikipedia.org/wiki/George_Meade"
+              }
+            },
+            {
+              "text": "Lincoln",
+              "person": {
+                "name": "Abraham Lincoln",
+                "link": "https://en.wikipedia.org/wiki/Abraham_Lincoln"
+              }
+            }
+          ]
+        },
+        {
+          "at": 67000,
+          "text": "Meade followed by way of Frederick, and crossed South Mountain to Beaver Creek by July tenth.",
+          "clip": "road-south-n8.m4a",
+          "refs": [
+            {
+              "text": "Meade",
+              "person": {
+                "name": "George Meade",
+                "link": "https://en.wikipedia.org/wiki/George_Meade"
+              }
+            }
+          ]
+        },
+        {
+          "at": 73600,
+          "text": "On July twelfth his army came up against Lee's line, dug in on the high ground from near Hagerstown to Downsville, covering the river.",
+          "clip": "road-south-n9.m4a",
+          "refs": [
+            {
+              "text": "Lee's",
+              "person": {
+                "name": "Robert E. Lee",
+                "link": "https://en.wikipedia.org/wiki/Robert_E._Lee"
+              }
+            }
+          ]
+        },
+        {
+          "at": 82500,
+          "text": "Meade meant to attack on the thirteenth, but five of the six corps commanders he asked were against it. Halleck replied, \"Call no council of war.\"",
+          "clip": "road-south-n10.m4a",
+          "refs": [
+            {
+              "text": "Meade",
+              "person": {
+                "name": "George Meade",
+                "link": "https://en.wikipedia.org/wiki/George_Meade"
+              }
+            },
+            {
+              "text": "Halleck",
+              "person": {
+                "name": "Henry W. Halleck",
+                "link": "https://en.wikipedia.org/wiki/Henry_Halleck"
+              }
+            }
+          ]
+        },
+        {
+          "at": 91800,
+          "text": "That night, in heavy rain, Ewell's corps forded the river at Williamsport, and Longstreet's and Hill's corps crossed on a bridge at Falling Waters.",
+          "clip": "road-south-n11.m4a",
+          "refs": [
+            {
+              "text": "Ewell's",
+              "person": {
+                "name": "Richard S. Ewell",
+                "link": "https://en.wikipedia.org/wiki/Richard_S._Ewell"
+              }
+            },
+            {
+              "text": "Longstreet's",
+              "person": {
+                "name": "James Longstreet",
+                "link": "https://en.wikipedia.org/wiki/James_Longstreet"
+              }
+            },
+            {
+              "text": "Hill's",
+              "person": {
+                "name": "A. P. Hill",
+                "link": "https://en.wikipedia.org/wiki/A._P._Hill"
+              }
+            }
+          ]
+        },
+        {
+          "at": 100700,
+          "text": "At Falling Waters, Union cavalry struck Heth's rear guard, and Pettigrew was mortally wounded. By one in the afternoon of July fourteenth, the army was across.",
+          "clip": "road-south-n12.m4a",
+          "refs": [
+            {
+              "text": "Heth's",
+              "person": {
+                "name": "Henry Heth",
+                "link": "https://en.wikipedia.org/wiki/Henry_Heth"
+              }
+            },
+            {
+              "text": "Pettigrew",
+              "person": {
+                "name": "J. Johnston Pettigrew",
+                "link": "https://en.wikipedia.org/wiki/J._Johnston_Pettigrew"
+              }
+            }
+          ]
+        },
+        {
+          "at": 111200,
+          "text": "That day Lincoln wrote a letter to General Meade that he never sent: \"Your golden opportunity is gone, and I am distressed immeasurably because of it.\"",
+          "clip": "road-south-n13.m4a",
+          "refs": [
+            {
+              "text": "Lincoln",
+              "person": {
+                "name": "Abraham Lincoln",
+                "link": "https://en.wikipedia.org/wiki/Abraham_Lincoln"
+              }
+            },
+            {
+              "text": "General Meade",
+              "person": {
+                "name": "George Meade",
+                "link": "https://en.wikipedia.org/wiki/George_Meade"
+              }
+            }
+          ]
+        }
+      ],
+      "pieces": [
+        {
+          "id": "lee-gettysburg",
+          "name": "Lee's army",
+          "side": "c",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.8321258,
+              "lon": -77.2443793,
+              "face": 0,
+              "len": 4500,
+              "depth": 120,
+              "row": "ret-ewell-july4"
+            }
+          ],
+          "alpha": [
+            [
+              28400,
+              1
+            ],
+            [
+              30400,
+              0
+            ]
+          ],
+          "named": [
+            [
+              3000,
+              29400
+            ]
+          ]
+        },
+        {
+          "id": "meade-gettysburg",
+          "name": "Meade's army",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.813194,
+              "lon": -77.236056,
+              "face": 180,
+              "len": 4500,
+              "depth": 120,
+              "row": "ret-13mass-july4"
+            }
+          ],
+          "alpha": [
+            [
+              34200,
+              1
+            ],
+            [
+              35700,
+              0
+            ]
+          ],
+          "named": [
+            [
+              3300,
+              34200
+            ]
+          ]
+        },
+        {
+          "id": "lee-line",
+          "name": "Lee's line",
+          "side": "c",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 74200,
+              "lat": 39.59049,
+              "lon": -77.77269,
+              "face": 332,
+              "len": 10500,
+              "depth": 300,
+              "row": "ret-lee-line-july12"
+            },
+            {
+              "t": 93000,
+              "lat": 39.59049,
+              "lon": -77.77269,
+              "face": 332,
+              "len": 10500,
+              "depth": 300,
+              "row": "ret-lee-line-july12",
+              "ease": "stop"
+            },
+            {
+              "t": 105900,
+              "lat": 39.5592639,
+              "lon": -77.8908301,
+              "face": 332,
+              "len": 1500,
+              "depth": 300,
+              "row": "ret-crossing-done",
+              "ease": "march"
+            }
+          ],
+          "alpha": [
+            [
+              74200,
+              0
+            ],
+            [
+              75200,
+              1
+            ],
+            [
+              104900,
+              1
+            ],
+            [
+              106300,
+              0
+            ]
+          ],
+          "named": [
+            [
+              74800,
+              103700
+            ]
+          ]
+        },
+        {
+          "id": "meade-line",
+          "name": "Meade's line",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 73900,
+              "lat": 39.58977,
+              "lon": -77.7333,
+              "face": 168,
+              "len": 12000,
+              "depth": 300,
+              "row": "ret-meade-line-july12"
+            },
+            {
+              "t": 101300,
+              "lat": 39.58977,
+              "lon": -77.7333,
+              "face": 168,
+              "len": 12000,
+              "depth": 300,
+              "row": "ret-meade-line-july12",
+              "ease": "stop"
+            },
+            {
+              "t": 106300,
+              "lat": 39.59049,
+              "lon": -77.77269,
+              "face": 152,
+              "len": 10500,
+              "depth": 300,
+              "row": "ret-meade-july14",
+              "ease": "march"
+            }
+          ],
+          "alpha": [
+            [
+              73900,
+              0
+            ],
+            [
+              74900,
+              1
+            ]
+          ],
+          "named": [
+            [
+              74600,
+              123227
+            ]
+          ]
+        }
+      ],
+      "names": [
+        {
+          "kind": "river",
+          "a": [
+            39.5689,
+            -77.8558
+          ],
+          "b": [
+            39.5154,
+            -77.86
+          ],
+          "at": [
+            39.535,
+            -77.868
+          ],
+          "text": "Potomac River"
+        },
+        {
+          "kind": "ridge",
+          "a": [
+            39.42,
+            -77.64
+          ],
+          "b": [
+            39.76,
+            -77.47
+          ],
+          "at": [
+            39.66,
+            -77.505
+          ],
+          "text": "South Mountain"
+        }
+      ],
+      "places": [
+        {
+          "at": [
+            39.5484311,
+            -77.8016612
+          ],
+          "text": "Downsville",
+          "size": 11.5
+        }
+      ],
+      "routes": [
+        {
+          "id": "imboden",
+          "name": "Imboden's wagon train",
+          "side": "c",
+          "towns": [
+            {
+              "name": "Cashtown",
+              "at": [
+                39.884538,
+                -77.3594303
+              ],
+              "t": 12600,
+              "row": "ret-imboden-cashtown"
+            },
+            {
+              "name": "Greencastle",
+              "at": [
+                39.790371,
+                -77.7277714
+              ],
+              "t": 43000,
+              "row": "ret-imboden-greencastle"
+            },
+            {
+              "name": "Williamsport",
+              "at": [
+                39.5993627,
+                -77.8215298
+              ],
+              "t": 45000,
+              "row": "ret-imboden-williamsport"
+            }
+          ]
+        },
+        {
+          "id": "lee",
+          "name": "Lee's army",
+          "side": "c",
+          "towns": [
+            {
+              "name": "Gettysburg",
+              "at": [
+                39.8309,
+                -77.2311
+              ],
+              "t": 28100,
+              "row": "ret-lee-gettysburg"
+            },
+            {
+              "name": "Fairfield",
+              "at": [
+                39.7873173,
+                -77.3685984
+              ],
+              "t": 46600,
+              "row": "ret-ewell-fairfield"
+            },
+            {
+              "name": "Hagerstown",
+              "at": [
+                39.6430455,
+                -77.7191081
+              ],
+              "t": 53500,
+              "row": "ret-lee-hagerstown"
+            },
+            {
+              "name": "Hagerstown",
+              "at": [
+                39.6430455,
+                -77.7191081
+              ],
+              "t": 82200,
+              "row": "ret-lee-leaves-hagerstown"
+            },
+            {
+              "name": "Falling Waters",
+              "at": [
+                39.5592639,
+                -77.8908301
+              ],
+              "t": 105900,
+              "row": "ret-crossing-done"
+            }
+          ]
+        },
+        {
+          "id": "meade",
+          "name": "Meade's headquarters",
+          "side": "u",
+          "towns": [
+            {
+              "name": "Frederick",
+              "at": [
+                39.415779,
+                -77.4127562
+              ],
+              "t": 67600,
+              "row": "ret-meade-frederick"
+            },
+            {
+              "name": "Middletown",
+              "at": [
+                39.4437567,
+                -77.5454038
+              ],
+              "t": 69200,
+              "row": "ret-meade-middletown"
+            },
+            {
+              "name": "Beaver Creek",
+              "at": [
+                39.5746334,
+                -77.6466063
+              ],
+              "t": 71200,
+              "row": "ret-meade-beaver-creek"
+            }
+          ]
+        }
+      ],
+      "far": {
+        "text": "Vicksburg surrenders to Grant after a siege of 47 days.",
+        "date": "July 4, 1863",
+        "at": [
+          32.3528055,
+          -90.8777342
+        ],
+        "from": 34500,
+        "until": 42000,
+        "row": "ret-vicksburg"
+      },
+      "camera": {
+        "views": {
+          "field": {
+            "top": {
+              "c": [
+                -77.238,
+                39.8235
+              ],
+              "z": 12.2,
+              "p": 0,
+              "b": 0,
+              "n": 1.0
+            },
+            "tilt": {
+              "c": [
+                -77.238,
+                39.81697087077528
+              ],
+              "z": 12.25,
+              "p": 42,
+              "b": 0,
+              "n": 1.0
+            }
+          },
+          "west": {
+            "top": {
+              "c": [
+                -77.33,
+                39.835
+              ],
+              "z": 10.75,
+              "p": 0,
+              "b": 0,
+              "n": 1.0
+            },
+            "tilt": {
+              "c": [
+                -77.33,
+                39.81716189327496
+              ],
+              "z": 10.8,
+              "p": 42,
+              "b": 0,
+              "n": 1.0
+            }
+          },
+          "west2": {
+            "top": {
+              "c": [
+                -77.4,
+                39.84
+              ],
+              "z": 10.6,
+              "p": 0,
+              "b": 0,
+              "n": 1.0
+            },
+            "tilt": {
+              "c": [
+                -77.4,
+                39.82020738133841
+              ],
+              "z": 10.65,
+              "p": 42,
+              "b": 0,
+              "n": 1.0
+            }
+          },
+          "county": {
+            "top": {
+              "c": [
+                -77.54,
+                39.655
+              ],
+              "z": 9.2,
+              "p": 0,
+              "b": 0,
+              "n": 1.0
+            },
+            "tilt": {
+              "c": [
+                -77.54,
+                39.60276696620223
+              ],
+              "z": 9.25,
+              "p": 42,
+              "b": 0,
+              "n": 1.0
+            }
+          },
+          "train": {
+            "top": {
+              "c": [
+                -77.56,
+                39.72
+              ],
+              "z": 9.95,
+              "p": 0,
+              "b": 0,
+              "n": 1.0,
+              "nc": [
+                -77.6,
+                39.71
+              ]
+            },
+            "tilt": {
+              "c": [
+                -77.56,
+                39.68894205228476
+              ],
+              "z": 10.0,
+              "p": 42,
+              "b": 0,
+              "n": 1.0,
+              "nc": [
+                -77.6,
+                39.71
+              ]
+            }
+          },
+          "potomac": {
+            "top": {
+              "c": [
+                -77.75,
+                39.62
+              ],
+              "z": 10.75,
+              "p": 0,
+              "b": 0,
+              "n": 1.0
+            },
+            "tilt": {
+              "c": [
+                -77.75,
+                39.60216189327495
+              ],
+              "z": 10.8,
+              "p": 42,
+              "b": 0,
+              "n": 1.0
+            }
+          },
+          "meade": {
+            "top": {
+              "c": [
+                -77.46,
+                39.585
+              ],
+              "z": 9.45,
+              "p": 0,
+              "b": 0,
+              "n": 1.0,
+              "nc": [
+                -77.45,
+                39.56
+              ]
+            },
+            "tilt": {
+              "c": [
+                -77.46,
+                39.541077429121636
+              ],
+              "z": 9.5,
+              "p": 42,
+              "b": 0,
+              "n": 1.0,
+              "nc": [
+                -77.45,
+                39.56
+              ]
+            }
+          },
+          "lines": {
+            "top": {
+              "c": [
+                -77.765,
+                39.59
+              ],
+              "z": 10.7,
+              "p": 0,
+              "b": 0,
+              "n": 1.0
+            },
+            "tilt": {
+              "c": [
+                -77.765,
+                39.57153283379983
+              ],
+              "z": 10.75,
+              "p": 42,
+              "b": 0,
+              "n": 1.0
+            }
+          },
+          "lines2": {
+            "top": {
+              "c": [
+                -77.77,
+                39.586
+              ],
+              "z": 10.75,
+              "p": 0,
+              "b": 0,
+              "n": 1.0
+            },
+            "tilt": {
+              "c": [
+                -77.77,
+                39.568161893274954
+              ],
+              "z": 10.8,
+              "p": 42,
+              "b": 0,
+              "n": 1.0
+            }
+          },
+          "crossing": {
+            "top": {
+              "c": [
+                -77.825,
+                39.583
+              ],
+              "z": 10.75,
+              "p": 0,
+              "b": 0,
+              "n": 1.0,
+              "nc": [
+                -77.85,
+                39.57
+              ]
+            },
+            "tilt": {
+              "c": [
+                -77.825,
+                39.565161893274954
+              ],
+              "z": 10.8,
+              "p": 42,
+              "b": 0,
+              "n": 1.0,
+              "nc": [
+                -77.85,
+                39.57
+              ]
+            }
+          }
+        },
+        "beats": [
+          {
+            "view": "field",
+            "t": 0
+          },
+          {
+            "view": "west",
+            "from": 11300,
+            "to": 14500
+          },
+          {
+            "view": "west2",
+            "from": 20100,
+            "to": 22900
+          },
+          {
+            "view": "west",
+            "from": 27100,
+            "to": 29500
+          },
+          {
+            "view": "county",
+            "from": 34400,
+            "to": 37200
+          },
+          {
+            "view": "train",
+            "from": 41600,
+            "to": 44400
+          },
+          {
+            "view": "potomac",
+            "from": 51100,
+            "to": 53900
+          },
+          {
+            "view": "county",
+            "from": 60200,
+            "to": 63000
+          },
+          {
+            "view": "meade",
+            "from": 67200,
+            "to": 69600
+          },
+          {
+            "view": "lines",
+            "from": 73800,
+            "to": 76600
+          },
+          {
+            "view": "lines2",
+            "from": 82900,
+            "to": 86500
+          },
+          {
+            "view": "crossing",
+            "from": 92000,
+            "to": 95000
+          },
+          {
+            "view": "county",
+            "from": 111600,
+            "to": 115200
+          }
+        ],
+        "narrow": 1.0
       }
     },
     {

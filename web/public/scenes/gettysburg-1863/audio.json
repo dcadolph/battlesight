@@ -310,5 +310,61 @@
   "invasion-n11.m4a": {
     "ms": 9280,
     "textHash": "63fc32fa173e620c27438d8dcdd75a8efb501eafffa5f7ef2ae694426e2ae29d"
+  },
+  "road-south-n0.m4a": {
+    "ms": 7680,
+    "textHash": "8aa6c51e0283343751c1ef2ea6f156c5e406003b3cc961ab706874dfb7cd175d"
+  },
+  "road-south-n1.m4a": {
+    "ms": 7787,
+    "textHash": "c3ea2acfe7797f2a20e95666a7ba33c6444aac7b32ff11413b1ad410d4a80055"
+  },
+  "road-south-n2.m4a": {
+    "ms": 5995,
+    "textHash": "fd632ef1c70e07ac2d9464568204ff02ea8d6e765e7e4ceff5d40d2ed9d7e826"
+  },
+  "road-south-n3.m4a": {
+    "ms": 6208,
+    "textHash": "7b3b271803d2793b56538d75f312d2259afd52e7f3a9625ee696b32d89e6b0d9"
+  },
+  "road-south-n4.m4a": {
+    "ms": 6165,
+    "textHash": "08c8a3209949581c02ff6207e103f8d266714c9c8bd3c8d00abd3949cfc102f9"
+  },
+  "road-south-n5.m4a": {
+    "ms": 8491,
+    "textHash": "51bf6408786b5da55bf0018f24903cd0f01d70de92da4979eae01f9f9d0fc327"
+  },
+  "road-south-n6.m4a": {
+    "ms": 7637,
+    "textHash": "e5e2037568d13dd14a711e2a7e5249da6b24d6dcc028600683fcde2fe9a69655"
+  },
+  "road-south-n7.m4a": {
+    "ms": 6357,
+    "textHash": "6887bfd08fb4455417cab3f609b532d199ee9f5f49c24341570e65b440497966"
+  },
+  "road-south-n8.m4a": {
+    "ms": 5547,
+    "textHash": "c0038d4f467c19367296dee116087617bd65c366e34e6ecebd3597b965ada31d"
+  },
+  "road-south-n9.m4a": {
+    "ms": 7808,
+    "textHash": "996ffe16678a271df12644c98b8de0ac7364e0e827c61d7010a29d250441248f"
+  },
+  "road-south-n10.m4a": {
+    "ms": 8213,
+    "textHash": "562a0bc1c66cbaa0a1817db51d1224bc8c0c42cc737f4db67ebd472d0fe56466"
+  },
+  "road-south-n11.m4a": {
+    "ms": 7808,
+    "textHash": "199ebb54ab722e34a956af1e77f5a7cee47790039e846660970dc6015c4812ca"
+  },
+  "road-south-n12.m4a": {
+    "ms": 9493,
+    "textHash": "4686343a3fe97dc4c2bcfcbaf25e2d77594e106094ebfa3ea5c08b191b60528c"
+  },
+  "road-south-n13.m4a": {
+    "ms": 8427,
+    "textHash": "66859575eaff0f31f7c8bf379374a096e706b17e1e9e9127d0f0876c520f339e"
   }
 }

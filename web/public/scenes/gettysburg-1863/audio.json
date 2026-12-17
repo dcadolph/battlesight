@@ -262,5 +262,53 @@
   "ten-roads-n11.m4a": {
     "ms": 7957,
     "textHash": "ee6b4a45741eee7131f62dbe58a8a755685a3ca3f10f22abbcd1617936da4ac4"
+  },
+  "invasion-n0.m4a": {
+    "ms": 10859,
+    "textHash": "b83f5802e42e8974510aa2ace2ecdb10a4d4dae88dd60e4b0908041a1f1fa549"
+  },
+  "invasion-n1.m4a": {
+    "ms": 7189,
+    "textHash": "fba07ff34f3ed5adb31a855431d5c95be0a254fb0a71b6020d2ac1767fd05b48"
+  },
+  "invasion-n2.m4a": {
+    "ms": 9387,
+    "textHash": "69995a47092bac08cec22ed22d201e4672d1d7bd0f619111d26ec1b6497006ee"
+  },
+  "invasion-n3.m4a": {
+    "ms": 7232,
+    "textHash": "d10f418dc3ce62843979408e76bdb0390b6143ee169d97f23d46148066dc2698"
+  },
+  "invasion-n4.m4a": {
+    "ms": 6101,
+    "textHash": "8664218f1dfd65c6e08b21eed442c927ae2a979f781a3ce5194faba094179666"
+  },
+  "invasion-n5.m4a": {
+    "ms": 7808,
+    "textHash": "9e2112134b5528dcbcda29d34735103557de020e3023a9433fc574f57e7cd972"
+  },
+  "invasion-n6.m4a": {
+    "ms": 6528,
+    "textHash": "faaf9fb937672941706007f31368c7c711197e2fe275afdab31b7c49ebe6a135"
+  },
+  "invasion-n7.m4a": {
+    "ms": 9173,
+    "textHash": "60665fe95b52f90aac00f2c45a721b42b5fccc5f31ba04fc00a0d2adc884f4d7"
+  },
+  "invasion-n8.m4a": {
+    "ms": 8512,
+    "textHash": "e4395313e72540694dde09bdec24eb3d6062486c6b7539f8fbed1269a2eb5a7e"
+  },
+  "invasion-n9.m4a": {
+    "ms": 9259,
+    "textHash": "ca029abcd70409676c4899968cbca1380a6e35b2bba21dfee6ddabfcf5e1678a"
+  },
+  "invasion-n10.m4a": {
+    "ms": 6784,
+    "textHash": "1bf5586539f3c55c9545561d9d76305508fa159dd1ecf370fb0eb5cef9ff614a"
+  },
+  "invasion-n11.m4a": {
+    "ms": 9280,
+    "textHash": "63fc32fa173e620c27438d8dcdd75a8efb501eafffa5f7ef2ae694426e2ae29d"
   }
 }

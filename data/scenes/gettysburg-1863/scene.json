@@ -42,6 +42,1438 @@
   ],
   "chapters": [
     {
+      "id": "invasion",
+      "day": "June 3 to 28",
+      "act": "Before",
+      "clock": [
+        {
+          "at": 0,
+          "text": "June 3",
+          "row": "p-longstreet-fredericksburg"
+        },
+        {
+          "at": 16100,
+          "text": "June 4",
+          "row": "p-ewell-fredericksburg"
+        },
+        {
+          "at": 18700,
+          "text": "June 7",
+          "row": "p-culpeper-lee"
+        },
+        {
+          "at": 22500,
+          "text": "June 9",
+          "row": "p-brandy"
+        },
+        {
+          "at": 32900,
+          "text": "June 10",
+          "row": "p-ewell-leaves-culpeper"
+        },
+        {
+          "at": 37800,
+          "text": "June 14",
+          "row": "p-winchester"
+        },
+        {
+          "at": 48400,
+          "text": "June 15",
+          "row": "p-rodes-williamsport"
+        },
+        {
+          "at": 53700,
+          "text": "June 18",
+          "row": "p-hill-culpeper"
+        },
+        {
+          "at": 57700,
+          "text": "June 19",
+          "row": "p-longstreet-ashby"
+        },
+        {
+          "at": 61000,
+          "text": "June 22",
+          "row": "p-rodes-greencastle"
+        },
+        {
+          "at": 64900,
+          "text": "June 23",
+          "row": "q-stuart-order"
+        },
+        {
+          "at": 67600,
+          "text": "June 24",
+          "row": "p-rodes-chambersburg"
+        },
+        {
+          "at": 70500,
+          "text": "June 25 \u00b7 1 a.m.",
+          "row": "p-stuart-leaves"
+        },
+        {
+          "at": 75100,
+          "text": "June 25",
+          "row": "p-longstreet-williamsport"
+        },
+        {
+          "at": 84700,
+          "text": "June 26",
+          "row": "p-early-gettysburg"
+        },
+        {
+          "at": 89400,
+          "text": "June 27",
+          "row": "p-ewell-reaches-carlisle"
+        },
+        {
+          "at": 98000,
+          "text": "June 28 \u00b7 7 a.m.",
+          "row": "p-meade-command"
+        },
+        {
+          "at": 102800,
+          "text": "June 28",
+          "row": "p-early-reaches-york"
+        }
+      ],
+      "title": "The Invasion",
+      "kicker": "Gettysburg \u00b7 June 3 to 28, 1863",
+      "frame": [
+        39.25,
+        -77.45
+      ],
+      "ground": {
+        "low": 20,
+        "high": 750,
+        "exaggeration": 1.8,
+        "scale": "region",
+        "rivers": "invasion-rivers.geojson",
+        "credit": "Modern physical ground: relief from Mapzen terrain tiles (USGS, NASA SRTM), rivers from Natural Earth (public domain). Towns are 1863 names only, at today's points from OpenStreetMap. Columns from the Official Records; the route between towns drawn by us."
+      },
+      "endMs": 115680,
+      "sentences": [
+        {
+          "at": 2400,
+          "text": "June third, 1863. A month after Chancellorsville, Lee set out to draw Hooker's Union army away from Fredericksburg and, if he could, to carry the war north of the Potomac.",
+          "clip": "invasion-n0.m4a",
+          "refs": [
+            {
+              "text": "Lee",
+              "mark": "lee"
+            },
+            {
+              "text": "Hooker's",
+              "mark": "hooker"
+            }
+          ]
+        },
+        {
+          "at": 14300,
+          "text": "Longstreet's corps marched west for Culpeper that day, Ewell's followed, and Hill's corps stayed behind to hold the Rappahannock.",
+          "clip": "invasion-n1.m4a",
+          "refs": [
+            {
+              "text": "Longstreet's",
+              "person": {
+                "name": "James Longstreet",
+                "link": "https://en.wikipedia.org/wiki/James_Longstreet"
+              }
+            },
+            {
+              "text": "Ewell's",
+              "person": {
+                "name": "Richard S. Ewell",
+                "link": "https://en.wikipedia.org/wiki/Richard_S._Ewell"
+              }
+            },
+            {
+              "text": "Hill's",
+              "person": {
+                "name": "A. P. Hill",
+                "link": "https://en.wikipedia.org/wiki/A._P._Hill"
+              }
+            }
+          ]
+        },
+        {
+          "at": 22500,
+          "text": "On June ninth, Union cavalry crossed the river and struck Stuart's cavalry at Brandy Station. They fought from morning until late afternoon, then rode back across.",
+          "clip": "invasion-n2.m4a",
+          "refs": [
+            {
+              "text": "Stuart's",
+              "person": {
+                "name": "J. E. B. Stuart",
+                "link": "https://en.wikipedia.org/wiki/J._E._B._Stuart"
+              }
+            }
+          ]
+        },
+        {
+          "at": 32900,
+          "text": "Ewell's corps went north into the Shenandoah Valley, and on June fourteenth Early's division stormed the Union works at Winchester.",
+          "clip": "invasion-n3.m4a",
+          "refs": [
+            {
+              "text": "Ewell's",
+              "person": {
+                "name": "Richard S. Ewell",
+                "link": "https://en.wikipedia.org/wiki/Richard_S._Ewell"
+              }
+            },
+            {
+              "text": "Early's",
+              "person": {
+                "name": "Jubal Early",
+                "link": "https://en.wikipedia.org/wiki/Jubal_Early"
+              }
+            }
+          ]
+        },
+        {
+          "at": 41200,
+          "text": "Now Hooker's army left the Rappahannock and marched north. Lee judged that it meant to cover Washington.",
+          "clip": "invasion-n4.m4a",
+          "refs": [
+            {
+              "text": "Hooker's",
+              "person": {
+                "name": "Joseph Hooker",
+                "link": "https://en.wikipedia.org/wiki/Joseph_Hooker"
+              }
+            },
+            {
+              "text": "Lee",
+              "person": {
+                "name": "Robert E. Lee",
+                "link": "https://en.wikipedia.org/wiki/Robert_E._Lee"
+              }
+            }
+          ]
+        },
+        {
+          "at": 48400,
+          "text": "On June fifteenth, Rodes's division of Ewell's corps crossed the Potomac at Williamsport, and Hill's corps left Fredericksburg to follow.",
+          "clip": "invasion-n5.m4a",
+          "refs": [
+            {
+              "text": "Rodes's",
+              "person": {
+                "name": "Robert E. Rodes",
+                "link": "https://en.wikipedia.org/wiki/Robert_E._Rodes"
+              }
+            },
+            {
+              "text": "Ewell's",
+              "person": {
+                "name": "Richard S. Ewell",
+                "link": "https://en.wikipedia.org/wiki/Richard_S._Ewell"
+              }
+            },
+            {
+              "text": "Hill's",
+              "person": {
+                "name": "A. P. Hill",
+                "link": "https://en.wikipedia.org/wiki/A._P._Hill"
+              }
+            }
+          ]
+        },
+        {
+          "at": 57300,
+          "text": "Longstreet held the gaps of the Blue Ridge, and on June twenty-second Ewell's corps marched on into Pennsylvania.",
+          "clip": "invasion-n6.m4a",
+          "refs": [
+            {
+              "text": "Longstreet",
+              "person": {
+                "name": "James Longstreet",
+                "link": "https://en.wikipedia.org/wiki/James_Longstreet"
+              }
+            },
+            {
+              "text": "Ewell's",
+              "person": {
+                "name": "Richard S. Ewell",
+                "link": "https://en.wikipedia.org/wiki/Richard_S._Ewell"
+              }
+            }
+          ]
+        },
+        {
+          "at": 64900,
+          "text": "On June twenty-third, Lee wrote Stuart that he could judge whether to pass around the Union army, and in the first hour of June twenty-fifth his three brigades rode out.",
+          "clip": "invasion-n7.m4a",
+          "refs": [
+            {
+              "text": "Lee",
+              "person": {
+                "name": "Robert E. Lee",
+                "link": "https://en.wikipedia.org/wiki/Robert_E._Lee"
+              }
+            },
+            {
+              "text": "Stuart",
+              "person": {
+                "name": "J. E. B. Stuart",
+                "link": "https://en.wikipedia.org/wiki/J._E._B._Stuart"
+              }
+            }
+          ]
+        },
+        {
+          "at": 75100,
+          "text": "That day Longstreet and Hill began crossing the Potomac at Williamsport and Shepherdstown, and Hooker's army was crossing downriver at Edwards Ferry.",
+          "clip": "invasion-n8.m4a",
+          "refs": [
+            {
+              "text": "Longstreet",
+              "person": {
+                "name": "James Longstreet",
+                "link": "https://en.wikipedia.org/wiki/James_Longstreet"
+              }
+            },
+            {
+              "text": "Hill",
+              "person": {
+                "name": "A. P. Hill",
+                "link": "https://en.wikipedia.org/wiki/A._P._Hill"
+              }
+            },
+            {
+              "text": "Hooker's",
+              "person": {
+                "name": "Joseph Hooker",
+                "link": "https://en.wikipedia.org/wiki/Joseph_Hooker"
+              }
+            }
+          ]
+        },
+        {
+          "at": 84700,
+          "text": "On June twenty-sixth, Early's division reached Gettysburg on its way to York, and by the next day Ewell was at Carlisle, with Longstreet and Hill near Chambersburg.",
+          "clip": "invasion-n9.m4a",
+          "refs": [
+            {
+              "text": "Early's",
+              "person": {
+                "name": "Jubal Early",
+                "link": "https://en.wikipedia.org/wiki/Jubal_Early"
+              }
+            },
+            {
+              "text": "Ewell",
+              "person": {
+                "name": "Richard S. Ewell",
+                "link": "https://en.wikipedia.org/wiki/Richard_S._Ewell"
+              }
+            },
+            {
+              "text": "Longstreet",
+              "person": {
+                "name": "James Longstreet",
+                "link": "https://en.wikipedia.org/wiki/James_Longstreet"
+              }
+            },
+            {
+              "text": "Hill",
+              "person": {
+                "name": "A. P. Hill",
+                "link": "https://en.wikipedia.org/wiki/A._P._Hill"
+              }
+            }
+          ]
+        },
+        {
+          "at": 95000,
+          "text": "Hooker asked to be relieved, and at Frederick on the morning of June twenty-eighth, George Meade took command of the Union army.",
+          "clip": "invasion-n10.m4a",
+          "refs": [
+            {
+              "text": "George Meade",
+              "mark": "meade"
+            }
+          ]
+        },
+        {
+          "at": 102800,
+          "text": "That morning Early's men marched into York. Stuart was across the Potomac near Washington, cut off by the Union army, and Lee had no report that it had crossed.",
+          "clip": "invasion-n11.m4a",
+          "refs": [
+            {
+              "text": "Early's",
+              "person": {
+                "name": "Jubal Early",
+                "link": "https://en.wikipedia.org/wiki/Jubal_Early"
+              }
+            },
+            {
+              "text": "Stuart",
+              "person": {
+                "name": "J. E. B. Stuart",
+                "link": "https://en.wikipedia.org/wiki/J._E._B._Stuart"
+              }
+            },
+            {
+              "text": "Lee",
+              "person": {
+                "name": "Robert E. Lee",
+                "link": "https://en.wikipedia.org/wiki/Robert_E._Lee"
+              }
+            }
+          ]
+        }
+      ],
+      "pieces": [
+        {
+          "id": "lee-army",
+          "name": "Lee's army",
+          "side": "c",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 38.225,
+              "lon": -77.47,
+              "face": 90,
+              "len": 7000,
+              "depth": 1400,
+              "row": "p-lee-army-fredericksburg"
+            }
+          ],
+          "alpha": [
+            [
+              0,
+              1
+            ],
+            [
+              14600,
+              1
+            ],
+            [
+              15800,
+              0
+            ]
+          ],
+          "named": [
+            [
+              600,
+              15200
+            ]
+          ]
+        },
+        {
+          "id": "hill-corps",
+          "name": "Hill's corps",
+          "side": "c",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 14300,
+              "lat": 38.225,
+              "lon": -77.47,
+              "face": 90,
+              "len": 6000,
+              "depth": 1100,
+              "row": "p-hill-holds"
+            }
+          ],
+          "alpha": [
+            [
+              14300,
+              0
+            ],
+            [
+              15500,
+              1
+            ],
+            [
+              48700,
+              1
+            ],
+            [
+              49700,
+              0
+            ]
+          ],
+          "named": [
+            [
+              15500,
+              22500
+            ],
+            [
+              48400,
+              49400
+            ]
+          ]
+        },
+        {
+          "id": "hooker-army",
+          "name": "Hooker's army",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 38.36,
+              "lon": -77.44,
+              "face": 270,
+              "len": 7000,
+              "depth": 1400,
+              "row": "u-hooker-falmouth"
+            }
+          ],
+          "alpha": [
+            [
+              0,
+              1
+            ],
+            [
+              41600,
+              1
+            ],
+            [
+              42800,
+              0
+            ]
+          ],
+          "named": [
+            [
+              600,
+              15200
+            ],
+            [
+              41200,
+              42600
+            ]
+          ]
+        },
+        {
+          "id": "union-cavalry",
+          "name": "Pleasonton's cavalry",
+          "side": "u",
+          "kind": "horse",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 22800,
+              "lat": 38.4773483,
+              "lon": -77.7799927,
+              "face": 164,
+              "len": 3500,
+              "depth": 800,
+              "row": "u-cavalry-kellys"
+            },
+            {
+              "t": 25500,
+              "lat": 38.546,
+              "lon": -77.862,
+              "face": 214,
+              "len": 3500,
+              "depth": 800,
+              "row": "u-cavalry-brandy",
+              "ease": "march"
+            },
+            {
+              "t": 28900,
+              "lat": 38.546,
+              "lon": -77.862,
+              "face": 214,
+              "len": 3500,
+              "depth": 800,
+              "row": "u-cavalry-brandy",
+              "ease": "stop"
+            },
+            {
+              "t": 32600,
+              "lat": 38.56,
+              "lon": -77.85,
+              "face": 34,
+              "len": 3500,
+              "depth": 800,
+              "row": "u-cavalry-brandy",
+              "ease": "march"
+            }
+          ],
+          "alpha": [
+            [
+              22500,
+              0
+            ],
+            [
+              23100,
+              1
+            ],
+            [
+              32000,
+              1
+            ],
+            [
+              32600,
+              0
+            ]
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 25500,
+              "to": 28900,
+              "row": "u-cavalry-brandy"
+            }
+          ],
+          "named": [
+            [
+              23100,
+              32000
+            ]
+          ]
+        },
+        {
+          "id": "stuart-cavalry",
+          "name": "Stuart's cavalry",
+          "side": "c",
+          "kind": "horse",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 22800,
+              "lat": 38.536,
+              "lon": -77.874,
+              "face": 34,
+              "len": 4000,
+              "depth": 900,
+              "row": "p-stuart-fleetwood"
+            }
+          ],
+          "alpha": [
+            [
+              22500,
+              0
+            ],
+            [
+              23100,
+              1
+            ],
+            [
+              33200,
+              1
+            ],
+            [
+              34200,
+              0
+            ]
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 25500,
+              "to": 28900,
+              "row": "p-brandy"
+            }
+          ],
+          "named": [
+            [
+              23100,
+              33200
+            ]
+          ]
+        },
+        {
+          "id": "milroy",
+          "name": "Milroy's division",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 32900,
+              "lat": 39.1852184,
+              "lon": -78.1652404,
+              "face": 180,
+              "len": 3500,
+              "depth": 800,
+              "row": "u-milroy-winchester"
+            }
+          ],
+          "alpha": [
+            [
+              32900,
+              0
+            ],
+            [
+              33700,
+              1
+            ],
+            [
+              39000,
+              1
+            ],
+            [
+              41800,
+              0
+            ]
+          ],
+          "states": [
+            {
+              "kind": "broken",
+              "from": 38100,
+              "to": 115680,
+              "row": "u-milroy-evacuated"
+            }
+          ],
+          "named": [
+            [
+              33700,
+              38100
+            ]
+          ]
+        }
+      ],
+      "fixtures": [
+        {
+          "id": "brandy-station",
+          "kind": "label",
+          "at": [
+            38.5017919,
+            -77.8936062
+          ],
+          "label": "Brandy Station",
+          "labels": [
+            [
+              22500,
+              32900
+            ]
+          ],
+          "row": "g-town-brandy-station"
+        }
+      ],
+      "names": [
+        {
+          "kind": "river",
+          "a": [
+            38.451,
+            -77.762
+          ],
+          "b": [
+            38.342,
+            -77.57
+          ],
+          "at": [
+            38.405,
+            -77.68
+          ],
+          "text": "Rappahannock River"
+        },
+        {
+          "kind": "river",
+          "a": [
+            39.693,
+            -78.213
+          ],
+          "b": [
+            39.618,
+            -78.011
+          ],
+          "at": [
+            39.655,
+            -78.11
+          ],
+          "text": "Potomac River"
+        },
+        {
+          "kind": "river",
+          "a": [
+            40.154,
+            -76.73
+          ],
+          "b": [
+            40.067,
+            -76.61
+          ],
+          "at": [
+            40.11,
+            -76.67
+          ],
+          "text": "Susquehanna River"
+        },
+        {
+          "kind": "ridge",
+          "a": [
+            38.78,
+            -78.13
+          ],
+          "b": [
+            39.25,
+            -77.79
+          ],
+          "at": [
+            38.9,
+            -78.04
+          ],
+          "text": "Blue Ridge"
+        }
+      ],
+      "marks": [
+        {
+          "id": "lee",
+          "kind": "post",
+          "at": [
+            38.225,
+            -77.47
+          ],
+          "t": 600,
+          "label": "Lee",
+          "labels": [
+            [
+              600,
+              14300
+            ]
+          ],
+          "row": "p-lee-army-fredericksburg",
+          "person": {
+            "name": "Robert E. Lee",
+            "link": "https://en.wikipedia.org/wiki/Robert_E._Lee"
+          }
+        },
+        {
+          "id": "hooker",
+          "kind": "post",
+          "at": [
+            38.36,
+            -77.44
+          ],
+          "t": 600,
+          "label": "Hooker",
+          "labels": [
+            [
+              600,
+              14300
+            ]
+          ],
+          "row": "u-hooker-falmouth",
+          "person": {
+            "name": "Joseph Hooker",
+            "link": "https://en.wikipedia.org/wiki/Joseph_Hooker"
+          }
+        },
+        {
+          "id": "meade",
+          "kind": "post",
+          "at": [
+            39.415779,
+            -77.4127562
+          ],
+          "t": 98000,
+          "label": "Meade",
+          "labels": [
+            [
+              98000,
+              102800
+            ]
+          ],
+          "row": "p-meade-command",
+          "person": {
+            "name": "George Meade",
+            "link": "https://en.wikipedia.org/wiki/George_Meade"
+          }
+        }
+      ],
+      "places": [
+        {
+          "at": [
+            38.8950982,
+            -77.0363849
+          ],
+          "text": "Washington",
+          "size": 11.5
+        },
+        {
+          "at": [
+            40.2732,
+            -76.8867
+          ],
+          "text": "Harrisburg",
+          "size": 11.5
+        },
+        {
+          "at": [
+            39.6430455,
+            -77.7191081
+          ],
+          "text": "Hagerstown",
+          "size": 11.5
+        }
+      ],
+      "routes": [
+        {
+          "id": "longstreet",
+          "name": "Longstreet's corps",
+          "side": "c",
+          "towns": [
+            {
+              "name": "Fredericksburg",
+              "at": [
+                38.3001159,
+                -77.4571472
+              ],
+              "t": 14700,
+              "row": "p-longstreet-fredericksburg"
+            },
+            {
+              "name": "Culpeper",
+              "at": [
+                38.4733823,
+                -77.9961275
+              ],
+              "t": 18900,
+              "row": "p-culpeper-lee"
+            },
+            {
+              "name": "Culpeper",
+              "at": [
+                38.4733823,
+                -77.9961275
+              ],
+              "t": 49600,
+              "row": "p-longstreet-leaves-culpeper"
+            },
+            {
+              "name": "Ashby's Gap",
+              "at": [
+                39.0137082,
+                -77.962159
+              ],
+              "t": 58000,
+              "row": "p-longstreet-ashby"
+            },
+            {
+              "name": "Williamsport",
+              "at": [
+                39.5993627,
+                -77.8215298
+              ],
+              "t": 76900,
+              "row": "p-longstreet-williamsport"
+            },
+            {
+              "name": "Chambersburg",
+              "at": [
+                39.9375112,
+                -77.6612586
+              ],
+              "t": 89900,
+              "row": "p-longstreet-reaches-chambersburg"
+            }
+          ]
+        },
+        {
+          "id": "ewell",
+          "name": "Ewell's corps",
+          "side": "c",
+          "towns": [
+            {
+              "name": "Fredericksburg",
+              "at": [
+                38.3001159,
+                -77.4571472
+              ],
+              "t": 16300,
+              "row": "p-ewell-fredericksburg"
+            },
+            {
+              "name": "Culpeper",
+              "at": [
+                38.4733823,
+                -77.9961275
+              ],
+              "t": 19100,
+              "row": "p-ewell-culpeper"
+            },
+            {
+              "name": "Culpeper",
+              "at": [
+                38.4733823,
+                -77.9961275
+              ],
+              "t": 33300,
+              "row": "p-ewell-leaves-culpeper"
+            },
+            {
+              "name": "Winchester",
+              "at": [
+                39.1852184,
+                -78.1652404
+              ],
+              "t": 38100,
+              "row": "p-winchester"
+            },
+            {
+              "name": "Williamsport",
+              "at": [
+                39.5993627,
+                -77.8215298
+              ],
+              "t": 50400,
+              "row": "p-rodes-williamsport"
+            },
+            {
+              "name": "Greencastle",
+              "at": [
+                39.790371,
+                -77.7277714
+              ],
+              "t": 61300,
+              "row": "p-rodes-greencastle"
+            },
+            {
+              "name": "Chambersburg",
+              "at": [
+                39.9375112,
+                -77.6612586
+              ],
+              "t": 67900,
+              "row": "p-rodes-chambersburg"
+            },
+            {
+              "name": "Carlisle",
+              "at": [
+                40.201499,
+                -77.1890783
+              ],
+              "t": 89700,
+              "row": "p-ewell-reaches-carlisle"
+            }
+          ]
+        },
+        {
+          "id": "hill",
+          "name": "Hill's corps",
+          "side": "c",
+          "towns": [
+            {
+              "name": "Fredericksburg",
+              "at": [
+                38.3001159,
+                -77.4571472
+              ],
+              "t": 49400,
+              "row": "p-hill-leaves"
+            },
+            {
+              "name": "Culpeper",
+              "at": [
+                38.4733823,
+                -77.9961275
+              ],
+              "t": 54000,
+              "row": "p-hill-culpeper"
+            },
+            {
+              "name": "Shepherdstown",
+              "at": [
+                39.4300996,
+                -77.804161
+              ],
+              "t": 77700,
+              "row": "p-hill-shepherdstown"
+            },
+            {
+              "name": "Fayetteville",
+              "at": [
+                39.9111965,
+                -77.5500296
+              ],
+              "t": 90300,
+              "row": "p-hill-reaches-fayetteville"
+            }
+          ]
+        },
+        {
+          "id": "early",
+          "name": "Early's division",
+          "side": "c",
+          "towns": [
+            {
+              "name": "Greenwood",
+              "at": [
+                39.9059252,
+                -77.5194326
+              ],
+              "t": 68200,
+              "row": "p-early-greenwood"
+            },
+            {
+              "name": "Gettysburg",
+              "at": [
+                39.8309,
+                -77.2311
+              ],
+              "t": 86500,
+              "row": "p-early-gettysburg"
+            },
+            {
+              "name": "York",
+              "at": [
+                39.962493,
+                -76.7276989
+              ],
+              "t": 104300,
+              "row": "p-early-reaches-york"
+            }
+          ]
+        },
+        {
+          "id": "stuart",
+          "name": "Stuart's cavalry",
+          "side": "c",
+          "towns": [
+            {
+              "name": "Haymarket",
+              "at": [
+                38.8121398,
+                -77.6368038
+              ],
+              "t": 71100,
+              "row": "p-stuart-haymarket"
+            },
+            {
+              "name": "Fairfax Court-House",
+              "at": [
+                38.8462236,
+                -77.3063733
+              ],
+              "t": 90000,
+              "row": "p-stuart-fairfax"
+            },
+            {
+              "name": "Dranesville",
+              "at": [
+                39.0137711,
+                -77.3707342
+              ],
+              "t": 91100,
+              "row": "p-stuart-dranesville"
+            },
+            {
+              "name": "Rockville",
+              "at": [
+                39.0817985,
+                -77.1516844
+              ],
+              "t": 106400,
+              "row": "p-stuart-rockville"
+            }
+          ]
+        },
+        {
+          "id": "union",
+          "name": "Army of the Potomac",
+          "side": "u",
+          "towns": [
+            {
+              "name": "Falmouth",
+              "at": [
+                38.3240166,
+                -77.4683177
+              ],
+              "t": 41600,
+              "row": "u-hq-falmouth"
+            },
+            {
+              "name": "Fairfax Court-House",
+              "at": [
+                38.8462236,
+                -77.3063733
+              ],
+              "t": 54200,
+              "row": "u-hq-fairfax"
+            },
+            {
+              "name": "Edwards Ferry",
+              "at": [
+                39.103871,
+                -77.4725539
+              ],
+              "t": 77700,
+              "row": "u-crossing-edwards"
+            },
+            {
+              "name": "Frederick",
+              "at": [
+                39.415779,
+                -77.4127562
+              ],
+              "t": 90500,
+              "row": "u-hq-frederick"
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "views": {
+          "region": {
+            "top": {
+              "c": [
+                -77.45,
+                39.12
+              ],
+              "z": 7.3,
+              "p": 0,
+              "b": 0,
+              "n": 0.75
+            },
+            "tilt": {
+              "c": [
+                -77.45,
+                38.82
+              ],
+              "z": 7.35,
+              "p": 38,
+              "b": 0,
+              "n": 0.75
+            }
+          },
+          "river": {
+            "top": {
+              "c": [
+                -77.72,
+                38.42
+              ],
+              "z": 9.0,
+              "p": 0,
+              "b": 0,
+              "n": 1.0
+            },
+            "tilt": {
+              "c": [
+                -77.72,
+                38.33
+              ],
+              "z": 9.05,
+              "p": 40,
+              "b": 0,
+              "n": 1.0
+            }
+          },
+          "brandy": {
+            "top": {
+              "c": [
+                -77.88,
+                38.49
+              ],
+              "z": 10.0,
+              "p": 0,
+              "b": 0,
+              "n": 1.0
+            },
+            "tilt": {
+              "c": [
+                -77.88,
+                38.45
+              ],
+              "z": 10.05,
+              "p": 42,
+              "b": 0,
+              "n": 1.0
+            }
+          },
+          "valley": {
+            "top": {
+              "c": [
+                -77.82,
+                38.82
+              ],
+              "z": 8.45,
+              "p": 0,
+              "b": 0,
+              "n": 1.0
+            },
+            "tilt": {
+              "c": [
+                -77.82,
+                38.66
+              ],
+              "z": 8.5,
+              "p": 40,
+              "b": 0,
+              "n": 1.0
+            }
+          },
+          "hooker": {
+            "top": {
+              "c": [
+                -77.3,
+                38.62
+              ],
+              "z": 8.4,
+              "p": 0,
+              "b": 0,
+              "n": 1.0
+            },
+            "tilt": {
+              "c": [
+                -77.3,
+                38.46
+              ],
+              "z": 8.45,
+              "p": 40,
+              "b": 0,
+              "n": 1.0
+            }
+          },
+          "potomac": {
+            "top": {
+              "c": [
+                -77.68,
+                39.37
+              ],
+              "z": 8.5,
+              "p": 0,
+              "b": 0,
+              "n": 1.0
+            },
+            "tilt": {
+              "c": [
+                -77.68,
+                39.2
+              ],
+              "z": 8.55,
+              "p": 40,
+              "b": 0,
+              "n": 1.0
+            }
+          },
+          "east": {
+            "top": {
+              "c": [
+                -77.5,
+                39.02
+              ],
+              "z": 8.75,
+              "p": 0,
+              "b": 0,
+              "n": 1.0
+            },
+            "tilt": {
+              "c": [
+                -77.5,
+                38.88
+              ],
+              "z": 8.8,
+              "p": 40,
+              "b": 0,
+              "n": 1.0
+            }
+          },
+          "north": {
+            "top": {
+              "c": [
+                -77.3,
+                39.78
+              ],
+              "z": 8.45,
+              "p": 0,
+              "b": 0,
+              "n": 1.0
+            },
+            "tilt": {
+              "c": [
+                -77.3,
+                39.6
+              ],
+              "z": 8.5,
+              "p": 40,
+              "b": 0,
+              "n": 1.0
+            }
+          },
+          "frederick": {
+            "top": {
+              "c": [
+                -77.35,
+                39.4
+              ],
+              "z": 9.0,
+              "p": 0,
+              "b": 0,
+              "n": 1.0
+            },
+            "tilt": {
+              "c": [
+                -77.35,
+                39.3
+              ],
+              "z": 9.05,
+              "p": 42,
+              "b": 0,
+              "n": 1.0
+            }
+          }
+        },
+        "beats": [
+          {
+            "view": "region",
+            "t": 0
+          },
+          {
+            "view": "river",
+            "from": 5400,
+            "to": 8400
+          },
+          {
+            "view": "brandy",
+            "from": 22700,
+            "to": 25300
+          },
+          {
+            "view": "valley",
+            "from": 33100,
+            "to": 36100
+          },
+          {
+            "view": "hooker",
+            "from": 41400,
+            "to": 44200
+          },
+          {
+            "view": "potomac",
+            "from": 48600,
+            "to": 51600
+          },
+          {
+            "view": "east",
+            "from": 65100,
+            "to": 68100
+          },
+          {
+            "view": "potomac",
+            "from": 75300,
+            "to": 78100
+          },
+          {
+            "view": "north",
+            "from": 84900,
+            "to": 87900
+          },
+          {
+            "view": "frederick",
+            "from": 95200,
+            "to": 98000
+          },
+          {
+            "view": "region",
+            "from": 103000,
+            "to": 107000
+          }
+        ],
+        "narrow": 1.0
+      }
+    },
+    {
       "id": "ten-roads",
       "day": "June 28 to 30",
       "act": "Before",

@@ -1,12 +1,13 @@
 // Tests for march routes: where the head is between dated towns, the path drawn behind it, and
-// the note a chapter with a route carries, and which side of its dot a town name takes.
+// the note a chapter with a route carries, which side of its dot a town name takes, and that a
+// town several routes meet, or one a column comes back to, is named once.
 // Run with Node's own runner, which strips the types:
 // node --test web/src/components/replay/scene/route.test.ts
 
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { NOTE_DRAWN_BY_US, nameSide, routeAt, routeNote } from './route.ts';
+import { NOTE_DRAWN_BY_US, nameSide, routeAt, routeNote, routeTowns, townVisits } from './route.ts';
 import type { MarchRoute } from './types';
 
 const route: MarchRoute = {
@@ -67,4 +68,78 @@ test('a town name lies on the side its legs lean away from', () => {
   // takes its name on the side away from both.
   assert.equal(nameSide([100, 100], [[120, 20]]), 'below');
   assert.equal(nameSide([100, 100], [[120, 20]], true), 'left');
+});
+
+/** held is a route whose column holds at B, listed twice, before its last leg to C. */
+const held: MarchRoute = {
+  id: 'h', name: 'Column', side: 'c',
+  towns: [
+    { name: 'A', at: [39.6, -77.8], t: 1000, row: 'a' },
+    { name: 'B', at: [39.9, -77.6], t: 5000, row: 'b' },
+    { name: 'B', at: [39.9, -77.6], t: 7000, row: 'b2' },
+    { name: 'C', at: [40.2, -77.2], t: 9000, row: 'c' },
+  ],
+};
+
+test('a column holding at a town keeps pointing the way it came', () => {
+  // Resting on the first visit, holding between the two, and resting on the second, the head
+  // stays at B and points from A.
+  for (const t of [5000, 6000, 7000]) assert.deepEqual(routeAt(held, t).from, [39.6, -77.8]);
+  assert.deepEqual(routeAt(held, 6000).head, [39.9, -77.6]);
+  // On the last leg it points from B again, and at the end from B.
+  assert.deepEqual(routeAt(held, 8000).from, [39.9, -77.6]);
+  assert.deepEqual(routeAt(held, 9000).from, [39.9, -77.6]);
+});
+
+test('a town listed twice is one visit group, so the stage names it once', () => {
+  assert.deepEqual(townVisits(held), [[0], [1, 2], [3]]);
+  assert.deepEqual(townVisits(route), [[0], [1], [2]]);
+  // The same name at another point is another town.
+  const twin: MarchRoute = { ...held, towns: [held.towns[0], { ...held.towns[1], at: [39.95, -77.6] }, held.towns[2]] };
+  assert.deepEqual(townVisits(twin), [[0], [1], [2]]);
+});
+
+test('a town several routes meet, or one a column holds at, is named once with every leg', () => {
+  const other: MarchRoute = {
+    id: 'o', name: 'Other', side: 'c',
+    towns: [
+      { name: 'D', at: [39.5, -78.0], t: 0, row: 'd' },
+      { name: 'B', at: [39.9, -77.6], t: 2000, row: 'b2' },
+      { name: 'B', at: [39.9, -77.6], t: 4000, row: 'b3' },
+      { name: 'E', at: [40.1, -77.9], t: 6000, row: 'e' },
+    ],
+  };
+  const towns = routeTowns([route, other]);
+  assert.deepEqual(towns.map((w) => w.name), ['A', 'B', 'C', 'D', 'E']);
+  const b = towns[1];
+  assert.deepEqual(b.stops, [[0, 1], [1, 1], [1, 2]]);
+  assert.deepEqual(b.legs, [[39.6, -77.8], [40.2, -77.2], [39.5, -78.0], [40.1, -77.9]]);
+  // A town of the same name at another point is another town.
+  const moved: MarchRoute = { ...other, towns: [{ name: 'A', at: [39.7, -77.8], t: 0, row: 'x' }] };
+  assert.equal(routeTowns([route, moved]).filter((w) => w.name === 'A').length, 2);
+  assert.deepEqual(routeTowns([]), []);
+});
+
+test('a town one column comes back to and another passes through is one name, and the held head points the way it came', () => {
+  // back leaves B for D and returns to B, so B is two visits on one route, and held also meets B.
+  const back: MarchRoute = {
+    id: 'k', name: 'Back', side: 'u',
+    towns: [
+      { name: 'B', at: [39.9, -77.6], t: 0, row: 'k0' },
+      { name: 'D', at: [39.5, -78.0], t: 2000, row: 'k1' },
+      { name: 'B', at: [39.9, -77.6], t: 4000, row: 'k2' },
+    ],
+  };
+  assert.deepEqual(townVisits(back), [[0, 2], [1]]);
+  const towns = routeTowns([held, back]);
+  assert.deepEqual(towns.map((w) => w.name), ['A', 'B', 'C', 'D']);
+  const b = towns[1];
+  assert.deepEqual(b.stops, [[0, 1], [0, 2], [1, 0], [1, 2]]);
+  // Every leg through B once, and never B itself.
+  assert.deepEqual(b.legs, [[39.6, -77.8], [40.2, -77.2], [39.5, -78.0]]);
+  // The head resting on the second visit of held, and on the return to B, points from the last
+  // town that is not B.
+  assert.deepEqual(routeAt(held, 7000).from, [39.6, -77.8]);
+  assert.deepEqual(routeAt(back, 5000).from, [39.5, -78.0]);
+  assert.equal(routeAt(back, 5000).reached, 3);
 });

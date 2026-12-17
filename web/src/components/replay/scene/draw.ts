@@ -17,7 +17,7 @@ import { inPoly, labelTries, leadLine, segHitsBox, segHitsPoly, segsCross } from
 import type { TitleLines } from './acts';
 import type { Project } from './project';
 import { rallyAt, routColors } from './rout';
-import { nameSide, routeAt } from './route';
+import { nameSide, routeAt, routeTowns } from './route';
 import type { Chapter, Fixture, LatLon, Mark, Piece, Scene } from './types';
 
 /** A tappable spot on the overlay: a person link on a mark or in the caption. */
@@ -549,23 +549,25 @@ const TOWN_RANK = 1.5;
 /** drawRoutes draws each march route as a headed ribbon: the path between reached towns dashed
  * and lighter, since it is ours, each reached town a solid dot, since a row places it, and a
  * solid head whose tip is the column's place, pointing the way it goes, with the route's name
- * beside it. Every town's name lies on the ground from the start. */
+ * beside it. Every town's name lies on the ground from the start, once however many routes meet
+ * it and however often one comes back to it. */
 function drawRoutes(d: Drawer, L: LabelLayer, scene: Scene, ch: Chapter, t: number): void {
-  const g = d.g, wide = d.phone ? 4 : 5;
-  for (const r of ch.routes ?? []) {
-    const dots = r.towns.map((w) => d.PG(w.at)), at = routeAt(r, t);
-    // The town the head rests on, if any: the last one reached, while the head has not left it.
-    const rests = at.head && at.path.length === at.reached ? at.reached - 1 : -1;
-    r.towns.forEach((w, i) => {
-      const [x, y] = dots[i], o = { serif: true, caps: true };
-      const side = nameSide([x, y], [dots[i - 1], dots[i + 1]].filter((p): p is Pt => !!p), i === rests);
-      const box = d.labelBox(w.name, x, y, o), half = (box[2] - box[0]) / 2;
-      const [lx, ly] = side === 'above' ? [x, y - 13] : side === 'below' ? [x, y + 15] : [x + (side === 'right' ? 1 : -1) * (half + 5), 2 * y - (box[1] + box[3]) / 2];
-      L.ground = true;
-      L.add(d, w.name, lx, ly, o, TOWN_RANK);
-      L.ground = false;
-    });
-    if (!at.head) continue;
+  const g = d.g, wide = d.phone ? 4 : 5, routes = ch.routes ?? [];
+  const ats = routes.map((r) => routeAt(r, t));
+  // The town each head rests on, if any: the last one reached, while the head has not left it.
+  const rests = ats.map((at) => (at.head && at.path.length === at.reached ? at.reached - 1 : -1));
+  for (const w of routeTowns(routes)) {
+    const [x, y] = d.PG(w.at), o = { serif: true, caps: true };
+    const side = nameSide([x, y], w.legs.map((p) => d.PG(p)), w.stops.some(([ri, i]) => rests[ri] === i));
+    const box = d.labelBox(w.name, x, y, o), half = (box[2] - box[0]) / 2;
+    const [lx, ly] = side === 'above' ? [x, y - 13] : side === 'below' ? [x, y + 15] : [x + (side === 'right' ? 1 : -1) * (half + 5), 2 * y - (box[1] + box[3]) / 2];
+    L.ground = true;
+    L.add(d, w.name, lx, ly, o, TOWN_RANK);
+    L.ground = false;
+  }
+  routes.forEach((r, ri) => {
+    const at = ats[ri];
+    if (!at.head) return;
     const [cr, cg, cb] = sideInk(scene, r.side), light = (k: number) => Math.round(k + (255 - k) * 0.35);
     const pts = at.path.map((p) => d.PG(p));
     g.save(); g.lineCap = 'butt'; g.lineJoin = 'round'; g.setLineDash(ROUTE_DASH);
@@ -595,8 +597,8 @@ function drawRoutes(d: Drawer, L: LabelLayer, scene: Scene, ch: Chapter, t: numb
     // The route's name lies below the head, and below the dot when the head rests on a town, so
     // it clears a town name set beside the dot. A head off the stage gets no name, so none is
     // pinned to the edge away from its column.
-    if (r.name && hx >= 0 && hx <= d.W && hy >= 0 && hy <= d.H) L.add(d, r.name, bx, (rests >= 0 ? Math.max(by, hy) : by) + s + 8, { id: 'route-' + r.id }, 2);
-  }
+    if (r.name && hx >= 0 && hx <= d.W && hy >= 0 && hy <= d.H) L.add(d, r.name, bx, (rests[ri] >= 0 ? Math.max(by, hy) : by) + s + 8, { id: 'route-' + r.id }, 2);
+  });
 }
 
 /** drawGuns draws each battery as four pieces across its facing. */

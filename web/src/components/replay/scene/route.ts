@@ -17,8 +17,16 @@ export interface RouteAt {
   /** path holds the reached towns in order, then the head when it is between two towns. */
   path: LatLon[];
   /** from is the point the head last left, which sets the way it points, or null when it has
-   * not left a town. */
+   * not left a town. A column holding at a town keeps pointing the way it came. */
   from: LatLon | null;
+}
+
+/** awayFrom returns the last point of path that is not head, or null when there is none. */
+function awayFrom(path: LatLon[], head: LatLon): LatLon | null {
+  for (let i = path.length - 1; i >= 0; i--) {
+    if (path[i][0] !== head[0] || path[i][1] !== head[1]) return path[i];
+  }
+  return null;
 }
 
 /** routeAt returns a march route at scene time t. */
@@ -29,12 +37,29 @@ export function routeAt(r: MarchRoute, t: number): RouteAt {
   if (reached === 0) return { reached, head: null, path: [], from: null };
   const path = towns.slice(0, reached).map((w) => w.at);
   if (reached === towns.length) {
-    return { reached, head: towns[reached - 1].at, path, from: reached > 1 ? towns[reached - 2].at : null };
+    const head = towns[reached - 1].at;
+    return { reached, head, path, from: awayFrom(path, head) };
   }
   const a = towns[reached - 1], b = towns[reached];
   const u = (t - a.t) / (b.t - a.t);
   const head: LatLon = [a.at[0] + (b.at[0] - a.at[0]) * u, a.at[1] + (b.at[1] - a.at[1]) * u];
-  return { reached, head, path: u > 0 ? [...path, head] : path, from: u > 0 ? a.at : reached > 1 ? towns[reached - 2].at : null };
+  return { reached, head, path: u > 0 ? [...path, head] : path, from: awayFrom(path, head) };
+}
+
+/** townVisits groups a route's towns by name and point, in the order first reached, each group
+ * the indexes of its visits. A column that holds at a town, or comes back to it, lists the town
+ * again with a later row, and the stage names it once. */
+export function townVisits(r: MarchRoute): number[][] {
+  const groups: number[][] = [];
+  r.towns.forEach((w, i) => {
+    const g = groups.find((g) => {
+      const v = r.towns[g[0]];
+      return v.name === w.name && v.at[0] === w.at[0] && v.at[1] === w.at[1];
+    });
+    if (g) g.push(i);
+    else groups.push([i]);
+  });
+  return groups;
 }
 
 /** routeNote returns the note a chapter's march routes need on the stage, or null with none. */
@@ -67,4 +92,39 @@ export function nameSide(at: [number, number], legs: [number, number][], headRes
     }
   }
   return best[0];
+}
+
+/** RouteTown is one town name on the ground, met by one or more routes, perhaps more than once. */
+export interface RouteTown {
+  name: string;
+  at: LatLon;
+  /** legs are the points of the towns before and after it on every route that meets it, apart
+   * from the town itself, so its name keeps off every path through it. */
+  legs: LatLon[];
+  /** stops are where routes meet it, as a route's index and the town's index on that route. */
+  stops: [number, number][];
+}
+
+/** routeTowns returns each town a chapter's routes name once, keyed by its name and point, in the
+ * order they are first met: a town two columns pass through, or one a column holds at or comes
+ * back to, is one name on the ground, not one drawn over another. */
+export function routeTowns(routes: MarchRoute[]): RouteTown[] {
+  const out: RouteTown[] = [], byKey = new Map<string, RouteTown>();
+  const same = (a: LatLon, b: LatLon) => a[0] === b[0] && a[1] === b[1];
+  routes.forEach((r, ri) => townVisits(r).forEach((visits) => {
+    const w = r.towns[visits[0]], key = `${w.name}@${w.at[0]},${w.at[1]}`;
+    let town = byKey.get(key);
+    if (!town) {
+      town = { name: w.name, at: w.at, legs: [], stops: [] };
+      byKey.set(key, town);
+      out.push(town);
+    }
+    for (const i of visits) {
+      town.stops.push([ri, i]);
+      for (const n of [r.towns[i - 1], r.towns[i + 1]]) {
+        if (n && !same(n.at, w.at) && !town.legs.some((p) => same(p, n.at))) town.legs.push(n.at);
+      }
+    }
+  }));
+  return out;
 }

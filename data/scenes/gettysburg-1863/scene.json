@@ -8763,6 +8763,2422 @@
       }
     },
     {
+      "id": "wheatfield-peach-orchard",
+      "day": "July 2",
+      "act": "Day 2",
+      "clock": [
+        {
+          "at": 0,
+          "text": "July 2 \u00b7 about 5 p.m.",
+          "row": "wf-semmes-tablet"
+        },
+        {
+          "at": 41500,
+          "text": "July 2 \u00b7 after 5 p.m.",
+          "row": "wf-barksdale-monument"
+        },
+        {
+          "at": 74500,
+          "text": "July 2 \u00b7 about 7 p.m.",
+          "row": "wf-willard-swale"
+        },
+        {
+          "at": 103100,
+          "text": "July 2 \u00b7 nightfall",
+          "row": "wf-kershaw-report"
+        }
+      ],
+      "title": "The Wheatfield and the Peach Orchard",
+      "kicker": "Gettysburg \u00b7 July 2, 1863 \u00b7 Evening",
+      "endMs": 116023,
+      "sentences": [
+        {
+          "at": 2400,
+          "text": "By five o'clock the fight had spread north into a wheatfield and a peach orchard.",
+          "clip": "wheatfield-peach-orchard-n0.m4a"
+        },
+        {
+          "at": 8400,
+          "text": "Daniel Sickles had pushed his Third Corps forward, and its line bent at the Peach Orchard, running back toward Plum Run and north along the Emmitsburg Road.",
+          "clip": "wheatfield-peach-orchard-n1.m4a",
+          "refs": [
+            {
+              "text": "Daniel Sickles",
+              "person": {
+                "name": "Daniel Sickles",
+                "link": "https://en.wikipedia.org/wiki/Daniel_Sickles"
+              }
+            }
+          ]
+        },
+        {
+          "at": 18100,
+          "text": "The South Carolina brigade of Joseph Kershaw struck first, crossing the Rose farm toward a stony hill beside the wheatfield.",
+          "clip": "wheatfield-peach-orchard-n2.m4a",
+          "refs": [
+            {
+              "text": "Joseph Kershaw",
+              "person": {
+                "name": "Joseph B. Kershaw",
+                "link": "https://en.wikipedia.org/wiki/Joseph_B._Kershaw"
+              }
+            }
+          ]
+        },
+        {
+          "at": 26400,
+          "text": "John Caldwell's division came down from Cemetery Ridge and drove them back across the wheatfield, into the woods at its far end.",
+          "clip": "wheatfield-peach-orchard-n3.m4a",
+          "refs": [
+            {
+              "text": "John Caldwell's",
+              "person": {
+                "name": "John C. Caldwell",
+                "link": "https://en.wikipedia.org/wiki/John_C._Caldwell"
+              }
+            }
+          ]
+        },
+        {
+          "at": 35000,
+          "text": "Two of Caldwell's brigade commanders, Edward Cross and Samuel Zook, fell mortally wounded.",
+          "clip": "wheatfield-peach-orchard-n4.m4a",
+          "refs": [
+            {
+              "text": "Caldwell's",
+              "person": {
+                "name": "John C. Caldwell",
+                "link": "https://en.wikipedia.org/wiki/John_C._Caldwell"
+              }
+            },
+            {
+              "text": "Edward Cross",
+              "mark": "cross"
+            },
+            {
+              "text": "Samuel Zook",
+              "mark": "zook"
+            }
+          ]
+        },
+        {
+          "at": 41500,
+          "text": "Then William Barksdale's Mississippians came out of the woods to the west and broke the corner of the line at the Peach Orchard.",
+          "clip": "wheatfield-peach-orchard-n5.m4a",
+          "refs": [
+            {
+              "text": "William Barksdale's",
+              "person": {
+                "name": "William Barksdale",
+                "link": "https://en.wikipedia.org/wiki/William_Barksdale"
+              }
+            }
+          ]
+        },
+        {
+          "at": 49300,
+          "text": "Wofford's Georgians followed them down the Wheatfield Road and came in on Caldwell's flank. His division fell back across the wheatfield with heavy losses.",
+          "clip": "wheatfield-peach-orchard-n6.m4a",
+          "refs": [
+            {
+              "text": "Caldwell's",
+              "person": {
+                "name": "John C. Caldwell",
+                "link": "https://en.wikipedia.org/wiki/John_C._Caldwell"
+              }
+            }
+          ]
+        },
+        {
+          "at": 59000,
+          "text": "Near the Trostle farm, Sickles was severely wounded, and David Birney took command of the corps.",
+          "clip": "wheatfield-peach-orchard-n7.m4a",
+          "refs": [
+            {
+              "text": "Sickles",
+              "mark": "sickles"
+            },
+            {
+              "text": "David Birney",
+              "person": {
+                "name": "David B. Birney",
+                "link": "https://en.wikipedia.org/wiki/David_B._Birney"
+              }
+            }
+          ]
+        },
+        {
+          "at": 65800,
+          "text": "The Mississippians drove on past the farm toward Plum Run, overrunning a Massachusetts battery that fired until it was overcome.",
+          "clip": "wheatfield-peach-orchard-n8.m4a"
+        },
+        {
+          "at": 74500,
+          "text": "About seven o'clock, Hancock led Willard's New York brigade into the swale along Plum Run. Willard was killed there, and Barksdale fell mortally wounded.",
+          "clip": "wheatfield-peach-orchard-n9.m4a",
+          "refs": [
+            {
+              "text": "Hancock",
+              "person": {
+                "name": "Winfield Scott Hancock",
+                "link": "https://en.wikipedia.org/wiki/Winfield_Scott_Hancock"
+              }
+            },
+            {
+              "text": "Willard's",
+              "mark": "willard"
+            },
+            {
+              "text": "Barksdale",
+              "mark": "barksdale"
+            }
+          ]
+        },
+        {
+          "at": 84400,
+          "text": "Farther north, Wilcox's Alabama brigade crossed the Emmitsburg Road and reached a gap in the Union line.",
+          "clip": "wheatfield-peach-orchard-n10.m4a",
+          "refs": [
+            {
+              "text": "Wilcox's",
+              "person": {
+                "name": "Cadmus M. Wilcox",
+                "link": "https://en.wikipedia.org/wiki/Cadmus_M._Wilcox"
+              }
+            }
+          ]
+        },
+        {
+          "at": 91800,
+          "text": "Hancock ordered the First Minnesota to charge. Its men ran down the slope at the double-quick and stopped the advance. Its report says more than two-thirds of them were killed or wounded.",
+          "clip": "wheatfield-peach-orchard-n11.m4a",
+          "refs": [
+            {
+              "text": "Hancock",
+              "person": {
+                "name": "Winfield Scott Hancock",
+                "link": "https://en.wikipedia.org/wiki/Winfield_Scott_Hancock"
+              }
+            }
+          ]
+        },
+        {
+          "at": 103100,
+          "text": "Reserves from the Twelfth Corps and others came up behind them. By nightfall the Confederates had drawn back to the Peach Orchard, and the line on Cemetery Ridge held.",
+          "clip": "wheatfield-peach-orchard-n12.m4a"
+        }
+      ],
+      "pieces": [
+        {
+          "id": "graham",
+          "name": "Graham's brigade",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.8026,
+              "lon": -77.2492,
+              "face": 150,
+              "len": 260,
+              "depth": 35,
+              "row": "wf-graham-tablet"
+            },
+            {
+              "t": 44500,
+              "lat": 39.8026,
+              "lon": -77.2492,
+              "face": 150,
+              "len": 260,
+              "depth": 35,
+              "row": "wf-graham-tablet"
+            },
+            {
+              "t": 47500,
+              "lat": 39.804,
+              "lon": -77.244,
+              "face": 150,
+              "len": 260,
+              "depth": 35,
+              "row": "wf-birney-report",
+              "ease": "linear"
+            }
+          ],
+          "alpha": [
+            [
+              46000,
+              1
+            ],
+            [
+              47500,
+              0
+            ]
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 42700,
+              "to": 44500,
+              "row": "wf-birney-report"
+            },
+            {
+              "kind": "broken",
+              "from": 44500,
+              "to": 47500,
+              "row": "wf-3corps-tablet"
+            }
+          ],
+          "named": [
+            [
+              8400,
+              18100
+            ],
+            [
+              41500,
+              44500
+            ]
+          ]
+        },
+        {
+          "id": "humphreys",
+          "name": "Humphreys' division",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.8058,
+              "lon": -77.246,
+              "face": 135,
+              "len": 420,
+              "depth": 40,
+              "row": "wf-humphreys-tablet"
+            },
+            {
+              "t": 67800,
+              "lat": 39.8058,
+              "lon": -77.246,
+              "face": 135,
+              "len": 420,
+              "depth": 40,
+              "row": "wf-humphreys-tablet"
+            },
+            {
+              "t": 69300,
+              "lat": 39.8058,
+              "lon": -77.246,
+              "face": 190,
+              "len": 420,
+              "depth": 40,
+              "row": "wf-humphreys-tablet",
+              "ease": "stop"
+            },
+            {
+              "t": 78500,
+              "lat": 39.8074,
+              "lon": -77.2418,
+              "face": 120,
+              "len": 420,
+              "depth": 40,
+              "row": "wf-hancock-gap",
+              "ease": "linear"
+            },
+            {
+              "t": 86900,
+              "lat": 39.8043,
+              "lon": -77.2358,
+              "face": 180,
+              "len": 420,
+              "depth": 40,
+              "row": "wf-hancock-closes",
+              "ease": "linear"
+            },
+            {
+              "t": 87600,
+              "lat": 39.8043,
+              "lon": -77.2358,
+              "face": 180,
+              "len": 420,
+              "depth": 40,
+              "row": "wf-hancock-closes",
+              "ease": "stop"
+            }
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 67300,
+              "to": 74500,
+              "row": "wf-humphreys-tablet"
+            },
+            {
+              "kind": "waver",
+              "from": 74500,
+              "to": 86900,
+              "ramp": 800,
+              "stragglers": true,
+              "row": "wf-hancock-gap"
+            }
+          ],
+          "named": [
+            [
+              8800,
+              18100
+            ],
+            [
+              67300,
+              76500
+            ],
+            [
+              103600,
+              116023
+            ]
+          ]
+        },
+        {
+          "id": "detrobriand",
+          "name": "De Trobriand's brigade",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.7962,
+              "lon": -77.2436,
+              "face": 200,
+              "len": 200,
+              "depth": 35,
+              "row": "wf-detrobriand-tablet"
+            },
+            {
+              "t": 29400,
+              "lat": 39.7962,
+              "lon": -77.2436,
+              "face": 200,
+              "len": 200,
+              "depth": 35,
+              "row": "wf-detrobriand-tablet"
+            },
+            {
+              "t": 32900,
+              "lat": 39.7984,
+              "lon": -77.2392,
+              "face": 200,
+              "len": 200,
+              "depth": 35,
+              "row": "wf-detrobriand-tablet",
+              "ease": "linear"
+            }
+          ],
+          "alpha": [
+            [
+              31400,
+              1
+            ],
+            [
+              32900,
+              0
+            ]
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 2900,
+              "to": 29400,
+              "row": "wf-detrobriand-tablet"
+            }
+          ],
+          "named": [
+            [
+              18400,
+              26400
+            ]
+          ]
+        },
+        {
+          "id": "tilton",
+          "name": "Tilton's brigade",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.7972912,
+              "lon": -77.2462322,
+              "face": 210,
+              "len": 160,
+              "depth": 35,
+              "row": "wf-tilton"
+            },
+            {
+              "t": 21600,
+              "lat": 39.7972912,
+              "lon": -77.2462322,
+              "face": 210,
+              "len": 160,
+              "depth": 35,
+              "row": "wf-tilton"
+            },
+            {
+              "t": 25100,
+              "lat": 39.7996,
+              "lon": -77.2428,
+              "face": 210,
+              "len": 160,
+              "depth": 35,
+              "row": "wf-birney-tablet",
+              "ease": "linear"
+            }
+          ],
+          "alpha": [
+            [
+              23600,
+              1
+            ],
+            [
+              25100,
+              0
+            ]
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 19600,
+              "to": 21600,
+              "row": "wf-birney-tablet"
+            }
+          ],
+          "named": [
+            [
+              18400,
+              22100
+            ]
+          ]
+        },
+        {
+          "id": "cross",
+          "name": "Cross's brigade",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 26400,
+              "lat": 39.804,
+              "lon": -77.2362,
+              "face": 220,
+              "len": 170,
+              "depth": 35,
+              "row": "wf-caldwell-tablet"
+            },
+            {
+              "t": 31400,
+              "lat": 39.7966,
+              "lon": -77.2412,
+              "face": 205,
+              "len": 170,
+              "depth": 35,
+              "row": "wf-cross-tablet",
+              "ease": "march"
+            },
+            {
+              "t": 34900,
+              "lat": 39.7957,
+              "lon": -77.243,
+              "face": 205,
+              "len": 170,
+              "depth": 35,
+              "row": "wf-caldwell-report",
+              "ease": "march"
+            },
+            {
+              "t": 51300,
+              "lat": 39.7957,
+              "lon": -77.243,
+              "face": 205,
+              "len": 170,
+              "depth": 35,
+              "row": "wf-caldwell-flank"
+            },
+            {
+              "t": 55800,
+              "lat": 39.7974,
+              "lon": -77.2395,
+              "face": 205,
+              "len": 170,
+              "depth": 35,
+              "row": "wf-caldwell-flank",
+              "ease": "linear"
+            }
+          ],
+          "alpha": [
+            [
+              25400,
+              0
+            ],
+            [
+              26900,
+              1
+            ],
+            [
+              54300,
+              1
+            ],
+            [
+              55800,
+              0
+            ]
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 32400,
+              "to": 51300,
+              "row": "wf-caldwell-report"
+            },
+            {
+              "kind": "waver",
+              "from": 51300,
+              "to": 55800,
+              "ramp": 600,
+              "stragglers": true,
+              "row": "wf-caldwell-flank"
+            }
+          ],
+          "named": [
+            [
+              29400,
+              39000
+            ]
+          ]
+        },
+        {
+          "id": "kelly",
+          "name": "Kelly's brigade",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 26400,
+              "lat": 39.8046,
+              "lon": -77.2368,
+              "face": 220,
+              "len": 110,
+              "depth": 35,
+              "row": "wf-caldwell-tablet"
+            },
+            {
+              "t": 31400,
+              "lat": 39.7974,
+              "lon": -77.2425,
+              "face": 205,
+              "len": 110,
+              "depth": 35,
+              "row": "wf-kelly-tablet",
+              "ease": "march"
+            },
+            {
+              "t": 34900,
+              "lat": 39.79735,
+              "lon": -77.24515,
+              "face": 205,
+              "len": 110,
+              "depth": 35,
+              "row": "wf-caldwell-report",
+              "ease": "march"
+            },
+            {
+              "t": 51300,
+              "lat": 39.79735,
+              "lon": -77.24515,
+              "face": 205,
+              "len": 110,
+              "depth": 35,
+              "row": "wf-caldwell-flank"
+            },
+            {
+              "t": 55800,
+              "lat": 39.7984,
+              "lon": -77.24,
+              "face": 205,
+              "len": 110,
+              "depth": 35,
+              "row": "wf-caldwell-flank",
+              "ease": "linear"
+            }
+          ],
+          "alpha": [
+            [
+              25400,
+              0
+            ],
+            [
+              26900,
+              1
+            ],
+            [
+              54300,
+              1
+            ],
+            [
+              55800,
+              0
+            ]
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 32400,
+              "to": 51300,
+              "row": "wf-caldwell-report"
+            },
+            {
+              "kind": "waver",
+              "from": 51300,
+              "to": 55800,
+              "ramp": 600,
+              "stragglers": true,
+              "row": "wf-caldwell-flank"
+            }
+          ],
+          "named": [
+            [
+              29400,
+              39000
+            ]
+          ]
+        },
+        {
+          "id": "zook",
+          "name": "Zook's brigade",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 26400,
+              "lat": 39.8052,
+              "lon": -77.2372,
+              "face": 220,
+              "len": 130,
+              "depth": 35,
+              "row": "wf-caldwell-tablet"
+            },
+            {
+              "t": 31400,
+              "lat": 39.7984,
+              "lon": -77.2433,
+              "face": 215,
+              "len": 130,
+              "depth": 35,
+              "row": "wf-zook-tablet",
+              "ease": "march"
+            },
+            {
+              "t": 34900,
+              "lat": 39.7983,
+              "lon": -77.2462,
+              "face": 215,
+              "len": 130,
+              "depth": 35,
+              "row": "wf-caldwell-report",
+              "ease": "march"
+            },
+            {
+              "t": 51300,
+              "lat": 39.7983,
+              "lon": -77.2462,
+              "face": 215,
+              "len": 130,
+              "depth": 35,
+              "row": "wf-caldwell-flank"
+            },
+            {
+              "t": 55800,
+              "lat": 39.7994,
+              "lon": -77.2408,
+              "face": 215,
+              "len": 130,
+              "depth": 35,
+              "row": "wf-caldwell-flank",
+              "ease": "linear"
+            }
+          ],
+          "alpha": [
+            [
+              25400,
+              0
+            ],
+            [
+              26900,
+              1
+            ],
+            [
+              54300,
+              1
+            ],
+            [
+              55800,
+              0
+            ]
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 32400,
+              "to": 51300,
+              "row": "wf-caldwell-report"
+            },
+            {
+              "kind": "waver",
+              "from": 51300,
+              "to": 55800,
+              "ramp": 600,
+              "stragglers": true,
+              "row": "wf-caldwell-flank"
+            }
+          ],
+          "named": [
+            [
+              29400,
+              39000
+            ]
+          ]
+        },
+        {
+          "id": "brooke",
+          "name": "Brooke's brigade",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 26400,
+              "lat": 39.8034,
+              "lon": -77.2356,
+              "face": 220,
+              "len": 150,
+              "depth": 35,
+              "row": "wf-caldwell-tablet"
+            },
+            {
+              "t": 31400,
+              "lat": 39.7962,
+              "lon": -77.2406,
+              "face": 200,
+              "len": 150,
+              "depth": 35,
+              "row": "wf-brooke-tablet",
+              "ease": "march"
+            },
+            {
+              "t": 35500,
+              "lat": 39.7962,
+              "lon": -77.2406,
+              "face": 200,
+              "len": 150,
+              "depth": 35,
+              "row": "wf-brooke-tablet"
+            },
+            {
+              "t": 40000,
+              "lat": 39.79525,
+              "lon": -77.247056,
+              "face": 200,
+              "len": 150,
+              "depth": 35,
+              "row": "wf-brooke-tablet",
+              "ease": "march"
+            },
+            {
+              "t": 51300,
+              "lat": 39.79525,
+              "lon": -77.247056,
+              "face": 200,
+              "len": 150,
+              "depth": 35,
+              "row": "wf-caldwell-flank"
+            },
+            {
+              "t": 55800,
+              "lat": 39.7966,
+              "lon": -77.24,
+              "face": 200,
+              "len": 150,
+              "depth": 35,
+              "row": "wf-caldwell-flank",
+              "ease": "linear"
+            }
+          ],
+          "alpha": [
+            [
+              25400,
+              0
+            ],
+            [
+              26900,
+              1
+            ],
+            [
+              54300,
+              1
+            ],
+            [
+              55800,
+              0
+            ]
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 32400,
+              "to": 51300,
+              "row": "wf-caldwell-report"
+            },
+            {
+              "kind": "waver",
+              "from": 51300,
+              "to": 55800,
+              "ramp": 600,
+              "stragglers": true,
+              "row": "wf-caldwell-flank"
+            }
+          ],
+          "named": [
+            [
+              35500,
+              41500
+            ]
+          ]
+        },
+        {
+          "id": "willard",
+          "name": "Willard's brigade",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 74500,
+              "lat": 39.8092,
+              "lon": -77.2368,
+              "face": 225,
+              "len": 220,
+              "depth": 35,
+              "row": "wf-hancock-gap"
+            },
+            {
+              "t": 78000,
+              "lat": 39.8058,
+              "lon": -77.2394,
+              "face": 200,
+              "len": 220,
+              "depth": 35,
+              "row": "wf-willard-killed",
+              "ease": "march"
+            },
+            {
+              "t": 81000,
+              "lat": 39.8053,
+              "lon": -77.2424,
+              "face": 195,
+              "len": 220,
+              "depth": 35,
+              "row": "wf-willard-swale",
+              "ease": "march"
+            },
+            {
+              "t": 85900,
+              "lat": 39.8053,
+              "lon": -77.2424,
+              "face": 195,
+              "len": 220,
+              "depth": 35,
+              "row": "wf-willard-swale"
+            },
+            {
+              "t": 88900,
+              "lat": 39.806,
+              "lon": -77.2396,
+              "face": 195,
+              "len": 220,
+              "depth": 35,
+              "row": "wf-willard-killed",
+              "ease": "linear"
+            },
+            {
+              "t": 105600,
+              "lat": 39.806,
+              "lon": -77.2396,
+              "face": 195,
+              "len": 220,
+              "depth": 35,
+              "row": "wf-willard-tablet"
+            },
+            {
+              "t": 109100,
+              "lat": 39.8082,
+              "lon": -77.2362,
+              "face": 195,
+              "len": 220,
+              "depth": 35,
+              "row": "wf-willard-tablet",
+              "ease": "linear"
+            }
+          ],
+          "alpha": [
+            [
+              74700,
+              0
+            ],
+            [
+              76000,
+              1
+            ]
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 77500,
+              "to": 85900,
+              "row": "wf-willard-tablet"
+            }
+          ],
+          "named": [
+            [
+              75000,
+              86400
+            ]
+          ]
+        },
+        {
+          "id": "first-minnesota",
+          "name": "1st Minnesota",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.806632,
+              "lon": -77.2350192,
+              "face": 180,
+              "len": 110,
+              "depth": 25,
+              "row": "wf-1mn-monument"
+            },
+            {
+              "t": 93300,
+              "lat": 39.806632,
+              "lon": -77.2350192,
+              "face": 180,
+              "len": 110,
+              "depth": 25,
+              "row": "wf-1mn-monument"
+            },
+            {
+              "t": 96300,
+              "lat": 39.8079,
+              "lon": -77.2381,
+              "face": 165,
+              "len": 110,
+              "depth": 25,
+              "row": "wf-1mn-coates",
+              "ease": "march"
+            },
+            {
+              "t": 105600,
+              "lat": 39.8079,
+              "lon": -77.2381,
+              "face": 165,
+              "len": 110,
+              "depth": 25,
+              "row": "wf-1mn-coates"
+            },
+            {
+              "t": 109100,
+              "lat": 39.8068,
+              "lon": -77.2356,
+              "face": 165,
+              "len": 110,
+              "depth": 25,
+              "row": "wf-1mn-coates",
+              "ease": "linear"
+            }
+          ],
+          "alpha": [
+            [
+              85400,
+              0
+            ],
+            [
+              86900,
+              1
+            ]
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 95800,
+              "to": 105600,
+              "row": "wf-1mn-coates"
+            },
+            {
+              "kind": "waver",
+              "from": 105600,
+              "to": 109100,
+              "ramp": 600,
+              "stragglers": true,
+              "row": "wf-1mn-coates"
+            }
+          ],
+          "named": [
+            [
+              86900,
+              106100
+            ]
+          ]
+        },
+        {
+          "id": "lockwood",
+          "name": "Lockwood's brigade",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 103100,
+              "lat": 39.8,
+              "lon": -77.2345,
+              "face": 200,
+              "len": 160,
+              "depth": 30,
+              "row": "wf-lockwood-report"
+            },
+            {
+              "t": 107600,
+              "lat": 39.8019,
+              "lon": -77.2398,
+              "face": 200,
+              "len": 160,
+              "depth": 30,
+              "row": "wf-9mass-tablet",
+              "ease": "march"
+            }
+          ],
+          "alpha": [
+            [
+              102100,
+              0
+            ],
+            [
+              103600,
+              1
+            ]
+          ],
+          "named": [
+            [
+              104100,
+              116023
+            ]
+          ]
+        },
+        {
+          "id": "kershaw",
+          "name": "Kershaw's brigade",
+          "side": "c",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.7985135,
+              "lon": -77.2559137,
+              "face": 5,
+              "len": 300,
+              "depth": 45,
+              "row": "wf-kershaw-tablet"
+            },
+            {
+              "t": 8400,
+              "lat": 39.7985135,
+              "lon": -77.2559137,
+              "face": 5,
+              "len": 300,
+              "depth": 45,
+              "row": "wf-kershaw-tablet"
+            },
+            {
+              "t": 21100,
+              "lat": 39.7976,
+              "lon": -77.2474,
+              "face": 15,
+              "len": 300,
+              "depth": 45,
+              "row": "wf-kershaw-report",
+              "ease": "march"
+            },
+            {
+              "t": 31900,
+              "lat": 39.7976,
+              "lon": -77.2474,
+              "face": 15,
+              "len": 300,
+              "depth": 45,
+              "row": "wf-kershaw-report"
+            },
+            {
+              "t": 34900,
+              "lat": 39.7968,
+              "lon": -77.2492,
+              "face": 15,
+              "len": 300,
+              "depth": 45,
+              "row": "wf-kershaw-report",
+              "ease": "linear"
+            },
+            {
+              "t": 50300,
+              "lat": 39.7968,
+              "lon": -77.2492,
+              "face": 15,
+              "len": 300,
+              "depth": 45,
+              "row": "wf-kershaw-report"
+            },
+            {
+              "t": 54800,
+              "lat": 39.7978,
+              "lon": -77.2446,
+              "face": 10,
+              "len": 300,
+              "depth": 45,
+              "row": "wf-kershaw-tablet",
+              "ease": "march"
+            },
+            {
+              "t": 104600,
+              "lat": 39.7978,
+              "lon": -77.2446,
+              "face": 10,
+              "len": 300,
+              "depth": 45,
+              "row": "wf-kershaw-tablet"
+            },
+            {
+              "t": 109100,
+              "lat": 39.7984,
+              "lon": -77.2484,
+              "face": 10,
+              "len": 300,
+              "depth": 45,
+              "row": "wf-kershaw-report",
+              "ease": "linear"
+            }
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 19600,
+              "to": 21600,
+              "row": "wf-kershaw-report"
+            },
+            {
+              "kind": "fight",
+              "from": 31400,
+              "to": 34900,
+              "row": "wf-kershaw-report"
+            },
+            {
+              "kind": "fight",
+              "from": 50800,
+              "to": 54300,
+              "row": "wf-kershaw-tablet"
+            }
+          ],
+          "named": [
+            [
+              18100,
+              27400
+            ],
+            [
+              50800,
+              55300
+            ]
+          ]
+        },
+        {
+          "id": "semmes",
+          "name": "Semmes's brigade",
+          "side": "c",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.7986,
+              "lon": -77.2566,
+              "face": 5,
+              "len": 240,
+              "depth": 40,
+              "row": "wf-semmes-tablet"
+            },
+            {
+              "t": 19100,
+              "lat": 39.7986,
+              "lon": -77.2566,
+              "face": 5,
+              "len": 240,
+              "depth": 40,
+              "row": "wf-semmes-tablet"
+            },
+            {
+              "t": 29400,
+              "lat": 39.7951,
+              "lon": -77.2471,
+              "face": 15,
+              "len": 240,
+              "depth": 40,
+              "row": "wf-semmes-woods",
+              "ease": "march"
+            },
+            {
+              "t": 37500,
+              "lat": 39.7951,
+              "lon": -77.2471,
+              "face": 15,
+              "len": 240,
+              "depth": 40,
+              "row": "wf-semmes-woods"
+            },
+            {
+              "t": 40500,
+              "lat": 39.7946,
+              "lon": -77.2494,
+              "face": 15,
+              "len": 240,
+              "depth": 40,
+              "row": "wf-semmes-woods",
+              "ease": "linear"
+            },
+            {
+              "t": 50300,
+              "lat": 39.7946,
+              "lon": -77.2494,
+              "face": 15,
+              "len": 240,
+              "depth": 40,
+              "row": "wf-semmes-woods"
+            },
+            {
+              "t": 54800,
+              "lat": 39.7958,
+              "lon": -77.2446,
+              "face": 15,
+              "len": 240,
+              "depth": 40,
+              "row": "wf-semmes-woods",
+              "ease": "march"
+            },
+            {
+              "t": 104600,
+              "lat": 39.7958,
+              "lon": -77.2446,
+              "face": 15,
+              "len": 240,
+              "depth": 40,
+              "row": "wf-semmes-woods"
+            },
+            {
+              "t": 109100,
+              "lat": 39.7972,
+              "lon": -77.2482,
+              "face": 15,
+              "len": 240,
+              "depth": 40,
+              "row": "wf-semmes-woods",
+              "ease": "linear"
+            }
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 37500,
+              "to": 40500,
+              "row": "wf-semmes-woods"
+            },
+            {
+              "kind": "fight",
+              "from": 50800,
+              "to": 54300,
+              "row": "wf-semmes-tablet"
+            }
+          ],
+          "named": [
+            [
+              37500,
+              41500
+            ]
+          ]
+        },
+        {
+          "id": "barksdale",
+          "name": "Barksdale's brigade",
+          "side": "c",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.8029804,
+              "lon": -77.2561949,
+              "face": -17,
+              "len": 300,
+              "depth": 45,
+              "row": "wf-barksdale-monument"
+            },
+            {
+              "t": 41500,
+              "lat": 39.8029804,
+              "lon": -77.2561949,
+              "face": -17,
+              "len": 300,
+              "depth": 45,
+              "row": "wf-barksdale-monument"
+            },
+            {
+              "t": 45000,
+              "lat": 39.801472,
+              "lon": -77.250278,
+              "face": -17,
+              "len": 300,
+              "depth": 45,
+              "row": "wf-barksdale-marker",
+              "ease": "march"
+            },
+            {
+              "t": 48000,
+              "lat": 39.802,
+              "lon": -77.247,
+              "face": 15,
+              "len": 300,
+              "depth": 45,
+              "row": "wf-kershaw-report",
+              "ease": "march"
+            },
+            {
+              "t": 65800,
+              "lat": 39.8022,
+              "lon": -77.2448,
+              "face": 28,
+              "len": 300,
+              "depth": 45,
+              "row": "wf-9mass-trostle",
+              "ease": "march"
+            },
+            {
+              "t": 70800,
+              "lat": 39.8046,
+              "lon": -77.2412,
+              "face": 28,
+              "len": 300,
+              "depth": 45,
+              "row": "wf-barksdale-monument",
+              "ease": "march"
+            },
+            {
+              "t": 78000,
+              "lat": 39.8046,
+              "lon": -77.2412,
+              "face": 28,
+              "len": 300,
+              "depth": 45,
+              "row": "wf-barksdale-monument"
+            },
+            {
+              "t": 81000,
+              "lat": 39.8043,
+              "lon": -77.2446,
+              "face": 28,
+              "len": 300,
+              "depth": 45,
+              "row": "wf-willard-swale",
+              "ease": "linear"
+            },
+            {
+              "t": 104600,
+              "lat": 39.8043,
+              "lon": -77.2446,
+              "face": 28,
+              "len": 300,
+              "depth": 45,
+              "row": "wf-willard-swale"
+            },
+            {
+              "t": 109100,
+              "lat": 39.8026,
+              "lon": -77.248,
+              "face": 28,
+              "len": 300,
+              "depth": 45,
+              "row": "wf-longstreet-report",
+              "ease": "linear"
+            }
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 43000,
+              "to": 48000,
+              "row": "wf-barksdale-marker"
+            },
+            {
+              "kind": "fight",
+              "from": 69300,
+              "to": 81000,
+              "row": "wf-willard-tablet"
+            },
+            {
+              "kind": "waver",
+              "from": 81000,
+              "to": 109100,
+              "ramp": 1000,
+              "stragglers": true,
+              "row": "wf-willard-swale"
+            }
+          ],
+          "named": [
+            [
+              41500,
+              49300
+            ],
+            [
+              66300,
+              80500
+            ]
+          ]
+        },
+        {
+          "id": "wofford",
+          "name": "Wofford's brigade",
+          "side": "c",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.8031,
+              "lon": -77.2573,
+              "face": -17,
+              "len": 260,
+              "depth": 45,
+              "row": "wf-wofford-tablet"
+            },
+            {
+              "t": 44000,
+              "lat": 39.8031,
+              "lon": -77.2573,
+              "face": -17,
+              "len": 260,
+              "depth": 45,
+              "row": "wf-wofford-tablet"
+            },
+            {
+              "t": 49300,
+              "lat": 39.800667,
+              "lon": -77.250611,
+              "face": -20,
+              "len": 260,
+              "depth": 45,
+              "row": "wf-wofford-marker",
+              "ease": "march"
+            },
+            {
+              "t": 53800,
+              "lat": 39.799,
+              "lon": -77.244,
+              "face": -25,
+              "len": 260,
+              "depth": 45,
+              "row": "wf-trust-7pm",
+              "ease": "march"
+            },
+            {
+              "t": 67800,
+              "lat": 39.7975,
+              "lon": -77.2412,
+              "face": -25,
+              "len": 260,
+              "depth": 45,
+              "row": "wf-wofford-tablet",
+              "ease": "march"
+            },
+            {
+              "t": 104600,
+              "lat": 39.7975,
+              "lon": -77.2412,
+              "face": -25,
+              "len": 260,
+              "depth": 45,
+              "row": "wf-wofford-tablet"
+            },
+            {
+              "t": 109100,
+              "lat": 39.7983,
+              "lon": -77.2468,
+              "face": -25,
+              "len": 260,
+              "depth": 45,
+              "row": "wf-wofford-tablet",
+              "ease": "linear"
+            }
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 52300,
+              "to": 55800,
+              "row": "wf-wofford-tablet"
+            }
+          ],
+          "named": [
+            [
+              44000,
+              59000
+            ]
+          ]
+        },
+        {
+          "id": "wilcox",
+          "name": "Wilcox's brigade",
+          "side": "c",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.8088968,
+              "lon": -77.2551548,
+              "face": -10,
+              "len": 300,
+              "depth": 45,
+              "row": "c-wilcox-tablet"
+            },
+            {
+              "t": 66800,
+              "lat": 39.8088968,
+              "lon": -77.2551548,
+              "face": -10,
+              "len": 300,
+              "depth": 45,
+              "row": "c-wilcox-tablet"
+            },
+            {
+              "t": 84400,
+              "lat": 39.806,
+              "lon": -77.248,
+              "face": -10,
+              "len": 300,
+              "depth": 45,
+              "row": "wf-wilcox-report",
+              "ease": "march"
+            },
+            {
+              "t": 86900,
+              "lat": 39.8054,
+              "lon": -77.2458,
+              "face": 0,
+              "len": 300,
+              "depth": 45,
+              "row": "wf-wilcox-marker",
+              "ease": "march"
+            },
+            {
+              "t": 90400,
+              "lat": 39.8084,
+              "lon": -77.2402,
+              "face": 15,
+              "len": 300,
+              "depth": 45,
+              "row": "wf-wilcox-report",
+              "ease": "march"
+            },
+            {
+              "t": 105100,
+              "lat": 39.8084,
+              "lon": -77.2402,
+              "face": 15,
+              "len": 300,
+              "depth": 45,
+              "row": "wf-wilcox-report"
+            },
+            {
+              "t": 109600,
+              "lat": 39.8066,
+              "lon": -77.2478,
+              "face": 15,
+              "len": 300,
+              "depth": 45,
+              "row": "wf-wilcox-report",
+              "ease": "linear"
+            }
+          ],
+          "alpha": [
+            [
+              66800,
+              0
+            ],
+            [
+              68300,
+              1
+            ]
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 78500,
+              "to": 86900,
+              "row": "wf-wilcox-marker"
+            },
+            {
+              "kind": "fight",
+              "from": 95800,
+              "to": 105100,
+              "row": "wf-wilcox-report"
+            }
+          ],
+          "named": [
+            [
+              84400,
+              94800
+            ]
+          ]
+        }
+      ],
+      "fixtures": [
+        {
+          "id": "third-corps-line",
+          "role": "held",
+          "side": "u",
+          "label": "Third Corps line",
+          "line": [
+            [
+              39.7955,
+              -77.2422
+            ],
+            [
+              39.7972912,
+              -77.2462322
+            ],
+            [
+              39.8,
+              -77.2485
+            ],
+            [
+              39.801444,
+              -77.249972
+            ],
+            [
+              39.80375,
+              -77.248333
+            ],
+            [
+              39.8072676,
+              -77.2444758
+            ]
+          ],
+          "labels": [
+            [
+              8400,
+              19100
+            ]
+          ],
+          "row": "wf-3corps-tablet",
+          "states": [
+            {
+              "kind": "broken",
+              "from": 20600,
+              "to": 22100,
+              "gap": [
+                0.135,
+                0.316
+              ],
+              "row": "wf-birney-tablet"
+            },
+            {
+              "kind": "broken",
+              "from": 43000,
+              "to": 44500,
+              "gap": [
+                0.414,
+                0.675
+              ],
+              "row": "wf-3corps-tablet"
+            },
+            {
+              "kind": "broken",
+              "from": 76000,
+              "to": 78500,
+              "gap": [
+                0.736,
+                0.929
+              ],
+              "row": "wf-humphreys-tablet"
+            }
+          ]
+        },
+        {
+          "id": "ridge-line",
+          "role": "held",
+          "side": "u",
+          "label": "Cemetery Ridge line",
+          "line": [
+            [
+              39.80173,
+              -77.235197
+            ],
+            [
+              39.804,
+              -77.234611
+            ],
+            [
+              39.806632,
+              -77.2350192
+            ],
+            [
+              39.8084052,
+              -77.2349199
+            ]
+          ],
+          "labels": [
+            [
+              107100,
+              116023
+            ]
+          ],
+          "row": "wf-hancock-closes",
+          "states": [
+            {
+              "kind": "forming",
+              "from": 103600,
+              "to": 108600,
+              "row": "wf-hancock-closes"
+            }
+          ]
+        },
+        {
+          "id": "wheatfield-name",
+          "kind": "label",
+          "at": [
+            39.7962,
+            -77.242
+          ],
+          "label": "The Wheatfield",
+          "labels": [
+            [
+              2400,
+              35000
+            ],
+            [
+              49300,
+              59000
+            ]
+          ],
+          "row": "wf-wheatfield"
+        },
+        {
+          "id": "stony-name",
+          "kind": "label",
+          "at": [
+            39.797867,
+            -77.244618
+          ],
+          "label": "Stony Hill",
+          "labels": [
+            [
+              18100,
+              29400
+            ]
+          ],
+          "row": "wf-stony-hill"
+        },
+        {
+          "id": "rose-name",
+          "kind": "label",
+          "at": [
+            39.7958,
+            -77.2502
+          ],
+          "label": "Rose farm",
+          "labels": [
+            [
+              18100,
+              26400
+            ]
+          ],
+          "row": "wf-rose-farm"
+        },
+        {
+          "id": "trostle-name",
+          "kind": "label",
+          "at": [
+            39.801,
+            -77.242
+          ],
+          "label": "Trostle farm",
+          "labels": [
+            [
+              59000,
+              68800
+            ]
+          ],
+          "row": "wf-trostle"
+        }
+      ],
+      "names": [
+        {
+          "kind": "road",
+          "a": [
+            39.7962,
+            -77.2524
+          ],
+          "b": [
+            39.8068,
+            -77.2452
+          ],
+          "at": [
+            39.805,
+            -77.2472
+          ],
+          "text": "Emmitsburg Road"
+        },
+        {
+          "kind": "road",
+          "a": [
+            39.8003,
+            -77.2488
+          ],
+          "b": [
+            39.7983,
+            -77.2405
+          ],
+          "at": [
+            39.7994,
+            -77.2452
+          ],
+          "text": "Wheatfield Road"
+        },
+        {
+          "kind": "run",
+          "a": [
+            39.8095,
+            -77.2396
+          ],
+          "b": [
+            39.8012,
+            -77.2411
+          ],
+          "at": [
+            39.803,
+            -77.2402
+          ],
+          "text": "Plum Run"
+        }
+      ],
+      "guns": [
+        {
+          "id": "bigelow",
+          "side": "u",
+          "at": [
+            39.800611,
+            -77.246889
+          ],
+          "face": 205,
+          "row": "wf-9mass-tablet"
+        },
+        {
+          "id": "mcgilvery",
+          "side": "u",
+          "at": [
+            39.8009335,
+            -77.2475525
+          ],
+          "face": 200,
+          "row": "wf-mcgilvery-tablet"
+        },
+        {
+          "id": "bigelow-trostle",
+          "side": "u",
+          "at": [
+            39.801639,
+            -77.242472
+          ],
+          "face": 215,
+          "row": "wf-9mass-trostle"
+        }
+      ],
+      "marks": [
+        {
+          "id": "cross",
+          "kind": "fell",
+          "at": [
+            39.796083,
+            -77.241694
+          ],
+          "t": 35300,
+          "label": "Cross falls",
+          "labels": [
+            [
+              35300,
+              41500
+            ]
+          ],
+          "row": "wf-cross-tablet",
+          "person": {
+            "name": "Edward E. Cross",
+            "link": "https://en.wikipedia.org/wiki/Edward_E._Cross"
+          }
+        },
+        {
+          "id": "zook",
+          "kind": "fell",
+          "at": [
+            39.7984914,
+            -77.2426344
+          ],
+          "t": 36200,
+          "label": "Zook falls",
+          "labels": [
+            [
+              36200,
+              41500
+            ]
+          ],
+          "row": "wf-zook-wounded",
+          "person": {
+            "name": "Samuel K. Zook",
+            "link": "https://en.wikipedia.org/wiki/Samuel_K._Zook"
+          }
+        },
+        {
+          "id": "sickles",
+          "kind": "wounded",
+          "at": [
+            39.802556,
+            -77.242778
+          ],
+          "t": 59400,
+          "label": "Sickles wounded",
+          "labels": [
+            [
+              59400,
+              67300
+            ]
+          ],
+          "row": "wf-sickles-marker",
+          "person": {
+            "name": "Daniel Sickles",
+            "link": "https://en.wikipedia.org/wiki/Daniel_Sickles"
+          }
+        },
+        {
+          "id": "bigelow-overrun",
+          "kind": "captured",
+          "at": [
+            39.801639,
+            -77.242472
+          ],
+          "t": 70300,
+          "label": "Battery overrun",
+          "labels": [
+            [
+              70300,
+              76000
+            ]
+          ],
+          "row": "wf-barksdale-monument"
+        },
+        {
+          "id": "willard",
+          "kind": "fell",
+          "at": [
+            39.8064073,
+            -77.2390972
+          ],
+          "t": 79500,
+          "label": "Willard killed",
+          "labels": [
+            [
+              79500,
+              85900
+            ]
+          ],
+          "row": "wf-willard-killed",
+          "person": {
+            "name": "George L. Willard",
+            "link": "https://en.wikipedia.org/wiki/George_L._Willard"
+          }
+        },
+        {
+          "id": "barksdale",
+          "kind": "fell",
+          "at": [
+            39.8049,
+            -77.2416
+          ],
+          "t": 80700,
+          "label": "Barksdale falls",
+          "labels": [
+            [
+              80700,
+              86900
+            ]
+          ],
+          "row": "wf-willard-tablet",
+          "person": {
+            "name": "William Barksdale",
+            "link": "https://en.wikipedia.org/wiki/William_Barksdale"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "kind": "gunfire",
+          "gun": "bigelow",
+          "from": 3000,
+          "every": 1100,
+          "count": 30
+        },
+        {
+          "kind": "gunfire",
+          "gun": "mcgilvery",
+          "from": 3500,
+          "every": 1300,
+          "count": 28
+        },
+        {
+          "kind": "fire",
+          "weapon": "gun",
+          "at": [
+            39.800611,
+            -77.246889
+          ],
+          "target": "kershaw",
+          "from": 10400,
+          "ms": 11700,
+          "every": 1100,
+          "row": "wf-9mass-tablet"
+        },
+        {
+          "kind": "fire",
+          "weapon": "gun",
+          "at": [
+            39.8009335,
+            -77.2475525
+          ],
+          "target": "barksdale",
+          "from": 43000,
+          "ms": 4000,
+          "every": 1000,
+          "row": "wf-mcgilvery-tablet"
+        },
+        {
+          "kind": "gunfire",
+          "gun": "bigelow-trostle",
+          "from": 59300,
+          "every": 700,
+          "count": 16
+        },
+        {
+          "kind": "fire",
+          "weapon": "gun",
+          "at": [
+            39.801639,
+            -77.242472
+          ],
+          "target": "barksdale",
+          "from": 59600,
+          "ms": 10700,
+          "every": 800,
+          "row": "wf-9mass-trostle"
+        }
+      ],
+      "places": [
+        {
+          "at": [
+            39.7996571,
+            -77.2479381
+          ],
+          "text": "Peach Orchard",
+          "size": 12.5
+        },
+        {
+          "at": [
+            39.8088,
+            -77.2338
+          ],
+          "text": "Cemetery Ridge",
+          "size": 13
+        }
+      ],
+      "camera": {
+        "views": {
+          "wide": {
+            "top": {
+              "c": [
+                -77.2455,
+                39.8018
+              ],
+              "z": 14.3,
+              "p": 0,
+              "b": 0,
+              "nc": [
+                -77.244,
+                39.8018
+              ]
+            },
+            "tilt": {
+              "c": [
+                -77.247,
+                39.8
+              ],
+              "z": 14.45,
+              "p": 45,
+              "b": 55,
+              "nc": [
+                -77.2455,
+                39.8
+              ]
+            }
+          },
+          "salient": {
+            "top": {
+              "c": [
+                -77.247,
+                39.8
+              ],
+              "z": 14.8,
+              "p": 0,
+              "b": 0,
+              "nc": [
+                -77.2478,
+                39.8006
+              ]
+            },
+            "tilt": {
+              "c": [
+                -77.2482,
+                39.7988
+              ],
+              "z": 15.0,
+              "p": 45,
+              "b": 55,
+              "nc": [
+                -77.2486,
+                39.7988
+              ]
+            }
+          },
+          "wheat": {
+            "top": {
+              "c": [
+                -77.2455,
+                39.7966
+              ],
+              "z": 15.55,
+              "p": 0,
+              "b": 0,
+              "nc": [
+                -77.245,
+                39.7964
+              ]
+            },
+            "tilt": {
+              "c": [
+                -77.2462,
+                39.7948
+              ],
+              "z": 15.55,
+              "p": 45,
+              "b": 55,
+              "n": 1.1,
+              "nc": [
+                -77.244,
+                39.798
+              ]
+            }
+          },
+          "orchard": {
+            "top": {
+              "c": [
+                -77.249,
+                39.7988
+              ],
+              "z": 14.85,
+              "p": 0,
+              "b": 0,
+              "nc": [
+                -77.249,
+                39.8008
+              ]
+            },
+            "tilt": {
+              "c": [
+                -77.251,
+                39.8002
+              ],
+              "z": 15.2,
+              "p": 45,
+              "b": 55,
+              "nc": [
+                -77.2505,
+                39.8
+              ]
+            }
+          },
+          "trostle": {
+            "top": {
+              "c": [
+                -77.244,
+                39.7998
+              ],
+              "z": 14.8,
+              "p": 0,
+              "b": 0,
+              "nc": [
+                -77.2435,
+                39.8018
+              ]
+            },
+            "tilt": {
+              "c": [
+                -77.2455,
+                39.8008
+              ],
+              "z": 15.3,
+              "p": 45,
+              "b": 55,
+              "nc": [
+                -77.245,
+                39.8006
+              ]
+            }
+          },
+          "swale": {
+            "top": {
+              "c": [
+                -77.2405,
+                39.8055
+              ],
+              "z": 15.2,
+              "p": 0,
+              "b": 0,
+              "nc": [
+                -77.2398,
+                39.8062
+              ]
+            },
+            "tilt": {
+              "c": [
+                -77.241,
+                39.8058
+              ],
+              "z": 15.45,
+              "p": 45,
+              "b": 20,
+              "n": 0.4,
+              "nc": [
+                -77.241,
+                39.8058
+              ]
+            }
+          },
+          "close": {
+            "top": {
+              "c": [
+                -77.243,
+                39.8012
+              ],
+              "z": 14.75,
+              "p": 0,
+              "b": 0,
+              "nc": [
+                -77.243,
+                39.8012
+              ]
+            },
+            "tilt": {
+              "c": [
+                -77.2452,
+                39.8006
+              ],
+              "z": 14.75,
+              "p": 45,
+              "b": 55,
+              "nc": [
+                -77.244,
+                39.8006
+              ]
+            }
+          }
+        },
+        "beats": [
+          {
+            "view": "wide",
+            "t": 0
+          },
+          {
+            "view": "salient",
+            "from": 8600,
+            "to": 11600
+          },
+          {
+            "view": "wheat",
+            "from": 18300,
+            "to": 21300
+          },
+          {
+            "view": "orchard",
+            "from": 41700,
+            "to": 44700
+          },
+          {
+            "view": "trostle",
+            "from": 53800,
+            "to": 60500
+          },
+          {
+            "view": "swale",
+            "from": 74700,
+            "to": 77700
+          },
+          {
+            "view": "close",
+            "from": 103300,
+            "to": 106300
+          }
+        ],
+        "tilt": [
+          {
+            "in": [
+              18300,
+              22300
+            ],
+            "out": [
+              106600,
+              110100
+            ]
+          }
+        ],
+        "narrow": 0.8
+      }
+    },
+    {
       "id": "culps-morning",
       "day": "July 3",
       "act": "Day 3",

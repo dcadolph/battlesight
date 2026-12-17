@@ -17511,5 +17511,1038 @@
     "grade": 2,
     "note": "",
     "role": "claim"
+  },
+  {
+    "id": "dk-leister",
+    "battle": "gettysburg-1863",
+    "chapter": 8,
+    "piece": "The Leister farmhouse, Meade's headquarters, where the council met",
+    "kind": "Ground",
+    "lat": 39.814444,
+    "lon": -77.232111,
+    "latlon_derivation": "Stone Sentinels coordinate line '(39°48’52.0″N 77°13’55.6″W)' converted from degrees, minutes, seconds.",
+    "time": null,
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: The Leister farm, General Meade’s Headquarters",
+      "part": "Page text and the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/battlefield-farms/leister-farm-meades-headquarters/"
+    },
+    "read": "The Lydia Leister farm was General Meade’s headquarters at Gettysburg. It is on Taneytown Road at the intersection with Hunt Avenue. ... Meade’s famous council of war on the evening of July 2nd took place in the house’s tiny main room. ... The Leister house is south of Gettysburg on the west side of Taneytown Road. (39°48’52.0″N 77°13’55.6″W)",
+    "grade": 1,
+    "note": "Cross-check: OpenStreetMap way 710678007, 'Leister House', centers 10 m away at 39.8144985, -77.2321035. The page also lists twelve generals in a sketch of the council and says two of them were not present; that list is not used.",
+    "role": "ground",
+    "derive": "page-line"
+  },
+  {
+    "id": "dk-rock-creek-north",
+    "battle": "gettysburg-1863",
+    "chapter": 8,
+    "piece": "Rock Creek below Johnson's July 2 line",
+    "kind": "Ground",
+    "lat": 39.82144,
+    "lon": -77.2161,
+    "latlon_derivation": "A vertex of the way, read from the OpenStreetMap map API.",
+    "time": null,
+    "source": {
+      "title": "OpenStreetMap (ODbL)",
+      "part": "way 1212421486, name tag 'Rock Creek', waterway",
+      "page": "map object",
+      "url": "https://www.openstreetmap.org/way/1212421486"
+    },
+    "read": "OpenStreetMap way 1212421486, name 'Rock Creek', vertices including 39.82931, -77.21777; 39.82678, -77.21793; 39.82507, -77.2186; 39.82298, -77.21762; 39.82144, -77.2161; 39.81963, -77.21392; 39.81832, -77.21449.",
+    "grade": 1,
+    "note": "Today's creek, northeast of Culp's Hill, the stretch Johnson's brigades crossed (rows dk-johnson-report, dk-jones-tablet, dk-nicholls-tablet). The vertex used is 39.82144, -77.2161.",
+    "role": "ground",
+    "derive": "map-element"
+  },
+  {
+    "id": "dk-ech-line",
+    "battle": "gettysburg-1863",
+    "chapter": 8,
+    "piece": "The Eleventh Corps line at the foot of East Cemetery Hill, traced through monuments",
+    "kind": "Works",
+    "lat": 39.823194,
+    "lon": -77.228528,
+    "latlon_derivation": "The 25th and 75th Ohio monument, the line's first point. Stone Sentinels coordinate line '(39°49’23.5″N 77°13’42.7″W)' converted from degrees, minutes, seconds.",
+    "time": null,
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: 25th and 75th Ohio Infantry",
+      "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/union-monuments/ohio/25th-75th-ohio/"
+    },
+    "read": "25th and 75th Ohio, Wainwright Avenue: 'at dark on July 2 this position was held by the 25th and 75th Ohio Infantry when Early’s Confederate Division assaulted this hill and broke the Union line to the right, but was repulsed after a desperate hand to hand conflict.' (39°49’23.5″N 77°13’42.7″W). 17th Connecticut, Wainwright Avenue: 'on the evening of July 2nd, took position here and was engaged in repulsing the desperate night assault of Hayes and Hokes Brigades.' (39°49’21.5″N 77°13’41.2″W). Von Gilsa's brigade tablet, Wainwright Avenue: 'July 2. Remained in position all day engaged as skirmishers. An attack in the evening on Cemetery Hill on the left was repulsed' (39°49’17.7″N 77°13’38.4″W).",
+    "grade": 2,
+    "note": "The line is ours: straight segments between three monuments north to south, not a survey of the stone wall the regiments held. The 25th and 75th Ohio page's location sentence names Howard Avenue in error; its coordinate line is the Wainwright Avenue monument's.",
+    "points": [
+      {
+        "name": "25th and 75th Ohio monument",
+        "lat": 39.823194,
+        "lon": -77.228528,
+        "source": "https://gettysburg.stonesentinels.com/union-monuments/ohio/25th-75th-ohio/"
+      },
+      {
+        "name": "17th Connecticut monument",
+        "lat": 39.822639,
+        "lon": -77.228111,
+        "source": "https://gettysburg.stonesentinels.com/union-monuments/connecticut/17th-connecticut/"
+      },
+      {
+        "name": "Von Gilsa's brigade tablet",
+        "lat": 39.821583,
+        "lon": -77.227333,
+        "source": "https://gettysburg.stonesentinels.com/union-headquarters/1st-brigade-1st-division-11th-corps/"
+      }
+    ],
+    "role": "ground",
+    "derive": "page-line"
+  },
+  {
+    "id": "dk-greene-tablet",
+    "battle": "gettysburg-1863",
+    "chapter": 8,
+    "piece": "Greene's brigade left alone in the corps' works",
+    "kind": "Marker (tablet) with position text",
+    "lat": 39.818361,
+    "lon": -77.219528,
+    "latlon_derivation": "Stone Sentinels coordinate line '(39°49’06.1″N 77°13’10.3″W)' converted from degrees, minutes, seconds.",
+    "time": "July 2, 6.30 P.M. and 8 P.M.",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: 3rd Brigade, 2nd Division, 12th Corps (Greene)",
+      "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/union-headquarters/3rd-brigade-2nd-division-12th-corps/"
+    },
+    "read": "July 2. At 6 A.M. took position on Culp’s Hill on the right of the First Corps with Second Brigade on right. Breastworks were constructed. At 6.30 P.M. the First and Second Brigades were ordered to follow the First Division to support the left of the Army leaving the Brigade to occupy the entire Corps line. The 137th New York was moved into the position of the Second Brigade when the line was attacked by Major Gen. Johnson’s Division which made four distinct charges and at 8 P.M. occupied the works that the First Division had vacated but were successfully repulsed from the line held by the Brigade the 137th New York having changed front to face the attack. The Brigade was reinforced by about 750 men from the First and Eleventh Corps. (39°49’06.1″N 77°13’10.3″W)",
+    "grade": 1,
+    "note": "The tablet on Slocum Avenue behind the upper works (row f-cul-upper-works). The same coordinate as row cul-greene-tablet, which carries the July 3 text.",
+    "role": "position",
+    "pieceId": "greene-brigade",
+    "side": "u",
+    "echelon": "brigade",
+    "when": {
+      "day": "1863-07-02",
+      "from": "18:30",
+      "to": "20:00",
+      "precision": "minute"
+    },
+    "derive": "page-line"
+  },
+  {
+    "id": "dk-greene-alone",
+    "battle": "gettysburg-1863",
+    "chapter": 8,
+    "piece": "Greene ordered to hold the whole corps line, and the attack",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "6.30 p. m.; a few minutes before 7 p. m.; 7 and 9.30 p. m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Brig. Gen. George S. Greene",
+      "page": "p. 856",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/856/mode/1up"
+    },
+    "read": "We remained in this position, with occasional firing of the pickets, until 6.30 p. m., when the First (Williams') Division and the First and Second Brigades of the Second Division were ordered from my right, leaving the intrenchments of Kane's brigade and Williams' division unoccupied on the withdrawal of the troops. I received orders to occupy the whole of the intrenchments previously occupied by the Twelfth Army Corps with my brigade. This movement was commenced, and the One hundred and thirty-seventh Regiment, on my right, was moved into the position occupied by Kane's (Second) brigade. Before any further movements could be made, we were attacked on the whole of our front by a large force a few minutes before 7 p. m. The enemy made four distinct charges between 7 and 9.30 p. m., which were effectually resisted.",
+    "grade": 2,
+    "note": "OCR checked on the page text ('intreiichments' read as intrenchments, 'four'' as four). Greene's 'a few minutes before 7' is one of the readings of the attack's hour (claim group culps-evening-time).",
+    "claim_group": "culps-evening-time",
+    "role": "time",
+    "when": {
+      "day": "1863-07-02",
+      "from": "18:30",
+      "to": "21:30",
+      "precision": "minute"
+    }
+  },
+  {
+    "id": "dk-greene-flank",
+    "battle": "gettysburg-1863",
+    "chapter": 8,
+    "piece": "Johnson's men on Greene's right flank, and the 137th New York turns",
+    "kind": "Report",
+    "lat": 39.8167,
+    "lon": -77.2199,
+    "latlon_derivation": "The middle of the turned line, between the 137th New York monument (OpenStreetMap node 7244958795, 39.8173243, -77.2196108) and Kane's night line (row cul-kane-line, 39.8164, -77.2203). Placed by us from the report's words.",
+    "time": "About 8 p. m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Brig. Gen. George S. Greene",
+      "page": "p. 856-857",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/856/mode/1up"
+    },
+    "read": "About 8 p. m. the enemy appeared on our right flank, in the intrenchments (which were thrown back perpendicularly to Kane's line, occupied by Colonel Ireland with the One hundred and thirty-seventh Regiment New York Volunteers) from which Williams' division had been withdrawn, and attacked the right flank of the One hundred and thirty-seventh Regiment New York Volunteers. Colonel Ireland withdrew his right, throwing back his line perpendicular to the intrenchments in which he had been in position, and presenting his front to the enemy in their new position. ... Colonel Ireland had withdrawn his regiment from Kane's trenches, and formed a line with his left in our intrenchments, and in continuation of our line toward a stone wall, which was parallel to Kane's line and about 200 yards in its rear, behind which we found the enemy posted.",
+    "grade": 2,
+    "note": "pp. 856-857. The turned line is drawn from the 137th New York's monument southwest toward the place Kane's brigade formed that night (row cul-kane-line), short of the stone wall, whose run no source read gives.",
+    "role": "position",
+    "pieceId": "137th-new-york",
+    "side": "u",
+    "echelon": "regiment",
+    "when": {
+      "day": "1863-07-02",
+      "from": "20:00",
+      "precision": "hour"
+    },
+    "derive": "named-ground",
+    "at": "f-cul-upper-works"
+  },
+  {
+    "id": "dk-137ny-monument",
+    "battle": "gettysburg-1863",
+    "chapter": 8,
+    "piece": "The 137th New York on Greene's right",
+    "kind": "Monument with position text",
+    "lat": 39.817583,
+    "lon": -77.219472,
+    "latlon_derivation": "Stone Sentinels coordinate line '(39°49’03.3″N 77°13’10.1″W)' converted from degrees, minutes, seconds.",
+    "time": "July 2",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: 137th New York Infantry",
+      "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/union-monuments/new-york/new-york-infantry/137th-new-york/"
+    },
+    "read": "The 137th Regiment of New York Infantry held this position July 2nd 1863, and until the retreat of the Rebel Army. ... It brought 456 men to the field. Posted to the army’s extreme right flank on Culp’s Hill, it successfully held its position, launching two bayonet charges to drive the Confederates back on the night of July 2. ... on the east side of Slocum Avenue about 70 yards north of the intersection with Williams Avenue. (39°49’03.3″N 77°13’10.1″W)",
+    "grade": 1,
+    "note": "Cross-check: OpenStreetMap node 7244958795 at 39.8173243, -77.2196108 is 30 m away. The two bayonet charges are the page's own history, not the monument's text.",
+    "role": "position",
+    "pieceId": "137th-new-york",
+    "side": "u",
+    "echelon": "regiment",
+    "when": {
+      "day": "1863-07-02",
+      "precision": "day"
+    },
+    "derive": "page-line"
+  },
+  {
+    "id": "dk-greene-help",
+    "battle": "gettysburg-1863",
+    "chapter": 8,
+    "piece": "Regiments sent to Greene from the First and Eleventh Corps",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Brig. Gen. George S. Greene",
+      "page": "p. 856-857",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/856/mode/1up"
+    },
+    "read": "As soon as the attack commenced, I sent to General Wadsworth, commanding the division of the First Corps on our left, and to General Howard, commanding the Eleventh Corps ... for assistance, to which they promptly responded, by sending to my support the Sixth Wisconsin, Colonel Dawes; Fourteenth Brooklyn, Colonel Fowler; One hundred and forty-seventh New York, Major Banta (in all about 355 men), from the First Corps, and the Eighty-second Illinois, Lieutenant-Colonel Salomon; Forty-fifth New York, Colonel Amsberg; Sixty-first Ohio, Colonel McGroarty (in all about 400 men), from the Eleventh Corps. These regiments rendered good service, being sent into the trenches to relieve our regiments as their ammunition was exhausted and their muskets required cleaning.",
+    "grade": 2,
+    "note": "pp. 856-857. Greene's own table on p. 858 gives 855 sent from the First Corps, and Geary (p. 827) gives 855 for the same three regiments, so '355' may be an OCR or print slip. Greene's tablet says about 750 men in all. The chapter gives no count. The Trust's map page names the 84th New York (the 14th Brooklyn) and adds the 157th New York.",
+    "claim_group": "greene-help-count",
+    "role": "claim"
+  },
+  {
+    "id": "dk-greene-count",
+    "battle": "gettysburg-1863",
+    "chapter": 8,
+    "piece": "Greene's own count of his brigade",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Brig. Gen. George S. Greene",
+      "page": "p. 858",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/858/mode/1up"
+    },
+    "read": "Our own force engaged at different times was — My brigade 1,350; Sent from First Corps 855; Sent from Eleventh Corps 400; Part of Colonel Candy's brigade 1,000; Total 3,105. Not more than 1,300 men were in the lines at any one time.",
+    "grade": 2,
+    "note": "The count covers July 2 and 3 together. The Trust's map page gives 'roughly 1,400 New Yorkers' for the brigade (row dk-trust-culps). The chapter gives no count for the brigade.",
+    "claim_group": "greene-help-count",
+    "role": "number"
+  },
+  {
+    "id": "dk-geary-leaves",
+    "battle": "gettysburg-1863",
+    "chapter": 8,
+    "piece": "Geary's other two brigades leave the works",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "7 p. m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Brig. Gen. John W. Geary",
+      "page": "p. 826",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/826/mode/1up"
+    },
+    "read": "By a staff officer of Major-General Slocum, at 7 p. m. I received orders to move the division by the right flank, and follow the First Division, leaving one brigade to occupy the line of works of the entire corps. The First Division had gone nearly half an hour previously. Leaving Greene's brigade in the intrenchments, I rapidly moved the First and Second Brigades to the right, across Rock Creek, and, having reached the turnpike across Rock Creek Bridge, halted and reported my position ... When ordered thus to leave my intrenchments, I received no specific instructions as to the object of the move, the direction to be taken, or the point to be reached",
+    "grade": 2,
+    "note": "Geary's 7 p.m. for his own order, Greene's 6.30 (row dk-greene-alone), and the Second Division tablet's 7 P.M. (row dk-12corps-tablets).",
+    "role": "path",
+    "pieceId": "kane-brigade",
+    "side": "u",
+    "echelon": "brigade",
+    "when": {
+      "day": "1863-07-02",
+      "from": "19:00",
+      "precision": "minute"
+    }
+  },
+  {
+    "id": "dk-12corps-tablets",
+    "battle": "gettysburg-1863",
+    "chapter": 8,
+    "piece": "The Twelfth Corps sent to the left, by its tablets",
+    "kind": "Marker (tablet) text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "Later in the day; at night; about midnight",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: 12th Corps",
+      "part": "Tablet text as transcribed on the page",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/union-headquarters/12th-corps/"
+    },
+    "read": "Twelfth Corps: 'Later in the day the Corps except Greene’s Brigade was withdrawn to support the left of the Army. Johnson’s Confederate Division at night advanced under cover of darkness and took possession of the works on the Corps Line on right of Greene’s Brigade. About midnight the Corps returned and finding Johnson’s Division in possession of the works formed line in front of that Division.' First Division: 'Late in the day the Division moved to support Third Corps and Johnson’s Confederate Division advanced and occupied the vacant works.' Second Division: 'At 7 P. M. the First and Third Brigades on the Baltimore Pike moved off intending to support Third Corps. Brig. Gen. Greene extended the Third Brigade over the line of the Second Brigade refusing his right.'",
+    "grade": 1,
+    "note": "Three tablets, read on their Stone Sentinels pages (union-headquarters/12th-corps, 1st-division-12th-corps, 2nd-division-12th-corps). The Second Division tablet's 'First and Third Brigades' moving off reads as a slip for the First and Second; Greene's own tablet (row dk-greene-tablet) says the First and Second. 'About midnight' is one of the readings of the corps' return (claim group kane-return-time).",
+    "claim_group": "kane-return-time",
+    "role": "claim"
+  },
+  {
+    "id": "dk-gibbon-left",
+    "battle": "gettysburg-1863",
+    "chapter": 8,
+    "piece": "Gibbon: the Twelfth Corps sent to the left center, and Carroll on Cemetery Hill",
+    "kind": "Letter",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Correspondence: Brig. Gen. John Gibbon, letter of March 14, 1864",
+      "page": "p. 126-127",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/126/mode/1up"
+    },
+    "read": "It thus appeared that the Third Corps had been badly defeated ... that the enemy, taking advantage of the absence of a portion of the Twelfth Corps sent over to the assistance of our left center after the defeat of the Third Corps, had obtained a footing in a portion of our line on the right, and that to the right of Cemetery Hill he had driven a portion of the Eleventh Corps out of the line, taken possession of some of our batteries there, and had been himself driven out by the timely arrival of Carroll's brigade, sent by me, according to General Hancock's direction, over to the right, \"to the sound of the firing.\"",
+    "grade": 2,
+    "note": "pp. 126-127. Gibbon's reply of March 14, 1864, to the army's circular about the council of war.",
+    "role": "claim"
+  },
+  {
+    "id": "dk-ewell-dusk",
+    "battle": "gettysburg-1863",
+    "chapter": 8,
+    "piece": "Ewell: the attack about dusk, Jones forced back, Steuart in the works",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "just before sundown; about dusk",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Lieut. Gen. Richard S. Ewell",
+      "page": "p. 447",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/447/mode/1up"
+    },
+    "read": "Immediately after the artillery firing ceased, which was just before sundown, General Johnson ordered forward his division to attack the wooded hill in his front, and about dusk the attack was made. The enemy were found strongly intrenched on the side of a very steep mountain, beyond a creek with steep banks, only passable here and there. Brig. Gen. J. M. Jones was wounded soon after the attack began, and his brigade, which was on the right with Nicholls' (Louisiana) brigade (under Colonel Williams), was forced back, but Steuart, on the left, took part of the enemy's breastworks, and held them till ordered out at noon next day.",
+    "grade": 2,
+    "note": "Ewell's 'about dusk' is one of the readings of the attack's hour (claim group culps-evening-time). The same page goes on to Hays and Avery (row dk-ewell-hays).",
+    "claim_group": "culps-evening-time",
+    "role": "time",
+    "when": {
+      "day": "1863-07-02",
+      "part": "dusk",
+      "precision": "part"
+    }
+  },
+  {
+    "id": "dk-johnson-report",
+    "battle": "gettysburg-1863",
+    "chapter": 8,
+    "piece": "Johnson: the order of the attack and Steuart's works",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "dark; late in the night",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Maj. Gen. Edward Johnson",
+      "page": "p. 504",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/504/mode/1up"
+    },
+    "read": "I then advanced my infantry to the assault of the enemy's strong position — a rugged and rocky mountain, heavily timbered and difficult of ascent ... — Jones' brigade in advance, followed by Nicholls' and Steuart's. General Walker was directed to follow, but ... did not arrive in time to participate in the assault that night. By the time my other brigades had crossed Rock Creek and reached the base of the mountain, it was dark. His skirmishers were driven in, and the attack made with great vigor and spirit. ... Steuart's brigade, on the left, carried a line of breastworks which ran perpendicular to the enemy's main line, captured a number of prisoners and a stand of colors, and the whole line advanced to within short range, and kept up a heavy fire until late in the night. Brigadier-General Jones and Colonel Higginbotham, Twenty-fifth Virginia, were wounded in this assault",
+    "grade": 2,
+    "note": "Johnson's line of July 1 night, from right to left: Nicholls, Jones, Steuart, Walker (same page). Ewell puts Jones on the right with Nicholls (row dk-ewell-dusk), and Nicholls' brigade report has it move to Jones's left before the attack (row dk-nicholls-report). The brigades are drawn north to south as Jones, Nicholls, Steuart.",
+    "role": "claim"
+  },
+  {
+    "id": "dk-johnson-tablet",
+    "battle": "gettysburg-1863",
+    "chapter": 8,
+    "piece": "Johnson's division, July 2, by its tablet",
+    "kind": "Marker (tablet) text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "at dusk; during night",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: Johnson's Division",
+      "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/confederate-headquarters/johnsons-division/"
+    },
+    "read": "July 2. Early in the morning skirmishers advanced and a desultory fire kept up. The artillery was posted on hill in rear of line and opened fire about 4 P. M. the infantry advanced to assault at dusk up the steep hill. Steuart’s Brigade captured a line of works on the left. Firing continued at close range during night.",
+    "grade": 1,
+    "note": "The July 3 text of the same tablet is row cul-johnson-tablet. The tablet's coordinate is not used for a piece.",
+    "claim_group": "culps-evening-time",
+    "role": "time",
+    "when": {
+      "day": "1863-07-02",
+      "part": "dusk",
+      "precision": "part"
+    }
+  },
+  {
+    "id": "dk-jones-tablet",
+    "battle": "gettysburg-1863",
+    "chapter": 8,
+    "piece": "Jones's brigade against the summit",
+    "kind": "Marker (tablet) with position text",
+    "lat": 39.822361,
+    "lon": -77.220083,
+    "latlon_derivation": "Stone Sentinels coordinate line '(39°49’20.5″N 77°13’12.3″W)' converted from degrees, minutes, seconds.",
+    "time": "July 2, 6 P. M. until dark",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: Jones' Brigade",
+      "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/confederate-headquarters/jones-brigade/"
+    },
+    "read": "July 2. About 4 P. M. moved forward to support artillery on Benner’s Hill. Crossed Rock Creek at 6 P. M. and assailed the Union position on the summit of Culp’s Hill charging up to the Union breastworks and continuing the struggle until dark. ... Jones suffered a bad head wound in the attack on Culp’s Hill on July 2nd. Lieutenant Colonel Robert H. Dungan of the 48th Virginia Infantry Regiment ... took over the brigade (39°49’20.5″N 77°13’12.3″W",
+    "grade": 1,
+    "note": "The tablet stands on East Confederate Avenue at the foot of the hill, west of the creek. The brigade is drawn crossing from east of the creek to the summit's east slope, short of the works. 'Crossed Rock Creek at 6 P. M.' is one of the readings of the attack's hour (claim group culps-evening-time). The page's coordinate line lacks its closing parenthesis.",
+    "claim_group": "culps-evening-time",
+    "role": "position",
+    "pieceId": "jones-brigade",
+    "side": "c",
+    "echelon": "brigade",
+    "when": {
+      "day": "1863-07-02",
+      "from": "18:00",
+      "precision": "hour"
+    },
+    "derive": "page-line"
+  },
+  {
+    "id": "dk-nicholls-tablet",
+    "battle": "gettysburg-1863",
+    "chapter": 8,
+    "piece": "Nicholls' brigade a hundred yards from the works",
+    "kind": "Marker (tablet) text",
+    "lat": 39.8186,
+    "lon": -77.2181,
+    "latlon_derivation": "Placed about 100 yards (91 m) east of the upper works' second and third points (78th and 102nd New York, 149th New York monuments), by the tablet's 'about 100 yards from their breastworks'.",
+    "time": "About 6 P. M.; for hours",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: Nicholls' Brigade",
+      "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/confederate-headquarters/nicholls-brigade/"
+    },
+    "read": "July 2. About 6 P. M. changing to left of Jones’s Brigade crossed the creek attacked Union forces on Culp’s Hill drove in their outposts and reached and held a line about 100 yards from their breastworks against which a steady fire was maintained for hours and some vigorous but unsuccessful assaults made.",
+    "grade": 1,
+    "note": "The page gives no coordinate line. The brigade's line is drawn about 100 yards east of Greene's works on the main summit, by the tablet's own words, so the point is placed by us from the works (row f-cul-upper-works).",
+    "claim_group": "culps-evening-time",
+    "role": "position",
+    "pieceId": "nicholls-brigade",
+    "side": "c",
+    "echelon": "brigade",
+    "when": {
+      "day": "1863-07-02",
+      "from": "18:00",
+      "precision": "hour"
+    },
+    "derive": "named-ground",
+    "at": "f-cul-upper-works"
+  },
+  {
+    "id": "dk-nicholls-report",
+    "battle": "gettysburg-1863",
+    "chapter": 8,
+    "piece": "Nicholls' brigade, by its commander",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "7 p. m.; four hours",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Col. J. M. Williams, commanding Nicholls' brigade",
+      "page": "p. 513",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/513/mode/1up"
+    },
+    "read": "Here, having formed the line with the division, the brigade remained until 7 p. m. of July 2, when, after changing position to the left of Jones' brigade, it was ordered forward in line of battle toward the heights in front, about three-quarters of a mile. The brigade engaged the enemy near the base of these heights, and, having quickly driven his front line into the intrenchments on their crest, continued forward until it reached a line about 100 yards from the enemy's works, when it again engaged him with an almost incessant fire for four hours, pending which several attempts to carry the works by assault, being entirely unsupported on the right (Jones' brigade having failed to hold its line on the right), were attended with more loss than success. The command remained in this position during the night",
+    "grade": 2,
+    "note": "Report of Col. J. M. Williams, dated August 28, 1863. Its 7 p.m. against the brigade tablet's about 6 (claim group culps-evening-time).",
+    "claim_group": "culps-evening-time",
+    "role": "path",
+    "pieceId": "nicholls-brigade",
+    "side": "c",
+    "echelon": "brigade",
+    "when": {
+      "day": "1863-07-02",
+      "from": "19:00",
+      "precision": "minute"
+    }
+  },
+  {
+    "id": "dk-steuart-report",
+    "battle": "gettysburg-1863",
+    "chapter": 8,
+    "piece": "Steuart's brigade crosses the creek and takes the empty works",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Brig. Gen. George H. Steuart",
+      "page": "p. 509-510",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/509/mode/1up"
+    },
+    "read": "The hill where the enemy was strongly intrenched ... lay in a southwesterly direction from our position, and accordingly our left wing was obliged to swing around by a right half-wheel, and the brigade thus formed front toward the west by south. The enemy's skirmishers fell back rapidly as we advanced through the fields and across Rock Creek ... The left of the brigade now rested very near one line of the enemy's breastworks, which extended up the hill at right angles to the creek and then parallel with it on the summit. The enemy's attention being called more especially to our right, this fortification was not occupied in force. The Twenty-third Virginia accordingly ... immediately charged the work, and scattered the enemy which was behind it. This regiment then filed to the right, until it reached the portion of the breastworks which was at right angles to the part first captured. Forming in line on the flank and almost in rear of the enemy, there stationed, it opened fire upon them ... The Thirty-seventh and Tenth Virginia and First Maryland Battalion then came to the assistance of the Twenty-third Virginia, and fully occupied the works.",
+    "grade": 2,
+    "note": "pp. 509-510. The report gives no hour for the attack. The 1st Maryland Battalion's monument (row cul-1md-monument) says 'Advancing from Rock Creek about 7 p.m. July 2nd Occupied the line of works at this point and held its position until next morning.'",
+    "role": "path",
+    "pieceId": "steuart-brigade",
+    "side": "c",
+    "echelon": "brigade",
+    "when": {
+      "day": "1863-07-02",
+      "precision": "order"
+    }
+  },
+  {
+    "id": "dk-steuart-tablet",
+    "battle": "gettysburg-1863",
+    "chapter": 8,
+    "piece": "Steuart's brigade, July 2, by its tablet",
+    "kind": "Marker (tablet) text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "6 P. M.",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: Steuart's Brigade",
+      "part": "Tablet text as transcribed on the page",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/confederate-headquarters/steuarts-brigade/"
+    },
+    "read": "July 2. Crossing Rock Creek at 6 P. M. the 3d N. C. and 1st Md. attacked the lesser summit of Culp’s Hill. Reinforced later by the other regiments the Union breastworks thinly manned at some points were occupied to the southern base of the main summit but only after a vigorous and desperate conflict.",
+    "grade": 1,
+    "note": "Its 6 P. M. against the 1st Maryland monument's about 7 (row cul-1md-monument), Greene's a few minutes before 7 (row dk-greene-alone), and Ewell's about dusk (row dk-ewell-dusk).",
+    "claim_group": "culps-evening-time",
+    "role": "time",
+    "when": {
+      "day": "1863-07-02",
+      "from": "18:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "dk-johnson-start",
+    "battle": "gettysburg-1863",
+    "chapter": 8,
+    "piece": "Johnson's brigades east of Rock Creek before the attack",
+    "kind": "Report",
+    "lat": 39.8205,
+    "lon": -77.214,
+    "latlon_derivation": "East of the creek opposite the main summit, placed by us from the report's 'crossed Rock Creek'.",
+    "time": "July 2, before dark",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Maj. Gen. Edward Johnson",
+      "page": "p. 504",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/504/mode/1up"
+    },
+    "read": "Late on the night of July 1, I moved along the Gettysburg and York Railroad to the northeast of the town, and formed line of battle in a ravine in an open field, Nicholls' brigade on the right, next Jones'; Steuart's and Walker's on the left. ... By the time my other brigades had crossed Rock Creek and reached the base of the mountain, it was dark.",
+    "grade": 2,
+    "note": "The report gives no place closer than this. The three brigades are drawn just east of Rock Creek (row dk-rock-creek-north) before they cross, north to south as they attacked.",
+    "role": "position",
+    "pieceId": "johnson-division",
+    "side": "c",
+    "echelon": "division",
+    "when": {
+      "day": "1863-07-02",
+      "part": "evening",
+      "precision": "part"
+    },
+    "derive": "named-ground",
+    "at": "dk-rock-creek-north"
+  },
+  {
+    "id": "dk-trust-culps",
+    "battle": "gettysburg-1863",
+    "chapter": 8,
+    "piece": "The fight for Culp's Hill on July 2, by the Trust",
+    "kind": "Map text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "Just before sunset",
+    "source": {
+      "title": "American Battlefield Trust, Gettysburg | Culp's Hill | July 2, 1863",
+      "part": "Map page text",
+      "page": "web page",
+      "url": "https://www.battlefields.org/learn/maps/gettysburg-culps-hill-july-2-1863"
+    },
+    "read": "Just before sunset, three brigades of Gen. Edward \"Allegheny\" Johnson's Confederate division began its charge up the steep, boulder-strewn slopes of Culp's Hill. Opposing Johnson's 4,700 Confederates, were the roughly 1,400 New Yorkers of Gen. George Sears Greene’s brigade. ... Gen. George \"Maryland\" Steuart's brigade managed to outflank the Federal right flank, who fell back to a hastily built extension of their works. Increasing darkness led to great confusion on both sides. ... Steuart’s Confederates successfully occupied a portion of the XII Corps trenches on Lower Culp's Hill built by brigades that had earlier departed to reinforce the Union left—while Upper Culp's Hill remained firmly in Federal hands",
+    "grade": 2,
+    "note": "Read as text. The map itself is not traced.",
+    "claim_group": "culps-evening-time",
+    "role": "claim"
+  },
+  {
+    "id": "dk-kane-tablet",
+    "battle": "gettysburg-1863",
+    "chapter": 8,
+    "piece": "Kane's brigade on July 2, by its tablet",
+    "kind": "Marker (tablet) with position text",
+    "lat": 39.8165,
+    "lon": -77.219139,
+    "latlon_derivation": "Stone Sentinels coordinate line '(39°48’59.4″N 77°13’08.9″W)' converted from degrees, minutes, seconds.",
+    "time": "July 2, morning; near sunset; at dusk",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: 2nd Brigade, 2nd Division, 12th Corps (Kane)",
+      "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/union-headquarters/2nd-brigade-2nd-division-12th-corps/"
+    },
+    "read": "July 2. In the morning took position on Culp’s Hill connecting with the right of Third Brigade and constructed breastworks. Near sunset moved out on Baltimore Pike and returned at dusk and found the breastworks in possession of Major Gen. Johnson’s Division. Entered the woods in rear of Third Brigade and took position perpendicular to and nearly at right angles with it. (39°48’59.4″N 77°13’08.9″W)",
+    "grade": 1,
+    "note": "The tablet's July 3 text is row cul-kane-tablet, at the same point. Its 'returned at dusk' is one reading of the brigade's return (claim group kane-return-time). The point is drawn as the brigade's own works before it left.",
+    "claim_group": "kane-return-time",
+    "role": "position",
+    "pieceId": "kane-brigade",
+    "side": "u",
+    "echelon": "brigade",
+    "when": {
+      "day": "1863-07-02",
+      "part": "morning",
+      "precision": "part"
+    },
+    "derive": "page-line"
+  },
+  {
+    "id": "dk-geary-kane-back",
+    "battle": "gettysburg-1863",
+    "chapter": 8,
+    "piece": "Kane's brigade comes back in the dark and is fired on",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "about 10 p. m.; 9 p. m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Brig. Gen. John W. Geary",
+      "page": "p. 827",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/827/mode/1up"
+    },
+    "read": "The enemy, meeting with so determined a resistance, discontinued their attack at about 10 p. m., and remained in occupancy of the ridge formerly held by the First Division ... At 9 p. m. I ordered Kane's brigade to return to its original position and Candy's to follow it. On entering the woods, and when within 200 yards of the breastworks, Kane's brigade was met by a sharp fire ... Without replying, the brigade was withdrawn to the turnpike, taken in past the rear of Greene's brigade and past Greene's right, when it was again met with a volley ... I formed the Second Brigade in double line perpendicular to the Third Brigade and joining its right, thus relieving the One hundred and thirty-seventh New York Volunteers, which had so long and so well held that position.",
+    "grade": 2,
+    "note": "p. 827. Geary's 9 p.m. order, Greene's about 10 o'clock (row dk-greene-kane), the Kane tablet's 'at dusk' (row dk-kane-tablet), and the corps tablet's about midnight (row dk-12corps-tablets) are four readings of the return (claim group kane-return-time). The chapter states no hour for it.",
+    "claim_group": "kane-return-time",
+    "role": "path",
+    "pieceId": "kane-brigade",
+    "side": "u",
+    "echelon": "brigade",
+    "when": {
+      "day": "1863-07-02",
+      "from": "21:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "dk-greene-kane",
+    "battle": "gettysburg-1863",
+    "chapter": 8,
+    "piece": "Greene: Kane returns about ten and secures the right",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "About 10 o'clock",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Brig. Gen. George S. Greene",
+      "page": "p. 857",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/857/mode/1up"
+    },
+    "read": "About 10 o'clock I was informed that General Kane, with his brigade, was returning to his position, and immediately sent a staff officer to advise him that the enemy were in his intrenchments, and to bring him round by the rear to my right. He had, however, already been fired on by the enemy on our right. General Kane soon arrived, and gallantly assisted us by placing his small, but very reliable, command on my right, securing that flank.",
+    "grade": 2,
+    "note": "OCR '011' read as 'on'.",
+    "claim_group": "kane-return-time",
+    "role": "time",
+    "when": {
+      "day": "1863-07-02",
+      "from": "22:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "dk-hays-report",
+    "battle": "gettysburg-1863",
+    "chapter": 8,
+    "piece": "Hays's charge on East Cemetery Hill and his withdrawal",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "A little before 8 p. m.; about 10 o'clock",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Brig. Gen. Harry T. Hays",
+      "page": "p. 480-481",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/480/mode/1up"
+    },
+    "read": "A little before 8 p. m. I was ordered to advance with my own and Hoke's brigade on my left ... both brigades advanced steadily up and over the first hill, and into a bottom at the foot of Cemetery Hill. ... owing to the darkness of the evening, now verging into night, and the deep obscurity afforded by the smoke of the firing, our exact locality could not be discovered by the enemy's gunners ... we continued to move forward until we reached the second line, behind a stone wall at the foot of a fortified hill. ... we came upon an abatis of fallen timber and the third line, disposed in rifle-pits. This line we broke ... Arriving at the summit, by a simultaneous rush from my whole line, I captured several pieces of artillery, four stand of colors, and a number of prisoners. ... discovering another line moving up in rear of this one, and still another force in rear of that, and being beyond the reach of support, I gave the order to retire to the stone wall at the foot of the hill ... This was about 10 o'clock.",
+    "grade": 2,
+    "note": "pp. 480-481. Hays's 'a little before 8' is one reading of the charge's hour (claim group east-cemetery-time).",
+    "claim_group": "east-cemetery-time",
+    "role": "path",
+    "pieceId": "hays-brigade",
+    "side": "c",
+    "echelon": "brigade",
+    "when": {
+      "day": "1863-07-02",
+      "from": "20:00",
+      "to": "22:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "dk-hays-tablet",
+    "battle": "gettysburg-1863",
+    "chapter": 8,
+    "piece": "Hays's brigade in the low ground below the town",
+    "kind": "Marker (tablet) with position text",
+    "lat": 39.8281821,
+    "lon": -77.2257538,
+    "latlon_derivation": "OpenStreetMap node 7429651929, the brigade's monument.",
+    "time": "July 2",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: Hays' Brigade",
+      "part": "Tablet text as transcribed on the page",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/confederate-headquarters/hays-brigade/"
+    },
+    "read": "July 2. Moved forward early into the low ground here with its right flank resting on Baltimore St. and skirmished all day. Enfiladed by artillery and exposed to musketry fire in front it pushed forward over all obstacles scaled the hill and planted its colors on the lunettes capturing several guns. Assailed by fresh troops and with no supports it was forced to retire but brought off 75 prisoners and 4 stands of colors. ... on the east side of East Confederate Avenue about 240 feet south of the beginning of the Avenue at E. Legion Alley.",
+    "grade": 1,
+    "note": "Stone Sentinels gives no coordinate line. The point is the monument's OpenStreetMap node 7429651929, 'CS Hays LA Brigade'. The brigade is drawn starting south of the monument, in the low ground the tablet names.",
+    "role": "position",
+    "pieceId": "hays-brigade",
+    "side": "c",
+    "echelon": "brigade",
+    "when": {
+      "day": "1863-07-02",
+      "precision": "day"
+    },
+    "derive": "map-element"
+  },
+  {
+    "id": "dk-hoke-tablet",
+    "battle": "gettysburg-1863",
+    "chapter": 8,
+    "piece": "Hoke's brigade under Avery, and Avery mortally wounded",
+    "kind": "Marker (tablet) with position text",
+    "lat": 39.8279479,
+    "lon": -77.2255626,
+    "latlon_derivation": "OpenStreetMap node 7275995199, the brigade's monument.",
+    "time": "8 P. M.",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: Hoke's Brigade",
+      "part": "Tablet text as transcribed on the page",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/confederate-headquarters/hokes-brigade/"
+    },
+    "read": "July 2. Skirmished all day at 8 P. M. with Hays’ Brigade charged East Cemetery Hill. Severely enfiladed on the left by artillery and musketry it pushed on over infantry line in front scaled the hill planted its colors on the lunettes and captured several guns. But assailed by fresh forces and having no supports it was soon compelled to relinquish what it had gained and withdraw. Its commander Col. Isaac E. Avery was mortally wounded leading the charge. ... on the east side of East Confederate Avenue about 540 feet south of the beginning of the Avenue at E. Legion Alley.",
+    "grade": 1,
+    "note": "Stone Sentinels gives no coordinate line. The point is the monument's OpenStreetMap node 7275995199, 'CS Hoke NC Brigade'. The tablet's 8 P. M. is one reading of the charge's hour (claim group east-cemetery-time). The page's own note says Avery fell 'at the beginning of the attack'.",
+    "claim_group": "east-cemetery-time",
+    "role": "position",
+    "pieceId": "hoke-brigade",
+    "side": "c",
+    "echelon": "brigade",
+    "when": {
+      "day": "1863-07-02",
+      "from": "20:00",
+      "precision": "hour"
+    },
+    "derive": "map-element"
+  },
+  {
+    "id": "dk-early-report",
+    "battle": "gettysburg-1863",
+    "chapter": 8,
+    "piece": "Early: the charge at East Cemetery Hill, unsupported on the right",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "a little before dusk",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Maj. Gen. Jubal A. Early",
+      "page": "p. 470-471",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/470/mode/1up"
+    },
+    "read": "Accordingly, as soon as Johnson became warmly engaged, which was a little before dusk, I ordered Hays and Avery to advance and carry the works on the heights in front. These troops advanced in gallant style to the attack, passing over the ridge in front of them under a heavy artillery fire, and then crossing a hollow between that and Cemetery Hill, and moving up this hill in the face of at least two lines of infantry posted behind stone and plank fences; but these they drove back, and, passing over all obstacles, they reached the crest of the hill, and entered the enemy's breastworks crowning it, getting possession of one or two batteries. But no attack was made on the immediate right, as was expected, and not meeting with support from that quarter, these brigades could not hold the position they had attained ... In this attack, Colonel Avery, of the Sixth North Carolina Regiment, commanding Hoke's brigade, was mortally wounded.",
+    "grade": 2,
+    "note": "pp. 470-471. Early's 'a little before dusk' for Johnson's fight is one reading of the hour (claim groups culps-evening-time and east-cemetery-time).",
+    "claim_group": "east-cemetery-time",
+    "role": "claim"
+  },
+  {
+    "id": "dk-ewell-hays",
+    "battle": "gettysburg-1863",
+    "chapter": 8,
+    "piece": "Ewell: Hays and Hoke reach the guns and fall back",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Lieut. Gen. Richard S. Ewell",
+      "page": "p. 447",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/447/mode/1up"
+    },
+    "read": "As soon as information reached him that Johnson's attack had commenced, General Early ... moved Hays' and Hoke's brigades forward against the Cemetery Hill. Charging over a hill into a ravine, they broke a line of the enemy's infantry posted behind a stone wall, and advanced up the steep face of another hill, over two lines of breastworks. These brigades captured several batteries of artillery and held them until, finding that no attack was made on the right, and that heavy masses of the enemy were advancing against their front and flank, they reluctantly fell back",
+    "grade": 2,
+    "note": "",
+    "role": "claim"
+  },
+  {
+    "id": "dk-trust-ech",
+    "battle": "gettysburg-1863",
+    "chapter": 8,
+    "piece": "East Cemetery Hill at 7:30, by the Trust",
+    "kind": "Article text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "7:30 pm",
+    "source": {
+      "title": "American Battlefield Trust, East Cemetery Hill: Confederates on the Crest (Adelman and Landsman)",
+      "part": "Article text",
+      "page": "web page",
+      "url": "https://www.battlefields.org/learn/articles/east-cemetery-hill"
+    },
+    "read": "At 7:30 pm, Maj. Gen Jubal Early ordered two of his brigades to attack East Cemetery Hill. One brigade was composed of Louisianans under Brig. Gen Harry Hays while Col. Isaac Avery commanded North Carolinians. ... Nine cannons from Wiedrich and Rickett’s batteries fell into Confederate hands. ... A stream of Union reinforcements from Włodzimierz Krzyżanowski’s Eleventh Corps brigade and a Samuel S. Carroll’s brigade from the Second Corps stemmed the tide.",
+    "grade": 2,
+    "note": "Read as text. The Trust's 7:30 against Hays's 'a little before 8' and the Hoke and Eleventh Corps tablets' 8 P.M. (claim group east-cemetery-time). The Trust's map page heads the same fight '7:30-9:30 am', a slip for p.m.",
+    "claim_group": "east-cemetery-time",
+    "role": "time",
+    "when": {
+      "day": "1863-07-02",
+      "from": "19:30",
+      "precision": "minute"
+    }
+  },
+  {
+    "id": "dk-11corps-tablet",
+    "battle": "gettysburg-1863",
+    "chapter": 8,
+    "piece": "East Cemetery Hill at 8, by the Eleventh Corps tablet",
+    "kind": "Marker (tablet) text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "8 P.M.",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: 11th Corps",
+      "part": "Tablet text as transcribed on the page",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/union-headquarters/11th-corps/"
+    },
+    "read": "July 2. The Corps remained in the same position until about 4 P.M. when the Confederate artillery opened fire from Benner’s Hill and Cemetery Ridge but was silenced by artillery under Colonel Wainwright and Major Osborn. At 8 P.M. Hays’s Louisiana and Hoke’s North Carolina Brigades attacked the position on East Cemetery Hill but were repulsed.",
+    "grade": 1,
+    "note": "Claim group east-cemetery-time. The tablet's coordinate, north of town, is not used.",
+    "claim_group": "east-cemetery-time",
+    "role": "time",
+    "when": {
+      "day": "1863-07-02",
+      "from": "20:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "dk-ricketts",
+    "battle": "gettysburg-1863",
+    "chapter": 8,
+    "piece": "Ricketts's Batteries F and G, 1st Pennsylvania, on East Cemetery Hill",
+    "kind": "Gun line, monument position",
+    "lat": 39.821611,
+    "lon": -77.228722,
+    "latlon_derivation": "Stone Sentinels coordinate line '(39°49’17.8″N 77°13’43.4″W)' converted from degrees, minutes, seconds.",
+    "time": "July 2, afternoon",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: Batteries F and G, 1st Pennsylvania Light Artillery",
+      "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/union-monuments/pennsylvania/pennsylvania-artillery/batteries-f-g-1st-pennsylvania-artillery/"
+    },
+    "read": "July 2nd. Reached the field and took this position in the afternoon ... The monument to Pennsylvania Consoldiated Batteries F and G is south of Getysburg on East Cemetery Hill, about 88 yards east of Baltimore Pike and bewteen the equestrian monuments to General Hancock and General Howard. (39°49’17.8″N 77°13’43.4″W)",
+    "grade": 1,
+    "note": "Cross-check: OpenStreetMap node 7271282928 ('1st PA Artillery F & G Rickett's Battery') at 39.8216899, -77.228654 is 9 m away. The Trust names this battery and Wiedrich's (row u-wiedrich-monument) as the guns the charge reached (row dk-trust-ech).",
+    "role": "gun",
+    "pieceId": "ricketts-battery",
+    "side": "u",
+    "echelon": "battery",
+    "when": {
+      "day": "1863-07-02",
+      "part": "afternoon",
+      "precision": "part"
+    },
+    "derive": "page-line"
+  },
+  {
+    "id": "dk-carroll-tablet",
+    "battle": "gettysburg-1863",
+    "chapter": 8,
+    "piece": "Carroll's brigade goes to East Cemetery Hill at dark",
+    "kind": "Marker (tablet) with position text",
+    "lat": 39.821556,
+    "lon": -77.228972,
+    "latlon_derivation": "Stone Sentinels coordinate line '(39°49’17.6″N 77°13’44.3″W)' converted from degrees, minutes, seconds.",
+    "time": "July 2, at dark until after 10 P. M.",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: 1st Brigade, 3rd Division, 2nd Corps (Carroll)",
+      "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/union-headquarters/1st-brigade-3rd-division-2nd-corps/"
+    },
+    "read": "July 2. Took position in the morning on right of Corps on Cemetery Ridge between the Cemetery and Battery I 1 st U. S. in Ziegler’s Grove. ... At 7 P. M. the remainder of the Brigade occupied the place on the left made vacant by the Third Brigade going to the support of Third Corps for a short time. At dark the Brigade went to relief of Eleventh Corps and was hotly engaged in support of Batteries on East Cemetery Hill until after 10 P. M. ... on the east side of the Baltimore Pike. It is halfway between the equestrian statues of Generals Hancock and Howard. (39°49’17.6″N 77°13’44.3″W)",
+    "grade": 1,
+    "note": "The tablet stands on East Cemetery Hill, where the brigade fought that night.",
+    "role": "position",
+    "pieceId": "carroll-brigade",
+    "side": "u",
+    "echelon": "brigade",
+    "when": {
+      "day": "1863-07-02",
+      "part": "night",
+      "precision": "part"
+    },
+    "derive": "page-line"
+  },
+  {
+    "id": "dk-carroll-start",
+    "battle": "gettysburg-1863",
+    "chapter": 8,
+    "piece": "Carroll's brigade on Cemetery Ridge before it went",
+    "kind": "Marker (tablet) text",
+    "lat": 39.8182,
+    "lon": -77.234,
+    "latlon_derivation": "Between the Evergreen Cemetery and Woodruff's battery (row u-woodruff, 39.8163935, -77.2347415), by the tablet's words.",
+    "time": "July 2, morning",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: 1st Brigade, 3rd Division, 2nd Corps (Carroll)",
+      "part": "Tablet text as transcribed on the page",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/union-headquarters/1st-brigade-3rd-division-2nd-corps/"
+    },
+    "read": "July 2. Took position in the morning on right of Corps on Cemetery Ridge between the Cemetery and Battery I 1 st U. S. in Ziegler’s Grove.",
+    "grade": 1,
+    "note": "The tablet names the ground between the cemetery and Woodruff's battery in Ziegler's Grove (row u-woodruff). The point is placed by us between them, 200 m north of the battery's monument and 333 m north of the grove's ground row (f-ziegler-grove).",
+    "role": "position",
+    "pieceId": "carroll-brigade",
+    "side": "u",
+    "echelon": "brigade",
+    "when": {
+      "day": "1863-07-02",
+      "part": "morning",
+      "precision": "part"
+    },
+    "derive": "named-ground",
+    "at": "f-ziegler-grove"
+  },
+  {
+    "id": "dk-council-minutes",
+    "battle": "gettysburg-1863",
+    "chapter": 8,
+    "piece": "The council's three questions and the generals' answers",
+    "kind": "Minutes",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "Thursday p. m., July 2",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Correspondence: Minutes of council, July 2, 1863",
+      "page": "p. 73-74",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/73/mode/1up"
+    },
+    "read": "1. Under existing circumstances, is it advisable for this army to remain in its present position, or to retire to another nearer its base of supplies? 2. It being determined to remain in present position, shall the army attack or wait the attack of the enemy? 3. If we wait attack, how long? REPLIES. GIBBON: 1. Correct position of the army, but would not retreat. ... WILLIAMS: 1. Stay. ... BIRNEY: Same as General Williams. SYKES: Same as General Williams. NEWTON: 1. Correct position of the army, but would not retreat. ... HOWARD: 1. Remain. ... HANCOCK: 1. Rectify position without moving so as to give up field. ... SEDGWICK: 1. Remain, and wait attack at least one day. SLOCUM: Stay and fight it out. ... [Indorsement.] Minutes of council, held Thursday p. m., July 2. D. B., M. G., C. of S.",
+    "grade": 2,
+    "note": "pp. 73-74. 'Original in pencil, and found among General Meade's papers.' The page image was not opened; the text is the archive.org OCR of the scan, read whole for these two pages. A memorandum on the same page has Newton thinking it 'a bad position' and Sedgwick 'Doubtful'. The minutes record no answer from Meade.",
+    "role": "claim"
+  },
+  {
+    "id": "dk-gibbon-council",
+    "battle": "gettysburg-1863",
+    "chapter": 8,
+    "piece": "Gibbon: the council, its vote, and its hour",
+    "kind": "Letter",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "evening; nearly 12 o'clock",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Correspondence: Brig. Gen. John Gibbon, letter of March 14, 1864",
+      "page": "p. 126-127",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/126/mode/1up"
+    },
+    "read": "the council of war held at General Meade's headquarters on the evening of the 2d July last ... one of the questions was to this effect: \"Should the army remain in its present position, or retire to a better one?\" Being the youngest member of the council, I was required to vote first ... My recollection is that General Newton voted substantially the same way, and that every other member voted simply to remain and offer battle. So that the decision of the council to remain in position was unanimous. I never heard General Meade say one word in favor of a retreat ... the council meeting in a room not to exceed 10 feet square. ... during a portion of the sitting of the council, which continued up to nearly 12 o'clock, fighting was going on on the right of our line",
+    "grade": 2,
+    "note": "pp. 126-127. Gibbon wrote this in March 1864, in reply to the army's circular about the council. The NPS East Cemetery Hill page says Meade 'determined that his army would stay and fight' (row dk-nps-ech).",
+    "role": "time",
+    "when": {
+      "day": "1863-07-02",
+      "part": "night",
+      "precision": "part"
+    }
+  },
+  {
+    "id": "dk-nps-ech",
+    "battle": "gettysburg-1863",
+    "chapter": 8,
+    "piece": "East Cemetery Hill and the council, by the park",
+    "kind": "Web page",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "At dusk",
+    "source": {
+      "title": "National Park Service, Gettysburg National Military Park: East Cemetery Hill",
+      "part": "Place page",
+      "page": "web page",
+      "url": "https://www.nps.gov/places/east-cemetery-hill.htm"
+    },
+    "read": "At dusk, Union forces repelled a Confederate assault that reached the crest of this hill. By day’s end, both flanks of the Union army had been attacked and both had held, despite losing ground. In a council of war, Meade, anticipating an assault on the center of his line, determined that his army would stay and fight.",
+    "grade": 2,
+    "note": "",
+    "claim_group": "east-cemetery-time",
+    "role": "claim"
   }
 ]

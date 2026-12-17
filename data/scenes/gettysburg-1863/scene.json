@@ -11179,6 +11179,1745 @@
       }
     },
     {
+      "id": "culps-dusk",
+      "day": "July 2",
+      "act": "Day 2",
+      "clock": [
+        {
+          "at": 0,
+          "text": "July 2 \u00b7 about 6:30 p.m.",
+          "row": "dk-greene-tablet"
+        },
+        {
+          "at": 24700,
+          "text": "July 2 \u00b7 dusk",
+          "row": "dk-johnson-tablet"
+        },
+        {
+          "at": 51100,
+          "text": "July 2 \u00b7 about 8 p.m.",
+          "row": "dk-greene-flank"
+        },
+        {
+          "at": 60000,
+          "text": "July 2 \u00b7 nightfall",
+          "row": "dk-hays-report"
+        },
+        {
+          "at": 86400,
+          "text": "July 2 \u00b7 night",
+          "row": "dk-johnson-report"
+        },
+        {
+          "at": 96200,
+          "text": "July 2 \u00b7 near midnight",
+          "row": "dk-gibbon-council"
+        }
+      ],
+      "title": "Dusk at Culp's Hill",
+      "kicker": "Gettysburg \u00b7 July 2, 1863 \u00b7 Dusk to midnight",
+      "endMs": 111747,
+      "sentences": [
+        {
+          "at": 2400,
+          "text": "At dusk, Lee's other wing struck the far end of the Union line.",
+          "clip": "culps-dusk-n0.m4a"
+        },
+        {
+          "at": 7300,
+          "text": "Late in the day, most of the Twelfth Corps had been pulled off Culp's Hill and sent to help the Union left.",
+          "clip": "culps-dusk-n1.m4a"
+        },
+        {
+          "at": 14200,
+          "text": "George Greene's one brigade of New Yorkers was left to hold the whole corps line, behind breastworks his men had built that morning of logs, cordwood, stones, and earth.",
+          "clip": "culps-dusk-n2.m4a",
+          "refs": [
+            {
+              "text": "George Greene's",
+              "person": {
+                "name": "George S. Greene",
+                "link": "https://en.wikipedia.org/wiki/George_S._Greene"
+              }
+            }
+          ]
+        },
+        {
+          "at": 24700,
+          "text": "Edward Johnson's division crossed Rock Creek and climbed toward the works. Richard Ewell put the attack at about dusk, and Greene at a few minutes before seven.",
+          "clip": "culps-dusk-n3.m4a",
+          "refs": [
+            {
+              "text": "Edward Johnson's",
+              "person": {
+                "name": "Edward Johnson",
+                "link": "https://en.wikipedia.org/wiki/Edward_Johnson_%28general%29"
+              }
+            },
+            {
+              "text": "Richard Ewell",
+              "person": {
+                "name": "Richard S. Ewell",
+                "link": "https://en.wikipedia.org/wiki/Richard_S._Ewell"
+              }
+            }
+          ]
+        },
+        {
+          "at": 34800,
+          "text": "Greene counted four charges between seven and half past nine. Regiments sent from the First and Eleventh Corps took turns with his men in the trenches.",
+          "clip": "culps-dusk-n4.m4a"
+        },
+        {
+          "at": 44700,
+          "text": "On the lower hill, the works the corps had left were almost empty, and Steuart's brigade took them.",
+          "clip": "culps-dusk-n5.m4a",
+          "refs": [
+            {
+              "text": "Steuart's",
+              "person": {
+                "name": "George H. Steuart",
+                "link": "https://en.wikipedia.org/wiki/George_H._Steuart"
+              }
+            }
+          ]
+        },
+        {
+          "at": 51100,
+          "text": "Greene wrote that about eight they struck his right flank, and Colonel David Ireland turned the 137th New York to face them.",
+          "clip": "culps-dusk-n6.m4a",
+          "refs": [
+            {
+              "text": "David Ireland",
+              "person": {
+                "name": "David Ireland",
+                "link": "https://en.wikipedia.org/wiki/David_Ireland_%28colonel%29"
+              }
+            }
+          ]
+        },
+        {
+          "at": 60000,
+          "text": "Closer to the town, Harry Hays's Louisiana brigade and Hoke's North Carolinians under Isaac Avery charged East Cemetery Hill. Avery fell mortally wounded leading them.",
+          "clip": "culps-dusk-n7.m4a",
+          "refs": [
+            {
+              "text": "Harry Hays's",
+              "person": {
+                "name": "Harry T. Hays",
+                "link": "https://en.wikipedia.org/wiki/Harry_T._Hays"
+              }
+            },
+            {
+              "text": "Isaac Avery",
+              "person": {
+                "name": "Isaac E. Avery",
+                "link": "https://en.wikipedia.org/wiki/Isaac_E._Avery"
+              }
+            }
+          ]
+        },
+        {
+          "at": 71200,
+          "text": "They broke the line at the foot of the hill and reached the Union guns on the crest, fighting hand to hand in the dark.",
+          "clip": "culps-dusk-n8.m4a"
+        },
+        {
+          "at": 78500,
+          "text": "No attack came on their right to help them. Fresh Union troops, Carroll's brigade among them, drove them back down the hill.",
+          "clip": "culps-dusk-n9.m4a",
+          "refs": [
+            {
+              "text": "Carroll's",
+              "person": {
+                "name": "Samuel S. Carroll",
+                "link": "https://en.wikipedia.org/wiki/Samuel_S._Carroll"
+              }
+            }
+          ]
+        },
+        {
+          "at": 86400,
+          "text": "In the night, Kane's brigade came back and was fired on from its own works. It formed on Greene's right, and Johnson's men kept the lower hill until morning.",
+          "clip": "culps-dusk-n10.m4a",
+          "refs": [
+            {
+              "text": "Kane's",
+              "person": {
+                "name": "Thomas L. Kane",
+                "link": "https://en.wikipedia.org/wiki/Thomas_L._Kane"
+              }
+            }
+          ]
+        },
+        {
+          "at": 96200,
+          "text": "Near midnight, in a farmhouse behind the lines, George Meade asked his generals whether the army should stay or fall back. Gibbon wrote that the vote to stay was unanimous. Slocum's answer was, stay and fight it out.",
+          "clip": "culps-dusk-n11.m4a",
+          "refs": [
+            {
+              "text": "George Meade",
+              "person": {
+                "name": "George Meade",
+                "link": "https://en.wikipedia.org/wiki/George_Meade"
+              }
+            },
+            {
+              "text": "Gibbon",
+              "person": {
+                "name": "John Gibbon",
+                "link": "https://en.wikipedia.org/wiki/John_Gibbon"
+              }
+            },
+            {
+              "text": "Slocum's",
+              "person": {
+                "name": "Henry W. Slocum",
+                "link": "https://en.wikipedia.org/wiki/Henry_Warner_Slocum"
+              }
+            }
+          ]
+        }
+      ],
+      "pieces": [
+        {
+          "id": "greene",
+          "name": "Greene's brigade",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.8185,
+              "lon": -77.22,
+              "face": 6,
+              "len": 260,
+              "depth": 40,
+              "row": "dk-greene-tablet"
+            }
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 28700,
+              "to": 88400,
+              "row": "dk-greene-alone"
+            }
+          ],
+          "named": [
+            [
+              14200,
+              24700
+            ],
+            [
+              34800,
+              44700
+            ],
+            [
+              89400,
+              111747
+            ]
+          ]
+        },
+        {
+          "id": "ireland",
+          "name": "137th New York",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.81705,
+              "lon": -77.2192,
+              "face": 49,
+              "len": 90,
+              "depth": 22,
+              "row": "dk-greene-alone"
+            },
+            {
+              "t": 52600,
+              "lat": 39.81705,
+              "lon": -77.2192,
+              "face": 49,
+              "len": 90,
+              "depth": 22,
+              "row": "dk-greene-alone"
+            },
+            {
+              "t": 55600,
+              "lat": 39.8167,
+              "lon": -77.2199,
+              "face": -30,
+              "len": 110,
+              "depth": 22,
+              "row": "dk-greene-flank",
+              "ease": "march"
+            }
+          ],
+          "alpha": [
+            [
+              11300,
+              0
+            ],
+            [
+              12800,
+              1
+            ],
+            [
+              92900,
+              1
+            ],
+            [
+              94900,
+              0
+            ]
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 52100,
+              "to": 88400,
+              "row": "dk-greene-flank"
+            }
+          ],
+          "named": [
+            [
+              51100,
+              60000
+            ]
+          ]
+        },
+        {
+          "id": "kane",
+          "name": "Kane's brigade",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.8165,
+              "lon": -77.219139,
+              "face": 49,
+              "len": 130,
+              "depth": 35,
+              "row": "dk-kane-tablet"
+            },
+            {
+              "t": 8300,
+              "lat": 39.8165,
+              "lon": -77.219139,
+              "face": 49,
+              "len": 130,
+              "depth": 35,
+              "row": "dk-kane-tablet"
+            },
+            {
+              "t": 12300,
+              "lat": 39.8146,
+              "lon": -77.2212,
+              "face": 200,
+              "len": 130,
+              "depth": 35,
+              "row": "dk-geary-leaves",
+              "ease": "march"
+            },
+            {
+              "t": 86600,
+              "lat": 39.8136,
+              "lon": -77.2224,
+              "face": 60,
+              "len": 130,
+              "depth": 35,
+              "row": "dk-geary-kane-back"
+            },
+            {
+              "t": 88600,
+              "lat": 39.8152,
+              "lon": -77.2196,
+              "face": 40,
+              "len": 130,
+              "depth": 35,
+              "row": "dk-geary-kane-back",
+              "ease": "march"
+            },
+            {
+              "t": 89400,
+              "lat": 39.8152,
+              "lon": -77.2196,
+              "face": 40,
+              "len": 130,
+              "depth": 35,
+              "row": "dk-geary-kane-back",
+              "ease": "stop"
+            },
+            {
+              "t": 91000,
+              "lat": 39.8141,
+              "lon": -77.2214,
+              "face": 100,
+              "len": 130,
+              "depth": 35,
+              "row": "dk-geary-kane-back",
+              "ease": "linear"
+            },
+            {
+              "t": 93400,
+              "lat": 39.8172,
+              "lon": -77.2214,
+              "face": 60,
+              "len": 130,
+              "depth": 35,
+              "row": "dk-geary-kane-back",
+              "ease": "march"
+            },
+            {
+              "t": 94900,
+              "lat": 39.8164,
+              "lon": -77.2203,
+              "face": -5,
+              "len": 130,
+              "depth": 35,
+              "row": "cul-kane-line",
+              "ease": "march"
+            }
+          ],
+          "alpha": [
+            [
+              11800,
+              1
+            ],
+            [
+              13300,
+              0
+            ],
+            [
+              86400,
+              0
+            ],
+            [
+              87400,
+              1
+            ]
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 88400,
+              "to": 89400,
+              "row": "dk-geary-kane-back"
+            }
+          ],
+          "named": [
+            [
+              7300,
+              11800
+            ],
+            [
+              86900,
+              96200
+            ]
+          ]
+        },
+        {
+          "id": "corps",
+          "name": "Twelfth Corps",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.8156,
+              "lon": -77.2174,
+              "face": 40,
+              "len": 240,
+              "depth": 40,
+              "row": "f-cul-lower-works"
+            },
+            {
+              "t": 8300,
+              "lat": 39.8156,
+              "lon": -77.2174,
+              "face": 40,
+              "len": 240,
+              "depth": 40,
+              "row": "f-cul-lower-works"
+            },
+            {
+              "t": 12300,
+              "lat": 39.8128,
+              "lon": -77.2196,
+              "face": 215,
+              "len": 240,
+              "depth": 40,
+              "row": "dk-12corps-tablets",
+              "ease": "march"
+            }
+          ],
+          "alpha": [
+            [
+              11800,
+              1
+            ],
+            [
+              13300,
+              0
+            ]
+          ],
+          "named": [
+            [
+              7300,
+              11800
+            ]
+          ]
+        },
+        {
+          "id": "jones",
+          "name": "Jones's brigade",
+          "side": "c",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.8212,
+              "lon": -77.2138,
+              "face": 190,
+              "len": 200,
+              "depth": 45,
+              "row": "dk-johnson-start"
+            },
+            {
+              "t": 25000,
+              "lat": 39.8212,
+              "lon": -77.2138,
+              "face": 190,
+              "len": 200,
+              "depth": 45,
+              "row": "dk-johnson-start"
+            },
+            {
+              "t": 30200,
+              "lat": 39.8203,
+              "lon": -77.2163,
+              "face": 190,
+              "len": 200,
+              "depth": 45,
+              "row": "dk-jones-tablet",
+              "ease": "march"
+            },
+            {
+              "t": 37800,
+              "lat": 39.8199,
+              "lon": -77.2183,
+              "face": 185,
+              "len": 200,
+              "depth": 45,
+              "row": "dk-jones-tablet",
+              "ease": "march"
+            },
+            {
+              "t": 51600,
+              "lat": 39.8199,
+              "lon": -77.2183,
+              "face": 185,
+              "len": 200,
+              "depth": 45,
+              "row": "dk-jones-tablet"
+            },
+            {
+              "t": 55600,
+              "lat": 39.8203,
+              "lon": -77.2166,
+              "face": 185,
+              "len": 200,
+              "depth": 45,
+              "row": "dk-ewell-dusk",
+              "ease": "linear"
+            }
+          ],
+          "named": [
+            [
+              2700,
+              7300
+            ]
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 36300,
+              "to": 51600,
+              "row": "dk-jones-tablet"
+            },
+            {
+              "kind": "waver",
+              "from": 51600,
+              "to": 55600,
+              "ramp": 800,
+              "stragglers": true,
+              "row": "dk-ewell-dusk"
+            }
+          ]
+        },
+        {
+          "id": "nicholls",
+          "name": "Nicholls' brigade",
+          "side": "c",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.8196,
+              "lon": -77.2133,
+              "face": 188,
+              "len": 180,
+              "depth": 45,
+              "row": "dk-johnson-start"
+            },
+            {
+              "t": 25300,
+              "lat": 39.8196,
+              "lon": -77.2133,
+              "face": 188,
+              "len": 180,
+              "depth": 45,
+              "row": "dk-johnson-start"
+            },
+            {
+              "t": 30700,
+              "lat": 39.8189,
+              "lon": -77.2163,
+              "face": 185,
+              "len": 180,
+              "depth": 45,
+              "row": "dk-nicholls-report",
+              "ease": "march"
+            },
+            {
+              "t": 38300,
+              "lat": 39.8186,
+              "lon": -77.2181,
+              "face": 182,
+              "len": 180,
+              "depth": 45,
+              "row": "dk-nicholls-tablet",
+              "ease": "march"
+            }
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 36800,
+              "to": 90400,
+              "row": "dk-nicholls-tablet"
+            }
+          ],
+          "named": [
+            [
+              2700,
+              7300
+            ]
+          ]
+        },
+        {
+          "id": "steuart",
+          "name": "Steuart's brigade",
+          "side": "c",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.8174,
+              "lon": -77.2131,
+              "face": 191,
+              "len": 200,
+              "depth": 50,
+              "row": "dk-johnson-start"
+            },
+            {
+              "t": 25600,
+              "lat": 39.8174,
+              "lon": -77.2131,
+              "face": 191,
+              "len": 200,
+              "depth": 50,
+              "row": "dk-johnson-start"
+            },
+            {
+              "t": 31200,
+              "lat": 39.8162,
+              "lon": -77.2156,
+              "face": 191,
+              "len": 200,
+              "depth": 50,
+              "row": "dk-steuart-report",
+              "ease": "march"
+            },
+            {
+              "t": 45500,
+              "lat": 39.8162,
+              "lon": -77.2156,
+              "face": 191,
+              "len": 200,
+              "depth": 50,
+              "row": "dk-steuart-report"
+            },
+            {
+              "t": 49200,
+              "lat": 39.816,
+              "lon": -77.2178,
+              "face": 170,
+              "len": 140,
+              "depth": 50,
+              "row": "cul-1md-monument",
+              "ease": "march"
+            }
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 47200,
+              "to": 90400,
+              "row": "dk-steuart-report"
+            }
+          ],
+          "named": [
+            [
+              2700,
+              7300
+            ],
+            [
+              25700,
+              31200
+            ],
+            [
+              44700,
+              55100
+            ]
+          ]
+        },
+        {
+          "id": "hays",
+          "name": "Hays's brigade",
+          "side": "c",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.8265,
+              "lon": -77.2262,
+              "face": 250,
+              "len": 100,
+              "depth": 45,
+              "row": "dk-hays-tablet"
+            },
+            {
+              "t": 60800,
+              "lat": 39.8265,
+              "lon": -77.2262,
+              "face": 250,
+              "len": 100,
+              "depth": 45,
+              "row": "dk-hays-tablet"
+            },
+            {
+              "t": 65500,
+              "lat": 39.8230757,
+              "lon": -77.2274935,
+              "face": 200,
+              "len": 100,
+              "depth": 45,
+              "row": "dk-hays-report",
+              "ease": "march"
+            },
+            {
+              "t": 73400,
+              "lat": 39.8230757,
+              "lon": -77.2274935,
+              "face": 200,
+              "len": 100,
+              "depth": 45,
+              "row": "dk-hays-report"
+            },
+            {
+              "t": 74800,
+              "lat": 39.8225127,
+              "lon": -77.2287591,
+              "face": 200,
+              "len": 100,
+              "depth": 45,
+              "row": "dk-hays-report",
+              "ease": "march"
+            },
+            {
+              "t": 75800,
+              "lat": 39.8224,
+              "lon": -77.229,
+              "face": 200,
+              "len": 100,
+              "depth": 45,
+              "row": "dk-hays-report",
+              "ease": "march"
+            },
+            {
+              "t": 81000,
+              "lat": 39.8224,
+              "lon": -77.229,
+              "face": 200,
+              "len": 100,
+              "depth": 45,
+              "row": "dk-hays-report"
+            },
+            {
+              "t": 82800,
+              "lat": 39.8225127,
+              "lon": -77.2287591,
+              "face": 200,
+              "len": 100,
+              "depth": 45,
+              "row": "dk-hays-report",
+              "ease": "linear"
+            },
+            {
+              "t": 83800,
+              "lat": 39.8230757,
+              "lon": -77.2274935,
+              "face": 200,
+              "len": 100,
+              "depth": 45,
+              "row": "dk-hays-report",
+              "ease": "linear"
+            },
+            {
+              "t": 86900,
+              "lat": 39.8255,
+              "lon": -77.2258,
+              "face": 200,
+              "len": 100,
+              "depth": 45,
+              "row": "dk-hays-report",
+              "ease": "linear"
+            }
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 65500,
+              "to": 81000,
+              "row": "dk-hays-report"
+            },
+            {
+              "kind": "waver",
+              "from": 81000,
+              "to": 86900,
+              "ramp": 800,
+              "stragglers": true,
+              "row": "dk-hays-report"
+            }
+          ],
+          "named": [
+            [
+              2700,
+              7300
+            ],
+            [
+              60000,
+              73200
+            ]
+          ]
+        },
+        {
+          "id": "hoke",
+          "name": "Hoke's brigade",
+          "side": "c",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.8255,
+              "lon": -77.2244,
+              "face": 245,
+              "len": 90,
+              "depth": 45,
+              "row": "dk-hoke-tablet"
+            },
+            {
+              "t": 61000,
+              "lat": 39.8255,
+              "lon": -77.2244,
+              "face": 245,
+              "len": 90,
+              "depth": 45,
+              "row": "dk-hoke-tablet"
+            },
+            {
+              "t": 66000,
+              "lat": 39.8222164,
+              "lon": -77.2268586,
+              "face": 190,
+              "len": 90,
+              "depth": 45,
+              "row": "dk-early-report",
+              "ease": "march"
+            },
+            {
+              "t": 73600,
+              "lat": 39.8222164,
+              "lon": -77.2268586,
+              "face": 190,
+              "len": 90,
+              "depth": 45,
+              "row": "dk-early-report"
+            },
+            {
+              "t": 75000,
+              "lat": 39.8216617,
+              "lon": -77.2281303,
+              "face": 190,
+              "len": 90,
+              "depth": 45,
+              "row": "dk-early-report",
+              "ease": "march"
+            },
+            {
+              "t": 76000,
+              "lat": 39.8212,
+              "lon": -77.2284,
+              "face": 190,
+              "len": 90,
+              "depth": 45,
+              "row": "dk-hoke-tablet",
+              "ease": "march"
+            },
+            {
+              "t": 81000,
+              "lat": 39.8212,
+              "lon": -77.2284,
+              "face": 190,
+              "len": 90,
+              "depth": 45,
+              "row": "dk-hoke-tablet"
+            },
+            {
+              "t": 82800,
+              "lat": 39.8216617,
+              "lon": -77.2281303,
+              "face": 190,
+              "len": 90,
+              "depth": 45,
+              "row": "dk-hoke-tablet",
+              "ease": "linear"
+            },
+            {
+              "t": 83800,
+              "lat": 39.8222164,
+              "lon": -77.2268586,
+              "face": 190,
+              "len": 90,
+              "depth": 45,
+              "row": "dk-hoke-tablet",
+              "ease": "linear"
+            },
+            {
+              "t": 86900,
+              "lat": 39.824,
+              "lon": -77.224,
+              "face": 190,
+              "len": 90,
+              "depth": 45,
+              "row": "dk-early-report",
+              "ease": "linear"
+            }
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 66000,
+              "to": 81000,
+              "row": "dk-hoke-tablet"
+            },
+            {
+              "kind": "waver",
+              "from": 81000,
+              "to": 86900,
+              "ramp": 800,
+              "stragglers": true,
+              "row": "dk-ewell-hays"
+            }
+          ],
+          "named": [
+            [
+              2700,
+              7300
+            ],
+            [
+              60000,
+              73200
+            ]
+          ]
+        },
+        {
+          "id": "carroll",
+          "name": "Carroll's brigade",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.8182,
+              "lon": -77.234,
+              "face": 0,
+              "len": 160,
+              "depth": 35,
+              "row": "dk-carroll-start"
+            },
+            {
+              "t": 78700,
+              "lat": 39.8182,
+              "lon": -77.234,
+              "face": 0,
+              "len": 160,
+              "depth": 35,
+              "row": "dk-carroll-start"
+            },
+            {
+              "t": 80900,
+              "lat": 39.8206,
+              "lon": -77.2308,
+              "face": 40,
+              "len": 160,
+              "depth": 35,
+              "row": "dk-gibbon-left",
+              "ease": "march"
+            },
+            {
+              "t": 82500,
+              "lat": 39.8218,
+              "lon": -77.2297,
+              "face": 10,
+              "len": 160,
+              "depth": 35,
+              "row": "dk-carroll-tablet",
+              "ease": "march"
+            }
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 81500,
+              "to": 83800,
+              "row": "dk-carroll-tablet"
+            }
+          ],
+          "named": [
+            [
+              78500,
+              86400
+            ]
+          ]
+        }
+      ],
+      "fixtures": [
+        {
+          "id": "upper-works",
+          "kind": "trench",
+          "line": [
+            [
+              39.819767,
+              -77.2199404
+            ],
+            [
+              39.8187814,
+              -77.2194353
+            ],
+            [
+              39.8184266,
+              -77.2193498
+            ],
+            [
+              39.8173243,
+              -77.2196108
+            ]
+          ],
+          "row": "f-cul-upper-works"
+        },
+        {
+          "id": "lower-works",
+          "kind": "trench",
+          "line": [
+            [
+              39.8167574,
+              -77.2187793
+            ],
+            [
+              39.816694,
+              -77.21825
+            ],
+            [
+              39.8162852,
+              -77.2179546
+            ],
+            [
+              39.8159612,
+              -77.2178431
+            ],
+            [
+              39.8153591,
+              -77.2170957
+            ],
+            [
+              39.8147722,
+              -77.2166253
+            ]
+          ],
+          "row": "f-cul-lower-works"
+        },
+        {
+          "id": "greene-line",
+          "role": "held",
+          "side": "u",
+          "label": "Greene's line",
+          "line": [
+            [
+              39.819767,
+              -77.2199404
+            ],
+            [
+              39.8187814,
+              -77.2194353
+            ],
+            [
+              39.8184266,
+              -77.2193498
+            ],
+            [
+              39.8173243,
+              -77.2196108
+            ],
+            [
+              39.8167574,
+              -77.2187793
+            ]
+          ],
+          "labels": [
+            [
+              14700,
+              24700
+            ]
+          ],
+          "row": "dk-greene-tablet",
+          "states": [
+            {
+              "kind": "bent",
+              "from": 52600,
+              "to": 55600,
+              "line": [
+                [
+                  39.819767,
+                  -77.2199404
+                ],
+                [
+                  39.8187814,
+                  -77.2194353
+                ],
+                [
+                  39.8184266,
+                  -77.2193498
+                ],
+                [
+                  39.8173243,
+                  -77.2196108
+                ],
+                [
+                  39.8164,
+                  -77.2203
+                ]
+              ],
+              "row": "dk-greene-flank"
+            }
+          ]
+        },
+        {
+          "id": "corps-line",
+          "role": "held",
+          "side": "u",
+          "label": "Twelfth Corps works",
+          "line": [
+            [
+              39.8167574,
+              -77.2187793
+            ],
+            [
+              39.816694,
+              -77.21825
+            ],
+            [
+              39.8162852,
+              -77.2179546
+            ],
+            [
+              39.8159612,
+              -77.2178431
+            ],
+            [
+              39.8153591,
+              -77.2170957
+            ],
+            [
+              39.8147722,
+              -77.2166253
+            ]
+          ],
+          "labels": [
+            [
+              7300,
+              10800
+            ]
+          ],
+          "row": "f-cul-lower-works",
+          "states": [
+            {
+              "kind": "broken",
+              "from": 9800,
+              "to": 12800,
+              "gap": [
+                0.0,
+                1.0
+              ],
+              "row": "dk-12corps-tablets"
+            }
+          ]
+        },
+        {
+          "id": "steuart-line",
+          "role": "held",
+          "side": "c",
+          "line": [
+            [
+              39.8147722,
+              -77.2166253
+            ],
+            [
+              39.8153591,
+              -77.2170957
+            ],
+            [
+              39.8159612,
+              -77.2178431
+            ],
+            [
+              39.8162852,
+              -77.2179546
+            ],
+            [
+              39.816694,
+              -77.21825
+            ],
+            [
+              39.8167574,
+              -77.2187793
+            ]
+          ],
+          "row": "cul-1md-monument",
+          "states": [
+            {
+              "kind": "forming",
+              "from": 46200,
+              "to": 49700,
+              "row": "dk-steuart-report"
+            }
+          ]
+        },
+        {
+          "id": "ech-line",
+          "role": "held",
+          "side": "u",
+          "label": "Eleventh Corps line",
+          "line": [
+            [
+              39.823194,
+              -77.228528
+            ],
+            [
+              39.822639,
+              -77.228111
+            ],
+            [
+              39.821583,
+              -77.227333
+            ]
+          ],
+          "labels": [
+            [
+              60500,
+              72700
+            ]
+          ],
+          "row": "dk-ech-line",
+          "states": [
+            {
+              "kind": "broken",
+              "from": 71500,
+              "to": 73200,
+              "gap": [
+                0.15,
+                0.95
+              ],
+              "row": "dk-ech-line"
+            }
+          ]
+        },
+        {
+          "id": "hq-name",
+          "kind": "label",
+          "at": [
+            39.814444,
+            -77.232111
+          ],
+          "label": "Meade's headquarters",
+          "labels": [
+            [
+              96200,
+              111747
+            ]
+          ],
+          "row": "dk-leister"
+        }
+      ],
+      "names": [
+        {
+          "kind": "run",
+          "a": [
+            39.82144,
+            -77.2161
+          ],
+          "b": [
+            39.81832,
+            -77.21449
+          ],
+          "at": [
+            39.8199,
+            -77.2145
+          ],
+          "text": "Rock Creek"
+        },
+        {
+          "kind": "road",
+          "a": [
+            39.81095,
+            -77.22038
+          ],
+          "b": [
+            39.81348,
+            -77.22264
+          ],
+          "at": [
+            39.8116,
+            -77.22095
+          ],
+          "text": "Baltimore Pike"
+        }
+      ],
+      "guns": [
+        {
+          "id": "wiedrich",
+          "side": "u",
+          "at": [
+            39.821972,
+            -77.229083
+          ],
+          "face": 30,
+          "row": "u-wiedrich-monument"
+        },
+        {
+          "id": "ricketts",
+          "side": "u",
+          "at": [
+            39.821611,
+            -77.228722
+          ],
+          "face": 20,
+          "row": "dk-ricketts"
+        }
+      ],
+      "marks": [
+        {
+          "id": "guns-reached",
+          "kind": "captured",
+          "at": [
+            39.8219,
+            -77.2289
+          ],
+          "t": 75800,
+          "label": "Guns reached",
+          "labels": [
+            [
+              75800,
+              80000
+            ]
+          ],
+          "row": "dk-hays-report"
+        }
+      ],
+      "effects": [
+        {
+          "kind": "gunfire",
+          "gun": "wiedrich",
+          "from": 61800,
+          "every": 900,
+          "count": 13
+        },
+        {
+          "kind": "fire",
+          "weapon": "gun",
+          "at": [
+            39.821972,
+            -77.229083
+          ],
+          "target": "hays",
+          "from": 62000,
+          "ms": 12200,
+          "every": 900,
+          "row": "dk-hays-report"
+        },
+        {
+          "kind": "gunfire",
+          "gun": "ricketts",
+          "from": 62200,
+          "every": 1000,
+          "count": 12
+        },
+        {
+          "kind": "fire",
+          "weapon": "gun",
+          "at": [
+            39.821611,
+            -77.228722
+          ],
+          "target": "hoke",
+          "from": 62400,
+          "ms": 12200,
+          "every": 1000,
+          "row": "dk-hoke-tablet"
+        }
+      ],
+      "places": [
+        {
+          "at": [
+            39.8204,
+            -77.2216
+          ],
+          "text": "Culp's Hill",
+          "size": 13
+        },
+        {
+          "at": [
+            39.8232,
+            -77.2302
+          ],
+          "text": "East Cemetery Hill",
+          "size": 12
+        }
+      ],
+      "camera": {
+        "views": {
+          "wide": {
+            "top": {
+              "c": [
+                -77.2222,
+                39.8207
+              ],
+              "z": 14.8,
+              "p": 0,
+              "b": 0,
+              "nc": [
+                -77.2215,
+                39.8205
+              ]
+            },
+            "tilt": {
+              "c": [
+                -77.2218,
+                39.8185
+              ],
+              "z": 14.85,
+              "p": 45,
+              "b": -20,
+              "nc": [
+                -77.2212,
+                39.8185
+              ]
+            }
+          },
+          "lower": {
+            "top": {
+              "c": [
+                -77.2188,
+                39.816
+              ],
+              "z": 15.65,
+              "p": 0,
+              "b": 0,
+              "nc": [
+                -77.2186,
+                39.816
+              ]
+            },
+            "tilt": {
+              "c": [
+                -77.2186,
+                39.8146
+              ],
+              "z": 15.6,
+              "p": 45,
+              "b": -25,
+              "nc": [
+                -77.2184,
+                39.8148
+              ]
+            }
+          },
+          "hill": {
+            "top": {
+              "c": [
+                -77.219,
+                39.8181
+              ],
+              "z": 15.75,
+              "p": 0,
+              "b": 0,
+              "nc": [
+                -77.2192,
+                39.818
+              ]
+            },
+            "tilt": {
+              "c": [
+                -77.2187,
+                39.8166
+              ],
+              "z": 15.7,
+              "p": 45,
+              "b": -25,
+              "nc": [
+                -77.219,
+                39.8168
+              ]
+            }
+          },
+          "creek": {
+            "top": {
+              "c": [
+                -77.2168,
+                39.8188
+              ],
+              "z": 15.3,
+              "p": 0,
+              "b": 0,
+              "nc": [
+                -77.2175,
+                39.8188
+              ]
+            },
+            "tilt": {
+              "c": [
+                -77.2165,
+                39.817
+              ],
+              "z": 15.3,
+              "p": 45,
+              "b": -20,
+              "n": 0.4,
+              "nc": [
+                -77.2177,
+                39.8166
+              ]
+            }
+          },
+          "saddle": {
+            "top": {
+              "c": [
+                -77.219,
+                39.8168
+              ],
+              "z": 16.0,
+              "p": 0,
+              "b": 0,
+              "nc": [
+                -77.2193,
+                39.8168
+              ]
+            },
+            "tilt": {
+              "c": [
+                -77.2189,
+                39.8156
+              ],
+              "z": 15.95,
+              "p": 45,
+              "b": -20,
+              "nc": [
+                -77.2192,
+                39.8157
+              ]
+            }
+          },
+          "ech": {
+            "top": {
+              "c": [
+                -77.2276,
+                39.8228
+              ],
+              "z": 15.75,
+              "p": 0,
+              "b": 0,
+              "nc": [
+                -77.2278,
+                39.8226
+              ]
+            },
+            "tilt": {
+              "c": [
+                -77.2274,
+                39.8214
+              ],
+              "z": 15.7,
+              "p": 45,
+              "b": -20,
+              "nc": [
+                -77.2277,
+                39.8214
+              ]
+            }
+          },
+          "back": {
+            "top": {
+              "c": [
+                -77.22,
+                39.8158
+              ],
+              "z": 15.55,
+              "p": 0,
+              "b": 0,
+              "nc": [
+                -77.22,
+                39.8158
+              ]
+            },
+            "tilt": {
+              "c": [
+                -77.2199,
+                39.8143
+              ],
+              "z": 15.5,
+              "p": 45,
+              "b": -20,
+              "n": 0.4,
+              "nc": [
+                -77.2196,
+                39.815
+              ]
+            }
+          },
+          "council": {
+            "top": {
+              "c": [
+                -77.2262,
+                39.8172
+              ],
+              "z": 14.95,
+              "p": 0,
+              "b": 0,
+              "nc": [
+                -77.229,
+                39.8165
+              ]
+            },
+            "tilt": {
+              "c": [
+                -77.2258,
+                39.815
+              ],
+              "z": 15.0,
+              "p": 45,
+              "b": -20,
+              "nc": [
+                -77.2285,
+                39.815
+              ]
+            }
+          }
+        },
+        "beats": [
+          {
+            "view": "wide",
+            "t": 0
+          },
+          {
+            "view": "lower",
+            "from": 7500,
+            "to": 10500
+          },
+          {
+            "view": "hill",
+            "from": 14400,
+            "to": 17400
+          },
+          {
+            "view": "creek",
+            "from": 24900,
+            "to": 27900
+          },
+          {
+            "view": "lower",
+            "from": 44900,
+            "to": 47900
+          },
+          {
+            "view": "saddle",
+            "from": 51300,
+            "to": 54300
+          },
+          {
+            "view": "ech",
+            "from": 60200,
+            "to": 63200
+          },
+          {
+            "view": "back",
+            "from": 86600,
+            "to": 89600
+          },
+          {
+            "view": "council",
+            "from": 96400,
+            "to": 99400
+          }
+        ],
+        "tilt": [
+          {
+            "in": [
+              7500,
+              11500
+            ],
+            "out": [
+              99700,
+              103200
+            ]
+          }
+        ],
+        "narrow": 0.8
+      }
+    },
+    {
       "id": "culps-morning",
       "day": "July 3",
       "act": "Day 3",

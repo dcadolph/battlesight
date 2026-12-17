@@ -518,5 +518,53 @@
   "wheatfield-peach-orchard-n12.m4a": {
     "ms": 9323,
     "textHash": "3bf47c9e6c2d9380260a603bf96357d04cf774f02e8420e9dbf695d931da52f8"
+  },
+  "culps-dusk-n0.m4a": {
+    "ms": 3861,
+    "textHash": "f9856c41897d97f2191c6429559d189794642555c56429070ee73c4b5fc8b5c6"
+  },
+  "culps-dusk-n1.m4a": {
+    "ms": 5845,
+    "textHash": "f9ac576dcd5433d74d550171fdcfc6690dea2372ebbf802a5e24ff433510b3b3"
+  },
+  "culps-dusk-n2.m4a": {
+    "ms": 9408,
+    "textHash": "9a6228a031303a6199ff0f3644c77616cf532f9eaf9d24eda1ff46d833966511"
+  },
+  "culps-dusk-n3.m4a": {
+    "ms": 9067,
+    "textHash": "abe847cf02d64d43156b0afec30b94e34c56160ef5dedf7d98545ab367ef8420"
+  },
+  "culps-dusk-n4.m4a": {
+    "ms": 8875,
+    "textHash": "1c3340071d0826f6e7225d37f1bbc5df12b3e6f92462011d83614d66129d5882"
+  },
+  "culps-dusk-n5.m4a": {
+    "ms": 5397,
+    "textHash": "b8733ce3f7a64b1356a7d375b4add80353d32297b9663f61127f0e8c2b867914"
+  },
+  "culps-dusk-n6.m4a": {
+    "ms": 7893,
+    "textHash": "600eb347abeae6cad73d20de99c2b4ff9af267ab97a5e6a5757d30886284349d"
+  },
+  "culps-dusk-n7.m4a": {
+    "ms": 10112,
+    "textHash": "378e6f204a510fe4f6f0f7e173d7f6047712742ddc940ed1e1729090f71d13b3"
+  },
+  "culps-dusk-n8.m4a": {
+    "ms": 6272,
+    "textHash": "9e961e88170baa033218701d6d3bf00e47569f787e932e31e070c01649e57396"
+  },
+  "culps-dusk-n9.m4a": {
+    "ms": 6827,
+    "textHash": "de1310f8812e2cc876c9ce28645fc836deb3f4c9b50f87efa74a9876cf422c8a"
+  },
+  "culps-dusk-n10.m4a": {
+    "ms": 8768,
+    "textHash": "0c7c2d70c1a2de2449714c04b69e00575e2fad9df220d322d2e800b855179203"
+  },
+  "culps-dusk-n11.m4a": {
+    "ms": 11947,
+    "textHash": "ae65917b5bbee8a08cc3bb498c2502b97123193e0772385df4748fa3eca9ed4f"
   }
 }

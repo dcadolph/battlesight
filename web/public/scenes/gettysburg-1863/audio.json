@@ -366,5 +366,53 @@
   "road-south-n13.m4a": {
     "ms": 8427,
     "textHash": "66859575eaff0f31f7c8bf379374a096e706b17e1e9e9127d0f0876c520f339e"
+  },
+  "culps-morning-n0.m4a": {
+    "ms": 5077,
+    "textHash": "9b2d4cf0143ce9b5444bc955edbba1ed7908c84b33bc6e33047874745b38f9e6"
+  },
+  "culps-morning-n1.m4a": {
+    "ms": 8875,
+    "textHash": "ea6800f87849d31af6d93b170ff02e9e5480f1ee5bcfb0481efd43ad1d54846c"
+  },
+  "culps-morning-n2.m4a": {
+    "ms": 8469,
+    "textHash": "4c476d4932aacd0f4754465a52925a7791b109ad1b9d59289d4e8387d82d4c24"
+  },
+  "culps-morning-n3.m4a": {
+    "ms": 7552,
+    "textHash": "9f095324ff5383a40a61b0e18129e074bc923cdf58cfda4f71ef839fe4a482f3"
+  },
+  "culps-morning-n4.m4a": {
+    "ms": 5952,
+    "textHash": "1729d37af4813947d5fc21ce3ebc5bc0bfe6530c4e350d632d3554a50783d3a7"
+  },
+  "culps-morning-n5.m4a": {
+    "ms": 5909,
+    "textHash": "cd08ad8f53d49bd31789a2cc7eb47711dd8514831a7d84ebe8d8d726679e7f05"
+  },
+  "culps-morning-n6.m4a": {
+    "ms": 7680,
+    "textHash": "8aead916ddd27f0cd86672a21b76810b9072db027254f0339e1690ea62aec4c6"
+  },
+  "culps-morning-n7.m4a": {
+    "ms": 11947,
+    "textHash": "5fbb9b2ba8eea58b1a14a6b2314bb5625da876ea093f677ce16d343c5233dc04"
+  },
+  "culps-morning-n8.m4a": {
+    "ms": 10112,
+    "textHash": "eb222ffd15f8d97188c842fb375097147ac35c8371b34326280866bc84dfdc91"
+  },
+  "culps-morning-n9.m4a": {
+    "ms": 8149,
+    "textHash": "fe6c0150672e704df8318e953b3280b0d2c2519dc7f67be16b14f19501476e15"
+  },
+  "culps-morning-n10.m4a": {
+    "ms": 6187,
+    "textHash": "c69af8b40ff8fcb5d6f576bf90edc38d63a889416e618f76849c71feb6095691"
+  },
+  "culps-morning-n11.m4a": {
+    "ms": 9579,
+    "textHash": "2225fe97b98957033eeb0685a9c2e2c4875ed2e69dd38a1724e9365adfb65061"
   }
 }

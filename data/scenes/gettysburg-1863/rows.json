@@ -13311,5 +13311,1171 @@
       "day": "1863-07-14",
       "precision": "day"
     }
+  },
+  {
+    "id": "f-cul-culps-hill",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Culp's Hill, the summit",
+    "kind": "Ground",
+    "lat": 39.8198058,
+    "lon": -77.2211481,
+    "latlon_derivation": "The node's own point.",
+    "time": null,
+    "source": {
+      "title": "OpenStreetMap (ODbL)",
+      "part": "node 7244933702, natural=peak, name tag 'Culps Hill'",
+      "page": "map object",
+      "url": "https://www.openstreetmap.org/node/7244933702"
+    },
+    "read": "OpenStreetMap node 7244933702, natural=peak, name 'Culps Hill', at 39.8198058, -77.2211481.",
+    "grade": 1,
+    "note": "The upper hill Greene's brigade held. Its place name for the chapter's map.",
+    "role": "ground",
+    "derive": "map-element"
+  },
+  {
+    "id": "f-cul-powers-hill",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Powers Hill, the summit",
+    "kind": "Ground",
+    "lat": 39.8060119,
+    "lon": -77.2210946,
+    "latlon_derivation": "The node's own point.",
+    "time": null,
+    "source": {
+      "title": "OpenStreetMap (ODbL)",
+      "part": "node 357305082, natural=peak, name tag 'Powers Hill'",
+      "page": "map object",
+      "url": "https://www.openstreetmap.org/node/357305082"
+    },
+    "read": "OpenStreetMap node 357305082, natural=peak, name 'Powers Hill', at 39.8060119, -77.2210946.",
+    "grade": 1,
+    "note": "The hill the Twelfth Corps batteries fired from (rows cul-knap-powers, cul-battery-m, cul-rigby).",
+    "role": "ground",
+    "derive": "map-element"
+  },
+  {
+    "id": "f-cul-spangler-spring",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Spangler's Spring",
+    "kind": "Ground",
+    "lat": 39.8145263,
+    "lon": -77.217294,
+    "latlon_derivation": "The node's own point.",
+    "time": null,
+    "source": {
+      "title": "OpenStreetMap (ODbL)",
+      "part": "node 7444940183, natural=spring, name tag \"Spangler's Spring\"",
+      "page": "map object",
+      "url": "https://www.openstreetmap.org/node/7444940183"
+    },
+    "read": "OpenStreetMap node 7444940183, natural=spring, name 'Spangler's Spring', at 39.8145263, -77.217294.",
+    "grade": 1,
+    "note": "The spring at the foot of the lower hill, beside the meadow Colgrove's two regiments crossed.",
+    "role": "ground",
+    "derive": "map-element"
+  },
+  {
+    "id": "f-cul-1md-marker",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "The 1st Maryland Battalion's 'point reached' marker",
+    "kind": "Ground",
+    "lat": 39.8164672,
+    "lon": -77.2194,
+    "latlon_derivation": "The node's own point. It lies 98 m west of the battalion's monument, as the monument's '100 yards west' says.",
+    "time": null,
+    "source": {
+      "title": "OpenStreetMap (ODbL)",
+      "part": "node 7428973625, the 1st Maryland Battalion (C.S.A.) position marker",
+      "page": "map object",
+      "url": "https://www.openstreetmap.org/node/7428973625"
+    },
+    "read": "Point reached by 1st Md. Battalion C.S.A. July 3rd 1863. (Stone Sentinels text.) OpenStreetMap node 7428973625 at 39.8164672, -77.2194.",
+    "grade": 1,
+    "note": "The stone the battalion's monument names as 100 yards west of it, where Steuart's last charge was stopped.",
+    "role": "ground",
+    "derive": "map-element"
+  },
+  {
+    "id": "f-cul-rock-creek",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Rock Creek east of Culp's Hill",
+    "kind": "Ground",
+    "lat": 39.8158,
+    "lon": -77.21494,
+    "latlon_derivation": "A vertex of OpenStreetMap way 108735260 east of the lower hill.",
+    "time": null,
+    "source": {
+      "title": "OpenStreetMap (ODbL)",
+      "part": "way 108735260, name tag 'Rock Creek', waterway=river",
+      "page": "map object",
+      "url": "https://www.openstreetmap.org/way/108735260"
+    },
+    "read": "OpenStreetMap way 108735260, name 'Rock Creek', waterway=river, vertices including 39.81748, -77.21443; 39.8158, -77.21494; 39.81422, -77.21498; 39.81225, -77.21395; 39.81123, -77.21444.",
+    "grade": 1,
+    "note": "The creek at the base of the hill that the Confederates crossed to come up on July 2 and went back over after the fight (row cul-colgrove-tablet).",
+    "role": "ground",
+    "derive": "map-element"
+  },
+  {
+    "id": "f-cul-baltimore-pike",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Baltimore Pike behind the Twelfth Corps line",
+    "kind": "Ground",
+    "lat": 39.81227,
+    "lon": -77.22156,
+    "latlon_derivation": "A vertex of OpenStreetMap way 340633700 west of Spangler's Spring.",
+    "time": null,
+    "source": {
+      "title": "OpenStreetMap (ODbL)",
+      "part": "way 340633700, name tag 'Baltimore Pike', highway=primary",
+      "page": "map object",
+      "url": "https://www.openstreetmap.org/way/340633700"
+    },
+    "read": "OpenStreetMap way 340633700, name 'Baltimore Pike', highway=primary, vertices including 39.80874, -77.21841; 39.81095, -77.22038; 39.81227, -77.22156; 39.81348, -77.22264; 39.81691, -77.2257.",
+    "grade": 1,
+    "note": "Today's road on the 1863 pike's line. Williams names it as the road the Confederates were trying to reach (row cul-williams-daylight).",
+    "role": "ground",
+    "derive": "map-element"
+  },
+  {
+    "id": "f-cul-upper-works",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Greene's breastworks on the upper hill, traced through his regiments' monuments",
+    "kind": "Works",
+    "lat": 39.818428,
+    "lon": -77.219354,
+    "latlon_derivation": "The 149th New York monument, the third point of the line.",
+    "time": null,
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Brig. Gen. George S. Greene",
+      "page": "p. 856",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/856/mode/1up"
+    },
+    "read": "Greene: 'breastworks of logs, cord-wood, stones, and earth'. The line is drawn through four of his regiments' monuments, north to south: 60th New York, 78th and 102nd New York, 149th New York, 137th New York.",
+    "grade": 2,
+    "note": "The line is ours: straight segments between monuments, not a survey of the works. The Bachelder second day sheet would give the line but was not read (blocked to automated reads). The monuments stand on the July 2 and 3 line per their regiments' text as Stone Sentinels gives it.",
+    "points": [
+      {
+        "name": "60th New York monument",
+        "lat": 39.819767,
+        "lon": -77.2199404,
+        "source": "https://www.openstreetmap.org/node/7244933718"
+      },
+      {
+        "name": "78th and 102nd New York monument",
+        "lat": 39.8187814,
+        "lon": -77.2194353,
+        "source": "https://www.openstreetmap.org/node/7244933723"
+      },
+      {
+        "name": "149th New York monument",
+        "lat": 39.8184266,
+        "lon": -77.2193498,
+        "source": "https://www.openstreetmap.org/node/7244933726"
+      },
+      {
+        "name": "137th New York monument",
+        "lat": 39.8173243,
+        "lon": -77.2196108,
+        "source": "https://www.openstreetmap.org/node/7244958795"
+      }
+    ],
+    "role": "ground",
+    "derive": "map-element"
+  },
+  {
+    "id": "f-cul-lower-works",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "The lower hill's works Johnson's men held, traced through monuments",
+    "kind": "Works",
+    "lat": 39.816694,
+    "lon": -77.21825,
+    "latlon_derivation": "Stone Sentinels coordinate line '(39°49’00.1″N 77°13’05.7″W)' converted from degrees, minutes, seconds. Cross-check: OpenStreetMap node 7244993063 at 39.8167994, -77.2181803 is 13 m away.",
+    "time": null,
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: 2nd Maryland Infantry (1st Maryland Battalion, C.S.A.)",
+      "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/confederate-monuments/2nd-maryland/"
+    },
+    "read": "1st Maryland Battalion (C.S.) monument: 'Advancing from Rock Creek about 7 p.m. July 2nd Occupied the line of works at this point and held its position until next morning'. The line runs through that monument and the monuments of the Union regiments whose works these were, north to south: 111th Pennsylvania, the 1st Maryland Battalion monument, 123rd New York, 20th Connecticut, 46th Pennsylvania, 107th New York.",
+    "grade": 2,
+    "note": "The line is ours: straight segments between monuments, not a survey of the works. Only the Maryland monument says in words that it stands on the works. The Union monuments are where those regiments stood when the works were retaken, which may lie a little off the line itself.",
+    "points": [
+      {
+        "name": "111th Pennsylvania monument",
+        "lat": 39.8167574,
+        "lon": -77.2187793,
+        "source": "https://www.openstreetmap.org/node/7244970017"
+      },
+      {
+        "name": "1st Maryland Battalion (C.S.) monument",
+        "lat": 39.816694,
+        "lon": -77.21825,
+        "source": "https://gettysburg.stonesentinels.com/confederate-monuments/2nd-maryland/"
+      },
+      {
+        "name": "123rd New York monument",
+        "lat": 39.8162852,
+        "lon": -77.2179546,
+        "source": "https://www.openstreetmap.org/node/7244993064"
+      },
+      {
+        "name": "20th Connecticut monument",
+        "lat": 39.8159612,
+        "lon": -77.2178431,
+        "source": "https://www.openstreetmap.org/node/7244993065"
+      },
+      {
+        "name": "46th Pennsylvania monument",
+        "lat": 39.8153591,
+        "lon": -77.2170957,
+        "source": "https://www.openstreetmap.org/node/7244993071"
+      },
+      {
+        "name": "107th New York monument",
+        "lat": 39.8147722,
+        "lon": -77.2166253,
+        "source": "https://www.openstreetmap.org/node/7244993073"
+      }
+    ],
+    "role": "ground",
+    "derive": "page-line"
+  },
+  {
+    "id": "cul-knap-powers",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Knap's Battery E, Pennsylvania (Atwell), on Powers Hill",
+    "kind": "Gun line, monument position",
+    "lat": 39.806056,
+    "lon": -77.220139,
+    "latlon_derivation": "Stone Sentinels coordinate line '(39°48’21.8″N 77°13’12.5″W)' converted from degrees, minutes, seconds. Cross-check: OpenStreetMap node 7437186161 at 39.806199, -77.219369 is 67 m away.",
+    "time": "July 3",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: Pennsylvania Independent Battery E (Knap's)",
+      "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/union-monuments/pennsylvania/pennsylvania-artillery/pennsylvania-independent-battery-e/"
+    },
+    "read": "Knap's Independent Battery E ... The second monument was dedicated in 1897 and is on seldom-seen Powers Hill ... showing the position of the battery on July 3. ... rejoined the rest of the battery on Powers Hill, where they continued to support the Culp's Hill position on July 3. (39°48’21.8″N 77°13’12.5″W)",
+    "grade": 1,
+    "note": "Six 10-pounder Parrott rifles. Its other monument, on Culp's Hill, marks three guns there on July 2 only.",
+    "role": "gun",
+    "pieceId": "knap-battery",
+    "side": "u",
+    "echelon": "battery",
+    "when": {
+      "day": "1863-07-03",
+      "precision": "day"
+    },
+    "derive": "page-line"
+  },
+  {
+    "id": "cul-battery-m",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Battery M, 1st New York Light Artillery (Winegar), on Powers Hill",
+    "kind": "Gun line, monument position",
+    "lat": 39.806361,
+    "lon": -77.2205,
+    "latlon_derivation": "Stone Sentinels coordinate line '(39°48’22.9″N 77°13’13.8″W)' converted from degrees, minutes, seconds. Cross-check: OpenStreetMap node 7324510258 at 39.8066795, -77.2195823 is 86 m away.",
+    "time": "July 2 to 3",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: Battery M, 1st New York Light Artillery",
+      "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/union-monuments/new-york/new-york-artillery-and-engineers/1st-new-york-battery-m/"
+    },
+    "read": "Held this position July 2d – 3d ... Lieutenant John W. Woodbury commanded one section of the battery on Powers Hill while the second under Lieutenant Smith was positioned on the McAllister Farm. Both supported the 12th Corps fighting on July 3. (39°48’22.9″N 77°13’13.8″W)",
+    "grade": 1,
+    "note": "Muhlenberg (row cul-muhlenberg) puts the battery on 'a second elevation' east of Knap's. The monument is on Powers Hill, and Stone Sentinels splits the battery between the two hills. Drawn at the monument.",
+    "role": "gun",
+    "pieceId": "winegar-battery",
+    "side": "u",
+    "echelon": "battery",
+    "when": {
+      "day": "1863-07-03",
+      "precision": "day"
+    },
+    "derive": "page-line"
+  },
+  {
+    "id": "cul-rigby",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Battery A, 1st Maryland Light Artillery (Rigby), on Powers Hill",
+    "kind": "Gun line, monument position",
+    "lat": 39.8058533,
+    "lon": -77.219075,
+    "latlon_derivation": "OpenStreetMap node 7324505499, the battery's monument on Powers Hill.",
+    "time": "morning of July 3",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: Maryland Battery A (Rigby's)",
+      "part": "Monument text as transcribed on the page",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/union-monuments/maryland/maryland-battery-a/"
+    },
+    "read": "Rigby's Battery A, Capt. James H. Rigby. Occupied this position on the morning of July 2nd, 1863 and remained in battery until the termination of the battle engaging a battery of the enemy on the 2nd, and on the morning of the 3rd shelling the woods in front for nearly three hours assisting in driving out the enemy.",
+    "grade": 1,
+    "note": "Six 3-inch rifles from the Artillery Reserve. Stone Sentinels gives no coordinate line, so the point is the monument's OpenStreetMap node.",
+    "role": "gun",
+    "pieceId": "rigby-battery",
+    "side": "u",
+    "echelon": "battery",
+    "when": {
+      "day": "1863-07-03",
+      "part": "morning",
+      "precision": "part"
+    },
+    "derive": "map-element"
+  },
+  {
+    "id": "cul-rugg",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Battery F, 4th U.S. Artillery (Rugg), by the Baltimore Pike",
+    "kind": "Gun line, monument position",
+    "lat": 39.8131051,
+    "lon": -77.2237799,
+    "latlon_derivation": "OpenStreetMap node 7324675922, the battery's monument on Hunt Avenue.",
+    "time": "July 3, 4:30 to after 10 a.m.",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: 4th U.S. Artillery, Battery F",
+      "part": "Monument text as transcribed on the page",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/us-regulars/us-artillery/4th-us-artillery-battery-f/"
+    },
+    "read": "July 3. At 1 a.m. posted opposite the centre of the line of the Twelfth Corps and at 4:30 opened fire on the Confederates who had taken possession of a portion of the line of the Twelfth Corps the preceding night. Continued firing until after 10 a.m. when the Confederates were driven from the line.",
+    "grade": 1,
+    "note": "The page gives no coordinate line for this monument, on Hunt Avenue just west of the pike. The point is the monument's OpenStreetMap node, 14 m from Battery K's.",
+    "claim_group": "culps-morning-start",
+    "role": "gun",
+    "pieceId": "rugg-battery",
+    "side": "u",
+    "echelon": "battery",
+    "when": {
+      "day": "1863-07-03",
+      "from": "04:30",
+      "to": "10:00",
+      "precision": "minute"
+    },
+    "derive": "map-element"
+  },
+  {
+    "id": "cul-kinzie",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Battery K, 5th U.S. Artillery (Kinzie), by the Baltimore Pike",
+    "kind": "Gun line, monument position",
+    "lat": 39.813,
+    "lon": -77.223694,
+    "latlon_derivation": "Stone Sentinels coordinate line '(39°48’46.8″N 77°13’25.3″W)' converted from degrees, minutes, seconds. Cross-check: OpenStreetMap node 7428824539 at 39.8129698, -77.2236339 is 6 m away.",
+    "time": "July 3, 4:30 to after 10 a.m.",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: 5th U.S. Artillery, Battery K",
+      "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/us-regulars/us-artillery/5th-us-artillery-battery-k/"
+    },
+    "read": "July 3 At 1 p.m. [sic] posted with Battery F 4th U.S. Artillery on the south side of Baltimore Pike opposite the centre of the line of the Twelfth Corps. At 4:30 a.m. opened fire on the Confederates in possession of the line vacated by the Twelfth Corps the preceding night. Firing continued at intervals until after 10 a.m. ... One is on the south side of Hunt Avenue just west of Baltimore Pike. (39°48’46.8″N 77°13’25.3″W)",
+    "grade": 1,
+    "note": "The transcription reads '1 p.m.' for the posting. Battery F's tablet and Muhlenberg (row cul-muhlenberg) say 1 a.m. The battery's second monument, on Culp's Hill, marks a section there on July 2.",
+    "role": "gun",
+    "pieceId": "kinzie-battery",
+    "side": "u",
+    "echelon": "battery",
+    "when": {
+      "day": "1863-07-03",
+      "from": "04:30",
+      "to": "10:00",
+      "precision": "minute"
+    },
+    "derive": "page-line"
+  },
+  {
+    "id": "cul-art-tablet",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Twelfth Corps artillery at daylight, July 3",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 3, daylight to 10.30 a.m.",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: Artillery Brigade, 12th Corps",
+      "part": "Tablet text as transcribed on the page",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/union-headquarters/artillery-brigade-12th-corps/"
+    },
+    "read": "July 3. Battery F 4th U. S. and Battery K 5th U. S. in rear of the centre of the Corps. Battery E Penna. and Battery A Maryland six 3 inch rifles from the Reserve Artillery on Powers's Hill all commanding the valley of Rock Creek. At daylight the artillery (26) guns opened on the position occupied by Major Gen. Johnson's Division and fired for about 15 minutes then ceased to allow the infantry to advance. Began firing again at 5.30 and continued at intervals until 10.30 A. M. when the Confederates were forced from their position along the entire line.",
+    "grade": 1,
+    "note": "The Twelfth Corps tablet gives the same 26 guns, Rigby's included.",
+    "role": "fire",
+    "when": {
+      "day": "1863-07-03",
+      "to": "10:30",
+      "part": "daylight",
+      "precision": "part"
+    }
+  },
+  {
+    "id": "cul-muhlenberg",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Twelfth Corps artillery, its places and its hour",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "4.30 a. m. to 10 a. m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Lieut. Edward D. Muhlenberg, commanding Artillery Brigade, Twelfth Corps",
+      "page": "p. 870",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/870/mode/1up"
+    },
+    "read": "At 4.30 a. m. the two rifle batteries (ten guns) and the two light 12-pounder batteries (ten guns) opened, and fired for fifteen minutes without intermission at a range of from 600 to 800 yards; ceased firing, and allowed infantry to take part. Commenced at 5.30 a. m., and continued firing at intervals until 10 a. m.",
+    "grade": 2,
+    "note": "Muhlenberg's 4:30 against Geary's 3:30 and Greene's 4 (claim group culps-morning-start).",
+    "claim_group": "culps-morning-start",
+    "role": "fire",
+    "when": {
+      "day": "1863-07-03",
+      "from": "04:30",
+      "to": "10:00",
+      "precision": "minute"
+    }
+  },
+  {
+    "id": "cul-greene-tablet",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Greene's brigade on the upper hill",
+    "kind": "Marker (tablet) with position text",
+    "lat": 39.818361,
+    "lon": -77.219528,
+    "latlon_derivation": "Stone Sentinels coordinate line '(39°49’06.1″N 77°13’10.3″W)' converted from degrees, minutes, seconds.",
+    "time": "July 3, daylight, seven hours",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: 3rd Brigade, 2nd Division, 12th Corps (Greene)",
+      "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/union-headquarters/3rd-brigade-2nd-division-12th-corps/"
+    },
+    "read": "July 3. At daylight Major Gen. Johnson having been reinforced advanced and a fierce engagement ensued for seven hours when after suffering great losses he was forced back from the entire line. (39°49’06.1″N 77°13’10.3″W)",
+    "grade": 1,
+    "note": "The tablet stands on Slocum Avenue behind the works traced in row f-cul-upper-works.",
+    "role": "position",
+    "pieceId": "greene-brigade",
+    "side": "u",
+    "echelon": "brigade",
+    "when": {
+      "day": "1863-07-03",
+      "part": "daylight",
+      "precision": "part"
+    },
+    "derive": "page-line"
+  },
+  {
+    "id": "cul-greene-report",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Greene's brigade, the hour and the reliefs",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "4 a. m. to 10.30 a. m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Brig. Gen. George S. Greene",
+      "page": "p. 857",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/857/mode/1up"
+    },
+    "read": "At 4 a. m. our artillery, which had been posted to attack the enemy in the intrenchments of Kane's brigade and Williams' division, opened, and the attack was general on our line, and continued until 10.30 a. m., when the enemy retired ... The regiments in the intrenchments were relieved from thirty to ninety minutes by others with fresh ammunition and clean arms ... so that the fire was kept up constantly and efficiently over our whole line.",
+    "grade": 2,
+    "note": "OCR checked on the page text. Greene's 4 a.m. against Geary's 3:30 and Muhlenberg's 4:30.",
+    "claim_group": "culps-morning-start",
+    "role": "time",
+    "when": {
+      "day": "1863-07-03",
+      "from": "04:00",
+      "to": "10:30",
+      "precision": "minute"
+    }
+  },
+  {
+    "id": "cul-kane-tablet",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Kane's brigade in the saddle",
+    "kind": "Marker (tablet) with position text",
+    "lat": 39.8165,
+    "lon": -77.219139,
+    "latlon_derivation": "Stone Sentinels coordinate line '(39°48’59.4″N 77°13’08.9″W)' converted from degrees, minutes, seconds.",
+    "time": "July 3, 3.30 a.m., seven hours",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: 2nd Brigade, 2nd Division, 12th Corps (Kane)",
+      "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/union-headquarters/2nd-brigade-2nd-division-12th-corps/"
+    },
+    "read": "July 2. ... returned at dusk and found the breastworks in possession of Major Gen. Johnson's Division. Entered the woods in rear of Third Brigade and took position perpendicular to and nearly at right angles with it. July 3. At 3.30 A. M. the artillery opened fire over the Brigade and Major Gen. Johnson's Division advanced and attacked in force ... Brig. Gen. Steuart's Brigade was immediately in front. (39°48’59.4″N 77°13’08.9″W)",
+    "grade": 1,
+    "note": "The tablet is on Slocum Avenue, 22 m east of the 1st Maryland Battalion's 'point reached' marker, so it stands on ground Steuart's men reached. The brigade is drawn west of the marker, by Geary's 'within 70 paces' (row cul-geary-last-charge).",
+    "claim_group": "culps-morning-start",
+    "role": "position",
+    "pieceId": "kane-brigade",
+    "side": "u",
+    "echelon": "brigade",
+    "when": {
+      "day": "1863-07-03",
+      "from": "03:30",
+      "precision": "minute"
+    },
+    "derive": "page-line"
+  },
+  {
+    "id": "cul-kane-line",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Kane's brigade's line facing Steuart's last charge",
+    "kind": "Formation anchor",
+    "lat": 39.8164,
+    "lon": -77.2203,
+    "latlon_derivation": "The 1st Maryland Battalion's 'point reached' marker (OpenStreetMap node 7428973625, 39.8164672, -77.2194) moved 77 m west, about 70 paces plus half the brigade's depth.",
+    "time": "July 3, 10.25 a.m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Brig. Gen. John W. Geary",
+      "page": "p. 830",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/830/mode/1up"
+    },
+    "read": "Geary: 'At 10.25 o'clock two brigades of Johnson's division ... charged upon our line on the right ... Kane's little brigade, ... only 650 strong, poured into them so continuous a fire that when within 70 paces their columns wavered and soon broke to the rear.' Marker: 'Point reached by 1st Md. Battalion C.S.A. July 3rd 1863', about 100 yards west of the battalion's monument.",
+    "grade": 2,
+    "note": "Grade 2: the point is placed from the marker, which is ground the charge reached, and Geary's 70 paces (about 55 m) beyond it to the west. The marker's point is OpenStreetMap node 7428973625.",
+    "role": "position",
+    "pieceId": "kane-brigade",
+    "side": "u",
+    "echelon": "brigade",
+    "when": {
+      "day": "1863-07-03",
+      "from": "10:25",
+      "precision": "minute"
+    },
+    "derive": "named-ground",
+    "at": "f-cul-1md-marker"
+  },
+  {
+    "id": "cul-colgrove-tablet",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Colgrove's brigade and the charge across the swale",
+    "kind": "Marker (tablet) with position text",
+    "lat": 39.81325,
+    "lon": -77.215417,
+    "latlon_derivation": "Stone Sentinels coordinate line '(39°48’47.7″N 77°12’55.5″W)' converted from degrees, minutes, seconds. Cross-check: OpenStreetMap node 9507276649 at 39.8132059, -77.2153476 is 8 m away.",
+    "time": "July 3, morning",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: 3rd Brigade, 1st Division, 12th Corps (Colgrove)",
+      "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/union-headquarters/3rd-brigade-1st-division-12th-corps/"
+    },
+    "read": "July 3. The 2d Mass. and 27th Indiana in the morning charged across the open swale to get possession of a stone wall and woods on the left but were repulsed with great loss the 27th Indiana falling back in a direct line the 2d Mass. towards the left. A Confederate countercharge was made across the swale but receiving a front and enfilading fire it was quickly repulsed and the Confederate force left the works and retired across Rock Creek. (39°48’47.7″N 77°12’55.5″W)",
+    "grade": 1,
+    "note": "Gives no hour. The brigade's line is drawn south of the swale.",
+    "role": "position",
+    "pieceId": "colgrove-brigade",
+    "side": "u",
+    "echelon": "brigade",
+    "when": {
+      "day": "1863-07-03",
+      "part": "morning",
+      "precision": "part"
+    },
+    "derive": "page-line"
+  },
+  {
+    "id": "cul-2ma-monument",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "2nd Massachusetts, the start of its charge",
+    "kind": "Monument with position text",
+    "lat": 39.813333,
+    "lon": -77.215861,
+    "latlon_derivation": "Stone Sentinels coordinate line '(39°48’48.0″N 77°12’57.1″W)' converted from degrees, minutes, seconds. Cross-check: OpenStreetMap node 7244993078 at 39.8134262, -77.2161864 is 29 m away.",
+    "time": "morning of July 3",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: 2nd Massachusetts Infantry",
+      "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/union-monuments/massachusetts/2nd-massachusetts/"
+    },
+    "read": "From the hill behind this monument on the morning of July Third 1863 the Second Massachusetts Infantry made an assault upon the Confederate troops in the works at the base of Culp's Hill opposite. ... the charge 22 officers and 294 enlisted men. (39°48’48.0″N 77°12’57.1″W)",
+    "grade": 1,
+    "note": "The regiment starts on the rise just south of the monument and charges north across the meadow.",
+    "role": "position",
+    "pieceId": "second-massachusetts",
+    "side": "u",
+    "echelon": "regiment",
+    "when": {
+      "day": "1863-07-03",
+      "part": "morning",
+      "precision": "part"
+    },
+    "derive": "page-line"
+  },
+  {
+    "id": "cul-27in-marker",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "27th Indiana, its farthest advance",
+    "kind": "Marker with position text",
+    "lat": 39.814278,
+    "lon": -77.216028,
+    "latlon_derivation": "Stone Sentinels coordinate line '(39°48’51.4″N 77°12’57.7″W)' converted from degrees, minutes, seconds. The page also gives 39.814284, -77.21601 for the marker, 2 m away.",
+    "time": "6 a.m. July 3",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: 27th Indiana Infantry",
+      "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/union-monuments/indiana/27th-indiana/"
+    },
+    "read": "This marks the farthest point gained by the Regiment in its charge at 6 a.m. July 3d. 1863 on the works at the base of the hill behind this tablet. Four color bearers were killed and four were wounded. (39°48’51.4″N 77°12’57.7″W) ... The regiment's monument: 'This monument marks the ground over which the left wing of the 27th Indiana advanced in a charge ... Number engaged 339. Killed and wounded 110.'",
+    "grade": 1,
+    "note": "The marker's 6 a.m. is one of three hours for the charge (claim group colgrove-time).",
+    "claim_group": "colgrove-time",
+    "role": "position",
+    "pieceId": "twenty-seventh-indiana",
+    "side": "u",
+    "echelon": "regiment",
+    "when": {
+      "day": "1863-07-03",
+      "from": "06:00",
+      "precision": "minute"
+    },
+    "derive": "page-line"
+  },
+  {
+    "id": "cul-colgrove-report",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Colgrove's order and the charge",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Col. Silas Colgrove, commanding Third Brigade, First Division",
+      "page": "p. 813-814",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/813/mode/1up"
+    },
+    "read": "Lieutenant Snow, of your staff, came up and said, \"The general directs that you advance your line immediately.\" ... Between the enemy and our line lay the open meadow, about 100 yards in width ... I selected the Second Massachusetts and Twenty-seventh Indiana for the work ... They had scarcely gained the open ground when they were met with one of the most terrible fires I have ever witnessed. ... I ordered the regiment to fall back behind the breastworks, which it did. The Second Massachusetts was also overpowered by numbers, and had to fall back. ... In the charge, the Second Massachusetts lost about 130 killed and wounded. Among the killed was its commander, Lieutenant-Colonel Mudge.",
+    "grade": 2,
+    "note": "Colgrove has the order to advance at once. Ruger has an order to try with skirmishers first (claim group colgrove-order).",
+    "claim_group": "colgrove-order",
+    "role": "claim"
+  },
+  {
+    "id": "cul-ruger-report",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Ruger on the order to Colgrove",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Brig. Gen. Thomas H. Ruger, commanding First Division",
+      "page": "p. 781",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/781/mode/1up"
+    },
+    "read": "This state of things continued until about 10 a. m. ... At this time I received orders to try the enemy on the right of the line of breastworks, to the left of the swale, with two regiments ... I sent orders by a staff officer to Colonel Colgrove ... to advance skirmishers against the enemy at that point, and, if not found in too great force, to advance two regiments ... From mistake of the staff officer, or misunderstanding on the part of Colonel Colgrove, it was attempted to carry the position without first ascertaining the force of the enemy. ... The regiments were withdrawn.",
+    "grade": 2,
+    "note": "OCR reads 'a. in.' for 'a. m.'. Ruger's 'about 10 a. m.' is one of three hours for the charge (row cul-ruger-time).",
+    "claim_group": "colgrove-order",
+    "role": "claim"
+  },
+  {
+    "id": "cul-ruger-time",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "When Colgrove's charge was made, by Ruger",
+    "kind": "Time",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "about 10 a. m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Brig. Gen. Thomas H. Ruger, commanding First Division",
+      "page": "p. 781",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/781/mode/1up"
+    },
+    "read": "This state of things continued until about 10 a. m. ... At this time I received orders to try the enemy on the right of the line of breastworks ... with two regiments.",
+    "grade": 2,
+    "note": "Against Morse's 5.30 (row cul-morse-time) and the 27th Indiana marker's 6 a.m. (row cul-27in-marker). The chapter states no hour for the charge.",
+    "claim_group": "colgrove-time",
+    "role": "time",
+    "when": {
+      "day": "1863-07-03",
+      "from": "10:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "cul-morse-time",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "When Colgrove's charge was made, by Morse",
+    "kind": "Time",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "5.30 o'clock",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Maj. Charles F. Morse, Second Massachusetts Infantry",
+      "page": "p. 817",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/817/mode/1up"
+    },
+    "read": "At daylight, July 3, our skirmishers, Company E, Captain Robeson, became engaged. Firing was kept up until 5.30 o'clock, when the regiment was ordered to charge the woods in front of us. Colonel Mudge gave the order, \"Forward!\" ... I now took command of the regiment, Colonel Mudge having been killed.",
+    "grade": 2,
+    "note": "Morse took command of the 2nd Massachusetts when Mudge fell. Against Ruger's about 10 a.m. (row cul-ruger-time).",
+    "claim_group": "colgrove-time",
+    "role": "time",
+    "when": {
+      "day": "1863-07-03",
+      "from": "05:30",
+      "precision": "minute"
+    }
+  },
+  {
+    "id": "cul-mudge-killed",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Lieutenant Colonel Charles R. Mudge killed in the charge",
+    "kind": "Person",
+    "lat": 39.8142,
+    "lon": -77.2174,
+    "latlon_derivation": "Placed on the meadow's north edge, 37 m south of Spangler's Spring (row f-cul-spangler-spring), on the 2nd Massachusetts' line of charge.",
+    "time": "July 3, morning",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Col. Silas Colgrove, commanding Third Brigade, First Division",
+      "page": "p. 814",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/814/mode/1up"
+    },
+    "read": "Colgrove: 'Among the killed was its commander, Lieutenant-Colonel Mudge, who fell while gallantly leading his men in the charge'. Morse: 'The fire while crossing the open ground was terrible, but the woods were reached ... Colonel Mudge having been killed.'",
+    "grade": 2,
+    "note": "Grade 2: neither report gives the spot. The mark sits on the far edge of the meadow below Spangler's Spring, where the regiment's charge reached the woods.",
+    "role": "person",
+    "side": "u",
+    "when": {
+      "day": "1863-07-03",
+      "part": "morning",
+      "precision": "part"
+    },
+    "derive": "named-ground",
+    "at": "f-cul-spangler-spring"
+  },
+  {
+    "id": "cul-1md-monument",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Steuart's brigade in the captured works",
+    "kind": "Monument with position text",
+    "lat": 39.816694,
+    "lon": -77.21825,
+    "latlon_derivation": "Stone Sentinels coordinate line '(39°49’00.1″N 77°13’05.7″W)' converted from degrees, minutes, seconds.",
+    "time": "July 2 night to July 3 morning",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: 2nd Maryland Infantry (1st Maryland Battalion, C.S.A.)",
+      "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/confederate-monuments/2nd-maryland/"
+    },
+    "read": "On the morning of July 3rd the battalion moving by the left flank formed at right angles with and inside the works and charged under a fire in front, flank and rear to a stone planted 100 yards west from this monument ... Advancing from Rock Creek about 7 p.m. July 2nd Occupied the line of works at this point and held its position until next morning. (39°49’00.1″N 77°13’05.7″W)",
+    "grade": 1,
+    "note": "The 1st Maryland Battalion was one of Steuart's regiments. Its monument stands in the works the brigade held through the morning.",
+    "role": "position",
+    "pieceId": "steuart-brigade",
+    "side": "c",
+    "echelon": "brigade",
+    "when": {
+      "day": "1863-07-03",
+      "part": "morning",
+      "precision": "part"
+    },
+    "derive": "page-line"
+  },
+  {
+    "id": "cul-steuart-report",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Steuart's charge late in the morning",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "about 10 a. m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Brig. Gen. George H. Steuart",
+      "page": "p. 511",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/511/mode/1up"
+    },
+    "read": "At about 10 a. m. the Tenth Virginia was ordered to deploy as skirmishers ... The brigade then formed in line of battle at right angles to the breastwork ... The right, thus in advance, suffered very severely, and, being unsupported, wavered, and the whole line fell back, but in good order. The enemy's position was impregnable ... The brigade rallied quickly behind rocks, and reformed behind the stone wall which ran parallel to the breastworks.",
+    "grade": 2,
+    "note": "Steuart's brigade tablet: the fight 'raged fiercely until 11 A. M. when this Brigade and the entire line fell back to the base of the hill'.",
+    "role": "path",
+    "pieceId": "steuart-brigade",
+    "side": "c",
+    "echelon": "brigade",
+    "when": {
+      "day": "1863-07-03",
+      "from": "10:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "cul-geary-last-charge",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "The last charge, at 10.25 to 10.30",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "10.25 to 10.30 a. m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Brig. Gen. John W. Geary",
+      "page": "p. 830",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/830/mode/1up"
+    },
+    "read": "At 10.25 o'clock two brigades of Johnson's division ... charged upon our line on the right ... Kane's little brigade, ... only 650 strong, poured into them so continuous a fire that when within 70 paces their columns wavered and soon broke to the rear. ... This final charge, made at 10.30 a. m., ... resulted in the rout of the enemy, terminating the attempt to turn our position and gain the Baltimore turnpike ... our troops sustained for seven hours and a half a battle",
+    "grade": 2,
+    "note": "The end of the fight: Greene 10.30, Geary 10.30, Johnson's tablet 10.30, Steuart's tablet 11, Walker's report five hours, Daniel's and Walker's tablets near noon, Ewell about 1 p.m. for the order to leave the works.",
+    "claim_group": "culps-morning-end",
+    "role": "time",
+    "when": {
+      "day": "1863-07-03",
+      "from": "10:25",
+      "to": "10:30",
+      "precision": "minute"
+    }
+  },
+  {
+    "id": "cul-geary-start",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Geary's 3.30 for the opening",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "3.30 a. m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Brig. Gen. John W. Geary",
+      "page": "p. 828",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/828/mode/1up"
+    },
+    "read": "Everything being thus in readiness, at 3.30 a. m. (early dawn) a simultaneous attack was made by artillery and the infantry of the Second and Third Brigades. ... Our artillery fire continued, by previous arrangement, for ten minutes.",
+    "grade": 2,
+    "note": "Geary has the Union attack first, Williams the Confederate, Ewell the Union (rows cul-williams-daylight, cul-ewell-report).",
+    "claim_group": "culps-morning-start",
+    "role": "time",
+    "when": {
+      "day": "1863-07-03",
+      "from": "03:30",
+      "precision": "minute"
+    }
+  },
+  {
+    "id": "cul-williams-daylight",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Williams: the guns at daylight and who struck first",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "daylight",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Brig. Gen. Alpheus S. Williams, commanding Twelfth Corps",
+      "page": "p. 775",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/775/mode/1up"
+    },
+    "read": "I made such arrangements for a heavy artillery fire, with infantry feints upon the right, followed by a strong assault by Geary's division ... The artillery opened with a tremendous fire at daylight, at from 600 to 800 yards range, which was continued by arrangement for fifteen minutes. On the discontinuance of the fire, the enemy, without waiting our assault, themselves attacked Geary's division with great fury, and with evident confidence of carrying our position and getting possession of the Baltimore pike ... The combat continued for seven hours in almost unremitting fury.",
+    "grade": 2,
+    "note": "Williams commanded the Twelfth Corps on July 3 while Slocum commanded the right wing.",
+    "claim_group": "culps-morning-start",
+    "role": "claim",
+    "when": {
+      "day": "1863-07-03",
+      "part": "daylight",
+      "precision": "part"
+    }
+  },
+  {
+    "id": "cul-ewell-report",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Ewell: the order for daylight and who struck first",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "daylight",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Lieut. Gen. Richard S. Ewell",
+      "page": "p. 447",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/447/mode/1up"
+    },
+    "read": "I was ordered to renew my attack at daylight Friday morning ... he was re-enforced by Smith's brigade, of Early's division, and Daniel's and Rodes' (old) brigades, of Rodes' division. Just before the time fixed for General Johnson to advance, the enemy attacked him, to regain the works captured by Steuart the evening before.",
+    "grade": 2,
+    "note": "Ewell's three brigades are Smith's, Daniel's, and Rodes's old brigade under O'Neal.",
+    "role": "claim",
+    "when": {
+      "day": "1863-07-03",
+      "part": "daylight",
+      "precision": "part"
+    }
+  },
+  {
+    "id": "cul-ewell-1pm",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Ewell: the hour the works were given up",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "about 1 p. m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Lieut. Gen. Richard S. Ewell",
+      "page": "p. 448",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/448/mode/1up"
+    },
+    "read": "about 1 p. m. to evacuate the works already gained.",
+    "grade": 2,
+    "note": "The latest of the end hours (claim group culps-morning-end).",
+    "claim_group": "culps-morning-end",
+    "role": "time",
+    "when": {
+      "day": "1863-07-03",
+      "from": "13:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "cul-johnson-report",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Johnson: the assaults renewed and given up",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Maj. Gen. Edward Johnson",
+      "page": "p. 504-505",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/504/mode/1up"
+    },
+    "read": "Early next morning, the Stonewall Brigade was ordered to the support of the others, and the assault was renewed with great determination. ... Daniel's and Rodes' brigades (Colonel [E. A.] O'Neal commanding), of Rodes' division, having reported to me, two other assaults were made; both failed. The enemy were too securely intrenched and in too great numbers to be dislodged by the force at my command. ... No further assault was made; all had been done that it was possible to do.",
+    "grade": 2,
+    "note": "Johnson's division tablet: 'Retired at 10.30 A. M. to former position of July 2'.",
+    "role": "claim"
+  },
+  {
+    "id": "cul-johnson-tablet",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Johnson's division, July 3",
+    "kind": "Marker (tablet) with position text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "10.30 A. M.",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: Johnson's Division",
+      "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/confederate-headquarters/johnsons-division/"
+    },
+    "read": "July 3. The assault was renewed in early morning. An attempt was made by the Union forces to retake the works occupied the night before and was repulsed. The Division being reinforced by four brigades two other assaults were made and repulsed. Retired at 10.30 A. M. to former position of July 2 ... (39°49’13.4″N 77°13’00.7″W)",
+    "grade": 1,
+    "note": "The tablet stands on East Confederate Avenue, east of the fight. Its point is not used for a piece.",
+    "claim_group": "culps-morning-end",
+    "role": "time",
+    "when": {
+      "day": "1863-07-03",
+      "from": "10:30",
+      "precision": "minute"
+    }
+  },
+  {
+    "id": "cul-walker-report",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Walker's brigade against the upper hill",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "daylight, five hours",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Brig. Gen. James A. Walker",
+      "page": "p. 519",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/519/mode/1up"
+    },
+    "read": "At daylight next morning [3d], Steuart's brigade, which was immediately in my front, became hotly engaged, and, on receiving a request from General Steuart, I moved up to his support, and became warmly engaged along my whole line, and my right, extending beyond the breastworks, suffered very heavily. After five hours' incessant firing ... I drew my command back under the hill out of the fire.",
+    "grade": 2,
+    "note": "Walker's brigade tablet: 'the unsuccessful struggle lasting from daybreak until near noon'. Drawn on the upper hill's east slope facing Greene, beside Steuart's left; the report gives no closer place.",
+    "claim_group": "culps-morning-end",
+    "role": "position",
+    "pieceId": "walker-brigade",
+    "side": "c",
+    "echelon": "brigade",
+    "when": {
+      "day": "1863-07-03",
+      "part": "daylight",
+      "precision": "part"
+    }
+  },
+  {
+    "id": "cul-daniel-tablet",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Daniel's brigade in the ravine between the summits",
+    "kind": "Marker (tablet) with position text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "about 4 A. M. to near noon",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: Daniel's Brigade",
+      "part": "Tablet text as transcribed on the page",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/confederate-headquarters/daniels-brigade/"
+    },
+    "read": "July 3. ... the Brigade marched about 1.30 A. M. from its position in the town to Culp's Hill to reinforce Johnson's Division. Arriving about 4 A. M. it fought at different points wherever ordered through the long and fierce conflict its main position being in the ravine between the two summits of Culp's Hill. At the close of the struggle near noon it was withdrawn by Gen. Johnson with the rest of the line to the base of the hill.",
+    "grade": 1,
+    "note": "The tablet on East Confederate Avenue gives no coordinate line. The ravine is the saddle between the upper and lower hill, east of Greene's right.",
+    "claim_group": "culps-morning-end",
+    "role": "position",
+    "pieceId": "daniel-brigade",
+    "side": "c",
+    "echelon": "brigade",
+    "when": {
+      "day": "1863-07-03",
+      "from": "04:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "cul-daniel-report",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Daniel on the strength of the hill",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Brig. Gen. Junius Daniel",
+      "page": "p. 568",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/568/mode/1up"
+    },
+    "read": "On coming up with Jones' brigade, I found its skirmishers engaging the enemy at long range. The hill in front of this position was, in my opinion, so strong that it could not have been carried by any force.",
+    "grade": 2,
+    "note": "Daniel speaks of the hill in front of his first position on the morning of July 3.",
+    "role": "claim"
+  },
+  {
+    "id": "cul-oneal-tablet",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "O'Neal's brigade at 8 a.m.",
+    "kind": "Marker (tablet) with position text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "8 A. M., three hours",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: O'Neal's Brigade",
+      "part": "Tablet text as transcribed on the page",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/confederate-headquarters/oneals-brigade/"
+    },
+    "read": "July 3. ... marched at 2 A. M. from its position in town to Culp's Hill to reinforce Johnson's Division. Arrived at daybreak and was soon under fire but not actively engaged until 8 A. M. when it advanced against breastworks on the eastern slope of the main summit of the Hill gaining there a position near the Union works and holding it under a terrific fire for three hours until withdrawn by Gen. Johnson with his entire line to the base of the hill near the creek.",
+    "grade": 1,
+    "note": "The tablet on East Confederate Avenue gives no coordinate line. The brigade is drawn on the main summit's east slope.",
+    "role": "position",
+    "pieceId": "oneal-brigade",
+    "side": "c",
+    "echelon": "brigade",
+    "when": {
+      "day": "1863-07-03",
+      "from": "08:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "cul-smith-tablet",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Smith's brigade at the stone wall facing the meadow",
+    "kind": "Marker (tablet) with position text",
+    "lat": 39.8152001,
+    "lon": -77.2158239,
+    "latlon_derivation": "OpenStreetMap node 7270931135, the brigade's tablet.",
+    "time": "July 3, early",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: Smith's Brigade",
+      "part": "Tablet text as transcribed on the page",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/confederate-headquarters/smiths-brigade/"
+    },
+    "read": "July 3. ... was ordered to Culp's Hill to reinforce Johnson's Division. Arriving early formed in line along this stone wall receiving and returning fire of Infantry and sharpshooters in the woods opposite and being subjected to heavy fire of Artillery. It repulsed the charge of the 2nd Massachusetts and 27th Indiana Regiments against this line and held its ground until the Union forces regained their works on the hill.",
+    "grade": 1,
+    "note": "Stone Sentinels gives no coordinate line. The point is the tablet's OpenStreetMap node. The wall's run is not given, so it is not drawn. Johnson (row cul-johnson-report) has Smith's brigade meet 'a demonstration in force' on his left and rear.",
+    "role": "position",
+    "pieceId": "smith-brigade",
+    "side": "c",
+    "echelon": "brigade",
+    "when": {
+      "day": "1863-07-03",
+      "part": "morning",
+      "precision": "part"
+    },
+    "derive": "map-element"
   }
 ]

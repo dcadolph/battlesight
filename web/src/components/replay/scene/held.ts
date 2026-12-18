@@ -21,9 +21,9 @@ export const CLOSE_PPM = 0.6;
 /** The line and its dark casing in px, and its strength, in the field shot and the close shot. */
 export const FIELD_LINE_PX = 3;
 export const FIELD_CASING_PX = 6;
-export const CLOSE_LINE_PX = 1.5;
-export const CLOSE_CASING_PX = 3;
-export const CLOSE_ALPHA = 0.4;
+export const CLOSE_LINE_PX = 2.5;
+export const CLOSE_CASING_PX = 5;
+export const CLOSE_ALPHA = 0.7;
 
 /** A stretch's end at an open gap: edge is where the gap starts, base is where the solid line
  * stops, short of the edge by the fray, and into points along the line into the gap. */
@@ -130,13 +130,24 @@ export function heldAt(f: Frame, fx: Fixture, t: number, fray = 0): HeldAt {
   return { stretches: solid.map(([a, b]) => cutShares(shape, cum, a, b)), seams, ends };
 }
 
-/** heldInk returns the line's width, its casing's width, and its strength for a shot drawn at
- * ppm pixels per meter: full in the field shot, thin and faint in the close shot, where the bars
- * carry the frame. */
-export function heldInk(ppm: number): { line: number; casing: number; alpha: number } {
+/** HeldInk is how a held line is drawn: its width and its casing's width in px, and its
+ * strength from 0 to 1. */
+export interface HeldInk {
+  line: number;
+  casing: number;
+  alpha: number;
+}
+
+/** heldInk returns the line's ink for a shot drawn at ppm pixels per meter: full in the field
+ * shot, a little thinner and lighter in the close shot, where the bars carry the frame. */
+export function heldInk(ppm: number): HeldInk {
   const c = io(seg(ppm, FIELD_PPM, CLOSE_PPM));
   return { line: lerp(FIELD_LINE_PX, CLOSE_LINE_PX, c), casing: lerp(FIELD_CASING_PX, CLOSE_CASING_PX, c), alpha: lerp(1, CLOSE_ALPHA, c) };
 }
+
+/** FRAY_INK is the ink a gap's frayed ends are drawn in at every shot: the field shot's, at full
+ * strength, so a break reads at any zoom. */
+export const FRAY_INK: Readonly<HeldInk> = { line: FIELD_LINE_PX, casing: FIELD_CASING_PX, alpha: 1 };
 
 /** cutInterval removes the open stretch from a to b from rising intervals. */
 export function cutInterval(keep: [number, number][], a: number, b: number): [number, number][] {

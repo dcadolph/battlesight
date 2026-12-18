@@ -68,29 +68,61 @@ export interface RailSpan {
 export interface RailLabels {
   /** acts holds each act's label that fits inside its group, drawn at the group's left. */
   acts: { text: string; x: number }[];
-  /** titles holds each chapter title that fits inside its own span, clear of its act's label. */
-  titles: { i: number; x: number }[];
+  /** titles holds each chapter title that fits inside its own span, clear of its act's label, and
+   * the playing chapter's title. w is the width the playing title is cut to with an ellipsis, when
+   * a landmark's label stops it short. */
+  titles: { i: number; x: number; w?: number }[];
 }
 
 /** RAIL_LABEL_GAP is the room between an act's label and the title after it, in px. */
 export const RAIL_LABEL_GAP = 6;
 
+/** FRAME_ACTS are the acts that frame a battle rather than mark one of its days. Their labels give
+ * way to the playing chapter's title as a chapter's title does. */
+const FRAME_ACTS = new Set(['Before', 'After']);
+
 /** railLabels lays out the rail's labels. An act's label sits over its whole group, so it shows
  * whenever the group is wide enough even when no chapter title fits. A title shows only inside its
- * own chapter's span, after its act's label. actW and titleW measure a label's width in px. */
-export function railLabels(groups: RailGroup[], segs: RailSpan[], actW: (text: string) => number, titleW: (i: number) => number): RailLabels {
+ * own chapter's span, after its act's label. The playing chapter's title always shows, after its
+ * act's label, running past its own span when it needs the room and kept inside the rail's width.
+ * The labels of the days are landmarks for seeking: the title stops short of one with an ellipsis,
+ * and only its own act's label gives way to it. Every other label in its way gives way. actW and
+ * titleW measure a label's width in px, and playing is the playing chapter's index, -1 for none. */
+export function railLabels(groups: RailGroup[], segs: RailSpan[], actW: (text: string) => number, titleW: (i: number) => number, playing = -1, width = Infinity): RailLabels {
   const out: RailLabels = { acts: [], titles: [] };
   const clear = new Map<string, number>();
+  const acts: { text: string; x: number; x1: number }[] = [];
   for (const g of groups) {
     const w = actW(g.day);
     if (g.day && w <= g.x1 - g.x0) {
-      out.acts.push({ text: g.day, x: g.x0 });
+      acts.push({ text: g.day, x: g.x0, x1: g.x0 + w });
       clear.set(g.day, g.x0 + w + RAIL_LABEL_GAP);
     }
   }
+  // The playing title's place and the room it takes, so every other label keeps clear of it.
+  const ps = segs.find((s) => s.i === playing);
+  let own: [number, number] | null = null, cut: number | undefined;
+  const landmark = (a: { text: string }) => !!ps && a.text !== ps.day && !FRAME_ACTS.has(a.text);
+  if (ps) {
+    let w = titleW(ps.i);
+    const x = Math.max(0, Math.min(Math.max(ps.x0, clear.get(ps.day) ?? ps.x0), width - w));
+    const stop = acts.find((a) => landmark(a) && a.x > x && a.x < x + w + RAIL_LABEL_GAP);
+    if (stop) w = cut = Math.max(0, stop.x - RAIL_LABEL_GAP - x);
+    own = [x - RAIL_LABEL_GAP, x + w + RAIL_LABEL_GAP];
+  }
+  const free = (x0: number, x1: number) => !own || x1 <= own[0] || x0 >= own[1];
+  for (const a of acts) if (landmark(a) || free(a.x, a.x1)) out.acts.push({ text: a.text, x: a.x });
   for (const s of segs) {
     const x = Math.max(s.x0, clear.get(s.day) ?? s.x0);
-    if (x + titleW(s.i) <= s.x1) out.titles.push({ i: s.i, x });
+    if (s === ps && own) out.titles.push(cut === undefined ? { i: s.i, x: own[0] + RAIL_LABEL_GAP } : { i: s.i, x: own[0] + RAIL_LABEL_GAP, w: cut });
+    else if (x + titleW(s.i) <= s.x1 && free(x, x + titleW(s.i))) out.titles.push({ i: s.i, x });
   }
   return out;
+}
+
+/** nextLabel splits the end card's next button's words into a lead that may wrap and a tail that
+ * keeps the date joined to the title's last word, so the date never wraps alone. */
+export function nextLabel(title: string, day: string): { lead: string; tail: string } {
+  const t = title.trim(), cut = t.lastIndexOf(' ');
+  return { lead: `Next: ${t.slice(0, cut + 1)}`, tail: `${t.slice(cut + 1)} · ${day}` };
 }

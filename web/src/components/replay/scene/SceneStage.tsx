@@ -39,9 +39,10 @@ import type { Named } from './people';
 import FarCard from './FarCard';
 import { addPeriodLayers, applyTerrain, groundKey, groundStyle, TERRAIN_EXAGGERATION, WARM_WASH } from './ground';
 import type { PeriodBundle } from './ground';
+import { registerMender, mendedURL } from './heights';
 import { makeProjector } from './project';
 import type { Project } from './project';
-import { actOf, chipText, railLabels, titleLines } from './acts';
+import { actOf, chipText, nextLabel, railLabels, titleLines } from './acts';
 import type { TitleLines } from './acts';
 import { CreditLine, PauseGlyph, PlayGlyph, SpeakerGlyph } from './chrome';
 import { escapeCloses } from './keys';
@@ -125,25 +126,38 @@ interface Loop {
   projections: number;
   /** ground is the key of the ground the map's style is built from. */
   ground: string;
-  /** swapping is true from a change of ground until the new ground's tiles are in. Scene time
+  /** swapping is true from a change of chapter until the new view's tiles are in. Scene time
    * holds and the veil covers the map while it is. */
   swapping: boolean;
-  /** swaps counts changes of ground, so a late event from an earlier change is ignored. */
+  /** swaps counts changes of chapter, so a late event from an earlier change is ignored. */
   swaps: number;
+  /** shown is the id of the chapter the map last changed to. */
+  shown: string;
+  /** hold is the timer that lifts the veil after SWAP_HOLD_MS, 0 when none is set. */
+  hold: number;
 }
 
-/** SWAP_FADE_MS is how long the veil over a change of ground takes to lift, at least the 300 ms
+/** SWAP_FADE_MS is how long the veil over a change of chapter takes to lift, at least the 300 ms
  * a cut from a title card to the map takes. */
 const SWAP_FADE_MS = 400;
+
+/** SWAP_HOLD_MS is the longest the veil holds for the new view's tiles, so a stalled tile can
+ * never hang a change of chapter. */
+const SWAP_HOLD_MS = 5000;
 
 /** groundURL returns the address of a file in a battle's public folder, or undefined with none. */
 function groundURL(battleId: string, file: string | undefined): string | undefined {
   return file ? `${window.location.origin}/scenes/${battleId}/${file}` : undefined;
 }
 
-/** styleFor returns the map style a ground is drawn with. */
+/** styleFor returns the map style a ground is drawn with. Its height tiles load through the
+ * mender, so a height outside the ground's range counts as missing. */
 function styleFor(battleId: string, g: SceneGround): maplibregl.StyleSpecification {
-  return groundStyle(g, g.heights ? `${groundURL(battleId, g.heights)}/{z}/{x}/{y}.png` : undefined, groundURL(battleId, g.rivers));
+  const style = groundStyle(g, g.heights ? `${groundURL(battleId, g.heights)}/{z}/{x}/{y}.png` : undefined, groundURL(battleId, g.rivers));
+  for (const src of Object.values(style.sources)) {
+    if (src.type === 'raster-dem' && src.tiles) src.tiles = src.tiles.map((t) => mendedURL(t, g));
+  }
+  return style;
 }
 
 /** periodFiles returns every period bundle a scene's grounds name, the scene's and its chapters'. */
@@ -347,6 +361,8 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
     ground: '',
     swapping: false,
     swaps: 0,
+    shown: '',
+    hold: 0,
   }));
   const loop = useRef(loop0);
   const fps = useRef<FpsLog>({ top: [], tilt: [], draw: [], render: [], slow: 0 });
@@ -530,7 +546,9 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
     const g0 = groundOf(scene, ch0);
     const L = loop.current;
     L.ground = groundKey(g0);
+    L.shown = ch0.id;
     const v0 = camAt(ch0, L.t, camMode(L), mapEl.current.clientWidth);
+    registerMender(maplibregl.addProtocol);
     const map = new maplibregl.Map({
       container: mapEl.current,
       center: v0.c,
@@ -652,27 +670,41 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
     };
   }, [scene, periods, off, q, setPlaying, measuring, walk, battleId, dressGround]);
 
-  // A chapter on other ground changes the map's style behind its title card, never by an
-  // animated move: the veil covers the map and scene time holds until the new ground's tiles are
-  // in, then the veil lifts over SWAP_FADE_MS. Light changes only under a title card, and so does
-  // ground.
+  // Every change of chapter, picked or played into, holds the veil over the map, and scene time
+  // with it, until the new view's tiles are in, then the veil lifts over SWAP_FADE_MS. The camera
+  // cuts to the new view under the veil, so the map's next render asks for its tiles. A chapter
+  // on other ground changes the map's style behind its title card, never by an animated move.
+  // Light changes only under a title card, and so does ground. The veil lifts after SWAP_HOLD_MS
+  // whatever is still loading.
   useEffect(() => {
     const map = mapRef.current, L = loop.current;
     if (!scene || !chapter || !map || !L.ready) return;
+    if (chapter.id === L.shown) return;
+    L.shown = chapter.id;
     const g = groundOf(scene, chapter), key = groundKey(g);
-    if (key === L.ground) return;
-    L.ground = key;
     L.swapping = true;
     const token = ++L.swaps;
+    const lift = () => {
+      if (token !== L.swaps) return;
+      window.clearTimeout(L.hold);
+      L.hold = 0;
+      L.swapping = false;
+      setVeil(false);
+    };
     setVeil(true);
+    window.clearTimeout(L.hold);
+    L.hold = window.setTimeout(lift, SWAP_HOLD_MS);
+    const v = camAt(chapter, L.t, camMode(L), map.getContainer().clientWidth);
+    map.jumpTo({ center: v.c, zoom: v.z, pitch: v.p, bearing: v.b });
+    if (key === L.ground) {
+      map.once('idle', lift);
+      return;
+    }
+    L.ground = key;
     map.once('style.load', () => {
       if (token !== L.swaps) return;
       dressGround(map, g);
-      map.once('idle', () => {
-        if (token !== L.swaps) return;
-        L.swapping = false;
-        setVeil(false);
-      });
+      map.once('idle', lift);
     });
     // A tilted map keeps its terrain mesh through setStyle and can draw it before the new style
     // has a projection, which throws. The veil is up, so the mesh goes until dressGround lays it
@@ -724,6 +756,10 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
   }, [walk, ended, onEnded]);
 
   useEffect(() => () => narrRef.current?.stop(), []);
+  useEffect(() => {
+    const L = loop.current;
+    return () => window.clearTimeout(L.hold);
+  }, []);
 
   // The frame loop: advance time, stop at each hold, follow the camera, keep the voice in step,
   // and move the rail's playhead and the scale bar.
@@ -835,9 +871,9 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
   const pickChapter = (i: number) => {
     if (!scene) return;
     setPlaying(false);
-    // A chapter on other ground veils the map at once, before the style changes under it.
-    const next = scene.chapters[i];
-    if (next && loop.current.ready && groundKey(groundOf(scene, next)) !== loop.current.ground) {
+    // Another chapter veils the map at once, before the camera or the style changes under it. The
+    // change of chapter's effect holds the veil until the new view's tiles are in.
+    if (scene.chapters[i] && loop.current.ready && i !== chIdxRef.current) {
       loop.current.swapping = true;
       setVeil(true);
     }
@@ -1086,7 +1122,10 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
                     setPlaying(true);
                   }}
                 >
-                  Next: {next.title} &middot; {next.day}
+                  {(() => {
+                    const { lead, tail } = nextLabel(next.title, next.day);
+                    return <>{lead}<span data-next-tail className="whitespace-nowrap">{tail}</span></>;
+                  })()}
                 </button>
               ) : (
                 <button type="button" className="min-h-11 w-full rounded-full bg-[#f0d36a] px-3 py-2 text-[14px] font-semibold text-[#1a1408]" onClick={onClose}>
@@ -1236,6 +1275,8 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
                 rail.segs,
                 (act) => textWidth(act.toUpperCase(), dayFont) * 1.15,
                 (i) => textWidth(scene.chapters[i].title, railFont) + 4,
+                chIdx,
+                rail.width,
               );
               return (
                 <>
@@ -1250,7 +1291,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
                     </span>
                   ))}
                   {labels.titles.map((l) => (
-                    <span key={`title-${l.i}`} data-ui className={`pointer-events-none absolute top-[5px] whitespace-nowrap text-[11px] font-semibold leading-[14px] ${l.i === chIdx ? 'text-[#efe4c8]' : 'text-[#efe4c8]/55'}`} style={{ left: l.x, fontFamily: SANS }}>
+                    <span key={`title-${l.i}`} data-ui className={`pointer-events-none absolute top-[5px] whitespace-nowrap text-[11px] font-semibold leading-[14px] ${l.i === chIdx ? 'text-[#efe4c8]' : 'text-[#efe4c8]/55'}`} style={{ left: l.x, fontFamily: SANS, ...(l.w === undefined ? {} : { maxWidth: l.w, overflow: 'hidden', textOverflow: 'ellipsis' }) }}>
                       {scene.chapters[l.i].title}
                     </span>
                   ))}

@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 import { frameOf, pieceAt } from './engine.ts';
-import { CLOSE_PPM, FIELD_PPM, heldAt, heldInk, isHeld, SEAM_FADE_MS } from './held.ts';
+import { CLOSE_PPM, FIELD_PPM, FRAY_INK, heldAt, heldInk, isHeld, SEAM_FADE_MS } from './held.ts';
 import type { Fixture, LatLon, Scene } from './types.ts';
 
 type Pt = [number, number];
@@ -109,13 +109,25 @@ test('a gap has two frayed ends that point into it, the solid line stopping shor
   assert.deepEqual(heldAt(f, line, 6500, 20).ends, []);
 });
 
-test('the line is full in the field shot and thin and faint in the close shot', () => {
+test('the line is full in the field shot and 2.5 px on a 5 px casing at 70 percent in the close shot', () => {
   assert.deepEqual(heldInk(0.1), { line: 3, casing: 6, alpha: 1 });
   assert.deepEqual(heldInk(FIELD_PPM), { line: 3, casing: 6, alpha: 1 });
-  assert.deepEqual(heldInk(CLOSE_PPM), { line: 1.5, casing: 3, alpha: 0.4 });
-  assert.deepEqual(heldInk(4), { line: 1.5, casing: 3, alpha: 0.4 });
+  assert.deepEqual(heldInk(CLOSE_PPM), { line: 2.5, casing: 5, alpha: 0.7 });
+  assert.deepEqual(heldInk(4), { line: 2.5, casing: 5, alpha: 0.7 });
   const mid = heldInk((FIELD_PPM + CLOSE_PPM) / 2);
-  assert.ok(mid.line < 3 && mid.line > 1.5 && mid.alpha < 1 && mid.alpha > 0.4);
+  assert.ok(mid.line < 3 && mid.line > 2.5 && mid.alpha < 1 && mid.alpha > 0.7);
+  // The casing keeps twice the line's width at every shot.
+  for (const ppm of [0.1, FIELD_PPM, 0.45, CLOSE_PPM, 4]) assert.equal(heldInk(ppm).casing, heldInk(ppm).line * 2);
+});
+
+test("a gap's frayed ends are drawn at full strength at every shot", () => {
+  assert.deepEqual(FRAY_INK, heldInk(0.1));
+  assert.equal(FRAY_INK.alpha, 1);
+  // At every shot the fray is at least as wide and as strong as the line it frays from.
+  for (const ppm of [0.1, FIELD_PPM, 0.45, CLOSE_PPM, 4]) {
+    const ink = heldInk(ppm);
+    assert.ok(FRAY_INK.line >= ink.line && FRAY_INK.casing >= ink.casing && FRAY_INK.alpha >= ink.alpha, `at ${ppm}`);
+  }
 });
 
 test('in the drill the gray brigade goes through the gap and crosses the blue line nowhere else', () => {

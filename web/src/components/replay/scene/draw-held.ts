@@ -1,12 +1,14 @@
 // The held line on the overlay: the position a side holds, a line in the side color on a dark
 // casing. It forms along its length, holds, bends with the pressed stretch taking the seam, and
-// breaks to a gap with frayed ends. In a close shot it thins and fades, and the bars carry the
-// frame. Its own side's bars replace it over their own length. Drawn first, under everything.
+// breaks to a gap with frayed ends. In a close shot it thins and lightens a little, and the bars
+// carry the frame. A gap's frayed ends keep full strength at every shot. Its own side's bars
+// replace it over their own length. Drawn first, under everything.
 
 import type { Drawer, LabelLayer } from './draw';
 import { windowAlpha } from './engine';
 import type { Frame, PieceAt } from './engine';
-import { heldAt, heldInk, isHeld } from './held';
+import { FRAY_INK, heldAt, heldInk, isHeld } from './held';
+import type { HeldInk } from './held';
 import { isKit } from './kit';
 import type { Chapter, Fixture } from './types';
 
@@ -14,7 +16,7 @@ type Pt = [number, number];
 
 /** CASING is the held line's dark casing. */
 const CASING = 'rgba(10,14,26,0.85)';
-/** FRAY_PX is how far short of a gap's edge the solid line stops in the field shot, in px, the
+/** FRAY_PX is how far short of a gap's edge the solid line stops, in px at every shot, the
  * stretch its strands fray across, and SPLAY_PX how far the outer strands spread. */
 const FRAY_PX = 18;
 const SPLAY_PX = 3;
@@ -43,12 +45,12 @@ export function drawHeldLines(d: Drawer, L: LabelLayer, ch: Chapter, t: number, 
   for (const side of sides) {
     const rgb = inkOf(side).join(',');
     for (const fx of lines.filter((l) => (l.side ?? '') === side)) {
-      const at = heldAt(f, fx, t, (FRAY_PX * (ink.line / 3)) / ppm);
+      const at = heldAt(f, fx, t, FRAY_PX / ppm);
       g.save(); g.globalAlpha = ink.alpha; g.lineJoin = 'round'; g.lineCap = 'round';
       for (const s of at.stretches) stroke(d, s, CASING, ink.casing);
       for (const s of at.stretches) stroke(d, s, `rgb(${rgb})`, ink.line);
       g.restore();
-      drawFrays(d, at.ends, rgb, ink);
+      drawFrays(d, at.ends, rgb, FRAY_INK);
       // The pressed stretch of a bend takes the seam on the face the press came from. It flickers
       // while the line moves and dies out after.
       for (const s of at.seams) {
@@ -88,11 +90,11 @@ export function drawHeldLines(d: Drawer, L: LabelLayer, ch: Chapter, t: number, 
   }
 }
 
-/** drawFrays draws each open gap's ends as strands that unravel from where the solid line stops
- * toward the gap's edge: side by side, of uneven lengths, spreading as the gap opens, so the end
- * reads as torn and not as a point. */
-function drawFrays(d: Drawer, ends: ReturnType<typeof heldAt>['ends'], rgb: string, ink: ReturnType<typeof heldInk>): void {
-  const g = d.g, k = ink.line / 3;
+/** drawFrays draws each open gap's ends in ink as strands that unravel from where the solid line
+ * stops toward the gap's edge: side by side, of uneven lengths, spreading as the gap opens, so the
+ * end reads as torn and not as a point. */
+function drawFrays(d: Drawer, ends: ReturnType<typeof heldAt>['ends'], rgb: string, ink: Readonly<HeldInk>): void {
+  const g = d.g, k = ink.line / FRAY_INK.line;
   for (const e of ends) {
     const b = d.P(e.base[0], e.base[1]), z = d.P(e.edge[0], e.edge[1]), ahead = d.P(e.edge[0] + e.into[0], e.edge[1] + e.into[1]);
     const ux = ahead[0] - z[0], uy = ahead[1] - z[1], n = Math.hypot(ux, uy) || 1, nx = -uy / n, ny = ux / n;

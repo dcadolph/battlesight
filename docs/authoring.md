@@ -221,7 +221,8 @@ written.
 ```
 
 In the field shot the line is 3 px in the side's color on a 6 px casing. In a close shot it
-thins to 1.5 px on a 3 px casing at 40 percent, and the bars carry the frame. The shot is read
+thins to 2.5 px on a 5 px casing at 70 percent, and the bars carry the frame. A gap's frayed ends
+are drawn as in the field shot, at full strength, at every shot. The shot is read
 from the stage's pixels per meter: 0.35 or fewer is the field shot, 0.6 or more the close shot,
 eased between. At Gettysburg's latitude that is about map zoom 14.4 and 15.2. A phone pulls a
 view's zoom out by its narrow pull, so a close view meant to stay close on a phone sets a small
@@ -247,7 +248,7 @@ read from the scene file.
 
 | Field                 | Where it goes                                                                                                                                  |
 |-----------------------|------------------------------------------------------------------------------------------------------------------------------------------------|
-| Chapter `act`         | The act the chapter belongs to: `Before`, `Day 1`, `Day 2`, `Day 3`, or `After`. The rail groups chapters by act and writes the act's name over the whole group, so it shows on a phone when no chapter title fits. A chapter with no act groups by its `day`. |
+| Chapter `act`         | The act the chapter belongs to: `Before`, `Day 1`, `Day 2`, `Day 3`, or `After`. The rail groups chapters by act and writes the act's name over the whole group, so it shows on a phone when no chapter title fits. The playing chapter's title always shows, after its act's name, running past its own stretch of the rail when it needs the room. A day's name is a landmark: the title stops short of it with an ellipsis, and only the title's own act's name gives way to it. Any other label in its way, a chapter's title or `Before` or `After`, gives way. A chapter with no act groups by its `day`. |
 | Chapter `clock`       | Timed chip labels, each `{ "at": ms, "text": "July 1 · about 10 a.m.", "row": "u-wadsworth-tablet" }`. The chip beside the title reads the latest label at scene time, and shows `day` before the first one. The hour is as exact as the row and no more. |
 | Scene `span`          | The whole battle's dates, such as `July 1 to 3, 1863`. It shows on the opening card, after the battle's name, and beside the battle's name in the top bar. |
 | Scene `acts`          | The day card of each act, `{ "name": "Day 3", "card": "Day three. Friday, July 3, 1863." }`, listed in the order the chapters reach them. The title card of the first chapter of an act shows the card above the title, in place of the kicker. An act with no entry has no card. |
@@ -275,13 +276,13 @@ A shift moves a chapter's clock labels with its other times.
 A battle's prologue and its retreat happen far from the field. A chapter there takes its own
 `frame` and `ground`, and every chapter without them uses the scene's.
 
-| Field&nbsp;&nbsp;&nbsp;&nbsp; | Meaning                                                                                                                                                                                                    |
-|-------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Chapter `frame`               | The origin of the chapter's meter frame, `[lat, lon]`. Put it at the middle of what the chapter shows. The overlay projects the chapter about it, so a flat frame's drift stays small at a region's edges. |
-| Chapter `ground`              | The ground the chapter is drawn on, every field of the scene's `ground`. It carries its own `credit`, which the stage shows while the chapter plays.                                                       |
-| Ground `scale`                | `field`, `county`, or `region`. A ground with none is a field. The scale sets the checker's box around the frame and its speed limit, below.                                                               |
-| Ground `low`, `high`          | The tint's height ramp. Set it for the chapter's own ground: a region with mountains needs a ramp that reaches them, or every ridge is the top color.                                                      |
-| Ground `rivers`               | A GeoJSON file of river lines in the battle's public folder. The stage draws them over the hillshade with no names.                                                                                        |
+| Field&nbsp;&nbsp;&nbsp;&nbsp; | Meaning                                                                                                                                                                                                                                                                                                                                                                         |
+|-------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Chapter `frame`               | The origin of the chapter's meter frame, `[lat, lon]`. Put it at the middle of what the chapter shows. The overlay projects the chapter about it, so a flat frame's drift stays small at a region's edges.                                                                                                                                                                      |
+| Chapter `ground`              | The ground the chapter is drawn on, every field of the scene's `ground`. It carries its own `credit`, which the stage shows while the chapter plays.                                                                                                                                                                                                                            |
+| Ground `scale`                | `field`, `county`, or `region`. A ground with none is a field. The scale sets the checker's box around the frame and its speed limit, below.                                                                                                                                                                                                                                    |
+| Ground `low`, `high`          | The tint's height ramp. Set it for the chapter's own ground: a region with mountains needs a ramp that reaches them, or every ridge is the top color. The stage counts a height more than 1,000 m below `low` or above `high` as missing and fills it from the heights around it, so a corrupt patch in the public terrain tiles draws as ground and not as a checkered square. |
+| Ground `rivers`               | A GeoJSON file of river lines in the battle's public folder. The stage draws them over the hillshade with no names.                                                                                                                                                                                                                                                             |
 
 | Scale    | Box around the frame | Speed limit for a piece | Sized for                                   |
 |----------|----------------------|-------------------------|---------------------------------------------|
@@ -289,10 +290,12 @@ A battle's prologue and its retreat happen far from the field. A chapter there t
 | `county` | 60 km                | 1,200 m a scene second  | Chambersburg to York, Carlisle to Taneytown |
 | `region` | 300 km               | 6,000 m a scene second  | Fredericksburg to Harrisburg                |
 
-When the next chapter's ground differs from the one on screen, the stage changes the map's
-style behind the title card. A veil covers the map, scene time and the narration hold until the
-new ground's tiles are in, and the veil lifts over 400 ms. There is no animated zoom from one
-ground to the other. Two chapters whose grounds differ only in their credit share the map.
+Every change of chapter puts a veil over the map behind the title card. Scene time and the
+narration hold until the new view's tiles are in, or for 5 s at most, and the veil lifts over
+400 ms. On the same ground the camera cuts to the new view under the veil. When the next
+chapter's ground differs from the one on screen, the stage changes the map's style under it.
+There is no animated zoom from one ground to the other. Two chapters whose grounds differ only in
+their credit share the map.
 
 A region ground is modern physical data, credited as such: relief from the terrain tiles and
 rivers from Natural Earth, which is public domain and has no roads or modern towns in its

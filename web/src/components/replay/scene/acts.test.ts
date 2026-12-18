@@ -1,10 +1,10 @@
-// Tests for the day markers: the chip's clock, the day cards, the title card's lines, and the
-// rail's act labels.
+// Tests for the day markers: the chip's clock, the day cards, the title card's lines, the rail's
+// act labels, and the end card's next button.
 
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { actOf, chipText, dayCard, railLabels, titleLines } from './acts.ts';
+import { actOf, chipText, dayCard, nextLabel, railLabels, titleLines } from './acts.ts';
 import type { Chapter, Scene } from './types';
 
 /** chapter returns a bare chapter with the fields the markers read. */
@@ -88,4 +88,61 @@ test('an act label shows over its whole group even when no title fits', () => {
     actW, () => 80,
   );
   assert.deepEqual(narrow, { acts: [{ text: 'Day 2', x: 0 }], titles: [] });
+});
+
+test('the rail always names the playing chapter, and a chapter title in its way gives way', () => {
+  const actW = (s: string) => s.length * 5;
+  const titles = ['The Wheatfield', 'Culp’s Hill, Morning', 'The Cannonade', 'Pickett’s Charge'];
+  const titleW = (i: number) => titles[i].length * 5;
+  const groups = [{ day: 'Day 2', x0: 0, x1: 200 }, { day: 'Day 3', x0: 212, x1: 430 }];
+  const segs = [
+    { i: 0, day: 'Day 2', x0: 0, x1: 200 }, { i: 1, day: 'Day 3', x0: 212, x1: 290 },
+    { i: 2, day: 'Day 3', x0: 293, x1: 360 }, { i: 3, day: 'Day 3', x0: 363, x1: 430 },
+  ];
+  const acts = [{ text: 'Day 2', x: 0 }, { text: 'Day 3', x: 212 }];
+  // With no chapter playing, an act's first chapter has no room after the act's label.
+  assert.deepEqual(railLabels(groups, segs, actW, titleW), { acts, titles: [{ i: 0, x: 31 }, { i: 2, x: 293 }] });
+  // Playing, the act's first chapter is named after the label and the title it runs over gives way.
+  assert.deepEqual(railLabels(groups, segs, actW, titleW, 1, 430), { acts, titles: [{ i: 0, x: 31 }, { i: 1, x: 243 }] });
+  // A playing title too long for its span at the rail's end moves left to stay on the rail.
+  assert.deepEqual(railLabels(groups, segs, actW, titleW, 3, 430), { acts, titles: [{ i: 0, x: 31 }, { i: 3, x: 350 }] });
+  // A playing title that fits its own span changes nothing.
+  assert.deepEqual(railLabels(groups, segs, actW, titleW, 2, 430), railLabels(groups, segs, actW, titleW));
+});
+
+test("on a phone the playing chapter's title stops short of the next day's label, cut with an ellipsis", () => {
+  const actW = (s: string) => s.length * 5;
+  const groups = [{ day: 'Day 2', x0: 0, x1: 100 }, { day: 'Day 3', x0: 112, x1: 200 }];
+  const segs = [
+    { i: 0, day: 'Day 2', x0: 0, x1: 24 }, { i: 1, day: 'Day 2', x0: 27, x1: 51 },
+    { i: 2, day: 'Day 2', x0: 54, x1: 100 }, { i: 3, day: 'Day 3', x0: 112, x1: 200 },
+  ];
+  const acts = [{ text: 'Day 2', x: 0 }, { text: 'Day 3', x: 112 }];
+  assert.deepEqual(railLabels(groups, segs, actW, () => 80, -1, 200), { acts, titles: [] });
+  // The middle chapter's title would run over the next day's label, so it is cut at that label.
+  assert.deepEqual(railLabels(groups, segs, actW, () => 80, 1, 200), { acts, titles: [{ i: 1, x: 31, w: 75 }] });
+  // The last chapter's title stays on the rail, which pushes it back over its own act's label.
+  assert.deepEqual(railLabels(groups, segs, actW, () => 80, 3, 200), { acts: [{ text: 'Day 2', x: 0 }], titles: [{ i: 3, x: 120 }] });
+});
+
+test('Before and After give way to the playing title, and a day label it stops at keeps them clear', () => {
+  const actW = (s: string) => s.length * 5;
+  const groups = [{ day: 'Day 2', x0: 0, x1: 100 }, { day: 'Day 3', x0: 112, x1: 160 }, { day: 'After', x0: 172, x1: 230 }];
+  const segs = [
+    { i: 0, day: 'Day 2', x0: 0, x1: 40 }, { i: 1, day: 'Day 2', x0: 43, x1: 100 },
+    { i: 2, day: 'Day 3', x0: 112, x1: 160 }, { i: 3, day: 'After', x0: 172, x1: 230 },
+  ];
+  const titleW = (i: number) => (i === 1 ? 150 : 80);
+  const all = [{ text: 'Day 2', x: 0 }, { text: 'Day 3', x: 112 }, { text: 'After', x: 172 }];
+  // Cut at Day 3, the long title never reaches After, which shows.
+  assert.deepEqual(railLabels(groups, segs, actW, titleW, 1, 230), { acts: all, titles: [{ i: 1, x: 43, w: 63 }] });
+  // A Day 3 title runs on over After, which gives way, and keeps its own act's label beside it.
+  assert.deepEqual(railLabels(groups, segs, actW, titleW, 2, 230), { acts: all.slice(0, 2), titles: [{ i: 2, x: 143 }] });
+});
+
+test("the next button keeps the date joined to the title's last word", () => {
+  assert.deepEqual(nextLabel('The Wheatfield and the Peach Orchard', 'July 2'), { lead: 'Next: The Wheatfield and the Peach ', tail: 'Orchard · July 2' });
+  assert.deepEqual(nextLabel('Gettysburg', 'July 3'), { lead: 'Next: ', tail: 'Gettysburg · July 3' });
+  const { lead, tail } = nextLabel('Culp’s Hill, Morning', 'July 3');
+  assert.equal(lead + tail, 'Next: Culp’s Hill, Morning · July 3');
 });

@@ -6754,6 +6754,1576 @@
       }
     },
     {
+      "id": "fishhook",
+      "day": "July 1 to 2",
+      "act": "Day 2",
+      "clock": [
+        {
+          "at": 0,
+          "text": "July 1 \u00b7 evening",
+          "row": "fh-wadsworth-report"
+        },
+        {
+          "at": 16300,
+          "text": "July 1 \u00b7 about 7 p.m.",
+          "row": "fh-meade-7pm"
+        },
+        {
+          "at": 27700,
+          "text": "July 1 \u00b7 night",
+          "row": "fh-ewell-tablet"
+        },
+        {
+          "at": 37200,
+          "text": "July 2 \u00b7 1 a.m.",
+          "row": "fh-meade-arrives"
+        },
+        {
+          "at": 44400,
+          "text": "July 2 \u00b7 by 7 a.m.",
+          "row": "fh-meade-7am"
+        },
+        {
+          "at": 85100,
+          "text": "July 2 \u00b7 about noon",
+          "row": "fh-longstreet-report"
+        },
+        {
+          "at": 104200,
+          "text": "July 2 \u00b7 early afternoon",
+          "row": "rt-3corps-tablet"
+        }
+      ],
+      "title": "The Fishhook",
+      "kicker": "Gettysburg \u00b7 July 1 to 2, 1863 \u00b7 Night to afternoon",
+      "endMs": 115864,
+      "sentences": [
+        {
+          "at": 2400,
+          "text": "That night, the Union army dug in on the hills south of town.",
+          "clip": "fishhook-n0.m4a"
+        },
+        {
+          "at": 7200,
+          "text": "The beaten Eleventh Corps held Cemetery Hill, and Wadsworth's division of the First Corps went onto Culp's Hill beside it and built breastworks.",
+          "clip": "fishhook-n1.m4a",
+          "refs": [
+            {
+              "text": "Wadsworth's",
+              "person": {
+                "name": "James S. Wadsworth",
+                "link": "https://en.wikipedia.org/wiki/James_S._Wadsworth"
+              }
+            }
+          ]
+        },
+        {
+          "at": 16300,
+          "text": "About seven that evening, Meade wrote, the Twelfth Corps and part of the Third came up. One Twelfth Corps division went to the far left, near Little Round Top, and the other stayed east of Rock Creek.",
+          "clip": "fishhook-n2.m4a",
+          "refs": [
+            {
+              "text": "Meade",
+              "person": {
+                "name": "George Meade",
+                "link": "https://en.wikipedia.org/wiki/George_Meade"
+              }
+            }
+          ]
+        },
+        {
+          "at": 27700,
+          "text": "Across from them, Ewell's corps held the town. In the night, Johnson's division moved around to the east, to face Culp's Hill from beyond Rock Creek.",
+          "clip": "fishhook-n3.m4a",
+          "refs": [
+            {
+              "text": "Ewell's",
+              "person": {
+                "name": "Richard S. Ewell",
+                "link": "https://en.wikipedia.org/wiki/Richard_S._Ewell"
+              }
+            },
+            {
+              "text": "Johnson's",
+              "person": {
+                "name": "Edward Johnson",
+                "link": "https://en.wikipedia.org/wiki/Edward_Johnson_%28general%29"
+              }
+            }
+          ]
+        },
+        {
+          "at": 37200,
+          "text": "George Meade left his headquarters at Taneytown at ten that night, and reached the field at one in the morning.",
+          "clip": "fishhook-n4.m4a"
+        },
+        {
+          "at": 44400,
+          "text": "As soon as it was light, he went over the ground. By seven, he wrote, the Second Corps and the rest of the Third had come up.",
+          "clip": "fishhook-n5.m4a"
+        },
+        {
+          "at": 51800,
+          "text": "The Second Corps took the middle of Cemetery Ridge, and the Third its south end, toward Little Round Top. The Twelfth Corps went up on Culp's Hill and threw up breastworks along its whole front.",
+          "clip": "fishhook-n6.m4a"
+        },
+        {
+          "at": 63000,
+          "text": "The line was shaped like a fishhook, from Culp's Hill around Cemetery Hill and south along Cemetery Ridge. Lee's army wrapped around it in a longer line, with Hill's corps along Seminary Ridge.",
+          "clip": "fishhook-n7.m4a",
+          "refs": [
+            {
+              "text": "Lee's",
+              "person": {
+                "name": "Robert E. Lee",
+                "link": "https://en.wikipedia.org/wiki/Robert_E._Lee"
+              }
+            },
+            {
+              "text": "Hill's",
+              "person": {
+                "name": "A. P. Hill",
+                "link": "https://en.wikipedia.org/wiki/A._P._Hill"
+              }
+            }
+          ]
+        },
+        {
+          "at": 75100,
+          "text": "Lee decided to make his main attack on the Union left. Longstreet was to bring McLaws' and Hood's divisions up on Hill's right, partly around the Union flank.",
+          "clip": "fishhook-n8.m4a",
+          "refs": [
+            {
+              "text": "Longstreet",
+              "person": {
+                "name": "James Longstreet",
+                "link": "https://en.wikipedia.org/wiki/James_Longstreet"
+              }
+            },
+            {
+              "text": "McLaws'",
+              "person": {
+                "name": "Lafayette McLaws",
+                "link": "https://en.wikipedia.org/wiki/Lafayette_McLaws"
+              }
+            },
+            {
+              "text": "Hood's",
+              "person": {
+                "name": "John Bell Hood",
+                "link": "https://en.wikipedia.org/wiki/John_Bell_Hood"
+              }
+            }
+          ]
+        },
+        {
+          "at": 85100,
+          "text": "Longstreet waited for one more brigade, which joined about noon. Then the column started south, but its guides took a road that would have shown the move to the enemy.",
+          "clip": "fishhook-n9.m4a"
+        },
+        {
+          "at": 95200,
+          "text": "Kershaw, whose brigade led the march, wrote that it halted on a hill by the Fairfield Road, then turned back and went around under cover of the woods.",
+          "clip": "fishhook-n10.m4a",
+          "refs": [
+            {
+              "text": "Kershaw",
+              "person": {
+                "name": "Joseph B. Kershaw",
+                "link": "https://en.wikipedia.org/wiki/Joseph_B._Kershaw"
+              }
+            }
+          ]
+        },
+        {
+          "at": 104200,
+          "text": "By early afternoon the Union line was in place, with the Third Corps at its south end, and Longstreet's men were still on the march, hidden in the woods.",
+          "clip": "fishhook-n11.m4a"
+        }
+      ],
+      "pieces": [
+        {
+          "id": "geary",
+          "name": "Geary's division",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.7985,
+              "lon": -77.2345,
+              "face": 180,
+              "len": 380,
+              "depth": 50,
+              "row": "fh-28pa-monument"
+            },
+            {
+              "t": 47400,
+              "lat": 39.7985,
+              "lon": -77.2345,
+              "face": 180,
+              "len": 380,
+              "depth": 50,
+              "row": "fh-28pa-monument"
+            },
+            {
+              "t": 54400,
+              "lat": 39.8075,
+              "lon": -77.23,
+              "face": 60,
+              "len": 120,
+              "depth": 200,
+              "row": "fh-geary-report",
+              "ease": "march"
+            },
+            {
+              "t": 58900,
+              "lat": 39.815,
+              "lon": -77.2225,
+              "face": 45,
+              "len": 120,
+              "depth": 200,
+              "row": "fh-geary-report",
+              "ease": "linear"
+            },
+            {
+              "t": 60900,
+              "lat": 39.8183,
+              "lon": -77.2203,
+              "face": 0,
+              "len": 300,
+              "depth": 50,
+              "row": "f-cul-upper-works",
+              "ease": "linear"
+            }
+          ],
+          "alpha": [
+            [
+              16900,
+              0
+            ],
+            [
+              17900,
+              1
+            ]
+          ],
+          "named": [
+            [
+              17300,
+              22800
+            ],
+            [
+              57800,
+              61300
+            ]
+          ]
+        },
+        {
+          "id": "williams",
+          "name": "Williams' division",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.8068,
+              "lon": -77.2088,
+              "face": 120,
+              "len": 350,
+              "depth": 50,
+              "row": "fh-williams-tablet"
+            },
+            {
+              "t": 53300,
+              "lat": 39.8068,
+              "lon": -77.2088,
+              "face": 120,
+              "len": 350,
+              "depth": 50,
+              "row": "fh-williams-tablet"
+            },
+            {
+              "t": 55800,
+              "lat": 39.8049,
+              "lon": -77.2125,
+              "face": 200,
+              "len": 120,
+              "depth": 200,
+              "row": "fh-pike-bridge",
+              "ease": "march"
+            },
+            {
+              "t": 59800,
+              "lat": 39.8105,
+              "lon": -77.219,
+              "face": 130,
+              "len": 120,
+              "depth": 200,
+              "row": "fh-williams-tablet",
+              "ease": "linear"
+            },
+            {
+              "t": 62800,
+              "lat": 39.8157,
+              "lon": -77.2177,
+              "face": 20,
+              "len": 320,
+              "depth": 50,
+              "row": "f-cul-lower-works",
+              "ease": "linear"
+            }
+          ],
+          "alpha": [
+            [
+              21300,
+              0
+            ],
+            [
+              22300,
+              1
+            ]
+          ],
+          "named": [
+            [
+              21800,
+              27700
+            ]
+          ]
+        },
+        {
+          "id": "humphreys",
+          "name": "Humphreys' division",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.8022,
+              "lon": -77.2366,
+              "face": 180,
+              "len": 450,
+              "depth": 60,
+              "row": "rt-humphreys-tablet"
+            }
+          ],
+          "alpha": [
+            [
+              39700,
+              0
+            ],
+            [
+              40700,
+              1
+            ]
+          ],
+          "named": [
+            [
+              40200,
+              44400
+            ]
+          ]
+        },
+        {
+          "id": "graham",
+          "name": "Graham's brigade",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.8003,
+              "lon": -77.2366,
+              "face": 180,
+              "len": 300,
+              "depth": 45,
+              "row": "fh-3corps-dawn"
+            }
+          ],
+          "alpha": [
+            [
+              47900,
+              0
+            ],
+            [
+              48900,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "detrobriand",
+          "name": "De Trobriand's brigade",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.798,
+              "lon": -77.2365,
+              "face": 180,
+              "len": 260,
+              "depth": 40,
+              "row": "fh-birney-tablet"
+            }
+          ],
+          "alpha": [
+            [
+              48200,
+              0
+            ],
+            [
+              49200,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "ward",
+          "name": "Ward's brigade",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.7952,
+              "lon": -77.2365,
+              "face": 180,
+              "len": 250,
+              "depth": 40,
+              "row": "fh-birney-tablet"
+            }
+          ],
+          "alpha": [
+            [
+              48500,
+              0
+            ],
+            [
+              49500,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "mclaws",
+          "name": "McLaws' division",
+          "side": "c",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.8236,
+              "lon": -77.264,
+              "face": 198,
+              "len": 70,
+              "depth": 240,
+              "row": "fh-kershaw-report"
+            },
+            {
+              "t": 88600,
+              "lat": 39.8236,
+              "lon": -77.264,
+              "face": 198,
+              "len": 70,
+              "depth": 240,
+              "row": "fh-kershaw-report"
+            },
+            {
+              "t": 92600,
+              "lat": 39.82159,
+              "lon": -77.27195,
+              "face": 198,
+              "len": 70,
+              "depth": 240,
+              "row": "fh-fairfield-road",
+              "ease": "march"
+            },
+            {
+              "t": 97100,
+              "lat": 39.8188,
+              "lon": -77.2828,
+              "face": 198,
+              "len": 70,
+              "depth": 240,
+              "row": "fh-kershaw-report",
+              "ease": "linear"
+            },
+            {
+              "t": 99200,
+              "lat": 39.8188,
+              "lon": -77.2828,
+              "face": 198,
+              "len": 70,
+              "depth": 240,
+              "row": "fh-maffett-report"
+            },
+            {
+              "t": 100200,
+              "lat": 39.8188,
+              "lon": -77.2828,
+              "face": 18,
+              "len": 70,
+              "depth": 240,
+              "row": "fh-maffett-report",
+              "ease": "march"
+            },
+            {
+              "t": 104200,
+              "lat": 39.82159,
+              "lon": -77.27195,
+              "face": 18,
+              "len": 70,
+              "depth": 240,
+              "row": "fh-fairfield-road",
+              "ease": "linear"
+            },
+            {
+              "t": 107700,
+              "lat": 39.8243,
+              "lon": -77.2625,
+              "face": 20,
+              "len": 70,
+              "depth": 240,
+              "row": "fh-kershaw-report",
+              "ease": "linear"
+            },
+            {
+              "t": 111200,
+              "lat": 39.8175,
+              "lon": -77.263,
+              "face": -90,
+              "len": 70,
+              "depth": 240,
+              "row": "fh-woods-west",
+              "ease": "linear"
+            },
+            {
+              "t": 114700,
+              "lat": 39.81,
+              "lon": -77.2625,
+              "face": -85,
+              "len": 70,
+              "depth": 240,
+              "row": "fh-woods-west",
+              "ease": "linear"
+            }
+          ],
+          "alpha": [
+            [
+              76100,
+              0
+            ],
+            [
+              77600,
+              1
+            ],
+            [
+              109700,
+              1
+            ],
+            [
+              111700,
+              0
+            ]
+          ],
+          "named": [
+            [
+              77100,
+              82100
+            ],
+            [
+              95200,
+              99700
+            ]
+          ]
+        },
+        {
+          "id": "hood",
+          "name": "Hood's division",
+          "side": "c",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.8247,
+              "lon": -77.2602,
+              "face": 198,
+              "len": 70,
+              "depth": 240,
+              "row": "fh-longstreet-report"
+            },
+            {
+              "t": 88900,
+              "lat": 39.8247,
+              "lon": -77.2602,
+              "face": 198,
+              "len": 70,
+              "depth": 240,
+              "row": "fh-longstreet-report"
+            },
+            {
+              "t": 93400,
+              "lat": 39.8226,
+              "lon": -77.268,
+              "face": 198,
+              "len": 70,
+              "depth": 240,
+              "row": "fh-fairfield-road",
+              "ease": "march"
+            },
+            {
+              "t": 99700,
+              "lat": 39.8226,
+              "lon": -77.268,
+              "face": 198,
+              "len": 70,
+              "depth": 240,
+              "row": "fh-maffett-report"
+            },
+            {
+              "t": 100700,
+              "lat": 39.8226,
+              "lon": -77.268,
+              "face": 18,
+              "len": 70,
+              "depth": 240,
+              "row": "fh-maffett-report",
+              "ease": "march"
+            },
+            {
+              "t": 104200,
+              "lat": 39.8247,
+              "lon": -77.2602,
+              "face": 18,
+              "len": 70,
+              "depth": 240,
+              "row": "fh-fairfield-road",
+              "ease": "linear"
+            },
+            {
+              "t": 107700,
+              "lat": 39.8175,
+              "lon": -77.2598,
+              "face": -90,
+              "len": 70,
+              "depth": 240,
+              "row": "fh-woods-west",
+              "ease": "linear"
+            },
+            {
+              "t": 111200,
+              "lat": 39.811,
+              "lon": -77.259,
+              "face": -85,
+              "len": 70,
+              "depth": 240,
+              "row": "fh-woods-west",
+              "ease": "linear"
+            }
+          ],
+          "alpha": [
+            [
+              76600,
+              0
+            ],
+            [
+              78100,
+              1
+            ],
+            [
+              105200,
+              1
+            ],
+            [
+              107700,
+              0
+            ]
+          ],
+          "named": [
+            [
+              78100,
+              82100
+            ]
+          ]
+        }
+      ],
+      "fixtures": [
+        {
+          "id": "eleventh-line",
+          "role": "held",
+          "side": "u",
+          "label": "Eleventh Corps",
+          "line": [
+            [
+              39.819943,
+              -77.237304
+            ],
+            [
+              39.820782,
+              -77.229328
+            ],
+            [
+              39.821583,
+              -77.227333
+            ],
+            [
+              39.822639,
+              -77.228111
+            ],
+            [
+              39.823194,
+              -77.228528
+            ]
+          ],
+          "labels": [
+            [
+              3900,
+              11200
+            ]
+          ],
+          "row": "fh-11corps-tablet",
+          "states": [
+            {
+              "kind": "forming",
+              "from": 3000,
+              "to": 6400,
+              "row": "fh-11corps-tablet"
+            }
+          ]
+        },
+        {
+          "id": "wadsworth-line",
+          "role": "held",
+          "side": "u",
+          "label": "Wadsworth's division",
+          "line": [
+            [
+              39.819647,
+              -77.2237379
+            ],
+            [
+              39.819595,
+              -77.2230056
+            ],
+            [
+              39.8198939,
+              -77.2223039
+            ],
+            [
+              39.8201256,
+              -77.2218069
+            ],
+            [
+              39.8204192,
+              -77.2208547
+            ],
+            [
+              39.8205169,
+              -77.2204819
+            ]
+          ],
+          "labels": [
+            [
+              11200,
+              16300
+            ]
+          ],
+          "row": "fh-wadsworth-line",
+          "states": [
+            {
+              "kind": "forming",
+              "from": 10700,
+              "to": 14200,
+              "row": "fh-cutler-report"
+            }
+          ]
+        },
+        {
+          "id": "rodes-line",
+          "role": "held",
+          "side": "c",
+          "label": "Rodes's division",
+          "line": [
+            [
+              39.829615,
+              -77.244069
+            ],
+            [
+              39.8296801,
+              -77.2387978
+            ]
+          ],
+          "labels": [
+            [
+              28500,
+              32200
+            ]
+          ],
+          "row": "fh-west-middle",
+          "states": [
+            {
+              "kind": "forming",
+              "from": 28000,
+              "to": 30200,
+              "row": "fh-doles-tablet"
+            }
+          ]
+        },
+        {
+          "id": "johnson-line",
+          "role": "held",
+          "side": "c",
+          "label": "Johnson's division",
+          "line": [
+            [
+              39.8222,
+              -77.214
+            ],
+            [
+              39.8205,
+              -77.2135
+            ],
+            [
+              39.8185,
+              -77.2132
+            ],
+            [
+              39.817,
+              -77.213
+            ]
+          ],
+          "labels": [
+            [
+              31700,
+              37200
+            ]
+          ],
+          "row": "dk-johnson-start",
+          "states": [
+            {
+              "kind": "forming",
+              "from": 31200,
+              "to": 34700,
+              "row": "fh-ewell-tablet"
+            }
+          ]
+        },
+        {
+          "id": "ridge-line",
+          "role": "held",
+          "side": "u",
+          "label": "Second Corps",
+          "line": [
+            [
+              39.815,
+              -77.2352
+            ],
+            [
+              39.81,
+              -77.2357
+            ],
+            [
+              39.805,
+              -77.2362
+            ],
+            [
+              39.803,
+              -77.2364
+            ]
+          ],
+          "labels": [
+            [
+              52300,
+              56800
+            ]
+          ],
+          "row": "rt-hancock-report",
+          "states": [
+            {
+              "kind": "forming",
+              "from": 52100,
+              "to": 54800,
+              "row": "fh-2corps-tablet"
+            }
+          ]
+        },
+        {
+          "id": "third-corps-line",
+          "role": "held",
+          "side": "u",
+          "label": "Third Corps",
+          "line": [
+            [
+              39.803,
+              -77.2364
+            ],
+            [
+              39.801,
+              -77.2364
+            ],
+            [
+              39.799,
+              -77.2363
+            ],
+            [
+              39.7975,
+              -77.2362
+            ],
+            [
+              39.796,
+              -77.2362
+            ],
+            [
+              39.7945,
+              -77.2362
+            ],
+            [
+              39.7932,
+              -77.2363
+            ]
+          ],
+          "labels": [
+            [
+              54800,
+              58800
+            ],
+            [
+              104700,
+              115864
+            ]
+          ],
+          "row": "rt-birney-report",
+          "states": [
+            {
+              "kind": "forming",
+              "from": 54300,
+              "to": 57300,
+              "row": "fh-birney-tablet"
+            }
+          ]
+        },
+        {
+          "id": "twelfth-line",
+          "role": "held",
+          "side": "u",
+          "label": "Twelfth Corps",
+          "line": [
+            [
+              39.819767,
+              -77.2199404
+            ],
+            [
+              39.8187814,
+              -77.2194353
+            ],
+            [
+              39.8184266,
+              -77.2193498
+            ],
+            [
+              39.8173243,
+              -77.2196108
+            ],
+            [
+              39.8167574,
+              -77.2187793
+            ],
+            [
+              39.816694,
+              -77.21825
+            ],
+            [
+              39.8162852,
+              -77.2179546
+            ],
+            [
+              39.8159612,
+              -77.2178431
+            ],
+            [
+              39.8153591,
+              -77.2170957
+            ],
+            [
+              39.8147722,
+              -77.2166253
+            ]
+          ],
+          "labels": [
+            [
+              58800,
+              64500
+            ]
+          ],
+          "row": "fh-12corps-tablet",
+          "states": [
+            {
+              "kind": "forming",
+              "from": 57300,
+              "to": 61300,
+              "row": "fh-williams-tablet"
+            }
+          ]
+        },
+        {
+          "id": "early-line",
+          "role": "held",
+          "side": "c",
+          "label": "Early's division",
+          "line": [
+            [
+              39.829028,
+              -77.226528
+            ],
+            [
+              39.82818,
+              -77.22575
+            ],
+            [
+              39.82795,
+              -77.22556
+            ]
+          ],
+          "labels": [
+            [
+              68500,
+              72000
+            ]
+          ],
+          "row": "fh-early-tablet",
+          "states": [
+            {
+              "kind": "forming",
+              "from": 68000,
+              "to": 69500,
+              "row": "fh-early-tablet"
+            }
+          ]
+        },
+        {
+          "id": "pender-line",
+          "role": "held",
+          "side": "c",
+          "label": "Pender's division",
+          "line": [
+            [
+              39.8321258,
+              -77.2443793
+            ],
+            [
+              39.82175,
+              -77.24575
+            ],
+            [
+              39.82086,
+              -77.24637
+            ],
+            [
+              39.82046,
+              -77.24664
+            ]
+          ],
+          "labels": [
+            [
+              69500,
+              77100
+            ]
+          ],
+          "row": "fh-pender-tablet",
+          "states": [
+            {
+              "kind": "forming",
+              "from": 69000,
+              "to": 71500,
+              "row": "fh-hill-tablet"
+            }
+          ]
+        },
+        {
+          "id": "anderson-line",
+          "role": "held",
+          "side": "c",
+          "label": "Anderson's division",
+          "line": [
+            [
+              39.82046,
+              -77.24664
+            ],
+            [
+              39.811111,
+              -77.25325
+            ],
+            [
+              39.8088968,
+              -77.2551548
+            ]
+          ],
+          "labels": [
+            [
+              71000,
+              78100
+            ]
+          ],
+          "row": "fh-anderson-tablet",
+          "states": [
+            {
+              "kind": "forming",
+              "from": 70500,
+              "to": 73500,
+              "row": "fh-perry-tablet"
+            }
+          ]
+        },
+        {
+          "id": "hq-name",
+          "kind": "label",
+          "at": [
+            39.814444,
+            -77.232111
+          ],
+          "label": "Meade's headquarters",
+          "labels": [
+            [
+              38700,
+              46400
+            ]
+          ],
+          "row": "dk-leister"
+        }
+      ],
+      "names": [
+        {
+          "kind": "ridge",
+          "a": [
+            39.8,
+            -77.2352
+          ],
+          "b": [
+            39.82,
+            -77.2336
+          ],
+          "at": [
+            39.804,
+            -77.2348
+          ],
+          "text": "Cemetery Ridge"
+        },
+        {
+          "kind": "ridge",
+          "a": [
+            39.8,
+            -77.2525
+          ],
+          "b": [
+            39.82,
+            -77.249
+          ],
+          "at": [
+            39.8078,
+            -77.2508
+          ],
+          "text": "Seminary Ridge"
+        },
+        {
+          "kind": "run",
+          "a": [
+            39.82144,
+            -77.2161
+          ],
+          "b": [
+            39.81832,
+            -77.21449
+          ],
+          "at": [
+            39.8199,
+            -77.2145
+          ],
+          "text": "Rock Creek"
+        },
+        {
+          "kind": "road",
+          "a": [
+            39.80493,
+            -77.21174
+          ],
+          "b": [
+            39.81348,
+            -77.22264
+          ],
+          "at": [
+            39.8085,
+            -77.2165
+          ],
+          "text": "Baltimore Pike"
+        },
+        {
+          "kind": "road",
+          "a": [
+            39.82159,
+            -77.27195
+          ],
+          "b": [
+            39.82041,
+            -77.27656
+          ],
+          "at": [
+            39.8222,
+            -77.2745
+          ],
+          "text": "Fairfield Road"
+        },
+        {
+          "kind": "run",
+          "a": [
+            39.82325,
+            -77.26078
+          ],
+          "b": [
+            39.82156,
+            -77.26192
+          ],
+          "at": [
+            39.8222,
+            -77.2605
+          ],
+          "text": "Willoughby Run"
+        }
+      ],
+      "places": [
+        {
+          "at": [
+            39.8309,
+            -77.2311
+          ],
+          "text": "Gettysburg",
+          "size": 17
+        },
+        {
+          "at": [
+            39.8213,
+            -77.2262
+          ],
+          "text": "Cemetery Hill",
+          "size": 12.5
+        },
+        {
+          "at": [
+            39.8195,
+            -77.216
+          ],
+          "text": "Culp's Hill",
+          "size": 12.5
+        },
+        {
+          "at": [
+            39.7911,
+            -77.235
+          ],
+          "text": "Little Round Top",
+          "size": 12.5
+        },
+        {
+          "at": [
+            39.8205,
+            -77.2855
+          ],
+          "text": "Black Horse Tavern",
+          "size": 11
+        }
+      ],
+      "camera": {
+        "views": {
+          "town": {
+            "top": {
+              "c": [
+                -77.2312,
+                39.8232
+              ],
+              "z": 14.7,
+              "p": 0,
+              "b": 0
+            },
+            "tilt": {
+              "c": [
+                -77.2295,
+                39.8228
+              ],
+              "z": 14.8,
+              "p": 45,
+              "b": -10
+            }
+          },
+          "hills": {
+            "top": {
+              "c": [
+                -77.2265,
+                39.8185
+              ],
+              "z": 14.85,
+              "p": 0,
+              "b": 0
+            },
+            "tilt": {
+              "c": [
+                -77.225,
+                39.8145
+              ],
+              "z": 14.85,
+              "p": 45,
+              "b": -10
+            }
+          },
+          "far": {
+            "top": {
+              "c": [
+                -77.2265,
+                39.8085
+              ],
+              "z": 14.2,
+              "p": 0,
+              "b": 0
+            },
+            "tilt": {
+              "c": [
+                -77.2265,
+                39.8045
+              ],
+              "z": 14.25,
+              "p": 40,
+              "b": -10
+            }
+          },
+          "hook": {
+            "top": {
+              "c": [
+                -77.2365,
+                39.8085
+              ],
+              "z": 13.9,
+              "p": 0,
+              "b": 0,
+              "n": 1.0,
+              "nc": [
+                -77.2335,
+                39.8085
+              ]
+            },
+            "tilt": {
+              "c": [
+                -77.2365,
+                39.803
+              ],
+              "z": 13.9,
+              "p": 40,
+              "b": -10,
+              "n": 1.0,
+              "nc": [
+                -77.2335,
+                39.803
+              ]
+            }
+          },
+          "home": {
+            "top": {
+              "c": [
+                -77.2555,
+                39.8085
+              ],
+              "z": 13.9,
+              "p": 0,
+              "b": 0
+            },
+            "tilt": {
+              "c": [
+                -77.2555,
+                39.8045
+              ],
+              "z": 13.9,
+              "p": 40,
+              "b": -10
+            }
+          },
+          "east": {
+            "top": {
+              "c": [
+                -77.217,
+                39.8125
+              ],
+              "z": 14.55,
+              "p": 0,
+              "b": 0
+            },
+            "tilt": {
+              "c": [
+                -77.216,
+                39.81
+              ],
+              "z": 14.55,
+              "p": 45,
+              "b": -20
+            }
+          },
+          "meade": {
+            "top": {
+              "c": [
+                -77.231,
+                39.8165
+              ],
+              "z": 15.0,
+              "p": 0,
+              "b": 0
+            },
+            "tilt": {
+              "c": [
+                -77.2305,
+                39.8145
+              ],
+              "z": 15.0,
+              "p": 45,
+              "b": -10
+            }
+          },
+          "ridge": {
+            "top": {
+              "c": [
+                -77.233,
+                39.8045
+              ],
+              "z": 14.15,
+              "p": 0,
+              "b": 0
+            },
+            "tilt": {
+              "c": [
+                -77.233,
+                39.8005
+              ],
+              "z": 14.15,
+              "p": 40,
+              "b": -10
+            }
+          },
+          "west": {
+            "top": {
+              "c": [
+                -77.2725,
+                39.8205
+              ],
+              "z": 14.4,
+              "p": 0,
+              "b": 0
+            },
+            "tilt": {
+              "c": [
+                -77.2725,
+                39.818
+              ],
+              "z": 14.45,
+              "p": 45,
+              "b": 10
+            }
+          },
+          "end": {
+            "top": {
+              "c": [
+                -77.244,
+                39.8
+              ],
+              "z": 13.8,
+              "p": 0,
+              "b": 0
+            },
+            "tilt": {
+              "c": [
+                -77.244,
+                39.7975
+              ],
+              "z": 13.9,
+              "p": 40,
+              "b": -10
+            }
+          }
+        },
+        "beats": [
+          {
+            "view": "town",
+            "t": 0
+          },
+          {
+            "view": "hills",
+            "from": 7400,
+            "to": 10400
+          },
+          {
+            "view": "far",
+            "from": 16500,
+            "to": 19500
+          },
+          {
+            "view": "east",
+            "from": 27900,
+            "to": 30900
+          },
+          {
+            "view": "meade",
+            "from": 37400,
+            "to": 40400
+          },
+          {
+            "view": "ridge",
+            "from": 44600,
+            "to": 47600
+          },
+          {
+            "view": "hills",
+            "from": 56800,
+            "to": 59800
+          },
+          {
+            "view": "hook",
+            "from": 63200,
+            "to": 66200
+          },
+          {
+            "view": "home",
+            "from": 75300,
+            "to": 78300
+          },
+          {
+            "view": "west",
+            "from": 85300,
+            "to": 88300
+          },
+          {
+            "view": "end",
+            "from": 104400,
+            "to": 107400
+          }
+        ],
+        "tilt": [
+          {
+            "in": [
+              7400,
+              11400
+            ],
+            "out": [
+              104400,
+              107400
+            ]
+          }
+        ],
+        "narrow": 0.8
+      }
+    },
+    {
       "id": "sickles-round-tops",
       "day": "July 2",
       "act": "Day 2",

@@ -18544,5 +18544,1120 @@
     "note": "",
     "claim_group": "east-cemetery-time",
     "role": "claim"
+  },
+  {
+    "id": "fh-pike-bridge",
+    "battle": "gettysburg-1863",
+    "chapter": 10,
+    "piece": "Where the Baltimore Pike crossed Rock Creek",
+    "kind": "Ground",
+    "lat": 39.80493,
+    "lon": -77.21174,
+    "latlon_derivation": "Intersection of the NPS 1863 stream line and the period road line, computed from the served layers.",
+    "time": null,
+    "source": {
+      "title": "National Park Service, Gettysburg National Military Park GIS, IRMA DataStore",
+      "part": "References 1032534 to 1032574: stream63, road1895, cover63",
+      "page": "data set",
+      "url": "https://irma.nps.gov/DataStore/Reference/Profile/1032539"
+    },
+    "read": "NPS 1863 stream lines RECNO 317 and 318 cross the period road line RECNO 148 (TYPE ROAD) at 39.80493, -77.21174 and 39.80484, -77.21146. OpenStreetMap way 340633700, name 'Baltimore Pike', runs from 39.8050807, -77.211472 to 39.8208693, -77.2291885 and passes within 32 m of the first crossing.",
+    "grade": 1,
+    "note": "The GIS layers carry no names. The road is read as the Baltimore Pike from the OpenStreetMap way that lies on it, and the stream as Rock Creek from its course: the creek's OpenStreetMap line (row dk-rock-creek-north) runs south toward it east of Culp's Hill. Sykes's 'bridge over Rock Creek, on the Baltimore and Gettysburg pike' (row fh-sykes-report) is this crossing. Williams' night position east of the creek is drawn near it.",
+    "role": "ground",
+    "derive": "survey-layer"
+  },
+  {
+    "id": "fh-fairfield-run",
+    "battle": "gettysburg-1863",
+    "chapter": 10,
+    "piece": "Where the Fairfield road crossed Willoughby Run",
+    "kind": "Ground",
+    "lat": 39.82513,
+    "lon": -77.25939,
+    "latlon_derivation": "Intersection of the NPS 1863 stream line and the period road line, computed from the served layers.",
+    "time": null,
+    "source": {
+      "title": "National Park Service, Gettysburg National Military Park GIS, IRMA DataStore",
+      "part": "References 1032534 to 1032574: stream63, road1895, cover63",
+      "page": "data set",
+      "url": "https://irma.nps.gov/DataStore/Reference/Profile/1032539"
+    },
+    "read": "NPS 1863 stream line RECNO 226 crosses the period road line RECNO 58 (TYPE ROAD) at 39.82513, -77.25939. OpenStreetMap way 1062609319, name 'Fairfield Road', passes within 44 m of it.",
+    "grade": 1,
+    "note": "The GIS layers carry no names. The road is read as the Fairfield road from the OpenStreetMap way, and the stream as Willoughby Run from its course west of Seminary Ridge.",
+    "role": "ground",
+    "derive": "survey-layer"
+  },
+  {
+    "id": "fh-fairfield-road",
+    "battle": "gettysburg-1863",
+    "chapter": 10,
+    "piece": "The Fairfield road from Willoughby Run to the Black Horse Tavern",
+    "kind": "Ground",
+    "lat": 39.82159,
+    "lon": -77.27195,
+    "latlon_derivation": "A vertex of the OpenStreetMap way.",
+    "time": null,
+    "source": {
+      "title": "OpenStreetMap (ODbL), through the Nominatim search service",
+      "part": "way 340633709, highway, name 'Fairfield Road'",
+      "page": "map object",
+      "url": "https://www.openstreetmap.org/way/340633709"
+    },
+    "read": "OpenStreetMap way 340633709, name 'Fairfield Road', vertices including 39.81843, -77.28433; 39.81867, -77.28329; 39.82041, -77.27656; 39.82159, -77.27195; 39.8223, -77.26917; 39.82307, -77.26627; 39.82372, -77.2637; 39.82405, -77.26236.",
+    "grade": 1,
+    "note": "Today's road. Its line is taken as the 1863 road's here; the period road layer (fh-fairfield-run) meets it at the run.",
+    "role": "ground",
+    "derive": "map-element"
+  },
+  {
+    "id": "fh-black-horse-tavern",
+    "battle": "gettysburg-1863",
+    "chapter": 10,
+    "piece": "The Black Horse Tavern (Bream's)",
+    "kind": "Ground",
+    "lat": 39.819,
+    "lon": -77.283861,
+    "latlon_derivation": "Stone Sentinels coordinate line '(39°49’08.4″N 77°17’01.9″W)' converted from degrees, minutes, seconds.",
+    "time": null,
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: Black Horse Tavern at Gettysburg",
+      "part": "Page text and the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/battlefield-farms/black-horse-tavern/"
+    },
+    "read": "The Black Horse Tavern is about two and a half miles southwest of Gettysburg on Fairfield Road. ... At the time of the Battle of Gettysburg it was owned by 57 year old Francis Bream. ... On July 1st, The Confederate division of Lafayette McLaws camped in the vicinity before moving up for their assault on July 2. ... (39°49’08.4″N 77°17’01.9″W)",
+    "grade": 1,
+    "note": "The page ties the tavern to Bream, so Maffett's 'Bream's Hotel' (fh-maffett-report) is this place. Its line that McLaws camped in the vicinity on July 1 differs from Longstreet's report (fh-longstreet-report), which puts the division at Marsh Creek, 4 miles out; both are kept and neither is drawn, since the chapter shows no camp.",
+    "role": "ground",
+    "derive": "page-line"
+  },
+  {
+    "id": "fh-west-middle",
+    "battle": "gettysburg-1863",
+    "chapter": 10,
+    "piece": "West Middle Street, where Doles's brigade lay",
+    "kind": "Ground",
+    "lat": 39.829615,
+    "lon": -77.244069,
+    "latlon_derivation": "The way's west end.",
+    "time": null,
+    "source": {
+      "title": "OpenStreetMap (ODbL), through the Nominatim search service",
+      "part": "way 242408080, highway, name 'West Middle Street'",
+      "page": "map object",
+      "url": "https://www.openstreetmap.org/way/242408080"
+    },
+    "read": "OpenStreetMap way 242408080, name 'West Middle Street', from 39.829615, -77.244069 to 39.8296801, -77.2387978.",
+    "grade": 1,
+    "note": "Today's street on the 1863 street's line in the town grid. Rodes's division line is drawn along it.",
+    "role": "ground",
+    "derive": "map-element"
+  },
+  {
+    "id": "fh-woods-west",
+    "battle": "gettysburg-1863",
+    "chapter": 10,
+    "piece": "The woods along Willoughby Run west of Seminary Ridge",
+    "kind": "Ground",
+    "lat": 39.81,
+    "lon": -77.2595,
+    "latlon_derivation": "A point inside the polygon's bounds, computed from the served layer.",
+    "time": null,
+    "source": {
+      "title": "National Park Service, Gettysburg National Military Park GIS, IRMA DataStore",
+      "part": "References 1032534 to 1032574: stream63, road1895, cover63",
+      "page": "data set",
+      "url": "https://irma.nps.gov/DataStore/Reference/Profile/1032539"
+    },
+    "read": "NPS 1863 cover polygon RECNO 183, COVER 'woods', spanning 39.8000 to 39.8199 north and 77.2633 to 77.2556 west.",
+    "grade": 1,
+    "note": "The woods the countermarching column is drawn into before it is hidden. Kershaw names no woods; this is the 1863 cover nearest the run south of the Fairfield road.",
+    "role": "ground",
+    "derive": "survey-layer"
+  },
+  {
+    "id": "fh-meade-7pm",
+    "battle": "gettysburg-1863",
+    "chapter": 10,
+    "piece": "Twelfth Corps and part of the Third reach the field",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 1, about 7 p.m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Maj. Gen. George G. Meade",
+      "page": "p. 115",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/115/mode/1up"
+    },
+    "read": "About 7 p. m., Major-Generals Slocum and Sickles, with the Twelfth Corps and part of the Third, reached the ground, and took post on the right and left of the troops previously posted.",
+    "grade": 2,
+    "note": "Meade's hour for the evening arrivals.",
+    "role": "time",
+    "when": {
+      "day": "1863-07-01",
+      "from": "19:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "fh-aop-tablet",
+    "battle": "gettysburg-1863",
+    "chapter": 10,
+    "piece": "The Army of the Potomac's arrivals, July 1 and 2",
+    "kind": "Marker (tablet) text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: Army of the Potomac",
+      "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/union-headquarters/army-of-the-potomac/"
+    },
+    "read": "July 1. ... The Twelfth Corps and a large part of the Third Corps arrived at the close of the day. July 2. The remainder of the Third Corps and the Fifth and Second Corps arrived in the morning. The Sixth Corps late afternoon.",
+    "grade": 1,
+    "note": "The tablet's coordinate is the monument's, not a position, so none is taken. Its 'late afternoon' for the Sixth Corps differs from Meade's '2 p. m.' (fh-meade-p116).",
+    "claim_group": "fh-sixth-corps",
+    "role": "claim"
+  },
+  {
+    "id": "fh-11corps-tablet",
+    "battle": "gettysburg-1863",
+    "chapter": 10,
+    "piece": "The Eleventh Corps on Cemetery Hill",
+    "kind": "Marker (tablet) text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 1, about 4 P.M. and after",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: Eleventh Corps",
+      "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/union-headquarters/11th-corps/"
+    },
+    "read": "About 4 P. M. the Corps was forced back and retired through the town to Cemetery Hill and formed on each side of the Baltimore Pike.",
+    "grade": 1,
+    "note": "The tablet stands north of town at its July 1 line, so its coordinate is not used. The line on the hill is drawn through the tablets of rows u-smith-tablet, f-gatehouse, and dk-ech-line.",
+    "role": "position",
+    "pieceId": "eleventh-corps",
+    "side": "u",
+    "echelon": "corps",
+    "when": {
+      "day": "1863-07-01",
+      "from": "16:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "fh-wadsworth-report",
+    "battle": "gettysburg-1863",
+    "chapter": 10,
+    "piece": "Wadsworth's division to Culp's Hill",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "evening of July 1",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Brig. Gen. James S. Wadsworth",
+      "page": "p. 266",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/266/mode/1up"
+    },
+    "read": "On the evening of the 1st, we were ordered to occupy a hill on the right of the cemetery, which we held on the 2d and 3d against a sharp attack",
+    "grade": 2,
+    "note": "The archive's text layer reads '2d' as 'M'. The hill is Culp's Hill: the division tablet (fh-1d1c-tablet) names it.",
+    "role": "position",
+    "pieceId": "wadsworth",
+    "side": "u",
+    "echelon": "division",
+    "when": {
+      "day": "1863-07-01",
+      "part": "evening",
+      "precision": "part"
+    }
+  },
+  {
+    "id": "fh-1d1c-tablet",
+    "battle": "gettysburg-1863",
+    "chapter": 10,
+    "piece": "Wadsworth's division entrenched on Culp's Hill",
+    "kind": "Marker (tablet) text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 1, after 4 P.M.",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: 1st Division, 1st Corps",
+      "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/union-headquarters/1st-division-1st-corps/"
+    },
+    "read": "At 4 P. M. the Confederates having advanced in superior numbers and enveloping both flanks the Division retired by order of the general commanding to Cemetery Hill and went into position on north side of Culps Hill. July 2 & 3. Entrenched on Culp’s Hill and repulsed attacks made in the evening of second and morning of third.",
+    "grade": 1,
+    "note": "The tablet stands on the Chambersburg Pike at the July 1 line, so its coordinate is not used.",
+    "role": "position",
+    "pieceId": "wadsworth",
+    "side": "u",
+    "echelon": "division",
+    "when": {
+      "day": "1863-07-01",
+      "from": "16:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "fh-cutler-report",
+    "battle": "gettysburg-1863",
+    "chapter": 10,
+    "piece": "Cutler's brigade builds a breastwork on the hill",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "evening of July 1",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Brig. Gen. Lysander Cutler",
+      "page": "p. 284",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/284/mode/1up"
+    },
+    "read": "By command of General Wadsworth, we took up a position on the hill east of Gettysburg, forming at that time the extreme right of our lines. We immediately commenced the construction of a temporary breastwork.",
+    "grade": 2,
+    "note": "The brigade report (Cutler's brigade, Wadsworth's division) printed on this page.",
+    "role": "position",
+    "pieceId": "wadsworth",
+    "side": "u",
+    "echelon": "brigade",
+    "when": {
+      "day": "1863-07-01",
+      "part": "evening",
+      "precision": "part"
+    }
+  },
+  {
+    "id": "fh-wadsworth-line",
+    "battle": "gettysburg-1863",
+    "chapter": 10,
+    "piece": "Wadsworth's division line on the north face of Culp's Hill",
+    "kind": "Monuments",
+    "lat": 39.819647,
+    "lon": -77.2237379,
+    "latlon_derivation": "The 24th Michigan node; the other five are in points.",
+    "time": null,
+    "source": {
+      "title": "OpenStreetMap (ODbL)",
+      "part": "Six historic=monument nodes on Culp's Hill",
+      "page": "map objects",
+      "url": "https://www.openstreetmap.org/node/7429200007"
+    },
+    "read": "OpenStreetMap memorial nodes, west to east: 7429200007 '24th MI', 7246022649 '7th WI', 7429401161 '2nd WI', 7244933714 '6th WI', 7244933711 '7th IN', 7437580945 '76th NY' with inscription 'Third at Culp’s Hill July 2nd and 3rd.'",
+    "grade": 1,
+    "note": "Regiments of Wadsworth's division (rows fh-wadsworth-report, fh-cutler-report). The held line is drawn through the monuments; that it ran just so is ours.",
+    "points": [
+      {
+        "name": "24th Michigan monument",
+        "lat": 39.819647,
+        "lon": -77.2237379,
+        "source": "https://www.openstreetmap.org/node/7429200007"
+      },
+      {
+        "name": "7th Wisconsin monument",
+        "lat": 39.819595,
+        "lon": -77.2230056,
+        "source": "https://www.openstreetmap.org/node/7246022649"
+      },
+      {
+        "name": "2nd Wisconsin monument",
+        "lat": 39.8198939,
+        "lon": -77.2223039,
+        "source": "https://www.openstreetmap.org/node/7429401161"
+      },
+      {
+        "name": "6th Wisconsin monument",
+        "lat": 39.8201256,
+        "lon": -77.2218069,
+        "source": "https://www.openstreetmap.org/node/7244933714"
+      },
+      {
+        "name": "7th Indiana monument",
+        "lat": 39.8204192,
+        "lon": -77.2208547,
+        "source": "https://www.openstreetmap.org/node/7244933711"
+      },
+      {
+        "name": "76th New York monument",
+        "lat": 39.8205169,
+        "lon": -77.2204819,
+        "source": "https://www.openstreetmap.org/node/7437580945"
+      }
+    ],
+    "role": "position",
+    "pieceId": "wadsworth",
+    "side": "u",
+    "echelon": "division",
+    "when": {
+      "day": "1863-07-02",
+      "precision": "day"
+    },
+    "derive": "map-element"
+  },
+  {
+    "id": "fh-12corps-tablet",
+    "battle": "gettysburg-1863",
+    "chapter": 10,
+    "piece": "The Twelfth Corps, July 1 and 2",
+    "kind": "Marker (tablet) text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: Twelfth Corps",
+      "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/union-headquarters/12th-corps/"
+    },
+    "read": "July 1. ... Williams’ Division to a position east of Rock Creek Geary’s Division to the left of Union line extending to the summit of Little Round Top. July 2. In the morning the Corps took position on the right of 1st Corps on a line extending from the top of Culp’s Hill southeasterly across the low meadow into McAllister’s woods.",
+    "grade": 1,
+    "note": "The page gives no coordinate line.",
+    "role": "claim"
+  },
+  {
+    "id": "fh-williams-tablet",
+    "battle": "gettysburg-1863",
+    "chapter": 10,
+    "piece": "Williams' division east of Rock Creek, then on Culp's Hill",
+    "kind": "Marker (tablet) text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 1 sunset; July 2, 8 A.M.",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: 1st Division, 12th Corps",
+      "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/union-headquarters/1st-division-12th-corps/"
+    },
+    "read": "July 1. Approaching Rock Creek on the Baltimore Pike the Division moved on a cross road to occupy Wolf Hill but retired at sunset and took position east of Rock Creek for the night. ... July 2. ... The Division at 8 A. M. crossed Rock Creek and formed on the right of Second Division its left on Culp’s Hill the right in McAllister’s Woods. Breastworks were constructed along the line.",
+    "grade": 1,
+    "note": "The page gives no coordinate line. The night position is drawn east of the creek near the pike crossing (fh-pike-bridge); the tablet gives no closer place.",
+    "role": "position",
+    "pieceId": "williams",
+    "side": "u",
+    "echelon": "division",
+    "when": {
+      "day": "1863-07-02",
+      "from": "08:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "fh-geary-report",
+    "battle": "gettysburg-1863",
+    "chapter": 10,
+    "piece": "Geary's division on the left overnight, then to Culp's Hill",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 2, 5 a.m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Brig. Gen. John W. Geary",
+      "page": "p. 825-826",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/825/mode/1up"
+    },
+    "read": "At 5 a. m. on the 2d, having been relieved by the Third Army Corps, in obedience to orders from Major-General Slocum, the division was placed on the right of the center of the main line of battle, east of the turnpike. General Williams' division, commanded by Brigadier-General Ruger, joined ours, forming the extreme right ... Breastworks were immediately thrown up along our entire line",
+    "grade": 2,
+    "note": "Pages 825 and 826. Geary's 5 a. m. differs from the 7 a.m. of the Third Corps division tablet (fh-birney-tablet) and the 6.30 a.m. of the 28th Pennsylvania's monument (fh-28pa-monument).",
+    "claim_group": "fh-geary-relieved",
+    "role": "position",
+    "pieceId": "geary",
+    "side": "u",
+    "echelon": "division",
+    "when": {
+      "day": "1863-07-02",
+      "from": "05:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "fh-28pa-monument",
+    "battle": "gettysburg-1863",
+    "chapter": 10,
+    "piece": "28th Pennsylvania, Geary's division, from the left to Culp's Hill",
+    "kind": "Monument inscription",
+    "lat": 39.8188119,
+    "lon": -77.2198155,
+    "latlon_derivation": "The OpenStreetMap node.",
+    "time": "July 2, 6.30 a.m.",
+    "source": {
+      "title": "OpenStreetMap (ODbL)",
+      "part": "node 7428973624, historic=monument, name '28th PA Flynn', inscription",
+      "page": "map object",
+      "url": "https://www.openstreetmap.org/node/7428973624"
+    },
+    "read": "Arrived at 3 p.m. July 1st and went into position on the ridge north of Little Round Top at 6.30 a.m. July 2nd moved to Culp’s Hill where the Regiment was advanced to Rock Creek to support the skirmish line.",
+    "grade": 1,
+    "note": "The monument stands on Culp's Hill, the regiment's July 2 place. Geary's night line near Little Round Top is drawn from this inscription and the corps tablet (fh-12corps-tablet); its exact ground is ours.",
+    "claim_group": "fh-geary-relieved",
+    "role": "position",
+    "pieceId": "geary",
+    "side": "u",
+    "echelon": "regiment",
+    "when": {
+      "day": "1863-07-02",
+      "from": "06:30",
+      "precision": "minute"
+    },
+    "derive": "map-element"
+  },
+  {
+    "id": "fh-meade-arrives",
+    "battle": "gettysburg-1863",
+    "chapter": 10,
+    "piece": "Meade reaches the field",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 2, 1 a.m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Maj. Gen. George G. Meade",
+      "page": "p. 115",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/115/mode/1up"
+    },
+    "read": "At 10 p. m. of the 1st, I broke up my headquarters, which until then had been at Taneytown, and proceeded to the field, arriving there at 1 a. m. of the 2d. So soon as it was light, I proceeded to inspect the position occupied, and to make arrangements for posting the several corps as they should reach the ground.",
+    "grade": 2,
+    "note": "The archive's text layer reads '1 a. m. of the 3d'; the page image (leaf 141) reads '2d'.",
+    "role": "time",
+    "when": {
+      "day": "1863-07-02",
+      "from": "01:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "fh-meade-7am",
+    "battle": "gettysburg-1863",
+    "chapter": 10,
+    "piece": "The Second and Fifth Corps and the rest of the Third arrive",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 2, by 7 a.m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Maj. Gen. George G. Meade",
+      "page": "p. 115",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/115/mode/1up"
+    },
+    "read": "By 7 a. m. the Second and Fifth Corps, with the rest of the Third, had reached the ground, and were posted as follows: The Eleventh Corps retained its position on the Cemetery Ridge, just opposite the town; the First Corps was posted on the right of the Eleventh, on an elevated knoll, connecting with a ridge extending to the south and east, on which the Twelfth Corps was placed",
+    "grade": 2,
+    "note": "Meade's 'by 7 a. m.' for the Fifth Corps differs from Sykes's 'about 8 a. m.' (fh-sykes-report); the Second Corps tablet gives 'between 6 and 8 A. M.' (fh-2corps-tablet).",
+    "claim_group": "fh-union-arrivals",
+    "role": "claim"
+  },
+  {
+    "id": "fh-meade-p116",
+    "battle": "gettysburg-1863",
+    "chapter": 10,
+    "piece": "The Second and Third Corps on Cemetery Ridge; the enemy's exterior ridge",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 2, morning to 2 p.m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Maj. Gen. George G. Meade",
+      "page": "p. 116",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/116/mode/1up"
+    },
+    "read": "The Second and Third Corps were directed to occupy the continuation of the Cemetery Ridge on the left of the Eleventh Corps. The Fifth Corps, pending the arrival of the Sixth, was held in reserve. While these dispositions were being made, the enemy was massing his troops on an exterior ridge, distant from the line occupied by us from 1 mile to 1½ miles. At 2 p. m. the Sixth Corps arrived, after a march of 32 miles, accomplished from 9 p. m. the day previous.",
+    "grade": 2,
+    "note": "The Sixth Corps is not drawn; its hour differs between this report and the Army of the Potomac tablet (fh-aop-tablet).",
+    "claim_group": "fh-sixth-corps",
+    "role": "claim"
+  },
+  {
+    "id": "fh-sykes-report",
+    "battle": "gettysburg-1863",
+    "chapter": 10,
+    "piece": "The Fifth Corps arrives and is massed by the Rock Creek bridge",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 2, about 8 a.m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Maj. Gen. George Sykes",
+      "page": "p. 592",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/592/mode/1up"
+    },
+    "read": "reaching the field of Gettysburg, via Liberty, Union Mills, Hanover, &c., about 8 a. m. on the latter date. My troops took position on the right of our line, but it being thought too extended, they were subsequently massed near the bridge over Rock Creek, on the Baltimore and Gettysburg pike, and within reach of the Twelfth Army Corps.",
+    "grade": 2,
+    "note": "The Fifth Corps is not drawn in this chapter; this row records the hour against Meade's (fh-meade-7am).",
+    "claim_group": "fh-union-arrivals",
+    "role": "claim"
+  },
+  {
+    "id": "fh-2corps-tablet",
+    "battle": "gettysburg-1863",
+    "chapter": 10,
+    "piece": "The Second Corps on Cemetery Ridge",
+    "kind": "Marker (tablet) with position text",
+    "lat": 39.814472,
+    "lon": -77.235194,
+    "latlon_derivation": "Stone Sentinels coordinate line '(39°48’52.1″N 77°14’06.7″W)' converted from degrees, minutes, seconds.",
+    "time": "July 2, between 6 and 8 A.M.",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: Second Corps",
+      "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/union-headquarters/2nd-corps/"
+    },
+    "read": "July 2. Arrived between 6 and 8 A. M. on Taneytown Road and went into position on Cemetery Ridge on right of 5th Corps and at the left of the cemetery relieving a part of 1st Corps. Caldwell’s Division on the left Gibbon in centre and Hays on the right of line from Cemetery Hill to Round Top. (39°48’52.1″N 77°14’06.7″W)",
+    "grade": 1,
+    "note": "The tablet's coordinate is on the ridge line the chapter draws (the line of row rt-hancock-report).",
+    "claim_group": "fh-union-arrivals",
+    "role": "position",
+    "pieceId": "second-corps",
+    "side": "u",
+    "echelon": "corps",
+    "when": {
+      "day": "1863-07-02",
+      "from": "06:00",
+      "to": "08:00",
+      "precision": "hour"
+    },
+    "derive": "page-line"
+  },
+  {
+    "id": "fh-3corps-dawn",
+    "battle": "gettysburg-1863",
+    "chapter": 10,
+    "piece": "The Third Corps massed on the left of Cemetery Ridge",
+    "kind": "Marker (tablet) text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 2, daybreak",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: Third Corps",
+      "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/union-headquarters/3rd-corps/"
+    },
+    "read": "July 2. At daybreak these troops rejoined the Corps massed on the left of Cemetery Ridge.",
+    "grade": 1,
+    "note": "The tablet stands at the Peach Orchard, the afternoon line, so its coordinate is not used.",
+    "role": "position",
+    "pieceId": "third-corps",
+    "side": "u",
+    "echelon": "corps",
+    "when": {
+      "day": "1863-07-02",
+      "part": "morning",
+      "precision": "part"
+    }
+  },
+  {
+    "id": "fh-birney-tablet",
+    "battle": "gettysburg-1863",
+    "chapter": 10,
+    "piece": "Birney's division relieves Geary's",
+    "kind": "Marker (tablet) text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 2, about 7 a.m.",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: 1st Division, 3rd Corps",
+      "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/union-headquarters/1st-division-3rd-corps/"
+    },
+    "read": "At about 7 a.m. Birney relieved Geary’s 2d Division 12th Corps, his left resting near Little Round Top, his right joining Humphreys on Cemetery Ridge.",
+    "grade": 1,
+    "note": "The tablet stands at the afternoon line, so its coordinate is not used. Its 7 a.m. differs from Geary's 5 a. m. (fh-geary-report).",
+    "claim_group": "fh-geary-relieved",
+    "role": "position",
+    "pieceId": "birney",
+    "side": "u",
+    "echelon": "division",
+    "when": {
+      "day": "1863-07-02",
+      "from": "07:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "fh-trust-fishhook",
+    "battle": "gettysburg-1863",
+    "chapter": 10,
+    "piece": "The fishhook line and the longer Confederate line",
+    "kind": "Article text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "American Battlefield Trust, Gettysburg",
+      "part": "Battle page text, 'July 2'",
+      "page": "web page",
+      "url": "https://www.battlefields.org/learn/civil-war/battles/gettysburg"
+    },
+    "read": "On the second day of battle, the Union defends a fishhook-shaped range of hills and ridges south of Gettysburg. The Confederates wrap around the Union position in a longer line.",
+    "grade": 2,
+    "note": "The name 'fishhook' for the line.",
+    "role": "claim"
+  },
+  {
+    "id": "fh-ewell-tablet",
+    "battle": "gettysburg-1863",
+    "chapter": 10,
+    "piece": "Johnson's division moves around to the northeast of town",
+    "kind": "Marker (tablet) text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 1, late in the night",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: Ewell's Second Corps",
+      "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/confederate-headquarters/ewells-2nd-corps/"
+    },
+    "read": "Johnson’s Division reached the field about night and not engaged late in the night moved along the railroad and took position on the left of Corps and northeast of town.",
+    "grade": 1,
+    "note": "The tablet's coordinates are the corps monuments, not this position.",
+    "role": "position",
+    "pieceId": "johnson",
+    "side": "c",
+    "echelon": "division",
+    "when": {
+      "day": "1863-07-01",
+      "part": "night",
+      "precision": "part"
+    }
+  },
+  {
+    "id": "fh-johnson-tablet",
+    "battle": "gettysburg-1863",
+    "chapter": 10,
+    "piece": "Johnson's division faces Culp's Hill",
+    "kind": "Marker (tablet) with position text",
+    "lat": 39.820389,
+    "lon": -77.216861,
+    "latlon_derivation": "Stone Sentinels coordinate line '(39°49’13.4″N 77°13’00.7″W)' converted from degrees, minutes, seconds.",
+    "time": "night of July 1 and early July 2",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: Johnson's Division",
+      "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/confederate-headquarters/johnsons-division/"
+    },
+    "read": "Moved to the northeast of town during the night to take possession of wooded hill that commanded Cemetery Ridge. July 2. Early in the morning skirmishers advanced and a desultory fire kept up. (39°49’13.4″N 77°13’00.7″W)",
+    "grade": 1,
+    "note": "The tablet stands west of Rock Creek on the slope the division climbed at dusk on July 2, so the morning line is drawn east of the creek, where the brigades stood before they crossed (row dk-johnson-start).",
+    "role": "position",
+    "pieceId": "johnson",
+    "side": "c",
+    "echelon": "division",
+    "when": {
+      "day": "1863-07-02",
+      "part": "morning",
+      "precision": "part"
+    },
+    "derive": "page-line"
+  },
+  {
+    "id": "fh-early-tablet",
+    "battle": "gettysburg-1863",
+    "chapter": 10,
+    "piece": "Hays's and Hoke's brigades before the town",
+    "kind": "Marker (tablet) with position text",
+    "lat": 39.829028,
+    "lon": -77.226528,
+    "latlon_derivation": "Stone Sentinels coordinate line '(39°49’44.5″N 77°13’35.5″W)' converted from degrees, minutes, seconds.",
+    "time": "July 2, early morning",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: Early's Division",
+      "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/confederate-headquarters/earlys-division/"
+    },
+    "read": "July 2. In the early morning Hays’ and Hoke’sBrigades took position to front and left of town. (39°49’44.5″N 77°13’35.5″W)",
+    "grade": 1,
+    "note": "The page runs 'Hoke’s' and 'Brigades' together. The line is drawn from this tablet to Hays's and Hoke's tablets (rows dk-hays-tablet, dk-hoke-tablet).",
+    "role": "position",
+    "pieceId": "early",
+    "side": "c",
+    "echelon": "division",
+    "when": {
+      "day": "1863-07-02",
+      "part": "morning",
+      "precision": "part"
+    },
+    "derive": "page-line"
+  },
+  {
+    "id": "fh-rodes-tablet",
+    "battle": "gettysburg-1863",
+    "chapter": 10,
+    "piece": "Rodes's division in and west of the town",
+    "kind": "Marker (tablet) text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 2",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: Rodes's Division",
+      "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/confederate-headquarters/rodes-division/"
+    },
+    "read": "July 2. The Division occupied ground near and west of town and was not engaged.",
+    "grade": 1,
+    "note": "The tablet stands on Oak Ridge at the July 1 line, so its coordinate is not used.",
+    "role": "position",
+    "pieceId": "rodes",
+    "side": "c",
+    "echelon": "division",
+    "when": {
+      "day": "1863-07-02",
+      "precision": "day"
+    }
+  },
+  {
+    "id": "fh-doles-tablet",
+    "battle": "gettysburg-1863",
+    "chapter": 10,
+    "piece": "Doles's brigade on West Middle Street",
+    "kind": "Marker (tablet) text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 2",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: Doles's Brigade",
+      "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/confederate-headquarters/doles-brigade/"
+    },
+    "read": "July 2. Lay all day in the town on West Middle Street. After dark moved out to aid in a contemplated attack on Cemetery Hill.",
+    "grade": 1,
+    "note": "The street is row fh-west-middle. Rodes's division line is drawn along it; the other brigades' places in the town are not given.",
+    "role": "position",
+    "pieceId": "rodes",
+    "side": "c",
+    "echelon": "brigade",
+    "when": {
+      "day": "1863-07-02",
+      "precision": "day"
+    }
+  },
+  {
+    "id": "fh-hill-tablet",
+    "battle": "gettysburg-1863",
+    "chapter": 10,
+    "piece": "Hill's corps on Seminary Ridge",
+    "kind": "Marker (tablet) text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: Hill's Third Corps",
+      "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/confederate-headquarters/hills-3rd-corps/"
+    },
+    "read": "July 2. Anderson’s Division extended to the right along the crest of hills facing Cemetery Ridge Pender’s Division occupying the crest from the Seminary and joining Anderson’s Division with Heth’s Division in reserve the artillery in position on Seminary Ridge.",
+    "grade": 1,
+    "note": "The page gives no coordinate line.",
+    "role": "claim"
+  },
+  {
+    "id": "fh-pender-tablet",
+    "battle": "gettysburg-1863",
+    "chapter": 10,
+    "piece": "Pender's division on the ridge",
+    "kind": "Marker (tablet) with position text",
+    "lat": 39.82175,
+    "lon": -77.24575,
+    "latlon_derivation": "Stone Sentinels coordinate line '(39°49’18.3″N 77°14’44.7″W)' converted from degrees, minutes, seconds.",
+    "time": "July 2",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: Pender's Division",
+      "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/confederate-headquarters/penders-division/"
+    },
+    "read": "July 2. In position on the ridge not engaged except heavy skirmishing along the line. (39°49’18.3″N 77°14’44.7″W)",
+    "grade": 1,
+    "note": "The line is drawn from the Seminary (row f-seminary) south through this tablet and Lane's and Scales's (rows c-lane-bde-tablet, c-scales-bde-tablet).",
+    "role": "position",
+    "pieceId": "pender",
+    "side": "c",
+    "echelon": "division",
+    "when": {
+      "day": "1863-07-02",
+      "precision": "day"
+    },
+    "derive": "page-line"
+  },
+  {
+    "id": "fh-anderson-tablet",
+    "battle": "gettysburg-1863",
+    "chapter": 10,
+    "piece": "Anderson's division extends the line south",
+    "kind": "Marker (tablet) text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 2, morning",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: Anderson's Division",
+      "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/confederate-headquarters/andersons-division/"
+    },
+    "read": "July 2. In the morning a new line of battle formed extending further to the right. About noon Longstreet’s Corps placed on the right nearly at right angles to the line directed to assault the Union left",
+    "grade": 1,
+    "note": "The page gives no coordinate line. The line is drawn from Pender's right through Perry's tablet to Wilcox's (rows fh-perry-tablet, c-wilcox-tablet). Its 'about noon' for Longstreet's Corps being placed is earlier than Longstreet's own report (fh-longstreet-report).",
+    "claim_group": "fh-longstreet-hour",
+    "role": "position",
+    "pieceId": "anderson",
+    "side": "c",
+    "echelon": "division",
+    "when": {
+      "day": "1863-07-02",
+      "part": "morning",
+      "precision": "part"
+    }
+  },
+  {
+    "id": "fh-perry-tablet",
+    "battle": "gettysburg-1863",
+    "chapter": 10,
+    "piece": "Perry's brigade forms in the forenoon",
+    "kind": "Marker (tablet) with position text",
+    "lat": 39.811111,
+    "lon": -77.25325,
+    "latlon_derivation": "Stone Sentinels coordinate line '(39°48’40.0″N 77°15’11.7″W)' converted from degrees, minutes, seconds.",
+    "time": "July 2, forenoon",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: Perry's Brigade",
+      "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/confederate-headquarters/perrys-brigade/"
+    },
+    "read": "July 2. Formed line in forenoon in the eastern border of these woods. ... (39°48’40.0″N 77°15’11.7″W)",
+    "grade": 1,
+    "note": "The page carries two tablet texts, one saying 'eastern border' and one 'western border' of the woods.",
+    "role": "position",
+    "pieceId": "anderson",
+    "side": "c",
+    "echelon": "brigade",
+    "when": {
+      "day": "1863-07-02",
+      "part": "morning",
+      "precision": "part"
+    },
+    "derive": "page-line"
+  },
+  {
+    "id": "fh-lee-report",
+    "battle": "gettysburg-1863",
+    "chapter": 10,
+    "piece": "Lee's line around the Union position and his plan for July 2",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Gen. Robert E. Lee",
+      "page": "p. 318",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/318/mode/1up"
+    },
+    "read": "two of whose divisions (those of Hood and McLaws) encamped about 4 miles in the rear during the night. ... General Ewell's corps constituted our left, Johnson's division being opposite the height adjoining Cemetery Hill, Early's in the center, in front of the north face of the latter, and Rodes upon his right. Hill's corps faced the west side of Cemetery Hill, and extended nearly parallel to the Emmitsburg road, making an angle with Ewell's. Pender's division formed his left, Anderson's his right, Heth's, under Brigadier-General Pettigrew, being in reserve. ... It was determined to make the principal attack upon the enemy's left ... Longstreet was directed to place the divisions of McLaws and Hood on the right of Hill, partially enveloping the enemy's left, which he was to drive in.",
+    "grade": 2,
+    "note": "",
+    "role": "claim"
+  },
+  {
+    "id": "fh-longstreet-report",
+    "battle": "gettysburg-1863",
+    "chapter": 10,
+    "piece": "Longstreet waits for Law, and the guides' road",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 2, about noon",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Lieut. Gen. James Longstreet",
+      "page": "p. 358",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/358/mode/1up"
+    },
+    "read": "McLaws' division, however, reached Marsh Creek, 4 miles from Gettysburg, a little after dark, and Hood's division got within nearly the same distance of the town about 12 o'clock at night. Law's brigade was ordered forward to its division during the day, and joined about noon on the 2d. ... I delayed until General Law's brigade joined its division. As soon after his arrival as we could make our preparations, the movement was begun. Engineers, sent out by the commanding general and myself, guided us by a road which would have completely disclosed the move. Some delay ensued in seeking a more concealed route. McLaws' division got into position opposite the enemy's left about 4 p. m.",
+    "grade": 2,
+    "note": "His 4 p. m. differs from Kershaw's 'about 3 p. m.' (fh-kershaw-report) and the Army of Northern Virginia tablet's 'about 3 P. M.' (fh-anv-tablet).",
+    "claim_group": "fh-longstreet-hour",
+    "role": "claim"
+  },
+  {
+    "id": "fh-kershaw-report",
+    "battle": "gettysburg-1863",
+    "chapter": 10,
+    "piece": "Kershaw's brigade leads the march, halts, and countermarches",
+    "kind": "Report",
+    "lat": 39.819,
+    "lon": -77.283861,
+    "latlon_derivation": "named-ground at the Black Horse Tavern, the hotel of Maffett's report.",
+    "time": "July 2, sunrise to about 3 p.m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Brig. Gen. J. B. Kershaw",
+      "page": "p. 366-367",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/366/mode/1up"
+    },
+    "read": "The command was ordered to move at 4 o'clock on the morning of the 2d, but did not leave camp until about sunrise. We reached the hill overlooking Gettysburg ... and moved to the right of the Third Corps, and were halted until about noon. We were then directed to move under cover of the hills toward the right ... Arriving at the hill beyond the hotel, at the stone bridge on the Fairfield road, the column was halted while Generals Longstreet and McLaws reconnoitered the route. After some little delay, the major-general commanding returned, and directed a countermarch, and the command was marched to the left, beyond the point at which we had before halted, and thence, under cover of the woods, to the right of our line of battle. ... About 3 p. m. the head of my column came into the open field in front of a stone wall, and in view of the enemy.",
+    "grade": 2,
+    "note": "Pages 366 and 367. The halt is drawn at the tavern (fh-black-horse-tavern), the hotel Maffett names; the hill beyond it and the bridge are not placed closer. The first halt 'to the right of the Third Corps' is drawn on the Fairfield road west of Willoughby Run (fh-fairfield-road); the report gives no closer place. The McLaws marker (fh-mclaws-marker) tells the march with no countermarch.",
+    "claim_group": "fh-countermarch",
+    "role": "path",
+    "pieceId": "mclaws",
+    "side": "c",
+    "echelon": "brigade",
+    "when": {
+      "day": "1863-07-02",
+      "from": "12:00",
+      "to": "15:00",
+      "precision": "hour"
+    },
+    "derive": "named-ground",
+    "at": "fh-black-horse-tavern"
+  },
+  {
+    "id": "fh-maffett-report",
+    "battle": "gettysburg-1863",
+    "chapter": 10,
+    "piece": "The 3d South Carolina countermarches at Bream's Hotel",
+    "kind": "Report",
+    "lat": 39.819,
+    "lon": -77.283861,
+    "latlon_derivation": "named-ground at the Black Horse Tavern.",
+    "time": "July 2",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Maj. R. C. Maffett, Third South Carolina",
+      "page": "p. 372",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/372/mode/1up"
+    },
+    "read": "when at Bream's Hotel (afterward our hospital), on the road leading from Gettysburg to Fairfield, we were countermarched nearly to the pike that we had left early in the morning, to gain the cover of a range of hills, when we again moved by the right flank to a position 1½ miles in front of the hotel above mentioned.",
+    "grade": 2,
+    "note": "Bream's is the Black Horse Tavern (fh-black-horse-tavern). The text layer reads '1½' as '1-J'.",
+    "claim_group": "fh-countermarch",
+    "role": "path",
+    "pieceId": "mclaws",
+    "side": "c",
+    "echelon": "regiment",
+    "when": {
+      "day": "1863-07-02",
+      "precision": "day"
+    },
+    "derive": "named-ground",
+    "at": "fh-black-horse-tavern"
+  },
+  {
+    "id": "fh-pendleton-report",
+    "battle": "gettysburg-1863",
+    "chapter": 10,
+    "piece": "Longstreet's column on the ravine road",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Brig. Gen. William N. Pendleton",
+      "page": "p. 350",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/350/mode/1up"
+    },
+    "read": "He was advancing by the ravine road (as most out of view), time having been already lost in attempting another, which proved objectionable, because exposed to observation.",
+    "grade": 2,
+    "note": "Pendleton names no countermarch.",
+    "claim_group": "fh-countermarch",
+    "role": "claim"
+  },
+  {
+    "id": "fh-mclaws-marker",
+    "battle": "gettysburg-1863",
+    "chapter": 10,
+    "piece": "The McLaws marker at the Black Horse Tavern",
+    "kind": "Marker (tablet) with position text",
+    "lat": 39.819,
+    "lon": -77.283861,
+    "latlon_derivation": "Stone Sentinels coordinate line '(39°49’08.4″N 77°17’01.9″W)' converted from degrees, minutes, seconds.",
+    "time": "July 2, morning",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: McLaws's Division",
+      "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/confederate-headquarters/mclaws-division/"
+    },
+    "read": "July 2 In the morning McLaws’s Division moved on the road towards Gettysburg but turning to the right half mile this side of Willoughby Run and crossing that stream lower down formed line as marked on the Battlefield. (39°49’08.4″N 77°17’01.9″W)",
+    "grade": 1,
+    "note": "The marker names no halt and no countermarch, where Kershaw's and Maffett's reports do (fh-kershaw-report, fh-maffett-report).",
+    "claim_group": "fh-countermarch",
+    "role": "path",
+    "pieceId": "mclaws",
+    "side": "c",
+    "echelon": "division",
+    "when": {
+      "day": "1863-07-02",
+      "part": "morning",
+      "precision": "part"
+    },
+    "derive": "page-line"
+  },
+  {
+    "id": "fh-anv-tablet",
+    "battle": "gettysburg-1863",
+    "chapter": 10,
+    "piece": "Longstreet's two divisions take the field",
+    "kind": "Marker (tablet) text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: Army of Northern Virginia",
+      "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/confederate-headquarters/army-of-northern-virginia/"
+    },
+    "read": "July 2. McLaws’s and Hood’s Divisions Longstreet’s Corps took the field about 3 P. M. and formed facing the Union left.",
+    "grade": 1,
+    "note": "The tablet's coordinate is the monument's, not a position, so none is taken.",
+    "claim_group": "fh-longstreet-hour",
+    "role": "claim"
   }
 ]

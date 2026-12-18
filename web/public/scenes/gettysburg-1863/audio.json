@@ -566,5 +566,53 @@
   "culps-dusk-n11.m4a": {
     "ms": 11947,
     "textHash": "ae65917b5bbee8a08cc3bb498c2502b97123193e0772385df4748fa3eca9ed4f"
+  },
+  "fishhook-n0.m4a": {
+    "ms": 3797,
+    "textHash": "664193f382f7f1b313ef7bd90384134626c55e24404412c6d89c0eb7b2a55985"
+  },
+  "fishhook-n1.m4a": {
+    "ms": 8043,
+    "textHash": "013717fc861b5af4cbdbd7c04feb4b8b30a4edfd1c5818f0d621842958875de6"
+  },
+  "fishhook-n2.m4a": {
+    "ms": 10325,
+    "textHash": "27674017f279e54139333a76147937c720850db56793b713f40e49d03de99fb0"
+  },
+  "fishhook-n3.m4a": {
+    "ms": 8448,
+    "textHash": "eeb4ee68e94c64dcc103a0744a13b7c671187d5d6b915a3ff1007c15c58d1bf5"
+  },
+  "fishhook-n4.m4a": {
+    "ms": 6123,
+    "textHash": "19d64aa93f8aa794d2afd360ab083aa3ec2ed549a8e1d560192d2805f949c102"
+  },
+  "fishhook-n5.m4a": {
+    "ms": 6357,
+    "textHash": "2bae61526bebf02947dcc204dc07d543af2616957ae8072f6d64cf84fc716a2a"
+  },
+  "fishhook-n6.m4a": {
+    "ms": 10112,
+    "textHash": "497b38ff5f2ad50c44c6e5464a91ff04eaca851c20b8557089c7e7628f2bbb22"
+  },
+  "fishhook-n7.m4a": {
+    "ms": 11093,
+    "textHash": "e8887d4901907e3dfa13fed6e0b9d0125b5fb98623e5988f70a4da037799fd7a"
+  },
+  "fishhook-n8.m4a": {
+    "ms": 8939,
+    "textHash": "b5c6ad32e41fb65b8562259b1897714a2e866433ce7ece7fa54f8bc06d5c152a"
+  },
+  "fishhook-n9.m4a": {
+    "ms": 9045,
+    "textHash": "9a4432e37ab35da49a8f389e171ccc037aee8051b3992226fe8fe4d5f469f9d8"
+  },
+  "fishhook-n10.m4a": {
+    "ms": 7957,
+    "textHash": "51428a249e1e1b48aa144429c27af6a86f8a3a643f811df8dea742bab6366b34"
+  },
+  "fishhook-n11.m4a": {
+    "ms": 8064,
+    "textHash": "bbac4fde7c2a7abdedf21293be811a8a39ed06fb08fdd22ed6a00e9dbaddbca7"
   }
 }

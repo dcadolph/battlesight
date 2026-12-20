@@ -10451,6 +10451,13 @@
           "clip": "wheatfield-peach-orchard-n6.m4a",
           "refs": [
             {
+              "text": "Wofford's",
+              "person": {
+                "name": "William T. Wofford",
+                "link": "https://en.wikipedia.org/wiki/William_T._Wofford"
+              }
+            },
+            {
               "text": "Caldwell's",
               "person": {
                 "name": "John C. Caldwell",
@@ -14697,7 +14704,16 @@
         {
           "at": 99800,
           "text": "It was the last charge. Johnson wrote that no further assault was made. After about seven hours, the Twelfth Corps had its breastworks back, and the Union right had held.",
-          "clip": "culps-morning-n11.m4a"
+          "clip": "culps-morning-n11.m4a",
+          "refs": [
+            {
+              "text": "Johnson",
+              "person": {
+                "name": "Edward Johnson",
+                "link": "https://en.wikipedia.org/wiki/Edward_Johnson_%28general%29"
+              }
+            }
+          ]
         }
       ],
       "pieces": [

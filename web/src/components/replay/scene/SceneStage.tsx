@@ -36,6 +36,7 @@ import { camAt, groundOf, tiltWeight } from './engine';
 import type { CamMode } from './engine';
 import { namedPeople, scrollToShow, spokenAt } from './people';
 import type { Named } from './people';
+import { reachStop, seek } from './seek';
 import FarCard from './FarCard';
 import { addPeriodLayers, applyTerrain, groundKey, groundStyle, TERRAIN_EXAGGERATION, WARM_WASH } from './ground';
 import type { PeriodBundle } from './ground';
@@ -275,9 +276,10 @@ function scaleFor(zoom: number, lat: number, maxPx: number): [number, string] {
 /** PeopleList lists the people a chapter has named so far, each with a link to a biography. When
  * the story names someone new, the panel scrolls down to that name, the newest at the foot of the
  * list, and when a sentence names someone already listed, it scrolls just far enough to show
- * them, so a long list never hides a person just spoken. spoken holds the names the playing
- * sentence speaks, joined by a bar. follow false leaves the scroll alone, which only the people
- * gate's control asks. */
+ * them, so a long list never hides a person just spoken. When a sentence's names do not all fit,
+ * it shows the newest name, the one the sentence spoke last. spoken holds the names the playing
+ * sentence speaks, in the order it speaks them, joined by a bar. follow false leaves the scroll
+ * alone, which only the people gate's control asks. */
 function PeopleList({ people, spoken, onOpen, follow }: { people: Named[]; spoken: string; onOpen: () => void; follow: boolean }) {
   const listEl = useRef<HTMLUListElement>(null);
   const seen = useRef(0);
@@ -288,9 +290,8 @@ function PeopleList({ people, spoken, onOpen, follow }: { people: Named[]; spoke
     if (!follow || !panel || !listEl.current || !spoken) return;
     const p = panel.getBoundingClientRect();
     const rows = spoken.split('|').map((n) => listEl.current!.querySelector(`[data-person="${CSS.escape(n)}"]`)?.getBoundingClientRect()).filter((r): r is DOMRect => !!r);
-    if (!rows.length) return;
-    const top = Math.min(...rows.map((r) => r.top)) - p.top + panel.scrollTop, bottom = Math.max(...rows.map((r) => r.bottom)) - p.top + panel.scrollTop;
-    panel.scrollTop = scrollToShow(panel.scrollTop, panel.clientHeight, top, bottom);
+    const at = (y: number) => y - p.top + panel.scrollTop;
+    panel.scrollTop = scrollToShow(panel.scrollTop, panel.clientHeight, rows.map((r): [number, number] => [at(r.top), at(r.bottom)]));
   }, [people.length, spoken, follow]);
   if (!people.length) return <p className="text-[14px] leading-relaxed text-[#efe4c8]/60">No one named yet. People appear here as the story names them.</p>;
   return (
@@ -811,11 +812,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
       if (L.ready) map.triggerRepaint();
       const n = narrRef.current;
       if (n) L.t = n.sync(ch.sentences, L.t, moving ? dt * L.rate : 0, L.playing && !L.swapping, L.rate, ch.endMs);
-      if (L.stopAt !== null && L.t >= L.stopAt) {
-        L.t = L.stopAt;
-        L.stopAt = null;
-        setPlaying(false);
-      }
+      if (reachStop(L)) setPlaying(false);
       const R = railRef.current;
       if (R && headEl.current && fillEl.current) {
         const x = railX(R, chIdxRef.current, L.t), seg = R.segs.find((s) => s.i === chIdxRef.current);
@@ -860,8 +857,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
 
   const jump = (t: number) => {
     const L = loop.current;
-    L.t = t;
-    L.follow = true;
+    seek(L, t);
     L.fs.labels.snap = true;
     const ch = chRef.current;
     setEnded(!!ch && t >= ch.endMs);

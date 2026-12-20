@@ -411,4 +411,7 @@ export interface ClipInfo {
   ms: number;
   /** SHA-256 of the sentence text the clip speaks, in hex. */
   textHash: string;
+  /** words is the start of each spoken word in ms from the clip's start, in order, when the clip
+   * has word times. */
+  words?: number[];
 }

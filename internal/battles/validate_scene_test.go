@@ -316,6 +316,24 @@ func TestValidateScene(t *testing.T) { //nolint:funlen // Test function.
 			ch := &in.Scene.Chapters[0]
 			ch.Sentences[1].Refs = []SentenceRef{{Text: "Blue", Person: &Person{Name: ch.Marks[0].Person.Name, Link: "https://example.org/other"}}}
 		},
+	}, { // Test 47: Word times in order inside the clip pass.
+		WantRules: nil, Change: func(in *SceneCheck) {
+			c := in.Audio["c1-n0.m4a"]
+			c.Words = []int{0, 420, 910, 1500}
+			in.Audio["c1-n0.m4a"] = c
+		},
+	}, { // Test 48: S6 word times out of order.
+		WantRules: []string{"S6"}, Change: func(in *SceneCheck) {
+			c := in.Audio["c1-n0.m4a"]
+			c.Words = []int{0, 910, 420}
+			in.Audio["c1-n0.m4a"] = c
+		},
+	}, { // Test 49: S6 a word time past the clip's end.
+		WantRules: []string{"S6"}, Change: func(in *SceneCheck) {
+			c := in.Audio["c1-n0.m4a"]
+			c.Words = []int{0, 420, 8000}
+			in.Audio["c1-n0.m4a"] = c
+		},
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {

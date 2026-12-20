@@ -45,13 +45,40 @@ test('the playing sentence speaks the people its refs name, once each, and none 
   assert.deepEqual(spokenAt(ch, 8000), []);
 });
 
-test('the panel scrolls as little as it can to show the spoken rows, and shows their top when they do not fit', () => {
+test('the playing sentence lists its people in the order it last speaks them, whatever the order of its refs', () => {
+  const blue = { name: 'Colonel Blue', link: 'https://example.org/b' };
+  const gray = { name: 'General Gray', link: 'https://example.org/g' };
+  const ch = {
+    sentences: [
+      { at: 0, text: 'Gray sent Blue in.', clip: 'c', refs: [{ text: 'Blue', person: blue }, { text: 'Gray', person: gray }] },
+      { at: 1000, text: 'Blue saw Gray, and Blue fell back.', clip: 'c', refs: [{ text: 'Blue saw', person: blue }, { text: 'Gray', person: gray }, { text: 'Blue fell', person: blue }] },
+    ],
+  } as unknown as Chapter;
+  assert.deepEqual(spokenAt(ch, 0), ['General Gray', 'Colonel Blue']);
+  assert.deepEqual(spokenAt(ch, 1000), ['General Gray', 'Colonel Blue']);
+});
+
+test('the panel scrolls as little as it can to show the spoken rows', () => {
+  // No rows leave the scroll alone.
+  assert.equal(scrollToShow(100, 300, []), 100);
   // Rows already in view leave the scroll alone.
-  assert.equal(scrollToShow(100, 300, 150, 250), 100);
+  assert.equal(scrollToShow(100, 300, [[150, 190], [210, 250]]), 100);
   // Rows above the view bring their top to the panel's top.
-  assert.equal(scrollToShow(400, 300, 50, 110), 50);
+  assert.equal(scrollToShow(400, 300, [[50, 110]]), 50);
   // Rows below the view bring their bottom to the panel's foot.
-  assert.equal(scrollToShow(0, 300, 350, 410), 110);
-  // Rows taller than the panel show their top.
-  assert.equal(scrollToShow(0, 300, 200, 600), 200);
+  assert.equal(scrollToShow(0, 300, [[350, 410]]), 110);
+});
+
+test('when the spoken rows do not fit, the panel shows the newest name, the one spoken last', () => {
+  // The newest name sits at the foot of the rows: its bottom goes to the panel's foot.
+  assert.equal(scrollToShow(0, 300, [[0, 40], [560, 600]]), 300);
+  // The newest name sits at the top of the rows: its top goes to the panel's top.
+  assert.equal(scrollToShow(0, 300, [[560, 600], [100, 140]]), 100);
+  // The newest name sits between the others: the panel moves as little as it can to show it.
+  assert.equal(scrollToShow(0, 300, [[0, 40], [900, 940], [400, 440]]), 140);
+  assert.equal(scrollToShow(200, 300, [[0, 40], [900, 940], [400, 440]]), 200);
+  for (const rows of [[[0, 40], [560, 600]], [[560, 600], [100, 140]], [[0, 40], [900, 940], [400, 440]]] as [number, number][][]) {
+    const s = scrollToShow(0, 300, rows), [top, bottom] = rows[rows.length - 1];
+    assert.ok(top >= s && bottom <= s + 300, `newest row ${top} to ${bottom} in view at ${s}`);
+  }
 });

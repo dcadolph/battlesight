@@ -33,26 +33,41 @@ export function namedPeople(ch: Pick<Chapter, 'marks' | 'sentences'>): Named[] {
   return [...first.values()].sort((a, b) => a.t - b.t);
 }
 
-/** spokenAt returns the names of the people the sentence playing at t names by its refs, in the
- * order it names them, or none before the first sentence. */
+/** spokenAt returns the names of the people the sentence playing at t names by its refs, once
+ * each, in the order the sentence last speaks them, so the newest name comes last, or none before
+ * the first sentence. */
 export function spokenAt(ch: Pick<Chapter, 'marks' | 'sentences'>, t: number): string[] {
   let s: Chapter['sentences'][number] | undefined;
   for (const x of ch.sentences) if (t >= x.at) s = x;
   if (!s) return [];
   const marks = new Map((ch.marks ?? []).map((m) => [m.id, m]));
-  const out: string[] = [];
+  const last = new Map<string, number>();
   for (const r of s.refs ?? []) {
     const p = r.person ?? (r.mark ? marks.get(r.mark)?.person : undefined);
-    if (p && !out.includes(p.name)) out.push(p.name);
+    if (p) last.set(p.name, Math.max(last.get(p.name) ?? -1, s.text.indexOf(r.text)));
   }
-  return out;
+  return [...last].sort((a, b) => a[1] - b[1]).map(([name]) => name);
 }
 
-/** scrollToShow returns the scroll that shows the rows from top to bottom, in the list's scroll
- * space, in a panel height tall now scrolled to scroll. It moves as little as it can, and when the
- * rows do not all fit it shows their top. */
-export function scrollToShow(scroll: number, height: number, top: number, bottom: number): number {
-  if (bottom - top > height) return top;
+/** Rows are the top and bottom of each row the playing sentence names, in the list's scroll space,
+ * in the order the sentence speaks them, so the last is the newest name. */
+export type Rows = [number, number][];
+
+/** scrollToShow returns the scroll that shows rows in a panel height tall now scrolled to scroll.
+ * It moves as little as it can. When the rows do not all fit, it shows the newest name, the one
+ * the sentence spoke last, with as many of the other rows beside it as fit. */
+export function scrollToShow(scroll: number, height: number, rows: Rows): number {
+  if (!rows.length) return scroll;
+  const top = Math.min(...rows.map((r) => r[0])), bottom = Math.max(...rows.map((r) => r[1]));
+  if (bottom - top <= height) return fit(scroll, height, top, bottom);
+  const [newTop, newBottom] = rows[rows.length - 1];
+  if (newBottom >= bottom) return newBottom - height;
+  if (newTop <= top) return newTop;
+  return fit(scroll, height, newTop, newBottom);
+}
+
+/** fit returns the scroll nearest scroll that shows top to bottom in a panel height tall. */
+function fit(scroll: number, height: number, top: number, bottom: number): number {
   if (top < scroll) return top;
   if (bottom > scroll + height) return bottom - height;
   return scroll;

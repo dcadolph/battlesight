@@ -105,6 +105,9 @@ type ClipInfo struct {
 	Ms int `json:"ms"`
 	// TextHash is the SHA-256 of the sentence text the clip speaks, in hex.
 	TextHash string `json:"textHash"`
+	// Words is the start of each spoken word in milliseconds from the clip's start, in order, when
+	// the clip has word times. A jump starts the voice at the word under the playhead.
+	Words []int `json:"words,omitempty"`
 }
 
 // SceneCheck is what ValidateScene checks a scene against.
@@ -537,7 +540,7 @@ func overlapsAt(frame LatLon, a, b Piece, t int) bool {
 }
 
 // checkClips applies S6: each clip ends 400 ms before the next sentence and speaks the text the
-// manifest recorded.
+// manifest recorded, and its word times, when it has them, run in order inside the clip.
 func checkClips(audio map[string]ClipInfo, ch Chapter, add adder) {
 	for i, s := range ch.Sentences {
 		where := fmt.Sprintf("%s/sentence %d", ch.ID, i)
@@ -559,6 +562,12 @@ func checkClips(audio map[string]ClipInfo, ch Chapter, add adder) {
 		}
 		if info.TextHash != TextHash(s.Text) {
 			add("S6", where, "the sentence text does not match the clip's recorded text")
+		}
+		for k, w := range info.Words {
+			if w < 0 || w >= info.Ms || (k > 0 && w <= info.Words[k-1]) {
+				add("S6", where, "word %d at %d ms is out of order or outside the clip", k, w)
+				break
+			}
 		}
 	}
 }

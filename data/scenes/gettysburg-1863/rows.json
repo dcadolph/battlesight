@@ -19497,5 +19497,584 @@
     "note": "The tablet's coordinate is the monument's, not a position, so none is taken.",
     "claim_group": "fh-longstreet-hour",
     "role": "claim"
+  },
+  {
+    "id": "fire-gamble-archer",
+    "battle": "gettysburg-1863",
+    "chapter": 1,
+    "piece": "Gamble's dismounted brigade and Heth's advance engaged west of the seminary",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 1, between 8 and 9 a. m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Brig. Gen. John Buford, commanding First Cavalry Division",
+      "page": "p. 927",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/927/mode/1up"
+    },
+    "read": "On July 1, between 8 and 9 a. m., reports came in from the First Brigade (Colonel Gamble's) that the enemy was coming down from toward Cashtown in force. Colonel Gamble made an admirable line of battle, and moved off proudly to meet him. The two lines soon became hotly engaged, we having the advantage of position, he of numbers. The First Brigade held its own for more than two hours",
+    "grade": 2,
+    "note": "Heth (part 2, p. 637) puts Archer's brigade on the right of the turnpike and Davis's on the left when they advanced. Gamble's line ran from the railroad to the Fairfield road (row u-gamble-report), so the brigade in its front south of the pike is Archer's.",
+    "role": "fire",
+    "when": {
+      "day": "1863-07-01",
+      "from": "08:00",
+      "to": "09:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "fire-iron-archer",
+    "battle": "gettysburg-1863",
+    "chapter": 1,
+    "piece": "The Iron Brigade and Archer's brigade in the woods",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 1, about 10 a. m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Maj. John Mansfield, Second Wisconsin Infantry",
+      "page": "p. 273-274",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/273/mode/1up"
+    },
+    "read": "About 10 a. m., when near the town of Gettysburg, the brigade was filed into the field on the left and west of Gettysburg ... Here the Federal cavalry were in line with a battery, actively engaged with the enemy's advancing infantry. ... and when on its crest we received a volley of musketry from the enemy's line ... in the face of a most terrific fire of musketry ... In this charge we captured a large number of prisoners, including several officers, among them General Archer",
+    "grade": 2,
+    "note": "Morrow (p. 267) puts the brigade near the town about 9 a. m. and its charge into Willoughby's Run among 'a part of General Archer's brigade.' Shepard (part 2, p. 646) for Archer's brigade: 'We were not over 40 or 50 yards from the enemy's line when we opened fire.'",
+    "role": "fire",
+    "when": {
+      "day": "1863-07-01",
+      "from": "10:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "fire-wadsworth-right",
+    "battle": "gettysburg-1863",
+    "chapter": 1,
+    "piece": "Cutler's regiments and Davis's brigade north of the pike, and the charge on the cut",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 1, about 10.15 a. m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Brig. Gen. James S. Wadsworth, commanding First Division",
+      "page": "p. 265-266",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/265/mode/1up"
+    },
+    "read": "struck the Cashtown road about three-quarters of a mile west of Gettysburg at about 10 a. m. ... Here we met the advance guard of the enemy. Three regiments of the Second Brigade were ordered to deploy on the right of the road ... The right became sharply engaged before the line was formed, and at this time (about 10.15 a. m.) our gallant leader fell, mortally wounded. The right encountered a heavy force, were outnumbered, outflanked, and after a resolute contest ... fell back in good order to Seminary Ridge ... As they fell back, followed by the enemy, the Fourteenth New York State Militia, Colonel Fowler; Sixth Wisconsin Volunteers, Lieutenant-Colonel Dawes, and Ninety-fifth New York Volunteers, Colonel Biddle, gallantly charged on the advance of the enemy, and captured a large number of prisoners, including two entire regiments with their flags.",
+    "grade": 2,
+    "note": "Davis (part 2, p. 649) formed his line on the left of the turnpike 'About 10.30 o'clock' and fought Cutler's line 'in front of a railroad cut,' then left men in the cut who were captured, which he puts 'about 1 p. m.' Cutler (p. 281-282) and Dawes (p. 275-278) name the same fight and the charge with no hour. The charge's hour is Wadsworth's order of events after 10.15.",
+    "role": "fire",
+    "when": {
+      "day": "1863-07-01",
+      "from": "10:15",
+      "precision": "minute"
+    }
+  },
+  {
+    "id": "fire-calef-guns",
+    "battle": "gettysburg-1863",
+    "chapter": 1,
+    "piece": "Calef's sections on either side of the Chambersburg Pike and Heth's advance",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 1, about 8 a. m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Lieut. John H. Calef, Battery A, Second U. S. Artillery",
+      "page": "p. 1030-1031",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/1030/mode/1up"
+    },
+    "read": "This was about 8 a. m. ... I accordingly placed First Sergeant Newman, commanding left section, on immediate left of road, and Sergeant Pergel, commanding center section, still farther to the left. ... Riding over to Sergeant Pergel's section, I found that the enemy had advanced out of the woods in his front, and were making rapidly for his guns. He had already opened on them, and, by well-directed shots, had succeeded in checking them for the time.",
+    "grade": 2,
+    "note": "Pergel's section is the scene's south battery. Heth (part 2, p. 637) puts Archer's brigade on the right of the turnpike, in front of the guns south of the road.",
+    "role": "fire",
+    "side": "u",
+    "when": {
+      "day": "1863-07-01",
+      "from": "08:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "fire-baxter-rodes",
+    "battle": "gettysburg-1863",
+    "chapter": 2,
+    "piece": "Baxter's brigade against O'Neal's and Iverson's brigades on Oak Ridge",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 1, about noon to 4 p.m.",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: 2nd Brigade, 2nd Division, 1st Corps",
+      "part": "War Department tablet or monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/union-headquarters/2nd-brigade-2nd-division-1st-corps/"
+    },
+    "read": "July 1. Arrived about noon took position on right of Corps on Mummasburg Road with Second Brigade First Division on left. Repulsed an attack of Col. O’Neal’s Brigade then changed front and with the assistance of Second Brigade First Division captured 1000 prisoners and three stand of colors of Brig. Gen. Iverson’s Brigade.",
+    "grade": 1,
+    "note": "Coulter, Eleventh Pennsylvania, for the brigade (part 1, p. 292): 'about 12.30 p. m. the firing became general along the entire line ... a sally was made by part of the brigade ... which resulted in the capture of about 500 of the enemy.' Iverson (part 2, p. 579): 'soon came in contact with the enemy, strongly posted in woods and behind a concealed stone wall.'",
+    "role": "fire",
+    "when": {
+      "day": "1863-07-01",
+      "from": "12:00",
+      "to": "16:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "fire-pettigrew-iron",
+    "battle": "gettysburg-1863",
+    "chapter": 2,
+    "piece": "Pettigrew's brigade and the Iron Brigade in Reynolds Woods",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 1, 2 P. M.",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: Pettigrew's Brigade",
+      "part": "War Department tablet or monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/confederate-headquarters/pettigrews-brigade/"
+    },
+    "read": "July 1. Crossing Willoughby Run at 2 P. M. met the 1st Brigade 1st Division First Corps in Reynolds Woods and drove it back after a bloody struggle.",
+    "grade": 1,
+    "note": "Jones, Twenty-sixth North Carolina, for the brigade (part 2, p. 643): 'we remained in line of battle until 2 p. m., when orders to advance were received ... the enemy poured a galling fire into the left of the brigade from the opposite bank.'",
+    "role": "fire",
+    "when": {
+      "day": "1863-07-01",
+      "from": "14:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "fire-krzyzanowski-doles",
+    "battle": "gettysburg-1863",
+    "chapter": 2,
+    "piece": "Krzyzanowski's brigade and Doles's brigade north of the town",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 1, about 1 to 4 P. M.",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: 2nd Brigade, 3rd Division, 11th Corps",
+      "part": "War Department tablet or monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/union-headquarters/2nd-brigade-3rd-division-11th-corps/"
+    },
+    "read": "July 1. Arrived about 1 P. M. marched through the town to the front and took position on the line of the Corps on right of First Brigade and was engaged with Brig. Gen. Doles’s Brigade Major General Rodes’s Division and other forces for more than two hours. About 4 P. M. the Corps having been flanked and forced back by superior numbers it retired through the town to Cemetery Hill",
+    "grade": 1,
+    "note": "Doles (part 2, p. 581-582) formed about 1 p. m. and attacked with Gordon: 'He was driven from behind a rock fence, with heavy loss in killed and wounded.'",
+    "role": "fire",
+    "when": {
+      "day": "1863-07-01",
+      "from": "13:00",
+      "to": "16:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "fire-gordon-barlow",
+    "battle": "gettysburg-1863",
+    "chapter": 2,
+    "piece": "Gordon's brigade and Barlow's division on Barlow Knoll",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 1, about 3 P. M.",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: Gordon's Brigade",
+      "part": "War Department tablet or monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/confederate-headquarters/gordons-brigade/"
+    },
+    "read": "About 3 P. M. moved across the creek to support of Rodes’ left which was attacked from Barlow Knoll. Charged the Union forces upon this hill and after a most obstinate resistance succeeded in breaking the line.",
+    "grade": 1,
+    "note": "Gordon (part 2, p. 492): 'About 3 p. m. I was ordered to move my brigade forward ... The enemy made a most obstinate resistance until the colors on portions of the two lines were separated by a space of less than 50 paces.' Barlow's division tablet (row u-barlow-div-tablet) names Gordon's brigade.",
+    "role": "fire",
+    "when": {
+      "day": "1863-07-01",
+      "from": "15:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "fire-coster-early",
+    "battle": "gettysburg-1863",
+    "chapter": 2,
+    "piece": "Coster's brigade against Hays's and Hoke's brigades beyond the town",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 1, about 3.30 to 4.30 P. M.",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: 1st Brigade, 2nd Division, 11th Corps",
+      "part": "War Department tablet or monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/union-headquarters/1st-brigade-2nd-division-11th-corps/"
+    },
+    "read": "Advanced about 3.30 P. M. through the town and faced to the right and intercepted the advance of Brig. Gen. Hays’s and Brig. Gen. Hoke’s Brigades Major Gen. Early’s Division ... Retired to East Cemetery Hill about 4.30 P. M.",
+    "grade": 1,
+    "note": "Godwin for Hoke's brigade under Avery (part 2, p. 484): 'at 3 p. m. the order to advance was received. The enemy had formed line of battle on the hillside in front of the town, under cover of a strong fence ... the enemy stubbornly holding their position until we had climbed over into their midst.'",
+    "role": "fire",
+    "when": {
+      "day": "1863-07-01",
+      "from": "15:30",
+      "to": "16:30",
+      "precision": "minute"
+    }
+  },
+  {
+    "id": "fire-perrin-seminary",
+    "battle": "gettysburg-1863",
+    "chapter": 2,
+    "piece": "Perrin's and Scales's brigades and the First Corps line at the seminary",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 1, after 4 o'clock",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Col. Abner Perrin, Fourteenth South Carolina Infantry, commanding McGowan's brigade",
+      "page": "p. 661-662",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/661/mode/1up"
+    },
+    "read": "I remained in this position probably until after 4 o'clock, when I was ordered by General Pender to advance ... We now moved forward, preserving an alignment with General Scales ... While crossing the last fence, about 200 yards from a grove near the college, the brigade received the most destructive fire of musketry I have ever been exposed to. ... General Scales' brigade had halted to return the enemy's fire, near the fence, about 200 yards distance from the enemy.",
+    "grade": 2,
+    "note": "Doubleday (part 1, p. 250, row u-seminary-last-stand) puts the First Corps' last line in the intrenchments in front of the seminary 'About 4 p. m.', Meredith's brigade among it. Wadsworth (part 1, p. 266) ordered his command to retire 'at 3.45 o'clock'.",
+    "role": "fire",
+    "when": {
+      "day": "1863-07-01",
+      "from": "16:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "fire-carter-guns",
+    "battle": "gettysburg-1863",
+    "chapter": 2,
+    "piece": "Carter's battalion on Oak Hill and at the foot of the ridge, and its targets",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 1, afternoon",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Lieut. Col. Thomas H. Carter, commanding Artillery Battalion",
+      "page": "p. 602-603",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/602/mode/1up"
+    },
+    "read": "The batteries of Captain [W. P.] Carter and Captain [C. W.] Fry were ordered to a high point in front of Rodes' lines ... to enfilade the enemy's lines and batteries, which stretched along the small crest to the railroad cut. The batteries fired with very decided effect, compelling the infantry to take shelter in the railroad cut ... General Doles, on the left of the front line of General Rodes' division, reported a large force massing on his front and left, near the Heidlersburg road ... Carter's, Page's, and Reese's batteries were put in position at the foot of the high ridge, and in rear of Doles' brigade, to prevent the enemy from turning Rodes' extreme left. Here these batteries rendered excellent service, driving back both infantry and artillery.",
+    "grade": 2,
+    "note": "Stone's brigade tablet (row u-stone-tablet) has the brigade at the McPherson buildings on that crest 'subjected to a heavy front and enfilading artillery fire from the right.' Krzyzanowski's tablet (row u-krzyzanowski-tablet) has his brigade in Doles's front. The report gives no hour; the Carter tablet (row c-carter-tablet) has the battalion on the field soon after noon.",
+    "role": "fire",
+    "side": "c",
+    "when": {
+      "day": "1863-07-01",
+      "precision": "day"
+    }
+  },
+  {
+    "id": "fire-jones-barlow",
+    "battle": "gettysburg-1863",
+    "chapter": 2,
+    "piece": "Jones's battalion enfilading Barlow's division",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 1",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: 1st Division, 11th Corps",
+      "part": "War Department tablet or monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/union-headquarters/1st-division-11th-corps/"
+    },
+    "read": "Attacked by Dole’s and Gordon’s Georgia Brigades under enfilading fire from Jones’s Artillery Battalion.",
+    "grade": 1,
+    "note": "Jones's tablet (row c-jones-tablet) has the battalion on the field with Early's division about 2.45 p. m.",
+    "role": "fire",
+    "side": "c",
+    "when": {
+      "day": "1863-07-01",
+      "precision": "day"
+    }
+  },
+  {
+    "id": "fire-ward-hood",
+    "battle": "gettysburg-1863",
+    "chapter": 4,
+    "piece": "Ward's brigade against Robertson's and Benning's brigades at Devil's Den",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 2, between 4 and 5 P. M.",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: Ward's Brigade",
+      "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/union-headquarters/2nd-brigade-1st-division-3rd-corps/"
+    },
+    "read": "Between 4 and 5 P. M. the Brigade was fiercely attacked by Brig. Gen. Robertson’s and Brig. Gen. Benning’s Brigades Major Gen. Hood’s Division and after a prolonged conflict was forced back.",
+    "grade": 1,
+    "note": "Ward (part 1, p. 493): 'In this manner for the space of one and a half hours did we advance and retire'.",
+    "role": "fire",
+    "when": {
+      "day": "1863-07-02",
+      "from": "16:00",
+      "to": "17:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "fire-vincent-law",
+    "battle": "gettysburg-1863",
+    "chapter": 4,
+    "piece": "Vincent's brigade and Law's brigade on Little Round Top",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 2, after 4 P. M.",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: Vincent's Brigade",
+      "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/union-headquarters/3rd-brigade-1st-division-5th-corps/"
+    },
+    "read": "After 4 P. M. moved with the Division ... The Brigade was detached and took position on Little Round Top advancing to the crests at the south and southwest. The 20th Maine 83d Penna. 44th New York and 16th Michigan took position from left to right. They were immediately attacked by Brig. Gen. Law's Brigade",
+    "grade": 1,
+    "note": "Oates (part 2, p. 392-393) for the 15th Alabama of Law's brigade on the right of the line: 'I found the enemy in heavy force, posted in rear of large rocks ... he charged me five times'. Chamberlain (part 1, p. 624) for the 20th Maine: 'for an hour the fighting was severe.'",
+    "role": "fire",
+    "when": {
+      "day": "1863-07-02",
+      "from": "16:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "fire-kershaw-wheatfield",
+    "battle": "gettysburg-1863",
+    "chapter": 7,
+    "piece": "Kershaw's brigade and Caldwell's division across the wheat-field",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 2, about 4 o'clock",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Brig. Gen. J. B. Kershaw",
+      "page": "p. 368",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/368/mode/1up"
+    },
+    "read": "Accordingly, about 4 o'clock, when I received orders to advance, I moved at once in this direction ... In a few minutes after my line halted, the enemy advanced across the wheat-field in two lines of battle, with a very small interval between the lines, in such a manner as to take the Seventh South Carolina in flank. ... I hastened back to the Seventh Regiment, and reached it just as the enemy, having arrived at a point about 200 yards from us, poured in a volley and advanced to the charge. The Seventh received him handsomely, and long kept him in check in their front.",
+    "grade": 2,
+    "note": "Caldwell (part 1, p. 379, row wf-caldwell-report): Cross 'encountered the enemy, and opened upon him a terrific fire, driving him steadily to the farther end of the wheat-field.' The Second Corps brigades' tablets put the attack between 5 and 6 p. m.",
+    "role": "fire",
+    "when": {
+      "day": "1863-07-02",
+      "from": "16:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "fire-brooke-mclaws",
+    "battle": "gettysburg-1863",
+    "chapter": 7,
+    "piece": "Brooke's brigade against Semmes's, Kershaw's, and Wofford's brigades",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 2, between 5 and 6 P. M.",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: 4th Brigade, 1st Division, 2nd Corps",
+      "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/union-headquarters/4th-brigade-1st-division-2nd-corps/"
+    },
+    "read": "Between 5 and 6 P. M. went with Division to Wheatfield and advanced in reserve until the Division had forced back the Confederates to the further end when the Brigade advanced on the left of Third Brigade across a marsh to crest of a wooded hill. The Union line along the Emmitsburg Road having soon thereafter been forced back by Brig. Gen. Semmes’s Brig. Gen. Kershaw’s and Brig. Gen. Wofford’s Brigades which advanced in front and on the left flank the Brigade retired with the Division.",
+    "grade": 1,
+    "note": "",
+    "role": "fire",
+    "when": {
+      "day": "1863-07-02",
+      "from": "17:00",
+      "to": "18:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "fire-barksdale-orchard",
+    "battle": "gettysburg-1863",
+    "chapter": 7,
+    "piece": "Barksdale's brigade overrunning the Union line at the Peach Orchard",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 2, 5 o'clock",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: Barksdale’s Brigade",
+      "part": "Emmitsburg Road position marker text as transcribed on the page, with its coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/confederate-headquarters/barksdales-brigade/"
+    },
+    "read": "Barksdale’s Brigade swept out of the woods in the distance and across these fields before overrunning Union positions in the Peach Orchard. ... Advanced at 5 o’clock",
+    "grade": 1,
+    "note": "Graham's brigade tablet (row wf-graham-tablet) has the brigade at the Peach Orchard 'attacked by Major Gen. McLaws’s Division', Barksdale's brigade among it.",
+    "role": "fire",
+    "when": {
+      "day": "1863-07-02",
+      "from": "17:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "fire-willard-barksdale",
+    "battle": "gettysburg-1863",
+    "chapter": 7,
+    "piece": "Willard's brigade and Barksdale's brigade in the Plum Run swale",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 2, seven o'clock P.M.",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: 3rd Brigade, 3rd Division, 2nd Corps",
+      "part": "Sickles Avenue monument text as transcribed on the page, with its coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/union-headquarters/3rd-brigade-3rd-division-2nd-corps/"
+    },
+    "read": "The 3rd. Brigade of the 3rd. Division, 2nd. Corps was conducted by General Hancock at seven o’clock P.M., July 2nd. 1863, from near Ziegler’s Grove to the rear of a bushy swale along Plum Run ... and charged the 13th. 17th. and 18th Miss. regiments of Barksdale’s Brigade in line in the thicket and drove them through the swale",
+    "grade": 1,
+    "note": "",
+    "role": "fire",
+    "when": {
+      "day": "1863-07-02",
+      "from": "19:00",
+      "precision": "minute"
+    }
+  },
+  {
+    "id": "fire-wilcox-minnesota",
+    "battle": "gettysburg-1863",
+    "chapter": 7,
+    "piece": "Wilcox's brigade and the First Minnesota at Plum Run",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 2, after 6.20 p. m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Brig. Gen. Cadmus M. Wilcox",
+      "page": "p. 618",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/618/mode/1up"
+    },
+    "read": "This cannonading continued until 6.20 p. m., when McLaws' troops advanced to the attack. ... This stronghold of the enemy, together with his batteries, were almost won, when still another line of infantry descended the slope in our front at a double-quick, to the support of their fleeing comrades and for the defense of the batteries.",
+    "grade": 2,
+    "note": "Coates for the First Minnesota (part 1, p. 424-425, row wf-1mn-coates): 'To check the enemy, we were ordered to advance, which we did, moving at double-quick down the slope'.",
+    "role": "fire",
+    "when": {
+      "day": "1863-07-02",
+      "from": "18:20",
+      "precision": "minute"
+    }
+  },
+  {
+    "id": "fire-jones-greene",
+    "battle": "gettysburg-1863",
+    "chapter": 8,
+    "piece": "Jones's brigade against Greene's breastworks on Culp's Hill",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 2, 6 P. M.",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: Jones' Brigade",
+      "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/confederate-headquarters/jones-brigade/"
+    },
+    "read": "Crossed Rock Creek at 6 P. M. and assailed the Union position on the summit of Culp’s Hill charging up to the Union breastworks and continuing the struggle until dark.",
+    "grade": 1,
+    "note": "Greene (part 1, p. 856, row dk-greene-alone) held the summit works alone and was 'attacked on the whole of our front by a large force a few minutes before 7 p. m.'",
+    "role": "fire",
+    "when": {
+      "day": "1863-07-02",
+      "from": "18:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "fire-nicholls-greene",
+    "battle": "gettysburg-1863",
+    "chapter": 8,
+    "piece": "Nicholls's brigade before Greene's breastworks",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 2, about 6 P. M.",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: Nicholls' Brigade",
+      "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/confederate-headquarters/nicholls-brigade/"
+    },
+    "read": "July 2. About 6 P. M. changing to left of Jones’s Brigade crossed the creek attacked Union forces on Culp’s Hill drove in their outposts and reached and held a line about 100 yards from their breastworks against which a steady fire was maintained for hours and some vigorous but unsuccessful assaults made.",
+    "grade": 1,
+    "note": "Greene (part 1, p. 856, row dk-greene-alone): 'The enemy made four distinct charges between 7 and 9.30 p. m.'",
+    "role": "fire",
+    "when": {
+      "day": "1863-07-02",
+      "from": "18:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "fire-ireland-steuart",
+    "battle": "gettysburg-1863",
+    "chapter": 8,
+    "piece": "The 137th New York turned to face the brigade in the vacated works",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 2, about 8 p. m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Brig. Gen. George S. Greene",
+      "page": "p. 856-857",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/856/mode/1up"
+    },
+    "read": "About 8 p. m. the enemy appeared on our right flank, in the intrenchments (which were thrown back perpendicularly to Kane's line, occupied by Colonel Ireland with the One hundred and thirty-seventh Regiment New York Volunteers) from which Williams' division had been withdrawn, and attacked the right flank of the One hundred and thirty-seventh Regiment New York Volunteers. Colonel Ireland withdrew his right, throwing back his line perpendicular to the intrenchments in which he had been in position, and presenting his front to the enemy in their new position.",
+    "grade": 2,
+    "note": "Greene does not name the brigade. Steuart (part 2, p. 509-510, row dk-steuart-report) puts his left 'very near one line of the enemy's breastworks' in the works the Twelfth Corps had left.",
+    "role": "fire",
+    "when": {
+      "day": "1863-07-02",
+      "from": "20:00",
+      "precision": "hour"
+    }
   }
 ]

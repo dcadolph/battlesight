@@ -69,7 +69,12 @@ var (
 	sceneSized       = []string{"class", "row"}
 	sceneEffectKinds = []string{"gunfire", "salvo", "naval", "sortie", "smoke", "fire", "surf"}
 	// sceneFireWeapons lists how fire may reach its target.
-	sceneFireWeapons = []string{"mg", "gun", "indirect"}
+	sceneFireWeapons = []string{"mg", "gun", "indirect", "musket"}
+	// sceneMusketKinds lists the bodies that trade musket fire: the line era's foot and horse.
+	sceneMusketKinds = []string{"foot", "horse"}
+	// sceneMusketPrecisions lists how finely a musket fire's row must give its time: a report
+	// that places two bodies in contact at an hour.
+	sceneMusketPrecisions = []string{"minute", "hour"}
 	// sceneFireSpreadM is the farthest fire on open ground may fall from its land point, in
 	// meters. Hunt's "whole slope behind our crest" at Gettysburg is about 400 m deep.
 	sceneFireSpreadM = 400.0
@@ -176,6 +181,7 @@ func ValidateScene(in SceneCheck) []SceneProblem {
 		checkWorkLines(sc, ch, add)
 		checkHeldLines(frame, sc, ch, add)
 		checkEffects(sc, ch, add)
+		checkMusket(frame, in.Rows, ch, add)
 		checkLanes(frame, ch, add)
 		checkAim(ch, add)
 		if ch.Ground != nil {
@@ -1076,8 +1082,10 @@ func checkSides(sc Scene, add adder) {
 // aircraft along a route of two or more points, and lasts some time. Smoke lies along a line of
 // two or more points and lasts some time, and so does surf, whose edge may rise with the tide.
 // Fire names its weapon and falls on a piece that exists, or within a spread of up to 400 m about
-// a point of open ground, at a set interval for some time; machine-gun and gun fire come from a
-// piece or a point, and indirect fire from neither. Only gun and indirect fire fall on open ground.
+// a point of open ground, for some time; machine-gun and gun fire come from a piece or a point,
+// and indirect fire from neither. Only gun and indirect fire fall on open ground. Musket fire
+// passes between a piece and its target, both ways, and sets no interval: the engine fixes its
+// rate. Every other fire sets one.
 func checkEffects(sc Scene, ch Chapter, add adder) {
 	guns, pieces := map[string]bool{}, map[string]Piece{}
 	taken := map[string]int{}
@@ -1202,6 +1210,8 @@ func checkFire(where string, e Effect, pieces map[string]Piece, add adder) {
 	switch {
 	case e.Weapon == "indirect" && (e.Piece != "" || e.At != nil):
 		add("S13", where, "indirect fire comes from a piece or a point; it falls with no line")
+	case e.Weapon == "musket" && e.At != nil:
+		add("S13", where, "musket fire comes from a point; it passes only between two pieces")
 	case e.Weapon != "indirect" && e.Piece != "" && e.At != nil:
 		add("S13", where, "fire comes from both piece %q and a point", e.Piece)
 	case e.Weapon != "indirect" && e.Piece != "" && !fromPiece:
@@ -1209,9 +1219,85 @@ func checkFire(where string, e Effect, pieces map[string]Piece, add adder) {
 	case e.Weapon != "indirect" && e.Piece == "" && e.At == nil:
 		add("S13", where, "%s fire comes from no piece and no point", e.Weapon)
 	}
-	if e.Every <= 0 || e.Ms <= 0 {
+	switch {
+	case e.Weapon == "musket" && e.Land != nil:
+		add("S13", where, "musket fire falls on open ground; it passes only between two pieces")
+	case e.Weapon == "musket" && (e.Every != 0 || e.Ms <= 0):
+		add("S13", where, "musket fire every %d ms for %d ms; it sets no interval and lasts some time", e.Every, e.Ms)
+	case e.Weapon != "musket" && (e.Every <= 0 || e.Ms <= 0):
 		add("S13", where, "fire every %d ms for %d ms", e.Every, e.Ms)
 	}
+}
+
+// checkMusket applies S19: musket fire is an engagement a source places, so touching bodies
+// never fire without one. Each musket fire passes between two enemy bodies of the line era and
+// cites a row, never a ruling alone, whose role is fire and whose time gives a day and an hour or
+// a minute. At every moment of its window both bodies show, lie within the fight reach of each
+// other, and at least one of them fights.
+func checkMusket(frame LatLon, rows map[string]SourceRow, ch Chapter, add adder) {
+	pieces := map[string]Piece{}
+	for _, p := range ch.Pieces {
+		pieces[p.ID] = p
+	}
+	for i, e := range ch.Effects {
+		if e.Kind != "fire" || e.Weapon != "musket" {
+			continue
+		}
+		where := fmt.Sprintf("%s/effect %d", ch.ID, i)
+		a, okA := pieces[e.Piece]
+		b, okB := pieces[e.Target]
+		switch {
+		case !okA || !okB:
+			add("S19", where, "musket fire between %q and %q, which are not both pieces", e.Piece, e.Target)
+			continue
+		case a.Side == b.Side:
+			add("S19", where, "musket fire between %s and %s, which are on one side", a.ID, b.ID)
+		case !slices.Contains(sceneMusketKinds, a.Kind) || !slices.Contains(sceneMusketKinds, b.Kind):
+			add("S19", where, "musket fire between a %s and a %s, not foot or horse", a.Kind, b.Kind)
+		}
+		checkMusketRow(where, rows, e, add)
+		if len(a.Keys) == 0 || len(b.Keys) == 0 || e.Ms <= 0 {
+			continue
+		}
+		if t, why := musketBreak(frame, a, b, e.From, e.From+e.Ms); why != "" {
+			add("S19", where, "musket fire between %s and %s at %d ms: %s", a.ID, b.ID, t, why)
+		}
+	}
+}
+
+// checkMusketRow applies S19 to the row a musket fire cites: one that resolves, is a fire row,
+// and gives a day and a time to the hour or the minute. S3 reports a row that does not resolve.
+func checkMusketRow(where string, rows map[string]SourceRow, e Effect, add adder) {
+	if e.Row == "" {
+		add("S19", where, "musket fire cites no row; an engagement needs a source")
+		return
+	}
+	r, ok := rows[e.Row]
+	switch {
+	case !ok:
+	case r.Role != "fire":
+		add("S19", where, "musket fire cites row %q, whose role is %q, not fire", r.ID, r.Role)
+	case r.When == nil || r.When.Day == "" || r.When.From == "" ||
+		!slices.Contains(sceneMusketPrecisions, r.When.Precision):
+		add("S19", where, "musket fire cites row %q, which gives no day and hour of the contact", r.ID)
+	}
+}
+
+// musketBreak returns the first moment from from to to at which two bodies cannot be trading
+// fire, and why: one does not show, they lie beyond the fight reach, or neither fights. It
+// returns an empty reason when every sample holds.
+func musketBreak(frame LatLon, a, b Piece, from, to int) (int, string) {
+	for t := from; t <= to; t += sceneSampleMs {
+		switch {
+		case alphaAt(a, t) < scenePresentAlpha || alphaAt(b, t) < scenePresentAlpha:
+			return t, "one of them does not show"
+		case polygonGap(pieceRect(frame, keyAt(a, t)), pieceRect(frame, keyAt(b, t))) > sceneFightReachM:
+			return t, fmt.Sprintf("they lie over %.0f m apart", sceneFightReachM)
+		case !inState(a, "fight", t) && !inState(b, "fight", t):
+			return t, "neither fights"
+		}
+	}
+	return 0, ""
 }
 
 // Row vocabularies. A value outside them is a typo, not a new kind.

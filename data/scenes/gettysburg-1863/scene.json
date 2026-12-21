@@ -3890,6 +3890,64 @@
           "from": 23130,
           "every": 650,
           "count": 20
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "gamble",
+          "target": "archer",
+          "from": 3200,
+          "ms": 17200,
+          "row": "fire-gamble-archer"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "iron",
+          "target": "archer",
+          "from": 37100,
+          "ms": 2200,
+          "row": "fire-iron-archer"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "cutler",
+          "target": "davis",
+          "from": 47100,
+          "ms": 5700,
+          "row": "fire-wadsworth-right"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "sixth",
+          "target": "incut",
+          "from": 55300,
+          "ms": 2900,
+          "row": "fire-wadsworth-right"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "ny",
+          "target": "incut",
+          "from": 55500,
+          "ms": 2700,
+          "row": "fire-wadsworth-right"
+        },
+        {
+          "kind": "fire",
+          "weapon": "gun",
+          "at": [
+            39.8366,
+            -77.2505
+          ],
+          "target": "archer",
+          "from": 4530,
+          "ms": 9451,
+          "every": 1050,
+          "row": "fire-calef-guns"
         }
       ],
       "intents": [
@@ -6512,6 +6570,126 @@
           "from": 32800,
           "every": 800,
           "count": 13
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "baxter",
+          "target": "oneal",
+          "from": 16000,
+          "ms": 3500,
+          "row": "fire-baxter-rodes"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "baxter",
+          "target": "iverson",
+          "from": 19800,
+          "ms": 3700,
+          "row": "fire-baxter-rodes"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "iron",
+          "target": "pettigrew",
+          "from": 34500,
+          "ms": 12000,
+          "row": "fire-pettigrew-iron"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "krzyz",
+          "target": "doles",
+          "from": 31000,
+          "ms": 15500,
+          "row": "fire-krzyzanowski-doles"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "barlow",
+          "target": "gordon",
+          "from": 40500,
+          "ms": 4000,
+          "row": "fire-gordon-barlow"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "coster",
+          "target": "hays",
+          "from": 57000,
+          "ms": 9000,
+          "row": "fire-coster-early"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "coster",
+          "target": "avery",
+          "from": 57000,
+          "ms": 9000,
+          "row": "fire-coster-early"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "iron",
+          "target": "perrin",
+          "from": 51500,
+          "ms": 4000,
+          "row": "fire-perrin-seminary"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "stone",
+          "target": "scales",
+          "from": 51700,
+          "ms": 3800,
+          "row": "fire-perrin-seminary"
+        },
+        {
+          "kind": "fire",
+          "weapon": "gun",
+          "at": [
+            39.848856,
+            -77.24513
+          ],
+          "target": "stone",
+          "from": 7200,
+          "ms": 11701,
+          "every": 900,
+          "row": "fire-carter-guns"
+        },
+        {
+          "kind": "fire",
+          "weapon": "gun",
+          "at": [
+            39.8477961,
+            -77.2429395
+          ],
+          "target": "krzyz",
+          "from": 29700,
+          "ms": 13001,
+          "every": 1000,
+          "row": "fire-carter-guns"
+        },
+        {
+          "kind": "fire",
+          "weapon": "gun",
+          "at": [
+            39.850726,
+            -77.2150195
+          ],
+          "target": "barlow",
+          "from": 33000,
+          "ms": 9601,
+          "every": 800,
+          "row": "fire-jones-barlow"
         }
       ],
       "intents": [
@@ -10169,6 +10347,42 @@
           "ms": 22000,
           "every": 1700,
           "row": "g-battery-d5-lrt"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "ward",
+          "target": "robertson",
+          "from": 46900,
+          "ms": 5100,
+          "row": "fire-ward-hood"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "ward",
+          "target": "benning",
+          "from": 48700,
+          "ms": 3900,
+          "row": "fire-ward-hood"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "vincent",
+          "target": "law",
+          "from": 74600,
+          "ms": 26500,
+          "row": "fire-vincent-law"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "twentieth-maine",
+          "target": "fifteenth-alabama",
+          "from": 77600,
+          "ms": 23400,
+          "row": "fire-vincent-law"
         }
       ],
       "places": [
@@ -12684,6 +12898,78 @@
           "ms": 10700,
           "every": 800,
           "row": "wf-9mass-trostle"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "cross",
+          "target": "kershaw",
+          "from": 32400,
+          "ms": 2500,
+          "row": "fire-kershaw-wheatfield"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "kelly",
+          "target": "kershaw",
+          "from": 32400,
+          "ms": 2500,
+          "row": "fire-kershaw-wheatfield"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "zook",
+          "target": "kershaw",
+          "from": 32400,
+          "ms": 2500,
+          "row": "fire-kershaw-wheatfield"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "brooke",
+          "target": "semmes",
+          "from": 37500,
+          "ms": 3000,
+          "row": "fire-brooke-mclaws"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "brooke",
+          "target": "wofford",
+          "from": 52300,
+          "ms": 3400,
+          "row": "fire-brooke-mclaws"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "graham",
+          "target": "barksdale",
+          "from": 43000,
+          "ms": 1500,
+          "row": "fire-barksdale-orchard"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "willard",
+          "target": "barksdale",
+          "from": 77500,
+          "ms": 3500,
+          "row": "fire-willard-barksdale"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "first-minnesota",
+          "target": "wilcox",
+          "from": 95800,
+          "ms": 9300,
+          "row": "fire-wilcox-minnesota"
         }
       ],
       "places": [
@@ -14405,6 +14691,33 @@
           "ms": 12200,
           "every": 1000,
           "row": "dk-hoke-tablet"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "greene",
+          "target": "jones",
+          "from": 36300,
+          "ms": 15300,
+          "row": "fire-jones-greene"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "greene",
+          "target": "nicholls",
+          "from": 36800,
+          "ms": 51600,
+          "row": "fire-nicholls-greene"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "ireland",
+          "target": "steuart",
+          "from": 52100,
+          "ms": 36300,
+          "row": "fire-ireland-steuart"
         }
       ],
       "places": [

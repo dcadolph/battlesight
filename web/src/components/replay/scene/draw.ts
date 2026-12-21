@@ -14,6 +14,7 @@ import { clamp, frameOf, hash, io, keepsName, lerp, pieceAt, seg, sentenceAt, sp
 import type { Frame, PieceAt } from './engine';
 import { isKit, kitSize } from './kit';
 import { inPoly, labelTries, leadLine, segHitsBox, segHitsPoly, segsCross } from './leads';
+import { musketDots } from './musket';
 import type { TitleLines } from './acts';
 import type { Project } from './project';
 import { rallyAt, routColors } from './rout';
@@ -542,6 +543,34 @@ function sideInk(scene: Scene, side: string): [number, number, number] {
   return side === 'u' ? [63, 125, 232] : [220, 74, 60];
 }
 
+/** MUSKET_PX is a musket dot's radius on a desk and on a phone, in px. */
+const MUSKET_PX: [number, number] = [2.1, 1.7];
+
+/** drawMusket draws each musket fire's dots in flight: small dots crossing both ways between the
+ * two engaged bodies, each body's in its side's color on a dark casing, only while both show. */
+function drawMusket(d: Drawer, scene: Scene, ch: Chapter, states: Map<string, PieceAt>, t: number): void {
+  const g = d.g, r = MUSKET_PX[d.phone ? 1 : 0];
+  (ch.effects ?? []).forEach((e, n) => {
+    if (e.kind !== 'fire' || e.weapon !== 'musket' || !e.piece || !e.target) return;
+    const p = ch.pieces.find((q) => q.id === e.piece), q = ch.pieces.find((x) => x.id === e.target);
+    const sp = p && states.get(p.id), sq = q && states.get(q.id);
+    if (!p || !q || !sp || !sq) return;
+    const al = Math.min(sp.alpha, sq.alpha);
+    if (al < 0.05) return;
+    for (const dot of musketDots(e.from, e.ms, n, t)) {
+      const [from, to, side] = dot.back ? [sq, sp, q.side] : [sp, sq, p.side];
+      const a = frontPoint(from, dot.out, 2), b = frontPoint(to, dot.land, 0);
+      const [x, y] = d.P(lerp(a[0], b[0], dot.u), lerp(a[1], b[1], dot.u));
+      const fade = al * Math.min(1, dot.u / 0.12, (1 - dot.u) / 0.12);
+      const [cr, cg, cb] = sideInk(scene, side);
+      g.fillStyle = `rgba(10,14,26,${0.55 * fade})`;
+      g.beginPath(); g.arc(x, y, r + 1, 0, 7); g.fill();
+      g.fillStyle = `rgba(${cr},${cg},${cb},${fade})`;
+      g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+    }
+  });
+}
+
 /** TOWN_RANK is a route town's name's rank: over a place name, so a town a row dates keeps its
  * name where a nearby place would take the room, and under a unit's name. Inside a town's
  * priority windows it takes TOWN_FIRST_RANK, over route and unit names and under events. */
@@ -981,6 +1010,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
     }
   }
 
+  drawMusket(d, scene, ch, states, t);
   drawKitEffects(kit);
 
   // Marks. A mark's symbol rests on its cited place. A mark that rides a piece carries that

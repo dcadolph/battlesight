@@ -197,6 +197,31 @@ far from it each shot falls, over 0 and up to 400 m, spread evenly over the disk
 ground is gun or indirect fire, never a machine gun, never names a target too, and its row says
 what ground the source names. It shows shot that misses, such as fire passing over a crest.
 
+A battery's shot in flight is gun fire from the battery's `at` into the piece its row names, on
+the battery's own `gunfire` schedule: the same `every`, starting 200 ms after the smoke.
+
+#### Musket fire
+
+Musket fire is two bodies trading fire: small dots crossing both ways between `piece` and
+`target`, each body's dots in its side's color on a dark casing, while both show. Each body sends
+about one dot a second at the other, 600 ms in flight, the way back half a beat behind the way out,
+so the rate is the engine's and a musket fire sets no `every`. It is never scaled by strength,
+since no source gives a rate. Smoke along a fighting front is the `fight` state's, as before.
+
+Touching enemy bodies never fire by default. Every musket fire is an engagement a source places,
+cited by a `row`, never by a ruling alone: a row with the role `fire` whose `when` gives the day
+and the hour or minute, read from a report that places the two bodies in contact. A row whose
+time is only a part of the day, such as "afternoon", gives no fire. One row may serve several
+pairs it names, as Wadsworth's report serves Cutler against Davis and the charge on the cut.
+
+```json
+{ "kind": "fire", "weapon": "musket", "piece": "iron", "target": "archer",
+  "from": 37100, "ms": 2200, "row": "fire-iron-archer" }
+```
+
+Its window runs while both bodies show, lie within 1,000 m of each other, the fight reach of S5,
+and at least one of them fights. S19 holds all of this in the checker.
+
 ### The held line
 
 A held line is the position a side holds: a line in the side's color on a dark casing. It is a
@@ -435,6 +460,7 @@ the build.
 | S16  | A march route has no id of its own, no name, a side the scene lacks, or under two towns; its towns are unnamed or not in rising time; a town has no row, or its row does not resolve, is grade 3, gives no day as `YYYY-MM-DD`, gives no point or one over 1 km from the town's, or is about the other side; a later town's day comes before an earlier's; or the chip reads another day at a town's time                                                                               |
 | S17  | A far place has no text or no date, its window does not run forward, its point is not on the globe, or it lies inside the chapter's box                                                                                                                                                                                                                                                                                                                                                 |
 | S18  | Works have states, a role is not `held`, or a held line has a kind, is not a line, or names no side of the scene; a state is not `forming`, `bent`, `broken`, or `fading`, does not run forward, or starts before the last ends; a line forms after another change or changes after a fade; a bend has another count of points or moves none; a gap is missing, not two rising shares from 0 to 1, or over an earlier one; or an enemy piece crosses the drawn line outside an open gap |
+| S19  | Musket fire is not between two pieces of two sides, a piece is not foot or horse, it cites no row, or its row is not a `fire` row with a day and an hour or minute; or at some moment of its window a body does not show, the two lie over 1,000 m apart, or neither fights. S13 also fails musket fire that comes from a point, falls on open ground, sets an `every`, or lasts no time                                                                                                |
 | R1   | A row has no source title, no place in the source, or (unless grade 3) no address                                                                                                                                                                                                                                                                                                                                                                                                       |
 | R2   | A row quotes nothing, or says it was placed from memory                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | R3   | A row's grade is not 1, 2, R, C, T, or 3                                                                                                                                                                                                                                                                                                                                                                                                                                                |

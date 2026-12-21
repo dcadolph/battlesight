@@ -190,7 +190,7 @@ const SHELL_FLIGHT_MS = 450;
 const SPLASH_MS = 1300;
 const NEAR_MISS_PX = 12;
 const TRACER_PX = 40;
-const FIRE_LIFE: Record<Fire['weapon'], number> = {
+const FIRE_LIFE: Record<Exclude<Fire['weapon'], 'musket'>, number> = {
   mg: MG_FLIGHT_MS + (MG_ROUNDS - 1) * MG_GAP_MS + Math.max(KICK_MS, SPLASH_MS),
   gun: SHELL_FLIGHT_MS + Math.max(BURST_MS, SPLASH_MS),
   indirect: Math.max(BURST_MS, SPLASH_MS),
@@ -1118,8 +1118,10 @@ function grazeTo(d: Drawer, p: Piece, st: PieceAt, seed: number, fired: number, 
 /** drawFire draws one fire effect's live shots: machine-gun bursts of glowing tracer that graze
  * across the target and the ground about it, throwing up sand or splashing, a gun's flash and
  * shell that bursts or splashes, or indirect bursts and splashes with no line. Fire draws only
- * while its target shows, and from a piece only while that piece shows. */
+ * while its target shows, and from a piece only while that piece shows. Musket fire draws with
+ * the line era's bodies instead. */
 function drawFire(k: KitFrame, e: Fire, n: number, surf: SurfLine[]): void {
+  if (e.weapon === 'musket') return;
   const { d, ch, t, f } = k, g = d.g;
   const land = e.land ? (toXY(f, e.land) as Pt) : null;
   const tp = land ? undefined : ch.pieces.find((q) => q.id === e.target), ts = tp ? k.states.get(tp.id) : undefined;
@@ -1133,13 +1135,13 @@ function drawFire(k: KitFrame, e: Fire, n: number, surf: SurfLine[]): void {
     S = d.PG(e.at);
   }
   const hull = !!tp && (tp.kind === 'craft' || tp.kind === 'warship');
-  for (const s of shotsAt(e.from, e.ms, e.every, FIRE_LIFE[e.weapon], t)) {
+  for (const s of shotsAt(e.from, e.ms, e.every ?? 0, FIRE_LIFE[e.weapon], t)) {
     const seed = s.i * 7 + n * 131;
     // Fire on open ground falls about its point, with no piece to graze or bite.
     const ground = land ? groundShot(land, e.spread ?? 0, seed) : null;
     const water = hull || (!!ground && seaward(ground, surf));
     if (e.weapon === 'mg' && S && !ground) {
-      const fired = e.from + s.i * e.every;
+      const fired = e.from + s.i * (e.every ?? 0);
       if (s.age < (MG_ROUNDS - 1) * MG_GAP_MS + 60) {
         g.save(); puff(g, '255,226,160', S[0], S[1], 4, 4, 0.5 + 0.4 * noise(seed + Math.floor(s.age / 40))); g.restore();
       }
@@ -1171,7 +1173,8 @@ function drawFire(k: KitFrame, e: Fire, n: number, surf: SurfLine[]): void {
   }
 }
 
-/** drawKitEffects draws smoke, naval gunfire, and air sorties, over every piece. */
+/** drawKitEffects draws smoke, naval gunfire, air sorties, and fire, over every piece. Musket
+ * fire is the line era's and draws with the bodies. */
 export function drawKitEffects(k: KitFrame): void {
   if (kitSwitch.off) return;
   const { d, scene, ch, f, t } = k, g = d.g;

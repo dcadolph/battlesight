@@ -399,7 +399,8 @@ type Effect struct {
 	// Kind is gunfire, salvo, naval, sortie, smoke, fire, or surf.
 	Kind string `json:"kind"`
 	// Weapon is how fire reaches its target: mg as tracer from its source, gun as a shell from
-	// its source, or indirect as mortar or artillery bursts that fall with no line from a source.
+	// its source, indirect as mortar or artillery bursts that fall with no line from a source, or
+	// musket as small dots crossing both ways between Piece and Target.
 	Weapon string `json:"weapon,omitempty"`
 	// Target is the id of the piece fire falls on.
 	Target string `json:"target,omitempty"`
@@ -441,7 +442,8 @@ type Effect struct {
 	// From is when gunfire, naval gunfire, or fire starts, when a sortie takes off, when smoke
 	// rises, or when surf starts to break.
 	From int `json:"from,omitempty"`
-	// Every is the interval between shots of gunfire, naval gunfire, or fire.
+	// Every is the interval between shots of gunfire, naval gunfire, or fire. Musket fire sets
+	// none: the engine fixes its rate.
 	Every int `json:"every,omitempty"`
 	// Count is how many times gunfire or naval gunfire repeats, or how many aircraft a sortie
 	// flies.

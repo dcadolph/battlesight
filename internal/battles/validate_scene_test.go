@@ -387,6 +387,100 @@ func TestValidateScene(t *testing.T) { //nolint:funlen // Test function.
 	}
 }
 
+// musketCheck returns testCheck with musket fire between the blue and gray brigades while the
+// gray one fights, cited by a fire row that places them in contact at an hour.
+func musketCheck() SceneCheck {
+	in := testCheck()
+	in.Rows["r-fire"] = SourceRow{ID: "r-fire", Source: RowSource{Title: "Test source", Part: "Report",
+		Page: "p. 2", URL: strPtr("https://example.org/r")}, Read: "the two lines engaged", Grade: "2",
+		Role: "fire", When: &RowWhen{Day: "1863-07-03", From: "15:00", Precision: "hour"}}
+	ch := &in.Scene.Chapters[0]
+	ch.Effects = append(ch.Effects, Effect{Kind: "fire", Weapon: "musket", Piece: "blue", Target: "gray",
+		From: 10000, Ms: 5000, Row: "r-fire"})
+	return in
+}
+
+// musketFire returns the musket fire effect musketCheck adds.
+func musketFire(in *SceneCheck) *Effect {
+	ch := &in.Scene.Chapters[0]
+	return &ch.Effects[len(ch.Effects)-1]
+}
+
+// TestValidateMusket checks that musket fire with its row passes and that each way it can break
+// S13 or S19 fails by that rule alone.
+func TestValidateMusket(t *testing.T) { //nolint:funlen // Test function.
+	t.Parallel()
+	tests := []struct {
+		WantRules []string
+		Change    func(in *SceneCheck)
+	}{{ // Test 0: Musket fire inside the gray brigade's fight, with its row, passes.
+		WantRules: nil, Change: func(*SceneCheck) {},
+	}, { // Test 1: S13 musket fire that sets an interval.
+		WantRules: []string{"S13"}, Change: func(in *SceneCheck) { musketFire(in).Every = 1000 },
+	}, { // Test 2: S13 musket fire that lasts no time.
+		WantRules: []string{"S13"}, Change: func(in *SceneCheck) { musketFire(in).Ms = 0 },
+	}, { // Test 3: S13 and S19 musket fire from a point and no piece.
+		WantRules: []string{"S13", "S19"}, Change: func(in *SceneCheck) {
+			e := musketFire(in)
+			e.Piece, e.At = "", &LatLon{39.813, -77.236}
+		},
+	}, { // Test 4: S13 musket fire on open ground.
+		WantRules: []string{"S13", "S19"}, Change: func(in *SceneCheck) {
+			e := musketFire(in)
+			e.Target, e.Land, e.Spread = "", &LatLon{39.8145, -77.236}, 50
+		},
+	}, { // Test 5: S19 musket fire between two pieces of one side, which S5 sees fight no enemy.
+		WantRules: []string{"S5", "S19"}, Change: func(in *SceneCheck) { in.Scene.Chapters[0].Pieces[1].Side = "u" },
+	}, { // Test 6: S19 musket fire from a battery body.
+		WantRules: []string{"S19"}, Change: func(in *SceneCheck) { in.Scene.Chapters[0].Pieces[0].Kind = "guns" },
+	}, { // Test 7: S19 musket fire with a ruling and no row.
+		WantRules: []string{"S19"}, Change: func(in *SceneCheck) {
+			e := musketFire(in)
+			e.Row, e.Ruling = "", "test ruling"
+		},
+	}, { // Test 8: S19 musket fire citing a position row.
+		WantRules: []string{"S19"}, Change: func(in *SceneCheck) { musketFire(in).Row = "r-blue" },
+	}, { // Test 9: S19 musket fire citing a row that gives only a part of the day.
+		WantRules: []string{"S19"}, Change: func(in *SceneCheck) {
+			r := in.Rows["r-fire"]
+			r.When = &RowWhen{Day: "1863-07-03", Part: "afternoon", Precision: "part"}
+			in.Rows["r-fire"] = r
+		},
+	}, { // Test 10: S19 musket fire that runs on after the fight ends.
+		WantRules: []string{"S19"}, Change: func(in *SceneCheck) { musketFire(in).Ms = 5500 },
+	}, { // Test 11: S19 musket fire before the gray brigade comes within reach.
+		WantRules: []string{"S19"}, Change: func(in *SceneCheck) {
+			p := &in.Scene.Chapters[0].Pieces[1]
+			p.Keys[0].Lat, p.States[0].From = 39.83, 1000
+			e := musketFire(in)
+			e.From, e.Ms = 1000, 14000
+		},
+	}, { // Test 12: S19 musket fire while the gray brigade does not show.
+		WantRules: []string{"S19"}, Change: func(in *SceneCheck) {
+			p := &in.Scene.Chapters[0].Pieces[1]
+			p.Alpha = append(p.Alpha, [2]float64{11000, 1}, [2]float64{11500, 0})
+		},
+	}, { // Test 13: S3 musket fire whose row is gone from the table.
+		WantRules: []string{"S3"}, Change: func(in *SceneCheck) { delete(in.Rows, "r-fire") },
+	}}
+	for testNum, test := range tests {
+		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
+			t.Parallel()
+			in := musketCheck()
+			test.Change(&in)
+			var got []string
+			for _, p := range ValidateScene(in) {
+				if !slices.Contains(got, p.Rule) {
+					got = append(got, p.Rule)
+				}
+			}
+			if diff := cmp.Diff(test.WantRules, got, cmpopts.EquateEmpty()); diff != "" {
+				t.Errorf("rules mismatch (-want +got):\n%s\nproblems: %v", diff, ValidateScene(in))
+			}
+		})
+	}
+}
+
 // TestValidateRows checks the good rows pass and each row rule's control fails by that rule.
 func TestValidateRows(t *testing.T) { //nolint:funlen // Test function.
 	t.Parallel()

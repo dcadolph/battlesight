@@ -98,6 +98,13 @@ export function stateAt(p: Piece, kind: PieceState['kind'], t: number): PieceSta
   return p.states?.find((s) => s.kind === kind && t >= s.from && t <= s.to);
 }
 
+/** keepsName reports whether a piece may show its name at t: a broken body hides it, unless its
+ * broken state keeps the name. */
+export function keepsName(p: Piece, t: number): boolean {
+  const broken = stateAt(p, 'broken', t);
+  return !broken || !!broken.named;
+}
+
 /** alphaAt returns the piece's opacity at t, linear between its alpha keys, or 1 without any. */
 export function alphaAt(p: Piece, t: number): number {
   const a = p.alpha;

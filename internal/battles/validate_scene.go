@@ -890,6 +890,9 @@ func checkShape(ch Chapter, add adder) {
 				add("S12", where, "state %s has %d shards; only a broken state splits, into 2 or more",
 					st.Kind, st.Shards)
 			}
+			if st.Named && st.Kind != "broken" {
+				add("S12", where, "state %s keeps a name, which only a broken state hides", st.Kind)
+			}
 			if (st.Losses != 0 || st.LossAt != 0) && (st.Kind != "waver" || p.Kind != "company") {
 				add("S12", where, "state %s of a %s has losses, which belong to a company's waver", st.Kind, p.Kind)
 			}

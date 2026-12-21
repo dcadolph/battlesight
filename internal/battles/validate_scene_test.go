@@ -334,6 +334,13 @@ func TestValidateScene(t *testing.T) { //nolint:funlen // Test function.
 			c.Words = []int{0, 420, 8000}
 			in.Audio["c1-n0.m4a"] = c
 		},
+	}, { // Test 50: S12 a fight that keeps a name, which only a broken state hides.
+		WantRules: []string{"S12"}, Change: func(in *SceneCheck) { in.Scene.Chapters[0].Pieces[1].States[0].Named = true },
+	}, { // Test 51: A broken state that keeps its unit's name passes.
+		WantRules: nil, Change: func(in *SceneCheck) {
+			st := &in.Scene.Chapters[0].Pieces[1].States[0]
+			st.Kind, st.Named = "broken", true
+		},
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {

@@ -10,7 +10,7 @@ import { edgesFor, edgeWordAlpha } from './compass';
 import { drawHeldLines } from './draw-held';
 import { drawKitEffects, drawKitMovers, drawKitWorks } from './draw-kit';
 import type { KitFrame } from './draw-kit';
-import { clamp, frameOf, hash, io, lerp, pieceAt, seg, sentenceAt, spring, toLatLon, toXY, windowAlpha } from './engine';
+import { clamp, frameOf, hash, io, keepsName, lerp, pieceAt, seg, sentenceAt, spring, toLatLon, toXY, windowAlpha } from './engine';
 import type { Frame, PieceAt } from './engine';
 import { isKit, kitSize } from './kit';
 import { inPoly, labelTries, leadLine, segHitsBox, segHitsPoly, segsCross } from './leads';
@@ -627,10 +627,21 @@ function drawGuns(d: Drawer, ch: Chapter, f: Frame, card: { box: Box; alpha: num
   }
 }
 
-/** drawMarkSymbol draws a standing mark: a bar with a ring that pulses once as it appears. */
-function drawMarkSymbol(d: Drawer, x: number, y: number, age: number): void {
+/** FELL_RING_PX is the radius of the ring a fall's mark keeps once its pulse is done: the pulse's
+ * own radius 200 ms in, so the ring it settles into is the one it shows then. */
+const FELL_RING_PX = 6 + 200 / 14;
+
+/** drawMarkSymbol draws a standing mark: a bar with a ring that pulses once as it appears. A fall's
+ * mark keeps a ring after the pulse, so the bar reads as a mark long after its label goes. */
+function drawMarkSymbol(d: Drawer, x: number, y: number, age: number, ring: boolean): void {
   const g = d.g;
   if (age < 420) { g.strokeStyle = `rgba(255,255,255,${1 - age / 420})`; g.lineWidth = 2; g.beginPath(); g.arc(x, y, 6 + age / 14, 0, 7); g.stroke(); }
+  const held = ring ? seg(age, 200, 600) : 0;
+  if (held > 0) {
+    g.save(); g.globalAlpha = held; g.beginPath(); g.arc(x, y, FELL_RING_PX, 0, 7);
+    g.strokeStyle = 'rgba(21,23,28,0.55)'; g.lineWidth = 3.6; g.stroke();
+    g.strokeStyle = '#f4f1e8'; g.lineWidth = 1.6; g.stroke(); g.restore();
+  }
   g.save(); g.translate(x, y); g.lineCap = 'round'; g.strokeStyle = '#15171c'; g.lineWidth = 5; g.beginPath(); g.moveTo(0, -9); g.lineTo(0, 9); g.stroke();
   g.strokeStyle = '#f4f1e8'; g.lineWidth = 2.4; g.stroke(); g.restore();
 }
@@ -973,7 +984,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
       }
       if (m.label && la > 0) L.add(d, m.label, sx, sy - (m.kind === 'fell' ? 30 : 34), { alpha: la * Math.max(st.alpha, m.kind === 'captured' ? 1 : 0) }, 3);
     } else if (t >= m.t && (m.kind === 'fell' || m.kind === 'highwater')) {
-      drawMarkSymbol(d, mx, my, t - m.t);
+      drawMarkSymbol(d, mx, my, t - m.t, m.kind === 'fell');
       if (m.label && la > 0) {
         const hwm = m.kind === 'highwater';
         const lx = hwm && !d.phone ? mx + 70 : mx, ly = hwm ? (d.phone ? my - 22 : my) : my - 24;
@@ -989,7 +1000,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   for (const p of line) {
     if (!p.name) continue;
     const st = states.get(p.id)!, al = st.alpha * windowAlpha(p.named ?? [], t, 500, ch.endMs);
-    if (al <= 0.02 || st.broken) continue;
+    if (al <= 0.02 || !keepsName(p, t)) continue;
     const a = (st.face * Math.PI) / 180, back = st.depth / 2 + 46, [x, y] = d.P(st.x - Math.cos(a) * back, st.y - Math.sin(a) * back);
     L.add(d, p.name, x, y, { alpha: al, owner: p.id }, 2);
   }

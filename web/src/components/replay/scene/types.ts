@@ -201,6 +201,8 @@ export interface PieceState extends Cited {
   stragglers?: boolean;
   /** Broken only: how many pieces the body splits into. Absent, it frays and fades whole. */
   shards?: number;
+  /** Broken only: the unit keeps its name inside its named windows while broken. */
+  named?: boolean;
   /** A company's waver only: the share of it lost across the waver, 0 to 1, drawn as parts of
    * its block going out one by one. */
   losses?: number;

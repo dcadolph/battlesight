@@ -246,6 +246,8 @@ type PieceState struct {
 	Stragglers bool `json:"stragglers,omitempty"`
 	// Shards is how many pieces a broken body splits into, or 0 when it frays and fades whole.
 	Shards int `json:"shards,omitempty"`
+	// Named reports that a broken unit keeps its name inside its named windows.
+	Named bool `json:"named,omitempty"`
 	// Losses is the share of a wavering company lost across the waver, from 0 to 1, drawn as
 	// parts of its block going out one by one.
 	Losses float64 `json:"losses,omitempty"`

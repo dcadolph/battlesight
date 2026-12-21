@@ -1,10 +1,12 @@
-// Tests for the rout and the rally: each side's rout colors and the rally flash's timing.
+// Tests for the rout and the rally: each side's rout colors, the rally flash's timing, and the
+// name a broken body hides.
 
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
+import { keepsName } from './engine.ts';
 import { frayReach, RALLY_MS, rallyAt, routColors } from './rout.ts';
-import type { PieceState } from './types';
+import type { Piece, PieceState } from './types';
 
 test('each side routs in its own colors', () => {
   const cases: [string, string, string][] = [
@@ -47,4 +49,15 @@ test('a line frays by its depth, and a column by a quarter of its frontage', () 
     ['a column half wavered', { waver: 0.5, depth: 170, len: 70 }, 4.8125],
   ];
   for (const [name, st, want] of cases) assert.equal(frayReach(st), want, name);
+});
+
+test('a broken body hides its name unless its break keeps it', () => {
+  const piece = (states: PieceState[]): Piece => ({ id: 'p', name: 'P', side: 'c', kind: 'foot', sized: 'class', keys: [], states });
+  const cases: [string, PieceState[], number, boolean][] = [
+    ['no break', [{ kind: 'fight', from: 2000, to: 6000 }], 4000, true],
+    ['inside a break', [{ kind: 'broken', from: 2000, to: 6000 }], 4000, false],
+    ['after a break', [{ kind: 'broken', from: 2000, to: 6000 }], 6001, true],
+    ['inside a break that keeps the name', [{ kind: 'broken', from: 2000, to: 6000, named: true }], 4000, true],
+  ];
+  for (const [name, states, t, want] of cases) assert.equal(keepsName(piece(states), t), want, name);
 });

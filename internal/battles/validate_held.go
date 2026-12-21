@@ -16,12 +16,13 @@ const (
 )
 
 // heldKinds lists the changes a held line takes. Between them the line holds.
-var heldKinds = []string{"forming", "bent", "broken"}
+var heldKinds = []string{"forming", "bent", "broken", "fading"}
 
 // checkHeldLines applies S18 to the chapter's held lines. A fixture with no role is works and
 // takes no states. A held line has no kind, is a line of two or more points, and names a side of
 // the scene. Its states come from the vocabulary, each runs forward in time, and each starts
-// after the one before it ends. A line forms first if it forms at all. A bend gives a new shape
+// after the one before it ends. A line forms first if it forms at all, and fades last if it fades
+// at all. A bend gives a new shape
 // point for point with the line and moves at least one point. A break gives a gap of two rising
 // shares from 0 to 1 that does not overlap an earlier gap. No enemy piece crosses the drawn line
 // outside an open gap.
@@ -71,6 +72,9 @@ func checkHeldStates(frame LatLon, f Fixture, where string, add adder) {
 		}
 		if s.Kind == "forming" && i > 0 {
 			add("S18", at, "a line forms before anything else happens to it")
+		}
+		if i > 0 && f.States[i-1].Kind == "fading" {
+			add("S18", at, "a line fades after everything else happens to it")
 		}
 		if s.Kind != "bent" && len(s.Line) > 0 {
 			add("S18", at, "only a bend gives a new shape")
@@ -183,11 +187,15 @@ func heldShape(frame LatLon, f Fixture, t int) [][2]float64 {
 // heldKeep returns the shares of a held line's length drawn at t, as rising intervals from 0 to
 // 1. A line that forms is drawn from its first point to the share formed, eased across the
 // window, and not at all before it. A gap opens from its middle outward, eased across its window.
+// A line that fades is drawn until its fade ends, and not at all after.
 func heldKeep(f Fixture, t int) [][2]float64 {
 	formed := 1.0
 	for _, s := range f.States {
-		if s.Kind == "forming" {
+		switch {
+		case s.Kind == "forming":
 			formed = easeInOut(heldShare(s, t))
+		case s.Kind == "fading" && t >= s.To:
+			return nil
 		}
 	}
 	if formed <= 0 {

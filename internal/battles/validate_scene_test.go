@@ -341,6 +341,33 @@ func TestValidateScene(t *testing.T) { //nolint:funlen // Test function.
 			st := &in.Scene.Chapters[0].Pieces[1].States[0]
 			st.Kind, st.Named = "broken", true
 		},
+	}, { // Test 52: A battery taken by the other side after its last salvo passes.
+		WantRules: nil, Change: func(in *SceneCheck) {
+			in.Scene.Chapters[0].Guns[0].Taken = &GunTaken{T: 13000, Side: "c", Row: "r-blue"}
+		},
+	}, { // Test 53: S13 a battery taken by its own side.
+		WantRules: []string{"S13"}, Change: func(in *SceneCheck) {
+			in.Scene.Chapters[0].Guns[0].Taken = &GunTaken{T: 13000, Side: "u", Row: "r-blue"}
+		},
+	}, { // Test 54: S13 gunfire from a battery after it is taken.
+		WantRules: []string{"S13"}, Change: func(in *SceneCheck) {
+			in.Scene.Chapters[0].Guns[0].Taken = &GunTaken{T: 4000, Side: "c", Row: "r-blue"}
+		},
+	}, { // Test 55: S3 a taking with no row and no ruling.
+		WantRules: []string{"S3"}, Change: func(in *SceneCheck) {
+			in.Scene.Chapters[0].Guns[0].Taken = &GunTaken{T: 13000, Side: "c"}
+		},
+	}, { // Test 56: S1 a taking past the chapter's end.
+		WantRules: []string{"S1"}, Change: func(in *SceneCheck) {
+			in.Scene.Chapters[0].Guns[0].Taken = &GunTaken{T: 25000, Side: "c", Row: "r-blue"}
+		},
+	}, { // Test 57: A person mark whose badge ends with its label passes.
+		WantRules: nil, Change: func(in *SceneCheck) { in.Scene.Chapters[0].Marks[0].BadgeEnds = true },
+	}, { // Test 58: S10 a badge that ends with a label the mark does not have.
+		WantRules: []string{"S10"}, Change: func(in *SceneCheck) {
+			m := &in.Scene.Chapters[0].Marks[0]
+			m.BadgeEnds, m.Labels = true, nil
+		},
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {

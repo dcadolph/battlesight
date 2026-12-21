@@ -7,7 +7,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { NOTE_DRAWN_BY_US, nameSide, routeAt, routeNote, routeTowns, townVisits } from './route.ts';
+import { inWindows, NOTE_DRAWN_BY_US, nameSide, routeAt, routeNote, routeTowns, townVisits } from './route.ts';
 import type { MarchRoute } from './types';
 
 const route: MarchRoute = {
@@ -97,6 +97,17 @@ test('a town listed twice is one visit group, so the stage names it once', () =>
   // The same name at another point is another town.
   const twin: MarchRoute = { ...held, towns: [held.towns[0], { ...held.towns[1], at: [39.95, -77.6] }, held.towns[2]] };
   assert.deepEqual(townVisits(twin), [[0], [1], [2]]);
+});
+
+test("a town's priority windows gather from every visit, and hold from their start to their end", () => {
+  const first: MarchRoute = { ...route, towns: [route.towns[0], { ...route.towns[1], priority: [[6000, 8000]] }, route.towns[2]] };
+  const towns = routeTowns([first]);
+  assert.deepEqual(towns.map((w) => w.priority), [[], [[6000, 8000]], []]);
+  assert.equal(inWindows(towns[1].priority, 5999), false);
+  assert.equal(inWindows(towns[1].priority, 6000), true);
+  assert.equal(inWindows(towns[1].priority, 8000), true);
+  assert.equal(inWindows(towns[1].priority, 8001), false);
+  assert.equal(inWindows(undefined, 7000), false);
 });
 
 test('a town several routes meet, or one a column holds at, is named once with every leg', () => {

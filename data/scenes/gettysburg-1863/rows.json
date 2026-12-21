@@ -13278,7 +13278,7 @@
     },
     "read": "Executive Mansion, Washington, July 14, 1863. Major General Meade I have just seen your despatch to Gen. Halleck, asking to be relieved of your command, because of a supposed censure of mine ... Your golden opportunity is gone, and I am distressed immeasurably because of it-- ... [Endorsed on Envelope by Lincoln:] To Gen. Meade, never sent, or signed.",
     "grade": 2,
-    "note": "Read 2026-12-16. The Library of Congress original (loc.gov/item/mal2480600/) was not opened: the site refuses automated reads. House Divided prints Lincoln's spelling, 'immeasureably' (row ret-lincoln-letter-hd); the caption follows the Trust's modern spelling.",
+    "note": "Read 2026-12-16. The Library of Congress original (loc.gov/item/mal2480600/) was read by eye on 2026-12-20 in its three page images through the library's image service, since the item page refuses automated reads. Lincoln's hand reads 'Your golden opportunity is gone, and I am distressed immeasureably because of it' and ends the sentence with a dash. The words agree with this row and with House Divided (row ret-lincoln-letter-hd). The caption keeps the Trust's modern spelling, 'immeasurably'.",
     "role": "claim",
     "side": "u",
     "when": {
@@ -14562,7 +14562,7 @@
     },
     "read": "OpenStreetMap way 310579878, highway=secondary, name 'Emmitsburg Road', 27 vertices from 39.801682, -77.250056 (the Wheatfield Road crossing) through 39.8068, -77.245805 to 39.811663, -77.240011.",
     "grade": 1,
-    "note": "Today's road on the 1863 road's line by inspection only. The Third Corps tablet (row rt-3corps-tablet) runs the new line along it.",
+    "note": "Today's road on the 1863 road's line by inspection only. The Third Corps tablet (row wf-3corps-tablet) runs the new line along it.",
     "role": "ground",
     "derive": "map-element"
   },
@@ -14584,7 +14584,7 @@
     },
     "read": "OpenStreetMap node 4487576365, a marker for the Rogers House, at 39.8084847, -77.2440016.",
     "grade": 1,
-    "note": "The tablet's line ran '300 yards past the Rogers House' (row rt-3corps-tablet).",
+    "note": "The tablet's line ran '300 yards past the Rogers House' (row wf-3corps-tablet).",
     "role": "ground",
     "derive": "map-element"
   },
@@ -14628,7 +14628,7 @@
     },
     "read": "At 7 a. m., under orders from Major-General Sickles, I relieved Geary's division, and formed a line, resting its left on the Sugar Loaf Mountain and the right thrown in a direct line toward the cemetery, connecting on the right with the Second Division of this corps.",
     "grade": 2,
-    "note": "The morning line the corps left. 'Sugar Loaf' is Little Round Top here. OCR reads 'a. in.' for 'a. m.'",
+    "note": "The morning line the corps left. 'Sugar Loaf' is Little Round Top here. OCR reads 'a. in.' for 'a. m.' That the held line ran just so along the ridge is ours.",
     "role": "position",
     "pieceId": "third-corps",
     "side": "u",
@@ -14638,66 +14638,6 @@
       "from": "07:00",
       "precision": "hour"
     }
-  },
-  {
-    "id": "rt-birney-tablet",
-    "battle": "gettysburg-1863",
-    "chapter": 4,
-    "piece": "Birney's division, Third Corps, its tablet at the Peach Orchard",
-    "kind": "Tablet",
-    "lat": 39.801444,
-    "lon": -77.250056,
-    "latlon_derivation": "Stone Sentinels coordinate line '(39°48’05.2″N 77°15’00.2″W)' converted from degrees, minutes, seconds.",
-    "time": "shortly after 2 p.m.",
-    "source": {
-      "title": "Stone Sentinels, Gettysburg: Birney's Division, Third Corps",
-      "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
-      "page": "web page",
-      "url": "https://gettysburg.stonesentinels.com/union-headquarters/1st-division-3rd-corps/"
-    },
-    "read": "his left resting near Little Round Top, his right joining Humphreys on Cemetery Ridge. Picket line holding Emmitsburg road. Shortly after 2 p.m. Division wheeled to the left occupying high ground from Plum Run to Peach Orchard and thence along Emmitsburg Road to the Sherfy House",
-    "grade": 1,
-    "note": "Names Cemetery Ridge as the morning line and gives the new line's ends.",
-    "role": "position",
-    "pieceId": "third-corps",
-    "side": "u",
-    "echelon": "division",
-    "when": {
-      "day": "1863-07-02",
-      "from": "14:00",
-      "precision": "hour"
-    },
-    "derive": "page-line"
-  },
-  {
-    "id": "rt-3corps-tablet",
-    "battle": "gettysburg-1863",
-    "chapter": 4,
-    "piece": "Third Corps, its tablet at the Peach Orchard",
-    "kind": "Tablet",
-    "lat": 39.801444,
-    "lon": -77.249972,
-    "latlon_derivation": "Stone Sentinels coordinate line '(39°48’05.2″N 77°14’59.9″W)' converted from degrees, minutes, seconds.",
-    "time": "about 2 p.m.",
-    "source": {
-      "title": "Stone Sentinels, Gettysburg: Third Corps",
-      "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
-      "page": "web page",
-      "url": "https://gettysburg.stonesentinels.com/union-headquarters/3rd-corps/"
-    },
-    "read": "About 2 P. M. this Corps, then the extreme left of the Union line, changed front ... formed line of battle from Plum Run to the Peach Orchard, thence along the Emmitsburg road 300 yards past the Rogers House ... The Confederate batteries opened about 3 o'clock.",
-    "grade": 1,
-    "note": "The new line's shape. Its 3 o'clock for the Confederate guns differs from Lee's 'about 4 p. m.' (group longstreet-hour).",
-    "role": "position",
-    "pieceId": "third-corps",
-    "side": "u",
-    "echelon": "corps",
-    "when": {
-      "day": "1863-07-02",
-      "from": "14:00",
-      "precision": "hour"
-    },
-    "derive": "page-line"
   },
   {
     "id": "rt-hancock-report",
@@ -14717,7 +14657,7 @@
     },
     "read": "the line ... extending along the crest from the left of Cemetery Hill to Round Top Mountain ... no severe fighting took place until about 3 p. m., when the Third Corps advanced from its position toward the Emmitsburg road and became heavily engaged.",
     "grade": 2,
-    "note": "The ridge line the Second Corps kept. Its 'about 3 p. m.' is later than the tablets' 'between 2 and 3'.",
+    "note": "The ridge line the Second Corps kept. Its 'about 3 p. m.' is later than the tablets' 'between 2 and 3'. That the held line ran just so along the ridge is ours.",
     "role": "position",
     "pieceId": "second-corps",
     "side": "u",
@@ -14797,27 +14737,6 @@
     "claimed": "undated"
   },
   {
-    "id": "rt-humphreys-tablet",
-    "battle": "gettysburg-1863",
-    "chapter": 4,
-    "piece": "Humphreys' division, Third Corps, its tablet",
-    "kind": "Tablet",
-    "lat": null,
-    "lon": null,
-    "latlon_derivation": "No position given or derivable from this source.",
-    "time": "between 2 and 3 p.m.",
-    "source": {
-      "title": "Stone Sentinels, Gettysburg: Humphreys' Division, Third Corps",
-      "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
-      "page": "web page",
-      "url": "https://gettysburg.stonesentinels.com/union-headquarters/2nd-division-3rd-corps/"
-    },
-    "read": "Arrived at 1 A. M. and massed on Cemetery Ridge between Birney's Division on the left and 2d Corps ... Between 2 and 3 P. M. formed line of battle along the Emmitsburg Road",
-    "grade": 1,
-    "note": "The tablet gives the move and its time. The position comes from the division headquarters marker (row rt-humphreys-hq).",
-    "role": "time"
-  },
-  {
     "id": "rt-humphreys-hq",
     "battle": "gettysburg-1863",
     "chapter": 4,
@@ -14835,7 +14754,7 @@
     },
     "read": "OpenStreetMap node 7430722455, Humphreys' division headquarters marker at the Klingle farm, at 39.8072676, -77.2444758.",
     "grade": 1,
-    "note": "Stands beside the road the tablet names (row rt-humphreys-tablet).",
+    "note": "Stands beside the road the tablet names (row wf-humphreys-tablet).",
     "role": "position",
     "pieceId": "humphreys",
     "side": "u",
@@ -14847,37 +14766,6 @@
       "precision": "hour"
     },
     "derive": "map-element"
-  },
-  {
-    "id": "rt-graham-tablet",
-    "battle": "gettysburg-1863",
-    "chapter": 4,
-    "piece": "Graham's brigade, its tablet at the Peach Orchard",
-    "kind": "Tablet",
-    "lat": 39.80375,
-    "lon": -77.248333,
-    "latlon_derivation": "Stone Sentinels coordinate line '(39°48’13.5″N 77°14’54.0″W)' converted from degrees, minutes, seconds.",
-    "time": "between 2 and 3 p.m.",
-    "source": {
-      "title": "Stone Sentinels, Gettysburg: Graham's Brigade",
-      "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
-      "page": "web page",
-      "url": "https://gettysburg.stonesentinels.com/union-headquarters/1st-brigade-1st-division-3rd-corps/"
-    },
-    "read": "Between 2 and 3 P. M. advanced to the Emmitsburg Road and took position at the Peach Orchard",
-    "grade": 1,
-    "note": "The orchard is told in the next chapter. Here the brigade marks the angle of the new line.",
-    "role": "position",
-    "pieceId": "graham",
-    "side": "u",
-    "echelon": "brigade",
-    "when": {
-      "day": "1863-07-02",
-      "from": "14:00",
-      "to": "15:00",
-      "precision": "hour"
-    },
-    "derive": "page-line"
   },
   {
     "id": "rt-detrobriand-tablet",
@@ -15070,29 +14958,7 @@
     },
     "read": "Delayed attack until 3.30 P. M. when Law's Brigade joined ... The batteries opened about 4 P. M. upon Union troops on Emmitsburg Road",
     "grade": 1,
-    "note": "Agrees with Lee on the guns. The Third Corps tablet (row rt-3corps-tablet) has them open about 3.",
-    "claim_group": "longstreet-hour",
-    "role": "time"
-  },
-  {
-    "id": "rt-longstreet-position",
-    "battle": "gettysburg-1863",
-    "chapter": 4,
-    "piece": "Longstreet on when his two divisions were in position",
-    "kind": "Time",
-    "lat": null,
-    "lon": null,
-    "latlon_derivation": "No position given or derivable from this source.",
-    "time": "about 4 p.m.",
-    "source": {
-      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
-      "part": "Part 2, Report of Lieut. Gen. James Longstreet",
-      "page": "p. 358",
-      "url": "https://archive.org/details/warofrebellionco272unit/page/358/mode/1up"
-    },
-    "read": "McLaws' division got into position opposite the enemy's left about 4 p. m. Hood's division was moved on farther to our right, and got into position, partially enveloping the enemy's left.",
-    "grade": 2,
-    "note": "The chapter draws Hood's and McLaws' divisions from about four, when this report and the brigade tablets have them arrive and form.",
+    "note": "Agrees with Lee on the guns. The Third Corps tablet (row wf-3corps-tablet) has them open about 3.",
     "claim_group": "longstreet-hour",
     "role": "time"
   },
@@ -15146,36 +15012,6 @@
     "grade": 2,
     "note": "No place is given, so the chapter draws no mark for it.",
     "role": "person"
-  },
-  {
-    "id": "rt-mclaws-tablet",
-    "battle": "gettysburg-1863",
-    "chapter": 4,
-    "piece": "McLaws' division, its tablet",
-    "kind": "Tablet",
-    "lat": 39.799333,
-    "lon": -77.256139,
-    "latlon_derivation": "Stone Sentinels coordinate line '(39°47’57.6″N 77°15’22.1″W)' converted from degrees, minutes, seconds.",
-    "time": "about 4 p.m.",
-    "source": {
-      "title": "Stone Sentinels, Gettysburg: McLaws' Division",
-      "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
-      "page": "web page",
-      "url": "https://gettysburg.stonesentinels.com/confederate-headquarters/mclaws-division/"
-    },
-    "read": "The Division was placed in position facing the Union line on the Emmitsburg Road. About 4 P. M. the batteries opened",
-    "grade": 1,
-    "note": "Drawn only waiting on the ridge. Its attack is told in the next chapter.",
-    "role": "position",
-    "pieceId": "mclaws",
-    "side": "c",
-    "echelon": "division",
-    "when": {
-      "day": "1863-07-02",
-      "from": "16:00",
-      "precision": "hour"
-    },
-    "derive": "page-line"
   },
   {
     "id": "rt-robertson-start",
@@ -16132,16 +15968,16 @@
     "lat": 39.801444,
     "lon": -77.249972,
     "latlon_derivation": "Stone Sentinels coordinate line '(39°48’05.2″N 77°14’59.9″W)' converted from degrees, minutes, seconds.",
-    "time": "July 2, 5:30 to 7:30 P. M.",
+    "time": "July 2, about 2 P. M. to 7:30 P. M.",
     "source": {
       "title": "Stone Sentinels, Gettysburg: 3rd Corps",
       "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
       "page": "web page",
       "url": "https://gettysburg.stonesentinels.com/union-headquarters/3rd-corps/"
     },
-    "read": "The 3rd Corps, about 9800 men, formed line of battle from Plum Run to the Peach Orchard, thence along the Emmitsburg road 300 yards past the Rogers House. ... Following an oblique order of battle, at 5:30 P. M. the enemy attacked the 3rd Corps left centre. ... About 6:30 P. M. the 3rd Corps centre at the Peach Orchard was broken after a stubborn resistance uncovering the left of Humphreys’ Division which changed front and slowly retired following Birney to Cemetery Ridge ... the battle continuing until 7:30 P. M. General Sickles was severely wounded about 6 o’clock, General Birney taking command. (39°48’05.2″N 77°14’59.9″W)",
+    "read": "About 2 P. M. this Corps, then the extreme left of the Union line, changed front to check the enemy until the 5th Corps could march from the Union right and occupy the Round Tops. The 3rd Corps, about 9800 men, formed line of battle from Plum Run to the Peach Orchard, thence along the Emmitsburg road 300 yards past the Rogers House. ... The Confederate batteries opened about 3 o’clock. ... Following an oblique order of battle, at 5:30 P. M. the enemy attacked the 3rd Corps left centre. ... About 6:30 P. M. the 3rd Corps centre at the Peach Orchard was broken after a stubborn resistance uncovering the left of Humphreys’ Division which changed front and slowly retired following Birney to Cemetery Ridge ... the battle continuing until 7:30 P. M. General Sickles was severely wounded about 6 o’clock, General Birney taking command. (39°48’05.2″N 77°14’59.9″W)",
     "grade": 1,
-    "note": "The corps monument at the Peach Orchard. Its hours are one reading of the break (claim group peach-orchard-break) and of Sickles's wound (claim group sickles-wounded-time).",
+    "note": "The corps monument at the Peach Orchard. It gives the new line's shape. Its 3 o'clock for the Confederate guns differs from Lee's 'about 4 p. m.' (group longstreet-hour). Its later hours are one reading of the break (claim group peach-orchard-break) and of Sickles's wound (claim group sickles-wounded-time).",
     "claim_group": "peach-orchard-break",
     "role": "position",
     "pieceId": "third-corps",
@@ -16149,9 +15985,9 @@
     "echelon": "corps",
     "when": {
       "day": "1863-07-02",
-      "from": "17:30",
+      "from": "14:00",
       "to": "19:30",
-      "precision": "minute"
+      "precision": "hour"
     },
     "derive": "page-line"
   },
@@ -16164,16 +16000,16 @@
     "lat": 39.801444,
     "lon": -77.250056,
     "latlon_derivation": "Stone Sentinels coordinate line '(39°48’05.2″N 77°15’00.2″W)' converted from degrees, minutes, seconds.",
-    "time": "July 2, 5:30 and about 6:30 p.m.",
+    "time": "July 2, shortly after 2 p.m. to about 6:30 p.m.",
     "source": {
       "title": "Stone Sentinels, Gettysburg: 1st Division, 3rd Corps",
       "part": "Tablet or monument text as transcribed on the page, with the page's own coordinate line",
       "page": "web page",
       "url": "https://gettysburg.stonesentinels.com/union-headquarters/1st-division-3rd-corps/"
     },
-    "read": "Shortly after 2 p.m. Division wheeled to the left occupying high ground from Plum Run to Peach Orchard and thence along Emmitsburg Road to the Sherfy House, Ward’s Brigade on the left, De Trobriand’s in the centre, and Graham’s on the right. ... At 5:30 p.m. two brigades of McLaw’s [sic] Division attacked Birney’s right and centre. Two brigades of 5th Corps advanced to the rocky knoll at De Trobriand’s right but withdrew after a brief contest. Here occurred the first break in Birney’s line. ... Caldwell’s Division 2d Corps now arrived ... About 6:30 p.m. Birney’s right at the Peach Orchard was attacked on both fronts and broken opposite Sherfy House after stubborn resistance. (39°48’05.2″N 77°15’00.2″W)",
+    "read": "... his left resting near Little Round Top, his right joining Humphreys on Cemetery Ridge. Picket line holding Emmitsburg road. Shortly after 2 p.m. Division wheeled to the left occupying high ground from Plum Run to Peach Orchard and thence along Emmitsburg Road to the Sherfy House, Ward’s Brigade on the left, De Trobriand’s in the centre, and Graham’s on the right. ... At 5:30 p.m. two brigades of McLaw’s [sic] Division attacked Birney’s right and centre. Two brigades of 5th Corps advanced to the rocky knoll at De Trobriand’s right but withdrew after a brief contest. Here occurred the first break in Birney’s line. ... Caldwell’s Division 2d Corps now arrived ... About 6:30 p.m. Birney’s right at the Peach Orchard was attacked on both fronts and broken opposite Sherfy House after stubborn resistance. (39°48’05.2″N 77°15’00.2″W)",
     "grade": 1,
-    "note": "Two breaks: first at the rocky knoll (Stony Hill) at De Trobriand's right, then at the Peach Orchard opposite the Sherfy house.",
+    "note": "Names Cemetery Ridge as the morning line and gives the new line's ends. Two breaks: first at the rocky knoll (Stony Hill) at De Trobriand's right, then at the Peach Orchard opposite the Sherfy house.",
     "claim_group": "peach-orchard-break",
     "role": "position",
     "pieceId": "birney-division",
@@ -16181,9 +16017,9 @@
     "echelon": "division",
     "when": {
       "day": "1863-07-02",
-      "from": "17:30",
+      "from": "14:00",
       "to": "18:30",
-      "precision": "minute"
+      "precision": "hour"
     },
     "derive": "page-line"
   },
@@ -16227,7 +16063,7 @@
     },
     "read": "Between 2 and 3 P. M. advanced to the Emmitsburg Road and took position at the Peach Orchard supported by 3d Maine 3d Michigan 2d New Hampshire and 7th New Jersey. ... later the Brigade was attacked by Major Gen. McLaws’s Division and forced back by superior numbers in front and on the flanks and at sunset it fell back with the Division. Brig. Gen. Graham was wounded and captured at the Peach Orchard. (39°48’13.5″N 77°14’54.0″W)",
     "grade": 1,
-    "note": "The monument stands on the Emmitsburg Road across from the Sherfy farm, the brigade's right. The brigade is drawn along the road from the orchard to the monument.",
+    "note": "The monument stands on the Emmitsburg Road across from the Sherfy farm, the brigade's right. Sickles and the Round Tops marks the angle of the new line with the brigade at the orchard. The Wheatfield and the Peach Orchard draws it along the road from the orchard to the monument.",
     "role": "position",
     "pieceId": "graham-brigade",
     "side": "u",
@@ -16625,16 +16461,16 @@
     "lat": 39.8072676,
     "lon": -77.2444758,
     "latlon_derivation": "OpenStreetMap node 7430722455, name 'US HQ 3-2nd Division Humphreys', position as mapped.",
-    "time": "July 2, about 6 P. M.",
+    "time": "July 2, between 2 and 3 P. M. to about 6 P. M.",
     "source": {
       "title": "Stone Sentinels, Gettysburg: 2nd Division, 3rd Corps",
       "part": "Monument text at the Klingel farm as transcribed on the page",
       "page": "web page",
       "url": "https://gettysburg.stonesentinels.com/union-headquarters/2nd-division-3rd-corps/"
     },
-    "read": "Between 2 and 3 P. M. formed line of battle along the Emmitsburg Road ... until about 6 P. M. when McLaws’ Division following the Confederate oblique order of battle broke Birney’s line at the Peach Orchard uncovering the left of Humphreys who changed front ... Humphreys outflanked by McLaws’ Division and pressed by Anderson’s Division Hill’s Corps gradually retired to Cemetery Ridge reformed on 2d Corps left and drove the Confederates beyond the Emmitsburg Road recovering abandoned artillery.",
+    "read": "Arrived at 1 A. M. and massed on Cemetery Ridge between Birney’s Division on the left and 2d Corps. ... Between 2 and 3 P. M. formed line of battle along the Emmitsburg Road ... until about 6 P. M. when McLaws’ Division following the Confederate oblique order of battle broke Birney’s line at the Peach Orchard uncovering the left of Humphreys who changed front ... Humphreys outflanked by McLaws’ Division and pressed by Anderson’s Division Hill’s Corps gradually retired to Cemetery Ridge reformed on 2d Corps left and drove the Confederates beyond the Emmitsburg Road recovering abandoned artillery.",
     "grade": 1,
-    "note": "The monument at the Klingel farm. Stone Sentinels gives no coordinate line. The point is its OpenStreetMap node. Its 'about 6 P. M.' is a reading of the break beside the corps tablet's 6:30.",
+    "note": "The monument at the Klingel farm. Stone Sentinels gives no coordinate line. The point is its OpenStreetMap node. The move to the road and its time are read from it. Where the division stood before the move comes from the division headquarters marker (row rt-humphreys-hq). Its 'about 6 P. M.' is a reading of the break beside the corps tablet's 6:30.",
     "claim_group": "peach-orchard-break",
     "role": "position",
     "pieceId": "humphreys-division",
@@ -16642,7 +16478,8 @@
     "echelon": "division",
     "when": {
       "day": "1863-07-02",
-      "from": "18:00",
+      "from": "14:00",
+      "to": "18:00",
       "precision": "hour"
     },
     "derive": "map-element"
@@ -16807,9 +16644,10 @@
       "page": "p. 358-359",
       "url": "https://archive.org/details/warofrebellionco272unit/page/358/mode/1up"
     },
-    "read": "McLaws’ division got into position opposite the enemy’s left about 4 p. m. ... Our batteries were opened upon this position, Hood’s division pressing upon his left and McLaws’ upon his front. ... In the same attack, General McLaws lost two of his brigadiers (General Barksdale mortally wounded, and General Semmes severely wounded, and since died of his wounds). The command was finally so disposed as to hold the ground gained on the right, with my left withdrawn to the first position of the enemy, resting at the peach orchard.",
+    "read": "McLaws’ division got into position opposite the enemy’s left about 4 p. m. Hood’s division was moved on farther to our right, and got into position, partially enveloping the enemy’s left. ... Our batteries were opened upon this position, Hood’s division pressing upon his left and McLaws’ upon his front. ... In the same attack, General McLaws lost two of his brigadiers (General Barksdale mortally wounded, and General Semmes severely wounded, and since died of his wounds). The command was finally so disposed as to hold the ground gained on the right, with my left withdrawn to the first position of the enemy, resting at the peach orchard.",
     "grade": 2,
-    "note": "",
+    "note": "Sickles and the Round Tops draws Hood's and McLaws' divisions from about four, when this report and the brigade tablets have them arrive and form.",
+    "claim_group": "longstreet-hour",
     "role": "claim"
   },
   {
@@ -16830,7 +16668,7 @@
     },
     "read": "July 2. The Division was placed in position facing the Union line on the Emmitsburg Road. About 4 P. M. the batteries opened on the position the Division pressing to the front and the Union troops retiring to the hill in rear. The battle continued until nearly night ... The Division was withdrawn to the first position of Union troops resting at the Peach Orchard. (39°47’57.6″N 77°15’22.1″W)",
     "grade": 1,
-    "note": "",
+    "note": "Sickles and the Round Tops draws the division only waiting on the ridge. Its attack is told in The Wheatfield and the Peach Orchard.",
     "role": "position",
     "pieceId": "mclaws-division",
     "side": "c",
@@ -18074,7 +17912,7 @@
     },
     "read": "Late on the night of July 1, I moved along the Gettysburg and York Railroad to the northeast of the town, and formed line of battle in a ravine in an open field, Nicholls' brigade on the right, next Jones'; Steuart's and Walker's on the left. ... By the time my other brigades had crossed Rock Creek and reached the base of the mountain, it was dark.",
     "grade": 2,
-    "note": "The report gives no place closer than this. The three brigades are drawn just east of Rock Creek (row dk-rock-creek-north) before they cross, north to south as they attacked.",
+    "note": "The report gives no place closer than this. The three brigades are drawn just east of Rock Creek (row dk-rock-creek-north) before they cross, north to south as they attacked. The Fishhook's held line for the division runs through those places. That it ran just so between them is ours.",
     "role": "position",
     "pieceId": "johnson-division",
     "side": "c",
@@ -18651,7 +18489,7 @@
     },
     "read": "OpenStreetMap way 242408080, name 'West Middle Street', from 39.829615, -77.244069 to 39.8296801, -77.2387978.",
     "grade": 1,
-    "note": "Today's street on the 1863 street's line in the town grid. Rodes's division line is drawn along it.",
+    "note": "Today's street on the 1863 street's line in the town grid. Rodes's division line is drawn along it. That the held line ran just so along the street is ours.",
     "role": "ground",
     "derive": "map-element"
   },
@@ -18743,7 +18581,7 @@
     },
     "read": "About 4 P. M. the Corps was forced back and retired through the town to Cemetery Hill and formed on each side of the Baltimore Pike.",
     "grade": 1,
-    "note": "The tablet stands north of town at its July 1 line, so its coordinate is not used. The line on the hill is drawn through the tablets of rows u-smith-tablet, f-gatehouse, and dk-ech-line.",
+    "note": "The tablet stands north of town at its July 1 line, so its coordinate is not used. The line on the hill is drawn through the tablets of rows u-smith-tablet, f-gatehouse, and dk-ech-line. That the Eleventh Corps held line ran just so between those tablets is ours.",
     "role": "position",
     "pieceId": "eleventh-corps",
     "side": "u",
@@ -18926,7 +18764,7 @@
     },
     "read": "July 1. ... Williams’ Division to a position east of Rock Creek Geary’s Division to the left of Union line extending to the summit of Little Round Top. July 2. In the morning the Corps took position on the right of 1st Corps on a line extending from the top of Culp’s Hill southeasterly across the low meadow into McAllister’s woods.",
     "grade": 1,
-    "note": "The page gives no coordinate line.",
+    "note": "The page gives no coordinate line. That the held line ran just so between its points is ours.",
     "role": "claim"
   },
   {
@@ -19300,7 +19138,7 @@
     },
     "read": "July 2. In the early morning Hays’ and Hoke’sBrigades took position to front and left of town. (39°49’44.5″N 77°13’35.5″W)",
     "grade": 1,
-    "note": "The page runs 'Hoke’s' and 'Brigades' together. The line is drawn from this tablet to Hays's and Hoke's tablets (rows dk-hays-tablet, dk-hoke-tablet).",
+    "note": "The page runs 'Hoke’s' and 'Brigades' together. The line is drawn from this tablet to Hays's and Hoke's tablets (rows dk-hays-tablet, dk-hoke-tablet). That the held line ran just so between those tablets is ours.",
     "role": "position",
     "pieceId": "early",
     "side": "c",
@@ -19407,7 +19245,7 @@
     },
     "read": "July 2. In position on the ridge not engaged except heavy skirmishing along the line. (39°49’18.3″N 77°14’44.7″W)",
     "grade": 1,
-    "note": "The line is drawn from the Seminary (row f-seminary) south through this tablet and Lane's and Scales's (rows c-lane-bde-tablet, c-scales-bde-tablet).",
+    "note": "The line is drawn from the Seminary (row f-seminary) south through this tablet and Lane's and Scales's (rows c-lane-bde-tablet, c-scales-bde-tablet). That the held line ran just so between those points is ours.",
     "role": "position",
     "pieceId": "pender",
     "side": "c",
@@ -19436,7 +19274,7 @@
     },
     "read": "July 2. In the morning a new line of battle formed extending further to the right. About noon Longstreet’s Corps placed on the right nearly at right angles to the line directed to assault the Union left",
     "grade": 1,
-    "note": "The page gives no coordinate line. The line is drawn from Pender's right through Perry's tablet to Wilcox's (rows fh-perry-tablet, c-wilcox-tablet). Its 'about noon' for Longstreet's Corps being placed is earlier than Longstreet's own report (fh-longstreet-report).",
+    "note": "The page gives no coordinate line. The line is drawn from Pender's right through Perry's tablet to Wilcox's (rows fh-perry-tablet, c-wilcox-tablet). Its 'about noon' for Longstreet's Corps being placed is earlier than Longstreet's own report (fh-longstreet-report). That the held line ran just so between those tablets is ours.",
     "claim_group": "fh-longstreet-hour",
     "role": "position",
     "pieceId": "anderson",

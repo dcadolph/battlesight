@@ -98,6 +98,9 @@ export interface Chapter {
   routes?: MarchRoute[];
   /** The far place a corner card shows while the chapter plays. */
   far?: FarPlace;
+  /** A line the stage adds to the sources credit while the chapter plays, such as where the
+   * sources disagree. */
+  note?: string;
   camera: Camera;
 }
 
@@ -110,6 +113,8 @@ export interface MarchRoute {
   side: string;
   /** The towns the column reached, in rising time. */
   towns: RouteTown[];
+  /** Windows as [from, to] when the name shows at the head. Absent, it always shows. */
+  named?: [number, number][];
 }
 
 /** A town a march route reaches when its head gets there. */
@@ -120,6 +125,9 @@ export interface RouteTown {
   /** When the ribbon's head reaches the town. */
   t: number;
   row: string;
+  /** Windows as [from, to] when the town's name ranks over route and unit names, so a crowded
+   * frame keeps it. */
+  priority?: [number, number][];
 }
 
 /** A place too far away for the map, shown on a corner card with its date and a small locator,
@@ -247,11 +255,12 @@ export interface Fixture extends Cited {
 }
 
 /** One change to a held line across from to to. What it leaves lasts: a formed line stays
- * formed, a bend stays bent, a gap stays open. A line forms from its first point to its last. A
- * bend moves the points to line, point for point. A break opens gap, as shares of the line's
- * length from its first point, from its middle outward. */
+ * formed, a bend stays bent, a gap stays open, a faded line is gone. A line forms from its first
+ * point to its last. A bend moves the points to line, point for point. A break opens gap, as
+ * shares of the line's length from its first point, from its middle outward. A fade takes the
+ * whole line and its name out together. */
 export interface HeldState extends Cited {
-  kind: 'forming' | 'bent' | 'broken';
+  kind: 'forming' | 'bent' | 'broken' | 'fading';
   from: number;
   to: number;
   line?: LatLon[];
@@ -273,6 +282,8 @@ export interface Gun extends Cited {
   side: string;
   at: LatLon;
   face: number;
+  /** When the battery falls to side, which turns it to that side's color over a short fade. */
+  taken?: { t: number; side: string } & Cited;
 }
 
 /** An event at a point. */
@@ -289,6 +300,9 @@ export interface Mark extends Cited {
   /** Windows as [from, to] when the label shows. */
   labels?: [number, number][];
   person?: { name: string; link: string };
+  /** A person mark's badge ends with its label's last window, rather than staying to the
+   * chapter's end. */
+  badgeEnds?: boolean;
 }
 
 /** Smoke at a gun on a schedule, one shot that bites a piece's front, a warship's fire on a

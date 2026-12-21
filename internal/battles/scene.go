@@ -141,6 +141,9 @@ type Chapter struct {
 	Routes []MarchRoute `json:"routes,omitempty"`
 	// Far is the far place a corner card shows while the chapter plays.
 	Far *FarPlace `json:"far,omitempty"`
+	// Note is a line the stage adds to the sources credit while the chapter plays, such as where
+	// the sources disagree.
+	Note string `json:"note,omitempty"`
 	// Camera holds the chapter's camera views, beats, and tilt windows.
 	Camera Camera `json:"camera"`
 }
@@ -290,9 +293,10 @@ type Fixture struct {
 }
 
 // HeldState is one change to a held line across a window of scene time. What the change leaves
-// lasts after the window: a formed line stays formed, a bend stays bent, a gap stays open.
+// lasts after the window: a formed line stays formed, a bend stays bent, a gap stays open, and a
+// faded line is gone.
 type HeldState struct {
-	// Kind is forming, bent, or broken.
+	// Kind is forming, bent, broken, or fading.
 	Kind string `json:"kind"`
 	// From is when the change starts.
 	From int `json:"from"`
@@ -337,6 +341,20 @@ type Gun struct {
 	Row string `json:"row,omitempty"`
 	// Ruling is the owner ruling that set the battery when no row does.
 	Ruling string `json:"ruling,omitempty"`
+	// Taken is when the battery falls to the other side, which turns it to that side's color.
+	Taken *GunTaken `json:"taken,omitempty"`
+}
+
+// GunTaken is the moment a battery falls to the other side.
+type GunTaken struct {
+	// T is when the battery is taken. It turns to the taking side's color over a short fade.
+	T int `json:"t"`
+	// Side is the side key that takes it.
+	Side string `json:"side"`
+	// Row is the source row the taking is read from.
+	Row string `json:"row,omitempty"`
+	// Ruling is the owner ruling that set the taking when no row does.
+	Ruling string `json:"ruling,omitempty"`
 }
 
 // Mark is an event at a point.
@@ -361,6 +379,9 @@ type Mark struct {
 	Ruling string `json:"ruling,omitempty"`
 	// Person is the person the mark is about.
 	Person *Person `json:"person,omitempty"`
+	// BadgeEnds reports that a person mark's badge ends with its label's last window, rather
+	// than staying to the chapter's end.
+	BadgeEnds bool `json:"badgeEnds,omitempty"`
 }
 
 // Person is a named person a mark is about.
@@ -485,6 +506,9 @@ type MarchRoute struct {
 	Side string `json:"side"`
 	// Towns holds the towns the column reached, in rising time.
 	Towns []RouteTown `json:"towns"`
+	// Named holds the windows when the route's name shows at its head. None means it always
+	// shows.
+	Named [][2]int `json:"named,omitempty"`
 }
 
 // RouteTown is a town a march route reaches at a moment of scene time.
@@ -497,6 +521,9 @@ type RouteTown struct {
 	T int `json:"t"`
 	// Row is the source row that places the column at the town on a day.
 	Row string `json:"row"`
+	// Priority holds the windows when the town's name ranks over route and unit names, so a
+	// crowded frame keeps it.
+	Priority [][2]int `json:"priority,omitempty"`
 }
 
 // FarPlace is a place too far away for the map, shown on a corner card with its date and a small

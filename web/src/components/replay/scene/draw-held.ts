@@ -1,13 +1,14 @@
 // The held line on the overlay: the position a side holds, a line in the side color on a dark
-// casing. It forms along its length, holds, bends with the pressed stretch taking the seam, and
-// breaks to a gap with frayed ends. In a close shot it thins and lightens a little, and the bars
-// carry the frame. A gap's frayed ends keep full strength at every shot. Its own side's bars
-// replace it over their own length. Drawn first, under everything.
+// casing. It forms along its length, holds, bends with the pressed stretch taking the seam,
+// breaks to a gap with frayed ends, and may fade out whole with its name. In a close shot it
+// thins and lightens a little, and the bars carry the frame. A gap's frayed ends keep full
+// strength at every shot. Its own side's bars replace it over their own length. Drawn first,
+// under everything.
 
 import type { Drawer, LabelLayer } from './draw';
 import { windowAlpha } from './engine';
 import type { Frame, PieceAt } from './engine';
-import { FRAY_INK, heldAt, heldInk, isHeld } from './held';
+import { FRAY_INK, heldAt, heldFade, heldInk, isHeld } from './held';
 import type { HeldInk } from './held';
 import { isKit } from './kit';
 import type { Chapter, Fixture } from './types';
@@ -45,12 +46,12 @@ export function drawHeldLines(d: Drawer, L: LabelLayer, ch: Chapter, t: number, 
   for (const side of sides) {
     const rgb = inkOf(side).join(',');
     for (const fx of lines.filter((l) => (l.side ?? '') === side)) {
-      const at = heldAt(f, fx, t, FRAY_PX / ppm);
-      g.save(); g.globalAlpha = ink.alpha; g.lineJoin = 'round'; g.lineCap = 'round';
+      const at = heldAt(f, fx, t, FRAY_PX / ppm), fade = heldFade(fx, t);
+      g.save(); g.globalAlpha = ink.alpha * fade; g.lineJoin = 'round'; g.lineCap = 'round';
       for (const s of at.stretches) stroke(d, s, CASING, ink.casing);
       for (const s of at.stretches) stroke(d, s, `rgb(${rgb})`, ink.line);
       g.restore();
-      drawFrays(d, at.ends, rgb, FRAY_INK);
+      drawFrays(d, at.ends, rgb, { ...FRAY_INK, alpha: FRAY_INK.alpha * fade });
       // The pressed stretch of a bend takes the seam on the face the press came from. It flickers
       // while the line moves and dies out after.
       for (const s of at.seams) {
@@ -60,7 +61,7 @@ export function drawHeldLines(d: Drawer, L: LabelLayer, ch: Chapter, t: number, 
           return [a[0] + ((b[0] - a[0]) / n) * off, a[1] + ((b[1] - a[1]) / n) * off];
         });
         g.save(); g.lineJoin = 'round'; g.lineCap = 'round'; g.lineWidth = SEAM_PX;
-        g.strokeStyle = `rgba(255,232,170,${s.a * (0.55 + 0.3 * Math.sin(t / 60))})`;
+        g.strokeStyle = `rgba(255,232,170,${s.a * fade * (0.55 + 0.3 * Math.sin(t / 60))})`;
         g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke();
         g.restore();
       }
@@ -80,7 +81,7 @@ export function drawHeldLines(d: Drawer, L: LabelLayer, ch: Chapter, t: number, 
   }
   // Each line's name lies beside the middle of its longest stretch, after the bars are cut out.
   for (const [fx, stretches] of named) {
-    const la = windowAlpha(fx.labels, t, 1, ch.endMs);
+    const la = windowAlpha(fx.labels, t, 1, ch.endMs) * heldFade(fx, t);
     const longest = stretches.reduce<Pt[] | null>((m, s) => (!m || length(s) > length(m) ? s : m), null);
     if (!fx.label || la <= 0 || !longest) continue;
     const [x, y, nx, ny] = middle(d, longest);

@@ -354,6 +354,12 @@
                 0.61
               ],
               "ruling": "Held line drill, never ships."
+            },
+            {
+              "kind": "fading",
+              "from": 36500,
+              "to": 37800,
+              "ruling": "Held line drill, never ships."
             }
           ]
         },

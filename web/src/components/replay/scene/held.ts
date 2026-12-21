@@ -74,13 +74,24 @@ export function heldShape(f: Frame, fx: Fixture, t: number): { shape: Pt[]; pres
   return { shape, pressed, seam, toward };
 }
 
+/** heldFade returns how strongly a held line is drawn at t, from 1 to 0: full until a fade
+ * starts, eased out across its window, and gone after. */
+export function heldFade(fx: Fixture, t: number): number {
+  const s = (fx.states ?? []).find((x) => x.kind === 'fading');
+  return s ? 1 - io(seg(t, s.from, s.to)) : 1;
+}
+
 /** heldKeep returns the shares of a held line's length drawn at t, as rising intervals from 0 to
  * 1, and each gap open at t with how far it has opened. A line that forms is drawn from its
  * first point to the share formed, eased across the window, and not at all before it. A gap
- * opens from its middle outward, eased across its window. */
+ * opens from its middle outward, eased across its window. A line that fades is drawn until its
+ * fade ends, and not at all after. */
 export function heldKeep(fx: Fixture, t: number): { keep: [number, number][]; gaps: { a: number; b: number; open: number }[] } {
   let formed = 1;
-  for (const s of fx.states ?? []) if (s.kind === 'forming') formed = io(seg(t, s.from, s.to));
+  for (const s of fx.states ?? []) {
+    if (s.kind === 'forming') formed = io(seg(t, s.from, s.to));
+    else if (s.kind === 'fading' && t >= s.to) formed = 0;
+  }
   if (formed <= 0) return { keep: [], gaps: [] };
   let keep: [number, number][] = [[0, formed]];
   const gaps: { a: number; b: number; open: number }[] = [];

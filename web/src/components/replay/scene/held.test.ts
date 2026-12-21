@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 import { frameOf, pieceAt } from './engine.ts';
-import { CLOSE_PPM, FIELD_PPM, FRAY_INK, heldAt, heldInk, isHeld, SEAM_FADE_MS } from './held.ts';
+import { CLOSE_PPM, FIELD_PPM, FRAY_INK, heldAt, heldFade, heldInk, isHeld, SEAM_FADE_MS } from './held.ts';
 import type { Fixture, LatLon, Scene } from './types.ts';
 
 type Pt = [number, number];
@@ -66,6 +66,17 @@ test('a bend moves the points across its window, and its shape lasts', () => {
 test('a gap opens from its middle outward and stays open', () => {
   assert.ok(near(ends(8000), [[0, 450, 90], [550, 1000, 90]]), JSON.stringify(ends(8000)));
   assert.ok(near(ends(9500), [[0, 400, 80], [600, 1000, 80]]), JSON.stringify(ends(9500)));
+});
+
+test('a fade takes the whole line out across its window, eased, and it is gone after', () => {
+  const fading: Fixture = { ...line, states: [...line.states!, { kind: 'fading', from: 10000, to: 12000 }] };
+  assert.equal(heldFade(line, 30000), 1);
+  assert.equal(heldFade(fading, 9500), 1);
+  assert.equal(heldFade(fading, 11000), 0.5);
+  assert.equal(heldFade(fading, 12000), 0);
+  // While it fades the line keeps its shape and its gap, and after the fade nothing is drawn.
+  assert.deepEqual(heldAt(f, fading, 11000), heldAt(f, line, 11000));
+  assert.deepEqual(heldAt(f, fading, 12000).stretches, []);
 });
 
 test('the pressed stretch takes the seam while it bends, and the seam dies out after', () => {

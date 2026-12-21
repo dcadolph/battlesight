@@ -1212,7 +1212,13 @@
                 -77.4127562
               ],
               "t": 90500,
-              "row": "u-hq-frederick"
+              "row": "u-hq-frederick",
+              "priority": [
+                [
+                  103000,
+                  115680
+                ]
+              ]
             }
           ]
         }
@@ -1416,6 +1422,36 @@
               "b": 0,
               "n": 1.0
             }
+          },
+          "recap": {
+            "top": {
+              "c": [
+                -77.45,
+                39.12
+              ],
+              "z": 7.3,
+              "p": 0,
+              "b": 0,
+              "n": 0.75,
+              "nc": [
+                -77.55,
+                39.12
+              ]
+            },
+            "tilt": {
+              "c": [
+                -77.45,
+                38.82
+              ],
+              "z": 7.35,
+              "p": 38,
+              "b": 0,
+              "n": 0.75,
+              "nc": [
+                -77.55,
+                38.82
+              ]
+            }
           }
         },
         "beats": [
@@ -1469,7 +1505,7 @@
             "to": 98000
           },
           {
-            "view": "region",
+            "view": "recap",
             "from": 103000,
             "to": 107000
           }
@@ -6791,7 +6827,7 @@
         {
           "at": 104200,
           "text": "July 2 \u00b7 early afternoon",
-          "row": "rt-3corps-tablet"
+          "row": "wf-3corps-tablet"
         }
       ],
       "title": "The Fishhook",
@@ -7006,6 +7042,14 @@
             [
               17900,
               1
+            ],
+            [
+              104400,
+              1
+            ],
+            [
+              107400,
+              0
             ]
           ],
           "named": [
@@ -7083,6 +7127,14 @@
             [
               22300,
               1
+            ],
+            [
+              104400,
+              1
+            ],
+            [
+              107400,
+              0
             ]
           ],
           "named": [
@@ -7106,7 +7158,7 @@
               "face": 180,
               "len": 450,
               "depth": 60,
-              "row": "rt-humphreys-tablet"
+              "row": "wf-humphreys-tablet"
             }
           ],
           "alpha": [
@@ -7496,6 +7548,12 @@
               "from": 3000,
               "to": 6400,
               "row": "fh-11corps-tablet"
+            },
+            {
+              "kind": "fading",
+              "from": 104400,
+              "to": 107400,
+              "ruling": "fishhook point 9, 12-17"
             }
           ]
         },
@@ -7543,6 +7601,12 @@
               "from": 10700,
               "to": 14200,
               "row": "fh-cutler-report"
+            },
+            {
+              "kind": "fading",
+              "from": 104400,
+              "to": 107400,
+              "ruling": "fishhook point 9, 12-17"
             }
           ]
         },
@@ -7574,6 +7638,12 @@
               "from": 28000,
               "to": 30200,
               "row": "fh-doles-tablet"
+            },
+            {
+              "kind": "fading",
+              "from": 104400,
+              "to": 107400,
+              "ruling": "fishhook point 9, 12-17"
             }
           ]
         },
@@ -7613,6 +7683,12 @@
               "from": 31200,
               "to": 34700,
               "row": "fh-ewell-tablet"
+            },
+            {
+              "kind": "fading",
+              "from": 104400,
+              "to": 107400,
+              "ruling": "fishhook point 9, 12-17"
             }
           ]
         },
@@ -7805,6 +7881,12 @@
               "from": 68000,
               "to": 69500,
               "row": "fh-early-tablet"
+            },
+            {
+              "kind": "fading",
+              "from": 104400,
+              "to": 107400,
+              "ruling": "fishhook point 9, 12-17"
             }
           ]
         },
@@ -8039,6 +8121,7 @@
           "size": 11
         }
       ],
+      "note": "Sources disagree on the countermarch. Kershaw's and Maffett's reports tell of a halt near Bream's Black Horse Tavern and a countermarch, and the drawn column follows them. Longstreet says only that the guides' road would have disclosed the move and time was lost seeking another, Pendleton that time was lost in attempting another road, and the McLaws marker at the tavern names neither.",
       "camera": {
         "views": {
           "town": {
@@ -8355,7 +8438,7 @@
       "sentences": [
         {
           "at": 2400,
-          "text": "Day two. Thursday, July second, between two and three in the afternoon. Daniel Sickles moved his Third Corps forward from the south end of Cemetery Ridge, out toward the Emmitsburg Road.",
+          "text": "Between two and three in the afternoon, Daniel Sickles moved his Third Corps forward from the south end of Cemetery Ridge, out toward the Emmitsburg Road.",
           "clip": "sickles-round-tops-n0.m4a",
           "refs": [
             {
@@ -8569,7 +8652,7 @@
               "face": 180,
               "len": 450,
               "depth": 60,
-              "row": "rt-humphreys-tablet"
+              "row": "wf-humphreys-tablet"
             },
             {
               "t": 4000,
@@ -8578,7 +8661,7 @@
               "face": 180,
               "len": 450,
               "depth": 60,
-              "row": "rt-humphreys-tablet"
+              "row": "wf-humphreys-tablet"
             },
             {
               "t": 12000,
@@ -8630,7 +8713,7 @@
               "face": 165,
               "len": 300,
               "depth": 45,
-              "row": "rt-graham-tablet",
+              "row": "wf-graham-tablet",
               "ease": "march"
             }
           ],
@@ -9035,7 +9118,7 @@
               "face": 5,
               "len": 650,
               "depth": 60,
-              "row": "rt-mclaws-tablet"
+              "row": "wf-mclaws-tablet"
             },
             {
               "t": 40400,
@@ -9044,7 +9127,7 @@
               "face": 5,
               "len": 650,
               "depth": 60,
-              "row": "rt-longstreet-position"
+              "row": "wf-longstreet-report"
             }
           ],
           "alpha": [
@@ -9629,7 +9712,7 @@
                   -77.24251
                 ]
               ],
-              "row": "rt-3corps-tablet"
+              "row": "wf-3corps-tablet"
             },
             {
               "kind": "broken",
@@ -9735,6 +9818,119 @@
               "row": "rt-chamberlain-bayonet"
             }
           ]
+        },
+        {
+          "id": "twelfth-line",
+          "role": "held",
+          "side": "u",
+          "label": "Twelfth Corps",
+          "labels": [
+            [
+              0,
+              14100
+            ]
+          ],
+          "line": [
+            [
+              39.819767,
+              -77.2199404
+            ],
+            [
+              39.8187814,
+              -77.2194353
+            ],
+            [
+              39.8184266,
+              -77.2193498
+            ],
+            [
+              39.8173243,
+              -77.2196108
+            ],
+            [
+              39.8167574,
+              -77.2187793
+            ],
+            [
+              39.816694,
+              -77.21825
+            ],
+            [
+              39.8162852,
+              -77.2179546
+            ],
+            [
+              39.8159612,
+              -77.2178431
+            ],
+            [
+              39.8153591,
+              -77.2170957
+            ],
+            [
+              39.8147722,
+              -77.2166253
+            ]
+          ],
+          "row": "fh-12corps-tablet"
+        },
+        {
+          "id": "pender-line",
+          "role": "held",
+          "side": "c",
+          "label": "Pender's division",
+          "labels": [
+            [
+              0,
+              14100
+            ]
+          ],
+          "line": [
+            [
+              39.8321258,
+              -77.2443793
+            ],
+            [
+              39.82175,
+              -77.24575
+            ],
+            [
+              39.82086,
+              -77.24637
+            ],
+            [
+              39.82046,
+              -77.24664
+            ]
+          ],
+          "row": "fh-pender-tablet"
+        },
+        {
+          "id": "anderson-line",
+          "role": "held",
+          "side": "c",
+          "label": "Anderson's division",
+          "labels": [
+            [
+              0,
+              14100
+            ]
+          ],
+          "line": [
+            [
+              39.82046,
+              -77.24664
+            ],
+            [
+              39.811111,
+              -77.25325
+            ],
+            [
+              39.8088968,
+              -77.2551548
+            ]
+          ],
+          "row": "fh-anderson-tablet"
         }
       ],
       "names": [
@@ -9812,7 +10008,12 @@
             -77.24251
           ],
           "face": -160,
-          "row": "rt-smith-battery"
+          "row": "rt-smith-battery",
+          "taken": {
+            "t": 51300,
+            "side": "c",
+            "row": "rt-benning-report"
+          }
         },
         {
           "id": "hazlett",
@@ -12503,6 +12704,7 @@
           "size": 13
         }
       ],
+      "note": "Sources disagree on the hour the Peach Orchard broke. The Humphreys tablet and the Trust say about 6 p.m., and the Third Corps and Birney tablets and the Park Service about 6:30. Barksdale's tablet has his brigade advance at 5 p.m., and Wilcox's report has McLaws' troops advance at 6:20.",
       "camera": {
         "views": {
           "wide": {
@@ -12887,10 +13089,7 @@
             },
             {
               "text": "Isaac Avery",
-              "person": {
-                "name": "Isaac E. Avery",
-                "link": "https://en.wikipedia.org/wiki/Isaac_E._Avery"
-              }
+              "mark": "avery"
             }
           ]
         },
@@ -14142,6 +14341,28 @@
             ]
           ],
           "row": "dk-hays-report"
+        },
+        {
+          "id": "avery",
+          "kind": "wounded",
+          "at": [
+            39.8255,
+            -77.2244
+          ],
+          "t": 62000,
+          "label": "Avery mortally wounded",
+          "labels": [
+            [
+              62000,
+              71200
+            ]
+          ],
+          "row": "dk-hoke-tablet",
+          "person": {
+            "name": "Isaac E. Avery",
+            "link": "https://en.wikipedia.org/wiki/Isaac_E._Avery"
+          },
+          "badgeEnds": true
         }
       ],
       "effects": [
@@ -19351,6 +19572,12 @@
               "t": 45000,
               "row": "ret-imboden-williamsport"
             }
+          ],
+          "named": [
+            [
+              0,
+              100700
+            ]
           ]
         },
         {
@@ -19401,7 +19628,13 @@
                 -77.8908301
               ],
               "t": 105900,
-              "row": "ret-crossing-done"
+              "row": "ret-crossing-done",
+              "priority": [
+                [
+                  111600,
+                  123227
+                ]
+              ]
             }
           ]
         },

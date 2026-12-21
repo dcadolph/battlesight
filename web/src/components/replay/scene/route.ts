@@ -62,6 +62,11 @@ export function townVisits(r: MarchRoute): number[][] {
   return groups;
 }
 
+/** inWindows reports whether t falls inside any of the windows, each [from, to]. */
+export function inWindows(windows: [number, number][] | undefined, t: number): boolean {
+  return (windows ?? []).some(([a, b]) => t >= a && t <= b);
+}
+
 /** routeNote returns the note a chapter's march routes need on the stage, or null with none. */
 export function routeNote(routes: MarchRoute[] | undefined): string | null {
   return routes?.length ? NOTE_DRAWN_BY_US : null;
@@ -103,6 +108,8 @@ export interface RouteTown {
   legs: LatLon[];
   /** stops are where routes meet it, as a route's index and the town's index on that route. */
   stops: [number, number][];
+  /** priority holds every visit's windows when the name ranks over route and unit names. */
+  priority: [number, number][];
 }
 
 /** routeTowns returns each town a chapter's routes name once, keyed by its name and point, in the
@@ -115,12 +122,13 @@ export function routeTowns(routes: MarchRoute[]): RouteTown[] {
     const w = r.towns[visits[0]], key = `${w.name}@${w.at[0]},${w.at[1]}`;
     let town = byKey.get(key);
     if (!town) {
-      town = { name: w.name, at: w.at, legs: [], stops: [] };
+      town = { name: w.name, at: w.at, legs: [], stops: [], priority: [] };
       byKey.set(key, town);
       out.push(town);
     }
     for (const i of visits) {
       town.stops.push([ri, i]);
+      town.priority.push(...(r.towns[i].priority ?? []));
       for (const n of [r.towns[i - 1], r.towns[i + 1]]) {
         if (n && !same(n.at, w.at) && !town.legs.some((p) => same(p, n.at))) town.legs.push(n.at);
       }

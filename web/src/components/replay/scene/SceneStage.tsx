@@ -1077,7 +1077,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
                       </g>
                     </svg>
                   </div>
-                  <CreditLine text={`${groundOf(scene, chapter).credit}${silent ? ' Some narration is muted because its text changed.' : ''}`} onLayout={measureChrome} />
+                  <CreditLine text={`${groundOf(scene, chapter).credit}${chapter?.note ? ` ${chapter.note}` : ''}${silent ? ' Some narration is muted because its text changed.' : ''}`} onLayout={measureChrome} />
                 </div>
                 {chapter && (routeNote(chapter.routes) || (chapter.far && farOn)) && (
                   <div className={`mt-2 flex flex-col items-end gap-2 ${!wide && panelOpen ? 'invisible' : ''}`}>

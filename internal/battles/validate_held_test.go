@@ -94,7 +94,7 @@ func TestValidateHeldLine(t *testing.T) { //nolint:funlen // Test function.
 			st.From, st.To = 27000, 28000
 		},
 	}, { // Test 18: S1 a change that ends after the chapter fails.
-		WantRules: []string{"S1"}, Change: func(in *SceneCheck) { blueLine(in).States[2].To = 40000 },
+		WantRules: []string{"S1"}, Change: func(in *SceneCheck) { blueLine(in).States[3].To = 40000 },
 	}, { // Test 19: S3 a change with no row and no ruling fails.
 		WantRules: []string{"S3"}, Change: func(in *SceneCheck) { blueLine(in).States[1].Ruling = "" },
 	}, { // Test 20: S3 a change whose row does not resolve fails.
@@ -102,6 +102,25 @@ func TestValidateHeldLine(t *testing.T) { //nolint:funlen // Test function.
 	}, { // Test 21: S2 a bend 40 km from the frame fails, and S18 as the gap moves off the gray
 		// brigade's path.
 		WantRules: []string{"S18", "S2"}, Change: func(in *SceneCheck) { blueLine(in).States[1].Line[0] = LatLon{40.2, -77.234} },
+	}, { // Test 22: S18 a change after the line has faded fails.
+		WantRules: []string{"S18"}, Change: func(in *SceneCheck) {
+			blueLine(in).States = append(blueLine(in).States,
+				HeldState{Kind: "broken", From: 37900, To: 37950, Gap: &[2]float64{0.1, 0.2}, Ruling: "Drill."})
+		},
+	}, { // Test 23: S18 a fade that gives a shape fails.
+		WantRules: []string{"S18"}, Change: func(in *SceneCheck) {
+			st := blueLine(in).States
+			st[len(st)-1].Line = slices.Clone(blueLine(in).Line)
+		},
+	}, { // Test 24: The gray brigade may cross where the line has faded, and passes.
+		WantRules: nil, Change: func(in *SceneCheck) {
+			st := blueLine(in).States
+			st[2].Gap = &[2]float64{0.1, 0.2}
+			st[2].From, st[2].To = 9500, 10000
+			st[1].From, st[1].To = 10500, 11000
+			st[3].From, st[3].To = 11500, 12000
+			blueLine(in).States = []HeldState{st[0], st[1], st[3]}
+		},
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
@@ -157,6 +176,7 @@ func TestHeldStretches(t *testing.T) {
 			{Kind: "forming", From: 1000, To: 3000},
 			{Kind: "bent", From: 4000, To: 6000, Line: []LatLon{east(0), north(east(500), 100), east(1000)}},
 			{Kind: "broken", From: 7000, To: 9000, Gap: &[2]float64{0.4, 0.6}},
+			{Kind: "fading", From: 10000, To: 11000},
 		},
 	}
 	// ends returns each stretch's first and last x and its farthest y north, rounded.
@@ -188,6 +208,10 @@ func TestHeldStretches(t *testing.T) {
 		Want: [][3]float64{{0, 450, 90}, {550, 1000, 90}}, T: 8000,
 	}, { // Test 6: After the break the gap stays open at its full width.
 		Want: [][3]float64{{0, 400, 80}, {600, 1000, 80}}, T: 9500,
+	}, { // Test 7: While it fades the line is still drawn.
+		Want: [][3]float64{{0, 400, 80}, {600, 1000, 80}}, T: 10500,
+	}, { // Test 8: After the fade the line is not drawn.
+		Want: nil, T: 11000,
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
@@ -212,7 +236,7 @@ func TestShiftHeldStates(t *testing.T) {
 	for _, s := range got.Chapters[0].Fixtures[0].States {
 		times = append(times, s.From, s.To)
 	}
-	if diff := cmp.Diff([]int{2000, 9000, 14500, 18500, 22500, 24500}, times); diff != "" {
+	if diff := cmp.Diff([]int{2000, 9000, 14500, 18500, 22500, 24500, 37000, 38300}, times); diff != "" {
 		t.Errorf("times mismatch (-want +got):\n%s", diff)
 	}
 }

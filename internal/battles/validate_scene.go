@@ -264,6 +264,11 @@ func checkTimes(ch Chapter, add adder) {
 		in("mark "+m.ID, m.T)
 		windows("mark "+m.ID+" labels", m.Labels)
 	}
+	for _, g := range ch.Guns {
+		if g.Taken != nil {
+			in(g.ID+" taken", g.Taken.T)
+		}
+	}
 	for _, f := range ch.Fixtures {
 		windows(f.ID+" labels", f.Labels)
 		for _, s := range f.States {
@@ -279,8 +284,10 @@ func checkTimes(ch Chapter, add adder) {
 		in("hold", h.T)
 	}
 	for _, r := range ch.Routes {
+		windows("route "+r.ID+" named", r.Named)
 		for _, tw := range r.Towns {
 			in("route "+r.ID+" "+tw.Name, tw.T)
+			windows("route "+r.ID+" "+tw.Name+" priority", tw.Priority)
 		}
 	}
 	if ch.Far != nil {
@@ -424,6 +431,9 @@ func checkRows(rows map[string]SourceRow, ch Chapter, add adder) {
 	}
 	for _, g := range ch.Guns {
 		cite(g.ID, g.Row, g.Ruling)
+		if g.Taken != nil {
+			cite(g.ID+" taken", g.Taken.Row, g.Taken.Ruling)
+		}
 	}
 	for _, m := range ch.Marks {
 		cite(m.ID, m.Row, m.Ruling)
@@ -760,6 +770,11 @@ func checkPersons(ch Chapter, add adder) {
 			add("S10", ch.ID+"/"+m.ID, "%s has no row", m.Person.Name)
 		}
 	}
+	for _, m := range ch.Marks {
+		if m.BadgeEnds && (m.Person == nil || len(m.Labels) == 0) {
+			add("S10", ch.ID+"/"+m.ID, "the badge ends with the label's last window, but the mark has no person or no label windows")
+		}
+	}
 	for i, s := range ch.Sentences {
 		where := fmt.Sprintf("%s/sentence %d", ch.ID, i)
 		linked := map[string]bool{}
@@ -1054,7 +1069,8 @@ func checkSides(sc Scene, add adder) {
 }
 
 // checkEffects applies S13: an effect's kind comes from the vocabulary and what it names exists.
-// Gunfire and a salvo name a battery, and a salvo the piece it strikes. Naval gunfire comes from
+// Gunfire and a salvo name a battery, and a salvo the piece it strikes. A battery that is taken
+// falls to another side of the scene and fires no more after. Naval gunfire comes from
 // a warship piece, falls on a point, and fires at least once, at a set interval when it fires
 // more. A sortie flies for a side of the scene, draws an aircraft picture, flies one to five
 // aircraft along a route of two or more points, and lasts some time. Smoke lies along a line of
@@ -1064,8 +1080,16 @@ func checkSides(sc Scene, add adder) {
 // piece or a point, and indirect fire from neither. Only gun and indirect fire fall on open ground.
 func checkEffects(sc Scene, ch Chapter, add adder) {
 	guns, pieces := map[string]bool{}, map[string]Piece{}
+	taken := map[string]int{}
 	for _, g := range ch.Guns {
 		guns[g.ID] = true
+		if g.Taken == nil {
+			continue
+		}
+		taken[g.ID] = g.Taken.T
+		if _, ok := sc.Sides[g.Taken.Side]; !ok || g.Taken.Side == g.Side {
+			add("S13", ch.ID+"/"+g.ID, "taken by side %q, which is not another side of the scene", g.Taken.Side)
+		}
 	}
 	for _, p := range ch.Pieces {
 		pieces[p.ID] = p
@@ -1082,6 +1106,13 @@ func checkEffects(sc Scene, ch Chapter, add adder) {
 			}
 			if _, ok := pieces[e.Piece]; e.Kind == "salvo" && !ok {
 				add("S13", where, "salvo strikes piece %q, which does not exist", e.Piece)
+			}
+			last := e.T
+			if e.Kind == "gunfire" {
+				last = e.From + max(0, e.Count-1)*e.Every
+			}
+			if t, ok := taken[e.Gun]; ok && last > t {
+				add("S13", where, "%s from battery %q at %d, after it is taken at %d", e.Kind, e.Gun, last, t)
 			}
 		case "naval":
 			if p, ok := pieces[e.Piece]; !ok || p.Kind != "warship" {

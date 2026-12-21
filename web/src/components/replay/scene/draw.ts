@@ -17,7 +17,7 @@ import { inPoly, labelTries, leadLine, segHitsBox, segHitsPoly, segsCross } from
 import type { TitleLines } from './acts';
 import type { Project } from './project';
 import { rallyAt, routColors } from './rout';
-import { nameSide, routeAt, routeTowns } from './route';
+import { inWindows, nameSide, routeAt, routeTowns } from './route';
 import type { Chapter, Fixture, LatLon, Mark, Piece, Scene } from './types';
 
 /** A tappable spot on the overlay: a person link on a mark or in the caption. */
@@ -543,8 +543,10 @@ function sideInk(scene: Scene, side: string): [number, number, number] {
 }
 
 /** TOWN_RANK is a route town's name's rank: over a place name, so a town a row dates keeps its
- * name where a nearby place would take the room, and under a unit's name. */
+ * name where a nearby place would take the room, and under a unit's name. Inside a town's
+ * priority windows it takes TOWN_FIRST_RANK, over route and unit names and under events. */
 const TOWN_RANK = 1.5;
+const TOWN_FIRST_RANK = 2.5;
 
 /** drawRoutes draws each march route as a headed ribbon: the path between reached towns dashed
  * and lighter, since it is ours, each reached town a solid dot, since a row places it, and a
@@ -562,7 +564,7 @@ function drawRoutes(d: Drawer, L: LabelLayer, scene: Scene, ch: Chapter, t: numb
     const box = d.labelBox(w.name, x, y, o), half = (box[2] - box[0]) / 2;
     const [lx, ly] = side === 'above' ? [x, y - 13] : side === 'below' ? [x, y + 15] : [x + (side === 'right' ? 1 : -1) * (half + 5), 2 * y - (box[1] + box[3]) / 2];
     L.ground = true;
-    L.add(d, w.name, lx, ly, o, TOWN_RANK);
+    L.add(d, w.name, lx, ly, o, inWindows(w.priority, t) ? TOWN_FIRST_RANK : TOWN_RANK);
     L.ground = false;
   }
   routes.forEach((r, ri) => {
@@ -596,15 +598,28 @@ function drawRoutes(d: Drawer, L: LabelLayer, scene: Scene, ch: Chapter, t: numb
     }
     // The route's name lies below the head, and below the dot when the head rests on a town, so
     // it clears a town name set beside the dot. A head off the stage gets no name, so none is
-    // pinned to the edge away from its column.
-    if (r.name && hx >= 0 && hx <= d.W && hy >= 0 && hy <= d.H) L.add(d, r.name, bx, (rests[ri] >= 0 ? Math.max(by, hy) : by) + s + 8, { id: 'route-' + r.id }, 2);
+    // pinned to the edge away from its column. A route with name windows shows it only inside
+    // them.
+    const na = windowAlpha(r.named, t, 500, ch.endMs);
+    if (r.name && na > 0.02 && hx >= 0 && hx <= d.W && hy >= 0 && hy <= d.H) L.add(d, r.name, bx, (rests[ri] >= 0 ? Math.max(by, hy) : by) + s + 8, { id: 'route-' + r.id, alpha: na }, 2);
   });
 }
 
-/** drawGuns draws each battery as four pieces across its facing. */
-function drawGuns(d: Drawer, ch: Chapter, f: Frame, card: { box: Box; alpha: number } | null): void {
+/** GUN_TAKE_MS is how long a taken battery takes to turn to the taking side's color. */
+const GUN_TAKE_MS = 600;
+
+/** gunInk returns a battery's color as r, g, b for its side. */
+function gunInk(side: string): [number, number, number] {
+  return side === 'u' ? [63, 125, 232] : [220, 74, 60];
+}
+
+/** drawGuns draws each battery as four pieces across its facing, in its side's color, and a taken
+ * battery turns to the taking side's color over a short fade. */
+function drawGuns(d: Drawer, ch: Chapter, f: Frame, t: number, card: { box: Box; alpha: number } | null): void {
   const g = d.g;
   for (const gun of ch.guns ?? []) {
+    const own = gunInk(gun.side), u = gun.taken ? io(seg(t, gun.taken.t, gun.taken.t + GUN_TAKE_MS)) : 0;
+    const to = gun.taken ? gunInk(gun.taken.side) : own, ink = `rgb(${own.map((c, i) => Math.round(lerp(c, to[i], u))).join(',')})`;
     const p = toXY(f, gun.at), facing = (gun.face * Math.PI) / 180;
     const c = d.P(p[0], p[1]), l = d.P(p[0] - Math.sin(facing) * 18, p[1] + Math.cos(facing) * 18);
     const lx = l[0] - c[0], ly = l[1] - c[1];
@@ -619,7 +634,7 @@ function drawGuns(d: Drawer, ch: Chapter, f: Frame, card: { box: Box; alpha: num
     for (let k = -1.5; k <= 1.5; k++) {
       g.save(); g.translate(c[0] + lx * k, c[1] + ly * k); g.rotate(Math.atan2(ly, lx));
       g.fillStyle = '#111'; g.fillRect(-3.5, -4.5, 7, 9);
-      g.fillStyle = gun.side === 'u' ? BLUE : '#dc4a3c'; g.fillRect(-2.5, -3.5, 5, 7);
+      g.fillStyle = ink; g.fillRect(-2.5, -3.5, 5, 7);
       g.fillStyle = '#eee'; g.fillRect(-1, -7, 2, 4);
       g.restore();
     }
@@ -794,7 +809,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   const first = ch.camera.beats.find((b) => 'from' in b) as { from: number } | undefined;
   const ta = first ? 1 - seg(t, first.from, first.from + 600) : 0;
   const card = ta > 0 ? layoutTitleCard(d, ch, input.card ?? { top: null, day: null, kicker: ch.kicker || null }, input.chrome ?? []) : null;
-  drawGuns(d, ch, f, card ? { box: card.box, alpha: ta } : null);
+  drawGuns(d, ch, f, t, card ? { box: card.box, alpha: ta } : null);
 
   // Gunfire: smoke drifting ahead of a battery on its schedule.
   const gunSmoke = new Map<string, number>();
@@ -969,7 +984,8 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   drawKitEffects(kit);
 
   // Marks. A mark's symbol rests on its cited place. A mark that rides a piece carries that
-  // piece's flag, which falls at the event. Every mark about a person carries its badge.
+  // piece's flag, which falls at the event. Every mark about a person carries its badge, to the
+  // chapter's end or, when it says so, to its label's last window.
   const marks = new Map((ch.marks ?? []).map((m) => [m.id, m]));
   for (const m of ch.marks ?? []) {
     const rider = m.piece ? ch.pieces.find((p) => p.id === m.piece) : undefined;
@@ -993,7 +1009,9 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
     } else if (m.label && la > 0) {
       L.add(d, m.label, mx + 60, my, { alpha: la }, 3);
     }
-    if (m.person && t >= m.t) hot.push(drawPersonBadge(d, mx + (d.phone ? 14 : 12), my - 12, seg(t, m.t, m.t + 400), m));
+    // A badge that ends with its label fades out over the last 400 ms of the last window.
+    const last = m.badgeEnds && m.labels?.length ? Math.max(...m.labels.map((w) => w[1])) : Infinity;
+    if (m.person && t >= m.t && t < last) hot.push(drawPersonBadge(d, mx + (d.phone ? 14 : 12), my - 12, seg(t, m.t, m.t + 400) * (1 - seg(t, last - 400, last)), m));
   }
 
   // Unit names inside their windows, behind each body.

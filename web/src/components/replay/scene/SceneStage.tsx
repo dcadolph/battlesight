@@ -10,13 +10,15 @@
 // the start button, ?fps=1 measures frames and shows the readout at the end, ?slow=1 forces the
 // flat fallback. ?gate=1 hands the screen gate a handle
 // on window.__scene. ?off=kit hides the era kit's pieces and effects, so the kit gate can read
-// the ground under them. Nine ?off= values exist only as the gates' failing controls: exag
+// the ground under them. Eleven ?off= values exist only as the gates' failing controls: exag
 // reads the overlay's heights unexaggerated, fastproj puts back the per-point projection, layout
 // turns off the ranked label layout, pure adds an effect that keeps state between frames, rows
 // forces the phone's control rows into one, fallback raises the flat fallback's 50 ms to 10,000,
 // kitsame draws armor with the landing craft's picture, two kinds with one mark, floor drops the
-// terrain mesh's floor below sea level, so a tilted view can show past the ground's edge, and follow
-// stops the people panel scrolling to the person just named.
+// terrain mesh's floor below sea level, so a tilted view can show past the ground's edge, follow
+// stops the people panel scrolling to the person just named, nightfloor dims past the night
+// look's floor and over the pieces and labels as well as the ground, and nightease snaps the night
+// look from step to step. ?off=night turns the night look off.
 
 import type { CSSProperties } from 'react';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -44,6 +46,7 @@ import { registerMender, mendedURL } from './heights';
 import { makeProjector } from './project';
 import type { Project } from './project';
 import { actOf, chipText, nextLabel, railLabels, titleLines } from './acts';
+import { darkAt, NIGHT_FADE_MS, nightFilter } from './night';
 import type { TitleLines } from './acts';
 import { CreditLine, PauseGlyph, PlayGlyph, SpeakerGlyph } from './chrome';
 import { escapeCloses } from './keys';
@@ -142,11 +145,31 @@ interface Loop {
   shown: string;
   /** hold is the timer that lifts the veil after SWAP_HOLD_MS, 0 when none is set. */
   hold: number;
+  /** dark is how far the map's canvas was last dimmed for the night look, -1 before the first
+   * frame of a map. */
+  dark: number;
 }
 
 /** SWAP_FADE_MS is how long the veil over a change of chapter takes to lift, at least the 300 ms
  * a cut from a title card to the map takes. */
 const SWAP_FADE_MS = 400;
+
+/** NO_FLOOR_BRIGHTNESS is how bright the nightfloor control leaves the whole stage at full
+ * night, far past the night look's floor. */
+const NO_FLOOR_BRIGHTNESS = 0.15;
+
+/** dimGround sets the night look on the map's own canvas, so only the ground and its water dim
+ * and the overlay draws over them undimmed. The nightfloor control instead dims the overlay too,
+ * past the floor. */
+function dimGround(map: maplibregl.Map, overlay: HTMLCanvasElement | null, dark: number, noFloor: boolean): void {
+  if (!noFloor) {
+    map.getCanvas().style.filter = nightFilter(dark);
+    return;
+  }
+  const f = dark > 0 ? `brightness(${(1 - (1 - NO_FLOOR_BRIGHTNESS) * Math.min(1, dark)).toFixed(3)})` : 'none';
+  map.getCanvas().style.filter = f;
+  if (overlay) overlay.style.filter = f;
+}
 
 /** SWAP_HOLD_MS is the longest the veil holds for the new view's tiles, so a stalled tile can
  * never hang a change of chapter. */
@@ -370,6 +393,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
     swaps: 0,
     shown: '',
     hold: 0,
+    dark: -1,
   }));
   const loop = useRef(loop0);
   const fps = useRef<FpsLog>({ top: [], tilt: [], draw: [], render: [], slow: 0 });
@@ -638,6 +662,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
       pixelRatio: devicePixelRatio || 1,
     });
     mapRef.current = map;
+    L.dark = -1;
     // The readout times the map's whole render each frame, the overlay inside it. MapLibre 5.24
     // renders through its own _render, called on the map, so wrapping it on the map times it.
     if (measuring) {
@@ -902,6 +927,12 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
       setNamed(everyoneRef.current.filter((n) => L.t >= n.t).length);
       setSpoken(spokenAt(ch, L.t).join('|'));
       setChip(chipText(ch, L.t));
+      // The night look: the ground dims by the chip's hour, read at the chapter's place.
+      const dark = off.has('night') ? 0 : darkAt(ch, L.t, (ch.frame ?? scene.frame)[0], off.has('nightease') ? 0 : NIGHT_FADE_MS);
+      if (dark !== L.dark) {
+        L.dark = dark;
+        dimGround(map, cvEl.current, dark, off.has('nightfloor'));
+      }
       setFarOn(!!ch.far && L.t >= ch.far.from && L.t < ch.far.until);
       setDocOn(docShown(ch.document, L.t));
       const z = map.getZoom();
@@ -1044,6 +1075,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
       readout: () => fps.current,
       kit: () => kitDrawn.map((k) => ({ ...k, box: [...k.box] })),
       kitArt: () => loadKitArt(),
+      dark: () => L.dark,
     };
     return () => {
       delete w.__scene;

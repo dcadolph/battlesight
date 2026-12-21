@@ -304,6 +304,43 @@ A kicker writes the month before the day: `Gettysburg · July 1, 1863 · Morning
 
 A shift moves a chapter's clock labels with its other times.
 
+#### Night
+
+The clock chip also sets the light. Past sundown the ground and its water dim, and the pieces,
+lines, names, and effects draw over them undimmed, so they read as well as by day. No field turns
+it on: a chapter whose clock passes sundown dims, and one whose clock stays in daylight looks as
+it always has.
+
+Each label gives one of four steps.
+
+| Step      | Dimming | A label with an hour                  | A label with words and no hour                                             |
+|-----------|---------|---------------------------------------|----------------------------------------------------------------------------|
+| Day       | none    | the sun 6° up or higher               | any words not below, such as `evening`, `morning`, or a date               |
+| Dusk      | 35%     | the sun under 6° up                   | `dusk`, `sunset`, `sundown`, `twilight`, `first light`, `dawn`, `daybreak` |
+| Nightfall | 70%     | the sun down, to 6° under the horizon | `nightfall`                                                                |
+| Night     | 100%    | the sun more than 6° down             | `night`, `after dark`, `darkness`                                          |
+
+An hour is read as `7 p.m.`, `10:30 p.m.`, `8 to 9 a.m.` (its first hour), `noon`, or `midnight`,
+and wins over any words beside it. The sun's height comes from NOAA's general solar position
+formulas at the latitude of the chapter's `frame`, or the scene's, on the label's date, or the
+chapter's `day` when the label names none. An hour with no date anywhere gives day. The hour is
+read as local mean time, the time a place's clocks kept before standard time. At Gettysburg on
+July 2, 1863 that puts the sun 6° up at 6:52 p.m., sunset at 7:32, and the end of civil twilight
+at 8:04 p.m., matching the Naval Observatory's sunset of 7:41 p.m. and twilight's end at 8:13 p.m.
+Eastern time, nine minutes east of the town. A scene whose sources give zone time will need an
+offset field before it carries a clock.
+
+Two rules read a label with its neighbors. An `evening` with no hour takes the light of the next
+label when that label gives an hour on the same date, which says how late the evening was, so
+`July 1 · evening` before `July 1 · about 7 p.m.` is dusk. A stretch of labels past dusk shorter
+than 6 s, to the next label or the chapter's end, goes only to dusk, so a brief night does not
+flash dark and back.
+
+Full night is the floor: the ground at half its brightness and 60 percent of its color, and never
+darker. Every change of depth eases over 2.5 s of scene time from where the light stood, so a
+scrubbed frame and a played one dim alike and none snaps. A label at a chapter's start holds from
+its first frame, behind the title card. `?off=night` shows a chapter without the night look.
+
 ### Chapters on their own ground
 
 A battle's prologue and its retreat happen far from the field. A chapter there takes its own

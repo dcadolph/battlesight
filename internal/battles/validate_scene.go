@@ -148,7 +148,7 @@ func TextHash(text string) string {
 	return hex.EncodeToString(sum[:])
 }
 
-// ValidateScene checks a scene against rules S1 to S18 and returns every problem found. A chapter
+// ValidateScene checks a scene against rules S1 to S21 and returns every problem found. A chapter
 // with its own frame or ground is checked against them, and the box and the speed limit grow with
 // the ground's scale.
 func ValidateScene(in SceneCheck) []SceneProblem {
@@ -189,6 +189,8 @@ func ValidateScene(in SceneCheck) []SceneProblem {
 		}
 		checkRoutes(in.Rows, sc, ch, add)
 		checkFar(frame, boxKm, ch, add)
+		checkPlots(ch, add)
+		checkDocument(in.Audio, ch, add)
 	}
 	checkGround("scene ground", sc.Ground, false, add)
 	checkSides(sc, add)
@@ -281,6 +283,18 @@ func checkTimes(ch Chapter, add adder) {
 			in(f.ID+" "+s.Kind, s.From)
 			in(f.ID+" "+s.Kind, s.To)
 		}
+		if f.Laid != nil {
+			in(f.ID+" laid", f.Laid[0])
+			in(f.ID+" laid", f.Laid[1])
+		}
+		for _, fl := range f.Fills {
+			in(f.ID+" fill", fl.From)
+			in(f.ID+" fill", fl.To)
+		}
+	}
+	if d := ch.Document; d != nil {
+		in("document", d.From)
+		in("document", d.Until)
 	}
 	for _, it := range ch.Intents {
 		in("intent "+it.Piece, it.From)
@@ -434,6 +448,12 @@ func checkRows(rows map[string]SourceRow, ch Chapter, add adder) {
 		for _, s := range f.States {
 			cite(fmt.Sprintf("%s %s at %d", f.ID, s.Kind, s.From), s.Row, s.Ruling)
 		}
+		for _, fl := range f.Fills {
+			cite(fmt.Sprintf("%s fill at %d", f.ID, fl.From), fl.Row, fl.Ruling)
+		}
+	}
+	if ch.Document != nil {
+		cite("document", ch.Document.Row, ch.Document.Ruling)
 	}
 	for _, g := range ch.Guns {
 		cite(g.ID, g.Row, g.Ruling)
@@ -618,6 +638,12 @@ func checkDeadSentences(ch Chapter, add adder) {
 	for _, f := range ch.Fixtures {
 		for _, s := range f.States {
 			starts = append(starts, s.From)
+		}
+		if f.Laid != nil {
+			starts = append(starts, f.Laid[0])
+		}
+		for _, fl := range f.Fills {
+			starts = append(starts, fl.From)
 		}
 	}
 	for _, it := range ch.Intents {

@@ -51,7 +51,11 @@ import { clock, railLayout, railPlace, railX } from './rail';
 import type { RailLayout } from './rail';
 import { routeNote } from './route';
 import { Narration } from './sound';
+import { docHearable, docLink, docShown } from './document';
+import { nextWarLead } from './nextwar';
 import type { Chapter, ClipInfo, Scene, SceneGround } from './types';
+import type { NextBattle } from '../../../types/battle';
+import { textHash } from '../../../audio/clips';
 
 /** SceneStageProps holds the battle to play, where to open, and how to leave. */
 interface SceneStageProps {
@@ -69,6 +73,8 @@ interface SceneStageProps {
   onEnded?: () => void;
   /** name is the battle's name, shown with the scene's span in the top bar and on the opening card. */
   name?: string;
+  /** onNextBattle opens another battle, the one the end card offers next in the same war. */
+  onNextBattle?: (id: string) => void;
 }
 
 /** Frame times kept only while ?fps=1 is on, split by whether the ground is tilted. */
@@ -321,7 +327,7 @@ const WALK_OUTRO_MS = 400;
 /** NEXT_IN_S is how many seconds the end card counts down before the next chapter plays. */
 const NEXT_IN_S = 5;
 
-export default function SceneStage({ battleId, chapter: chapter0, onChapter, onClose, walk = false, onEnded, name }: SceneStageProps) {
+export default function SceneStage({ battleId, chapter: chapter0, onChapter, onClose, walk = false, onEnded, name, onNextBattle }: SceneStageProps) {
   const [{ q, off, t: t0, mode: mode0 }] = useState(readSwitches);
   const measuring = !!q.get('fps');
   const [want] = useState(() => q.get('ch') ?? chapter0 ?? null);
@@ -373,6 +379,13 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
   const [periods, setPeriods] = useState<Record<string, PeriodBundle> | null>(null);
   const [veil, setVeil] = useState(false);
   const [farOn, setFarOn] = useState(false);
+  const [docOn, setDocOn] = useState(false);
+  // docHash is the open chapter's document text's hash, which its reading's manifest entry must match.
+  const [docHash, setDocHash] = useState<{ text: string; hash: string } | null>(null);
+  const [hearing, setHearing] = useState(false);
+  const readingRef = useRef<HTMLAudioElement | null>(null);
+  // nextInWar is the battle the end card offers after the last chapter, from the battle's record.
+  const [nextInWar, setNextInWar] = useState<{ of: string; lead: string; battle: NextBattle } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [chIdx, setChIdx] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -426,6 +439,51 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
     everyoneRef.current = everyone;
   }, [everyone]);
   const people = useMemo(() => everyone.slice(0, named), [everyone, named]);
+
+  // The document's reading plays only when its manifest entry recorded the same text.
+  const doc = chapter?.document;
+  useEffect(() => {
+    if (!doc) return;
+    let live = true;
+    textHash(doc.text).then((hash) => {
+      if (live) setDocHash({ text: doc.text, hash });
+    });
+    return () => {
+      live = false;
+    };
+  }, [doc]);
+  const hearable = docHearable(doc, manifest, doc && docHash?.text === doc.text ? docHash.hash : null);
+  const docUrl = docLink(doc);
+
+  // stopReading stops the document's reading and lets it go.
+  const stopReading = useCallback(() => {
+    const a = readingRef.current;
+    readingRef.current = null;
+    if (a) {
+      a.pause();
+      a.removeAttribute('src');
+      a.load();
+    }
+    setHearing(false);
+  }, []);
+  // A reading ends with its chapter and with the stage.
+  useEffect(() => stopReading, [chapter, stopReading]);
+
+  // The battle's record names the next battle by date in its war, which the end card offers.
+  useEffect(() => {
+    if (walk || !onNextBattle) return;
+    let live = true;
+    fetch(`/api/battles/${battleId}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((b: { war?: string; warShort?: string; nextInWar?: NextBattle } | null) => {
+        if (live && b?.war && b.nextInWar) setNextInWar({ of: battleId, lead: nextWarLead(b.war, b.warShort), battle: b.nextInWar });
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [battleId, walk, onNextBattle]);
+  const nextBattle = nextInWar?.of === battleId ? nextInWar : null;
   const [spoken, setSpoken] = useState('');
 
   // Escape leaves the scene as the close button does, unless the focus is in a text field or an
@@ -455,8 +513,25 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
   const setPlaying = useCallback((v: boolean) => {
     loop.current.playing = v;
     if (v) loop.current.follow = true;
+    // The scene and the document's reading never speak at once.
+    if (v && readingRef.current) stopReading();
     setPlayingState(v);
-  }, []);
+  }, [stopReading]);
+
+  // startReading pauses the scene and plays the document's reading, from its start.
+  const startReading = () => {
+    if (!doc) return;
+    setPlaying(false);
+    stopReading();
+    const a = new Audio(`/scenes/${battleId}/${doc.clip}`);
+    readingRef.current = a;
+    const done = () => {
+      if (readingRef.current === a) stopReading();
+    };
+    a.onended = done;
+    a.play().catch(done);
+    setHearing(true);
+  };
 
   // Load the scene, its audio manifest, and its period ground.
   useEffect(() => {
@@ -828,6 +903,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
       setSpoken(spokenAt(ch, L.t).join('|'));
       setChip(chipText(ch, L.t));
       setFarOn(!!ch.far && L.t >= ch.far.from && L.t < ch.far.until);
+      setDocOn(docShown(ch.document, L.t));
       const z = map.getZoom();
       if (Math.abs(z - L.zoom) > 0.002 && scaleBarEl.current && scaleTextEl.current) {
         L.zoom = z;
@@ -986,6 +1062,31 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
   }
 
   const next = scene && chIdx + 1 < scene.chapters.length ? scene.chapters[chIdx + 1] : null;
+  // docLinks offers the document whole: a link to the copy the rows cite, and its reading.
+  const docLinks = doc && (docUrl || hearable) && (
+    <div data-ui data-chrome="" data-doc className="pointer-events-auto flex flex-wrap items-center justify-center gap-2">
+      {docUrl && (
+        <a
+          href={docUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex h-9 items-center rounded-full border border-[#39404d] bg-[#0a0c10]/85 px-3 text-[12px] font-semibold text-[#efe4c8]"
+        >
+          {doc.read} &#8599;
+        </a>
+      )}
+      {hearable && (
+        <button
+          type="button"
+          aria-pressed={hearing}
+          className={`flex h-9 items-center rounded-full border px-3 text-[12px] font-semibold ${hearing ? 'border-[#efe4c8] bg-[#efe4c8] text-[#0b0e14]' : 'border-[#39404d] bg-[#0a0c10]/85 text-[#efe4c8]'}`}
+          onClick={hearing ? stopReading : startReading}
+        >
+          {hearing ? 'Stop the reading' : doc.hear}
+        </button>
+      )}
+    </div>
+  );
   const forceRow = off.has('rows');
   const phoneBar = `calc(${SCENE_BAR_PHONE}px + env(safe-area-inset-bottom))`;
   const railFont = `600 11px ${SANS}`, dayFont = `600 10px ${SANS}`;
@@ -1079,7 +1180,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
                   </div>
                   <CreditLine text={`${groundOf(scene, chapter).credit}${chapter?.note ? ` ${chapter.note}` : ''}${silent ? ' Some narration is muted because its text changed.' : ''}`} onLayout={measureChrome} />
                 </div>
-                {chapter && (routeNote(chapter.routes) || (chapter.far && farOn)) && (
+                {chapter && (routeNote(chapter.routes) || (chapter.far && farOn) || (docOn && !ended && docLinks)) && (
                   <div className={`mt-2 flex flex-col items-end gap-2 ${!wide && panelOpen ? 'invisible' : ''}`}>
                     {routeNote(chapter.routes) && (
                       <div data-ui data-chrome="" data-route-note className="rounded-full border border-[#39404d] bg-[#0a0c10]/80 px-2.5 py-1 text-[11px] font-semibold text-[#efe4c8]/85">
@@ -1087,6 +1188,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
                       </div>
                     )}
                     {chapter.far && farOn && <FarCard key={chapter.id} far={chapter.far} here={chapter.frame ?? scene.frame} compact={!wide} />}
+                    {docOn && !ended && docLinks}
                   </div>
                 )}
                 {!wide && panelOpen && (
@@ -1104,7 +1206,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
             </div>
           )}
           {ended && !walk && !loading && !askStart && chapter && (
-            <div data-ui data-chrome="" data-end-card className="absolute bottom-4 left-1/2 z-30 flex w-[min(92%,360px)] -translate-x-1/2 flex-col items-center gap-2 rounded-2xl border border-[#2a303c] bg-[#0a0c10]/90 px-4 py-3 text-center">
+            <div data-ui data-chrome="" data-end-card className="absolute bottom-4 left-1/2 z-30 flex w-[min(92%,420px)] -translate-x-1/2 flex-col items-center gap-2 rounded-2xl border border-[#2a303c] bg-[#0a0c10]/90 px-4 py-3 text-center">
               <div className="text-[13px] text-[#efe4c8]/80">{chapter.title} ends here.</div>
               {next && nextIn !== null && (
                 <div className="text-[13px] text-[#efe4c8]/80">The next chapter plays in {nextIn}.</div>
@@ -1124,10 +1226,24 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
                   })()}
                 </button>
               ) : (
-                <button type="button" className="min-h-11 w-full rounded-full bg-[#f0d36a] px-3 py-2 text-[14px] font-semibold text-[#1a1408]" onClick={onClose}>
-                  Back to the battle
-                </button>
+                <div className="flex w-full flex-col gap-2 sm:flex-row">
+                  <button type="button" className="min-h-11 flex-1 rounded-full bg-[#f0d36a] px-3 py-2 text-[14px] font-semibold text-[#1a1408]" onClick={onClose}>
+                    Back to the battle
+                  </button>
+                  {nextBattle && onNextBattle && (
+                    <button
+                      type="button"
+                      data-next-in-war
+                      className="min-h-11 flex-1 rounded-full border border-[#f0d36a]/70 bg-[#161a22] px-3 py-1.5 text-[#efe4c8]"
+                      onClick={() => onNextBattle(nextBattle.battle.id)}
+                    >
+                      <span className="block text-[11px] text-[#efe4c8]/75">{nextBattle.lead}</span>
+                      <span className="block text-[13px] font-semibold">{nextBattle.battle.name}</span>
+                    </button>
+                  )}
+                </div>
               )}
+              {docLinks}
               {nextIn !== null && (
                 <button
                   type="button"

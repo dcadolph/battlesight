@@ -105,6 +105,12 @@ type Battle struct {
 	// Next is the battle that plays after this one in its war's order. Set only on the single
 	// battle endpoint, and nil for the last battle of a war or a battle with no war.
 	Next *NextBattle `json:"next,omitempty"`
+	// NextInWar is the next battle by date in the same war that the catalog has checked by hand
+	// and can play. Set only on the single battle endpoint, and nil when there is none.
+	NextInWar *NextBattle `json:"nextInWar,omitempty"`
+	// WarShort is the war's short name from its record, such as "Civil War". Set only on the
+	// single battle endpoint, and empty when the record has none.
+	WarShort string `json:"warShort,omitempty"`
 }
 
 // NextBattle points from a battle to the one that follows it in its war's order.

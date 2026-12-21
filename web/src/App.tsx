@@ -656,6 +656,23 @@ export default function App() {
     setReplayCinematic(false);
   }, [replayCinematic]);
 
+  // handleNextInWar leaves a scene's end card for the next battle in its war: the battle opens on
+  // the globe, and its replay or schematic plays.
+  const handleNextInWar = useCallback((id: string) => {
+    fetch(`/api/battles/${id}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((b: Battle | null) => {
+        if (!b) return;
+        setSelectedBattle(b);
+        setIsolatedBattle(b);
+        setReplayPhase(0);
+        setReplayChapter(null);
+        setReplayCinematic(false);
+        setReplayBattle(b.hasReplay || b.hasSchematic ? b : null);
+      })
+      .catch(() => {});
+  }, []);
+
   // Back from a replay closes it and leaves the viewer on the battle.
   // Forward, or a hash edited by hand, that names the replay of the battle
   // on screen opens it again. The step back the app takes itself only
@@ -1511,7 +1528,7 @@ export default function App() {
           {replayCinematic ? (
             <SceneStage key={replayBattle.id} battleId={replayBattle.id} name={replayBattle.name} walk onEnded={handleCinematicBattleEnded} onClose={handleCloseReplay} />
           ) : (
-            <SceneStage battleId={replayBattle.id} name={replayBattle.name} chapter={replayChapter} onChapter={setReplayChapter} onClose={handleCloseReplay} />
+            <SceneStage battleId={replayBattle.id} name={replayBattle.name} chapter={replayChapter} onChapter={setReplayChapter} onClose={handleCloseReplay} onNextBattle={handleNextInWar} />
           )}
         </Suspense>
       )}

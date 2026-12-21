@@ -20326,7 +20326,7 @@
       ],
       "title": "The Cemetery",
       "kicker": "Gettysburg \u00b7 November 19, 1863 \u00b7 The dedication",
-      "endMs": 109939,
+      "endMs": 135347,
       "sentences": [
         {
           "at": 2400,
@@ -20428,8 +20428,41 @@
         },
         {
           "at": 98700,
-          "text": "A year later, Jubal Early took part of the Confederate army into Maryland. But Lee never again led his army into the North.",
+          "text": "Lee never again led his army into the North, and in the words of the historian Scott Hartwig, it was never again an offensive force.",
           "clip": "cemetery-n11.m4a",
+          "refs": [
+            {
+              "text": "Lee",
+              "person": {
+                "name": "Robert E. Lee",
+                "link": "https://en.wikipedia.org/wiki/Robert_E._Lee"
+              }
+            }
+          ]
+        },
+        {
+          "at": 106900,
+          "text": "His army fought on the defensive from then on, until it surrendered at Appomattox Court House on April ninth, 1865.",
+          "clip": "cemetery-n12.m4a"
+        },
+        {
+          "at": 115900,
+          "text": "The day after the battle ended, Vicksburg surrendered to Grant, and historians count the two victories together as the turning point of the war.",
+          "clip": "cemetery-n13.m4a",
+          "refs": [
+            {
+              "text": "Grant",
+              "person": {
+                "name": "Ulysses S. Grant",
+                "link": "https://en.wikipedia.org/wiki/Ulysses_S._Grant"
+              }
+            }
+          ]
+        },
+        {
+          "at": 124300,
+          "text": "A year after the battle, Jubal Early took part of Lee's army into Maryland, in the last Confederate invasion of the North.",
+          "clip": "cemetery-n14.m4a",
           "refs": [
             {
               "text": "Jubal Early",
@@ -20481,6 +20514,644 @@
             ]
           ],
           "row": "f-gatehouse"
+        },
+        {
+          "id": "lot-1",
+          "kind": "plot",
+          "at": [
+            39.8201791,
+            -77.2308451
+          ],
+          "label": "Unknown",
+          "labels": [
+            [
+              44300,
+              62100
+            ]
+          ],
+          "row": "cem-lot-1",
+          "graves": 143,
+          "laid": [
+            44600,
+            50600
+          ],
+          "fills": [
+            {
+              "from": 53600,
+              "to": 60600,
+              "share": 0.3383,
+              "row": "cem-reburied-dedication"
+            }
+          ]
+        },
+        {
+          "id": "lot-2",
+          "kind": "plot",
+          "at": [
+            39.8202559,
+            -77.2310402
+          ],
+          "label": "Illinois",
+          "labels": [
+            [
+              44300,
+              62100
+            ]
+          ],
+          "row": "cem-lot-2",
+          "graves": 6,
+          "laid": [
+            44600,
+            50600
+          ],
+          "fills": [
+            {
+              "from": 53600,
+              "to": 60600,
+              "share": 0.3383,
+              "row": "cem-reburied-dedication"
+            }
+          ]
+        },
+        {
+          "id": "lot-3",
+          "kind": "plot",
+          "at": [
+            39.8202726,
+            -77.2311445
+          ],
+          "label": "West Virginia",
+          "labels": [
+            [
+              44300,
+              62100
+            ]
+          ],
+          "row": "cem-lot-3",
+          "graves": 11,
+          "laid": [
+            44600,
+            50600
+          ],
+          "fills": [
+            {
+              "from": 53600,
+              "to": 60600,
+              "share": 0.3383,
+              "row": "cem-reburied-dedication"
+            }
+          ]
+        },
+        {
+          "id": "lot-4",
+          "kind": "plot",
+          "at": [
+            39.8202814,
+            -77.2312319
+          ],
+          "label": "Delaware",
+          "labels": [
+            [
+              44300,
+              62100
+            ]
+          ],
+          "row": "cem-lot-4",
+          "graves": 15,
+          "laid": [
+            44600,
+            50600
+          ],
+          "fills": [
+            {
+              "from": 53600,
+              "to": 60600,
+              "share": 0.3383,
+              "row": "cem-reburied-dedication"
+            }
+          ]
+        },
+        {
+          "id": "lot-5",
+          "kind": "plot",
+          "at": [
+            39.8202605,
+            -77.23136
+          ],
+          "label": "Rhode Island",
+          "labels": [
+            [
+              44300,
+              62100
+            ]
+          ],
+          "row": "cem-lot-5",
+          "graves": 12,
+          "laid": [
+            44600,
+            50600
+          ],
+          "fills": [
+            {
+              "from": 53600,
+              "to": 60600,
+              "share": 0.3383,
+              "row": "cem-reburied-dedication"
+            }
+          ]
+        },
+        {
+          "id": "lot-6",
+          "kind": "plot",
+          "at": [
+            39.8202271,
+            -77.2314784
+          ],
+          "label": "New Hampshire",
+          "labels": [
+            [
+              44300,
+              62100
+            ]
+          ],
+          "row": "cem-lot-6",
+          "graves": 49,
+          "laid": [
+            44600,
+            50600
+          ],
+          "fills": [
+            {
+              "from": 53600,
+              "to": 60600,
+              "share": 0.3383,
+              "row": "cem-reburied-dedication"
+            }
+          ]
+        },
+        {
+          "id": "lot-7",
+          "kind": "plot",
+          "at": [
+            39.8201329,
+            -77.2316562
+          ],
+          "label": "Vermont",
+          "labels": [
+            [
+              44300,
+              62100
+            ]
+          ],
+          "row": "cem-lot-7",
+          "graves": 61,
+          "laid": [
+            44600,
+            50600
+          ],
+          "fills": [
+            {
+              "from": 53600,
+              "to": 60600,
+              "share": 0.3383,
+              "row": "cem-reburied-dedication"
+            }
+          ]
+        },
+        {
+          "id": "lot-8",
+          "kind": "plot",
+          "at": [
+            39.819971,
+            -77.2318124
+          ],
+          "label": "New Jersey",
+          "labels": [
+            [
+              44300,
+              62100
+            ]
+          ],
+          "row": "cem-lot-8",
+          "graves": 78,
+          "laid": [
+            44600,
+            50600
+          ],
+          "fills": [
+            {
+              "from": 53600,
+              "to": 60600,
+              "share": 0.3383,
+              "row": "cem-reburied-dedication"
+            }
+          ]
+        },
+        {
+          "id": "lot-9",
+          "kind": "plot",
+          "at": [
+            39.8197994,
+            -77.231868
+          ],
+          "label": "Wisconsin",
+          "labels": [
+            [
+              44300,
+              62100
+            ]
+          ],
+          "row": "cem-lot-9",
+          "graves": 73,
+          "laid": [
+            44600,
+            50600
+          ],
+          "fills": [
+            {
+              "from": 53600,
+              "to": 60600,
+              "share": 0.3383,
+              "row": "cem-reburied-dedication"
+            }
+          ]
+        },
+        {
+          "id": "lot-10",
+          "kind": "plot",
+          "at": [
+            39.8196445,
+            -77.2318358
+          ],
+          "label": "Connecticut",
+          "labels": [
+            [
+              44300,
+              62100
+            ]
+          ],
+          "row": "cem-lot-10",
+          "graves": 22,
+          "laid": [
+            44600,
+            50600
+          ],
+          "fills": [
+            {
+              "from": 53600,
+              "to": 60600,
+              "share": 0.3383,
+              "row": "cem-reburied-dedication"
+            }
+          ]
+        },
+        {
+          "id": "lot-11",
+          "kind": "plot",
+          "at": [
+            39.8195183,
+            -77.231774
+          ],
+          "label": "Minnesota",
+          "labels": [
+            [
+              44300,
+              62100
+            ]
+          ],
+          "row": "cem-lot-11",
+          "graves": 52,
+          "laid": [
+            44600,
+            50600
+          ],
+          "fills": [
+            {
+              "from": 53600,
+              "to": 60600,
+              "share": 0.3383,
+              "row": "cem-reburied-dedication"
+            }
+          ]
+        },
+        {
+          "id": "lot-12",
+          "kind": "plot",
+          "at": [
+            39.8194489,
+            -77.2316974
+          ],
+          "label": "Maryland",
+          "labels": [
+            [
+              44300,
+              62100
+            ]
+          ],
+          "row": "cem-lot-12",
+          "graves": 22,
+          "laid": [
+            44600,
+            50600
+          ],
+          "fills": [
+            {
+              "from": 53600,
+              "to": 60600,
+              "share": 0.3383,
+              "row": "cem-reburied-dedication"
+            }
+          ]
+        },
+        {
+          "id": "lot-13",
+          "kind": "plot",
+          "at": [
+            39.819358,
+            -77.2315479
+          ],
+          "label": "U.S. Regulars",
+          "labels": [
+            [
+              44300,
+              62100
+            ]
+          ],
+          "row": "cem-lot-13",
+          "graves": 138,
+          "laid": [
+            44600,
+            50600
+          ],
+          "fills": [
+            {
+              "from": 53600,
+              "to": 60600,
+              "share": 0.3383,
+              "row": "cem-reburied-dedication"
+            }
+          ]
+        },
+        {
+          "id": "lot-14",
+          "kind": "plot",
+          "at": [
+            39.8202624,
+            -77.23079
+          ],
+          "label": "Unknown",
+          "labels": [
+            [
+              44300,
+              62100
+            ]
+          ],
+          "row": "cem-lot-14",
+          "graves": 411,
+          "laid": [
+            44600,
+            50600
+          ],
+          "fills": [
+            {
+              "from": 53600,
+              "to": 60600,
+              "share": 0.3383,
+              "row": "cem-reburied-dedication"
+            }
+          ]
+        },
+        {
+          "id": "lot-15",
+          "kind": "plot",
+          "at": [
+            39.8203358,
+            -77.2310142
+          ],
+          "label": "Maine",
+          "labels": [
+            [
+              44300,
+              62100
+            ]
+          ],
+          "row": "cem-lot-15",
+          "graves": 104,
+          "laid": [
+            44600,
+            50600
+          ],
+          "fills": [
+            {
+              "from": 53600,
+              "to": 60600,
+              "share": 0.3383,
+              "row": "cem-reburied-dedication"
+            }
+          ]
+        },
+        {
+          "id": "lot-16",
+          "kind": "plot",
+          "at": [
+            39.8203591,
+            -77.231142
+          ],
+          "label": "Michigan",
+          "labels": [
+            [
+              44300,
+              62100
+            ]
+          ],
+          "row": "cem-lot-16",
+          "graves": 171,
+          "laid": [
+            44600,
+            50600
+          ],
+          "fills": [
+            {
+              "from": 53600,
+              "to": 60600,
+              "share": 0.3383,
+              "row": "cem-reburied-dedication"
+            }
+          ]
+        },
+        {
+          "id": "lot-17",
+          "kind": "plot",
+          "at": [
+            39.8202993,
+            -77.2315459
+          ],
+          "label": "New York",
+          "labels": [
+            [
+              44300,
+              62100
+            ]
+          ],
+          "row": "cem-lot-17",
+          "graves": 866,
+          "laid": [
+            44600,
+            50600
+          ],
+          "fills": [
+            {
+              "from": 53600,
+              "to": 60600,
+              "share": 0.3383,
+              "row": "cem-reburied-dedication"
+            }
+          ]
+        },
+        {
+          "id": "lot-18",
+          "kind": "plot",
+          "at": [
+            39.8199179,
+            -77.2319417
+          ],
+          "label": "Pennsylvania",
+          "labels": [
+            [
+              44300,
+              62100
+            ]
+          ],
+          "row": "cem-lot-18",
+          "graves": 526,
+          "laid": [
+            44600,
+            50600
+          ],
+          "fills": [
+            {
+              "from": 53600,
+              "to": 60600,
+              "share": 0.3383,
+              "row": "cem-reburied-dedication"
+            }
+          ]
+        },
+        {
+          "id": "lot-19",
+          "kind": "plot",
+          "at": [
+            39.8196188,
+            -77.2319423
+          ],
+          "label": "Massachusetts",
+          "labels": [
+            [
+              44300,
+              62100
+            ]
+          ],
+          "row": "cem-lot-19",
+          "graves": 159,
+          "laid": [
+            44600,
+            50600
+          ],
+          "fills": [
+            {
+              "from": 53600,
+              "to": 60600,
+              "share": 0.3383,
+              "row": "cem-reburied-dedication"
+            }
+          ]
+        },
+        {
+          "id": "lot-20",
+          "kind": "plot",
+          "at": [
+            39.8194869,
+            -77.2318701
+          ],
+          "label": "Ohio",
+          "labels": [
+            [
+              44300,
+              62100
+            ]
+          ],
+          "row": "cem-lot-20",
+          "graves": 131,
+          "laid": [
+            44600,
+            50600
+          ],
+          "fills": [
+            {
+              "from": 53600,
+              "to": 60600,
+              "share": 0.3383,
+              "row": "cem-reburied-dedication"
+            }
+          ]
+        },
+        {
+          "id": "lot-21",
+          "kind": "plot",
+          "at": [
+            39.8193928,
+            -77.2317784
+          ],
+          "label": "Indiana",
+          "labels": [
+            [
+              44300,
+              62100
+            ]
+          ],
+          "row": "cem-lot-21",
+          "graves": 80,
+          "laid": [
+            44600,
+            50600
+          ],
+          "fills": [
+            {
+              "from": 53600,
+              "to": 60600,
+              "share": 0.3383,
+              "row": "cem-reburied-dedication"
+            }
+          ]
+        },
+        {
+          "id": "lot-22",
+          "kind": "plot",
+          "at": [
+            39.8192834,
+            -77.2316044
+          ],
+          "label": "Unknown",
+          "labels": [
+            [
+              44300,
+              62100
+            ]
+          ],
+          "row": "cem-lot-22",
+          "graves": 425,
+          "laid": [
+            44600,
+            50600
+          ],
+          "fills": [
+            {
+              "from": 53600,
+              "to": 60600,
+              "share": 0.3383,
+              "row": "cem-reburied-dedication"
+            }
+          ]
         }
       ],
       "names": [
@@ -20591,6 +21262,17 @@
           "size": 11.5
         }
       ],
+      "far": {
+        "text": "Vicksburg surrenders to Grant after a siege of 47 days.",
+        "date": "July 4, 1863",
+        "at": [
+          32.3528055,
+          -90.8777342
+        ],
+        "from": 116100,
+        "until": 123600,
+        "row": "ret-vicksburg"
+      },
       "camera": {
         "views": {
           "wide": {
@@ -20828,6 +21510,26 @@
               "p": 42,
               "b": 30
             }
+          },
+          "lots": {
+            "top": {
+              "c": [
+                -77.23136,
+                39.81984
+              ],
+              "z": 17.1,
+              "p": 0,
+              "b": 0
+            },
+            "tilt": {
+              "c": [
+                -77.23136,
+                39.81975
+              ],
+              "z": 17.1,
+              "p": 45,
+              "b": 20
+            }
           }
         },
         "beats": [
@@ -20861,12 +21563,12 @@
             "to": 40600
           },
           {
-            "view": "cemetery",
+            "view": "lots",
             "from": 44500,
             "to": 48500
           },
           {
-            "view": "plots",
+            "view": "lots",
             "from": 53500,
             "to": 57500
           },
@@ -20894,6 +21596,21 @@
             "view": "wide",
             "from": 98900,
             "to": 102900
+          },
+          {
+            "view": "field",
+            "from": 107100,
+            "to": 111100
+          },
+          {
+            "view": "ridge",
+            "from": 116100,
+            "to": 120100
+          },
+          {
+            "view": "wide",
+            "from": 124500,
+            "to": 128500
           }
         ],
         "narrow": 0.75,
@@ -20909,6 +21626,16 @@
             ]
           }
         ]
+      },
+      "document": {
+        "read": "Read the full Address",
+        "url": "https://www.loc.gov/exhibits/gettysburg-address/ext/trans-nicolay-copy.html",
+        "hear": "Hear the full Address",
+        "clip": "cemetery-address.m4a",
+        "text": "Four score and seven years ago our fathers brought forth, upon this continent, a new nation, conceived in liberty, and dedicated to the proposition that \"all men are created equal.\"\nNow we are engaged in a great civil war, testing whether that nation, or any nation so conceived, and so dedicated, can long endure. We are met on a great battle field of that war. We have come to dedicate a portion of it, as a final resting place for those who died here, that the nation might live. This we may, in all propriety do. But, in a larger sense, we can not dedicate\u2014we can not consecrate\u2014we can not hallow, this ground\u2014The brave men, living and dead, who struggled here, have hallowed it, far above our poor power to add or detract. The world will little note, nor long remember what we say here; while it can never forget what they did here.\nIt is rather for us, the living, we here be dedicated to the great task remaining before us \u2014that, from these honored dead we take increased devotion to that cause for which they here, gave the last full measure of devotion\u2014that we here highly resolve these dead shall not have died in vain; that the nation, shall have a new birth of freedom, and that government of the people by the people for the people, shall not perish from the earth.",
+        "from": 77700,
+        "until": 98700,
+        "row": "cem-address-loc"
       }
     }
   ]

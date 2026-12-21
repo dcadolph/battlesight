@@ -101,6 +101,8 @@ export interface Chapter {
   /** A line the stage adds to the sources credit while the chapter plays, such as where the
    * sources disagree. */
   note?: string;
+  /** The text the chapter quotes from, which the viewer may read or hear whole. */
+  document?: SceneDocument;
   camera: Camera;
 }
 
@@ -252,6 +254,31 @@ export interface Fixture extends Cited {
   role?: 'held';
   /** A held line's changes in rising time. Between them the line holds. */
   states?: HeldState[];
+  /** How many a burial plot holds when full, which sizes its marker. */
+  graves?: number;
+  /** When a burial plot's marker draws on, as [from, to]. Absent, it is there from the start. */
+  laid?: [number, number];
+  /** A burial plot's rises in rising time. Between them the plot holds its share. */
+  fills?: PlotFill[];
+}
+
+/** One rise of a burial plot's filled share across from to to. The share it reaches lasts. */
+export interface PlotFill extends Cited {
+  from: number;
+  to: number;
+  share: number;
+}
+
+/** A text the chapter quotes from, offered whole from from until until and on the end card: a
+ * link, read, to the copy at url, and a reading of that copy, hear, the viewer starts by choice. */
+export interface SceneDocument extends Cited {
+  read: string;
+  url: string;
+  hear: string;
+  clip: string;
+  text: string;
+  from: number;
+  until: number;
 }
 
 /** One change to a held line across from to to. What it leaves lasts: a formed line stays

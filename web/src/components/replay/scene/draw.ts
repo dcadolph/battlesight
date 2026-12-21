@@ -17,6 +17,7 @@ import { inPoly, labelTries, leadLine, segHitsBox, segHitsPoly, segsCross } from
 import { musketDots } from './musket';
 import type { TitleLines } from './acts';
 import type { Project } from './project';
+import { isPlot, plotAt, plotRadiusPx, plotScaleAlpha } from './plots';
 import { rallyAt, routColors } from './rout';
 import { inWindows, nameSide, routeAt, routeTowns } from './route';
 import type { Chapter, Fixture, LatLon, Mark, Piece, Scene } from './types';
@@ -524,12 +525,47 @@ export function drawGround(d: Drawer, L: LabelLayer, ch: Chapter, t: number, f: 
         const [x, y] = d.P(c[0] + 70, c[1] + 10);
         L.add(d, fx.label, x + 34, y, { serif: true, caps: true, size: 10.5, alpha: la }, 1);
       }
+    } else if (isPlot(fx)) {
+      drawPlot(d, L, fx, t, la);
     } else if (fx.at && fx.label && la > 0) {
       const [x, y] = d.PG(fx.at);
       L.add(d, fx.label, x, y, { serif: true, caps: true, size: 10.5, alpha: la }, 1);
     }
   }
   L.ground = false;
+}
+
+/** drawPlot draws a burial plot: a ring that draws on as the plot is laid, filled from its foot
+ * by the share of its graves filled, and its name under it at label strength la. */
+function drawPlot(d: Drawer, L: LabelLayer, fx: Fixture, t: number, la: number): void {
+  const st = plotAt(fx, t);
+  if (st.laid <= 0) return;
+  // The scale at the plot's own place, since a tilted shot's scale changes across the screen.
+  const at = fx.at!, [x, y] = d.PG(at), step = 10;
+  const [ex, ey] = d.PG([at[0], at[1] + step / (111320 * Math.cos((at[0] * Math.PI) / 180))]);
+  const [nx, ny] = d.PG([at[0] + step / 111132, at[1]]);
+  const ppm = Math.max(Math.hypot(ex - x, ey - y), Math.hypot(nx - x, ny - y)) / step;
+  const show = plotScaleAlpha(ppm);
+  if (show <= 0) return;
+  la *= show;
+  const g = d.g, r = plotRadiusPx(fx, ppm);
+  g.save();
+  g.globalAlpha = Math.min(1, st.laid * 2) * show;
+  g.fillStyle = 'rgba(20,24,16,0.45)'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+  if (st.share > 0) {
+    g.save(); g.beginPath(); g.arc(x, y, r, 0, 7); g.clip();
+    g.fillStyle = 'rgba(206,190,142,0.92)'; g.fillRect(x - r, y + r - 2 * r * st.share, 2 * r, 2 * r * st.share);
+    g.restore();
+  }
+  const sweep = st.laid * Math.PI * 2;
+  g.lineCap = 'round';
+  g.strokeStyle = '#14160f'; g.lineWidth = 3.2; g.beginPath(); g.arc(x, y, r, -Math.PI / 2, -Math.PI / 2 + sweep); g.stroke();
+  g.strokeStyle = '#ece2c6'; g.lineWidth = 1.5; g.beginPath(); g.arc(x, y, r, -Math.PI / 2, -Math.PI / 2 + sweep); g.stroke();
+  g.restore();
+  // While its own name shows, a plot keeps other ground labels off it. After, the ground's names
+  // may read across it, as the cemetery's own name does across its sections.
+  if (la > 0) d.outlines.push([[x - r, y - r], [x + r, y - r], [x + r, y + r], [x - r, y + r]]);
+  if (fx.label && la > 0) L.add(d, fx.label, x, y + r + 9, { serif: true, caps: true, size: 9.5, alpha: la * st.laid }, 1);
 }
 
 /** ROUTE_DASH is the dash of a march route's path between towns, which is drawn by us. */

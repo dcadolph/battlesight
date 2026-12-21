@@ -144,6 +144,8 @@ type Chapter struct {
 	// Note is a line the stage adds to the sources credit while the chapter plays, such as where
 	// the sources disagree.
 	Note string `json:"note,omitempty"`
+	// Document is the text the chapter quotes from, which the viewer may read or hear whole.
+	Document *Document `json:"document,omitempty"`
 	// Camera holds the chapter's camera views, beats, and tilt windows.
 	Camera Camera `json:"camera"`
 }
@@ -290,6 +292,28 @@ type Fixture struct {
 	Role string `json:"role,omitempty"`
 	// States holds a held line's changes in rising time. Between them the line holds.
 	States []HeldState `json:"states,omitempty"`
+	// Graves is how many a burial plot holds when it is full, which sizes its marker.
+	Graves int `json:"graves,omitempty"`
+	// Laid is the window in which a burial plot's marker draws on. Absent, it is there from the
+	// chapter's start.
+	Laid *[2]int `json:"laid,omitempty"`
+	// Fills holds a burial plot's rises in rising time. Between them the plot holds its share.
+	Fills []PlotFill `json:"fills,omitempty"`
+}
+
+// PlotFill is one rise of a burial plot's filled share across a window of scene time. The share
+// it reaches lasts after the window.
+type PlotFill struct {
+	// From is when the rise starts.
+	From int `json:"from"`
+	// To is when the share is reached.
+	To int `json:"to"`
+	// Share is the share of the plot's graves filled at To, from 0 to 1.
+	Share float64 `json:"share"`
+	// Row is the source row the share is read from.
+	Row string `json:"row,omitempty"`
+	// Ruling is the owner ruling that set the share when no row does.
+	Ruling string `json:"ruling,omitempty"`
 }
 
 // HeldState is one change to a held line across a window of scene time. What the change leaves
@@ -544,6 +568,30 @@ type FarPlace struct {
 	// Row is the source row the event and its date are read from.
 	Row string `json:"row,omitempty"`
 	// Ruling is the owner ruling that set the card when no row does.
+	Ruling string `json:"ruling,omitempty"`
+}
+
+// Document is a text a chapter quotes from, such as a speech. The stage offers it whole while the
+// chapter quotes it and on the chapter's end card: a link to the copy the rows cite, and a reading
+// of that copy the viewer starts by choice.
+type Document struct {
+	// Read is the link's words, such as "Read the full Address".
+	Read string `json:"read"`
+	// URL is the address of the copy the reading is read from.
+	URL string `json:"url"`
+	// Hear is the reading's button words, such as "Hear the full Address".
+	Hear string `json:"hear"`
+	// Clip is the reading's clip file name in the battle's public folder.
+	Clip string `json:"clip"`
+	// Text is the copy's words as the reading speaks them.
+	Text string `json:"text"`
+	// From is when the link and the button show.
+	From int `json:"from"`
+	// Until is when they leave. The end card shows them again.
+	Until int `json:"until"`
+	// Row is the source row the copy is read from.
+	Row string `json:"row,omitempty"`
+	// Ruling is the owner ruling that set the copy when no row does.
 	Ruling string `json:"ruling,omitempty"`
 }
 

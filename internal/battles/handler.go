@@ -270,6 +270,14 @@ func (h *Handler) getBattle(w http.ResponseWriter, r *http.Request) {
 		log.Printf("failed to find the battle after %s: %v", id, err)
 	}
 	one[0].Next = next
+	inWar, err := h.nextInWar(r.Context(), one[0])
+	if err != nil {
+		log.Printf("failed to find the next battle by date after %s: %v", id, err)
+	}
+	one[0].NextInWar = inWar
+	if n, ok := h.wars.Get(one[0].War); ok {
+		one[0].WarShort = n.Short
+	}
 	writeJSON(w, http.StatusOK, one[0])
 }
 

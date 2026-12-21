@@ -118,6 +118,14 @@ func ShiftScene(sc Scene, sh Shift) (Scene, error) {
 			mv(&ch.Fixtures[i].States[k].From)
 			mv(&ch.Fixtures[i].States[k].To)
 		}
+		if l := ch.Fixtures[i].Laid; l != nil {
+			mv(&l[0])
+			mv(&l[1])
+		}
+		for k := range ch.Fixtures[i].Fills {
+			mv(&ch.Fixtures[i].Fills[k].From)
+			mv(&ch.Fixtures[i].Fills[k].To)
+		}
 	}
 	for i := range ch.Effects {
 		if ch.Effects[i].Kind == "salvo" {
@@ -158,6 +166,10 @@ func ShiftScene(sc Scene, sh Shift) (Scene, error) {
 	if ch.Far != nil {
 		mv(&ch.Far.From)
 		mv(&ch.Far.Until)
+	}
+	if ch.Document != nil {
+		mv(&ch.Document.From)
+		mv(&ch.Document.Until)
 	}
 	cam := &ch.Camera
 	for i := range cam.Beats {

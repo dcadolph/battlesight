@@ -395,11 +395,63 @@ after the river beats, and The Invasion gives Frederick priority in its last vie
 region chapter with a march of three dated towns and a far place, then a field chapter at
 Gettysburg.
 
+#### Burial plots
+
+A fixture of kind `plot` is one section of a burial ground, such as a state's lot in the
+Soldiers' National Cemetery. It is a single place with a `label` and a count of `graves`, which
+sizes its marker: a ring whose area follows the count, 0.25 m of radius per square root of the
+graves and never under 3 px. The ring draws on across `laid`, and `fills` raise the share of
+its graves filled, from its foot, each fill easing from the share before it and holding after.
+The plot's `row` places it, and each fill cites its own `row` or `ruling`. A plot never empties:
+each fill starts once the plot is laid and the fill before it is done, and reaches a higher
+share, at most 1.
+
+```json
+{ "id": "lot-17", "kind": "plot", "at": [39.8202993, -77.2315459], "label": "New York",
+  "labels": [[44300, 62100]], "row": "cem-lot-17", "graves": 866, "laid": [44600, 50600],
+  "fills": [{ "from": 53600, "to": 60600, "share": 0.3383, "row": "cem-reburied-dedication" }] }
+```
+
+Gettysburg's The Cemetery draws the 22 lots of William Saunders's plan, each its own grade 2
+row read from the plate in the 1865 Revised Report and sized by that report's synopsis of
+burials. The plate is laid on the map from the monument, its north arrow, and its scale bar,
+and each row's note gives how far the plate's roads land from today's.
+
+#### The document a chapter quotes
+
+A chapter that quotes a text, such as a speech, may offer it whole. Its `document` gives the
+link's words (`read`) and the address of the copy the rows cite (`url`), and the words of a
+button (`hear`) that plays a reading of that copy (`clip`, speaking `text`). The viewer starts
+the reading by choice, and it pauses the scene. Both show from `from` until `until`, and again
+on the chapter's end card. The reading's clip goes in the audio manifest like a sentence's, and
+the button hides when the manifest's text hash does not match `text`.
+
+```json
+"document": {
+  "read": "Read the full Address",
+  "url": "https://www.loc.gov/exhibits/gettysburg-address/ext/trans-nicolay-copy.html",
+  "hear": "Hear the full Address", "clip": "cemetery-address.m4a",
+  "text": "Four score and seven years ago ...",
+  "from": 77700, "until": 98700, "row": "cem-address-loc"
+}
+```
+
+#### The next battle
+
+The last chapter's end card offers, beside "Back to the battle" and "Watch again", the next
+battle by date in the same war. The battle endpoint sends it as `nextInWar`: of the battles in
+the same war that are checked by hand and have a replay or a schematic, the one that starts
+first after this battle starts, or on the same day and ends later. A battle dated to the year
+only is never chosen. When there is none, the button does not show. It opens that battle on the
+globe with its replay playing. The button reads "Next in the" and the war's `short` name from
+its record in `data/wars.json`, such as "Civil War", or the war's full name when the record has
+no short one. The battle endpoint sends the short name as `warShort`.
+
 ### Every placement cites a source
 
-A key, fixture, held line change, gun, mark, intent, or far place carries a `row` (a row id from
-`rows.json`) or a `ruling` (the owner ruling that set it, e.g. "reading 2, 12-02 23:43"). A
-grade 3 row is a gap, and nothing may be drawn from it.
+A key, fixture, held line change, plot fill, gun, mark, intent, far place, or document carries
+a `row` (a row id from `rows.json`) or a `ruling` (the owner ruling that set it, e.g. "reading 2,
+12-02 23:43"). A grade 3 row is a gap, and nothing may be drawn from it.
 
 Where the sources disagree on something the chapter draws or speaks, such as an hour or a march,
 the chapter's `note` says so in plain words. The stage adds it to the sources credit while the
@@ -461,6 +513,8 @@ the build.
 | S17  | A far place has no text or no date, its window does not run forward, its point is not on the globe, or it lies inside the chapter's box                                                                                                                                                                                                                                                                                                                                                 |
 | S18  | Works have states, a role is not `held`, or a held line has a kind, is not a line, or names no side of the scene; a state is not `forming`, `bent`, `broken`, or `fading`, does not run forward, or starts before the last ends; a line forms after another change or changes after a fade; a bend has another count of points or moves none; a gap is missing, not two rising shares from 0 to 1, or over an earlier one; or an enemy piece crosses the drawn line outside an open gap |
 | S19  | Musket fire is not between two pieces of two sides, a piece is not foot or horse, it cites no row, or its row is not a `fire` row with a day and an hour or minute; or at some moment of its window a body does not show, the two lie over 1,000 m apart, or neither fights. S13 also fails musket fire that comes from a point, falls on open ground, sets an `every`, or lasts no time                                                                                                |
+| S20  | A plot is not a single place, has no label, or holds no graves; its laid window or a fill does not run forward, a fill starts before the plot is laid or the fill before it is done, or reaches a share not above the last or over 1; or a fixture other than a plot has graves, laid, or fills                                                                                                                                                                                         |
+| S21  | A document has no link or button words, no text, no clip, or a window that does not run forward, its link is not a clean https link, or its clip is not in the audio manifest or speaks other text                                                                                                                                                                                                                                                                                      |
 | R1   | A row has no source title, no place in the source, or (unless grade 3) no address                                                                                                                                                                                                                                                                                                                                                                                                       |
 | R2   | A row quotes nothing, or says it was placed from memory                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | R3   | A row's grade is not 1, 2, R, C, T, or 3                                                                                                                                                                                                                                                                                                                                                                                                                                                |

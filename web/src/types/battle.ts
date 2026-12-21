@@ -53,6 +53,12 @@ export interface Battle {
   tier?: 'reconstructed' | 'documented' | 'indexed';
   // next is the battle after this one in its whole war's order, sent only by /api/battles/{id}.
   next?: NextBattle;
+  // nextInWar is the next battle by date in the same war that is checked by hand and plays, sent
+  // only by /api/battles/{id}. The scene's end card offers it.
+  nextInWar?: NextBattle;
+  // warShort is the war's short name from its record, such as "Civil War", sent only by
+  // /api/battles/{id}.
+  warShort?: string;
   // order is this battle's place in the war being walked, set by the war walk.
   order?: WarOrderMark;
 }

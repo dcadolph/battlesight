@@ -120,6 +120,9 @@ type WarBattleRef struct {
 // and the parent war this entry rolls up under (theaters, campaigns,
 // preludes).
 type WarNarrative struct {
+	// Short is the war's short name, such as "Civil War" for the American Civil War, for places
+	// where the full name runs long. Empty means the full name serves.
+	Short string `json:"short,omitempty"`
 	// Outcome is a one-sentence "how it ended" line.
 	Outcome string `json:"outcome,omitempty"`
 	// Aftermath is a one-paragraph consequence summary.

@@ -1,10 +1,10 @@
 // Cinematic globe enhancement. Puts back the cues that make a globe read as a
 // planet and not a map wrapped on a ball: a day/night terminator with warm
-// city lights, a tight sun glint on water, and a fresnel limb glow.
+// city lights and a fresnel limb glow.
 //
 // The globe has two looks. The tile look is the normal one: Sentinel-2
 // cloudless tiles are already a lit, graded photograph, so the rig only has to
-// not ruin it, and no grade pass runs on tiles. three-slippy-map-globe builds
+// not ruin it, and only land is graded: dark ground is lifted and desert brought down. three-slippy-map-globe builds
 // one MeshLambertMaterial mesh per tile on demand, so the shader patch hooks
 // the tile engine's add and patches each tile before its first render. The
 // stock look is the rate-limit fallback: the textured Phong sphere with the
@@ -21,7 +21,6 @@ import * as THREE from 'three';
 import type { GlobeMethods } from 'react-globe.gl';
 
 import { fadeTileIn, tileEngineOf, UNDERLAY_NAME } from './imagery';
-import { COMPACT_QUERY } from '../../hooks/useIsPhone';
 
 // City-lights and ocean-mask textures, pulled from the same three-globe CDN
 // the app already uses for the night-sky background, so no new bundled
@@ -98,10 +97,10 @@ export interface TileLookOpts extends Rig {
   sun: [number, number, number];
   // nightIntensity scales the city-lights glow on the dark side.
   nightIntensity: number;
-  // specIntensity scales the sun glint on water.
-  specIntensity: number;
-  // specExponent sets the glint's tightness. Higher is a smaller highlight.
-  specExponent: number;
+  // darkLand is how many times brighter the darkest land is drawn.
+  darkLand: number;
+  // desert is the share of its brightness the brightest land keeps, polar ice aside.
+  desert: number;
   // fresnelIntensity scales the limb glow on the sphere surface.
   fresnelIntensity: number;
   // fresnelColor is the limb-glow color.
@@ -121,8 +120,8 @@ export const DEFAULT_TILE_LOOK: TileLookOpts = {
   key: 1.15,
   fill: 0.25,
   nightIntensity: 1.3,
-  specIntensity: 0.18,
-  specExponent: 200,
+  darkLand: 2.6,
+  desert: 0.5,
   fresnelIntensity: 0.3,
   fresnelColor: [0.48, 0.6, 0.8],
 };
@@ -254,16 +253,8 @@ function applyRig(scene: THREE.Scene, rig: Rig, sunDir: [number, number, number]
   fill.position.set(-sun.x * 400, Math.abs(sun.y) * 200 + 160, -sun.z * 400);
 }
 
-// glintFor returns the sun-glint strength for the current screen. On a phone the globe
-// is small and the water mask is coarse, so the glint reads as a white blob on the
-// ocean; it is dropped there.
-function glintFor(intensity: number): number {
-  if (typeof window === 'undefined') return intensity;
-  return window.matchMedia(COMPACT_QUERY).matches ? 0 : intensity;
-}
-
 // TILE_PROGRAM_KEY makes every patched tile share one compiled program.
-const TILE_PROGRAM_KEY = 'bs-tile-look-v1';
+const TILE_PROGRAM_KEY = 'bs-tile-look-v2';
 
 // hookTiles patches every tile mesh the engine holds now and every one it
 // adds later, and fades the later ones in. The engine adds a tile only after
@@ -275,17 +266,11 @@ function hookTiles(engine: THREE.Object3D, o: TileLookOpts): void {
     uNightMap: { value: night },
     uWaterMap: { value: water },
     uNightInt: { value: o.nightIntensity },
-    uSpecInt: { value: glintFor(o.specIntensity) },
-    uSpecExp: { value: o.specExponent },
+    uDarkLand: { value: o.darkLand },
+    uDesert: { value: o.desert },
     uFresInt: { value: o.fresnelIntensity },
     uFresColor: { value: new THREE.Vector3(...o.fresnelColor) },
   };
-  // The glint follows rotation and resizes: a phone-sized globe drops it.
-  if (typeof window !== 'undefined') {
-    window.matchMedia(COMPACT_QUERY).addEventListener('change', () => {
-      uniforms.uSpecInt.value = glintFor(o.specIntensity);
-    });
-  }
   const onBeforeCompile = (shader: THREE.WebGLProgramParametersWithUniforms) => {
     Object.assign(shader.uniforms, uniforms);
     shader.vertexShader = 'varying vec3 vBsGeo;\n' + shader.vertexShader.replace(
@@ -293,6 +278,9 @@ function hookTiles(engine: THREE.Object3D, o: TileLookOpts): void {
       '#include <begin_vertex>\n\tvBsGeo = position;',
     );
     shader.fragmentShader = TILE_FRAGMENT_HEADER + shader.fragmentShader.replace(
+      '#include <map_fragment>',
+      '#include <map_fragment>\n' + TILE_FRAGMENT_GRADE,
+    ).replace(
       '#include <tonemapping_fragment>',
       TILE_FRAGMENT_LOOK + '\n#include <tonemapping_fragment>',
     );
@@ -325,19 +313,19 @@ uniform vec3 uSunDir;
 uniform sampler2D uNightMap;
 uniform sampler2D uWaterMap;
 uniform float uNightInt;
-uniform float uSpecInt;
-uniform float uSpecExp;
+uniform float uDarkLand;
+uniform float uDesert;
 uniform float uFresInt;
 uniform vec3 uFresColor;
 `;
 
-// TILE_FRAGMENT_LOOK adds city lights, glint, and the limb glow after
-// lighting. Tile UVs are per tile, so the equirectangular night and water
-// masks are sampled by the longitude and latitude of the globe-space position
-// (three-slippy-map-globe puts longitude 0 on +z and 90 E on +x). The
-// gradients are taken from whichever of two longitude parameterizations is
-// continuous at the pixel, so the antimeridian draws no seam.
-const TILE_FRAGMENT_LOOK = `{
+// TILE_COORDS works out where a pixel lies on the equirectangular night and
+// water masks. Tile UVs are per tile, so the masks are sampled by the longitude
+// and latitude of the globe-space position (three-slippy-map-globe puts
+// longitude 0 on +z and 90 E on +x). The gradients are taken from whichever of
+// two longitude parameterizations is continuous at the pixel, so the
+// antimeridian draws no seam.
+const TILE_COORDS = `
   vec3 gp = normalize(vBsGeo);
   vec2 eq = vec2(atan(gp.x, gp.z) * 0.15915494 + 0.5, asin(clamp(gp.y, -1.0, 1.0)) * 0.31830989 + 0.5);
   vec2 eqAlt = vec2(fract(eq.x + 0.5), eq.y);
@@ -347,7 +335,26 @@ const TILE_FRAGMENT_LOOK = `{
   vec2 gyAlt = dFdy(eqAlt);
   if (abs(gxAlt.x) < abs(gx.x)) gx.x = gxAlt.x;
   if (abs(gyAlt.x) < abs(gy.x)) gy.x = gyAlt.x;
-  vec3 N = normalize(vNormal);
+`;
+
+// TILE_FRAGMENT_GRADE evens out the land in the photograph before it is lit.
+// Forest is lifted so coastlines and green land read, and bright warm ground
+// is brought down so dunes keep their texture. Each is a gain on the pixel, so
+// neighbors keep their ratio. Water is left alone, and so is polar ice, told
+// from pale desert by its latitude and its lack of warmth.
+const TILE_FRAGMENT_GRADE = `{${TILE_COORDS}
+  vec3 c = diffuseColor.rgb;
+  float lum = dot(c, vec3(0.2126, 0.7152, 0.0722));
+  float land = 1.0 - textureGrad(uWaterMap, eq, gx, gy).r;
+  float lift = mix(uDarkLand, 1.0, smoothstep(0.0, 0.16, lum));
+  float warm = smoothstep(0.1, 0.35, (c.r - c.b) / max(c.r, 0.001));
+  float polar = smoothstep(0.6, 0.75, abs(gp.y));
+  float calm = mix(1.0, uDesert, smoothstep(0.16, 0.6, lum) * mix(1.0, warm, polar));
+  diffuseColor.rgb = c * mix(1.0, lift * calm, land);
+}`;
+
+// TILE_FRAGMENT_LOOK adds city lights and the limb glow after lighting.
+const TILE_FRAGMENT_LOOK = `{${TILE_COORDS}  vec3 N = normalize(vNormal);
   vec3 Vd = normalize(vViewPosition);
   vec3 sunV = normalize((viewMatrix * vec4(uSunDir, 0.0)).xyz);
   float sd = dot(N, sunV);
@@ -357,11 +364,6 @@ const TILE_FRAGMENT_LOOK = `{
   vec3 nraw = textureGrad(uNightMap, eq, gx, gy).rgb;
   float lights = smoothstep(0.18, 0.55, max(nraw.r, max(nraw.g, nraw.b)));
   gl_FragColor.rgb += vec3(1.0, 0.82, 0.5) * lights * nightMix * uNightInt;
-  // Sun glint: a tight white highlight on water facing the sun.
-  float water = textureGrad(uWaterMap, eq, gx, gy).r;
-  vec3 Rd = reflect(-sunV, N);
-  float spec = pow(max(dot(Rd, Vd), 0.0), uSpecExp);
-  gl_FragColor.rgb += vec3(1.0) * spec * water * smoothstep(-0.05, 0.25, sd) * uSpecInt;
   // Fresnel limb glow, tight to the limb and brighter on the day side.
   float fres = pow(1.0 - max(dot(N, Vd), 0.0), 4.0);
   float lit = clamp(sd * 0.5 + 0.5, 0.0, 1.0);

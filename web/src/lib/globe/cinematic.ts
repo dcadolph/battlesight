@@ -20,7 +20,7 @@
 import * as THREE from 'three';
 import type { GlobeMethods } from 'react-globe.gl';
 
-import { tileEngineOf } from './imagery';
+import { fadeTileIn, tileEngineOf, UNDERLAY_NAME } from './imagery';
 import { COMPACT_QUERY } from '../../hooks/useIsPhone';
 
 // City-lights and ocean-mask textures, pulled from the same three-globe CDN
@@ -266,8 +266,8 @@ function glintFor(intensity: number): number {
 const TILE_PROGRAM_KEY = 'bs-tile-look-v1';
 
 // hookTiles patches every tile mesh the engine holds now and every one it
-// adds later. The engine adds a tile only after its texture loads, so the
-// patch always lands before the tile's first render.
+// adds later, and fades the later ones in. The engine adds a tile only after
+// its texture loads, so the patch always lands before the tile's first render.
 function hookTiles(engine: THREE.Object3D, o: TileLookOpts): void {
   const { night, water } = masks();
   const uniforms = {
@@ -308,7 +308,11 @@ function hookTiles(engine: THREE.Object3D, o: TileLookOpts): void {
   engine.children.forEach(patch);
   const add = engine.add.bind(engine);
   engine.add = (...objs: THREE.Object3D[]) => {
-    objs.forEach(patch);
+    objs.forEach((obj) => {
+      patch(obj);
+      const mesh = obj as THREE.Mesh<THREE.BufferGeometry, THREE.Material>;
+      if (mesh.material?.userData.bsTile && obj.name !== UNDERLAY_NAME) fadeTileIn(mesh);
+    });
     return add(...objs);
   };
 }

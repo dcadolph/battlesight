@@ -4,6 +4,7 @@ import * as THREE from 'three';
 
 import { HI_RES_EARTH, TOPOLOGY_BUMP } from '../../data/cities';
 import { allSettled, capLifted, levelBase, levelThresholds } from './levels';
+import { fadeOpacity, loadPicture, retryWait } from './picture';
 
 // IMAGERY_LAYER is the EOX Sentinel-2 cloudless WMTS layer the globe streams.
 // EOX publishes the 2016 and 2017 layers under CC BY 4.0 and later years under
@@ -75,13 +76,18 @@ function subscribeTilesFailed(fn: () => void): () => void {
   return () => listeners.delete(fn);
 }
 
-// IMAGERY_READY_CAP_MS bounds how long the first-load imagery cue can stay up
-// when no tile ever finishes, so the cue can never stick.
+// IMAGERY_READY_CAP_MS bounds how long the first-load imagery cue waits for
+// tiles. It never clears the cue before the whole-earth base picture is in.
 const IMAGERY_READY_CAP_MS = 30_000;
 
 // imageryReady records that the first globe imagery painted. It never resets
 // in a session, so the cue shows on first load only.
 let imageryReady = false;
+// basePictureReady records that the whole-earth picture under the tiles is
+// loaded and decoded.
+let basePictureReady = false;
+// readyCapPassed records that IMAGERY_READY_CAP_MS ran out.
+let readyCapPassed = false;
 // readyWatcherInstalled guards the one-time loading manager hook.
 let readyWatcherInstalled = false;
 // readyListeners are notified once when imageryReady flips.
@@ -94,9 +100,16 @@ function markImageryReady(): void {
   readyListeners.forEach((fn) => fn());
 }
 
+// markBasePictureReady records the base picture, and clears the cue at once
+// when the wait for tiles has already run out.
+function markBasePictureReady(): void {
+  basePictureReady = true;
+  if (readyCapPassed) markImageryReady();
+}
+
 // installImageryReadyWatcher marks imagery ready the first time three.js's
-// default loading manager drains its queue after at least one imagery tile
-// loaded. A drained queue means every texture requested so far, tiles and
+// default loading manager drains its queue after the base picture and at
+// least one imagery tile loaded. A drained queue means every texture requested so far, tiles and
 // globe dressing alike, is on the sphere.
 function installImageryReadyWatcher(): void {
   if (readyWatcherInstalled) return;
@@ -113,12 +126,16 @@ function installImageryReadyWatcher(): void {
   manager.onProgress = (url: string, loaded: number, total: number) => {
     previousProgress?.call(manager, url, loaded, total);
     if (url.startsWith(IMAGERY_TILE_PREFIX) && !failedTiles.has(url)) tileLoaded = true;
-    if (tileLoaded && loaded === total) markImageryReady();
+    if (basePictureReady && tileLoaded && loaded === total) markImageryReady();
   };
   setTimeout(() => {
     if (imageryReady) return;
-    console.warn(`globe imagery: not ready after ${IMAGERY_READY_CAP_MS / 1000} s: clearing the loading cue`);
-    markImageryReady();
+    readyCapPassed = true;
+    console.warn(
+      `globe imagery: not ready after ${IMAGERY_READY_CAP_MS / 1000} s: ` +
+        (basePictureReady ? 'clearing the loading cue' : 'waiting for the base picture'),
+    );
+    if (basePictureReady) markImageryReady();
   }, IMAGERY_READY_CAP_MS);
 }
 
@@ -186,9 +203,11 @@ function globeLevelBase(globe: GlobeMethods): number {
 
 // TILE_RETRIES and TILE_RETRY_MS set how a failed tile load is retried: up
 // to TILE_RETRIES more tries, the first after TILE_RETRY_MS and each next
-// one after twice the wait.
+// one after twice the wait. The base picture has nothing behind it, so it is
+// tried until it arrives, at most RETRY_WAIT_LIMIT_MS apart.
 const TILE_RETRIES = 3;
 const TILE_RETRY_MS = 1_500;
+const RETRY_WAIT_LIMIT_MS = 24_000;
 
 // retryInstalled guards the one-time TextureLoader hook.
 let retryInstalled = false;
@@ -323,63 +342,103 @@ function uploadFailed(): boolean {
 // upload fails. Chrome now and then refuses the pixels of a tile image that
 // loaded and decodes fine, the same image fails every upload after, and
 // three.js marks the texture uploaded all the same, so the tile would stay
-// black for the rest of the session. The copy comes from a new URL, so the
-// browser fetches and decodes it anew. three.js calls onUpdate at the end
+// black for the rest of the session. The copy skips the browser's cache, so
+// it is fetched and decoded anew. three.js calls onUpdate at the end
 // of each upload, while the error the upload raised is still pending.
 function watchUpload(texture: THREE.Texture<HTMLImageElement>, url: string): void {
   let copies = 0;
   texture.onUpdate = () => {
     if (!uploadFailed() || copies >= UPLOAD_RETRIES) return;
     copies++;
-    new THREE.ImageLoader().load(`${url}?copy=${copies}`, (image) => {
-      texture.image = image;
-      texture.needsUpdate = true;
-    });
+    loadPicture(url, { fresh: true }).then(
+      (image) => {
+        texture.image = image;
+        texture.needsUpdate = true;
+      },
+      (err: unknown) => console.warn('globe imagery: fresh tile copy failed:', err),
+    );
   };
 }
 
-// installTileRetry hooks imagery tile loads in three ways. A failed load
-// tries again: the tile engine marks a tile as loading when it asks for it
-// and clears the mark only on success, so without a retry one dropped
-// request leaves a hole in the globe for the rest of the session. A tile
-// whose upload fails gets a fresh copy of its image (watchUpload). And a tile
-// on the far side of the planet waits until it turns toward a camera:
-// the engine tests tiles against the view frustum only, which takes in the
-// whole planet, back included, at every whole-planet framing. The engine
-// creates its own TextureLoader, so the hook goes on the prototype, and it
-// touches only URLs on the imagery host. The engine ignores the texture
-// load returns. Only a tile that runs out of retries counts toward the
-// fallback trip.
+// loadWhole loads a picture into a new texture, trying again after a failed
+// or cut-off try until giveUp says to stop. It reports to three.js's default
+// loading manager the way three.js's own image loader does, so the ready
+// watcher sees these loads too.
+function loadWhole(
+  url: string,
+  giveUp: (failedTries: number) => boolean,
+  onLoad: (texture: THREE.Texture<HTMLImageElement>) => void,
+  onGiveUp: (err: unknown) => void,
+): void {
+  const manager = THREE.DefaultLoadingManager;
+  let failedTries = 0;
+  const attempt = async () => {
+    manager.itemStart(url);
+    let image: HTMLImageElement | undefined;
+    try {
+      image = await loadPicture(url, { fresh: failedTries > 0 });
+    } catch (err) {
+      failedTries++;
+      if (giveUp(failedTries)) onGiveUp(err);
+      else setTimeout(attempt, retryWait(failedTries, TILE_RETRY_MS, RETRY_WAIT_LIMIT_MS));
+      manager.itemError(url);
+    }
+    try {
+      if (!image) return;
+      const texture = new THREE.Texture(image);
+      texture.needsUpdate = true;
+      onLoad(texture);
+    } finally {
+      manager.itemEnd(url);
+    }
+  };
+  void attempt();
+}
+
+// installTileRetry hooks imagery tile loads in four ways. Only a picture that
+// arrived whole and is decoded reaches the engine, so a tile cut off on the
+// way never paints its missing part gray: the coarser tiles or the underlay
+// show in its place. A failed load tries again: the tile engine marks a tile
+// as loading when it asks for it and clears the mark only on success, so
+// without a retry one dropped request leaves a coarse patch for the rest of
+// the session. A tile whose upload fails gets a fresh copy of its image
+// (watchUpload). And a tile on the far side of the planet waits until it
+// turns toward a camera: the engine tests tiles against the view frustum
+// only, which takes in the whole planet, back included, at every whole-planet
+// framing. The engine creates its own TextureLoader, so the hook goes on the
+// prototype, and it touches only imagery tiles and the base picture. The
+// engine ignores the texture load returns. Only a tile that runs out of
+// retries counts toward the fallback trip.
 function installTileRetry(): void {
   if (retryInstalled) return;
   retryInstalled = true;
   const proto = THREE.TextureLoader.prototype;
   const load = proto.load;
   proto.load = function (this: THREE.TextureLoader, url, onLoad, onProgress, onError) {
+    if (url === HI_RES_EARTH) {
+      loadWhole(url, () => false, (texture) => onLoad?.(texture), () => undefined);
+      return new THREE.Texture<HTMLImageElement>();
+    }
     if (typeof url !== 'string' || !url.startsWith(IMAGERY_TILE_PREFIX)) {
       return load.call(this, url, onLoad, onProgress, onError);
     }
     const level = tileLevel(url);
-    let tries = 0;
-    const failed = (err: unknown) => {
-      tries++;
-      if (tilesFailed || tries > TILE_RETRIES) {
-        onError?.(err);
-        countTileFailure();
-        settleTile(level);
-        return;
-      }
-      setTimeout(attempt, TILE_RETRY_MS * 2 ** (tries - 1));
-    };
-    const loaded = (texture: THREE.Texture<HTMLImageElement>) => {
-      watchUpload(texture, url);
-      onLoad?.(texture);
-      settleTile(level);
-    };
-    const attempt = (): THREE.Texture<HTMLImageElement> => load.call(this, url, loaded, onProgress, failed);
     const start = () => {
       tilesAsked.set(level, (tilesAsked.get(level) ?? 0) + 1);
-      attempt();
+      loadWhole(
+        url,
+        (failedTries) => tilesFailed || failedTries > TILE_RETRIES,
+        (texture) => {
+          watchUpload(texture, url);
+          onLoad?.(texture);
+          settleTile(level);
+        },
+        (err) => {
+          onError?.(err);
+          countTileFailure();
+          settleTile(level);
+        },
+      );
     };
     if (tilesFailed || tileFacing(url)) {
       start();
@@ -390,6 +449,36 @@ function installTileRetry(): void {
     return new THREE.Texture<HTMLImageElement>();
   };
 }
+
+// TILE_FADE_MS is how long a new tile takes to fade in over what is under it.
+const TILE_FADE_MS = 200;
+
+// TILE_FADE_ORDER draws fading tiles before every other see-through object,
+// so country fills and markers stay on top of them.
+const TILE_FADE_ORDER = -1;
+
+// fadeTileIn fades a tile in from the first frame it is drawn, over the
+// coarser tiles or the underlay beneath it, then makes it solid again.
+export function fadeTileIn(tile: THREE.Mesh<THREE.BufferGeometry, THREE.Material>): void {
+  const { material, renderOrder } = tile;
+  let startedAt: number | undefined;
+  material.transparent = true;
+  material.opacity = 0;
+  tile.renderOrder = TILE_FADE_ORDER;
+  tile.onBeforeRender = () => {
+    const now = performance.now();
+    startedAt ??= now;
+    material.opacity = fadeOpacity(now - startedAt, TILE_FADE_MS);
+    if (material.opacity < 1) return;
+    material.transparent = false;
+    material.needsUpdate = true;
+    tile.renderOrder = renderOrder;
+    tile.onBeforeRender = () => undefined;
+  };
+}
+
+// UNDERLAY_NAME names the underlay sphere in the scene.
+export const UNDERLAY_NAME = 'imagery-underlay';
 
 // UNDERLAY_SCALE sets the underlay sphere's radius against the tiles'. It
 // sits just under the tiles and above the engine's black back layer at 0.99.
@@ -407,15 +496,16 @@ const UNDERLAY_TINT = new THREE.Color(0.46, 0.34, 0.24);
 // level 4. It joins the engine, so it hides with the tiles on the fallback,
 // and it is turned the way three-globe turns its own sphere.
 function addUnderlay(engine: TileEngine, radius: number): void {
-  if (engine.getObjectByName('imagery-underlay')) return;
+  if (engine.getObjectByName(UNDERLAY_NAME)) return;
   const material = new THREE.MeshLambertMaterial({ color: UNDERLAY_TINT });
   new THREE.TextureLoader().load(HI_RES_EARTH, (texture) => {
     texture.colorSpace = THREE.SRGBColorSpace;
     material.map = texture;
     material.needsUpdate = true;
+    markBasePictureReady();
   });
   const underlay = new THREE.Mesh(new THREE.SphereGeometry(radius * UNDERLAY_SCALE, 128, 64), material);
-  underlay.name = 'imagery-underlay';
+  underlay.name = UNDERLAY_NAME;
   underlay.rotation.y = -Math.PI / 2;
   engine.add(underlay);
 }

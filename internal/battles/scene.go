@@ -30,6 +30,9 @@ type Scene struct {
 	// Span is the whole battle's dates, such as "July 1 to 3, 1863", shown on the opening card
 	// and beside the battle's name in the top bar.
 	Span string `json:"span,omitempty"`
+	// PartOf holds the catalog ids of the larger battles this one was part of, which the end card
+	// never offers as the next battle.
+	PartOf []string `json:"partOf,omitempty"`
 	// Acts holds the day cards of the acts the chapters are grouped in, in the order the chapters
 	// reach them.
 	Acts []SceneAct `json:"acts,omitempty"`

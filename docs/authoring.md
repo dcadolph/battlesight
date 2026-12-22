@@ -479,10 +479,13 @@ The last chapter's end card offers, beside "Back to the battle" and "Watch again
 battle by date in the same war. The battle endpoint sends it as `nextInWar`: of the battles in
 the same war that are checked by hand and have a replay or a schematic, the one that starts
 first after this battle starts, or on the same day and ends later. A battle dated to the year
-only is never chosen. When there is none, the button does not show. It opens that battle on the
-globe with its replay playing. The button reads "Next in the" and the war's `short` name from
-its record in `data/wars.json`, such as "Civil War", or the war's full name when the record has
-no short one. The battle endpoint sends the short name as `warShort`.
+only is never chosen, and neither is one the scene lists in `partOf`, the catalog ids of the
+larger battles this one was part of: Omaha Beach lists `normandy-1944`. When there is none, the
+button does not show. It opens that battle on the globe with its replay playing. The button reads
+"Next in the" and the war's `short` name from its record in `data/wars.json`, such as "Civil War",
+or the war's full name when the record has no short one. A name that takes no "the", such as World
+War II or Caesar's Civil War, goes without it. The battle endpoint sends the short name as
+`warShort`.
 
 ### Every placement cites a source
 

@@ -34,6 +34,7 @@ func TestNextByDate(t *testing.T) {
 	tests := []struct {
 		In       Battle
 		Battles  []Battle
+		PartOf   []string
 		WantID   string
 		WantNext bool
 	}{{ // Test 0: Gettysburg goes to Chickamauga, past its own skirmish, the earlier siege, an unplayable battle, and another war.
@@ -52,11 +53,15 @@ func TestNextByDate(t *testing.T) {
 		In: byID["gettysburg-1863"], WantID: "longer", WantNext: true,
 		Battles: append(civilWar(), Battle{ID: "longer", War: "American Civil War", DateStart: "1863-07-01",
 			DateEnd: "1863-07-05", Verified: true, HasSchematic: true}),
+	}, { // Test 7: A larger battle this one was part of is passed over.
+		In: byID["gettysburg-1863"], WantID: "battle-of-chickamauga", WantNext: true, PartOf: []string{"longer"},
+		Battles: append(civilWar(), Battle{ID: "longer", War: "American Civil War", DateStart: "1863-07-01",
+			DateEnd: "1863-07-05", Verified: true, HasSchematic: true}),
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
 			t.Parallel()
-			got, ok := NextByDate(test.In, test.Battles)
+			got, ok := NextByDate(test.In, test.Battles, test.PartOf...)
 			if diff := cmp.Diff(test.WantNext, ok); diff != "" {
 				t.Errorf("found mismatch (-want +got):\n%s", diff)
 			}

@@ -2,6 +2,7 @@ package battles
 
 import (
 	"context"
+	"slices"
 )
 
 // nextInWar returns the next battle by date in b's own war that the catalog has checked by hand
@@ -18,7 +19,11 @@ func (h *Handler) nextInWar(ctx context.Context, b Battle) (*NextBattle, error) 
 	for _, c := range o.byID {
 		battles = append(battles, c)
 	}
-	n, ok := NextByDate(b, battles)
+	var partOf []string
+	if sc, ok := h.scenes.Get(b.ID); ok {
+		partOf = sc.PartOf
+	}
+	n, ok := NextByDate(b, battles, partOf...)
 	if !ok {
 		return nil, nil
 	}
@@ -31,8 +36,9 @@ func (h *Handler) nextInWar(ctx context.Context, b Battle) (*NextBattle, error) 
 // NextByDate returns the battle that comes next after b by date among battles: one of b's own war,
 // checked by hand, with a replay or a schematic to play, dated to the day, that starts after b
 // starts, or on the same day and ends later. Ties go to the earlier end, then the lower id. A
-// record dated to the year only is never chosen and never chooses, since its day is not known.
-func NextByDate(b Battle, battles []Battle) (Battle, bool) {
+// record dated to the year only is never chosen and never chooses, since its day is not known. A
+// battle in partOf, the ids of the larger battles b was part of, is never chosen.
+func NextByDate(b Battle, battles []Battle, partOf ...string) (Battle, bool) {
 	from := newOrderItem(b)
 	if b.War == "" || from.yearOnly {
 		return Battle{}, false
@@ -40,7 +46,8 @@ func NextByDate(b Battle, battles []Battle) (Battle, bool) {
 	var best orderItem
 	found := false
 	for _, c := range battles {
-		if c.ID == b.ID || c.War != b.War || !c.Verified || !(c.HasReplay || c.HasSchematic) {
+		plays := c.HasReplay || c.HasSchematic
+		if c.ID == b.ID || c.War != b.War || !c.Verified || !plays || slices.Contains(partOf, c.ID) {
 			continue
 		}
 		it := newOrderItem(c)

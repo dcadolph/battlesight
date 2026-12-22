@@ -23,6 +23,9 @@
    "color": "#b8352b"
   }
  },
+ "partOf": [
+  "normandy-1944"
+ ],
  "chapters": [
   {
    "id": "first-wave",

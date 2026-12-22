@@ -20,6 +20,8 @@ export interface Scene {
   decisive?: string;
   /** The whole battle's dates, such as "July 1 to 3, 1863". */
   span?: string;
+  /** The catalog ids of the larger battles this one was part of. */
+  partOf?: string[];
   /** The day cards of the acts the chapters are grouped in, in the order the chapters reach them. */
   acts?: SceneAct[];
   chapters: Chapter[];

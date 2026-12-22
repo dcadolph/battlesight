@@ -99,6 +99,18 @@ export function nameSide(at: [number, number], legs: [number, number][], headRes
   return best[0];
 }
 
+/** OPPOSITE is the side across the dot from each side. */
+const OPPOSITE: Record<NameSide, NameSide> = { above: 'below', below: 'above', left: 'right', right: 'left' };
+
+/** sideOrder returns the sides a town's name tries, in order: its preferred side, the opposite
+ * side, above, below, then any side not yet tried. The name drops only when every side is cut
+ * by the screen's edge or taken. */
+export function sideOrder(first: NameSide): NameSide[] {
+  const out: NameSide[] = [];
+  for (const s of [first, OPPOSITE[first], 'above', 'below', 'right', 'left'] as NameSide[]) if (!out.includes(s)) out.push(s);
+  return out;
+}
+
 /** RouteTown is one town name on the ground, met by one or more routes, perhaps more than once. */
 export interface RouteTown {
   name: string;

@@ -7,7 +7,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { inWindows, NOTE_DRAWN_BY_US, nameSide, routeAt, routeNote, routeTowns, townVisits } from './route.ts';
+import { inWindows, NOTE_DRAWN_BY_US, nameSide, routeAt, routeNote, routeTowns, sideOrder, townVisits } from './route.ts';
 import type { MarchRoute } from './types';
 
 const route: MarchRoute = {
@@ -153,4 +153,11 @@ test('a town one column comes back to and another passes through is one name, an
   assert.deepEqual(routeAt(held, 7000).from, [39.6, -77.8]);
   assert.deepEqual(routeAt(back, 5000).from, [39.5, -78.0]);
   assert.equal(routeAt(back, 5000).reached, 3);
+});
+
+test('a town name tries the opposite side, then above, then below, then any side left', () => {
+  assert.deepEqual(sideOrder('right'), ['right', 'left', 'above', 'below']);
+  assert.deepEqual(sideOrder('left'), ['left', 'right', 'above', 'below']);
+  assert.deepEqual(sideOrder('above'), ['above', 'below', 'right', 'left']);
+  assert.deepEqual(sideOrder('below'), ['below', 'above', 'right', 'left']);
 });

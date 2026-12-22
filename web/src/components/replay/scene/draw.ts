@@ -19,7 +19,8 @@ import type { TitleLines } from './acts';
 import type { Project } from './project';
 import { isPlot, plotAt, plotRadiusPx, plotScaleAlpha } from './plots';
 import { rallyAt, routColors } from './rout';
-import { inWindows, nameSide, routeAt, routeTowns } from './route';
+import { inWindows, nameSide, routeAt, routeTowns, sideOrder } from './route';
+import type { NameSide } from './route';
 import type { Chapter, Fixture, LatLon, Mark, Piece, Scene } from './types';
 
 /** A tappable spot on the overlay: a person link on a mark or in the caption. */
@@ -139,7 +140,7 @@ export class LabelLayer {
     if (this.ground) {
       // A label faded out keeps its last offset, so it is not drawn at all, as in flush.
       const s = this.seen.get(key), a = (o.alpha ?? 1) * (s ? s.v : 1);
-      if (a > 0.01) d.drawLabel(text, x, y + (s ? s.dy : 0), { ...o, alpha: a });
+      if (a > 0.01) d.drawLabel(text, x + (s && o.spots ? s.dx : 0), y + (s ? s.dy : 0), { ...o, alpha: a });
     }
   }
 
@@ -165,7 +166,9 @@ export class LabelLayer {
       } else if ((q.o.alpha ?? 1) > 0.02) {
         const raw = d.labelBox(q.text, q.x, q.y, q.o), lh = raw[3] - raw[1] + 3;
         if (!q.o.serif) dx = raw[0] < 4 ? 4 - raw[0] : raw[2] > d.W - 4 ? d.W - 4 - raw[2] : 0;
-        const b0: Box = [raw[0] + dx, raw[1], raw[2] + dx, raw[3]], edgeCut = !!q.o.serif && (raw[0] < 0 || raw[2] > d.W);
+        // A serif name, such as a town's, never slides along the edge: one the edge cuts tries its
+        // other spots, if it has any, and else gives way.
+        const b0: Box = [raw[0] + dx, raw[1], raw[2] + dx, raw[3]], edgeCut = (b: Box) => !!q.o.serif && (b[0] < 0 || b[2] > d.W);
         // A label that touches chrome, such as a panel laid over the stage, may slide off it
         // sideways by up to half its width, so it still sits over its piece. Ground labels
         // are drawn before the layout and keep their x.
@@ -181,13 +184,13 @@ export class LabelLayer {
         ok = false;
         const owner = this.owned ? q.o.owner : undefined;
         const onOther = (b: Box) => owner !== undefined && bodies.some((p) => { const o = d.ownerOf.get(p); return o !== undefined && o !== owner && rectHitsPoly(b, p); });
-        const free = (b: Box) => !edgeCut && !hit(b) && !lines.some(([a, c]) => segHitsBox(a, c, b)) && !onOther(b) && !((q.rank === 1 || q.o.avoid) && (bodies.some((p) => rectHitsPoly(b, p)) || bands.some((p) => rectHitsPoly(b, p))));
+        const free = (b: Box) => !edgeCut(b) && !hit(b) && !lines.some(([a, c]) => segHitsBox(a, c, b)) && !onOther(b) && !((q.rank === 1 || q.o.avoid) && (bodies.some((p) => rectHitsPoly(b, p)) || bands.some((p) => rectHitsPoly(b, p))));
         if (q.o.spots) {
           const w = raw[2] - raw[0], cx = (raw[0] + raw[2]) / 2, cy = (raw[1] + raw[3]) / 2;
           spot: for (const [sx, sy, al] of q.o.spots) {
             const mx = q.x + sx + (al * w) / 2 - cx, my = q.y + sy - cy;
             const b1: Box = [raw[0] + mx, raw[1] + my, raw[2] + mx, raw[3] + my];
-            const ex = b1[0] < 4 ? 4 - b1[0] : b1[2] > d.W - 4 ? d.W - 4 - b1[2] : 0;
+            const ex = q.o.serif ? 0 : b1[0] < 4 ? 4 - b1[0] : b1[2] > d.W - 4 ? d.W - 4 - b1[2] : 0;
             for (const sl of slides([b1[0] + ex, b1[1], b1[2] + ex, b1[3]])) {
               const b: Box = [b1[0] + ex + sl, b1[1], b1[2] + ex + sl, b1[3]];
               if (free(b)) {
@@ -627,9 +630,16 @@ function drawRoutes(d: Drawer, L: LabelLayer, scene: Scene, ch: Chapter, t: numb
     const [x, y] = d.PG(w.at), o = { serif: true, caps: true };
     const side = nameSide([x, y], w.legs.map((p) => d.PG(p)), w.stops.some(([ri, i]) => rests[ri] === i));
     const box = d.labelBox(w.name, x, y, o), half = (box[2] - box[0]) / 2;
-    const [lx, ly] = side === 'above' ? [x, y - 13] : side === 'below' ? [x, y + 15] : [x + (side === 'right' ? 1 : -1) * (half + 5), 2 * y - (box[1] + box[3]) / 2];
+    const anchor = (s: NameSide): Pt => (s === 'above' ? [x, y - 13] : s === 'below' ? [x, y + 15] : [x + (s === 'right' ? 1 : -1) * (half + 5), 2 * y - (box[1] + box[3]) / 2]);
+    // The preferred side first, one line up and one line down as any label tries, then the other
+    // sides in sideOrder's order. Each spot moves the name from the preferred side's place to its
+    // own, and the layout takes the first that the edge does not cut and nothing else takes.
+    const [lx, ly] = anchor(side), b0 = d.labelBox(w.name, lx, ly, o), cx0 = (b0[0] + b0[2]) / 2, cy0 = (b0[1] + b0[3]) / 2;
+    const lh = b0[3] - b0[1] + 3;
+    const spot = ([px, py]: Pt): [number, number, number] => [px - lx + cx0 - lx, py - ly + cy0 - ly, 0];
+    const spots = [spot([lx, ly]), spot([lx, ly - lh]), spot([lx, ly + lh]), ...sideOrder(side).slice(1).map((s) => spot(anchor(s)))];
     L.ground = true;
-    L.add(d, w.name, lx, ly, o, inWindows(w.priority, t) ? TOWN_FIRST_RANK : TOWN_RANK);
+    L.add(d, w.name, lx, ly, { ...o, spots }, inWindows(w.priority, t) ? TOWN_FIRST_RANK : TOWN_RANK);
     L.ground = false;
   }
   routes.forEach((r, ri) => {

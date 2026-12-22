@@ -299,6 +299,18 @@ export function camAt(ch: Chapter, t: number, mode: CamMode, widthPx: number): R
   return rig;
 }
 
+/** stageFit returns the zoom to add to a view framed for a stage lostPx taller, so what showed from
+ * that stage's top down to its caption still shows on one stagePx tall. captionPx is the height the
+ * caption keeps at the stage's foot. It is never above 0. */
+export function stageFit(stagePx: number, lostPx: number, captionPx: number): number {
+  if (stagePx <= 0 || lostPx <= 0) return 0;
+  const half = stagePx / 2, was = (stagePx + lostPx) / 2;
+  // The top half must shrink by half over was, and the space from the center to the caption by
+  // more. A stage too short to hold the caption below its center fits the top alone.
+  const top = half / was, foot = half > captionPx ? (half - captionPx) / (was - captionPx) : top;
+  return Math.log2(Math.min(top, foot));
+}
+
 /** sentenceAt returns the index of the sentence speaking at t, or -1 before the first. */
 export function sentenceAt(sentences: Sentence[], t: number): number {
   let i = -1;

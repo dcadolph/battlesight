@@ -1,5 +1,5 @@
 // The stage's small chrome pieces: the plain media glyphs on the control bar and the one-line
-// source credit across the top of the map, which opens to its full text on hover, focus, or tap.
+// source credit, which sits off the map and opens to its full text on hover, focus, or tap.
 
 import { useEffect, useId, useLayoutEffect, useState } from 'react';
 
@@ -54,11 +54,15 @@ interface CreditLineProps {
   text: string;
   /** onLayout measures the stage's chrome again, so labels clear the open credit. */
   onLayout: () => void;
+  /** place is where the line sits: in the strip above the stage on phone and tablet, where the
+   * full text opens over the stage, or at the top of the side panel on desk, where it opens in
+   * place and pushes the panel down. */
+  place: 'strip' | 'panel';
 }
 
 /** CreditLine shows the sources as one small line that ends in an ellipsis when it runs long, and
  * opens a card with the whole text on mouse hover, keyboard focus, or a tap. */
-export function CreditLine({ text, onLayout }: CreditLineProps) {
+export function CreditLine({ text, onLayout, place }: CreditLineProps) {
   const id = useId();
   const [hover, setHover] = useState(false);
   const [pinned, setPinned] = useState(false);
@@ -85,9 +89,9 @@ export function CreditLine({ text, onLayout }: CreditLineProps) {
     return () => window.removeEventListener('keydown', onKey, true);
   }, [open]);
   return (
-    <div className="flex min-w-0 flex-1 justify-end">
+    <div className="flex min-w-0 flex-1">
       <div
-        className="pointer-events-auto relative flex min-w-0 max-w-full"
+        className={`pointer-events-auto relative flex min-w-0 max-w-full ${place === 'panel' ? 'flex-col' : ''}`}
         onPointerEnter={(e) => {
           if (e.pointerType === 'mouse') setHover(true);
         }}
@@ -121,7 +125,9 @@ export function CreditLine({ text, onLayout }: CreditLineProps) {
             role="note"
             data-ui
             data-chrome=""
-            className="absolute right-0 top-full z-10 mt-2 w-[min(440px,calc(100vw-24px))] rounded-xl border border-white/10 bg-[#0a0c10]/90 px-3.5 py-2.5 text-[12px] leading-relaxed text-[#efe4c8]/85 shadow-[0_12px_32px_rgba(0,0,0,0.55)] backdrop-blur-md"
+            className={place === 'panel'
+              ? 'mt-2 rounded-xl border border-white/10 bg-[#0a0c10] px-3.5 py-2.5 text-[12px] leading-relaxed text-[#efe4c8]/85'
+              : 'absolute right-0 top-full z-10 mt-2 w-[min(440px,calc(100vw-24px))] rounded-xl border border-white/10 bg-[#0a0c10]/90 px-3.5 py-2.5 text-[12px] leading-relaxed text-[#efe4c8]/85 shadow-[0_12px_32px_rgba(0,0,0,0.55)] backdrop-blur-md'}
             style={{ textShadow: 'none' }}
           >
             <div className="mb-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#efe4c8]/55">Sources</div>

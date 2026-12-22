@@ -6,7 +6,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { camAt } from './engine.ts';
+import { camAt, stageFit } from './engine.ts';
 import type { Chapter, Rig } from './types.ts';
 
 /** rig returns an overhead rig at zoom z with an optional narrow pull. */
@@ -42,4 +42,23 @@ test("a narrow screen frames a rig's narrow center, and a wide screen its center
   assert.deepEqual(camAt(ch, 0, 'top', 390).c, [-1, 2]);
   assert.deepEqual(camAt(ch, 0, 'top', 1440).c, [0, 0]);
   assert.deepEqual(camAt(ch, 1500, 'top', 390).c, [0, 0]);
+});
+
+test('stageFit keeps what showed above the caption on a stage that lost its top', () => {
+  const tests = [
+    { name: 'tablet', stage: 848, lost: 112, cap: 104 },
+    { name: 'phone', stage: 622, lost: 112, cap: 104 },
+  ];
+  for (const { name, stage, lost, cap } of tests) {
+    const k = 2 ** stageFit(stage, lost, cap), half = stage / 2, was = (stage + lost) / 2;
+    assert.ok(k < 1, name);
+    assert.ok(was * k <= half + 1e-9, `${name}: the old top edge is on the stage`);
+    assert.ok(Math.abs((was - cap) * k - (half - cap)) < 1e-9, `${name}: the old caption line meets the new one`);
+  }
+});
+
+test('stageFit leaves a stage that lost nothing alone, and fits the top alone on a very short one', () => {
+  assert.equal(stageFit(848, 0, 104), 0);
+  assert.equal(stageFit(0, 112, 104), 0);
+  assert.ok(Math.abs(2 ** stageFit(168, 112, 104) - 168 / 280) < 1e-9);
 });

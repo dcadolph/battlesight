@@ -2,8 +2,10 @@
 // the map's own render so pieces and ground share one camera, the narration, and the frame
 // around it: a top row with the chapter, the side panel of people the chapter has named, and a
 // bottom bar: one raised panel holding the play, speed, and sound buttons, the chapter rail, which
-// is also the scrub bar, and the camera's segmented control. One quiet line across the top credits
-// the sources.
+// is also the scrub bar, and the camera's segmented control. One quiet line off the map credits
+// the sources: in a strip above the stage beside the chapter pill on phone and tablet, and at the
+// top of the side panel on desk. Nothing but the scale and compass sits over the stage's top, so
+// every camera frames the space left below the chrome.
 // Everything on screen is a pure function of scene time, so it scrubs. Ported from the
 // Gettysburg study pages. URL switches: ?ch= picks a chapter by id, ?t= starts at a time,
 // ?mode= story, top, or tilt, ?off= turns parts off (ov, terrain, period), ?autoplay=0 skips
@@ -34,7 +36,7 @@ import { SCENE_BAR_PHONE, SCENE_ROW } from '../../../lib/phoneLayout';
 import { drawFrame, newFrameState } from './draw';
 import { kitDrawn, kitSwitch, loadKitArt, onKitArt } from './draw-kit';
 import type { FrameState, Hotspot } from './draw';
-import { camAt, groundOf, tiltWeight } from './engine';
+import { camAt, groundOf, stageFit, tiltWeight } from './engine';
 import type { CamMode } from './engine';
 import { namedPeople, scrollToShow, spokenAt } from './people';
 import type { Named } from './people';
@@ -56,7 +58,7 @@ import { routeNote } from './route';
 import { Narration } from './sound';
 import { docHearable, docLink, docShown } from './document';
 import { nextWarLead } from './nextwar';
-import type { Chapter, ClipInfo, Scene, SceneGround } from './types';
+import type { Chapter, ClipInfo, Rig, Scene, SceneGround } from './types';
 import type { NextBattle } from '../../../types/battle';
 import { textHash } from '../../../audio/clips';
 
@@ -104,6 +106,13 @@ function camMode(L: { flat: boolean; mode: CamMode }): CamMode {
   return L.flat && L.mode === 'story' ? 'top' : L.mode;
 }
 
+/** viewAt returns the camera for the loop's time and mode at a map width, fitted to the stage left
+ * below the top bar and the strip. */
+function viewAt(ch: Chapter, L: { t: number; flat: boolean; mode: CamMode; fit: number }, widthPx: number): Rig {
+  const v = camAt(ch, L.t, camMode(L), widthPx);
+  return { ...v, z: v.z + L.fit };
+}
+
 /** Everything the frame loop reads and writes, kept out of React so a frame never rerenders. */
 interface Loop {
   t: number;
@@ -124,6 +133,8 @@ interface Loop {
   carry: number;
   /** rec takes the next frame's draw list, for the gate's scrub check. */
   rec: ((list: string[]) => void) | null;
+  /** fit is the zoom added to every view so it fits the stage below the top bar and strip. */
+  fit: number;
   /** zoom is the zoom the scale bar was last set for. */
   zoom: number;
   /** bearing is the camera bearing the compass was last turned for. */
@@ -383,6 +394,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
     stopAt: null,
     carry: 0,
     rec: null,
+    fit: 0,
     zoom: -1,
     bearing: Number.NaN,
     flat: q.get('slow') === '1',
@@ -594,8 +606,8 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
     };
   }, [battleId, want, walk]);
 
-  // measureChrome takes the screen boxes labels keep clear of: the app's home pill and every
-  // element of the frame marked data-chrome that sits over the map.
+  // measureChrome takes the screen boxes labels keep clear of: every element of the frame marked
+  // data-chrome that sits over the map. The home pill sits in the top bar, off the map.
   const measureChrome = useCallback(() => {
     const cv = cvEl.current, root = rootEl.current;
     if (!cv || !root) return;
@@ -605,9 +617,12 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
       const b: Box = [x0 - c.left, y0 - c.top, x1 - c.left, y1 - c.top];
       if (b[2] > 0 && b[0] < c.width && b[3] > 0 && b[1] < c.height) boxes.push(b);
     };
+    // The views were framed for a stage that ran to the screen's top on phone and tablet. The top
+    // bar and the strip now take that height, so every view pulls back to fit what is left.
+    const strip = root.querySelector('[data-strip]');
+    loop.current.fit = strip ? stageFit(c.height, c.top - root.getBoundingClientRect().top, CAPTION_ROOM) : 0;
     // Bands just past the top and bottom edges, so no label is cut there either.
     boxes.push([-1e4, -1e4, 1e4, 0], [-1e4, c.height, 1e4, c.height + 1e4]);
-    add(0, 0, OVERLAY_HOME_CLEARANCE, OVERLAY_BAND);
     root.querySelectorAll('[data-chrome]').forEach((el) => {
       const r = el.getBoundingClientRect();
       if (r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden') add(r.left, r.top, r.right, r.bottom);
@@ -647,7 +662,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
     const L = loop.current;
     L.ground = groundKey(g0);
     L.shown = ch0.id;
-    const v0 = camAt(ch0, L.t, camMode(L), mapEl.current.clientWidth);
+    const v0 = viewAt(ch0, L, mapEl.current.clientWidth);
     registerMender(maplibregl.addProtocol);
     const map = new maplibregl.Map({
       container: mapEl.current,
@@ -795,7 +810,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
     setVeil(true);
     window.clearTimeout(L.hold);
     L.hold = window.setTimeout(lift, SWAP_HOLD_MS);
-    const v = camAt(chapter, L.t, camMode(L), map.getContainer().clientWidth);
+    const v = viewAt(chapter, L, map.getContainer().clientWidth);
     map.jumpTo({ center: v.c, zoom: v.z, pitch: v.p, bearing: v.b });
     if (key === L.ground) {
       map.once('idle', lift);
@@ -906,7 +921,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
         }
       }
       if (L.follow) {
-        const v = camAt(ch, L.t, camMode(L), map.getContainer().clientWidth);
+        const v = viewAt(ch, L, map.getContainer().clientWidth);
         map.jumpTo({ center: v.c, zoom: v.z, pitch: v.p, bearing: v.b });
       }
       if (L.ready) map.triggerRepaint();
@@ -1133,6 +1148,8 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
     </div>
   );
 
+  const creditText = scene ? `${groundOf(scene, chapter).credit}${chapter?.note ? ` ${chapter.note}` : ''}${silent ? ' Some narration is muted because its text changed.' : ''}` : '';
+
   const panelBody = chapter && (
     <>
       <div className="text-[10px] uppercase tracking-[0.18em] text-[#efe4c8]/50">{chapter.day}</div>
@@ -1153,12 +1170,44 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
     >
       {wide && (
         <header
+          data-top-bar
           className="flex h-16 shrink-0 items-center justify-between gap-3 border-b border-[#1f2430] bg-[#0b0e14]"
           style={{ paddingLeft: OVERLAY_HOME_CLEARANCE, paddingRight: OVERLAY_RIGHT_INSET }}
         >
           {title}
           <CloseButton onClick={onClose} label="Exit the scene" tone="elevated" />
         </header>
+      )}
+      {!wide && (
+        <header
+          data-top-bar
+          className="flex shrink-0 items-center justify-end gap-2 bg-[#0b0e14]"
+          style={{ height: OVERLAY_BAND, paddingLeft: OVERLAY_HOME_CLEARANCE, paddingRight: 12 }}
+        >
+          {scene && (
+            <button
+              type="button"
+              data-ui
+              data-chrome=""
+              aria-expanded={panelOpen}
+              onClick={() => setPanelOpen((v) => !v)}
+              className={`h-11 shrink-0 whitespace-nowrap rounded-full border px-3 text-sm ${panelOpen ? 'border-[#efe4c8] bg-[#efe4c8] text-[#0b0e14]' : 'border-[#39404d] bg-[#0a0c10]/80 text-[#efe4c8]'}`}
+            >
+              People {people.length}
+            </button>
+          )}
+          <div data-ui data-chrome="" className="shrink-0">
+            <CloseButton onClick={onClose} label="Exit the scene" tone="elevated" large />
+          </div>
+        </header>
+      )}
+      {!wide && scene && (
+        // The strip: the chapter pill on the left, never cut, and the sources line after it, which
+        // gives way to the pill and ends in an ellipsis. It sits above the stage, not over it.
+        <div data-strip className="relative z-40 flex shrink-0 items-center gap-3 border-b border-[#1f2430] bg-[#0b0e14] px-3 pb-2" style={{ textShadow: '0 1px 2px rgba(0,0,0,0.85)' }}>
+          <div className="max-w-full shrink-0">{title}</div>
+          <CreditLine text={creditText} onLayout={measureChrome} place="strip" />
+        </div>
       )}
       <div className="flex min-h-0 flex-1">
         <div data-scene-map className="relative min-w-0 flex-1">
@@ -1174,29 +1223,10 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
           {/* The studies draw their text with the browser's own smoothing; the app's antialiased thins it. */}
           <canvas ref={cvEl} className="pointer-events-none absolute inset-0 h-full w-full subpixel-antialiased" />
           {scene && (
-            <div className="pointer-events-none absolute inset-x-3 z-30 flex flex-col gap-2" style={{ top: wide ? 10 : OVERLAY_BAND }}>
-              {!wide && (
-                <div className="pointer-events-auto flex items-center gap-2">
-                  <div data-ui data-chrome="" className="shrink-0">
-                    <CloseButton onClick={onClose} label="Exit the scene" tone="elevated" large />
-                  </div>
-                  {title}
-                  <div className="flex-1" />
-                  <button
-                    type="button"
-                    data-ui
-                    data-chrome=""
-                    aria-expanded={panelOpen}
-                    onClick={() => setPanelOpen((v) => !v)}
-                    className={`h-11 shrink-0 whitespace-nowrap rounded-full border px-3 text-sm ${panelOpen ? 'border-[#efe4c8] bg-[#efe4c8] text-[#0b0e14]' : 'border-[#39404d] bg-[#0a0c10]/80 text-[#efe4c8]'}`}
-                  >
-                    People {people.length}
-                  </button>
-                </div>
-              )}
+            <div className="pointer-events-none absolute inset-x-3 top-2.5 z-30 flex flex-col gap-2">
               <div className="relative">
-                {/* The scale bar and the one-line source credit share one row. */}
-                <div data-credit-row className={`flex items-start justify-between gap-4 ${!wide && panelOpen ? 'invisible' : ''}`} style={{ textShadow: '0 1px 2px rgba(0,0,0,0.85)' }}>
+                {/* The scale bar and compass hold the stage's top left. */}
+                <div data-scale-row className={`flex items-start justify-between gap-4 ${!wide && panelOpen ? 'invisible' : ''}`} style={{ textShadow: '0 1px 2px rgba(0,0,0,0.85)' }}>
                   <div data-ui data-chrome="" className="flex shrink-0 flex-col items-start gap-0.5 pt-0.5" aria-label="Scale">
                     <span ref={scaleTextEl} className="text-[10px] font-semibold text-[#efe4c8]/85 sm:text-[11px]" />
                     <div ref={scaleBarEl} className="h-[5px] border-x-2 border-b-2 border-[#efe4c8]/85 shadow-[0_1px_2px_rgba(0,0,0,0.6)]" style={{ width: 0 }} />
@@ -1210,10 +1240,9 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
                       </g>
                     </svg>
                   </div>
-                  <CreditLine text={`${groundOf(scene, chapter).credit}${chapter?.note ? ` ${chapter.note}` : ''}${silent ? ' Some narration is muted because its text changed.' : ''}`} onLayout={measureChrome} />
                 </div>
                 {chapter && (routeNote(chapter.routes) || (chapter.far && farOn) || (docOn && !ended && docLinks)) && (
-                  <div className={`mt-2 flex flex-col items-end gap-2 ${!wide && panelOpen ? 'invisible' : ''}`}>
+                  <div className={`absolute right-0 top-0 flex flex-col items-end gap-2 ${!wide && panelOpen ? 'invisible' : ''}`}>
                     {routeNote(chapter.routes) && (
                       <div data-ui data-chrome="" data-route-note className="rounded-full border border-[#39404d] bg-[#0a0c10]/80 px-2.5 py-1 text-[11px] font-semibold text-[#efe4c8]/85">
                         {routeNote(chapter.routes)}
@@ -1229,7 +1258,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
                     data-chrome=""
                     data-people-panel
                     className="pointer-events-auto absolute inset-x-0 top-0 overflow-y-auto rounded-xl border border-[#2a303c] bg-[#0c101c]/95 p-4"
-                    style={{ maxHeight: Math.max(120, mapH - OVERLAY_BAND - SCENE_ROW - 8 - CAPTION_ROOM) }}
+                    style={{ maxHeight: Math.max(120, mapH - 20 - CAPTION_ROOM) }}
                   >
                     {panelBody}
                   </div>
@@ -1328,6 +1357,11 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
         </div>
         {wide && (
           <aside data-people-panel className="w-[320px] shrink-0 overflow-y-auto border-l border-[#1f2430] bg-[#0c101c] p-5">
+            {scene && (
+              <div data-panel-sources className="mb-4 border-b border-[#1f2430] pb-3">
+                <CreditLine text={creditText} onLayout={measureChrome} place="panel" />
+              </div>
+            )}
             {panelBody}
           </aside>
         )}

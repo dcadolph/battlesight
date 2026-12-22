@@ -63,15 +63,18 @@ func scaleBoxKm(scale string) float64 {
 // Scene vocabularies. A value outside them is a typo, not a new kind.
 var (
 	sceneEases      = []string{"", "inout", "march", "stop", "linear"}
-	sceneStateKinds = []string{"fight", "waver", "broken", "surrendered"}
+	sceneStateKinds = []string{"fight", "waver", "broken", "surrendered", "burning"}
+	// sceneBurnKinds lists the piece kinds that may burn: the kit's vehicles, ships, and works.
+	sceneBurnKinds  = []string{"armor", "craft", "warship", "strongpoint"}
 	scenePieceKinds = []string{"foot", "horse", "guns", "staff", "company", "armor", "craft", "warship",
 		"strongpoint", "obstacles"}
 	sceneSized       = []string{"class", "row"}
 	sceneEffectKinds = []string{"gunfire", "salvo", "naval", "sortie", "smoke", "fire", "surf"}
 	// sceneFireWeapons lists how fire may reach its target.
 	sceneFireWeapons = []string{"mg", "gun", "indirect", "musket"}
-	// sceneMusketKinds lists the bodies that trade musket fire: the line era's foot and horse.
-	sceneMusketKinds = []string{"foot", "horse"}
+	// sceneMusketKinds lists the bodies that trade small-arms fire on the musket engine: the line
+	// era's foot and horse, and the kit's rifle companies and the works they fight.
+	sceneMusketKinds = []string{"foot", "horse", "company", "strongpoint"}
 	// sceneMusketPrecisions lists how finely a musket fire's row must give its time: a report
 	// that places two bodies in contact at an hour.
 	sceneMusketPrecisions = []string{"minute", "hour"}
@@ -928,7 +931,10 @@ func checkShape(ch Chapter, add adder) {
 		}
 		for _, st := range p.States {
 			if !slices.Contains(sceneStateKinds, st.Kind) {
-				add("S12", where, "state %q is not fight, waver, broken, or surrendered", st.Kind)
+				add("S12", where, "state %q is not fight, waver, broken, surrendered, or burning", st.Kind)
+			}
+			if st.Kind == "burning" && !slices.Contains(sceneBurnKinds, p.Kind) {
+				add("S12", where, "a %s cannot burn; only %s do", p.Kind, strings.Join(sceneBurnKinds, ", "))
 			}
 			if st.Kind != "waver" && (st.Ramp != 0 || st.Sway != 0 || st.Stragglers) {
 				add("S12", where, "state %s has ramp, sway, or stragglers, which belong to a waver", st.Kind)
@@ -1256,10 +1262,10 @@ func checkFire(where string, e Effect, pieces map[string]Piece, add adder) {
 }
 
 // checkMusket applies S19: musket fire is an engagement a source places, so touching bodies
-// never fire without one. Each musket fire passes between two enemy bodies of the line era and
-// cites a row, never a ruling alone, whose role is fire and whose time gives a day and an hour or
-// a minute. At every moment of its window both bodies show, lie within the fight reach of each
-// other, and at least one of them fights.
+// never fire without one. Each musket fire passes between two enemy bodies that fight with small
+// arms and cites a row, never a ruling alone, whose role is fire and whose time gives a day and an
+// hour or a minute. At every moment of its window both bodies show, lie within the fight reach
+// of each other, and at least one of them fights.
 func checkMusket(frame LatLon, rows map[string]SourceRow, ch Chapter, add adder) {
 	pieces := map[string]Piece{}
 	for _, p := range ch.Pieces {
@@ -1279,7 +1285,8 @@ func checkMusket(frame LatLon, rows map[string]SourceRow, ch Chapter, add adder)
 		case a.Side == b.Side:
 			add("S19", where, "musket fire between %s and %s, which are on one side", a.ID, b.ID)
 		case !slices.Contains(sceneMusketKinds, a.Kind) || !slices.Contains(sceneMusketKinds, b.Kind):
-			add("S19", where, "musket fire between a %s and a %s, not foot or horse", a.Kind, b.Kind)
+			add("S19", where, "musket fire between a %s and a %s, not foot, horse, company, or strongpoint",
+				a.Kind, b.Kind)
 		}
 		checkMusketRow(where, rows, e, add)
 		if len(a.Keys) == 0 || len(b.Keys) == 0 || e.Ms <= 0 {

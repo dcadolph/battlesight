@@ -4597,5 +4597,288 @@
     "role": "ground",
     "derive": "sheet",
     "err_m": 40
+  },
+  {
+    "id": "f3-g16-bluff",
+    "battle": "normandy-1944",
+    "chapter": 3,
+    "piece": "Company G, 16th, and the emplacements on the bluff above it",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "about 0730",
+    "source": {
+      "title": "Omaha Beachhead (6 June-13 June 1944), American Forces in Action series, Historical Division, War Department (1945), CMH Pub 100-11 facsimile reprint",
+      "part": "Assault of the Bluffs: The Advance From Easy Red",
+      "page": "p. 67",
+      "url": "https://archive.org/details/OmahaBeachhead/page/n75/mode/1up"
+    },
+    "read": "The company's machine guns, set up behind the shingle, found no targets until LCVP's of the 1st Battalion, coming toward the beach (about 0730), drew enemy fire from 8 or 10 small emplacements along the half mile of bluff. While the heavy weapons built up a volume of supporting fire, a few men from each section blew gaps in the extensive double-apron and concertina wire beyond the shingle.",
+    "grade": 2,
+    "note": "Places Company G and the emplacements on the bluff in contact at about 0730. Page 68 names the machine gun at the head of the small draw among them (row f3-dawson-mg).",
+    "role": "fire",
+    "side": "us",
+    "when": {
+      "day": "1944-06-06",
+      "from": "07:30",
+      "precision": "minute"
+    }
+  },
+  {
+    "id": "f3-dawson-mg",
+    "battle": "normandy-1944",
+    "chapter": 3,
+    "piece": "Capt. Joseph T. Dawson and the machine gun at the head of the small draw",
+    "kind": "Person",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "between 0730 and 0830",
+    "source": {
+      "title": "Omaha Beachhead (6 June-13 June 1944), American Forces in Action series, Historical Division, War Department (1945), CMH Pub 100-11 facsimile reprint",
+      "part": "Assault of the Bluffs: The Advance From Easy Red",
+      "page": "p. 68",
+      "url": "https://archive.org/details/OmahaBeachhead/page/n76/mode/1up"
+    },
+    "read": "When they were halfway up the hill, an enemy machine gun at the head of the small draw forced Dawson into cover. ... Dawson threw a fragmentation grenade which killed the crew. This action opened the way up the little draw",
+    "grade": 2,
+    "note": "Page 69 times the company's movement from embankment to bluff top between 0730 and 0830 (row s3-g16-climb). The page names him Capt. Joseph T. Dawson.",
+    "role": "person",
+    "side": "us",
+    "when": {
+      "day": "1944-06-06",
+      "from": "07:30",
+      "to": "08:30",
+      "precision": "minute"
+    }
+  },
+  {
+    "id": "f3-rn5d-mg",
+    "battle": "normandy-1944",
+    "chapter": 3,
+    "piece": "Company D, 5th Rangers, and a machine gun below the crest",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "0810 to 0830",
+    "source": {
+      "title": "Omaha Beachhead (6 June-13 June 1944), American Forces in Action series, Historical Division, War Department (1945), CMH Pub 100-11 facsimile reprint",
+      "part": "Assault of the Bluffs: The Advance From Dog White",
+      "page": "p. 62",
+      "url": "https://archive.org/details/OmahaBeachhead/page/n70/mode/1up"
+    },
+    "read": "On the left flank of the battalion, Company D's platoons had to clean out a few Germans from a trench system along the bluff edge, knocking out a machine gun sited just below the crest and firing along the beach.",
+    "grade": 2,
+    "note": "The same page has the Rangers start across the road about 0810 and the other platoons on top by 0830 (row s3-5rn-climb).",
+    "role": "fire",
+    "side": "us",
+    "when": {
+      "day": "1944-06-06",
+      "from": "08:10",
+      "to": "08:30",
+      "precision": "minute"
+    }
+  },
+  {
+    "id": "f3-l16-f1",
+    "battle": "normandy-1944",
+    "chapter": 3,
+    "piece": "Company L, 16th, and the F-1 strongpoint",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "0800 to 0900",
+    "source": {
+      "title": "Omaha Beachhead (6 June-13 June 1944), American Forces in Action series, Historical Division, War Department (1945), CMH Pub 100-11 facsimile reprint",
+      "part": "Assault of the Bluffs: Fox Green and F-1",
+      "page": "p. 74",
+      "url": "https://archive.org/details/OmahaBeachhead/page/n82/mode/1up"
+    },
+    "read": "The Company L sections already on the hill sprayed the strongpoint with BAR fire and helped to keep the Germans down. A destroyer's fire, helpful in the first stages of the assault, now caused a halt.",
+    "grade": 2,
+    "note": "Page 73: 'by 0800, an assault was under way. Its main power came from Company L'. Page 74: 'About 0900 the battalion was informed that the strongpoint had been subdued, the action having required little more than an hour' (row w-f1-falls).",
+    "role": "fire",
+    "side": "us",
+    "when": {
+      "day": "1944-06-06",
+      "from": "08:00",
+      "to": "09:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "f3-218-pillbox",
+    "battle": "normandy-1944",
+    "chapter": 3,
+    "piece": "2d Battalion, 18th, and the pillbox on the right of E-1",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "about 1130",
+    "source": {
+      "title": "Omaha Beachhead (6 June-13 June 1944), American Forces in Action series, Historical Division, War Department (1945), CMH Pub 100-11 facsimile reprint",
+      "part": "Assault of the Bluffs: The Beach: 0800-1200",
+      "page": "p. 83",
+      "url": "https://archive.org/details/OmahaBeachhead/page/n91/mode/1up"
+    },
+    "read": "On the right of E-1, the 2d Battalion found an enemy pillbox still in action. Fire from a tank supported the infantry in a first attempt, but the attack was stalled until naval fire was laid on. The NSFCP contacted a destroyer about 1,000 yards off shore",
+    "grade": 2,
+    "note": "The same paragraph ends: 'the pillbox surrendered. Twenty Germans were taken prisoners. Thus, at about 1130' (row w-e1-west-falls). The battalion began landing shortly after 1000 (row s3-18-landing), so the fight is read as the half hour before 1130.",
+    "role": "fire",
+    "side": "us",
+    "when": {
+      "day": "1944-06-06",
+      "from": "11:00",
+      "to": "11:30",
+      "precision": "minute"
+    }
+  },
+  {
+    "id": "f3-rn5-highway",
+    "battle": "normandy-1944",
+    "chapter": 3,
+    "piece": "5th Rangers and a machine gun south of the coastal highway",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "between 1000 and 1100",
+    "source": {
+      "title": "Omaha Beachhead (6 June-13 June 1944), American Forces in Action series, Historical Division, War Department (1945), CMH Pub 100-11 facsimile reprint",
+      "part": "Situation at the End of D Day: Vierville Area",
+      "page": "p. 93",
+      "url": "https://archive.org/details/OmahaBeachhead/page/n101/mode/1up"
+    },
+    "read": "Movement finally began between 1000-1100, with General Cota assisting in getting units started. ... The Rangers' advance in column was stopped when the first elements reached the highway and an enemy machine gun opened up from the hedgerow one field to the south.",
+    "grade": 2,
+    "note": "About four hours were spent against these hedgerows, and at 1400 the Rangers gave up and followed the highway into Vierville (same page).",
+    "role": "fire",
+    "side": "us",
+    "when": {
+      "day": "1944-06-06",
+      "from": "10:00",
+      "to": "11:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "s3-dogwhite-top",
+    "battle": "normandy-1944",
+    "chapter": 3,
+    "piece": "Men off Dog White, bunched on the bluff top",
+    "kind": "Path",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "0800 to 0900, then 1000 to 1100",
+    "source": {
+      "title": "Omaha Beachhead (6 June-13 June 1944), American Forces in Action series, Historical Division, War Department (1945), CMH Pub 100-11 facsimile reprint",
+      "part": "Situation at the End of D Day: Vierville Area",
+      "page": "p. 92",
+      "url": "https://archive.org/details/OmahaBeachhead/page/n100/mode/1up"
+    },
+    "read": "In the period 0800-0900, upwards of 600 men went off Dog White Beach (Map No. VII). ... Reaching the top in small groups, the troops tended to stop and bunch in the first fields near the edge of the bluff. ... it was two hours before much progress was made.",
+    "grade": 2,
+    "note": "Page 93: 'Movement finally began between 1000-1100'.",
+    "role": "path",
+    "pieceId": "dog-white-top",
+    "side": "us",
+    "echelon": "battalion",
+    "when": {
+      "day": "1944-06-06",
+      "from": "08:00",
+      "to": "09:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "s3-c116-vierville",
+    "battle": "normandy-1944",
+    "chapter": 3,
+    "piece": "Company C, 116th, and Company B, 5th Rangers, into Vierville",
+    "kind": "Path",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "before 1100, then before noon",
+    "source": {
+      "title": "Omaha Beachhead (6 June-13 June 1944), American Forces in Action series, Historical Division, War Department (1945), CMH Pub 100-11 facsimile reprint",
+      "part": "Situation at the End of D Day: Vierville Area",
+      "page": "p. 94",
+      "url": "https://archive.org/details/OmahaBeachhead/page/n102/mode/1up"
+    },
+    "read": "Company B of the 5th Rangers and Company C, 116th Infantry, passed through Vierville before noon and started west on the coastal highway toward Pointe du Hoe.",
+    "grade": 2,
+    "note": "Page 93: 'With General Cota close behind the leading elements, Vierville was entered before 1100.' Map VII's arrow for 'C 116' and 'B 5 RN' runs through the village to its west edge.",
+    "role": "path",
+    "pieceId": "c-116",
+    "side": "us",
+    "echelon": "company",
+    "when": {
+      "day": "1944-06-06",
+      "from": "11:00",
+      "to": "12:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "p-canham-cp",
+    "battle": "normandy-1944",
+    "chapter": 3,
+    "piece": "Col. Charles D. W. Canham's command group over the bluff",
+    "kind": "Person",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "after 0900",
+    "source": {
+      "title": "Omaha Beachhead (6 June-13 June 1944), American Forces in Action series, Historical Division, War Department (1945), CMH Pub 100-11 facsimile reprint",
+      "part": "Situation at the End of D Day: Vierville Area",
+      "page": "p. 92",
+      "url": "https://archive.org/details/OmahaBeachhead/page/n100/mode/1up"
+    },
+    "read": "When the CP group of the 116th RCT came over the bluff after 0900 they found Rangers and 116th elements scattered all through the fields ahead, with leading elements near the coastal highway.",
+    "grade": 2,
+    "note": "Page 94 has the command group come through Vierville about noon.",
+    "role": "person",
+    "side": "us",
+    "when": {
+      "day": "1944-06-06",
+      "from": "09:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "s3-spalding-e1",
+    "battle": "normandy-1944",
+    "chapter": 3,
+    "piece": "2d Lt. John M. Spalding's section at the strongpoint east of E-1",
+    "kind": "Path",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "two hours, to midmorning",
+    "source": {
+      "title": "Omaha Beachhead (6 June-13 June 1944), American Forces in Action series, Historical Division, War Department (1945), CMH Pub 100-11 facsimile reprint",
+      "part": "Assault of the Bluffs: The Advance From Easy Red",
+      "page": "p. 71",
+      "url": "https://archive.org/details/OmahaBeachhead/page/n79/mode/1up"
+    },
+    "read": "In two hours of confused fighting, Spalding's men got through the outworks of this strongpoint and overcame opposition by close-in work with grenades and rifles. ... Twenty-one prisoners were taken, and several enemy killed, without loss to the attackers. ... the strongpoint east of E-1 had been effectively neutralized by midmorning",
+    "grade": 2,
+    "note": "No hour, so the fight is drawn as a state, not as small-arms fire. Page 67 names him 2d Lt. John M. Spalding. Page 68's caption puts the strongpoint he took west of the draw (row c-e1-spalding-caption).",
+    "role": "path",
+    "pieceId": "e-16-spalding",
+    "side": "us",
+    "echelon": "company",
+    "when": {
+      "day": "1944-06-06",
+      "part": "morning",
+      "precision": "part"
+    }
   }
 ]

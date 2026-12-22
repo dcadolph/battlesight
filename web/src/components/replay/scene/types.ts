@@ -169,7 +169,7 @@ export type LineKind = 'foot' | 'horse' | 'guns' | 'staff';
 export type KitKind = 'company' | 'armor' | 'craft' | 'warship' | 'strongpoint' | 'obstacles';
 export type PieceKind = LineKind | KitKind;
 export type Ease = 'inout' | 'march' | 'stop' | 'linear';
-export type StateKind = 'fight' | 'waver' | 'broken' | 'surrendered';
+export type StateKind = 'fight' | 'waver' | 'broken' | 'surrendered' | 'burning';
 
 /** A body of troops with timed keys. */
 export interface Piece {
@@ -199,8 +199,9 @@ export interface Piece {
   margin?: number;
 }
 
-/** A window in which a piece fights, wavers, breaks, or surrenders. States overlap: fight adds,
- * broken overrides waver (fray full, sway frozen), surrendered overrides all. */
+/** A window in which a piece fights, wavers, breaks, surrenders, or burns. States overlap: fight
+ * adds, broken overrides waver (fray full, sway frozen), surrendered overrides all, and burning, on
+ * a kit vehicle, ship, or work, adds flames to whatever else holds. */
 export interface PieceState extends Cited {
   kind: StateKind;
   from: number;

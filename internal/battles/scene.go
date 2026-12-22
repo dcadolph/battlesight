@@ -193,7 +193,7 @@ type Piece struct {
 	Keys []Key `json:"keys"`
 	// Alpha holds opacity keys as time and opacity, linear between.
 	Alpha [][2]float64 `json:"alpha,omitempty"`
-	// States holds fight, waver, broken, and surrendered windows.
+	// States holds fight, waver, broken, surrendered, and burning windows.
 	States []PieceState `json:"states,omitempty"`
 	// Named holds the windows when the piece's name shows: [from, to], or [from, to, in, out]
 	// with its own fade lengths in ms. A window without them fades 500 ms each way.
@@ -238,9 +238,9 @@ type Key struct {
 	Ruling string `json:"ruling,omitempty"`
 }
 
-// PieceState is a window in which a piece fights, wavers, breaks, or surrenders.
+// PieceState is a window in which a piece fights, wavers, breaks, surrenders, or burns.
 type PieceState struct {
-	// Kind is fight, waver, broken, or surrendered.
+	// Kind is fight, waver, broken, surrendered, or burning.
 	Kind string `json:"kind"`
 	// From is when the state starts.
 	From int `json:"from"`

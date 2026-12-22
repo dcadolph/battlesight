@@ -62,5 +62,61 @@
   "the-shingle-n7.m4a": {
     "ms": 14251,
     "textHash": "de3e2177d42a365fcf9aae08b8da61a91e444824207d763a94eadff99574a7ae"
+  },
+  "up-the-bluffs-n0.m4a": {
+    "ms": 6869,
+    "textHash": "7c78956be672081218cdb1a07a9684d413545336bc9507a8ef728b68010e9424"
+  },
+  "up-the-bluffs-n1.m4a": {
+    "ms": 12053,
+    "textHash": "bc2c1eea128d838df2c655de5f075f2a5bbe45182e68e51fcad692dc6f480208"
+  },
+  "up-the-bluffs-n2.m4a": {
+    "ms": 8235,
+    "textHash": "5257e7fa059f9e5d01d20085bd1b9075bddd8212deef1128940c1c7ac6a21666"
+  },
+  "up-the-bluffs-n3.m4a": {
+    "ms": 8661,
+    "textHash": "a4e3422db5d20387692a254311818a9274fcf0b7b3baaa07afea4b412dd7e2fa"
+  },
+  "up-the-bluffs-n4.m4a": {
+    "ms": 8939,
+    "textHash": "28a79843bc7622840fb8376faad9184a362c90be722e9c0fbaca52af0a63bf29"
+  },
+  "up-the-bluffs-n5.m4a": {
+    "ms": 10304,
+    "textHash": "77cc0ba037d192dd7c1cbeaa4b9d1f4d4dbee6417aea6718a1b88e80d822a75a"
+  },
+  "up-the-bluffs-n6.m4a": {
+    "ms": 8939,
+    "textHash": "6a4ff4f293227b8b951ae11db31923c3d0edbd1f8d9ff7c9af1621d7c90adef2"
+  },
+  "up-the-bluffs-n7.m4a": {
+    "ms": 9429,
+    "textHash": "d45d895c3115b256e42d1d7ec4aadd9250b5e45a53eed524e2e5c39baa234e63"
+  },
+  "up-the-bluffs-n8.m4a": {
+    "ms": 10645,
+    "textHash": "101f2ae389ebdb4d50d96f3790e557e95c37d063dcd2fcc3e5b774313b44b716"
+  },
+  "up-the-bluffs-n9.m4a": {
+    "ms": 12224,
+    "textHash": "0ffc0b86fdd99700c5d96baa5a48797c74560a80c826b6a59748ec67ce27cadb"
+  },
+  "up-the-bluffs-n10.m4a": {
+    "ms": 10773,
+    "textHash": "2f832c0ba2c15293d13be516d72f84ef34fea2e565bc5dd9d549fb1e06fd1f93"
+  },
+  "up-the-bluffs-n11.m4a": {
+    "ms": 7936,
+    "textHash": "8d3c89af671c006b845e3321b6b41180eba8053a8a599124e5db68f299d9882e"
+  },
+  "up-the-bluffs-n12.m4a": {
+    "ms": 7360,
+    "textHash": "ed12c529d2facbe19c40d12f742759fbfdd2da33904a4396044ef4892bd550ff"
+  },
+  "up-the-bluffs-n13.m4a": {
+    "ms": 11200,
+    "textHash": "42fa07ed6b7ccd18d23827d72f7274e88af2e6c786d8054e8cb42332bf5a90da"
   }
 }

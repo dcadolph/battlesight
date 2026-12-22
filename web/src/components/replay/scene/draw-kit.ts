@@ -10,7 +10,7 @@ import { bodyPoints, bodyRing, faceVector, markRing } from './body';
 import type { Drawer, LabelLayer } from './draw';
 import { hash, io, pieceAt, seg, toXY, windowAlpha } from './engine';
 import type { Frame, PieceAt } from './engine';
-import { artTurn, blockDepthPx, blockHalf, craftYaw, DECK_LIFT, grazeAt, groundShot, hullTurn, isKit, KIT_ART, KIT_MARK_DEPTH_PX, KIT_PLAN, KIT_TWO_TONE, kitSize, LOSS_PARTS, lostParts, noise, shotsAt, smokeAt, SORTIE_PX, sortieAt, spanRing, tideEdge, wakeFoam, zigzag } from './kit';
+import { artTurn, blockDepthPx, blockHalf, burnAt, craftYaw, DECK_LIFT, flameTongues, grazeAt, groundShot, hullTurn, isKit, KIT_ART, KIT_MARK_DEPTH_PX, KIT_PLAN, KIT_TWO_TONE, kitSize, LOSS_PARTS, lostParts, noise, shotsAt, smokeAt, SORTIE_PX, sortieAt, spanRing, tideEdge, wakeFoam, zigzag } from './kit';
 import { leadSpots } from './leads';
 import type { Chapter, Fire, KitKind, LatLon, Piece, Scene, Surf } from './types';
 
@@ -41,8 +41,8 @@ export interface KitDrawn {
   box: Box;
   /** px is the long side the item drew at: a picture's, a bar's or band's length, a work's. */
   px: number;
-  /** ring is an obstacle band's outline with its ticks, since a slanted band's box is mostly
-   * ground and the gates cut the band itself out of the items around it. */
+  /** ring is an obstacle band's outline with its ticks, or a company block's outline, since a
+   * slanted band's or block's box is mostly ground and the gates judge the shape itself. */
   ring?: Pt[];
   /** alpha is the item's opacity, below 1 while it fades in or out. */
   alpha: number;
@@ -81,12 +81,12 @@ const INK_LIGHT_MIN = 0.43;
 // WORK_EDGE_MIN is the least luminance a work's edge draws at. The edge alone holds a dark work
 // on dark ground, and a thin line's soft rim reads darker than its color.
 const WORK_EDGE_MIN = 0.3;
-// BAR_HALO_PX is the halo around a bar or a work's area. A thin bar has little casing to hold
-// against sand, so its halo is heavier than a picture's.
-const BAR_HALO_PX = 5.5;
-// BAR_CASE_PX is a bar's casing width. On sand the dark ring carries a bar and on water the light
-// one, and a bar's casing is one of the two, so it is as heavy as the halo.
-const BAR_CASE_PX = 2.8;
+// BAR_HALO_PX is the halo around a bar or a work's area, a narrow rim of the casing's opposite
+// tone that holds a bar on dark grass and the shadowed shingle without framing it.
+const BAR_HALO_PX = 3;
+// BAR_CASE_PX is a bar's casing width. On smoke and pale sand the dark casing carries a bar and on
+// dark ground the light halo, so the casing is the heavier of the two and the halo stays light.
+const BAR_CASE_PX = 3.6;
 // SPAN_SOFT is the share of a sector company's wash, at each end, over which it fades in;
 // WASH_ALPHA is the wash's strength, and WASH_PAD_PX how far it reaches past the block's depth
 // on each side.
@@ -124,14 +124,14 @@ const WIRE_PX = 1.2;
 const LINE_CASE_PX = 1.2;
 // WORK_RING_PX is the light outline a casemate's or a pit's picture stands in, and RING_LIGHT its
 // tone, a little lighter than the light casing, so the picture holds 3:1 on dim grass.
-const WORK_RING_PX = 2.4;
+const WORK_RING_PX = 2;
 const RING_LIGHT = 'rgb(252,247,234)';
 // RING_KEY_PX is the dark keyline outside a tank's or a broken craft's light outline, so the
-// picture also holds where the ground around it is pale, under smoke or fire. ARMOR_RING_PX is the light
-// outline a tank's picture, or a broken craft's under its own smoke, stands in, which holds it on
-// dark water, pale sand, and smoke alike.
-const RING_KEY_PX = 3.6;
-const ARMOR_RING_PX = 5;
+// picture also holds where the ground around it is pale, under smoke or fire. ARMOR_RING_PX is
+// the light outline a tank's picture, or a broken craft's under its own smoke, stands in, which
+// holds it on dark water. Together they hold a tank under its own gun smoke at 3 to 1.
+const RING_KEY_PX = 3;
+const ARMOR_RING_PX = 3.6;
 // BROKEN_ALPHA is the strength a broken piece's picture fades to.
 const BROKEN_ALPHA = 0.75;
 const WORK_EDGE_PX = 1.6;
@@ -528,9 +528,9 @@ function bandOf(ring: Pt[]): { ends: [Pt, Pt]; front: Pt } {
 
 /** drawWork draws a strongpoint as a solid dark mark set into the ground: its outline filled near
  * black with its corners rounded off, ringed in light, edged in its side's ink, and dashed once
- * broken. Its
- * fight shows in the smoke over it, not in its edge. */
-function drawWork(g: CanvasRenderingContext2D, ring: Pt[], fill: string, alpha: number, dashed: boolean): void {
+ * broken. Its fight shows in the smoke over it, not in its edge. A taken work fills with fill,
+ * the gray of a surrendered piece, inside a dark edge, as a taken casemate's picture does. */
+function drawWork(g: CanvasRenderingContext2D, ring: Pt[], fill: string, alpha: number, dashed: boolean, taken: boolean): void {
   const n = ring.length, side = Math.min(...ring.map((p, i) => Math.hypot(ring[(i + 1) % n][0] - p[0], ring[(i + 1) % n][1] - p[1])));
   const r = side * WORK_ROUND, mid = (i: number): Pt => [(ring[i][0] + ring[(i + 1) % n][0]) / 2, (ring[i][1] + ring[(i + 1) % n][1]) / 2];
   g.save();
@@ -543,10 +543,10 @@ function drawWork(g: CanvasRenderingContext2D, ring: Pt[], fill: string, alpha: 
   g.lineWidth = WORK_EDGE_PX + 2 * WORK_HALO_PX;
   g.strokeStyle = CASE_LIGHT;
   g.stroke();
-  g.fillStyle = WORK_FILL;
+  g.fillStyle = taken ? fill : WORK_FILL;
   g.fill();
   g.lineWidth = WORK_EDGE_PX;
-  g.strokeStyle = ink(fill, WORK_EDGE_MIN);
+  g.strokeStyle = taken ? CASE_DARK : ink(fill, WORK_EDGE_MIN);
   if (dashed) g.setLineDash([5, 4]);
   g.stroke();
   g.restore();
@@ -828,7 +828,7 @@ export function drawKitWorks(k: KitFrame): void {
     }
     const sz = kitSize('strongpoint', st.len, st.depth, d.ppm, d.phone);
     const ring = sz.mark ? markRing(d, st, at, sz.px, sz.px * 0.8) : bodyRing(d, st);
-    drawWork(g, ring, fill, st.alpha, st.broken || st.surrendered);
+    drawWork(g, ring, fill, st.alpha, st.broken, st.surrendered);
     const rb = ringBox(ring), ext = WORK_EDGE_PX / 2 + WORK_HALO_PX, box: Box = [rb[0] - ext, rb[1] - ext, rb[2] + ext, rb[3] + ext];
     record(k, { id: p.id, kind: 'strongpoint', art: 'work', side: p.side, mark: sz.mark, box, px: sz.px }, st.alpha);
     nameKit(k, p, st, at, Math.max(box[2] - box[0], box[3] - box[1]) / 2);
@@ -900,7 +900,7 @@ export function drawKitMovers(k: KitFrame): void {
       }
       // The gates' box is the bar as drawn, casing and halo included.
       const ext = BAR_CASE_PX / 2 + BAR_HALO_PX, rb = ringBox(ring), box: Box = [rb[0] - ext, rb[1] - ext, rb[2] + ext, rb[3] + ext];
-      kitDrawn.push({ id: p.id, kind, art: '', side: p.side, mark: sz.mark && !sector, box, px: sector ? Math.hypot(ring[1][0] - ring[0][0], ring[1][1] - ring[0][1]) : sz.px, alpha });
+      kitDrawn.push({ id: p.id, kind, art: '', side: p.side, mark: sz.mark && !sector, box, px: sector ? Math.hypot(ring[1][0] - ring[0][0], ring[1][1] - ring[0][1]) : sz.px, ring, alpha });
       // A block's name sits beside its depth, not out past its length.
       const reach = sector ? dep / 2 + 2 : Math.max(box[2] - box[0], box[3] - box[1]) / 2;
       nameKit(k, p, st, at, reach);
@@ -1173,8 +1173,73 @@ function drawFire(k: KitFrame, e: Fire, n: number, surf: SurfLine[]): void {
   }
 }
 
-/** drawKitEffects draws smoke, naval gunfire, air sorties, and fire, over every piece. Musket
- * fire is the line era's and draws with the bodies. */
+// FIRE_SHARE is a fire's height as a share of its piece's long side on screen, held between
+// FIRE_MIN_PX (desk, phone) and FIRE_MAX_PX so a far fire still reads and a near one does not
+// swallow its piece. FIRE_FOOT is how far below the piece's middle the flames stand, as a share
+// of their height. FIRE_OUTER, FIRE_MID, and FIRE_CORE are the flame's tones from its edge in,
+// and FIRE_GLOW the light it casts about it.
+const FIRE_SHARE = 0.75;
+const FIRE_MIN_PX = [20, 17];
+const FIRE_MAX_PX = 44;
+const FIRE_FOOT = 0.18;
+const FIRE_OUTER = '206,58,20';
+const FIRE_MID = '255,138,32';
+const FIRE_CORE = '255,228,150';
+const FIRE_GLOW = '255,140,50';
+
+/** flamePath traces one flame standing on a base at x, y: a foot w px either side, rising h px
+ * to a tip leaning lean px to the side, with a rounded foot. */
+function flamePath(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, lean: number): void {
+  g.beginPath();
+  g.moveTo(x - w, y);
+  g.quadraticCurveTo(x - w * 0.95, y - h * 0.55, x + lean, y - h);
+  g.quadraticCurveTo(x + w * 0.95, y - h * 0.55, x + w, y);
+  g.quadraticCurveTo(x, y + w * 0.9, x - w, y);
+  g.closePath();
+}
+
+/** drawBurning draws the fire on each burning piece, over any smoke that rises from it: a warm
+ * glow about it and flickering flames rising from its middle, sized to its picture, in three
+ * tones from a dark red edge to a pale core so they hold on dark water and pale smoke alike. */
+function drawBurning(k: KitFrame): void {
+  const { d, ch, t } = k, g = d.g;
+  ch.pieces.forEach((p, idx) => {
+    if (!isKit(p.kind)) return;
+    for (const s of p.states ?? []) {
+      if (s.kind !== 'burning') continue;
+      const st = k.states.get(p.id), u = burnAt(s, t, ch.endMs);
+      if (!st || u <= 0) continue;
+      const a = Math.min(1, st.alpha) * u;
+      if (a <= 0.01) continue;
+      const sz = kitSize(p.kind as KitKind, st.len, st.depth, d.ppm, d.phone, artOf(p));
+      const H = Math.min(FIRE_MAX_PX, Math.max(FIRE_MIN_PX[d.phone ? 1 : 0], sz.px * FIRE_SHARE)) * (0.55 + 0.45 * u);
+      const [x, y0] = d.P(st.x, st.y), y = y0 + H * FIRE_FOOT;
+      const tongues = flameTongues(idx, t);
+      g.save();
+      g.globalCompositeOperation = 'lighter';
+      const glow = g.createRadialGradient(x, y - H * 0.35, 0, x, y - H * 0.35, H * 1.25);
+      glow.addColorStop(0, `rgba(${FIRE_GLOW},${0.42 * a})`);
+      glow.addColorStop(1, `rgba(${FIRE_GLOW},0)`);
+      g.fillStyle = glow;
+      g.fillRect(x - H * 1.3, y - H * 1.6, H * 2.6, H * 2.6);
+      g.globalCompositeOperation = 'source-over';
+      g.globalAlpha = a;
+      g.shadowColor = 'rgba(0,0,0,0.55)'; g.shadowBlur = 3; g.shadowOffsetY = 1;
+      for (const [tone, scale] of [[FIRE_OUTER, 1], [FIRE_MID, 0.7], [FIRE_CORE, 0.4]] as [string, number][]) {
+        g.fillStyle = `rgb(${tone})`;
+        for (const q of tongues) {
+          flamePath(g, x + q.x * H, y, H * 0.17 * (0.6 + 0.4 * q.h) * scale, q.h * H * scale, q.lean * H);
+          g.fill();
+        }
+        g.shadowColor = 'transparent';
+      }
+      g.restore();
+    }
+  });
+}
+
+/** drawKitEffects draws smoke, the fire on burning pieces, naval gunfire, air sorties, and fire,
+ * over every piece. Musket fire is the line era's and draws with the bodies. */
 export function drawKitEffects(k: KitFrame): void {
   if (kitSwitch.off) return;
   const { d, scene, ch, f, t } = k, g = d.g;
@@ -1182,6 +1247,7 @@ export function drawKitEffects(k: KitFrame): void {
     if (e.kind !== 'smoke') continue;
     for (const p of smokeAt(e.route.map((q) => toXY(f, q) as Pt), e.from, e.ms, t)) d.smoke(p.x, p.y, p.r, p.a);
   }
+  drawBurning(k);
   const surf = surfLines(k);
   (ch.effects ?? []).forEach((e, n) => {
     if (e.kind === 'fire') drawFire(k, e, n, surf);

@@ -547,3 +547,38 @@ export function tideEdge(route: Pt[], from: number, rise: { t: number; route: Pt
   }
   return edge;
 }
+
+/** BURN_IN_MS is how long a fire takes to catch once a burning state begins, and to die down
+ * before one that ends inside the chapter. */
+export const BURN_IN_MS = 700;
+
+/** burnAt returns how strongly a piece burns at t, 0 to 1: rising over BURN_IN_MS from the
+ * state's start and, when the state ends before endMs, falling over the same before its end. */
+export function burnAt(s: { from: number; to: number }, t: number, endMs: number): number {
+  if (t < s.from || t > s.to) return 0;
+  const up = Math.min(1, (t - s.from) / BURN_IN_MS);
+  const down = s.to >= endMs ? 1 : Math.min(1, (s.to - t) / BURN_IN_MS);
+  return Math.max(0, Math.min(up, down));
+}
+
+/** Tongue is one flame of a fire, in units of the fire's height: x is where its foot stands
+ * across the base from the middle, h its height, and lean how far its tip sways to the side. */
+export interface Tongue {
+  x: number;
+  h: number;
+  lean: number;
+}
+
+/** FLAME_FEET holds where each flame of a fire stands across its base and its resting height,
+ * the tallest in the middle. */
+const FLAME_FEET: [number, number][] = [[-0.34, 0.5], [-0.17, 0.78], [0, 1], [0.16, 0.74], [0.32, 0.46]];
+
+/** flameTongues returns a fire's flames at t, seeded by seed so two fires flicker out of step.
+ * Each flame's height and sway follow time alone, so the fire flickers as the scene plays and
+ * holds still when it is paused or scrubbed to the same moment. */
+export function flameTongues(seed: number, t: number): Tongue[] {
+  return FLAME_FEET.map(([x, h], i) => {
+    const a = t / 97 + seed * 1.7 + i * 2.3, b = t / 151 + seed * 0.9 + i * 1.1;
+    return { x, h: h * (0.8 + 0.14 * Math.sin(a) + 0.06 * Math.sin(b * 2.7)), lean: 0.09 * Math.sin(b) + 0.04 * Math.sin(a * 1.9) };
+  });
+}

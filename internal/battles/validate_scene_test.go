@@ -462,6 +462,16 @@ func TestValidateMusket(t *testing.T) { //nolint:funlen // Test function.
 		},
 	}, { // Test 13: S3 musket fire whose row is gone from the table.
 		WantRules: []string{"S3"}, Change: func(in *SceneCheck) { delete(in.Rows, "r-fire") },
+	}, { // Test 14: Small-arms fire between a rifle company and a work passes.
+		Change: func(in *SceneCheck) {
+			in.Scene.Chapters[0].Pieces[0].Kind = "company"
+			in.Scene.Chapters[0].Pieces[1].Kind = "strongpoint"
+		},
+	}, { // Test 15: S19 musket fire from a tank.
+		WantRules: []string{"S19"}, Change: func(in *SceneCheck) {
+			p := &in.Scene.Chapters[0].Pieces[0]
+			p.Kind, p.Art = "armor", "sherman"
+		},
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
@@ -1403,6 +1413,16 @@ func TestValidateKit(t *testing.T) { //nolint:funlen // Test function.
 		WantRules: []string{"S3"}, Change: func(t *testing.T, in *SceneCheck) { groundFire(t, in).Ruling = "" },
 	}, { // Test 75: S13 machine-gun fire on open ground.
 		WantRules: []string{"S13"}, Change: func(t *testing.T, in *SceneCheck) { groundFire(t, in).Weapon = "mg" },
+	}, { // Test 76: A landing craft that burns passes.
+		Change: func(t *testing.T, in *SceneCheck) {
+			p := kitPiece(t, in, "us-lct")
+			p.States = append(p.States, PieceState{Kind: "burning", From: 1000, To: 2000})
+		},
+	}, { // Test 77: S12 a company that burns.
+		WantRules: []string{"S12"}, Change: func(t *testing.T, in *SceneCheck) {
+			p := kitPiece(t, in, "us-coy")
+			p.States = append(p.States, PieceState{Kind: "burning", From: 1000, To: 2000})
+		},
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {

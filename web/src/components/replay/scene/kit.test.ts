@@ -6,7 +6,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { artTurn, blockDepthPx, blockHalf, craftYaw, flightPath, GRAZE_DEPTH, GRAZE_REACH, grazeAt, groundShot, hullTurn, isKit, KIT_ART, KIT_ART_MARK_PX, KIT_PLAN, KIT_TWO_TONE, wakeFoam, YAW_DEG, YAW_SWAY_DEG, KIT_MARK_DEPTH_PX, KIT_MARK_PX, KIT_MIN_PX, KIT_SETS, kitSize, lostParts, shotsAt, smokeAt, SMOKE_PUFFS, SORTIE_ART, SORTIE_PX, sortieAt, spanRing, tideEdge, zigzag } from './kit.ts';
+import { artTurn, blockDepthPx, blockHalf, BURN_IN_MS, burnAt, craftYaw, flameTongues, flightPath, GRAZE_DEPTH, GRAZE_REACH, grazeAt, groundShot, hullTurn, isKit, KIT_ART, KIT_ART_MARK_PX, KIT_PLAN, KIT_TWO_TONE, wakeFoam, YAW_DEG, YAW_SWAY_DEG, KIT_MARK_DEPTH_PX, KIT_MARK_PX, KIT_MIN_PX, KIT_SETS, kitSize, lostParts, shotsAt, smokeAt, SMOKE_PUFFS, SORTIE_ART, SORTIE_PX, sortieAt, spanRing, tideEdge, zigzag } from './kit.ts';
 import type { SortiePath } from './kit.ts';
 
 type Pt = [number, number];
@@ -311,4 +311,31 @@ test('fire on open ground falls inside its spread, spread over the whole disk, t
   assert.ok(Math.abs(east / n - 0.5) < 0.03, `east share ${east / n}`);
   assert.notDeepEqual(groundShot(land, spread, 1), groundShot(land, spread, 2));
   assert.deepEqual(groundShot(land, 0, 7), land);
+});
+
+test('a fire catches over its first moments, holds, and dies down only before a window that ends early', () => {
+  const end = 90000, early = { from: 10000, to: 20000 }, late = { from: 10000, to: end };
+  const cases: [string, { from: number; to: number }, number, number][] = [
+    ['before it starts', early, 9999, 0],
+    ['as it starts', early, 10000, 0],
+    ['halfway through catching', early, 10000 + BURN_IN_MS / 2, 0.5],
+    ['caught', early, 15000, 1],
+    ['dying down', early, 20000 - BURN_IN_MS / 2, 0.5],
+    ['after it ends', early, 20001, 0],
+    ['to the chapter end, still full at the end', late, end, 1],
+  ];
+  for (const [name, s, t, want] of cases) assert.ok(Math.abs(burnAt(s, t, end) - want) < 1e-9, `${name}: ${burnAt(s, t, end)}`);
+});
+
+test('a fire flickers with time, holds still at one moment, and two fires flicker apart', () => {
+  const a = flameTongues(1, 5000), b = flameTongues(1, 5000), c = flameTongues(1, 5120), d = flameTongues(2, 5000);
+  assert.deepEqual(a, b);
+  assert.ok(a.some((q, i) => Math.abs(q.h - c[i].h) > 0.01), 'flames move between moments');
+  assert.ok(a.some((q, i) => Math.abs(q.h - d[i].h) > 0.01), 'seeds flicker apart');
+  for (const t of [0, 1234, 77777]) {
+    for (const q of flameTongues(3, t)) {
+      assert.ok(q.h > 0.3 && q.h <= 1.2, `height ${q.h}`);
+      assert.ok(Math.abs(q.lean) <= 0.13, `lean ${q.lean}`);
+    }
+  }
 });

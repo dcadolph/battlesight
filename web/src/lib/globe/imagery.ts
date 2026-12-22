@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { HI_RES_EARTH, TOPOLOGY_BUMP } from '../../data/cities';
 import { allSettled, capLifted, levelBase, levelThresholds } from './levels';
 import { fadeOpacity, loadPicture, retryWait } from './picture';
+import { underlayGeometry } from './underlay';
 
 // IMAGERY_LAYER is the EOX Sentinel-2 cloudless WMTS layer the globe streams.
 // EOX publishes the 2016 and 2017 layers under CC BY 4.0 and later years under
@@ -493,8 +494,7 @@ const UNDERLAY_TINT = new THREE.Color(0.46, 0.34, 0.24);
 // addUnderlay puts the self-hosted Earth texture on a sphere just under the
 // tiles, so a tile that has not arrived shows the planet rather than the
 // engine's black back layer. Its 4096 texels around the equator match tile
-// level 4. It joins the engine, so it hides with the tiles on the fallback,
-// and it is turned the way three-globe turns its own sphere.
+// level 4. It joins the engine, so it hides with the tiles on the fallback.
 function addUnderlay(engine: TileEngine, radius: number): void {
   if (engine.getObjectByName(UNDERLAY_NAME)) return;
   const material = new THREE.MeshLambertMaterial({ color: UNDERLAY_TINT });
@@ -504,9 +504,8 @@ function addUnderlay(engine: TileEngine, radius: number): void {
     material.needsUpdate = true;
     markBasePictureReady();
   });
-  const underlay = new THREE.Mesh(new THREE.SphereGeometry(radius * UNDERLAY_SCALE, 128, 64), material);
+  const underlay = new THREE.Mesh(underlayGeometry(radius * UNDERLAY_SCALE), material);
   underlay.name = UNDERLAY_NAME;
-  underlay.rotation.y = -Math.PI / 2;
   engine.add(underlay);
 }
 

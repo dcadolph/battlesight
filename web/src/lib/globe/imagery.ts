@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { HI_RES_EARTH, TOPOLOGY_BUMP } from '../../data/cities';
 import { allSettled, capLifted, levelBase, levelThresholds } from './levels';
 import { fadeOpacity, loadPicture, retryWait } from './picture';
-import { underlayGeometry } from './underlay';
+import { drawUnderlayFirst, underlayGeometry } from './underlay';
 
 // IMAGERY_LAYER is the EOX Sentinel-2 cloudless WMTS layer the globe streams.
 // EOX publishes the 2016 and 2017 layers under CC BY 4.0 and later years under
@@ -506,6 +506,7 @@ function addUnderlay(engine: TileEngine, radius: number): void {
   });
   const underlay = new THREE.Mesh(underlayGeometry(radius * UNDERLAY_SCALE), material);
   underlay.name = UNDERLAY_NAME;
+  drawUnderlayFirst(underlay, engine);
   engine.add(underlay);
 }
 

@@ -834,6 +834,10 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   d.measure(centre);
   drawHeldLines(d, L, ch, t, f, states, (side) => sideInk(scene, side));
   drawGround(d, L, ch, t, f);
+  // Edge light: dim the ground a little away from the middle, under every piece and
+  // label, so a unit near the edge keeps its contrast.
+  const vg = g.createRadialGradient(W * 0.5, H * 0.45, Math.min(W, H) * 0.32, W * 0.5, H * 0.45, Math.max(W, H) * 0.85);
+  vg.addColorStop(0, 'rgba(10,14,26,0)'); vg.addColorStop(1, 'rgba(10,14,26,0.5)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
   drawRoutes(d, L, scene, ch, t);
   const kit: KitFrame = { d, L, scene, ch, f, t, states, chrome: input.chrome ?? [] };
   drawKitWorks(kit);
@@ -1106,10 +1110,6 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   if (fs.captionBox) chrome.push(fs.captionBox);
   if (card && fs.keepCard && ta > 0.05) chrome.push(card.box);
   L.flush(d, chrome, d.outlines.splice(0), d.lines.splice(0));
-
-  // Edge light: dim the ground a little away from the middle.
-  const vg = g.createRadialGradient(W * 0.5, H * 0.45, Math.min(W, H) * 0.32, W * 0.5, H * 0.45, Math.max(W, H) * 0.85);
-  vg.addColorStop(0, 'rgba(10,14,26,0)'); vg.addColorStop(1, 'rgba(10,14,26,0.5)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
 
   if (card) drawTitleCard(d, card, ta);
   if (input.bearing !== undefined) drawEdgeWords(d, ch, t, input.bearing, [...chrome, ...L.shown]);

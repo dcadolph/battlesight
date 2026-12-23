@@ -82,7 +82,7 @@ export const RAIL_LABEL_GAP = 6;
 export const RAIL_OVERRUN = 10;
 
 /** FRAME_ACTS are the acts that frame a battle rather than mark one of its days. Their labels give
- * way to the playing chapter's title, unless the chapter is in that act. */
+ * way to the playing chapter's title, whichever act the chapter is in. */
 const FRAME_ACTS = new Set(['Before', 'After']);
 
 /** shownWidth is how much of a title's text, in px, shows when it is cut to room px: its longest start
@@ -111,10 +111,10 @@ function playingTitle(base: number, w: number, lo: number, next: number | undefi
 /** railLabels lays out the rail's labels. An act's label sits over its whole group, so it shows
  * whenever the group is wide enough even when no chapter title fits. A title shows only inside its
  * own chapter's span, after its act's label. The playing chapter's title may leave its span, as
- * playingTitle places it. Its own day's label, the labels of Before and After, and the other titles
- * give way to it. The other days' labels never do, and neither does Before or After while a chapter
- * of its own plays. actW and titleW measure a label's width in px, shownW measures the text a
- * title keeps when cut to some room, and playing is the playing chapter's index, -1 for none. */
+ * playingTitle places it. Its own act's label, the labels of Before and After, and the other titles
+ * give way to it. The other days' labels never do. actW and titleW measure a label's width in px,
+ * shownW measures the text a title keeps when cut to some room, and playing is the playing chapter's
+ * index, -1 for none. */
 export function railLabels(groups: RailGroup[], segs: RailSpan[], actW: (text: string) => number, titleW: (i: number) => number, shownW: (i: number, room: number) => number, playing = -1, width = Infinity): RailLabels {
   const out: RailLabels = { acts: [], titles: [] };
   const clear = new Map<string, number>();
@@ -129,7 +129,7 @@ export function railLabels(groups: RailGroup[], segs: RailSpan[], actW: (text: s
   const spot = (s: RailSpan) => Math.max(s.x0, clear.get(s.day) ?? s.x0);
   // The playing title's place and the room it takes, so every other label keeps clear of it.
   const ps = segs.find((s) => s.i === playing);
-  const keeps = (a: { text: string }) => (a.text === ps?.day) === FRAME_ACTS.has(a.text);
+  const keeps = (a: { text: string }) => a.text !== ps?.day && !FRAME_ACTS.has(a.text);
   let own: [number, number] | null = null;
   if (ps) {
     const before = acts.filter((a) => keeps(a) && a.x <= ps.x0).pop(), after = acts.find((a) => keeps(a) && a.x > ps.x0);

@@ -145,11 +145,11 @@ test("the playing title never touches another day's label, and After gives way t
   assert.deepEqual(railLabels(groups, segs, actW, titleW, shownW, 1, 230), { acts: all.slice(1), titles: [{ i: 1, x: 0, w: 106 }] });
   // A Day 3 title keeps its own spot, and After hides whole.
   assert.deepEqual(railLabels(groups, segs, actW, titleW, shownW, 2, 230), { acts: all.slice(0, 2), titles: [{ i: 2, x: 143 }] });
-  // While After plays its label stays, and its chapter's title has too little room beside it.
-  assert.deepEqual(railLabels(groups, segs, actW, titleW, shownW, 3, 230), { acts: all, titles: [] });
+  // While After plays its label hides too, since the title does not fit beside it.
+  assert.deepEqual(railLabels(groups, segs, actW, titleW, shownW, 3, 230), { acts: all.slice(0, 2), titles: [{ i: 3, x: 150 }] });
 });
 
-test('Before hides while a Day 1 title needs its room, and stays while its own chapter plays', () => {
+test('Before hides while a title needs its room, its own chapter\'s included', () => {
   const actW = (t: string) => t.length * 5;
   const groups = [{ day: 'Before', x0: 0, x1: 60 }, { day: 'Day 1', x0: 72, x1: 130 }, { day: 'Day 2', x0: 142, x1: 230 }];
   const segs = [{ i: 0, day: 'Before', x0: 0, x1: 60 }, { i: 1, day: 'Day 1', x0: 72, x1: 130 }, { i: 2, day: 'Day 2', x0: 142, x1: 230 }];
@@ -157,7 +157,11 @@ test('Before hides while a Day 1 title needs its room, and stays while its own c
   assert.deepEqual(railLabels(groups, segs, actW, () => 110, shownW, 1, 230), { acts: all.slice(2), titles: [{ i: 1, x: 26 }] });
   // A Day 1 title that reaches only Day 1's label leaves Before alone.
   assert.deepEqual(railLabels(groups, segs, actW, () => 90, shownW, 1, 230), { acts: [all[0], all[2]], titles: [{ i: 1, x: 46 }] });
-  assert.deepEqual(railLabels(groups, segs, actW, () => 60, shownW, 0, 230), { acts: all, titles: [] });
+  // Its own chapter's title takes its place, whole or cut before Day 1.
+  assert.deepEqual(railLabels(groups, segs, actW, () => 60, shownW, 0, 230), { acts: all.slice(1), titles: [{ i: 0, x: 6 }] });
+  assert.deepEqual(railLabels(groups, segs, actW, () => 80, shownW, 0, 230), { acts: all.slice(1), titles: [{ i: 0, x: 0, w: 66 }] });
+  // A title that fits beside the label leaves it alone.
+  assert.deepEqual(railLabels(groups, segs, actW, () => 30, shownW, 0, 230), { acts: all, titles: [{ i: 0, x: 36 }, { i: 2, x: 173 }] });
 });
 
 test("a title held back from the rail's end starts after the day's label before it", () => {
@@ -211,9 +215,8 @@ for (const id of ['gettysburg-1863', 'omaha-1944']) {
         // room between the labels that keep their place cannot hold half.
         const own = got.titles.find((l) => l.i === i), full = titleW(i);
         if (own) assert.ok(own.w === undefined || own.w - CUT_LOSS >= full / 2, `${at}: less than half the name shows`);
-        // The other days' labels all show, and so does Before or After while its own chapter plays.
-        const frame = (t: string) => t === 'Before' || t === 'After';
-        const kept = L.days.filter((d) => actW(d.day) <= d.x1 - d.x0 && (d.day === c.day) === frame(d.day)).map((d) => ({ text: d.day, x: d.x0 }));
+        // The other days' labels all show.
+        const kept = L.days.filter((d) => actW(d.day) <= d.x1 - d.x0 && d.day !== c.day && d.day !== 'Before' && d.day !== 'After').map((d) => ({ text: d.day, x: d.x0 }));
         for (const a of kept) assert.ok(got.acts.some((g) => g.text === a.text), `${at}: ${a.text} gave way`);
         if (!own) {
           const seg = L.segs[i], others = kept;

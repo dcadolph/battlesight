@@ -21,6 +21,7 @@ import * as THREE from 'three';
 import type { GlobeMethods } from 'react-globe.gl';
 
 import { fadeTileIn, tileEngineOf, UNDERLAY_NAME } from './imagery';
+import { CITY_LIGHTS } from './lights';
 
 // City-lights and ocean-mask textures, pulled from the same three-globe CDN
 // the app already uses for the night-sky background, so no new bundled
@@ -254,7 +255,7 @@ function applyRig(scene: THREE.Scene, rig: Rig, sunDir: [number, number, number]
 }
 
 // TILE_PROGRAM_KEY makes every patched tile share one compiled program.
-const TILE_PROGRAM_KEY = 'bs-tile-look-v2';
+const TILE_PROGRAM_KEY = 'bs-tile-look-v3';
 
 // hookTiles patches every tile mesh the engine holds now and every one it
 // adds later, and fades the later ones in. The engine adds a tile only after
@@ -359,10 +360,10 @@ const TILE_FRAGMENT_LOOK = `{${TILE_COORDS}  vec3 N = normalize(vNormal);
   vec3 sunV = normalize((viewMatrix * vec4(uSunDir, 0.0)).xyz);
   float sd = dot(N, sunV);
   // City lights ramp up across the terminator onto the night side. Only the
-  // bright city pixels are kept, tinted warm.
+  // city pixels are kept, tinted warm.
   float nightMix = smoothstep(0.08, -0.30, sd);
   vec3 nraw = textureGrad(uNightMap, eq, gx, gy).rgb;
-  float lights = smoothstep(0.18, 0.55, max(nraw.r, max(nraw.g, nraw.b)));
+  ${CITY_LIGHTS}
   gl_FragColor.rgb += vec3(1.0, 0.82, 0.5) * lights * nightMix * uNightInt;
   // Fresnel limb glow, tight to the limb and brighter on the day side.
   float fres = pow(1.0 - max(dot(N, Vd), 0.0), 4.0);
@@ -434,8 +435,7 @@ uniform vec3 uFresColor;
   float sd = dot(N, sunV);
   float nightMix = smoothstep(0.08, -0.30, sd);
   vec3 nraw = texture2D(uNightMap, vMapUv).rgb;
-  float lights = max(nraw.r, max(nraw.g, nraw.b));
-  lights = smoothstep(0.18, 0.55, lights);
+  ${CITY_LIGHTS}
   vec3 warm = vec3(1.0, 0.82, 0.5);
   gl_FragColor.rgb += warm * lights * nightMix * uNightInt;
   float water = texture2D(uWaterMap, vMapUv).r;

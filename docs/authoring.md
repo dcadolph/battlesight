@@ -374,6 +374,10 @@ A battle's prologue and its retreat happen far from the field. A chapter there t
 | `county` | 60 km                | 1,200 m a scene second  | Chambersburg to York, Carlisle to Taneytown |
 | `region` | 300 km               | 6,000 m a scene second  | Fredericksburg to Harrisburg                |
 
+The title card stands in the upper part of the wide shot. When a unit would lie under it there at any
+moment it shows, it moves to the nearest height that is clear of every unit, the chrome, and the
+caption, and stays there until it fades. A chapter needs no setting for this.
+
 Every change of chapter puts a veil over the map behind the title card. Scene time and the
 narration hold until the new view's tiles are in, or for 5 s at most, and the veil lifts over
 400 ms. On the same ground the camera cuts to the new view under the veil. When the next

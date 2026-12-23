@@ -746,7 +746,9 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
       const d0 = performance.now();
       const list: string[] | null = L.rec ? [] : null;
       const gg = list ? recorder(g, list) : g;
-      L.hot = drawFrame({ g: gg, width: W, height: H, project, scene, chapter: ch, t: L.t, chrome: L.chrome, bearing: map.getBearing(), card: cardRef.current ?? undefined, veiled: L.swapping }, L.fs);
+      // The card control leaves the title card at its usual height, whatever stands there.
+      const views = off.has('cardmove') ? undefined : { key: `${camMode(L)}|${L.fit}`, at: (t: number) => viewAt(ch, { ...L, t }, map.getContainer().clientWidth) };
+      L.hot = drawFrame({ g: gg, width: W, height: H, project, scene, chapter: ch, t: L.t, chrome: L.chrome, bearing: map.getBearing(), card: cardRef.current ?? undefined, views, veiled: L.swapping }, L.fs);
       // The pure control: a puff that drifts with play time summed across frames, so a scrubbed
       // frame and a played one at the same time differ.
       if (off.has('pure')) {

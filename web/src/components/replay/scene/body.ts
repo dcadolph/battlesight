@@ -2,13 +2,15 @@
 // outline in frame meters as Gettysburg draws it, its front, and the fixed mark a body too small
 // to read draws as. Ported from the two Gettysburg studies.
 
-import { hash, lerp } from './engine';
-import { frayReach } from './rout';
-import type { PieceAt } from './engine';
+import { hash, lerp } from './engine.ts';
+import { frayReach } from './rout.ts';
+import type { PieceAt } from './engine.ts';
 import type { Drawer } from './draw';
-import type { Chapter, Piece } from './types';
+import type { Chapter, Piece } from './types.ts';
 
 type Pt = [number, number];
+/** Placer is the part of a Drawer that places a mark: the projection and its scale. */
+type Placer = Pick<Drawer, 'P' | 'ppm'>;
 
 /** A body's outline as front and rear lines in frame meters. */
 export interface Outline {
@@ -47,7 +49,7 @@ export function frontPoint(st: PieceAt, u: number, out: number): Pt {
 }
 
 /** faceVector returns the unit screen vector a piece faces along. */
-export function faceVector(d: Drawer, st: PieceAt, at: Pt): Pt {
+export function faceVector(d: Placer, st: PieceAt, at: Pt): Pt {
   const a = (st.face * Math.PI) / 180, step = 20 / Math.max(d.ppm, 1e-9);
   const q = d.P(st.x + Math.cos(a) * step, st.y + Math.sin(a) * step);
   const dx = q[0] - at[0], dy = q[1] - at[1], n = Math.hypot(dx, dy) || 1;
@@ -55,7 +57,7 @@ export function faceVector(d: Drawer, st: PieceAt, at: Pt): Pt {
 }
 
 /** markRing returns a fixed mark's outline on screen, front edge first, facing as the piece does. */
-export function markRing(d: Drawer, st: PieceAt, at: Pt, w: number, dep: number): Pt[] {
+export function markRing(d: Placer, st: PieceAt, at: Pt, w: number, dep: number): Pt[] {
   const [fx, fy] = faceVector(d, st, at), lx = -fy, ly = fx;
   const hw = w / 2, hd = dep / 2;
   // Front left, front right, rear right, rear left.

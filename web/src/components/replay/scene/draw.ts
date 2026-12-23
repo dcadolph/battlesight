@@ -6,6 +6,7 @@
 
 import { bodyPoints, frontPoint } from './body';
 import type { Outline } from './body';
+import { cardAlpha, cardEnd, cardFrames, cardShift } from './card';
 import { edgesFor, edgeWordAlpha } from './compass';
 import { drawHeldLines } from './draw-held';
 import { drawKitEffects, drawKitMovers, drawKitWorks } from './draw-kit';
@@ -23,7 +24,7 @@ import type { PlotNames } from './plotnames';
 import { rallyAt, routColors } from './rout';
 import { inWindows, nameSide, routeAt, routeTowns, sideOrder } from './route';
 import type { NameSide } from './route';
-import type { Chapter, Fixture, LatLon, Mark, Piece, Scene } from './types';
+import type { Chapter, Fixture, LatLon, Mark, Piece, Rig, Scene } from './types';
 
 /** A tappable spot on the overlay: a person link on a mark or in the caption. */
 export interface Hotspot {
@@ -50,6 +51,9 @@ export interface DrawInput {
   bearing?: number;
   /** card holds the lines the title card draws around the title. Absent, it draws the kicker. */
   card?: TitleLines;
+  /** views gives the camera at any time of the chapter, which the title card's height is picked
+   * from. key names what the views depend on beside the chapter and the time. */
+  views?: { key: string; at: (t: number) => Rig };
   /** veiled is true while a change of ground covers the map: only the title card and the caption
    * draw, so nothing stands on the bare veil. */
   veiled?: boolean;
@@ -822,22 +826,35 @@ function drawPersonBadge(d: Drawer, x: number, y: number, alpha: number, m: Mark
   return { x0: x - hit, y0: y - hit, x1: x + hit, y1: y + hit, name: m.person!.name, link: m.person!.link };
 }
 
+/** Caption is a sentence laid out in its panel: its lines, type size, and the panel's box. */
+interface Caption {
+  lines: string[];
+  fs: number;
+  box: Box;
+}
+
+/** layoutCaption breaks a sentence into the caption panel's lines. */
+function layoutCaption(d: Drawer, text: string): Caption {
+  const g = d.g, fs = d.phone ? 14 : 18, maxW = Math.min(d.W - 24, 780);
+  g.font = `${fs}px ${SANS}`; g.letterSpacing = '0px';
+  const lines: string[] = [];
+  let line = '';
+  for (const w of text.split(' ')) {
+    if (g.measureText(line + ' ' + w).width > maxW - 36 && line) { lines.push(line); line = w; } else line = line ? line + ' ' + w : w;
+  }
+  lines.push(line);
+  const bh = lines.length * (fs + 6) + 20, by = d.H - bh - 16;
+  return { lines, fs, box: [(d.W - maxW) / 2, by, (d.W + maxW) / 2, by + bh] };
+}
+
 /** drawCaption draws the sentence in a panel at the foot of the stage. Words a sentence ref
  * names are underlined and returned as hotspots. */
 function drawCaption(d: Drawer, ch: Chapter, t: number, marks: Map<string, Mark>): { box: Box | null; hot: Hotspot[] } {
   const i = sentenceAt(ch.sentences, t);
   if (i < 0 || t >= ch.endMs - 1500) return { box: null, hot: [] };
-  const s = ch.sentences[i], g = d.g, fs = d.phone ? 14 : 18, maxW = Math.min(d.W - 24, 780);
-  g.font = `${fs}px ${SANS}`; g.letterSpacing = '0px';
-  const words = s.text.split(' '), lines: string[] = [];
-  let line = '';
-  for (const w of words) {
-    if (g.measureText(line + ' ' + w).width > maxW - 36 && line) { lines.push(line); line = w; } else line = line ? line + ' ' + w : w;
-  }
-  lines.push(line);
-  const bh = lines.length * (fs + 6) + 20, by = d.H - bh - 16;
-  g.fillStyle = 'rgba(10,14,26,0.84)'; g.beginPath(); g.roundRect((d.W - maxW) / 2, by, maxW, bh, 10); g.fill();
-  g.fillStyle = '#efe4c8'; g.fillRect((d.W - maxW) / 2, by + 8, 3, bh - 16);
+  const s = ch.sentences[i], g = d.g, { lines, fs, box } = layoutCaption(d, s.text), [bx, by] = box, bh = box[3] - by;
+  g.fillStyle = 'rgba(10,14,26,0.84)'; g.beginPath(); g.roundRect(bx, by, box[2] - bx, bh, 10); g.fill();
+  g.fillStyle = '#efe4c8'; g.fillRect(bx, by + 8, 3, bh - 16);
   g.fillStyle = '#fff'; g.textAlign = 'center';
   const hot: Hotspot[] = [];
   lines.forEach((l, k) => {
@@ -852,7 +869,7 @@ function drawCaption(d: Drawer, ch: Chapter, t: number, marks: Map<string, Mark>
       hot.push({ x0, y0: y - fs, x1, y1: y + 6, name: p.name, link: p.link });
     }
   });
-  return { box: [(d.W - maxW) / 2, by, (d.W + maxW) / 2, by + bh], hot };
+  return { box, hot };
 }
 
 /** Labels that persist across frames, one layer per stage. */
@@ -862,6 +879,9 @@ export interface FrameState {
   captionBox: Box | null;
   /** The title card's box and strength last frame, or null with no card, for the label sweep. */
   card: { box: Box; alpha: number } | null;
+  /** cardShift holds how far the title card moved off its usual height, with the chapter and the
+   * layout it was picked for, so it is picked once and the card never jumps. */
+  cardShift: { ch: Chapter; key: string; dy: number } | null;
   /** keepCard is off only in the label sweep's card control, which lets labels lie under the
    * title card. */
   keepCard: boolean;
@@ -871,7 +891,7 @@ export interface FrameState {
 
 /** newFrameState returns the state a stage keeps between frames. */
 export function newFrameState(): FrameState {
-  return { labels: new LabelLayer(), captionBox: null, card: null, keepCard: true, plotNames: null };
+  return { labels: new LabelLayer(), captionBox: null, card: null, cardShift: null, keepCard: true, plotNames: null };
 }
 
 /** drawFrame draws one frame of a chapter at scene time t and returns the person hotspots. */
@@ -884,9 +904,8 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   g.clearRect(0, 0, W, H);
 
   if (input.veiled) {
-    const first = ch.camera.beats.find((b) => 'from' in b) as { from: number } | undefined;
-    const ta = first ? 1 - seg(t, first.from, first.from + 600) : 0;
-    if (ta > 0) drawTitleCard(d, layoutTitleCard(d, ch, input.card ?? { top: null, day: null, kicker: ch.kicker || null }, input.chrome ?? []), ta);
+    const ta = cardAlpha(ch, t);
+    if (ta > 0) drawTitleCard(d, layoutTitleCard(d, input, fs), ta);
     const cap = drawCaption(d, ch, t, new Map((ch.marks ?? []).map((m) => [m.id, m])));
     fs.captionBox = cap.box;
     fs.card = null;
@@ -953,9 +972,8 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   }
 
   // The title over the wide shot, until the first camera move ends its fade.
-  const first = ch.camera.beats.find((b) => 'from' in b) as { from: number } | undefined;
-  const ta = first ? 1 - seg(t, first.from, first.from + 600) : 0;
-  const card = ta > 0 ? layoutTitleCard(d, ch, input.card ?? { top: null, day: null, kicker: ch.kicker || null }, input.chrome ?? []) : null;
+  const ta = cardAlpha(ch, t);
+  const card = ta > 0 ? layoutTitleCard(d, input, fs) : null;
   drawGuns(d, ch, f, t, card ? { box: card.box, alpha: ta } : null);
 
   // Gunfire: smoke drifting ahead of a battery on its schedule.
@@ -1213,10 +1231,12 @@ interface TitleCard {
 
 /** layoutTitleCard lays out the title over the wide shot with its lines: the battle's name and
  * dates above on the opening card, the day card above when the chapter opens an act, and the
- * kicker under it otherwise. Every line shrinks to fit the screen less a margin, and the stack sits
- * below any chrome over its span, such as the ground credit, so it never prints on other text. */
-function layoutTitleCard(d: Drawer, ch: Chapter, lines: TitleLines, chromeBoxes: Box[]): TitleCard {
-  const g = d.g, W = d.W, H = d.H;
+ * kicker under it otherwise. Every line shrinks to fit the screen less a margin. The stack sits
+ * below any chrome over its span, such as the ground credit, so it never prints on other text, and
+ * moves off its usual height when a unit would stand under it there. */
+function layoutTitleCard(d: Drawer, input: DrawInput, fs: FrameState): TitleCard {
+  const g = d.g, W = d.W, H = d.H, ch = input.chapter, chromeBoxes = input.chrome ?? [];
+  const lines: TitleLines = input.card ?? { top: null, day: null, kicker: ch.kicker || null };
   g.save();
   const room = W - 2 * TITLE_MARGIN;
   const fit = (font: (px: number) => string, text: string, px: number, min: number) => {
@@ -1251,20 +1271,32 @@ function layoutTitleCard(d: Drawer, ch: Chapter, lines: TitleLines, chromeBoxes:
   if (lines.day) up = -dayY + dayPx;
   const topY = top ? -up - Math.round(capsPx * 0.9) : 0;
   if (top) up = -topY + topPx;
-  const clear = chromeBoxes
-    .filter((b) => b[1] > -1000 && b[3] > 0 && b[3] < H * 0.5 && b[2] > W / 2 - half && b[0] < W / 2 + half)
-    .reduce((m, b) => Math.max(m, b[3]), 0);
-  const ty = Math.max(H * 0.24 + up - titlePx, clear + up + TITLE_GAP);
+  const over = chromeBoxes.filter((b) => b[1] > -1000 && b[3] > 0 && b[2] > W / 2 - half && b[0] < W / 2 + half);
+  const clear = over.filter((b) => b[3] < H * 0.5).reduce((m, b) => Math.max(m, b[3]), 0);
+  // The title's drop under its baseline, and the kicker's below that.
+  const ky = Math.round((30 * titlePx) / (d.phone ? 30 : 50));
+  const down = kicker ? ky + Math.round(kickPx * 0.3) : Math.round(titlePx * 0.25);
+  const usual = Math.max(H * 0.24 + up - titlePx, clear + up + TITLE_GAP);
+  const boxAt = (y: number): Box => [W / 2 - half - CARD_PAD, y - up - CARD_PAD, W / 2 + half + CARD_PAD, y + down + CARD_PAD];
+  let dy = 0;
+  if (input.views) {
+    // The foot of the card's room is the top of the tallest caption said while it shows, or any
+    // chrome over its span above that.
+    const end = cardEnd(ch), foot = Math.min(H, ...over.filter((b) => b[1] >= H * 0.5).map((b) => b[1]),
+      ...ch.sentences.filter((s) => s.at < end).map((s) => layoutCaption(d, s.text).box[1])) - TITLE_GAP;
+    const key = [W, H, usual, up, down, half, clear, foot, input.views.key].join('|');
+    if (fs.cardShift?.ch !== ch || fs.cardShift.key !== key) {
+      const shift = cardShift(boxAt(usual), clear + TITLE_GAP - CARD_PAD, foot, cardFrames(ch, d.f, input.views.at, W, H, d.phone));
+      fs.cardShift = { ch, key, dy: shift };
+    }
+    dy = fs.cardShift.dy;
+  }
+  const ty = usual + dy;
   const rows: TitleCard['rows'] = [{ text: ch.title, font: serif(titlePx), spacing: 0, y: ty, dim: false }];
   if (lines.day) rows.push({ text: lines.day, font: italic(dayPx), spacing: 0, y: ty + dayY, dim: false });
   if (top) rows.push({ text: top, font: `600 ${topPx}px ${SANS}`, spacing: topSp, y: ty + topY, dim: true });
-  let down = Math.round(titlePx * 0.25);
-  if (kicker) {
-    const ky = Math.round((30 * titlePx) / (d.phone ? 30 : 50));
-    rows.push({ text: kicker, font: `600 ${kickPx}px ${SANS}`, spacing: kickSp, y: ty + ky, dim: false });
-    down = ky + Math.round(kickPx * 0.3);
-  }
-  return { rows, box: [W / 2 - half - CARD_PAD, ty - up - CARD_PAD, W / 2 + half + CARD_PAD, ty + down + CARD_PAD] };
+  if (kicker) rows.push({ text: kicker, font: `600 ${kickPx}px ${SANS}`, spacing: kickSp, y: ty + ky, dim: false });
+  return { rows, box: boxAt(ty) };
 }
 
 /** drawTitleCard draws a laid out title card over a dim wash at the given strength. */

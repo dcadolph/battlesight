@@ -7,10 +7,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
+import { flatProject } from './card.ts';
 import { camAt, stageFit } from './engine.ts';
 import { crossedPlots, placePlotNames, turnAlpha } from './plotnames.ts';
 import { GRAVES_PER_STONE, gravesPerStone, isPlot, PLOT_FADE_PPM, plotAt, plotScaleAlpha, raisedStones, SINGLE_STONE_PPM, stoneRows, wedgeOutline } from './plots.ts';
-import type { Project } from './project.ts';
 import type { Fixture, PlotWedge, Rig, Scene } from './types.ts';
 
 const plot: Fixture & { wedge: PlotWedge } = {
@@ -22,18 +22,6 @@ const plot: Fixture & { wedge: PlotWedge } = {
 const scene = JSON.parse(readFileSync(new URL('../../../../../data/scenes/gettysburg-1863/scene.json', import.meta.url), 'utf8')) as Scene;
 const cemetery = scene.chapters.find((c) => c.id === 'cemetery')!;
 const lots = (cemetery.fixtures ?? []).filter(isPlot);
-
-// flatProject projects as the map does over flat ground: 512 px tiles and a 36.87 degree lens.
-function flatProject(rig: Rig, W: number, H: number): Project {
-  const lat0 = (rig.c[1] * Math.PI) / 180, ppm = (512 * 2 ** rig.z) / (40075016.7 * Math.cos(lat0));
-  const b = (rig.b * Math.PI) / 180, p = (rig.p * Math.PI) / 180, eye = 1.5 * H;
-  return (lon, lat) => {
-    const e = (lon - rig.c[0]) * 111320 * Math.cos(lat0) * ppm, n = (lat - rig.c[1]) * 111320 * ppm;
-    const x = e * Math.cos(b) - n * Math.sin(b), y = e * Math.sin(b) + n * Math.cos(b);
-    const k = eye / (eye + y * Math.sin(p));
-    return [W / 2 + x * k, H / 2 - y * Math.cos(p) * k];
-  };
-}
 
 test('a plot is not there before it is laid and whole after', () => {
   assert.equal(plotAt(plot, 0).laid, 0);

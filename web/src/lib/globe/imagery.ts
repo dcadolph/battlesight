@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { HI_RES_EARTH, TOPOLOGY_BUMP } from '../../data/cities';
 import { allSettled, capLifted, levelBase, levelThresholds } from './levels';
 import { fadeOpacity, loadPicture, retryWait } from './picture';
+import { BASE_OCEAN } from './seams';
 import { drawUnderlayFirst, underlayGeometry } from './underlay';
 
 // IMAGERY_LAYER is the EOX Sentinel-2 cloudless WMTS layer the globe streams.
@@ -485,11 +486,22 @@ export const UNDERLAY_NAME = 'imagery-underlay';
 // sits just under the tiles and above the engine's black back layer at 0.99.
 const UNDERLAY_SCALE = 0.997;
 
-// UNDERLAY_TINT darkens the underlay's ocean to the tiles' ocean. Measured
-// on rendered frames, the stock texture's open ocean is about 2, 3, and 4.5
-// times the tiles' in linear red, green, and blue. Ocean is most of what a
-// gap shows, so the tint matches it and lets land run a little dark.
-const UNDERLAY_TINT = new THREE.Color(0.46, 0.34, 0.24);
+// UNDERLAY_TINT darkens the whole underlay as its ocean needs. Ocean is most
+// of what a gap shows, so the tint matches it and lets land run a little dark.
+const UNDERLAY_TINT = new THREE.Color(...BASE_OCEAN);
+
+// basePictures holds each tile engine's base picture once it has loaded, and
+// basePictureWaiters the function waiting for one that has not.
+const basePictures = new WeakMap<THREE.Object3D, THREE.Texture>();
+const basePictureWaiters = new WeakMap<THREE.Object3D, (picture: THREE.Texture) => void>();
+
+// onBasePicture hands fn the engine's base picture, now or when it loads. Each
+// engine has its own, so no picture is uploaded twice. One fn waits at a time.
+export function onBasePicture(engine: THREE.Object3D, fn: (picture: THREE.Texture) => void): void {
+  const picture = basePictures.get(engine);
+  if (picture) fn(picture);
+  else basePictureWaiters.set(engine, fn);
+}
 
 // addUnderlay puts the self-hosted Earth texture on a sphere just under the
 // tiles, so a tile that has not arrived shows the planet rather than the
@@ -502,6 +514,8 @@ function addUnderlay(engine: TileEngine, radius: number): void {
     texture.colorSpace = THREE.SRGBColorSpace;
     material.map = texture;
     material.needsUpdate = true;
+    basePictures.set(engine, texture);
+    basePictureWaiters.get(engine)?.(texture);
     markBasePictureReady();
   });
   const underlay = new THREE.Mesh(underlayGeometry(radius * UNDERLAY_SCALE), material);

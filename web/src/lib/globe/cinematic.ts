@@ -20,8 +20,9 @@
 import * as THREE from 'three';
 import type { GlobeMethods } from 'react-globe.gl';
 
-import { fadeTileIn, tileEngineOf, UNDERLAY_NAME } from './imagery';
+import { fadeTileIn, onBasePicture, tileEngineOf, UNDERLAY_NAME } from './imagery';
 import { CITY_LIGHTS } from './lights';
+import { HIDE_SEAMS } from './seams';
 
 // City-lights and ocean-mask textures, pulled from the same three-globe CDN
 // the app already uses for the night-sky background, so no new bundled
@@ -255,7 +256,7 @@ function applyRig(scene: THREE.Scene, rig: Rig, sunDir: [number, number, number]
 }
 
 // TILE_PROGRAM_KEY makes every patched tile share one compiled program.
-const TILE_PROGRAM_KEY = 'bs-tile-look-v3';
+const TILE_PROGRAM_KEY = 'bs-tile-look-v4';
 
 // hookTiles patches every tile mesh the engine holds now and every one it
 // adds later, and fades the later ones in. The engine adds a tile only after
@@ -266,12 +267,18 @@ function hookTiles(engine: THREE.Object3D, o: TileLookOpts): void {
     uSunDir: { value: new THREE.Vector3(...o.sun).normalize() },
     uNightMap: { value: night },
     uWaterMap: { value: water },
+    uBaseMap: { value: null as THREE.Texture | null },
+    uBaseReady: { value: 0 },
     uNightInt: { value: o.nightIntensity },
     uDarkLand: { value: o.darkLand },
     uDesert: { value: o.desert },
     uFresInt: { value: o.fresnelIntensity },
     uFresColor: { value: new THREE.Vector3(...o.fresnelColor) },
   };
+  onBasePicture(engine, (picture) => {
+    uniforms.uBaseMap.value = picture;
+    uniforms.uBaseReady.value = 1;
+  });
   const onBeforeCompile = (shader: THREE.WebGLProgramParametersWithUniforms) => {
     Object.assign(shader.uniforms, uniforms);
     shader.vertexShader = 'varying vec3 vBsGeo;\n' + shader.vertexShader.replace(
@@ -313,6 +320,8 @@ varying vec3 vBsGeo;
 uniform vec3 uSunDir;
 uniform sampler2D uNightMap;
 uniform sampler2D uWaterMap;
+uniform sampler2D uBaseMap;
+uniform float uBaseReady;
 uniform float uNightInt;
 uniform float uDarkLand;
 uniform float uDesert;
@@ -338,15 +347,26 @@ const TILE_COORDS = `
   if (abs(gyAlt.x) < abs(gy.x)) gy.x = gyAlt.x;
 `;
 
+// TILE_NIGHT works out how far into the night side a pixel lies: nightMix runs
+// from 0 on the day side to 1 past the terminator.
+const TILE_NIGHT = `
+  vec3 N = normalize(vNormal);
+  vec3 sunV = normalize((viewMatrix * vec4(uSunDir, 0.0)).xyz);
+  float sd = dot(N, sunV);
+  float nightMix = smoothstep(0.08, -0.30, sd);
+`;
+
 // TILE_FRAGMENT_GRADE evens out the land in the photograph before it is lit.
 // Forest is lifted so coastlines and green land read, and bright warm ground
 // is brought down so dunes keep their texture. Each is a gain on the pixel, so
 // neighbors keep their ratio. Water is left alone, and so is polar ice, told
-// from pale desert by its latitude and its lack of warmth.
-const TILE_FRAGMENT_GRADE = `{${TILE_COORDS}
+// from pale desert by its latitude and its lack of warmth. The night side's
+// seams are hidden first, so the base picture is graded the same way.
+const TILE_FRAGMENT_GRADE = `{${TILE_COORDS}${TILE_NIGHT}
   vec3 c = diffuseColor.rgb;
+  float sea = textureGrad(uWaterMap, eq, gx, gy).r;
+  float land = 1.0 - sea;${HIDE_SEAMS}
   float lum = dot(c, vec3(0.2126, 0.7152, 0.0722));
-  float land = 1.0 - textureGrad(uWaterMap, eq, gx, gy).r;
   float lift = mix(uDarkLand, 1.0, smoothstep(0.0, 0.16, lum));
   float warm = smoothstep(0.1, 0.35, (c.r - c.b) / max(c.r, 0.001));
   float polar = smoothstep(0.6, 0.75, abs(gp.y));
@@ -355,13 +375,10 @@ const TILE_FRAGMENT_GRADE = `{${TILE_COORDS}
 }`;
 
 // TILE_FRAGMENT_LOOK adds city lights and the limb glow after lighting.
-const TILE_FRAGMENT_LOOK = `{${TILE_COORDS}  vec3 N = normalize(vNormal);
+const TILE_FRAGMENT_LOOK = `{${TILE_COORDS}${TILE_NIGHT}
   vec3 Vd = normalize(vViewPosition);
-  vec3 sunV = normalize((viewMatrix * vec4(uSunDir, 0.0)).xyz);
-  float sd = dot(N, sunV);
   // City lights ramp up across the terminator onto the night side. Only the
   // city pixels are kept, tinted warm.
-  float nightMix = smoothstep(0.08, -0.30, sd);
   vec3 nraw = textureGrad(uNightMap, eq, gx, gy).rgb;
   ${CITY_LIGHTS}
   gl_FragColor.rgb += vec3(1.0, 0.82, 0.5) * lights * nightMix * uNightInt;

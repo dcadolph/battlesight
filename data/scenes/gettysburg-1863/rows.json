@@ -2,7 +2,7 @@
   {
     "id": "f-first-shot",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "First shot marker (8th Illinois Cavalry picket)",
     "kind": "Person, mark",
     "lat": 39.850972,
@@ -29,7 +29,7 @@
   {
     "id": "f-seminary",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "Lutheran Seminary, Schmucker Hall (the Old Dorm)",
     "kind": "Ground",
     "lat": 39.8321258,
@@ -51,7 +51,7 @@
   {
     "id": "f-mcpherson-barn",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "McPherson barn",
     "kind": "Ground",
     "lat": 39.8369459,
@@ -73,7 +73,7 @@
   {
     "id": "f-herbst-woods",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "Herbst (Reynolds) woods",
     "kind": "Ground",
     "lat": 39.8350701,
@@ -95,7 +95,7 @@
   {
     "id": "f-railroad-cut",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "Railroad cut (middle cut, McPherson's ridge)",
     "kind": "Ground",
     "lat": 39.8379775,
@@ -117,7 +117,7 @@
   {
     "id": "u-buford-div-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "Buford's division (Gamble's and Devin's brigades), deployment the night before",
     "kind": "Marker (tablet) with position text",
     "lat": 39.8351321,
@@ -147,7 +147,7 @@
   {
     "id": "u-gamble-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "Gamble's brigade (1st Brigade, 1st Division, Cavalry Corps)",
     "kind": "Marker (tablet) with position text",
     "lat": 39.835,
@@ -178,7 +178,7 @@
   {
     "id": "u-gamble-report",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "Gamble's brigade, first line and fallback",
     "kind": "Formation",
     "lat": null,
@@ -207,7 +207,7 @@
   {
     "id": "u-8ill-monument",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "8th Illinois Cavalry, 'First line of battle'",
     "kind": "Formation, monument position",
     "lat": 39.835806,
@@ -237,7 +237,7 @@
   {
     "id": "u-devin-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "Devin's brigade (2nd Brigade, 1st Division, Cavalry Corps)",
     "kind": "Marker (tablet) with position text",
     "lat": 39.8451069,
@@ -267,7 +267,7 @@
   {
     "id": "u-devin-report",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "Devin's brigade line",
     "kind": "Formation",
     "lat": null,
@@ -296,7 +296,7 @@
   {
     "id": "u-devin-bachelder",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "Devin's brigade and its skirmishers",
     "kind": "Formation, period troop map",
     "lat": null,
@@ -325,7 +325,7 @@
   {
     "id": "u-buford-report",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "Buford's division, morning fight and Gamble's afternoon stand",
     "kind": "Formation",
     "lat": null,
@@ -355,7 +355,7 @@
   {
     "id": "c-heth-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "Heth's division, War Department tablet",
     "kind": "Marker (tablet) with position text",
     "lat": 39.818611,
@@ -385,7 +385,7 @@
   {
     "id": "c-heth-report",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "Heth's division, first disposition",
     "kind": "Formation",
     "lat": null,
@@ -414,7 +414,7 @@
   {
     "id": "c-archer-advance-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "Archer's brigade, farthest morning advance",
     "kind": "Marker (tablet) with position text",
     "lat": 39.8350194,
@@ -444,7 +444,7 @@
   {
     "id": "c-archer-captured-osm",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "Archer's capture",
     "kind": "Person, mark",
     "lat": 39.8364353,
@@ -474,7 +474,7 @@
   {
     "id": "c-shepard-report",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "Archer's brigade, deployment and repulse",
     "kind": "Formation",
     "lat": null,
@@ -503,7 +503,7 @@
   {
     "id": "c-davis-advance-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "Davis's brigade, farthest morning advance (railroad cut)",
     "kind": "Marker (tablet) with position text",
     "lat": 39.838361,
@@ -533,7 +533,7 @@
   {
     "id": "c-davis-report",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "Davis's brigade, line and repulse",
     "kind": "Formation",
     "lat": null,
@@ -563,7 +563,7 @@
   {
     "id": "u-wadsworth-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "Wadsworth's division (1st Division, First Corps)",
     "kind": "Marker (tablet) with position text",
     "lat": 39.836833,
@@ -594,7 +594,7 @@
   {
     "id": "u-wadsworth-report",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "Wadsworth's division, arrival and first line",
     "kind": "Formation",
     "lat": null,
@@ -624,7 +624,7 @@
   {
     "id": "u-meredith-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "Meredith's Iron Brigade (1st Brigade, 1st Division, First Corps)",
     "kind": "Marker (tablet) with position text",
     "lat": 39.83525,
@@ -655,7 +655,7 @@
   {
     "id": "u-ironbrigade-doubleday",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "Iron Brigade order of battle and the counterattack",
     "kind": "Formation",
     "lat": null,
@@ -684,7 +684,7 @@
   {
     "id": "u-cutler-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "Cutler's brigade (2nd Brigade, 1st Division, First Corps)",
     "kind": "Marker (tablet) with position text",
     "lat": 39.8391625,
@@ -715,7 +715,7 @@
   {
     "id": "u-cutler-report",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "Cutler's brigade, first line",
     "kind": "Formation",
     "lat": null,
@@ -744,7 +744,7 @@
   {
     "id": "u-76ny-monument",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "76th New York, Cutler's right",
     "kind": "Formation, monument position",
     "lat": 39.839917,
@@ -774,7 +774,7 @@
   {
     "id": "u-147ny-monument",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "147th New York, Cutler's left",
     "kind": "Formation, monument position",
     "lat": 39.838111,
@@ -804,7 +804,7 @@
   {
     "id": "u-147ny-west-claim",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "147th New York, position per Stone Sentinels narrative",
     "kind": "Formation",
     "lat": null,
@@ -835,7 +835,7 @@
   {
     "id": "u-reynolds-fell",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "Where Reynolds fell",
     "kind": "Person, mark",
     "lat": 39.834389,
@@ -863,7 +863,7 @@
   {
     "id": "t-reynolds-doubleday",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "When Reynolds fell",
     "kind": "Time",
     "lat": null,
@@ -885,7 +885,7 @@
   {
     "id": "t-reynolds-wadsworth",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "When Reynolds fell",
     "kind": "Time",
     "lat": null,
@@ -907,7 +907,7 @@
   {
     "id": "t-reynolds-howard-dispatch",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "When Reynolds fell",
     "kind": "Time",
     "lat": null,
@@ -929,7 +929,7 @@
   {
     "id": "t-reynolds-howard-report",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "When Reynolds fell",
     "kind": "Time",
     "lat": null,
@@ -951,7 +951,7 @@
   {
     "id": "t-reynolds-abt",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "When Reynolds fell",
     "kind": "Time",
     "lat": null,
@@ -973,7 +973,7 @@
   {
     "id": "t-reynolds-bachelder",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "When Reynolds fell",
     "kind": "Time",
     "lat": null,
@@ -996,7 +996,7 @@
   {
     "id": "c-reynolds-cause-heth",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "What killed Reynolds (Confederate account)",
     "kind": "Claim",
     "lat": null,
@@ -1020,7 +1020,7 @@
   {
     "id": "c-reynolds-cause-nps",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "What killed Reynolds (NPS handbook)",
     "kind": "Claim",
     "lat": null,
@@ -1042,7 +1042,7 @@
   {
     "id": "u-first-corps-hq-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "First Corps headquarters, July 1",
     "kind": "Marker (tablet) with position text",
     "lat": 39.835583,
@@ -1071,7 +1071,7 @@
   {
     "id": "u-6wis-monument",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "6th Wisconsin at the railroad cut",
     "kind": "Formation, monument position",
     "lat": 39.837389,
@@ -1101,7 +1101,7 @@
   {
     "id": "u-dawes-report",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "6th Wisconsin charge on the cut",
     "kind": "Formation",
     "lat": null,
@@ -1130,7 +1130,7 @@
   {
     "id": "u-rrcut-doubleday",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "The railroad cut charge (corps view)",
     "kind": "Formation",
     "lat": null,
@@ -1151,7 +1151,7 @@
   {
     "id": "u-rrcut-bachelder",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "Railroad cut and the morning lines north of the pike",
     "kind": "Formation, period troop map",
     "lat": null,
@@ -1173,7 +1173,7 @@
   {
     "id": "c-rrcut-nps",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "Railroad cut (NPS handbook)",
     "kind": "Claim",
     "lat": null,
@@ -1195,7 +1195,7 @@
   {
     "id": "c-rrcut-abt",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "Railroad cut (Trust map page)",
     "kind": "Claim",
     "lat": null,
@@ -1217,7 +1217,7 @@
   {
     "id": "c-morning-nps",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "Opening of the fight (NPS handbook)",
     "kind": "Formation",
     "lat": null,
@@ -1238,7 +1238,7 @@
   {
     "id": "c-morning-abt",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "Opening of the fight (Trust article)",
     "kind": "Formation",
     "lat": null,
@@ -1259,7 +1259,7 @@
   {
     "id": "n-archer-prisoners",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "Prisoners taken from Archer's brigade",
     "kind": "Number",
     "lat": null,
@@ -1283,7 +1283,7 @@
   {
     "id": "g-ironbrigade-report",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "Iron Brigade report",
     "kind": "Formation",
     "lat": null,
@@ -1310,7 +1310,7 @@
   {
     "id": "g-bachelder-rights",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "Rights line for the Bachelder first day sheet",
     "kind": "Claim",
     "lat": null,
@@ -1331,7 +1331,7 @@
   {
     "id": "f-oak-hill",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Oak Hill",
     "kind": "Ground",
     "lat": 39.8499423,
@@ -1353,7 +1353,7 @@
   {
     "id": "f-barlow-knoll",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Barlow's Knoll (Blocher's Knoll)",
     "kind": "Ground",
     "lat": 39.8461922,
@@ -1375,7 +1375,7 @@
   {
     "id": "f-gatehouse",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 13,
     "piece": "Evergreen Cemetery gatehouse, Cemetery Hill",
     "kind": "Ground",
     "lat": 39.8207819,
@@ -1397,7 +1397,7 @@
   {
     "id": "f-cemetery-hill",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Cemetery Hill summit",
     "kind": "Ground",
     "lat": 39.8217575,
@@ -1420,7 +1420,7 @@
   {
     "id": "u-11corps-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Eleventh Corps line north of town",
     "kind": "Marker (tablet) with position text",
     "lat": 39.842944,
@@ -1451,7 +1451,7 @@
   {
     "id": "u-schurz-report",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Eleventh Corps deployment north of town",
     "kind": "Formation",
     "lat": null,
@@ -1480,7 +1480,7 @@
   {
     "id": "u-11corps-bachelder",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Eleventh Corps line north of town",
     "kind": "Formation, period troop map",
     "lat": null,
@@ -1510,7 +1510,7 @@
   {
     "id": "u-barlow-div-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Barlow's division on the knoll",
     "kind": "Marker (tablet) with position text",
     "lat": 39.844889,
@@ -1541,7 +1541,7 @@
   {
     "id": "u-ames-brigade-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Ames's brigade (2nd Brigade, 1st Division, Eleventh Corps)",
     "kind": "Marker (tablet) with position text",
     "lat": 39.8451339,
@@ -1572,7 +1572,7 @@
   {
     "id": "u-vongilsa-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Von Gilsa's brigade (1st Brigade, 1st Division, Eleventh Corps)",
     "kind": "Marker (tablet) with position text",
     "lat": 39.821583,
@@ -1602,7 +1602,7 @@
   {
     "id": "u-ames-report",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Barlow's division, collapse",
     "kind": "Formation",
     "lat": null,
@@ -1631,7 +1631,7 @@
   {
     "id": "u-schimmelfennig-brigade-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Von Amsberg's brigade (1st Brigade, 3rd Division, Eleventh Corps, Schimmelfennig's former brigade)",
     "kind": "Marker (tablet) with position text",
     "lat": 39.8407646,
@@ -1662,7 +1662,7 @@
   {
     "id": "u-schurz-div-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Schurz's (Schimmelfennig's) division",
     "kind": "Marker (tablet) with position text",
     "lat": 39.8410042,
@@ -1693,7 +1693,7 @@
   {
     "id": "u-krzyzanowski-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Krzyzanowski's brigade (2nd Brigade, 3rd Division, Eleventh Corps)",
     "kind": "Marker (tablet) with position text",
     "lat": 39.8434201,
@@ -1724,7 +1724,7 @@
   {
     "id": "u-coster-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Coster's brigade, brickyard stand",
     "kind": "Marker (tablet) with position text",
     "lat": 39.835139,
@@ -1755,7 +1755,7 @@
   {
     "id": "c-rodes-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 3,
     "piece": "Rodes's division on Oak Hill",
     "kind": "Marker (tablet) with position text",
     "lat": 39.848333,
@@ -1785,7 +1785,7 @@
   {
     "id": "c-rodes-report",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Rodes's division arrival and deployment",
     "kind": "Formation",
     "lat": null,
@@ -1814,7 +1814,7 @@
   {
     "id": "c-rodes-bachelder",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Rodes's division and Carter's artillery around Oak Hill",
     "kind": "Formation, period troop map",
     "lat": null,
@@ -1843,7 +1843,7 @@
   {
     "id": "c-iverson-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Iverson's brigade attack",
     "kind": "Marker (tablet) with position text",
     "lat": 39.8478378,
@@ -1873,7 +1873,7 @@
   {
     "id": "c-daniel-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Daniel's brigade line",
     "kind": "Marker (tablet) with position text",
     "lat": null,
@@ -1902,7 +1902,7 @@
   {
     "id": "c-doles-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Doles's brigade in the plain",
     "kind": "Marker (tablet) with position text",
     "lat": null,
@@ -1931,7 +1931,7 @@
   {
     "id": "c-ewell-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Ewell's Second Corps tablet",
     "kind": "Marker (tablet) with position text",
     "lat": 39.847722,
@@ -1961,7 +1961,7 @@
   {
     "id": "c-early-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Early's division tablet",
     "kind": "Marker (tablet) with position text",
     "lat": 39.829028,
@@ -1991,7 +1991,7 @@
   {
     "id": "c-early-report",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Early's division deployment and attack",
     "kind": "Formation",
     "lat": null,
@@ -2020,7 +2020,7 @@
   {
     "id": "c-gordon-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Gordon's brigade attack on the knoll",
     "kind": "Marker (tablet) with position text",
     "lat": null,
@@ -2049,7 +2049,7 @@
   {
     "id": "c-hays-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Hays's brigade into town",
     "kind": "Marker (tablet) with position text",
     "lat": null,
@@ -2078,7 +2078,7 @@
   {
     "id": "c-ewell-report",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Ewell's corps attack and the halt before Cemetery Hill",
     "kind": "Formation",
     "lat": null,
@@ -2107,7 +2107,7 @@
   {
     "id": "c-hill-report",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Hill's corps, deployment and Pender's advance",
     "kind": "Formation",
     "lat": null,
@@ -2135,7 +2135,7 @@
   {
     "id": "c-pender-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Pender's division tablet",
     "kind": "Marker (tablet) with position text",
     "lat": 39.82175,
@@ -2165,7 +2165,7 @@
   {
     "id": "c-perrin-report",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Perrin's brigade at the seminary",
     "kind": "Formation",
     "lat": null,
@@ -2193,7 +2193,7 @@
   {
     "id": "c-perrin-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Perrin's brigade",
     "kind": "Marker (tablet) with position text",
     "lat": null,
@@ -2222,7 +2222,7 @@
   {
     "id": "c-scales-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Scales's brigade",
     "kind": "Marker (tablet) with position text",
     "lat": null,
@@ -2251,7 +2251,7 @@
   {
     "id": "c-pettigrew-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Pettigrew's brigade in the woods",
     "kind": "Marker (tablet) with position text",
     "lat": null,
@@ -2280,7 +2280,7 @@
   {
     "id": "c-brockenbrough-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Brockenbrough's brigade at McPherson's ridge",
     "kind": "Marker (tablet) with position text",
     "lat": null,
@@ -2309,7 +2309,7 @@
   {
     "id": "u-stone-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Stone's brigade at the McPherson buildings",
     "kind": "Marker (tablet) with position text",
     "lat": 39.837528,
@@ -2339,7 +2339,7 @@
   {
     "id": "u-biddle-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Biddle's brigade left of the woods",
     "kind": "Marker (tablet) with position text",
     "lat": 39.831681,
@@ -2370,7 +2370,7 @@
   {
     "id": "u-baxter-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Baxter's brigade on Oak Ridge",
     "kind": "Marker (tablet) with position text",
     "lat": 39.842667,
@@ -2401,7 +2401,7 @@
   {
     "id": "u-paul-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Paul's brigade on Oak Ridge",
     "kind": "Marker (tablet) with position text",
     "lat": 39.8415,
@@ -2432,7 +2432,7 @@
   {
     "id": "u-seminary-last-stand",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "First Corps last stand at the seminary",
     "kind": "Works",
     "lat": null,
@@ -2453,7 +2453,7 @@
   {
     "id": "u-seminary-bachelder",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "First Corps around the seminary",
     "kind": "Formation, period troop map",
     "lat": null,
@@ -2483,7 +2483,7 @@
   {
     "id": "u-howard-retreat",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Order to fall back and arrival on Cemetery Hill",
     "kind": "Path",
     "lat": null,
@@ -2509,7 +2509,7 @@
   {
     "id": "u-schurz-retreat",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Eleventh Corps retreat through the town",
     "kind": "Path",
     "lat": null,
@@ -2538,7 +2538,7 @@
   {
     "id": "u-wadsworth-retire",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "First Division, time of retirement",
     "kind": "Time",
     "lat": null,
@@ -2560,7 +2560,7 @@
   {
     "id": "u-doubleday-retire",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "First Corps, time of retreat",
     "kind": "Time",
     "lat": null,
@@ -2582,7 +2582,7 @@
   {
     "id": "c-rout-nps",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Rout and rally (NPS handbook)",
     "kind": "Path",
     "lat": null,
@@ -2606,7 +2606,7 @@
   {
     "id": "u-howard-hq-cemetery",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Howard's headquarters and reserve on Cemetery Hill",
     "kind": "Formation",
     "lat": null,
@@ -2627,7 +2627,7 @@
   {
     "id": "u-steinwehr-bachelder",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Steinwehr's reserve on Cemetery Hill",
     "kind": "Formation, period troop map",
     "lat": null,
@@ -2656,7 +2656,7 @@
   {
     "id": "u-steinwehr-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Steinwehr's division on Cemetery Hill",
     "kind": "Marker (tablet) with position text",
     "lat": null,
@@ -2685,7 +2685,7 @@
   {
     "id": "u-hancock-arrival",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Hancock's arrival and the Cemetery Hill line",
     "kind": "Formation",
     "lat": null,
@@ -2707,7 +2707,7 @@
   {
     "id": "t-hancock-howard-dispatch",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Hancock's arrival per Howard's same-day dispatch",
     "kind": "Time",
     "lat": null,
@@ -2729,7 +2729,7 @@
   {
     "id": "t-hancock-howard-report",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Hancock's arrival per Howard's report",
     "kind": "Time",
     "lat": null,
@@ -2751,7 +2751,7 @@
   {
     "id": "u-howard-statue-claim",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Howard's rally point per Stone Sentinels",
     "kind": "Person, mark",
     "lat": 39.821944,
@@ -2781,7 +2781,7 @@
   {
     "id": "q-lee-practicable",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Lee's instruction to Ewell (exact words)",
     "kind": "Claim",
     "lat": null,
@@ -2803,7 +2803,7 @@
   {
     "id": "q-lee-outline",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Lee's outline report on the halt",
     "kind": "Claim",
     "lat": null,
@@ -2825,7 +2825,7 @@
   {
     "id": "q-nps-press",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Lee's order to Ewell (NPS handbook)",
     "kind": "Claim",
     "lat": null,
@@ -2847,7 +2847,7 @@
   {
     "id": "q-abt-practicable",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Lee's order to Ewell (Trust article)",
     "kind": "Claim",
     "lat": null,
@@ -2869,7 +2869,7 @@
   {
     "id": "c-barlow-knoll-abt",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Barlow's Knoll (Trust map page)",
     "kind": "Formation",
     "lat": null,
@@ -2890,7 +2890,7 @@
   {
     "id": "g-barlow-report",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Barlow's own report",
     "kind": "Formation",
     "lat": null,
@@ -2917,7 +2917,7 @@
   {
     "id": "g-schimmelfennig-krzyzanowski",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Schimmelfennig's and Krzyzanowski's brigade reports",
     "kind": "Formation",
     "lat": null,
@@ -2944,7 +2944,7 @@
   {
     "id": "g-doles-coord",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Coordinates for the Doles, Perrin, Scales, Pettigrew, Brockenbrough, Hays, Daniel, and Steinwehr tablets",
     "kind": "Marker (tablet) with position text",
     "lat": null,
@@ -2965,7 +2965,7 @@
   {
     "id": "c-pickett-div-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Pickett's Division, War Department tablet",
     "kind": "Marker (tablet) with position text",
     "lat": 39.813056,
@@ -2994,7 +2994,7 @@
   {
     "id": "c-kemper-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Kemper's brigade, step-off",
     "kind": "Marker (tablet) with position text",
     "lat": 39.812667,
@@ -3023,7 +3023,7 @@
   {
     "id": "c-garnett-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Garnett's brigade, step-off",
     "kind": "Marker (tablet) with position text",
     "lat": 39.8135,
@@ -3052,7 +3052,7 @@
   {
     "id": "c-armistead-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Armistead's brigade, step-off",
     "kind": "Marker (tablet) with position text",
     "lat": 39.812528,
@@ -3081,7 +3081,7 @@
   {
     "id": "c-kemper-right-anchor",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 10,
     "piece": "Kemper's brigade, right flank at step-off",
     "kind": "Formation anchor",
     "lat": 39.8084919,
@@ -3112,7 +3112,7 @@
   {
     "id": "c-pickett-bachelder",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Pickett's Division (Kemper, Garnett, Armistead) during the cannonade",
     "kind": "Formation, period troop map",
     "lat": null,
@@ -3140,7 +3140,7 @@
   {
     "id": "c-pickett-formation-longstreet",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Pickett's Division formation and aiming point",
     "kind": "Formation",
     "lat": null,
@@ -3168,7 +3168,7 @@
   {
     "id": "c-assault-order-lee",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Order of the assaulting column",
     "kind": "Formation",
     "lat": null,
@@ -3189,7 +3189,7 @@
   {
     "id": "c-garnett-peyton-start",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Garnett's brigade position and ground",
     "kind": "Formation",
     "lat": null,
@@ -3217,7 +3217,7 @@
   {
     "id": "c-armistead-aylett-start",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Armistead's brigade as second line",
     "kind": "Formation",
     "lat": null,
@@ -3246,7 +3246,7 @@
   {
     "id": "c-kemper-report",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Kemper's brigade report",
     "kind": "Formation",
     "lat": null,
@@ -3273,7 +3273,7 @@
   {
     "id": "c-heth-div-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Heth's Division under Pettigrew, War Department tablet",
     "kind": "Marker (tablet) with position text",
     "lat": 39.818611,
@@ -3302,7 +3302,7 @@
   {
     "id": "c-pettigrew-bde-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 10,
     "piece": "Pettigrew's brigade under Marshall",
     "kind": "Marker (tablet) with position text",
     "lat": 39.8175315,
@@ -3331,7 +3331,7 @@
   {
     "id": "c-archer-bde-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Archer's brigade under Fry",
     "kind": "Marker (tablet) with position text",
     "lat": 39.8169682,
@@ -3360,7 +3360,7 @@
   {
     "id": "c-davis-bde-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Davis's brigade",
     "kind": "Marker (tablet) with position text",
     "lat": 39.818389,
@@ -3389,7 +3389,7 @@
   {
     "id": "c-brockenbrough-bde-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Brockenbrough's brigade",
     "kind": "Marker (tablet) with position text",
     "lat": 39.8194811,
@@ -3418,7 +3418,7 @@
   {
     "id": "c-pettigrew-div-davis",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Pettigrew's command: order and step-off ground",
     "kind": "Formation",
     "lat": null,
@@ -3446,7 +3446,7 @@
   {
     "id": "c-pettigrew-bachelder",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Heth's Division (Pettigrew) and Pender's (Trimble) on Seminary Ridge",
     "kind": "Formation, period troop map",
     "lat": null,
@@ -3468,7 +3468,7 @@
   {
     "id": "c-pettigrew-shift",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Pettigrew's right closes on Pickett",
     "kind": "Path",
     "lat": null,
@@ -3493,7 +3493,7 @@
   {
     "id": "c-archer-fry-shepard",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Archer's brigade (Fry) connects with Pickett's left",
     "kind": "Path",
     "lat": null,
@@ -3521,7 +3521,7 @@
   {
     "id": "c-trimble-lane",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 10,
     "piece": "Lane's brigade and Lowrance under Trimble, behind Pettigrew's right",
     "kind": "Formation",
     "lat": null,
@@ -3549,7 +3549,7 @@
   {
     "id": "c-trimble-lowrance",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Lowrance (Scales's brigade) behind Poague's guns",
     "kind": "Formation",
     "lat": null,
@@ -3578,7 +3578,7 @@
   {
     "id": "c-pender-div-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Pender's Division under Trimble",
     "kind": "Marker (tablet) with position text",
     "lat": 39.82175,
@@ -3607,7 +3607,7 @@
   {
     "id": "c-lane-bde-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Lane's brigade",
     "kind": "Marker (tablet) with position text",
     "lat": 39.8208551,
@@ -3636,7 +3636,7 @@
   {
     "id": "c-scales-bde-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Scales's brigade under Lowrance",
     "kind": "Marker (tablet) with position text",
     "lat": 39.8204594,
@@ -3665,7 +3665,7 @@
   {
     "id": "c-wilcox-report",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Wilcox's brigade supporting the guns",
     "kind": "Formation",
     "lat": null,
@@ -3694,7 +3694,7 @@
   {
     "id": "c-wilcox-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 7,
     "piece": "Wilcox's brigade",
     "kind": "Marker (tablet) with position text",
     "lat": 39.8088968,
@@ -3723,7 +3723,7 @@
   {
     "id": "c-lang-report",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Perry's (Florida) brigade under Lang",
     "kind": "Formation",
     "lat": null,
@@ -3753,7 +3753,7 @@
   {
     "id": "c-perry-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Perry's brigade under Lang",
     "kind": "Marker (tablet) with position text",
     "lat": 39.811111,
@@ -3782,7 +3782,7 @@
   {
     "id": "c-supports-bachelder",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Wilcox and Perry (Lang) on the sheet",
     "kind": "Formation, period troop map",
     "lat": null,
@@ -3804,7 +3804,7 @@
   {
     "id": "p-shift-left-abt",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Lane of the advance: Pickett shifts left",
     "kind": "Path",
     "lat": null,
@@ -3833,7 +3833,7 @@
   {
     "id": "p-shift-left-handbook",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Lane of the advance: northeast, then east, toward the copse",
     "kind": "Path",
     "lat": null,
@@ -3861,7 +3861,7 @@
   {
     "id": "p-codori-copse-handbook",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Pickett's brigades pass either side of Codori and turn toward the copse",
     "kind": "Path",
     "lat": null,
@@ -3889,7 +3889,7 @@
   {
     "id": "p-ravine-halt",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Halt in a ravine halfway across",
     "kind": "Path",
     "lat": null,
@@ -3915,7 +3915,7 @@
   {
     "id": "p-davis-oblique",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Pettigrew's division told to guide right and oblique left",
     "kind": "Path",
     "lat": null,
@@ -3942,7 +3942,7 @@
   {
     "id": "p-supports-straight",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Wilcox and Lang go straight while Pickett obliques",
     "kind": "Path",
     "lat": null,
@@ -3967,7 +3967,7 @@
   {
     "id": "f-angle-nps",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "The stone wall and the Angle",
     "kind": "Works",
     "lat": null,
@@ -3988,7 +3988,7 @@
   {
     "id": "f-angle-point",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "The Angle (Stone Sentinels point)",
     "kind": "Works",
     "lat": 39.813194,
@@ -4010,7 +4010,7 @@
   {
     "id": "f-wall-geometry",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 10,
     "piece": "Stone wall at the Angle, today's line and its bend",
     "kind": "Works",
     "lat": 39.8134452,
@@ -4032,7 +4032,7 @@
   {
     "id": "f-wall-peyton",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "The wall and the advance line in front of it, from the attacker",
     "kind": "Works",
     "lat": null,
@@ -4053,7 +4053,7 @@
   {
     "id": "f-copse",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 10,
     "piece": "The copse of trees",
     "kind": "Ground",
     "lat": 39.812472,
@@ -4075,7 +4075,7 @@
   {
     "id": "f-codori",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Codori farm",
     "kind": "Ground",
     "lat": 39.8108923,
@@ -4097,7 +4097,7 @@
   {
     "id": "f-emmitsburg-road",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Emmitsburg Road in front of the Angle",
     "kind": "Obstacle",
     "lat": 39.8137679,
@@ -4119,7 +4119,7 @@
   {
     "id": "f-road-fences-abt",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Post-and-rail fences on both sides of the road",
     "kind": "Obstacle",
     "lat": null,
@@ -4140,7 +4140,7 @@
   {
     "id": "f-road-fences-peyton",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Three post and rail fences crossed by Garnett",
     "kind": "Obstacle",
     "lat": null,
@@ -4161,7 +4161,7 @@
   {
     "id": "f-ziegler-grove",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Ziegler's Grove",
     "kind": "Ground",
     "lat": 39.8152078,
@@ -4183,7 +4183,7 @@
   {
     "id": "f-bryan-barn",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Bryan (Brian) barn",
     "kind": "Ground",
     "lat": 39.8155079,
@@ -4205,7 +4205,7 @@
   {
     "id": "f-bliss-farm",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Bliss farm buildings burned on July 3",
     "kind": "Ground",
     "lat": 39.8170014,
@@ -4227,7 +4227,7 @@
   {
     "id": "f-spangler-barn",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Spangler barn",
     "kind": "Ground",
     "lat": 39.8084919,
@@ -4249,7 +4249,7 @@
   {
     "id": "f-peach-orchard",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "The Peach Orchard",
     "kind": "Ground",
     "lat": 39.7996571,
@@ -4271,7 +4271,7 @@
   {
     "id": "u-crest-order-hunt",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Order of Second Corps batteries on the crest, July 3",
     "kind": "Gun line",
     "lat": null,
@@ -4298,7 +4298,7 @@
   {
     "id": "u-hazard-sketch",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Hazard's inclosure: Second Corps batteries and divisions",
     "kind": "Gun line, period sketch",
     "lat": null,
@@ -4324,7 +4324,7 @@
   {
     "id": "u-hall-diagram",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Hall's diagram of the attack on his front",
     "kind": "Formation, period sketch",
     "lat": null,
@@ -4351,7 +4351,7 @@
   {
     "id": "u-gibbon-order",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Gibbon's division in line",
     "kind": "Formation",
     "lat": null,
@@ -4380,7 +4380,7 @@
   {
     "id": "u-webb-two-lines",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Webb's brigade at the wall: two lines",
     "kind": "Formation",
     "lat": null,
@@ -4408,7 +4408,7 @@
   {
     "id": "u-webb-report",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Webb's brigade dispositions in the assault",
     "kind": "Formation",
     "lat": null,
@@ -4435,7 +4435,7 @@
   {
     "id": "u-webb-hq",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Webb's brigade (69th, 71st, 72nd, 106th Pennsylvania)",
     "kind": "Formation, monument position",
     "lat": 39.813028,
@@ -4490,7 +4490,7 @@
   {
     "id": "u-hall-hq",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 10,
     "piece": "Hall's brigade (59th NY, 7th MI, 20th MA, 42nd NY, 19th MA)",
     "kind": "Formation, monument position",
     "lat": 39.811806,
@@ -4551,7 +4551,7 @@
   {
     "id": "u-harrow-hq",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Harrow's brigade (19th ME, 15th MA, 1st MN, 82nd NY)",
     "kind": "Formation, monument position",
     "lat": 39.810722,
@@ -4606,7 +4606,7 @@
   {
     "id": "u-reserve-gap",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "The reserve that closed the gap at Webb's front",
     "kind": "Formation",
     "lat": null,
@@ -4634,7 +4634,7 @@
   {
     "id": "u-hays-wall",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Hays's division behind the stone wall",
     "kind": "Formation",
     "lat": null,
@@ -4662,7 +4662,7 @@
   {
     "id": "u-hays-div",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 10,
     "piece": "Hays's division headquarters",
     "kind": "Formation, monument position",
     "lat": 39.815139,
@@ -4691,7 +4691,7 @@
   {
     "id": "u-smyth-hq",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Smyth's brigade (14th CT, 1st DE, 12th NJ, 108th NY with Woodruff)",
     "kind": "Formation, monument position",
     "lat": 39.814472,
@@ -4746,7 +4746,7 @@
   {
     "id": "u-willard-hq",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Willard's brigade under Sherrill, then Bull (125th, 126th, 111th, 39th New York)",
     "kind": "Formation, monument position",
     "lat": 39.815278,
@@ -4801,7 +4801,7 @@
   {
     "id": "u-willard-bull",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Willard's brigade moved up from support to the crest",
     "kind": "Formation",
     "lat": null,
@@ -4829,7 +4829,7 @@
   {
     "id": "u-8ohio",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "8th Ohio on the north flank",
     "kind": "Formation, monument position",
     "lat": 39.816056,
@@ -4858,7 +4858,7 @@
   {
     "id": "u-8ohio-sawyer",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "8th Ohio flank attack",
     "kind": "Formation",
     "lat": null,
@@ -4886,7 +4886,7 @@
   {
     "id": "u-stannard-report",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Stannard's Vermont brigade swings onto the flank",
     "kind": "Formation",
     "lat": null,
@@ -4914,7 +4914,7 @@
   {
     "id": "u-stannard-hancock",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Vermont regiments posted forward in a grove",
     "kind": "Formation",
     "lat": null,
@@ -4942,7 +4942,7 @@
   {
     "id": "u-13vt",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "13th Vermont",
     "kind": "Formation, monument position",
     "lat": 39.809667,
@@ -4971,7 +4971,7 @@
   {
     "id": "u-14vt",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "14th Vermont",
     "kind": "Formation, monument position",
     "lat": 39.808833,
@@ -5000,7 +5000,7 @@
   {
     "id": "u-16vt",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "16th Vermont (monument moved)",
     "kind": "Formation, monument position",
     "lat": 39.809139,
@@ -5031,7 +5031,7 @@
   {
     "id": "u-stannard-hq",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Stannard's brigade headquarters",
     "kind": "Formation, monument position",
     "lat": 39.8093021,
@@ -5059,7 +5059,7 @@
   {
     "id": "u-cushing",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 10,
     "piece": "Cushing's battery (A, 4th U.S.)",
     "kind": "Gun line, monument position",
     "lat": 39.813167,
@@ -5088,7 +5088,7 @@
   {
     "id": "u-arnold",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 10,
     "piece": "Arnold's battery (A, 1st Rhode Island)",
     "kind": "Gun line, monument position",
     "lat": 39.813556,
@@ -5117,7 +5117,7 @@
   {
     "id": "u-brown",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 10,
     "piece": "Brown's battery (B, 1st Rhode Island) under Perrin",
     "kind": "Gun line, monument position",
     "lat": 39.812306,
@@ -5146,7 +5146,7 @@
   {
     "id": "u-cowan",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Cowan's battery (1st New York Independent)",
     "kind": "Gun line, monument position",
     "lat": 39.812361,
@@ -5175,7 +5175,7 @@
   {
     "id": "u-rorty",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 10,
     "piece": "Rorty's battery (B, 1st New York)",
     "kind": "Gun line, monument position",
     "lat": 39.810639,
@@ -5204,7 +5204,7 @@
   {
     "id": "u-woodruff",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 10,
     "piece": "Woodruff's battery (I, 1st U.S.) in Ziegler's Grove",
     "kind": "Gun line, monument position",
     "lat": 39.8163935,
@@ -5233,7 +5233,7 @@
   {
     "id": "u-hazard-bde",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Second Corps artillery brigade (Hazard)",
     "kind": "Gun line, monument position",
     "lat": 39.813194,
@@ -5262,7 +5262,7 @@
   {
     "id": "u-reserve-batteries-hunt",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Artillery Reserve batteries rushed to the Second Corps front",
     "kind": "Gun line",
     "lat": null,
@@ -5308,7 +5308,7 @@
   {
     "id": "u-mcgilvery-line",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "McGilvery's line of 39 guns",
     "kind": "Gun line",
     "lat": null,
@@ -5393,7 +5393,7 @@
   {
     "id": "u-mcgilvery-hq",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "McGilvery's brigade tablet",
     "kind": "Gun line, monument position",
     "lat": 39.804,
@@ -5421,7 +5421,7 @@
   {
     "id": "u-flank-guns-peyton",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Union guns on the mountain enfilading Pickett",
     "kind": "Fire",
     "lat": null,
@@ -5447,7 +5447,7 @@
   {
     "id": "u-flank-guns-osborn",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Cemetery Hill guns fire into the left of the column",
     "kind": "Fire",
     "lat": null,
@@ -5473,7 +5473,7 @@
   {
     "id": "u-canister-gibbon",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Canister and musketry at the wall",
     "kind": "Fire",
     "lat": null,
@@ -5499,7 +5499,7 @@
   {
     "id": "x-hancock-wounded",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Hancock wounded",
     "kind": "Person, mark",
     "lat": 39.808778,
@@ -5525,7 +5525,7 @@
   {
     "id": "x-armistead-fell",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Where Armistead fell",
     "kind": "Person, mark",
     "lat": 39.813194,
@@ -5552,7 +5552,7 @@
   {
     "id": "x-garnett-fell",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Where Garnett fell",
     "kind": "Person, mark",
     "lat": null,
@@ -5578,7 +5578,7 @@
   {
     "id": "x-gibbon-wounded",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Gibbon wounded on his left",
     "kind": "Person",
     "lat": null,
@@ -5604,7 +5604,7 @@
   {
     "id": "a-pendleton-line",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Confederate First Corps gun line, right to left",
     "kind": "Gun line",
     "lat": null,
@@ -5630,7 +5630,7 @@
   {
     "id": "a-alexander-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 10,
     "piece": "Alexander's battalion on the line",
     "kind": "Gun line",
     "lat": 39.7996571,
@@ -5660,7 +5660,7 @@
   {
     "id": "a-eshleman-miller",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Washington Artillery near the Peach Orchard and the signal guns",
     "kind": "Gun line",
     "lat": null,
@@ -5687,7 +5687,7 @@
   {
     "id": "a-dearing",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Dearing's battalion in front of Pickett's target",
     "kind": "Gun line",
     "lat": null,
@@ -5715,7 +5715,7 @@
   {
     "id": "a-poague",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Poague's battalion",
     "kind": "Gun line",
     "lat": null,
@@ -5744,7 +5744,7 @@
   {
     "id": "a-handbook-140",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "About 140 guns from the Peach Orchard to the Seminary",
     "kind": "Gun line",
     "lat": null,
@@ -5770,7 +5770,7 @@
   {
     "id": "a-bachelder-batteries",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Confederate batteries on the sheet",
     "kind": "Gun line, period troop map",
     "lat": null,
@@ -5797,7 +5797,7 @@
   {
     "id": "n-strength-abt",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "How many stepped off",
     "kind": "Number",
     "lat": null,
@@ -5819,7 +5819,7 @@
   {
     "id": "n-strength-nps",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "How many stepped off",
     "kind": "Number",
     "lat": null,
@@ -5841,7 +5841,7 @@
   {
     "id": "n-strength-hancock",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "How many stepped off (Union estimate)",
     "kind": "Number",
     "lat": null,
@@ -5865,7 +5865,7 @@
   {
     "id": "n-strength-mcgilvery",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "How many stepped off (Union estimate)",
     "kind": "Number",
     "lat": null,
@@ -5889,7 +5889,7 @@
   {
     "id": "n-strength-handbook",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Longstreet's objection, and Pettigrew and Trimble's strength",
     "kind": "Number",
     "lat": null,
@@ -5911,7 +5911,7 @@
   {
     "id": "n-pickett-strength-abt-map",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Pickett's division strength",
     "kind": "Number",
     "lat": null,
@@ -5933,7 +5933,7 @@
   {
     "id": "n-pickett-strength-abt-art",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Pickett's division strength",
     "kind": "Number",
     "lat": null,
@@ -5955,7 +5955,7 @@
   {
     "id": "n-garnett-strength",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Garnett's brigade strength and loss",
     "kind": "Number",
     "lat": null,
@@ -5977,7 +5977,7 @@
   {
     "id": "n-reached-wall-count",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "How many reached the wall",
     "kind": "Number",
     "lat": null,
@@ -5999,7 +5999,7 @@
   {
     "id": "n-reached-wall-pickett-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "How many reached the wall (qualitative)",
     "kind": "Claim",
     "lat": null,
@@ -6021,7 +6021,7 @@
   {
     "id": "n-reached-wall-pettigrew-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "How many reached the wall (qualitative)",
     "kind": "Claim",
     "lat": null,
@@ -6043,7 +6043,7 @@
   {
     "id": "n-reached-wall-peyton",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "How many came back to Garnett's start",
     "kind": "Claim",
     "lat": null,
@@ -6065,7 +6065,7 @@
   {
     "id": "n-crossed-nps",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "How many crossed the wall with Armistead",
     "kind": "Number",
     "lat": null,
@@ -6087,7 +6087,7 @@
   {
     "id": "n-crossed-handbook",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "How many crossed the wall with Armistead",
     "kind": "Number",
     "lat": null,
@@ -6109,7 +6109,7 @@
   {
     "id": "n-crossed-abt-map",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "How many pierced the line",
     "kind": "Number",
     "lat": null,
@@ -6131,7 +6131,7 @@
   {
     "id": "n-crossed-abt-art",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "How many crossed the wall with Armistead",
     "kind": "Number",
     "lat": null,
@@ -6153,7 +6153,7 @@
   {
     "id": "n-crossed-webb",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "How many crossed the wall with Armistead (defender's count)",
     "kind": "Number",
     "lat": null,
@@ -6177,7 +6177,7 @@
   {
     "id": "n-front-width",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Width of the front at step-off",
     "kind": "Measure",
     "lat": null,
@@ -6199,7 +6199,7 @@
   {
     "id": "n-front-width-hancock",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Width of the front at the Union line",
     "kind": "Claim",
     "lat": null,
@@ -6221,7 +6221,7 @@
   {
     "id": "n-dist-peyton",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Distance crossed",
     "kind": "Measure",
     "lat": null,
@@ -6243,7 +6243,7 @@
   {
     "id": "n-dist-pickett-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Distance crossed",
     "kind": "Measure",
     "lat": null,
@@ -6265,7 +6265,7 @@
   {
     "id": "n-dist-aylett",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Distance crossed",
     "kind": "Measure",
     "lat": null,
@@ -6287,7 +6287,7 @@
   {
     "id": "n-dist-lowrance",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Distance crossed",
     "kind": "Measure",
     "lat": null,
@@ -6309,7 +6309,7 @@
   {
     "id": "n-dist-lane",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Distance crossed",
     "kind": "Measure",
     "lat": null,
@@ -6331,7 +6331,7 @@
   {
     "id": "n-dist-pender-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Distance crossed",
     "kind": "Measure",
     "lat": null,
@@ -6353,7 +6353,7 @@
   {
     "id": "n-dist-jones",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Distance crossed",
     "kind": "Measure",
     "lat": null,
@@ -6375,7 +6375,7 @@
   {
     "id": "n-dist-abt",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Distance crossed",
     "kind": "Measure",
     "lat": null,
@@ -6397,7 +6397,7 @@
   {
     "id": "t-can-lee",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 10,
     "piece": "Start and length of the cannonade, and the step-off",
     "kind": "Time",
     "lat": null,
@@ -6419,7 +6419,7 @@
   {
     "id": "t-can-longstreet",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Start and length of the cannonade, and the step-off",
     "kind": "Time",
     "lat": null,
@@ -6441,7 +6441,7 @@
   {
     "id": "t-can-pendleton",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Start and length of the cannonade, and the step-off",
     "kind": "Time",
     "lat": null,
@@ -6463,7 +6463,7 @@
   {
     "id": "t-can-eshleman",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Start and length of the cannonade, and the step-off",
     "kind": "Time",
     "lat": null,
@@ -6485,7 +6485,7 @@
   {
     "id": "t-can-peyton",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Start and length of the cannonade, and the step-off",
     "kind": "Time",
     "lat": null,
@@ -6507,7 +6507,7 @@
   {
     "id": "t-can-aylett",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Start and length of the cannonade, and the step-off",
     "kind": "Time",
     "lat": null,
@@ -6529,7 +6529,7 @@
   {
     "id": "t-can-wilcox",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Start and length of the cannonade, and the step-off",
     "kind": "Time",
     "lat": null,
@@ -6551,7 +6551,7 @@
   {
     "id": "t-can-lang",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Start and length of the cannonade, and the step-off",
     "kind": "Time",
     "lat": null,
@@ -6573,7 +6573,7 @@
   {
     "id": "t-can-davis",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Start and length of the cannonade, and the step-off",
     "kind": "Time",
     "lat": null,
@@ -6595,7 +6595,7 @@
   {
     "id": "t-can-jones",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Start and length of the cannonade, and the step-off",
     "kind": "Time",
     "lat": null,
@@ -6617,7 +6617,7 @@
   {
     "id": "t-can-hunt",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Start and length of the cannonade, and the step-off",
     "kind": "Time",
     "lat": null,
@@ -6639,7 +6639,7 @@
   {
     "id": "t-can-hancock",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Start and length of the cannonade, and the step-off",
     "kind": "Time",
     "lat": null,
@@ -6661,7 +6661,7 @@
   {
     "id": "t-can-gibbon",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Start and length of the cannonade, and the step-off",
     "kind": "Time",
     "lat": null,
@@ -6683,7 +6683,7 @@
   {
     "id": "t-can-webb",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Start and length of the cannonade, and the step-off",
     "kind": "Time",
     "lat": null,
@@ -6705,7 +6705,7 @@
   {
     "id": "t-can-hall",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Start and length of the cannonade, and the step-off",
     "kind": "Time",
     "lat": null,
@@ -6727,7 +6727,7 @@
   {
     "id": "t-can-hays",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Start and length of the cannonade, and the step-off",
     "kind": "Time",
     "lat": null,
@@ -6749,7 +6749,7 @@
   {
     "id": "t-can-smyth",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Start and length of the cannonade, and the step-off",
     "kind": "Time",
     "lat": null,
@@ -6771,7 +6771,7 @@
   {
     "id": "t-can-sawyer",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Start and length of the cannonade, and the step-off",
     "kind": "Time",
     "lat": null,
@@ -6793,7 +6793,7 @@
   {
     "id": "t-can-stannard",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Start and length of the cannonade, and the step-off",
     "kind": "Time",
     "lat": null,
@@ -6815,7 +6815,7 @@
   {
     "id": "t-can-mcgilvery",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Start and length of the cannonade, and the step-off",
     "kind": "Time",
     "lat": null,
@@ -6837,7 +6837,7 @@
   {
     "id": "t-can-hazard",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Start and length of the cannonade, and the step-off",
     "kind": "Time",
     "lat": null,
@@ -6859,7 +6859,7 @@
   {
     "id": "t-can-bull",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Start and length of the cannonade, and the step-off",
     "kind": "Time",
     "lat": null,
@@ -6881,7 +6881,7 @@
   {
     "id": "t-can-osborn",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Start and length of the cannonade, and the step-off",
     "kind": "Time",
     "lat": null,
@@ -6903,7 +6903,7 @@
   {
     "id": "t-can-handbook",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Start and length of the cannonade, and the step-off",
     "kind": "Time",
     "lat": null,
@@ -6925,7 +6925,7 @@
   {
     "id": "t-can-abt",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Start and length of the cannonade, and the step-off",
     "kind": "Time",
     "lat": null,
@@ -6947,7 +6947,7 @@
   {
     "id": "t-can-tablet-2c2d",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Start and length of the cannonade, and the step-off",
     "kind": "Time",
     "lat": null,
@@ -6969,7 +6969,7 @@
   {
     "id": "t-assault-abt",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "How long the assault lasted",
     "kind": "Time",
     "lat": null,
@@ -6991,7 +6991,7 @@
   {
     "id": "t-assault-nps",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "How long the assault lasted",
     "kind": "Time",
     "lat": null,
@@ -7013,7 +7013,7 @@
   {
     "id": "t-assault-abt-map",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Phases of the assault by clock",
     "kind": "Time",
     "lat": null,
@@ -7035,7 +7035,7 @@
   {
     "id": "n-loss-abt-map",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Confederate loss in the assault",
     "kind": "Number",
     "lat": null,
@@ -7057,7 +7057,7 @@
   {
     "id": "n-loss-abt-art",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Confederate loss in the assault",
     "kind": "Number",
     "lat": null,
@@ -7079,7 +7079,7 @@
   {
     "id": "n-loss-nps",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Losses on both sides",
     "kind": "Number",
     "lat": null,
@@ -7101,7 +7101,7 @@
   {
     "id": "n-loss-longstreet",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Pickett's division overpowered",
     "kind": "Claim",
     "lat": null,
@@ -7123,7 +7123,7 @@
   {
     "id": "c-aim-copse-or-salient",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Aiming point: the salient or the copse",
     "kind": "Claim",
     "lat": null,
@@ -7167,7 +7167,7 @@
   {
     "id": "q-hill-advance",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "Why Heth's division marched on July 1",
     "kind": "Report",
     "lat": null,
@@ -7189,7 +7189,7 @@
   {
     "id": "q-hancock-report",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 11,
     "piece": "Hancock, commanding the Second Corps, wounded",
     "kind": "Report",
     "lat": null,
@@ -7215,7 +7215,7 @@
   {
     "id": "g-battery-d5-lrt",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 6,
     "piece": "Battery D, 5th U.S. Artillery (Rittenhouse) on Little Round Top",
     "kind": "Gun line, monument position",
     "lat": 39.792056,
@@ -7245,7 +7245,7 @@
   {
     "id": "g-battery-g4-cemetery",
     "battle": "gettysburg-1863",
-    "chapter": 8,
+    "chapter": 10,
     "piece": "Battery G, 4th U.S. Artillery (Bancroft) in the cemetery on Cemetery Hill",
     "kind": "Gun line, monument position",
     "lat": 39.82,
@@ -7275,7 +7275,7 @@
   {
     "id": "q-iverson",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Iverson's brigade at the stone wall",
     "kind": "Formation",
     "lat": null,
@@ -7296,7 +7296,7 @@
   {
     "id": "c-gordon-report",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Gordon's brigade attack on the knoll",
     "kind": "Formation",
     "lat": null,
@@ -7326,7 +7326,7 @@
   {
     "id": "t-gordon-2pm",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Gordon's advance, per Hays",
     "kind": "Formation",
     "lat": null,
@@ -7348,7 +7348,7 @@
   {
     "id": "x-barlow-wounded",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Barlow wounded on the knoll",
     "kind": "Formation",
     "lat": null,
@@ -7369,7 +7369,7 @@
   {
     "id": "u-coster-cover",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Coster's brigade sent out to cover the retreat",
     "kind": "Formation",
     "lat": null,
@@ -7398,7 +7398,7 @@
   {
     "id": "u-schurz-cemetery",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Eleventh Corps on Cemetery Hill",
     "kind": "Formation",
     "lat": null,
@@ -7428,7 +7428,7 @@
   {
     "id": "q-nps-early-hancock",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Early from the northeast; Hancock helps rally (NPS handbook)",
     "kind": "Formation",
     "lat": null,
@@ -7449,7 +7449,7 @@
   {
     "id": "c-oneal-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "O'Neal's brigade on Oak Hill",
     "kind": "Marker (tablet) with position text",
     "lat": 39.846217,
@@ -7479,7 +7479,7 @@
   {
     "id": "c-ramseur-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Ramseur's brigade on Oak Hill",
     "kind": "Marker (tablet) with position text",
     "lat": 39.848357,
@@ -7509,7 +7509,7 @@
   {
     "id": "c-carter-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Carter's artillery battalion on Oak Hill",
     "kind": "Marker (tablet) with position text",
     "lat": 39.848856,
@@ -7539,7 +7539,7 @@
   {
     "id": "c-jones-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Jones's artillery battalion on the Harrisburg Road",
     "kind": "Marker (tablet) with position text",
     "lat": 39.850699,
@@ -7569,7 +7569,7 @@
   {
     "id": "u-smith-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Orland Smith's brigade on Cemetery Hill",
     "kind": "Marker (tablet) with position text",
     "lat": 39.819943,
@@ -7599,7 +7599,7 @@
   {
     "id": "u-wiedrich-monument",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Wiedrich's battery on East Cemetery Hill",
     "kind": "Monument with position text",
     "lat": 39.821972,
@@ -7629,7 +7629,7 @@
   {
     "id": "f-iverson-pits",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Iverson's Pits",
     "kind": "Ground",
     "lat": 39.8440613,
@@ -7651,7 +7651,7 @@
   {
     "id": "f-oak-ridge",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Oak Ridge",
     "kind": "Ground",
     "lat": 39.8453869,
@@ -7673,7 +7673,7 @@
   {
     "id": "f-harrisburg-road",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Harrisburg Road (Heidlersburg road)",
     "kind": "Ground",
     "lat": 39.8449339,
@@ -7695,7 +7695,7 @@
   {
     "id": "f-rock-creek",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Rock Creek north of the town",
     "kind": "Ground",
     "lat": 39.84771,
@@ -7717,7 +7717,7 @@
   {
     "id": "f-town-streets",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Gettysburg streets: Carlisle, Baltimore, Chambersburg, Washington",
     "kind": "Ground",
     "lat": 39.8309,
@@ -7739,7 +7739,7 @@
   {
     "id": "f-little-round-top",
     "battle": "gettysburg-1863",
-    "chapter": 7,
+    "chapter": 6,
     "piece": "Little Round Top",
     "kind": "Ground",
     "lat": 39.7910945,
@@ -7761,7 +7761,7 @@
   {
     "id": "can-hunt-post",
     "battle": "gettysburg-1863",
-    "chapter": 7,
+    "chapter": 10,
     "piece": "Hunt with Rittenhouse's battery when the cannonade opens",
     "kind": "Person, mark",
     "lat": 39.792056,
@@ -7788,7 +7788,7 @@
   {
     "id": "can-hunt-orders",
     "battle": "gettysburg-1863",
-    "chapter": 7,
+    "chapter": 10,
     "piece": "Hunt's orders to the Union batteries before the cannonade",
     "kind": "Fire",
     "lat": null,
@@ -7813,7 +7813,7 @@
   {
     "id": "can-hunt-withheld",
     "battle": "gettysburg-1863",
-    "chapter": 7,
+    "chapter": 10,
     "piece": "The Union answer held until the first burst, then deliberate",
     "kind": "Fire",
     "lat": null,
@@ -7838,7 +7838,7 @@
   {
     "id": "can-hunt-slope",
     "battle": "gettysburg-1863",
-    "chapter": 7,
+    "chapter": 10,
     "piece": "Confederate shot falling on the slope behind the Union crest",
     "kind": "Fire",
     "lat": 39.8135,
@@ -7866,7 +7866,7 @@
   {
     "id": "can-hunt-stop",
     "battle": "gettysburg-1863",
-    "chapter": 7,
+    "chapter": 10,
     "piece": "Hunt stops the Union fire, and the Confederate fire slackens",
     "kind": "Time",
     "lat": null,
@@ -7892,7 +7892,7 @@
   {
     "id": "can-hunt-column",
     "battle": "gettysburg-1863",
-    "chapter": 7,
+    "chapter": 10,
     "piece": "The Confederate column forms at the edge of the woods, and fresh Union batteries arrive",
     "kind": "Time",
     "lat": null,
@@ -7917,7 +7917,7 @@
   {
     "id": "can-mcgilvery-high",
     "battle": "gettysburg-1863",
-    "chapter": 7,
+    "chapter": 10,
     "piece": "Confederate fire passing over McGilvery's line",
     "kind": "Fire",
     "lat": null,
@@ -7943,7 +7943,7 @@
   {
     "id": "can-mcgilvery-single",
     "battle": "gettysburg-1863",
-    "chapter": 7,
+    "chapter": 10,
     "piece": "McGilvery's slow fire on single Confederate batteries",
     "kind": "Fire",
     "lat": null,
@@ -7969,7 +7969,7 @@
   {
     "id": "can-phillips-smoke",
     "battle": "gettysburg-1863",
-    "chapter": 7,
+    "chapter": 10,
     "piece": "Phillips's battery silent, then firing into the smoke",
     "kind": "Fire",
     "lat": null,
@@ -7994,7 +7994,7 @@
   {
     "id": "can-curtis-smoke",
     "battle": "gettysburg-1863",
-    "chapter": 7,
+    "chapter": 10,
     "piece": "Smoke from the Confederate guns, cleared before the infantry advanced",
     "kind": "Fire",
     "lat": null,
@@ -8020,7 +8020,7 @@
   {
     "id": "can-lee-plan",
     "battle": "gettysburg-1863",
-    "chapter": 7,
+    "chapter": 10,
     "piece": "Lee's plan for the cannonade",
     "kind": "Report",
     "lat": null,
@@ -8045,7 +8045,7 @@
   {
     "id": "can-longstreet-fresh",
     "battle": "gettysburg-1863",
-    "chapter": 7,
+    "chapter": 10,
     "piece": "Pickett's fresh division on sheltered ground behind the batteries",
     "kind": "Report",
     "lat": null,
@@ -8070,7 +8070,7 @@
   {
     "id": "can-longstreet-alexander",
     "battle": "gettysburg-1863",
-    "chapter": 7,
+    "chapter": 10,
     "piece": "Alexander given the moment of attack",
     "kind": "Report",
     "lat": null,
@@ -8095,7 +8095,7 @@
   {
     "id": "can-longstreet-order",
     "battle": "gettysburg-1863",
-    "chapter": 7,
+    "chapter": 10,
     "piece": "Longstreet gives Pickett the order; the guns too short to reopen",
     "kind": "Report",
     "lat": null,
@@ -8120,7 +8120,7 @@
   {
     "id": "can-alexander-notes",
     "battle": "gettysburg-1863",
-    "chapter": 7,
+    "chapter": 10,
     "piece": "Alexander's two notes to Pickett, in his letter of 1877",
     "kind": "Claim",
     "lat": null,
@@ -8148,7 +8148,7 @@
   {
     "id": "c-gun-miller",
     "battle": "gettysburg-1863",
-    "chapter": 7,
+    "chapter": 10,
     "piece": "Miller's battery (Washington Artillery, Company C) north of the Peach Orchard",
     "kind": "Gun line, tablet",
     "lat": 39.80048,
@@ -8177,7 +8177,7 @@
   {
     "id": "c-gun-ross",
     "battle": "gettysburg-1863",
-    "chapter": 7,
+    "chapter": 10,
     "piece": "Ross's battery (Sumter Artillery, Company A), Lane's battalion, on Seminary Ridge",
     "kind": "Gun line, monument position",
     "lat": 39.8188411,
@@ -8205,7 +8205,7 @@
   {
     "id": "c-gun-crenshaw",
     "battle": "gettysburg-1863",
-    "chapter": 7,
+    "chapter": 10,
     "piece": "Crenshaw's battery, Pegram's battalion, on Seminary Ridge",
     "kind": "Gun line, monument position",
     "lat": 39.819833,
@@ -8233,7 +8233,7 @@
   {
     "id": "c-gun-mcgraw",
     "battle": "gettysburg-1863",
-    "chapter": 7,
+    "chapter": 10,
     "piece": "McGraw's battery (Purcell Artillery), Pegram's battalion, on Seminary Ridge",
     "kind": "Gun line, monument position",
     "lat": 39.8212285,
@@ -8261,7 +8261,7 @@
   {
     "id": "u-gun-phillips",
     "battle": "gettysburg-1863",
-    "chapter": 7,
+    "chapter": 10,
     "piece": "Phillips's battery (E, Massachusetts Light Artillery), McGilvery's line on Hancock Avenue",
     "kind": "Gun line, monument position",
     "lat": 39.805746,
@@ -8289,7 +8289,7 @@
   {
     "id": "can-osborn-cease",
     "battle": "gettysburg-1863",
-    "chapter": 7,
+    "chapter": 10,
     "piece": "The guns on Cemetery Hill cease firing before the charge",
     "kind": "Fire",
     "lat": null,
@@ -8316,7 +8316,7 @@
   {
     "id": "cem-dedication",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 13,
     "piece": "Dedication of the Soldiers' National Cemetery",
     "kind": "Time",
     "lat": null,
@@ -8341,7 +8341,7 @@
   {
     "id": "cem-visitors",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 13,
     "piece": "Visitors in Gettysburg the day before the dedication",
     "kind": "Report",
     "lat": null,
@@ -8366,7 +8366,7 @@
   {
     "id": "cem-procession",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 13,
     "piece": "The procession and the crowd at the platform",
     "kind": "Time",
     "lat": null,
@@ -8392,7 +8392,7 @@
   {
     "id": "cem-union-loss",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 13,
     "piece": "Union loss at Gettysburg, killed, wounded, captured or missing",
     "kind": "Number",
     "lat": null,
@@ -8414,7 +8414,7 @@
   {
     "id": "cem-loss-nps",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 13,
     "piece": "Losses on both sides, the park's battle summary",
     "kind": "Number",
     "lat": null,
@@ -8436,7 +8436,7 @@
   {
     "id": "cem-loss-trust",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 13,
     "piece": "Losses on both sides, the Trust's battle facts",
     "kind": "Number",
     "lat": null,
@@ -8458,7 +8458,7 @@
   {
     "id": "cem-loss-sentinels",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 13,
     "piece": "Confederate loss, the Stone Sentinels table",
     "kind": "Number",
     "lat": null,
@@ -8480,7 +8480,7 @@
   {
     "id": "cem-graves",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 13,
     "piece": "The dead buried on the field",
     "kind": "Report",
     "lat": null,
@@ -8505,7 +8505,7 @@
   {
     "id": "cem-wills",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 13,
     "piece": "David Wills, the state's agent",
     "kind": "Report",
     "lat": null,
@@ -8526,7 +8526,7 @@
   {
     "id": "cem-saunders",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 13,
     "piece": "William Saunders's plan for the cemetery",
     "kind": "Report",
     "lat": null,
@@ -8547,7 +8547,7 @@
   {
     "id": "cem-reburial",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 13,
     "piece": "The reburials: when they began, who was moved, when they ended",
     "kind": "Report",
     "lat": null,
@@ -8573,7 +8573,7 @@
   {
     "id": "cem-speeches",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 13,
     "piece": "Everett for two hours, Lincoln for two minutes",
     "kind": "Report",
     "lat": null,
@@ -8598,7 +8598,7 @@
   {
     "id": "cem-address-nicolay",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 13,
     "piece": "The Gettysburg Address, the Nicolay copy",
     "kind": "Report",
     "lat": null,
@@ -8619,7 +8619,7 @@
   {
     "id": "cem-lee-never",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 13,
     "piece": "Lee never again led his army into the North",
     "kind": "Report",
     "lat": null,
@@ -8641,7 +8641,7 @@
   {
     "id": "cem-early-1864",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 13,
     "piece": "Early's invasion of Maryland, 1864",
     "kind": "Report",
     "lat": null,
@@ -8667,7 +8667,7 @@
   {
     "id": "f-soldiers-monument",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 13,
     "piece": "Center of Saunders's half circles (Soldiers' National Monument)",
     "kind": "Ground",
     "lat": 39.8197789,
@@ -9063,7 +9063,7 @@
   {
     "id": "p-scout-lee",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 2,
     "piece": "The scout's news at Chambersburg",
     "kind": "Report",
     "lat": null,
@@ -9090,7 +9090,7 @@
   {
     "id": "p-scout-longstreet",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 2,
     "piece": "The scout in Longstreet's report",
     "kind": "Report",
     "lat": null,
@@ -9117,7 +9117,7 @@
   {
     "id": "c-harrison-longstreet",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 2,
     "piece": "Who the scout was, and whether Lee saw him: Longstreet, 1896",
     "kind": "Memoir",
     "lat": null,
@@ -9142,7 +9142,7 @@
   {
     "id": "c-harrison-bl",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 2,
     "piece": "The scout in Longstreet's Battles and Leaders article",
     "kind": "Memoir",
     "lat": null,
@@ -9167,7 +9167,7 @@
   {
     "id": "c-harrison-sorrel",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 2,
     "piece": "Whether Lee saw the scout: Sorrel, 1905",
     "kind": "Memoir",
     "lat": null,
@@ -9192,7 +9192,7 @@
   {
     "id": "p-harrison-nps",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 2,
     "piece": "Harrison, Longstreet's scout",
     "kind": "Person",
     "lat": null,
@@ -9219,7 +9219,7 @@
   {
     "id": "q-concentrate",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 2,
     "piece": "Lee's order to concentrate east of the mountains",
     "kind": "Report",
     "lat": null,
@@ -9246,7 +9246,7 @@
   {
     "id": "q-lee-ewell-order",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 2,
     "piece": "Lee to Ewell, headed June 28, 7:30 a.m.",
     "kind": "Dispatch",
     "lat": 39.9375112,
@@ -9276,7 +9276,7 @@
   {
     "id": "p-longstreet-chambersburg",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 2,
     "piece": "Longstreet's corps at Chambersburg",
     "kind": "Formation",
     "lat": 39.9375112,
@@ -9306,7 +9306,7 @@
   {
     "id": "p-longstreet-greenwood",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 2,
     "piece": "Longstreet's corps at Greenwood",
     "kind": "Formation",
     "lat": 39.9059252,
@@ -9337,7 +9337,7 @@
   {
     "id": "p-hill-fayetteville",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 2,
     "piece": "Hill's corps near Fayetteville",
     "kind": "Formation",
     "lat": 39.9111965,
@@ -9368,7 +9368,7 @@
   {
     "id": "p-heth-cashtown",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 2,
     "piece": "Heth's division at Cashtown",
     "kind": "Formation",
     "lat": 39.884538,
@@ -9398,7 +9398,7 @@
   {
     "id": "p-ewell-carlisle",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 2,
     "piece": "Ewell with Rodes's division at Carlisle",
     "kind": "Formation",
     "lat": 40.201499,
@@ -9428,7 +9428,7 @@
   {
     "id": "p-rodes-petersburg",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 2,
     "piece": "Rodes's division by Petersburg",
     "kind": "Formation",
     "lat": 40.0089827,
@@ -9458,7 +9458,7 @@
   {
     "id": "p-rodes-heidlersburg",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 2,
     "piece": "Rodes's division at Heidlersburg",
     "kind": "Formation",
     "lat": 39.9492614,
@@ -9489,7 +9489,7 @@
   {
     "id": "p-early-york",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 2,
     "piece": "Early's division at York",
     "kind": "Formation",
     "lat": 39.962493,
@@ -9520,7 +9520,7 @@
   {
     "id": "p-early-east-berlin",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 2,
     "piece": "Early's division at East Berlin",
     "kind": "Formation",
     "lat": 39.937597,
@@ -9550,7 +9550,7 @@
   {
     "id": "p-union-june30",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 2,
     "piece": "The Army of the Potomac's corps on June 30",
     "kind": "Itinerary",
     "lat": null,
@@ -9576,7 +9576,7 @@
   {
     "id": "u-meade-june30",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 2,
     "piece": "Meade's headquarters at Taneytown, June 30",
     "kind": "Formation",
     "lat": 39.6593585,
@@ -9606,7 +9606,7 @@
   {
     "id": "u-first-june30",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 2,
     "piece": "The First Corps at Marsh Run, June 30",
     "kind": "Formation",
     "lat": 39.7590861,
@@ -9636,7 +9636,7 @@
   {
     "id": "u-eleventh-june30",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 2,
     "piece": "The Eleventh Corps at Emmitsburg, June 30",
     "kind": "Formation",
     "lat": 39.7045417,
@@ -9666,7 +9666,7 @@
   {
     "id": "u-third-june30",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 2,
     "piece": "The Third Corps at Bridgeport, June 30",
     "kind": "Formation",
     "lat": 39.6792654,
@@ -9696,7 +9696,7 @@
   {
     "id": "u-twelfth-june30",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 2,
     "piece": "The Twelfth Corps at Littlestown, June 30",
     "kind": "Formation",
     "lat": 39.7446302,
@@ -9726,7 +9726,7 @@
   {
     "id": "u-second-june30",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 2,
     "piece": "The Second Corps at Uniontown, June 30",
     "kind": "Formation",
     "lat": 39.5934339,
@@ -9756,7 +9756,7 @@
   {
     "id": "u-fifth-june30",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 2,
     "piece": "The Fifth Corps at Union Mills, June 30",
     "kind": "Formation",
     "lat": 39.6698229,
@@ -9786,7 +9786,7 @@
   {
     "id": "u-sixth-june30",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 2,
     "piece": "The Sixth Corps at Manchester, June 30",
     "kind": "Formation",
     "lat": 39.6656092,
@@ -9816,7 +9816,7 @@
   {
     "id": "p-buford-emmitsburg",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 2,
     "piece": "Buford's two brigades through Emmitsburg",
     "kind": "Formation",
     "lat": 39.7045417,
@@ -9847,7 +9847,7 @@
   {
     "id": "q-buford-june30",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 2,
     "piece": "Buford enters Gettysburg",
     "kind": "Dispatch",
     "lat": 39.8309,
@@ -9879,7 +9879,7 @@
   {
     "id": "q-buford-report",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 2,
     "piece": "Buford enters Gettysburg, in his report",
     "kind": "Report",
     "lat": null,
@@ -9907,7 +9907,7 @@
   {
     "id": "q-buford-night",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 2,
     "piece": "Buford's dispatch of 10.30 p.m.",
     "kind": "Dispatch",
     "lat": null,
@@ -9934,7 +9934,7 @@
   {
     "id": "q-heth-report-shoes",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 2,
     "piece": "Pettigrew sent to Gettysburg on June 30",
     "kind": "Report",
     "lat": 39.884538,
@@ -9966,7 +9966,7 @@
   {
     "id": "p-pettigrew-near-town",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 2,
     "piece": "How near Pettigrew came",
     "kind": "Dispatch",
     "lat": 39.8329,
@@ -9996,7 +9996,7 @@
   {
     "id": "q-hill-pettigrew",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 2,
     "piece": "Hill on Pettigrew's errand",
     "kind": "Report",
     "lat": null,
@@ -10023,7 +10023,7 @@
   {
     "id": "q-lee-supplies",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 2,
     "piece": "Lee on Pettigrew's errand",
     "kind": "Report",
     "lat": null,
@@ -10051,7 +10051,7 @@
   {
     "id": "q-heth-letter-shoes",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 2,
     "piece": "Heth's later account: shoes on July 1 too",
     "kind": "Letter",
     "lat": null,
@@ -10142,7 +10142,7 @@
   {
     "id": "q-no-general-engagement",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 2,
     "piece": "Lee did not want a general engagement",
     "kind": "Report",
     "lat": null,
@@ -10235,7 +10235,7 @@
   {
     "id": "g-town-brandy-station",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Brandy Station",
     "kind": "Ground",
     "lat": 38.5017919,
@@ -10521,7 +10521,7 @@
   {
     "id": "p-lee-reasons",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Lee's purpose: draw the Union army away",
     "kind": "Report",
     "lat": null,
@@ -10543,7 +10543,7 @@
   {
     "id": "p-lee-reasons-outline",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Lee's purpose, in the outline report",
     "kind": "Report",
     "lat": null,
@@ -10565,7 +10565,7 @@
   {
     "id": "p-chancellorsville-date",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "The date of Chancellorsville",
     "kind": "Report",
     "lat": null,
@@ -10587,7 +10587,7 @@
   {
     "id": "p-lee-army-fredericksburg",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Lee's army about Fredericksburg",
     "kind": "Formation",
     "lat": 38.3001159,
@@ -10617,7 +10617,7 @@
   {
     "id": "u-hooker-falmouth",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Hooker's army near Falmouth",
     "kind": "Formation",
     "lat": 38.3240166,
@@ -10647,7 +10647,7 @@
   {
     "id": "p-longstreet-fredericksburg",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Longstreet's corps leaves Fredericksburg",
     "kind": "Formation",
     "lat": 38.3001159,
@@ -10677,7 +10677,7 @@
   {
     "id": "p-ewell-fredericksburg",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Ewell's corps follows from Fredericksburg",
     "kind": "Formation",
     "lat": 38.3001159,
@@ -10707,7 +10707,7 @@
   {
     "id": "p-hill-holds",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Hill's corps holds the lines at Fredericksburg",
     "kind": "Formation",
     "lat": 38.3001159,
@@ -10737,7 +10737,7 @@
   {
     "id": "p-culpeper-lee",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Longstreet and Ewell at Culpeper",
     "kind": "Report",
     "lat": 38.4733823,
@@ -10766,7 +10766,7 @@
   {
     "id": "p-culpeper-outline",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Longstreet and Ewell at Culpeper, outline report",
     "kind": "Report",
     "lat": 38.4733823,
@@ -10795,7 +10795,7 @@
   {
     "id": "p-ewell-culpeper",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Ewell's corps reaches Culpeper",
     "kind": "Formation",
     "lat": 38.4733823,
@@ -10826,7 +10826,7 @@
   {
     "id": "p-brandy",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Brandy Station, Lee's detailed report",
     "kind": "Report",
     "lat": null,
@@ -10853,7 +10853,7 @@
   {
     "id": "p-brandy-outline",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Brandy Station, Lee's outline report",
     "kind": "Report",
     "lat": null,
@@ -10880,7 +10880,7 @@
   {
     "id": "u-cavalry-kellys",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Pleasonton's cavalry at the fords",
     "kind": "Formation",
     "lat": 38.4773483,
@@ -10910,7 +10910,7 @@
   {
     "id": "u-cavalry-brandy",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Pleasonton's cavalry fights at Brandy Station",
     "kind": "Formation",
     "lat": 38.5017919,
@@ -10940,7 +10940,7 @@
   {
     "id": "p-stuart-fleetwood",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Stuart's cavalry at Fleetwood and Brandy",
     "kind": "Report",
     "lat": 38.5017919,
@@ -10971,7 +10971,7 @@
   {
     "id": "p-ewell-leaves-culpeper",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Ewell leaves Culpeper",
     "kind": "Formation",
     "lat": 38.4733823,
@@ -11001,7 +11001,7 @@
   {
     "id": "p-winchester",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Early storms the works at Winchester",
     "kind": "Report",
     "lat": 39.1852184,
@@ -11031,7 +11031,7 @@
   {
     "id": "u-milroy-winchester",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Milroy's force at Winchester",
     "kind": "Report",
     "lat": 39.1852184,
@@ -11061,7 +11061,7 @@
   {
     "id": "u-milroy-evacuated",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Milroy leaves Winchester",
     "kind": "Report",
     "lat": 39.1852184,
@@ -11091,7 +11091,7 @@
   {
     "id": "u-hq-falmouth",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Union headquarters leaves Falmouth",
     "kind": "Formation",
     "lat": 38.3240166,
@@ -11121,7 +11121,7 @@
   {
     "id": "q-lee-hooker-washington",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Lee reads Hooker's move",
     "kind": "Report",
     "lat": null,
@@ -11143,7 +11143,7 @@
   {
     "id": "p-rodes-williamsport",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Rodes crosses at Williamsport",
     "kind": "Formation",
     "lat": 39.5993627,
@@ -11174,7 +11174,7 @@
   {
     "id": "p-longstreet-leaves-culpeper",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Longstreet leaves Culpeper",
     "kind": "Formation",
     "lat": 38.4733823,
@@ -11204,7 +11204,7 @@
   {
     "id": "p-hill-leaves",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Heth's division leaves Fredericksburg",
     "kind": "Formation",
     "lat": 38.3001159,
@@ -11235,7 +11235,7 @@
   {
     "id": "p-hill-culpeper",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Hill's corps artillery at Culpeper",
     "kind": "Formation",
     "lat": 38.4733823,
@@ -11266,7 +11266,7 @@
   {
     "id": "u-hq-fairfax",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Union headquarters at Fairfax Court-House",
     "kind": "Formation",
     "lat": 38.8462236,
@@ -11296,7 +11296,7 @@
   {
     "id": "p-longstreet-ashby",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Longstreet in the gaps of the Blue Ridge",
     "kind": "Formation",
     "lat": 39.0137082,
@@ -11326,7 +11326,7 @@
   {
     "id": "p-rodes-greencastle",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Ewell's corps enters Pennsylvania at Greencastle",
     "kind": "Formation",
     "lat": 39.790371,
@@ -11356,7 +11356,7 @@
   {
     "id": "q-stuart-order",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Lee to Stuart, June 23, 5 p.m.",
     "kind": "Dispatch",
     "lat": null,
@@ -11383,7 +11383,7 @@
   {
     "id": "p-rodes-chambersburg",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Ewell's corps through Chambersburg",
     "kind": "Formation",
     "lat": 39.9375112,
@@ -11413,7 +11413,7 @@
   {
     "id": "p-early-greenwood",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Early's division at Greenwood",
     "kind": "Formation",
     "lat": 39.9059252,
@@ -11443,7 +11443,7 @@
   {
     "id": "p-stuart-leaves",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Stuart's three brigades ride out",
     "kind": "Report",
     "lat": null,
@@ -11470,7 +11470,7 @@
   {
     "id": "p-stuart-haymarket",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Stuart at Haymarket",
     "kind": "Formation",
     "lat": 38.8121398,
@@ -11500,7 +11500,7 @@
   {
     "id": "p-longstreet-williamsport",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Longstreet crosses the Potomac",
     "kind": "Formation",
     "lat": 39.5993627,
@@ -11530,7 +11530,7 @@
   {
     "id": "p-hill-shepherdstown",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Hill's corps crosses at Shepherdstown",
     "kind": "Formation",
     "lat": 39.4300996,
@@ -11561,7 +11561,7 @@
   {
     "id": "p-crossings-lee",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Longstreet and Hill cross the Potomac",
     "kind": "Report",
     "lat": null,
@@ -11587,7 +11587,7 @@
   {
     "id": "u-crossing-edwards",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "The Union army crosses at Edwards Ferry",
     "kind": "Report",
     "lat": 39.103871,
@@ -11615,7 +11615,7 @@
   {
     "id": "u-hq-leaves-fairfax",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Union headquarters leaves Fairfax Court-House",
     "kind": "Formation",
     "lat": 38.8462236,
@@ -11645,7 +11645,7 @@
   {
     "id": "u-hq-edwards",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Union headquarters crosses at Edwards Ferry",
     "kind": "Formation",
     "lat": 39.103871,
@@ -11675,7 +11675,7 @@
   {
     "id": "p-early-gettysburg",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Early's division at Gettysburg",
     "kind": "Formation",
     "lat": 39.8309,
@@ -11705,7 +11705,7 @@
   {
     "id": "p-ewell-reaches-carlisle",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Ewell reaches Carlisle",
     "kind": "Formation",
     "lat": 40.201499,
@@ -11735,7 +11735,7 @@
   {
     "id": "p-longstreet-reaches-chambersburg",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Longstreet reaches Chambersburg",
     "kind": "Formation",
     "lat": 39.9375112,
@@ -11765,7 +11765,7 @@
   {
     "id": "p-hill-reaches-fayetteville",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Hill's corps near Fayetteville",
     "kind": "Formation",
     "lat": 39.9111965,
@@ -11795,7 +11795,7 @@
   {
     "id": "u-hq-frederick",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Union headquarters at Frederick",
     "kind": "Formation",
     "lat": 39.415779,
@@ -11825,7 +11825,7 @@
   {
     "id": "p-stuart-fairfax",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Stuart at Fairfax Court-House",
     "kind": "Formation",
     "lat": 38.8462236,
@@ -11855,7 +11855,7 @@
   {
     "id": "p-stuart-dranesville",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Stuart at Dranesville, then across the Potomac",
     "kind": "Formation",
     "lat": 39.0137711,
@@ -11886,7 +11886,7 @@
   {
     "id": "q-hooker-relief",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Hooker asks to be relieved",
     "kind": "Dispatch",
     "lat": null,
@@ -11913,7 +11913,7 @@
   {
     "id": "q-halleck-meade",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Halleck to Meade: the order placing him in command",
     "kind": "Dispatch",
     "lat": null,
@@ -11939,7 +11939,7 @@
   {
     "id": "p-meade-command",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Meade takes command at Frederick",
     "kind": "Dispatch",
     "lat": 39.415779,
@@ -11970,7 +11970,7 @@
   {
     "id": "p-early-reaches-york",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Early's division in York",
     "kind": "Formation",
     "lat": 39.962493,
@@ -12001,7 +12001,7 @@
   {
     "id": "p-stuart-rockville",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Stuart at Rockville",
     "kind": "Formation",
     "lat": 39.0817985,
@@ -12031,7 +12031,7 @@
   {
     "id": "q-stuart-cut-off",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "Stuart cut off from the army",
     "kind": "Report",
     "lat": null,
@@ -12053,7 +12053,7 @@
   {
     "id": "q-no-report",
     "battle": "gettysburg-1863",
-    "chapter": 0,
+    "chapter": 1,
     "piece": "No word that the Union army had crossed",
     "kind": "Report",
     "lat": null,
@@ -12075,7 +12075,7 @@
   {
     "id": "ret-town-fairfield",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 12,
     "piece": "Fairfield",
     "kind": "Ground",
     "lat": 39.7873173,
@@ -12097,7 +12097,7 @@
   {
     "id": "ret-town-greencastle",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 12,
     "piece": "Greencastle",
     "kind": "Ground",
     "lat": 39.790371,
@@ -12119,7 +12119,7 @@
   {
     "id": "ret-town-williamsport",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 12,
     "piece": "Williamsport",
     "kind": "Ground",
     "lat": 39.5993627,
@@ -12141,7 +12141,7 @@
   {
     "id": "ret-town-hagerstown",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 12,
     "piece": "Hagerstown",
     "kind": "Ground",
     "lat": 39.6430455,
@@ -12163,7 +12163,7 @@
   {
     "id": "ret-town-falling-waters",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 12,
     "piece": "Falling Waters",
     "kind": "Ground",
     "lat": 39.5592639,
@@ -12185,7 +12185,7 @@
   {
     "id": "ret-town-downsville",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 12,
     "piece": "Downsville",
     "kind": "Ground",
     "lat": 39.5484311,
@@ -12207,7 +12207,7 @@
   {
     "id": "ret-town-fairplay",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 12,
     "piece": "Fair Play",
     "kind": "Ground",
     "lat": 39.5364871,
@@ -12229,7 +12229,7 @@
   {
     "id": "ret-town-frederick",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 12,
     "piece": "Frederick",
     "kind": "Ground",
     "lat": 39.415779,
@@ -12251,7 +12251,7 @@
   {
     "id": "ret-town-middletown",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 12,
     "piece": "Middletown",
     "kind": "Ground",
     "lat": 39.4437567,
@@ -12273,7 +12273,7 @@
   {
     "id": "ret-town-beaver-creek",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 12,
     "piece": "Beaver Creek",
     "kind": "Ground",
     "lat": 39.5746334,
@@ -12295,7 +12295,7 @@
   {
     "id": "ret-13mass-july4",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 12,
     "piece": "Meade's army at the center on July 4",
     "kind": "Formation",
     "lat": 39.813194,
@@ -12325,7 +12325,7 @@
   {
     "id": "ret-meade-july4",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 12,
     "piece": "Meade on July 4 and 5",
     "kind": "Report",
     "lat": null,
@@ -12352,7 +12352,7 @@
   {
     "id": "ret-ewell-july4",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 12,
     "piece": "Lee's army on the ridge west of town, July 4",
     "kind": "Formation",
     "lat": 39.8321258,
@@ -12382,7 +12382,7 @@
   {
     "id": "ret-imboden-rain",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 12,
     "piece": "The rain on July 4",
     "kind": "Memoir",
     "lat": null,
@@ -12409,7 +12409,7 @@
   {
     "id": "ret-lee-trains",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 12,
     "piece": "The trains and the army leave Gettysburg",
     "kind": "Report",
     "lat": null,
@@ -12435,7 +12435,7 @@
   {
     "id": "ret-imboden-cashtown",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 12,
     "piece": "Imboden's train starts from Cashtown",
     "kind": "Formation",
     "lat": 39.884538,
@@ -12466,7 +12466,7 @@
   {
     "id": "ret-train-imboden",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 12,
     "piece": "How long the train was: Imboden",
     "kind": "Memoir",
     "lat": null,
@@ -12491,7 +12491,7 @@
   {
     "id": "ret-train-nps",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 12,
     "piece": "How long the train was: the park's summary",
     "kind": "Number",
     "lat": null,
@@ -12517,7 +12517,7 @@
   {
     "id": "ret-imboden-greencastle",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 12,
     "piece": "Imboden's train at Greencastle",
     "kind": "Formation",
     "lat": 39.790371,
@@ -12548,7 +12548,7 @@
   {
     "id": "ret-imboden-williamsport",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 12,
     "piece": "Imboden's train at Williamsport",
     "kind": "Formation",
     "lat": 39.5993627,
@@ -12582,7 +12582,7 @@
   {
     "id": "ret-lee-williamsport-6th",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 12,
     "piece": "When the trains reached Williamsport: Lee",
     "kind": "Report",
     "lat": null,
@@ -12609,7 +12609,7 @@
   {
     "id": "ret-lee-gettysburg",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 12,
     "piece": "Lee's army leaves Gettysburg",
     "kind": "Report",
     "lat": 39.8309,
@@ -12640,7 +12640,7 @@
   {
     "id": "ret-ewell-fairfield",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 12,
     "piece": "Ewell's corps, the rear guard, at Fairfield",
     "kind": "Formation",
     "lat": 39.7873173,
@@ -12671,7 +12671,7 @@
   {
     "id": "ret-lee-hagerstown",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 12,
     "piece": "Lee's army reaches Hagerstown",
     "kind": "Formation",
     "lat": 39.6430455,
@@ -12702,7 +12702,7 @@
   {
     "id": "ret-lee-leaves-hagerstown",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 12,
     "piece": "Lee's army leaves Hagerstown, July 12",
     "kind": "Formation",
     "lat": 39.6430455,
@@ -12733,7 +12733,7 @@
   {
     "id": "ret-lee-davis-july7",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 12,
     "piece": "Lee to Davis: the Potomac unfordable",
     "kind": "Dispatch",
     "lat": null,
@@ -12759,7 +12759,7 @@
   {
     "id": "ret-imboden-river",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 12,
     "piece": "The river above the fording stage",
     "kind": "Memoir",
     "lat": null,
@@ -12785,7 +12785,7 @@
   {
     "id": "ret-vicksburg",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 12,
     "piece": "Vicksburg surrenders, July 4, 1863",
     "kind": "Report",
     "lat": null,
@@ -12811,7 +12811,7 @@
   {
     "id": "ret-halleck-lincoln",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 12,
     "piece": "Halleck relays Lincoln's note",
     "kind": "Dispatch",
     "lat": null,
@@ -12837,7 +12837,7 @@
   {
     "id": "ret-meade-flank",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 12,
     "piece": "Meade follows by a flank movement",
     "kind": "Report",
     "lat": null,
@@ -12863,7 +12863,7 @@
   {
     "id": "ret-meade-frederick",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 12,
     "piece": "Meade's headquarters at Frederick",
     "kind": "Itinerary",
     "lat": 39.415779,
@@ -12893,7 +12893,7 @@
   {
     "id": "ret-meade-middletown",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 12,
     "piece": "Meade's headquarters at Middletown",
     "kind": "Itinerary",
     "lat": 39.4437567,
@@ -12923,7 +12923,7 @@
   {
     "id": "ret-meade-beaver-creek",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 12,
     "piece": "Meade's headquarters at Beaver Creek",
     "kind": "Itinerary",
     "lat": 39.5746334,
@@ -12953,7 +12953,7 @@
   {
     "id": "ret-meade-line-july12",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 12,
     "piece": "Meade's line, Hagerstown to Fair Play",
     "kind": "Dispatch",
     "lat": 39.58977,
@@ -12983,7 +12983,7 @@
   {
     "id": "ret-lee-line-july12",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 12,
     "piece": "Lee's line, Downsville to near Hagerstown",
     "kind": "Dispatch",
     "lat": 39.59049,
@@ -13013,7 +13013,7 @@
   {
     "id": "ret-lee-position",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 12,
     "piece": "Lee's position, selected beforehand",
     "kind": "Report",
     "lat": null,
@@ -13039,7 +13039,7 @@
   {
     "id": "ret-council",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 12,
     "piece": "Meade's corps commanders against an attack",
     "kind": "Dispatch",
     "lat": null,
@@ -13067,7 +13067,7 @@
   {
     "id": "ret-halleck-council",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 12,
     "piece": "Halleck: call no council of war",
     "kind": "Dispatch",
     "lat": null,
@@ -13094,7 +13094,7 @@
   {
     "id": "ret-crossing-orders",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 12,
     "piece": "Orders to cross that night",
     "kind": "Report",
     "lat": null,
@@ -13121,7 +13121,7 @@
   {
     "id": "ret-ewell-ford",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 12,
     "piece": "Ewell's corps fords at Williamsport",
     "kind": "Report",
     "lat": null,
@@ -13148,7 +13148,7 @@
   {
     "id": "ret-crossing-done",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 12,
     "piece": "The army across by 1 p.m., July 14",
     "kind": "Report",
     "lat": 39.5592639,
@@ -13179,7 +13179,7 @@
   {
     "id": "ret-pettigrew",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 12,
     "piece": "Heth's rear guard and Pettigrew",
     "kind": "Report",
     "lat": null,
@@ -13206,7 +13206,7 @@
   {
     "id": "ret-meade-falling-waters",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 12,
     "piece": "The cavalry overtakes the rear guard",
     "kind": "Report",
     "lat": null,
@@ -13233,7 +13233,7 @@
   {
     "id": "ret-meade-july14",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 12,
     "piece": "Meade finds the lines empty",
     "kind": "Dispatch",
     "lat": 39.59049,
@@ -13263,7 +13263,7 @@
   {
     "id": "ret-lincoln-letter",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 12,
     "piece": "Lincoln's unsent letter to Meade",
     "kind": "Letter",
     "lat": null,
@@ -13289,7 +13289,7 @@
   {
     "id": "ret-lincoln-letter-hd",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 12,
     "piece": "Lincoln's unsent letter, House Divided text",
     "kind": "Letter",
     "lat": null,
@@ -13447,7 +13447,7 @@
   {
     "id": "f-cul-upper-works",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 5,
     "piece": "Greene's breastworks on the upper hill, traced through his regiments' monuments",
     "kind": "Works",
     "lat": 39.818428,
@@ -13495,7 +13495,7 @@
   {
     "id": "f-cul-lower-works",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 5,
     "piece": "The lower hill's works Johnson's men held, traced through monuments",
     "kind": "Works",
     "lat": 39.816694,
@@ -14481,7 +14481,7 @@
   {
     "id": "rt-big-round-top",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "Big Round Top, the summit",
     "kind": "Ground",
     "lat": 39.786749,
@@ -14503,7 +14503,7 @@
   {
     "id": "rt-devils-den",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "Devil's Den",
     "kind": "Ground",
     "lat": 39.7913813,
@@ -14525,7 +14525,7 @@
   {
     "id": "rt-plum-run",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "Plum Run between Devil's Den and Little Round Top",
     "kind": "Ground",
     "lat": 39.793525,
@@ -14547,7 +14547,7 @@
   {
     "id": "rt-emmitsburg-road",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "Emmitsburg Road from the Peach Orchard north past the Rogers House",
     "kind": "Ground",
     "lat": 39.8068,
@@ -14569,7 +14569,7 @@
   {
     "id": "rt-rogers-house",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "The Rogers House site on the Emmitsburg Road",
     "kind": "Ground",
     "lat": 39.8084847,
@@ -14591,7 +14591,7 @@
   {
     "id": "rt-warfield-ridge",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "Warfield Ridge, the Confederate start line",
     "kind": "Ground",
     "lat": 39.7947973,
@@ -14613,7 +14613,7 @@
   {
     "id": "rt-birney-report",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "Birney's division line on the morning of July 2",
     "kind": "Formation",
     "lat": null,
@@ -14642,7 +14642,7 @@
   {
     "id": "rt-hancock-report",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "The Second Corps line on Cemetery Ridge, and when the Third Corps went forward",
     "kind": "Formation",
     "lat": null,
@@ -14671,7 +14671,7 @@
   {
     "id": "rt-meade-report",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "Meade on finding the Third Corps out in front",
     "kind": "Claim",
     "lat": null,
@@ -14693,7 +14693,7 @@
   {
     "id": "rt-historicus",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "A letter in Sickles' defense, printed in the Official Records",
     "kind": "Claim",
     "lat": null,
@@ -14715,7 +14715,7 @@
   {
     "id": "rt-trust-sickles",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "The American Battlefield Trust on Sickles' move",
     "kind": "Claim",
     "lat": null,
@@ -14739,7 +14739,7 @@
   {
     "id": "rt-humphreys-hq",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "Humphreys' division headquarters marker on the Emmitsburg Road",
     "kind": "Headquarters marker",
     "lat": 39.8072676,
@@ -14770,7 +14770,7 @@
   {
     "id": "rt-detrobriand-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "De Trobriand's brigade, its tablet in the Wheatfield",
     "kind": "Tablet",
     "lat": 39.796528,
@@ -14801,7 +14801,7 @@
   {
     "id": "rt-ward-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "Ward's brigade, its tablet north of Devil's Den",
     "kind": "Tablet",
     "lat": 39.793139,
@@ -14832,7 +14832,7 @@
   {
     "id": "rt-ward-report",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "Ward on his brigade's line",
     "kind": "Formation",
     "lat": null,
@@ -14861,7 +14861,7 @@
   {
     "id": "rt-smith-battery",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "Smith's 4th New York Battery above Devil's Den",
     "kind": "Gun line, monument position",
     "lat": 39.792007,
@@ -14892,7 +14892,7 @@
   {
     "id": "rt-smith-report",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "Smith on placing his battery",
     "kind": "Gun line",
     "lat": null,
@@ -14921,7 +14921,7 @@
   {
     "id": "rt-lee-four",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "Lee on when Longstreet's attack began",
     "kind": "Time",
     "lat": null,
@@ -14943,7 +14943,7 @@
   {
     "id": "rt-longstreet-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "Longstreet's corps, its tablet",
     "kind": "Tablet",
     "lat": null,
@@ -14965,7 +14965,7 @@
   {
     "id": "rt-hood-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "Hood's division, its tablet on Warfield Ridge",
     "kind": "Tablet",
     "lat": 39.790139,
@@ -14995,7 +14995,7 @@
   {
     "id": "rt-longstreet-hood",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "Longstreet on Hood's wound",
     "kind": "Person",
     "lat": null,
@@ -15016,7 +15016,7 @@
   {
     "id": "rt-robertson-start",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "Robertson's Texas brigade, its tablet on Warfield Ridge",
     "kind": "Tablet",
     "lat": 39.7904368,
@@ -15046,7 +15046,7 @@
   {
     "id": "rt-robertson-marker",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "Robertson's brigade, its marker at the Triangular Field",
     "kind": "Tablet",
     "lat": 39.792167,
@@ -15076,7 +15076,7 @@
   {
     "id": "rt-robertson-report",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "Robertson on Hood's wound and the battery",
     "kind": "Report",
     "lat": null,
@@ -15097,7 +15097,7 @@
   {
     "id": "rt-benning-start",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "Benning's Georgia brigade, its monument",
     "kind": "Tablet",
     "lat": 39.789306,
@@ -15127,7 +15127,7 @@
   {
     "id": "rt-benning-marker",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "Benning's brigade, its marker at Devil's Den",
     "kind": "Tablet",
     "lat": 39.791222,
@@ -15157,7 +15157,7 @@
   {
     "id": "rt-benning-report",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "Benning on the guns and the hill",
     "kind": "Report",
     "lat": null,
@@ -15178,7 +15178,7 @@
   {
     "id": "rt-law-monument",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "Law's Alabama brigade, its monument",
     "kind": "Tablet",
     "lat": 39.78725,
@@ -15208,7 +15208,7 @@
   {
     "id": "rt-oates-report",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "Oates on the 15th Alabama",
     "kind": "Report",
     "lat": null,
@@ -15232,7 +15232,7 @@
   {
     "id": "rt-latham",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "Latham's (Branch) battery, Henry's battalion",
     "kind": "Gun line, tablet position",
     "lat": 39.7904712,
@@ -15262,7 +15262,7 @@
   {
     "id": "rt-reilly",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "Reilly's (Rowan) battery, Henry's battalion",
     "kind": "Gun line, tablet position",
     "lat": 39.785361,
@@ -15292,7 +15292,7 @@
   {
     "id": "rt-lrt-empty",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "Little Round Top when Warren reached it",
     "kind": "Ground",
     "lat": null,
@@ -15313,7 +15313,7 @@
   {
     "id": "rt-warren-statue",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "Warren's statue on Little Round Top",
     "kind": "Monument",
     "lat": 39.792528,
@@ -15341,7 +15341,7 @@
   {
     "id": "rt-sykes-report",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "Sykes on Vincent's and Weed's brigades",
     "kind": "Report",
     "lat": null,
@@ -15363,7 +15363,7 @@
   {
     "id": "rt-vincent-own",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "Who sent Vincent's brigade to the hill",
     "kind": "Claim",
     "lat": null,
@@ -15387,7 +15387,7 @@
   {
     "id": "rt-trust-warren",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "The American Battlefield Trust on Warren",
     "kind": "Claim",
     "lat": null,
@@ -15411,7 +15411,7 @@
   {
     "id": "rt-rice-arrive",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "Vincent's brigade takes its line",
     "kind": "Formation",
     "lat": null,
@@ -15441,7 +15441,7 @@
   {
     "id": "rt-vincent-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "Vincent's brigade, its tablet",
     "kind": "Tablet",
     "lat": null,
@@ -15463,7 +15463,7 @@
   {
     "id": "rt-44ny",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "The 44th New York monument on the summit",
     "kind": "Monument",
     "lat": 39.791222,
@@ -15494,7 +15494,7 @@
   {
     "id": "rt-16mi",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "The 16th Michigan monument, the brigade's right",
     "kind": "Monument",
     "lat": 39.791,
@@ -15524,7 +15524,7 @@
   {
     "id": "rt-83pa",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "The 83rd Pennsylvania monument",
     "kind": "Monument",
     "lat": 39.789972,
@@ -15554,7 +15554,7 @@
   {
     "id": "rt-20me-monument",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "The 20th Maine monument, the far left of the line",
     "kind": "Monument",
     "lat": 39.789472,
@@ -15584,7 +15584,7 @@
   {
     "id": "rt-20me-brt",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "The 20th Maine monument on Big Round Top",
     "kind": "Monument",
     "lat": 39.786639,
@@ -15614,7 +15614,7 @@
   {
     "id": "rt-chamberlain-hold",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "Chamberlain on his orders",
     "kind": "Report",
     "lat": null,
@@ -15635,7 +15635,7 @@
   {
     "id": "rt-chamberlain-refuse",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "Chamberlain bends his left back",
     "kind": "Report",
     "lat": null,
@@ -15659,7 +15659,7 @@
   {
     "id": "rt-chamberlain-bayonet",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "Chamberlain's charge",
     "kind": "Report",
     "lat": null,
@@ -15683,7 +15683,7 @@
   {
     "id": "rt-chamberlain-brt",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "Chamberlain goes up Big Round Top",
     "kind": "Report",
     "lat": null,
@@ -15708,7 +15708,7 @@
   {
     "id": "rt-rice-end",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "Rice on the evening's end",
     "kind": "Report",
     "lat": null,
@@ -15730,7 +15730,7 @@
   {
     "id": "rt-rice-vincent",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "Vincent falls as the 140th New York comes up",
     "kind": "Report",
     "lat": null,
@@ -15751,7 +15751,7 @@
   {
     "id": "rt-vincent-wounded",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "Where Vincent was mortally wounded",
     "kind": "Marker",
     "lat": 39.790667,
@@ -15779,7 +15779,7 @@
   {
     "id": "rt-weed-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "Weed's brigade, its tablet on the summit",
     "kind": "Tablet",
     "lat": null,
@@ -15800,7 +15800,7 @@
   {
     "id": "rt-140ny",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "The 140th New York monument on the summit",
     "kind": "Monument",
     "lat": 39.7915002,
@@ -18386,7 +18386,7 @@
   {
     "id": "fh-pike-bridge",
     "battle": "gettysburg-1863",
-    "chapter": 10,
+    "chapter": 5,
     "piece": "Where the Baltimore Pike crossed Rock Creek",
     "kind": "Ground",
     "lat": 39.80493,
@@ -18408,7 +18408,7 @@
   {
     "id": "fh-fairfield-run",
     "battle": "gettysburg-1863",
-    "chapter": 10,
+    "chapter": 5,
     "piece": "Where the Fairfield road crossed Willoughby Run",
     "kind": "Ground",
     "lat": 39.82513,
@@ -18430,7 +18430,7 @@
   {
     "id": "fh-fairfield-road",
     "battle": "gettysburg-1863",
-    "chapter": 10,
+    "chapter": 5,
     "piece": "The Fairfield road from Willoughby Run to the Black Horse Tavern",
     "kind": "Ground",
     "lat": 39.82159,
@@ -18452,7 +18452,7 @@
   {
     "id": "fh-black-horse-tavern",
     "battle": "gettysburg-1863",
-    "chapter": 10,
+    "chapter": 5,
     "piece": "The Black Horse Tavern (Bream's)",
     "kind": "Ground",
     "lat": 39.819,
@@ -18474,7 +18474,7 @@
   {
     "id": "fh-west-middle",
     "battle": "gettysburg-1863",
-    "chapter": 10,
+    "chapter": 5,
     "piece": "West Middle Street, where Doles's brigade lay",
     "kind": "Ground",
     "lat": 39.829615,
@@ -18496,7 +18496,7 @@
   {
     "id": "fh-woods-west",
     "battle": "gettysburg-1863",
-    "chapter": 10,
+    "chapter": 5,
     "piece": "The woods along Willoughby Run west of Seminary Ridge",
     "kind": "Ground",
     "lat": 39.81,
@@ -18518,7 +18518,7 @@
   {
     "id": "fh-meade-7pm",
     "battle": "gettysburg-1863",
-    "chapter": 10,
+    "chapter": 5,
     "piece": "Twelfth Corps and part of the Third reach the field",
     "kind": "Report",
     "lat": null,
@@ -18544,7 +18544,7 @@
   {
     "id": "fh-aop-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 10,
+    "chapter": 5,
     "piece": "The Army of the Potomac's arrivals, July 1 and 2",
     "kind": "Marker (tablet) text",
     "lat": null,
@@ -18566,7 +18566,7 @@
   {
     "id": "fh-11corps-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 10,
+    "chapter": 5,
     "piece": "The Eleventh Corps on Cemetery Hill",
     "kind": "Marker (tablet) text",
     "lat": null,
@@ -18595,7 +18595,7 @@
   {
     "id": "fh-wadsworth-report",
     "battle": "gettysburg-1863",
-    "chapter": 10,
+    "chapter": 5,
     "piece": "Wadsworth's division to Culp's Hill",
     "kind": "Report",
     "lat": null,
@@ -18624,7 +18624,7 @@
   {
     "id": "fh-1d1c-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 10,
+    "chapter": 5,
     "piece": "Wadsworth's division entrenched on Culp's Hill",
     "kind": "Marker (tablet) text",
     "lat": null,
@@ -18653,7 +18653,7 @@
   {
     "id": "fh-cutler-report",
     "battle": "gettysburg-1863",
-    "chapter": 10,
+    "chapter": 5,
     "piece": "Cutler's brigade builds a breastwork on the hill",
     "kind": "Report",
     "lat": null,
@@ -18682,7 +18682,7 @@
   {
     "id": "fh-wadsworth-line",
     "battle": "gettysburg-1863",
-    "chapter": 10,
+    "chapter": 5,
     "piece": "Wadsworth's division line on the north face of Culp's Hill",
     "kind": "Monuments",
     "lat": 39.819647,
@@ -18749,7 +18749,7 @@
   {
     "id": "fh-12corps-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 10,
+    "chapter": 5,
     "piece": "The Twelfth Corps, July 1 and 2",
     "kind": "Marker (tablet) text",
     "lat": null,
@@ -18770,7 +18770,7 @@
   {
     "id": "fh-williams-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 10,
+    "chapter": 5,
     "piece": "Williams' division east of Rock Creek, then on Culp's Hill",
     "kind": "Marker (tablet) text",
     "lat": null,
@@ -18799,7 +18799,7 @@
   {
     "id": "fh-geary-report",
     "battle": "gettysburg-1863",
-    "chapter": 10,
+    "chapter": 5,
     "piece": "Geary's division on the left overnight, then to Culp's Hill",
     "kind": "Report",
     "lat": null,
@@ -18829,7 +18829,7 @@
   {
     "id": "fh-28pa-monument",
     "battle": "gettysburg-1863",
-    "chapter": 10,
+    "chapter": 5,
     "piece": "28th Pennsylvania, Geary's division, from the left to Culp's Hill",
     "kind": "Monument inscription",
     "lat": 39.8188119,
@@ -18860,7 +18860,7 @@
   {
     "id": "fh-meade-arrives",
     "battle": "gettysburg-1863",
-    "chapter": 10,
+    "chapter": 5,
     "piece": "Meade reaches the field",
     "kind": "Report",
     "lat": null,
@@ -18886,7 +18886,7 @@
   {
     "id": "fh-meade-7am",
     "battle": "gettysburg-1863",
-    "chapter": 10,
+    "chapter": 5,
     "piece": "The Second and Fifth Corps and the rest of the Third arrive",
     "kind": "Report",
     "lat": null,
@@ -18908,7 +18908,7 @@
   {
     "id": "fh-meade-p116",
     "battle": "gettysburg-1863",
-    "chapter": 10,
+    "chapter": 5,
     "piece": "The Second and Third Corps on Cemetery Ridge; the enemy's exterior ridge",
     "kind": "Report",
     "lat": null,
@@ -18930,7 +18930,7 @@
   {
     "id": "fh-sykes-report",
     "battle": "gettysburg-1863",
-    "chapter": 10,
+    "chapter": 5,
     "piece": "The Fifth Corps arrives and is massed by the Rock Creek bridge",
     "kind": "Report",
     "lat": null,
@@ -18952,7 +18952,7 @@
   {
     "id": "fh-2corps-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 10,
+    "chapter": 5,
     "piece": "The Second Corps on Cemetery Ridge",
     "kind": "Marker (tablet) with position text",
     "lat": 39.814472,
@@ -18984,7 +18984,7 @@
   {
     "id": "fh-3corps-dawn",
     "battle": "gettysburg-1863",
-    "chapter": 10,
+    "chapter": 5,
     "piece": "The Third Corps massed on the left of Cemetery Ridge",
     "kind": "Marker (tablet) text",
     "lat": null,
@@ -19013,7 +19013,7 @@
   {
     "id": "fh-birney-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 10,
+    "chapter": 5,
     "piece": "Birney's division relieves Geary's",
     "kind": "Marker (tablet) text",
     "lat": null,
@@ -19043,7 +19043,7 @@
   {
     "id": "fh-trust-fishhook",
     "battle": "gettysburg-1863",
-    "chapter": 10,
+    "chapter": 5,
     "piece": "The fishhook line and the longer Confederate line",
     "kind": "Article text",
     "lat": null,
@@ -19064,7 +19064,7 @@
   {
     "id": "fh-ewell-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 10,
+    "chapter": 5,
     "piece": "Johnson's division moves around to the northeast of town",
     "kind": "Marker (tablet) text",
     "lat": null,
@@ -19093,7 +19093,7 @@
   {
     "id": "fh-johnson-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 10,
+    "chapter": 5,
     "piece": "Johnson's division faces Culp's Hill",
     "kind": "Marker (tablet) with position text",
     "lat": 39.820389,
@@ -19123,7 +19123,7 @@
   {
     "id": "fh-early-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 10,
+    "chapter": 5,
     "piece": "Hays's and Hoke's brigades before the town",
     "kind": "Marker (tablet) with position text",
     "lat": 39.829028,
@@ -19153,7 +19153,7 @@
   {
     "id": "fh-rodes-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 10,
+    "chapter": 5,
     "piece": "Rodes's division in and west of the town",
     "kind": "Marker (tablet) text",
     "lat": null,
@@ -19181,7 +19181,7 @@
   {
     "id": "fh-doles-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 10,
+    "chapter": 5,
     "piece": "Doles's brigade on West Middle Street",
     "kind": "Marker (tablet) text",
     "lat": null,
@@ -19209,7 +19209,7 @@
   {
     "id": "fh-hill-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 10,
+    "chapter": 5,
     "piece": "Hill's corps on Seminary Ridge",
     "kind": "Marker (tablet) text",
     "lat": null,
@@ -19230,7 +19230,7 @@
   {
     "id": "fh-pender-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 10,
+    "chapter": 5,
     "piece": "Pender's division on the ridge",
     "kind": "Marker (tablet) with position text",
     "lat": 39.82175,
@@ -19259,7 +19259,7 @@
   {
     "id": "fh-anderson-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 10,
+    "chapter": 5,
     "piece": "Anderson's division extends the line south",
     "kind": "Marker (tablet) text",
     "lat": null,
@@ -19289,7 +19289,7 @@
   {
     "id": "fh-perry-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 10,
+    "chapter": 5,
     "piece": "Perry's brigade forms in the forenoon",
     "kind": "Marker (tablet) with position text",
     "lat": 39.811111,
@@ -19319,7 +19319,7 @@
   {
     "id": "fh-lee-report",
     "battle": "gettysburg-1863",
-    "chapter": 10,
+    "chapter": 5,
     "piece": "Lee's line around the Union position and his plan for July 2",
     "kind": "Report",
     "lat": null,
@@ -19340,7 +19340,7 @@
   {
     "id": "fh-longstreet-report",
     "battle": "gettysburg-1863",
-    "chapter": 10,
+    "chapter": 5,
     "piece": "Longstreet waits for Law, and the guides' road",
     "kind": "Report",
     "lat": null,
@@ -19362,7 +19362,7 @@
   {
     "id": "fh-kershaw-report",
     "battle": "gettysburg-1863",
-    "chapter": 10,
+    "chapter": 5,
     "piece": "Kershaw's brigade leads the march, halts, and countermarches",
     "kind": "Report",
     "lat": 39.819,
@@ -19395,7 +19395,7 @@
   {
     "id": "fh-maffett-report",
     "battle": "gettysburg-1863",
-    "chapter": 10,
+    "chapter": 5,
     "piece": "The 3d South Carolina countermarches at Bream's Hotel",
     "kind": "Report",
     "lat": 39.819,
@@ -19426,7 +19426,7 @@
   {
     "id": "fh-pendleton-report",
     "battle": "gettysburg-1863",
-    "chapter": 10,
+    "chapter": 5,
     "piece": "Longstreet's column on the ravine road",
     "kind": "Report",
     "lat": null,
@@ -19448,7 +19448,7 @@
   {
     "id": "fh-mclaws-marker",
     "battle": "gettysburg-1863",
-    "chapter": 10,
+    "chapter": 5,
     "piece": "The McLaws marker at the Black Horse Tavern",
     "kind": "Marker (tablet) with position text",
     "lat": 39.819,
@@ -19479,7 +19479,7 @@
   {
     "id": "fh-anv-tablet",
     "battle": "gettysburg-1863",
-    "chapter": 10,
+    "chapter": 5,
     "piece": "Longstreet's two divisions take the field",
     "kind": "Marker (tablet) text",
     "lat": null,
@@ -19501,7 +19501,7 @@
   {
     "id": "fire-gamble-archer",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "Gamble's dismounted brigade and Heth's advance engaged west of the seminary",
     "kind": "Fire",
     "lat": null,
@@ -19528,7 +19528,7 @@
   {
     "id": "fire-iron-archer",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "The Iron Brigade and Archer's brigade in the woods",
     "kind": "Fire",
     "lat": null,
@@ -19554,7 +19554,7 @@
   {
     "id": "fire-wadsworth-right",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "Cutler's regiments and Davis's brigade north of the pike, and the charge on the cut",
     "kind": "Fire",
     "lat": null,
@@ -19580,7 +19580,7 @@
   {
     "id": "fire-calef-guns",
     "battle": "gettysburg-1863",
-    "chapter": 1,
+    "chapter": 3,
     "piece": "Calef's sections on either side of the Chambersburg Pike and Heth's advance",
     "kind": "Fire",
     "lat": null,
@@ -19607,7 +19607,7 @@
   {
     "id": "fire-baxter-rodes",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Baxter's brigade against O'Neal's and Iverson's brigades on Oak Ridge",
     "kind": "Fire",
     "lat": null,
@@ -19634,7 +19634,7 @@
   {
     "id": "fire-pettigrew-iron",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Pettigrew's brigade and the Iron Brigade in Reynolds Woods",
     "kind": "Fire",
     "lat": null,
@@ -19660,7 +19660,7 @@
   {
     "id": "fire-krzyzanowski-doles",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Krzyzanowski's brigade and Doles's brigade north of the town",
     "kind": "Fire",
     "lat": null,
@@ -19687,7 +19687,7 @@
   {
     "id": "fire-gordon-barlow",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Gordon's brigade and Barlow's division on Barlow Knoll",
     "kind": "Fire",
     "lat": null,
@@ -19713,7 +19713,7 @@
   {
     "id": "fire-coster-early",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Coster's brigade against Hays's and Hoke's brigades beyond the town",
     "kind": "Fire",
     "lat": null,
@@ -19740,7 +19740,7 @@
   {
     "id": "fire-perrin-seminary",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Perrin's and Scales's brigades and the First Corps line at the seminary",
     "kind": "Fire",
     "lat": null,
@@ -19766,7 +19766,7 @@
   {
     "id": "fire-carter-guns",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Carter's battalion on Oak Hill and at the foot of the ridge, and its targets",
     "kind": "Fire",
     "lat": null,
@@ -19792,7 +19792,7 @@
   {
     "id": "fire-jones-barlow",
     "battle": "gettysburg-1863",
-    "chapter": 2,
+    "chapter": 4,
     "piece": "Jones's battalion enfilading Barlow's division",
     "kind": "Fire",
     "lat": null,
@@ -19818,7 +19818,7 @@
   {
     "id": "fire-ward-hood",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "Ward's brigade against Robertson's and Benning's brigades at Devil's Den",
     "kind": "Fire",
     "lat": null,
@@ -19845,7 +19845,7 @@
   {
     "id": "fire-vincent-law",
     "battle": "gettysburg-1863",
-    "chapter": 4,
+    "chapter": 6,
     "piece": "Vincent's brigade and Law's brigade on Little Round Top",
     "kind": "Fire",
     "lat": null,
@@ -20080,7 +20080,7 @@
   {
     "id": "cem-lot-1",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 13,
     "piece": "Lot 1 on Saunders's plan, Unknown",
     "kind": "Map",
     "lat": 39.8201791,
@@ -20095,7 +20095,7 @@
     },
     "read": "Plate legend: '1. UNKNOWN.' Synopsis, p. 133 (https://archive.org/details/revisedreportofs00penn/page/n140/mode/1up): 'Do. Lot Inner circle 143'. Total buried in the Soldiers' National Cemetery 3,555.",
     "grade": 2,
-    "note": "The synopsis's third unknown lot, 'Lot Inner circle', is read as lot 1: on the plate lot 1 lies in the inner ring of lots, as far from the monument as lots 2 to 6, and lots 14 and 22 lie in the outer ring. The point is the lot's number on the plate, which is printed inside the lot, not at its middle. Fit checked against the plate's two roads, laid the same way: three points on its Taneytown Road fall 12 to 14 m from that road's OpenStreetMap line (ways 493786827 to 493786829), and three on its Baltimore Turnpike fall 1 to 10 m from Baltimore Street (way 493786820). The plate is Saunders's design. Townsend's report in the same volume (p. 152): 'I surveyed and laid out the grounds as designed by Mr. Wm. Saunders.' The lot fills to 1,188 of the 3,512 bodies moved (rows cem-reburied-dedication and cem-weaver-total), the same share as every other lot. That even spread is ours: no source found gives the reburials by state at the dedication.",
+    "note": "The synopsis's third unknown lot, 'Lot Inner circle', is read as lot 1: on the plate lot 1 lies in the inner ring of lots, as far from the monument as lots 2 to 6, and lots 14 and 22 lie in the outer ring. The point is the lot's number on the plate, which is printed inside the lot, not at its middle. Fit checked against the plate's two roads, laid the same way: three points on its Taneytown Road fall 12 to 14 m from that road's OpenStreetMap line (ways 493786827 to 493786829), and three on its Baltimore Turnpike fall 1 to 10 m from Baltimore Street (way 493786820). The plate is Saunders's design. Townsend's report in the same volume (p. 152): 'I surveyed and laid out the grounds as designed by Mr. Wm. Saunders.' The lot raises its even share of the 1,188 reburied by the dedication (row cem-reburied-dedication), the same share as every other lot. That even spread is ours: no source found gives the reburials by state at the dedication. The section's edges are read from its corners on the same plate, laid the same way, within about 1.5 m of the ring edges used, and its rows are the strips the plate draws. How the stones space along a row is ours.",
     "role": "site",
     "derive": "map-element",
     "err_m": 20
@@ -20103,7 +20103,7 @@
   {
     "id": "cem-lot-2",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 13,
     "piece": "Lot 2 on Saunders's plan, Illinois",
     "kind": "Map",
     "lat": 39.8202559,
@@ -20118,7 +20118,7 @@
     },
     "read": "Plate legend: '2. ILLINOIS.' Synopsis, p. 133 (https://archive.org/details/revisedreportofs00penn/page/n140/mode/1up): 'Illinois 6'. Total buried in the Soldiers' National Cemetery 3,555.",
     "grade": 2,
-    "note": "The point is the lot's number on the plate, which is printed inside the lot, not at its middle. Fit checked against the plate's two roads, laid the same way: three points on its Taneytown Road fall 12 to 14 m from that road's OpenStreetMap line (ways 493786827 to 493786829), and three on its Baltimore Turnpike fall 1 to 10 m from Baltimore Street (way 493786820). The plate is Saunders's design. Townsend's report in the same volume (p. 152): 'I surveyed and laid out the grounds as designed by Mr. Wm. Saunders.' The lot fills to 1,188 of the 3,512 bodies moved (rows cem-reburied-dedication and cem-weaver-total), the same share as every other lot. That even spread is ours: no source found gives the reburials by state at the dedication.",
+    "note": "The point is the lot's number on the plate, which is printed inside the lot, not at its middle. Fit checked against the plate's two roads, laid the same way: three points on its Taneytown Road fall 12 to 14 m from that road's OpenStreetMap line (ways 493786827 to 493786829), and three on its Baltimore Turnpike fall 1 to 10 m from Baltimore Street (way 493786820). The plate is Saunders's design. Townsend's report in the same volume (p. 152): 'I surveyed and laid out the grounds as designed by Mr. Wm. Saunders.' The lot raises its even share of the 1,188 reburied by the dedication (row cem-reburied-dedication), the same share as every other lot. That even spread is ours: no source found gives the reburials by state at the dedication. The section's edges are read from its corners on the same plate, laid the same way, within about 1.5 m of the ring edges used, and its rows are the strips the plate draws. How the stones space along a row is ours.",
     "role": "site",
     "derive": "map-element",
     "err_m": 20
@@ -20126,7 +20126,7 @@
   {
     "id": "cem-lot-3",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 13,
     "piece": "Lot 3 on Saunders's plan, West Virginia",
     "kind": "Map",
     "lat": 39.8202726,
@@ -20141,7 +20141,7 @@
     },
     "read": "Plate legend: '3. VIRGINIA.' Synopsis, p. 133 (https://archive.org/details/revisedreportofs00penn/page/n140/mode/1up): 'West Virginia 11'. Total buried in the Soldiers' National Cemetery 3,555.",
     "grade": 2,
-    "note": "The plan's legend reads Virginia, and the 1865 synopsis counts West Virginia (11) and has no Virginia line, so the lot is labeled West Virginia. The point is the lot's number on the plate, which is printed inside the lot, not at its middle. Fit checked against the plate's two roads, laid the same way: three points on its Taneytown Road fall 12 to 14 m from that road's OpenStreetMap line (ways 493786827 to 493786829), and three on its Baltimore Turnpike fall 1 to 10 m from Baltimore Street (way 493786820). The plate is Saunders's design. Townsend's report in the same volume (p. 152): 'I surveyed and laid out the grounds as designed by Mr. Wm. Saunders.' The lot fills to 1,188 of the 3,512 bodies moved (rows cem-reburied-dedication and cem-weaver-total), the same share as every other lot. That even spread is ours: no source found gives the reburials by state at the dedication.",
+    "note": "The plan's legend reads Virginia, and the 1865 synopsis counts West Virginia (11) and has no Virginia line, so the lot is labeled West Virginia. The point is the lot's number on the plate, which is printed inside the lot, not at its middle. Fit checked against the plate's two roads, laid the same way: three points on its Taneytown Road fall 12 to 14 m from that road's OpenStreetMap line (ways 493786827 to 493786829), and three on its Baltimore Turnpike fall 1 to 10 m from Baltimore Street (way 493786820). The plate is Saunders's design. Townsend's report in the same volume (p. 152): 'I surveyed and laid out the grounds as designed by Mr. Wm. Saunders.' The lot raises its even share of the 1,188 reburied by the dedication (row cem-reburied-dedication), the same share as every other lot. That even spread is ours: no source found gives the reburials by state at the dedication. The section's edges are read from its corners on the same plate, laid the same way, within about 1.5 m of the ring edges used, and its rows are the strips the plate draws. How the stones space along a row is ours.",
     "role": "site",
     "derive": "map-element",
     "err_m": 20
@@ -20149,7 +20149,7 @@
   {
     "id": "cem-lot-4",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 13,
     "piece": "Lot 4 on Saunders's plan, Delaware",
     "kind": "Map",
     "lat": 39.8202814,
@@ -20164,7 +20164,7 @@
     },
     "read": "Plate legend: '4. DELAWARE.' Synopsis, p. 133 (https://archive.org/details/revisedreportofs00penn/page/n140/mode/1up): 'Delaware 15'. Total buried in the Soldiers' National Cemetery 3,555.",
     "grade": 2,
-    "note": "The point is the lot's number on the plate, which is printed inside the lot, not at its middle. Fit checked against the plate's two roads, laid the same way: three points on its Taneytown Road fall 12 to 14 m from that road's OpenStreetMap line (ways 493786827 to 493786829), and three on its Baltimore Turnpike fall 1 to 10 m from Baltimore Street (way 493786820). The plate is Saunders's design. Townsend's report in the same volume (p. 152): 'I surveyed and laid out the grounds as designed by Mr. Wm. Saunders.' The lot fills to 1,188 of the 3,512 bodies moved (rows cem-reburied-dedication and cem-weaver-total), the same share as every other lot. That even spread is ours: no source found gives the reburials by state at the dedication.",
+    "note": "The point is the lot's number on the plate, which is printed inside the lot, not at its middle. Fit checked against the plate's two roads, laid the same way: three points on its Taneytown Road fall 12 to 14 m from that road's OpenStreetMap line (ways 493786827 to 493786829), and three on its Baltimore Turnpike fall 1 to 10 m from Baltimore Street (way 493786820). The plate is Saunders's design. Townsend's report in the same volume (p. 152): 'I surveyed and laid out the grounds as designed by Mr. Wm. Saunders.' The lot raises its even share of the 1,188 reburied by the dedication (row cem-reburied-dedication), the same share as every other lot. That even spread is ours: no source found gives the reburials by state at the dedication. The section's edges are read from its corners on the same plate, laid the same way, within about 1.5 m of the ring edges used, and its rows are the strips the plate draws. How the stones space along a row is ours.",
     "role": "site",
     "derive": "map-element",
     "err_m": 20
@@ -20172,7 +20172,7 @@
   {
     "id": "cem-lot-5",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 13,
     "piece": "Lot 5 on Saunders's plan, Rhode Island",
     "kind": "Map",
     "lat": 39.8202605,
@@ -20187,7 +20187,7 @@
     },
     "read": "Plate legend: '5. RHODE ISLAND.' Synopsis, p. 133 (https://archive.org/details/revisedreportofs00penn/page/n140/mode/1up): 'Rhode Island 12'. Total buried in the Soldiers' National Cemetery 3,555.",
     "grade": 2,
-    "note": "The point is the lot's number on the plate, which is printed inside the lot, not at its middle. Fit checked against the plate's two roads, laid the same way: three points on its Taneytown Road fall 12 to 14 m from that road's OpenStreetMap line (ways 493786827 to 493786829), and three on its Baltimore Turnpike fall 1 to 10 m from Baltimore Street (way 493786820). The plate is Saunders's design. Townsend's report in the same volume (p. 152): 'I surveyed and laid out the grounds as designed by Mr. Wm. Saunders.' The lot fills to 1,188 of the 3,512 bodies moved (rows cem-reburied-dedication and cem-weaver-total), the same share as every other lot. That even spread is ours: no source found gives the reburials by state at the dedication.",
+    "note": "The point is the lot's number on the plate, which is printed inside the lot, not at its middle. Fit checked against the plate's two roads, laid the same way: three points on its Taneytown Road fall 12 to 14 m from that road's OpenStreetMap line (ways 493786827 to 493786829), and three on its Baltimore Turnpike fall 1 to 10 m from Baltimore Street (way 493786820). The plate is Saunders's design. Townsend's report in the same volume (p. 152): 'I surveyed and laid out the grounds as designed by Mr. Wm. Saunders.' The lot raises its even share of the 1,188 reburied by the dedication (row cem-reburied-dedication), the same share as every other lot. That even spread is ours: no source found gives the reburials by state at the dedication. The section's edges are read from its corners on the same plate, laid the same way, within about 1.5 m of the ring edges used, and its rows are the strips the plate draws. How the stones space along a row is ours.",
     "role": "site",
     "derive": "map-element",
     "err_m": 20
@@ -20195,7 +20195,7 @@
   {
     "id": "cem-lot-6",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 13,
     "piece": "Lot 6 on Saunders's plan, New Hampshire",
     "kind": "Map",
     "lat": 39.8202271,
@@ -20210,7 +20210,7 @@
     },
     "read": "Plate legend: '6. NEW HAMPSHIRE.' Synopsis, p. 133 (https://archive.org/details/revisedreportofs00penn/page/n140/mode/1up): 'New Hampshire 49'. Total buried in the Soldiers' National Cemetery 3,555.",
     "grade": 2,
-    "note": "The point is the lot's number on the plate, which is printed inside the lot, not at its middle. Fit checked against the plate's two roads, laid the same way: three points on its Taneytown Road fall 12 to 14 m from that road's OpenStreetMap line (ways 493786827 to 493786829), and three on its Baltimore Turnpike fall 1 to 10 m from Baltimore Street (way 493786820). The plate is Saunders's design. Townsend's report in the same volume (p. 152): 'I surveyed and laid out the grounds as designed by Mr. Wm. Saunders.' The lot fills to 1,188 of the 3,512 bodies moved (rows cem-reburied-dedication and cem-weaver-total), the same share as every other lot. That even spread is ours: no source found gives the reburials by state at the dedication.",
+    "note": "The point is the lot's number on the plate, which is printed inside the lot, not at its middle. Fit checked against the plate's two roads, laid the same way: three points on its Taneytown Road fall 12 to 14 m from that road's OpenStreetMap line (ways 493786827 to 493786829), and three on its Baltimore Turnpike fall 1 to 10 m from Baltimore Street (way 493786820). The plate is Saunders's design. Townsend's report in the same volume (p. 152): 'I surveyed and laid out the grounds as designed by Mr. Wm. Saunders.' The lot raises its even share of the 1,188 reburied by the dedication (row cem-reburied-dedication), the same share as every other lot. That even spread is ours: no source found gives the reburials by state at the dedication. The section's edges are read from its corners on the same plate, laid the same way, within about 1.5 m of the ring edges used, and its rows are the strips the plate draws. How the stones space along a row is ours.",
     "role": "site",
     "derive": "map-element",
     "err_m": 20
@@ -20218,7 +20218,7 @@
   {
     "id": "cem-lot-7",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 13,
     "piece": "Lot 7 on Saunders's plan, Vermont",
     "kind": "Map",
     "lat": 39.8201329,
@@ -20233,7 +20233,7 @@
     },
     "read": "Plate legend: '7. VERMONT.' Synopsis, p. 133 (https://archive.org/details/revisedreportofs00penn/page/n140/mode/1up): 'Vermont 61'. Total buried in the Soldiers' National Cemetery 3,555.",
     "grade": 2,
-    "note": "The point is the lot's number on the plate, which is printed inside the lot, not at its middle. Fit checked against the plate's two roads, laid the same way: three points on its Taneytown Road fall 12 to 14 m from that road's OpenStreetMap line (ways 493786827 to 493786829), and three on its Baltimore Turnpike fall 1 to 10 m from Baltimore Street (way 493786820). The plate is Saunders's design. Townsend's report in the same volume (p. 152): 'I surveyed and laid out the grounds as designed by Mr. Wm. Saunders.' The lot fills to 1,188 of the 3,512 bodies moved (rows cem-reburied-dedication and cem-weaver-total), the same share as every other lot. That even spread is ours: no source found gives the reburials by state at the dedication.",
+    "note": "The point is the lot's number on the plate, which is printed inside the lot, not at its middle. Fit checked against the plate's two roads, laid the same way: three points on its Taneytown Road fall 12 to 14 m from that road's OpenStreetMap line (ways 493786827 to 493786829), and three on its Baltimore Turnpike fall 1 to 10 m from Baltimore Street (way 493786820). The plate is Saunders's design. Townsend's report in the same volume (p. 152): 'I surveyed and laid out the grounds as designed by Mr. Wm. Saunders.' The lot raises its even share of the 1,188 reburied by the dedication (row cem-reburied-dedication), the same share as every other lot. That even spread is ours: no source found gives the reburials by state at the dedication. The section's edges are read from its corners on the same plate, laid the same way, within about 1.5 m of the ring edges used, and its rows are the strips the plate draws. How the stones space along a row is ours.",
     "role": "site",
     "derive": "map-element",
     "err_m": 20
@@ -20241,7 +20241,7 @@
   {
     "id": "cem-lot-8",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 13,
     "piece": "Lot 8 on Saunders's plan, New Jersey",
     "kind": "Map",
     "lat": 39.819971,
@@ -20256,7 +20256,7 @@
     },
     "read": "Plate legend: '8. NEW JERSEY.' Synopsis, p. 133 (https://archive.org/details/revisedreportofs00penn/page/n140/mode/1up): 'New Jersey 78'. Total buried in the Soldiers' National Cemetery 3,555.",
     "grade": 2,
-    "note": "The point is the lot's number on the plate, which is printed inside the lot, not at its middle. Fit checked against the plate's two roads, laid the same way: three points on its Taneytown Road fall 12 to 14 m from that road's OpenStreetMap line (ways 493786827 to 493786829), and three on its Baltimore Turnpike fall 1 to 10 m from Baltimore Street (way 493786820). The plate is Saunders's design. Townsend's report in the same volume (p. 152): 'I surveyed and laid out the grounds as designed by Mr. Wm. Saunders.' The lot fills to 1,188 of the 3,512 bodies moved (rows cem-reburied-dedication and cem-weaver-total), the same share as every other lot. That even spread is ours: no source found gives the reburials by state at the dedication.",
+    "note": "The point is the lot's number on the plate, which is printed inside the lot, not at its middle. Fit checked against the plate's two roads, laid the same way: three points on its Taneytown Road fall 12 to 14 m from that road's OpenStreetMap line (ways 493786827 to 493786829), and three on its Baltimore Turnpike fall 1 to 10 m from Baltimore Street (way 493786820). The plate is Saunders's design. Townsend's report in the same volume (p. 152): 'I surveyed and laid out the grounds as designed by Mr. Wm. Saunders.' The lot raises its even share of the 1,188 reburied by the dedication (row cem-reburied-dedication), the same share as every other lot. That even spread is ours: no source found gives the reburials by state at the dedication. The section's edges are read from its corners on the same plate, laid the same way, within about 1.5 m of the ring edges used, and its rows are the strips the plate draws. How the stones space along a row is ours.",
     "role": "site",
     "derive": "map-element",
     "err_m": 20
@@ -20264,7 +20264,7 @@
   {
     "id": "cem-lot-9",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 13,
     "piece": "Lot 9 on Saunders's plan, Wisconsin",
     "kind": "Map",
     "lat": 39.8197994,
@@ -20279,7 +20279,7 @@
     },
     "read": "Plate legend: '9. WISCONSIN.' Synopsis, p. 133 (https://archive.org/details/revisedreportofs00penn/page/n140/mode/1up): 'Wisconsin 73'. Total buried in the Soldiers' National Cemetery 3,555.",
     "grade": 2,
-    "note": "The point is the lot's number on the plate, which is printed inside the lot, not at its middle. Fit checked against the plate's two roads, laid the same way: three points on its Taneytown Road fall 12 to 14 m from that road's OpenStreetMap line (ways 493786827 to 493786829), and three on its Baltimore Turnpike fall 1 to 10 m from Baltimore Street (way 493786820). The plate is Saunders's design. Townsend's report in the same volume (p. 152): 'I surveyed and laid out the grounds as designed by Mr. Wm. Saunders.' The lot fills to 1,188 of the 3,512 bodies moved (rows cem-reburied-dedication and cem-weaver-total), the same share as every other lot. That even spread is ours: no source found gives the reburials by state at the dedication.",
+    "note": "The point is the lot's number on the plate, which is printed inside the lot, not at its middle. Fit checked against the plate's two roads, laid the same way: three points on its Taneytown Road fall 12 to 14 m from that road's OpenStreetMap line (ways 493786827 to 493786829), and three on its Baltimore Turnpike fall 1 to 10 m from Baltimore Street (way 493786820). The plate is Saunders's design. Townsend's report in the same volume (p. 152): 'I surveyed and laid out the grounds as designed by Mr. Wm. Saunders.' The lot raises its even share of the 1,188 reburied by the dedication (row cem-reburied-dedication), the same share as every other lot. That even spread is ours: no source found gives the reburials by state at the dedication. The section's edges are read from its corners on the same plate, laid the same way, within about 1.5 m of the ring edges used, and its rows are the strips the plate draws. How the stones space along a row is ours.",
     "role": "site",
     "derive": "map-element",
     "err_m": 20
@@ -20287,7 +20287,7 @@
   {
     "id": "cem-lot-10",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 13,
     "piece": "Lot 10 on Saunders's plan, Connecticut",
     "kind": "Map",
     "lat": 39.8196445,
@@ -20302,7 +20302,7 @@
     },
     "read": "Plate legend: '10. CONNECTICUT.' Synopsis, p. 133 (https://archive.org/details/revisedreportofs00penn/page/n140/mode/1up): 'Connecticut 22'. Total buried in the Soldiers' National Cemetery 3,555.",
     "grade": 2,
-    "note": "The point is the lot's number on the plate, which is printed inside the lot, not at its middle. Fit checked against the plate's two roads, laid the same way: three points on its Taneytown Road fall 12 to 14 m from that road's OpenStreetMap line (ways 493786827 to 493786829), and three on its Baltimore Turnpike fall 1 to 10 m from Baltimore Street (way 493786820). The plate is Saunders's design. Townsend's report in the same volume (p. 152): 'I surveyed and laid out the grounds as designed by Mr. Wm. Saunders.' The lot fills to 1,188 of the 3,512 bodies moved (rows cem-reburied-dedication and cem-weaver-total), the same share as every other lot. That even spread is ours: no source found gives the reburials by state at the dedication.",
+    "note": "The point is the lot's number on the plate, which is printed inside the lot, not at its middle. Fit checked against the plate's two roads, laid the same way: three points on its Taneytown Road fall 12 to 14 m from that road's OpenStreetMap line (ways 493786827 to 493786829), and three on its Baltimore Turnpike fall 1 to 10 m from Baltimore Street (way 493786820). The plate is Saunders's design. Townsend's report in the same volume (p. 152): 'I surveyed and laid out the grounds as designed by Mr. Wm. Saunders.' The lot raises its even share of the 1,188 reburied by the dedication (row cem-reburied-dedication), the same share as every other lot. That even spread is ours: no source found gives the reburials by state at the dedication. The section's edges are read from its corners on the same plate, laid the same way, within about 1.5 m of the ring edges used, and its rows are the strips the plate draws. How the stones space along a row is ours.",
     "role": "site",
     "derive": "map-element",
     "err_m": 20
@@ -20310,7 +20310,7 @@
   {
     "id": "cem-lot-11",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 13,
     "piece": "Lot 11 on Saunders's plan, Minnesota",
     "kind": "Map",
     "lat": 39.8195183,
@@ -20325,7 +20325,7 @@
     },
     "read": "Plate legend: '11. MINNESOTA.' Synopsis, p. 133 (https://archive.org/details/revisedreportofs00penn/page/n140/mode/1up): 'Minnesota 52'. Total buried in the Soldiers' National Cemetery 3,555.",
     "grade": 2,
-    "note": "The point is the lot's number on the plate, which is printed inside the lot, not at its middle. Fit checked against the plate's two roads, laid the same way: three points on its Taneytown Road fall 12 to 14 m from that road's OpenStreetMap line (ways 493786827 to 493786829), and three on its Baltimore Turnpike fall 1 to 10 m from Baltimore Street (way 493786820). The plate is Saunders's design. Townsend's report in the same volume (p. 152): 'I surveyed and laid out the grounds as designed by Mr. Wm. Saunders.' The lot fills to 1,188 of the 3,512 bodies moved (rows cem-reburied-dedication and cem-weaver-total), the same share as every other lot. That even spread is ours: no source found gives the reburials by state at the dedication.",
+    "note": "The point is the lot's number on the plate, which is printed inside the lot, not at its middle. Fit checked against the plate's two roads, laid the same way: three points on its Taneytown Road fall 12 to 14 m from that road's OpenStreetMap line (ways 493786827 to 493786829), and three on its Baltimore Turnpike fall 1 to 10 m from Baltimore Street (way 493786820). The plate is Saunders's design. Townsend's report in the same volume (p. 152): 'I surveyed and laid out the grounds as designed by Mr. Wm. Saunders.' The lot raises its even share of the 1,188 reburied by the dedication (row cem-reburied-dedication), the same share as every other lot. That even spread is ours: no source found gives the reburials by state at the dedication. The section's edges are read from its corners on the same plate, laid the same way, within about 1.5 m of the ring edges used, and its rows are the strips the plate draws. How the stones space along a row is ours.",
     "role": "site",
     "derive": "map-element",
     "err_m": 20
@@ -20333,7 +20333,7 @@
   {
     "id": "cem-lot-12",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 13,
     "piece": "Lot 12 on Saunders's plan, Maryland",
     "kind": "Map",
     "lat": 39.8194489,
@@ -20348,7 +20348,7 @@
     },
     "read": "Plate legend: '12. MARYLAND.' Synopsis, p. 133 (https://archive.org/details/revisedreportofs00penn/page/n140/mode/1up): 'Maryland 22'. Total buried in the Soldiers' National Cemetery 3,555.",
     "grade": 2,
-    "note": "The point is the lot's number on the plate, which is printed inside the lot, not at its middle. Fit checked against the plate's two roads, laid the same way: three points on its Taneytown Road fall 12 to 14 m from that road's OpenStreetMap line (ways 493786827 to 493786829), and three on its Baltimore Turnpike fall 1 to 10 m from Baltimore Street (way 493786820). The plate is Saunders's design. Townsend's report in the same volume (p. 152): 'I surveyed and laid out the grounds as designed by Mr. Wm. Saunders.' The lot fills to 1,188 of the 3,512 bodies moved (rows cem-reburied-dedication and cem-weaver-total), the same share as every other lot. That even spread is ours: no source found gives the reburials by state at the dedication.",
+    "note": "The point is the lot's number on the plate, which is printed inside the lot, not at its middle. Fit checked against the plate's two roads, laid the same way: three points on its Taneytown Road fall 12 to 14 m from that road's OpenStreetMap line (ways 493786827 to 493786829), and three on its Baltimore Turnpike fall 1 to 10 m from Baltimore Street (way 493786820). The plate is Saunders's design. Townsend's report in the same volume (p. 152): 'I surveyed and laid out the grounds as designed by Mr. Wm. Saunders.' The lot raises its even share of the 1,188 reburied by the dedication (row cem-reburied-dedication), the same share as every other lot. That even spread is ours: no source found gives the reburials by state at the dedication. The section's edges are read from its corners on the same plate, laid the same way, within about 1.5 m of the ring edges used, and its rows are the strips the plate draws. How the stones space along a row is ours.",
     "role": "site",
     "derive": "map-element",
     "err_m": 20
@@ -20356,7 +20356,7 @@
   {
     "id": "cem-lot-13",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 13,
     "piece": "Lot 13 on Saunders's plan, U.S. Regulars",
     "kind": "Map",
     "lat": 39.819358,
@@ -20371,7 +20371,7 @@
     },
     "read": "Plate legend: '13. U. S. REGULARS.' Synopsis, p. 133 (https://archive.org/details/revisedreportofs00penn/page/n140/mode/1up): 'U. S. Regulars 138'. Total buried in the Soldiers' National Cemetery 3,555.",
     "grade": 2,
-    "note": "The point is the lot's number on the plate, which is printed inside the lot, not at its middle. Fit checked against the plate's two roads, laid the same way: three points on its Taneytown Road fall 12 to 14 m from that road's OpenStreetMap line (ways 493786827 to 493786829), and three on its Baltimore Turnpike fall 1 to 10 m from Baltimore Street (way 493786820). The plate is Saunders's design. Townsend's report in the same volume (p. 152): 'I surveyed and laid out the grounds as designed by Mr. Wm. Saunders.' The lot fills to 1,188 of the 3,512 bodies moved (rows cem-reburied-dedication and cem-weaver-total), the same share as every other lot. That even spread is ours: no source found gives the reburials by state at the dedication.",
+    "note": "The point is the lot's number on the plate, which is printed inside the lot, not at its middle. Fit checked against the plate's two roads, laid the same way: three points on its Taneytown Road fall 12 to 14 m from that road's OpenStreetMap line (ways 493786827 to 493786829), and three on its Baltimore Turnpike fall 1 to 10 m from Baltimore Street (way 493786820). The plate is Saunders's design. Townsend's report in the same volume (p. 152): 'I surveyed and laid out the grounds as designed by Mr. Wm. Saunders.' The lot raises its even share of the 1,188 reburied by the dedication (row cem-reburied-dedication), the same share as every other lot. That even spread is ours: no source found gives the reburials by state at the dedication. The section's edges are read from its corners on the same plate, laid the same way, within about 1.5 m of the ring edges used, and its rows are the strips the plate draws. How the stones space along a row is ours.",
     "role": "site",
     "derive": "map-element",
     "err_m": 20
@@ -20379,7 +20379,7 @@
   {
     "id": "cem-lot-14",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 13,
     "piece": "Lot 14 on Saunders's plan, Unknown",
     "kind": "Map",
     "lat": 39.8202624,
@@ -20394,7 +20394,7 @@
     },
     "read": "Plate legend: '14. UNKNOWN.' Synopsis, p. 133 (https://archive.org/details/revisedreportofs00penn/page/n140/mode/1up): 'Unknown, Lot North 411'. Total buried in the Soldiers' National Cemetery 3,555.",
     "grade": 2,
-    "note": "The synopsis's 'Unknown, Lot North' is read as lot 14: of the two outer unknown lots, lot 14 lies north of the monument by the plate's north arrow, and lot 22 south of it. The point is the lot's number on the plate, which is printed inside the lot, not at its middle. Fit checked against the plate's two roads, laid the same way: three points on its Taneytown Road fall 12 to 14 m from that road's OpenStreetMap line (ways 493786827 to 493786829), and three on its Baltimore Turnpike fall 1 to 10 m from Baltimore Street (way 493786820). The plate is Saunders's design. Townsend's report in the same volume (p. 152): 'I surveyed and laid out the grounds as designed by Mr. Wm. Saunders.' The lot fills to 1,188 of the 3,512 bodies moved (rows cem-reburied-dedication and cem-weaver-total), the same share as every other lot. That even spread is ours: no source found gives the reburials by state at the dedication.",
+    "note": "The synopsis's 'Unknown, Lot North' is read as lot 14: of the two outer unknown lots, lot 14 lies north of the monument by the plate's north arrow, and lot 22 south of it. The point is the lot's number on the plate, which is printed inside the lot, not at its middle. Fit checked against the plate's two roads, laid the same way: three points on its Taneytown Road fall 12 to 14 m from that road's OpenStreetMap line (ways 493786827 to 493786829), and three on its Baltimore Turnpike fall 1 to 10 m from Baltimore Street (way 493786820). The plate is Saunders's design. Townsend's report in the same volume (p. 152): 'I surveyed and laid out the grounds as designed by Mr. Wm. Saunders.' The lot raises its even share of the 1,188 reburied by the dedication (row cem-reburied-dedication), the same share as every other lot. That even spread is ours: no source found gives the reburials by state at the dedication. The section's edges are read from its corners on the same plate, laid the same way, within about 1.5 m of the ring edges used, and its rows are the strips the plate draws. How the stones space along a row is ours.",
     "role": "site",
     "derive": "map-element",
     "err_m": 20
@@ -20402,7 +20402,7 @@
   {
     "id": "cem-lot-15",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 13,
     "piece": "Lot 15 on Saunders's plan, Maine",
     "kind": "Map",
     "lat": 39.8203358,
@@ -20417,7 +20417,7 @@
     },
     "read": "Plate legend: '15. MAINE.' Synopsis, p. 133 (https://archive.org/details/revisedreportofs00penn/page/n140/mode/1up): 'Maine 104'. Total buried in the Soldiers' National Cemetery 3,555.",
     "grade": 2,
-    "note": "The point is the lot's number on the plate, which is printed inside the lot, not at its middle. Fit checked against the plate's two roads, laid the same way: three points on its Taneytown Road fall 12 to 14 m from that road's OpenStreetMap line (ways 493786827 to 493786829), and three on its Baltimore Turnpike fall 1 to 10 m from Baltimore Street (way 493786820). The plate is Saunders's design. Townsend's report in the same volume (p. 152): 'I surveyed and laid out the grounds as designed by Mr. Wm. Saunders.' The lot fills to 1,188 of the 3,512 bodies moved (rows cem-reburied-dedication and cem-weaver-total), the same share as every other lot. That even spread is ours: no source found gives the reburials by state at the dedication.",
+    "note": "The point is the lot's number on the plate, which is printed inside the lot, not at its middle. Fit checked against the plate's two roads, laid the same way: three points on its Taneytown Road fall 12 to 14 m from that road's OpenStreetMap line (ways 493786827 to 493786829), and three on its Baltimore Turnpike fall 1 to 10 m from Baltimore Street (way 493786820). The plate is Saunders's design. Townsend's report in the same volume (p. 152): 'I surveyed and laid out the grounds as designed by Mr. Wm. Saunders.' The lot raises its even share of the 1,188 reburied by the dedication (row cem-reburied-dedication), the same share as every other lot. That even spread is ours: no source found gives the reburials by state at the dedication. The section's edges are read from its corners on the same plate, laid the same way, within about 1.5 m of the ring edges used, and its rows are the strips the plate draws. How the stones space along a row is ours.",
     "role": "site",
     "derive": "map-element",
     "err_m": 20
@@ -20425,7 +20425,7 @@
   {
     "id": "cem-lot-16",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 13,
     "piece": "Lot 16 on Saunders's plan, Michigan",
     "kind": "Map",
     "lat": 39.8203591,
@@ -20440,7 +20440,7 @@
     },
     "read": "Plate legend: '16. MICHIGAN.' Synopsis, p. 133 (https://archive.org/details/revisedreportofs00penn/page/n140/mode/1up): 'Michigan 171'. Total buried in the Soldiers' National Cemetery 3,555.",
     "grade": 2,
-    "note": "The point is the lot's number on the plate, which is printed inside the lot, not at its middle. Fit checked against the plate's two roads, laid the same way: three points on its Taneytown Road fall 12 to 14 m from that road's OpenStreetMap line (ways 493786827 to 493786829), and three on its Baltimore Turnpike fall 1 to 10 m from Baltimore Street (way 493786820). The plate is Saunders's design. Townsend's report in the same volume (p. 152): 'I surveyed and laid out the grounds as designed by Mr. Wm. Saunders.' The lot fills to 1,188 of the 3,512 bodies moved (rows cem-reburied-dedication and cem-weaver-total), the same share as every other lot. That even spread is ours: no source found gives the reburials by state at the dedication.",
+    "note": "The point is the lot's number on the plate, which is printed inside the lot, not at its middle. Fit checked against the plate's two roads, laid the same way: three points on its Taneytown Road fall 12 to 14 m from that road's OpenStreetMap line (ways 493786827 to 493786829), and three on its Baltimore Turnpike fall 1 to 10 m from Baltimore Street (way 493786820). The plate is Saunders's design. Townsend's report in the same volume (p. 152): 'I surveyed and laid out the grounds as designed by Mr. Wm. Saunders.' The lot raises its even share of the 1,188 reburied by the dedication (row cem-reburied-dedication), the same share as every other lot. That even spread is ours: no source found gives the reburials by state at the dedication. The section's edges are read from its corners on the same plate, laid the same way, within about 1.5 m of the ring edges used, and its rows are the strips the plate draws. How the stones space along a row is ours.",
     "role": "site",
     "derive": "map-element",
     "err_m": 20
@@ -20448,7 +20448,7 @@
   {
     "id": "cem-lot-17",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 13,
     "piece": "Lot 17 on Saunders's plan, New York",
     "kind": "Map",
     "lat": 39.8202993,
@@ -20463,7 +20463,7 @@
     },
     "read": "Plate legend: '17. NEW YORK.' Synopsis, p. 133 (https://archive.org/details/revisedreportofs00penn/page/n140/mode/1up): 'New York 866'. Total buried in the Soldiers' National Cemetery 3,555.",
     "grade": 2,
-    "note": "The point is the lot's number on the plate, which is printed inside the lot, not at its middle. Fit checked against the plate's two roads, laid the same way: three points on its Taneytown Road fall 12 to 14 m from that road's OpenStreetMap line (ways 493786827 to 493786829), and three on its Baltimore Turnpike fall 1 to 10 m from Baltimore Street (way 493786820). The plate is Saunders's design. Townsend's report in the same volume (p. 152): 'I surveyed and laid out the grounds as designed by Mr. Wm. Saunders.' The lot fills to 1,188 of the 3,512 bodies moved (rows cem-reburied-dedication and cem-weaver-total), the same share as every other lot. That even spread is ours: no source found gives the reburials by state at the dedication.",
+    "note": "The point is the lot's number on the plate, which is printed inside the lot, not at its middle. Fit checked against the plate's two roads, laid the same way: three points on its Taneytown Road fall 12 to 14 m from that road's OpenStreetMap line (ways 493786827 to 493786829), and three on its Baltimore Turnpike fall 1 to 10 m from Baltimore Street (way 493786820). The plate is Saunders's design. Townsend's report in the same volume (p. 152): 'I surveyed and laid out the grounds as designed by Mr. Wm. Saunders.' The lot raises its even share of the 1,188 reburied by the dedication (row cem-reburied-dedication), the same share as every other lot. That even spread is ours: no source found gives the reburials by state at the dedication. The section's edges are read from its corners on the same plate, laid the same way, within about 1.5 m of the ring edges used, and its rows are the strips the plate draws. How the stones space along a row is ours.",
     "role": "site",
     "derive": "map-element",
     "err_m": 20
@@ -20471,7 +20471,7 @@
   {
     "id": "cem-lot-18",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 13,
     "piece": "Lot 18 on Saunders's plan, Pennsylvania",
     "kind": "Map",
     "lat": 39.8199179,
@@ -20486,7 +20486,7 @@
     },
     "read": "Plate legend: '18. PENNSYLVANIA.' Synopsis, p. 133 (https://archive.org/details/revisedreportofs00penn/page/n140/mode/1up): 'Pennsylvania 526'. Total buried in the Soldiers' National Cemetery 3,555.",
     "grade": 2,
-    "note": "The point is the lot's number on the plate, which is printed inside the lot, not at its middle. Fit checked against the plate's two roads, laid the same way: three points on its Taneytown Road fall 12 to 14 m from that road's OpenStreetMap line (ways 493786827 to 493786829), and three on its Baltimore Turnpike fall 1 to 10 m from Baltimore Street (way 493786820). The plate is Saunders's design. Townsend's report in the same volume (p. 152): 'I surveyed and laid out the grounds as designed by Mr. Wm. Saunders.' The lot fills to 1,188 of the 3,512 bodies moved (rows cem-reburied-dedication and cem-weaver-total), the same share as every other lot. That even spread is ours: no source found gives the reburials by state at the dedication.",
+    "note": "The point is the lot's number on the plate, which is printed inside the lot, not at its middle. Fit checked against the plate's two roads, laid the same way: three points on its Taneytown Road fall 12 to 14 m from that road's OpenStreetMap line (ways 493786827 to 493786829), and three on its Baltimore Turnpike fall 1 to 10 m from Baltimore Street (way 493786820). The plate is Saunders's design. Townsend's report in the same volume (p. 152): 'I surveyed and laid out the grounds as designed by Mr. Wm. Saunders.' The lot raises its even share of the 1,188 reburied by the dedication (row cem-reburied-dedication), the same share as every other lot. That even spread is ours: no source found gives the reburials by state at the dedication. The section's edges are read from its corners on the same plate, laid the same way, within about 1.5 m of the ring edges used, and its rows are the strips the plate draws. How the stones space along a row is ours.",
     "role": "site",
     "derive": "map-element",
     "err_m": 20
@@ -20494,7 +20494,7 @@
   {
     "id": "cem-lot-19",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 13,
     "piece": "Lot 19 on Saunders's plan, Massachusetts",
     "kind": "Map",
     "lat": 39.8196188,
@@ -20509,7 +20509,7 @@
     },
     "read": "Plate legend: '19. MASSACHUSETTS.' Synopsis, p. 133 (https://archive.org/details/revisedreportofs00penn/page/n140/mode/1up): 'Massachusetts 159'. Total buried in the Soldiers' National Cemetery 3,555.",
     "grade": 2,
-    "note": "The plate's digits for this lot are worn and read as 10 or 19. Lot 10 is printed clearly in the inner ring beside it, and 19 is the one legend number found nowhere else on the plate, so it is read as 19. The point is the lot's number on the plate, which is printed inside the lot, not at its middle. Fit checked against the plate's two roads, laid the same way: three points on its Taneytown Road fall 12 to 14 m from that road's OpenStreetMap line (ways 493786827 to 493786829), and three on its Baltimore Turnpike fall 1 to 10 m from Baltimore Street (way 493786820). The plate is Saunders's design. Townsend's report in the same volume (p. 152): 'I surveyed and laid out the grounds as designed by Mr. Wm. Saunders.' The lot fills to 1,188 of the 3,512 bodies moved (rows cem-reburied-dedication and cem-weaver-total), the same share as every other lot. That even spread is ours: no source found gives the reburials by state at the dedication.",
+    "note": "The plate's digits for this lot are worn and read as 10 or 19. Lot 10 is printed clearly in the inner ring beside it, and 19 is the one legend number found nowhere else on the plate, so it is read as 19. The point is the lot's number on the plate, which is printed inside the lot, not at its middle. Fit checked against the plate's two roads, laid the same way: three points on its Taneytown Road fall 12 to 14 m from that road's OpenStreetMap line (ways 493786827 to 493786829), and three on its Baltimore Turnpike fall 1 to 10 m from Baltimore Street (way 493786820). The plate is Saunders's design. Townsend's report in the same volume (p. 152): 'I surveyed and laid out the grounds as designed by Mr. Wm. Saunders.' The lot raises its even share of the 1,188 reburied by the dedication (row cem-reburied-dedication), the same share as every other lot. That even spread is ours: no source found gives the reburials by state at the dedication. The section's edges are read from its corners on the same plate, laid the same way, within about 1.5 m of the ring edges used, and its rows are the strips the plate draws. How the stones space along a row is ours.",
     "role": "site",
     "derive": "map-element",
     "err_m": 20
@@ -20517,7 +20517,7 @@
   {
     "id": "cem-lot-20",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 13,
     "piece": "Lot 20 on Saunders's plan, Ohio",
     "kind": "Map",
     "lat": 39.8194869,
@@ -20532,7 +20532,7 @@
     },
     "read": "Plate legend: '20. OHIO.' Synopsis, p. 133 (https://archive.org/details/revisedreportofs00penn/page/n140/mode/1up): 'Ohio 131'. Total buried in the Soldiers' National Cemetery 3,555.",
     "grade": 2,
-    "note": "The point is the lot's number on the plate, which is printed inside the lot, not at its middle. Fit checked against the plate's two roads, laid the same way: three points on its Taneytown Road fall 12 to 14 m from that road's OpenStreetMap line (ways 493786827 to 493786829), and three on its Baltimore Turnpike fall 1 to 10 m from Baltimore Street (way 493786820). The plate is Saunders's design. Townsend's report in the same volume (p. 152): 'I surveyed and laid out the grounds as designed by Mr. Wm. Saunders.' The lot fills to 1,188 of the 3,512 bodies moved (rows cem-reburied-dedication and cem-weaver-total), the same share as every other lot. That even spread is ours: no source found gives the reburials by state at the dedication.",
+    "note": "The point is the lot's number on the plate, which is printed inside the lot, not at its middle. Fit checked against the plate's two roads, laid the same way: three points on its Taneytown Road fall 12 to 14 m from that road's OpenStreetMap line (ways 493786827 to 493786829), and three on its Baltimore Turnpike fall 1 to 10 m from Baltimore Street (way 493786820). The plate is Saunders's design. Townsend's report in the same volume (p. 152): 'I surveyed and laid out the grounds as designed by Mr. Wm. Saunders.' The lot raises its even share of the 1,188 reburied by the dedication (row cem-reburied-dedication), the same share as every other lot. That even spread is ours: no source found gives the reburials by state at the dedication. The section's edges are read from its corners on the same plate, laid the same way, within about 1.5 m of the ring edges used, and its rows are the strips the plate draws. How the stones space along a row is ours.",
     "role": "site",
     "derive": "map-element",
     "err_m": 20
@@ -20540,7 +20540,7 @@
   {
     "id": "cem-lot-21",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 13,
     "piece": "Lot 21 on Saunders's plan, Indiana",
     "kind": "Map",
     "lat": 39.8193928,
@@ -20555,7 +20555,7 @@
     },
     "read": "Plate legend: '21. INDIANA.' Synopsis, p. 133 (https://archive.org/details/revisedreportofs00penn/page/n140/mode/1up): 'Indiana 80'. Total buried in the Soldiers' National Cemetery 3,555.",
     "grade": 2,
-    "note": "The point is the lot's number on the plate, which is printed inside the lot, not at its middle. Fit checked against the plate's two roads, laid the same way: three points on its Taneytown Road fall 12 to 14 m from that road's OpenStreetMap line (ways 493786827 to 493786829), and three on its Baltimore Turnpike fall 1 to 10 m from Baltimore Street (way 493786820). The plate is Saunders's design. Townsend's report in the same volume (p. 152): 'I surveyed and laid out the grounds as designed by Mr. Wm. Saunders.' The lot fills to 1,188 of the 3,512 bodies moved (rows cem-reburied-dedication and cem-weaver-total), the same share as every other lot. That even spread is ours: no source found gives the reburials by state at the dedication.",
+    "note": "The point is the lot's number on the plate, which is printed inside the lot, not at its middle. Fit checked against the plate's two roads, laid the same way: three points on its Taneytown Road fall 12 to 14 m from that road's OpenStreetMap line (ways 493786827 to 493786829), and three on its Baltimore Turnpike fall 1 to 10 m from Baltimore Street (way 493786820). The plate is Saunders's design. Townsend's report in the same volume (p. 152): 'I surveyed and laid out the grounds as designed by Mr. Wm. Saunders.' The lot raises its even share of the 1,188 reburied by the dedication (row cem-reburied-dedication), the same share as every other lot. That even spread is ours: no source found gives the reburials by state at the dedication. The section's edges are read from its corners on the same plate, laid the same way, within about 1.5 m of the ring edges used, and its rows are the strips the plate draws. How the stones space along a row is ours.",
     "role": "site",
     "derive": "map-element",
     "err_m": 20
@@ -20563,7 +20563,7 @@
   {
     "id": "cem-lot-22",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 13,
     "piece": "Lot 22 on Saunders's plan, Unknown",
     "kind": "Map",
     "lat": 39.8192834,
@@ -20578,7 +20578,7 @@
     },
     "read": "Plate legend: '22. UNKNOWN.' Synopsis, p. 133 (https://archive.org/details/revisedreportofs00penn/page/n140/mode/1up): 'Do. Lot South 425'. Total buried in the Soldiers' National Cemetery 3,555.",
     "grade": 2,
-    "note": "The synopsis's 'Unknown, Lot South' is read as lot 22: of the two outer unknown lots, lot 22 lies south of the monument by the plate's north arrow, and lot 14 north of it. The point is the lot's number on the plate, which is printed inside the lot, not at its middle. Fit checked against the plate's two roads, laid the same way: three points on its Taneytown Road fall 12 to 14 m from that road's OpenStreetMap line (ways 493786827 to 493786829), and three on its Baltimore Turnpike fall 1 to 10 m from Baltimore Street (way 493786820). The plate is Saunders's design. Townsend's report in the same volume (p. 152): 'I surveyed and laid out the grounds as designed by Mr. Wm. Saunders.' The lot fills to 1,188 of the 3,512 bodies moved (rows cem-reburied-dedication and cem-weaver-total), the same share as every other lot. That even spread is ours: no source found gives the reburials by state at the dedication.",
+    "note": "The synopsis's 'Unknown, Lot South' is read as lot 22: of the two outer unknown lots, lot 22 lies south of the monument by the plate's north arrow, and lot 14 north of it. The point is the lot's number on the plate, which is printed inside the lot, not at its middle. Fit checked against the plate's two roads, laid the same way: three points on its Taneytown Road fall 12 to 14 m from that road's OpenStreetMap line (ways 493786827 to 493786829), and three on its Baltimore Turnpike fall 1 to 10 m from Baltimore Street (way 493786820). The plate is Saunders's design. Townsend's report in the same volume (p. 152): 'I surveyed and laid out the grounds as designed by Mr. Wm. Saunders.' The lot raises its even share of the 1,188 reburied by the dedication (row cem-reburied-dedication), the same share as every other lot. That even spread is ours: no source found gives the reburials by state at the dedication. The section's edges are read from its corners on the same plate, laid the same way, within about 1.5 m of the ring edges used, and its rows are the strips the plate draws. How the stones space along a row is ours.",
     "role": "site",
     "derive": "map-element",
     "err_m": 20
@@ -20586,7 +20586,7 @@
   {
     "id": "cem-plan",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 13,
     "piece": "Saunders's plan: the half circle of state lots around the monument",
     "kind": "Report",
     "lat": null,
@@ -20607,7 +20607,7 @@
   {
     "id": "cem-reburied-dedication",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 13,
     "piece": "Reburials done by the dedication",
     "kind": "Report",
     "lat": null,
@@ -20622,7 +20622,7 @@
     },
     "read": "The reburials began on October 27, 1863 and were completed March 18, 1864. (Ibid., p. 161.) At the time of the dedicatory services on November 19, 1863, a total of 1,188 reburials had been completed. (Adams Sentinel and General Advertiser, November 24, 1863.)",
     "grade": 2,
-    "note": "Read on the scanned page, not only its OCR text. The newspaper Tilberg cites was not read. Each lot's fill reaches 1,188 of the 3,512 bodies Weaver reports moved (row cem-weaver-total), 0.338. Where in the half circle the 1,188 lay is not given, so every lot fills to the same share. Cornell University Library's online exhibit 'The Gettysburg Address' agrees in other words: by the dedication 'less than half the Union battle dead had been removed from their field graves'. The Wikipedia article 'Consecration of the National Cemetery at Gettysburg' gives '1258 had been reburied', from Tilberg as cited by Klement, which was not read and is not used.",
+    "note": "Read on the scanned page, not only its OCR text. The newspaper Tilberg cites was not read. The stones drawn are the 3,555 burials in the 1865 synopsis, and 1,188 of them rise, a share of 0.334. Weaver's own count of bodies moved is 3,512 (row cem-weaver-total), and the two counts differ. Where in the half circle the 1,188 lay is not given, so every lot fills to the same share. Cornell University Library's online exhibit 'The Gettysburg Address' agrees in other words: by the dedication 'less than half the Union battle dead had been removed from their field graves'. The Wikipedia article 'Consecration of the National Cemetery at Gettysburg' gives '1258 had been reburied', from Tilberg as cited by Klement, which was not read and is not used.",
     "role": "number",
     "when": {
       "day": "1863-11-19",
@@ -20632,7 +20632,7 @@
   {
     "id": "cem-weaver-total",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 13,
     "piece": "Bodies moved to the cemetery, October 27, 1863 to March 18, 1864",
     "kind": "Report",
     "lat": null,
@@ -20657,7 +20657,7 @@
   {
     "id": "cem-hartwig",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 13,
     "piece": "Never again an offensive force; with Vicksburg, the turning point",
     "kind": "Report",
     "lat": null,
@@ -20679,7 +20679,7 @@
   {
     "id": "cem-nps-last-invasion",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 13,
     "piece": "The South's last full-scale invasion of the North",
     "kind": "Report",
     "lat": null,
@@ -20701,7 +20701,7 @@
   {
     "id": "cem-appomattox",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 13,
     "piece": "The Army of Northern Virginia surrenders at Appomattox Court House",
     "kind": "Report",
     "lat": null,
@@ -20727,7 +20727,7 @@
   {
     "id": "cem-turning-point",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 13,
     "piece": "Vicksburg and Gettysburg together, the turning point",
     "kind": "Report",
     "lat": null,
@@ -20748,7 +20748,7 @@
   {
     "id": "cem-comparison-gap",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 13,
     "piece": "A comparison to Stalingrad or to Napoleon's Moscow, in a named historian's words",
     "kind": "Search",
     "lat": null,
@@ -20769,7 +20769,7 @@
   {
     "id": "cem-address-loc",
     "battle": "gettysburg-1863",
-    "chapter": 9,
+    "chapter": 13,
     "piece": "The Gettysburg Address, the Nicolay copy, the Library of Congress transcription",
     "kind": "Report",
     "lat": null,

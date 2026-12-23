@@ -2,6 +2,7 @@ package battles
 
 import (
 	"bytes"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"maps"
@@ -1003,6 +1004,37 @@ func TestCheckScenes(t *testing.T) {
 		for _, r := range reports {
 			for _, p := range r.Problems {
 				t.Errorf("%s %s: %s", dir, r.BattleID, p)
+			}
+		}
+	}
+}
+
+// TestRowChapterTags checks every shipped row's chapter tag names a chapter of its own scene, or 0.
+func TestRowChapterTags(t *testing.T) {
+	t.Parallel()
+	const dir = "../../data/scenes"
+	folders, err := os.ReadDir(dir)
+	if err != nil {
+		t.Fatalf("read: %v", err)
+	}
+	for _, f := range folders {
+		if !f.IsDir() {
+			continue
+		}
+		var sc Scene
+		var rows []SourceRow
+		for name, to := range map[string]any{sceneFileName: &sc, "rows.json": &rows} {
+			data, err := os.ReadFile(filepath.Join(dir, f.Name(), name))
+			if err != nil {
+				t.Fatalf("read: %v", err)
+			}
+			if err := json.Unmarshal(data, to); err != nil {
+				t.Fatalf("%s/%s: %v", f.Name(), name, err)
+			}
+		}
+		for _, r := range rows {
+			if r.Chapter < 0 || r.Chapter > len(sc.Chapters) {
+				t.Errorf("%s: row %s is tagged chapter %d of %d", f.Name(), r.ID, r.Chapter, len(sc.Chapters))
 			}
 		}
 	}

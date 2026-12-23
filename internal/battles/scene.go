@@ -691,7 +691,8 @@ type SourceRow struct {
 	ID string `json:"id"`
 	// Battle is the catalog id of the battle.
 	Battle string `json:"battle"`
-	// Chapter is the standard's chapter number the row was gathered for.
+	// Chapter is the scene chapter the row was gathered for, counted from 1 in the scene's order.
+	// It is 0 for a row about the whole battle or its shared ground.
 	Chapter int `json:"chapter"`
 	// Piece is what the row is about.
 	Piece string `json:"piece"`

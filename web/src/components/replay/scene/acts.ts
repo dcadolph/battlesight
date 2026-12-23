@@ -69,8 +69,8 @@ export interface RailLabels {
   /** acts holds each act's label that fits inside its group, drawn at the group's left. */
   acts: { text: string; x: number }[];
   /** titles holds each chapter title that fits inside its own span, clear of its act's label, and
-   * the playing chapter's title. w is the width the playing title is cut to with an ellipsis, when
-   * a landmark's label stops it short. */
+   * the playing chapter's title when there is room for it. w is the width the playing title is cut
+   * to with an ellipsis, when it does not fit whole. */
   titles: { i: number; x: number; w?: number }[];
 }
 
@@ -81,18 +81,36 @@ export const RAIL_LABEL_GAP = 6;
  * It stays inside the clear room between the rail and the camera buttons. */
 export const RAIL_OVERRUN = 10;
 
-/** FRAME_ACTS are the acts that frame a battle rather than mark one of its days. Their labels give
- * way to the playing chapter's title as a chapter's title does. */
-const FRAME_ACTS = new Set(['Before', 'After']);
+/** shownWidth is how much of a title's text, in px, shows when it is cut to room px: its longest start
+ * that fits with the ellipsis after it, as the browser cuts it. measure gives a text's width in px. */
+export function shownWidth(title: string, room: number, measure: (text: string) => number): number {
+  let n = title.length;
+  while (n > 0 && measure(`${title.slice(0, n)}\u2026`) > room) n--;
+  return n > 0 ? measure(title.slice(0, n)) : 0;
+}
+
+/** playingTitle places the playing chapter's title, w px wide, between the labels of the other acts,
+ * which it never touches. base is its own spot, after its act's label. It stays there when it fits,
+ * and otherwise moves the least that lets it show whole, over its own act's label if it must. With
+ * no whole place it is cut with an ellipsis, and when less than half would show it is left off, as
+ * null. lo is the first px free after the act label before it, and next is where the act label after
+ * it starts, undefined when the rail's end comes first. shown gives how much of the title's text, in
+ * px, a cut to some room leaves. */
+function playingTitle(base: number, w: number, lo: number, next: number | undefined, width: number, shown: (room: number) => number): { x: number; w?: number } | null {
+  const end = next === undefined ? width + RAIL_OVERRUN : next - RAIL_LABEL_GAP;
+  const x = Math.max(lo, Math.min(base, (next === undefined ? width : end) - w));
+  if (x + w <= end) return { x };
+  const room = end - lo;
+  return shown(room) >= w / 2 ? { x: lo, w: room } : null;
+}
 
 /** railLabels lays out the rail's labels. An act's label sits over its whole group, so it shows
  * whenever the group is wide enough even when no chapter title fits. A title shows only inside its
- * own chapter's span, after its act's label. The playing chapter's title always shows, after its
- * act's label, running past its own span when it needs the room and kept inside the rail's width.
- * The labels of the days are landmarks for seeking: the title stops short of one after
- * it with an ellipsis, starts after one before it, and only its own act's label gives way to it. Every other label in its way gives way. actW and
- * titleW measure a label's width in px, and playing is the playing chapter's index, -1 for none. */
-export function railLabels(groups: RailGroup[], segs: RailSpan[], actW: (text: string) => number, titleW: (i: number) => number, playing = -1, width = Infinity): RailLabels {
+ * own chapter's span, after its act's label. The playing chapter's title may leave its span, as
+ * playingTitle places it. Its own act's label and the other titles give way to it, and the other
+ * acts' labels never do. actW and titleW measure a label's width in px, shownW measures the text a
+ * title keeps when cut to some room, and playing is the playing chapter's index, -1 for none. */
+export function railLabels(groups: RailGroup[], segs: RailSpan[], actW: (text: string) => number, titleW: (i: number) => number, shownW: (i: number, room: number) => number, playing = -1, width = Infinity): RailLabels {
   const out: RailLabels = { acts: [], titles: [] };
   const clear = new Map<string, number>();
   const acts: { text: string; x: number; x1: number }[] = [];
@@ -103,30 +121,27 @@ export function railLabels(groups: RailGroup[], segs: RailSpan[], actW: (text: s
       clear.set(g.day, g.x0 + w + RAIL_LABEL_GAP);
     }
   }
+  const spot = (s: RailSpan) => Math.max(s.x0, clear.get(s.day) ?? s.x0);
   // The playing title's place and the room it takes, so every other label keeps clear of it.
   const ps = segs.find((s) => s.i === playing);
-  let own: [number, number] | null = null, cut: number | undefined;
-  const landmark = (a: { text: string }) => !!ps && a.text !== ps.day && !FRAME_ACTS.has(a.text);
+  let own: [number, number] | null = null;
   if (ps) {
-    let w = titleW(ps.i);
-    let x = Math.max(0, Math.min(Math.max(ps.x0, clear.get(ps.day) ?? ps.x0), width - w));
-    // Held back from the rail's end, the title may meet the label of a day before it.
-    const before = acts.filter((a) => landmark(a) && a.x <= x && a.x1 + RAIL_LABEL_GAP > x).pop();
-    if (before) {
-      x = before.x1 + RAIL_LABEL_GAP;
-      if (x + w > width + RAIL_OVERRUN) w = cut = Math.max(0, width + RAIL_OVERRUN - x);
+    const others = acts.filter((a) => a.text !== ps.day);
+    const before = others.filter((a) => a.x < ps.x0).pop(), after = others.find((a) => a.x > ps.x0);
+    const w = titleW(ps.i);
+    const at = playingTitle(spot(ps), w, before ? before.x1 + RAIL_LABEL_GAP : 0, after?.x, width, (room) => shownW(ps.i, room));
+    if (at) {
+      own = [at.x - RAIL_LABEL_GAP, at.x + (at.w ?? w) + RAIL_LABEL_GAP];
+      out.titles.push({ i: ps.i, ...at });
     }
-    const stop = acts.find((a) => landmark(a) && a.x > x && a.x < x + w + RAIL_LABEL_GAP);
-    if (stop) w = cut = Math.max(0, stop.x - RAIL_LABEL_GAP - x);
-    own = [x - RAIL_LABEL_GAP, x + w + RAIL_LABEL_GAP];
   }
   const free = (x0: number, x1: number) => !own || x1 <= own[0] || x0 >= own[1];
-  for (const a of acts) if (landmark(a) || free(a.x, a.x1)) out.acts.push({ text: a.text, x: a.x });
+  for (const a of acts) if (a.text !== ps?.day || free(a.x, a.x1)) out.acts.push({ text: a.text, x: a.x });
   for (const s of segs) {
-    const x = Math.max(s.x0, clear.get(s.day) ?? s.x0);
-    if (s === ps && own) out.titles.push(cut === undefined ? { i: s.i, x: own[0] + RAIL_LABEL_GAP } : { i: s.i, x: own[0] + RAIL_LABEL_GAP, w: cut });
-    else if (x + titleW(s.i) <= s.x1 && free(x, x + titleW(s.i))) out.titles.push({ i: s.i, x });
+    const x = spot(s), x1 = x + titleW(s.i);
+    if (s !== ps && x1 <= s.x1 && free(x, x1)) out.titles.push({ i: s.i, x });
   }
+  out.titles.sort((a, b) => a.i - b.i);
   return out;
 }
 

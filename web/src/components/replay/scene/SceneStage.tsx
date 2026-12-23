@@ -47,7 +47,7 @@ import type { PeriodBundle } from './ground';
 import { registerMender, mendedURL } from './heights';
 import { makeProjector } from './project';
 import type { Project } from './project';
-import { actOf, chipText, nextLabel, railLabels, titleLines } from './acts';
+import { actOf, chipText, nextLabel, railLabels, shownWidth, titleLines } from './acts';
 import { darkAt, NIGHT_FADE_MS, nightFilter } from './night';
 import type { TitleLines } from './acts';
 import { CreditLine, PauseGlyph, PlayGlyph, SpeakerGlyph } from './chrome';
@@ -1453,6 +1453,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
                 rail.segs,
                 (act) => textWidth(act.toUpperCase(), dayFont) * 1.15,
                 (i) => textWidth(scene.chapters[i].title, railFont) + 4,
+                (i, room) => shownWidth(scene.chapters[i].title, room, (text) => textWidth(text, railFont)),
                 chIdx,
                 rail.width,
               );

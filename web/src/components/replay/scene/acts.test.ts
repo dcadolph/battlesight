@@ -5,9 +5,14 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { actOf, chipText, dayCard, nextLabel, RAIL_OVERRUN, railLabels, titleLines } from './acts.ts';
+import { actOf, chipText, dayCard, nextLabel, RAIL_LABEL_GAP, RAIL_OVERRUN, railLabels, shownWidth, titleLines } from './acts.ts';
 import { railLayout } from './rail.ts';
 import type { Chapter, Scene } from './types';
+
+// CUT_LOSS is the most a cut title loses to its ellipsis and the letter dropped whole before it, in px,
+// and shownW is a title's text left at that worst.
+const CUT_LOSS = 20;
+const shownW = (_: number, room: number) => room - CUT_LOSS;
 
 /** chapter returns a bare chapter with the fields the markers read. */
 function chapter(id: string, act: string | undefined, day: string, kicker = ''): Chapter {
@@ -77,7 +82,7 @@ test('an act label shows over its whole group even when no title fits', () => {
   const wide = railLabels(
     [{ day: 'Day 1', x0: 0, x1: 300 }, { day: 'Day 3', x0: 312, x1: 430 }],
     [{ i: 0, day: 'Day 1', x0: 0, x1: 140 }, { i: 1, day: 'Day 1', x0: 143, x1: 300 }, { i: 2, day: 'Day 3', x0: 312, x1: 430 }],
-    actW, titleW,
+    actW, titleW, shownW,
   );
   assert.deepEqual(wide, {
     acts: [{ text: 'Day 1', x: 0 }, { text: 'Day 3', x: 312 }],
@@ -87,7 +92,7 @@ test('an act label shows over its whole group even when no title fits', () => {
   const narrow = railLabels(
     [{ day: 'Day 2', x0: 0, x1: 100 }, { day: 'Day 3', x0: 112, x1: 130 }],
     [{ i: 0, day: 'Day 2', x0: 0, x1: 24 }, { i: 1, day: 'Day 2', x0: 27, x1: 51 }, { i: 2, day: 'Day 2', x0: 54, x1: 100 }, { i: 3, day: 'Day 3', x0: 112, x1: 130 }],
-    actW, () => 80,
+    actW, () => 80, shownW,
   );
   assert.deepEqual(narrow, { acts: [{ text: 'Day 2', x: 0 }], titles: [] });
 });
@@ -103,16 +108,16 @@ test('the rail always names the playing chapter, and a chapter title in its way 
   ];
   const acts = [{ text: 'Day 2', x: 0 }, { text: 'Day 3', x: 212 }];
   // With no chapter playing, an act's first chapter has no room after the act's label.
-  assert.deepEqual(railLabels(groups, segs, actW, titleW), { acts, titles: [{ i: 0, x: 31 }, { i: 2, x: 293 }] });
+  assert.deepEqual(railLabels(groups, segs, actW, titleW, shownW), { acts, titles: [{ i: 0, x: 31 }, { i: 2, x: 293 }] });
   // Playing, the act's first chapter is named after the label and the title it runs over gives way.
-  assert.deepEqual(railLabels(groups, segs, actW, titleW, 1, 430), { acts, titles: [{ i: 0, x: 31 }, { i: 1, x: 243 }] });
+  assert.deepEqual(railLabels(groups, segs, actW, titleW, shownW, 1, 430), { acts, titles: [{ i: 0, x: 31 }, { i: 1, x: 243 }] });
   // A playing title too long for its span at the rail's end moves left to stay on the rail.
-  assert.deepEqual(railLabels(groups, segs, actW, titleW, 3, 430), { acts, titles: [{ i: 0, x: 31 }, { i: 3, x: 350 }] });
+  assert.deepEqual(railLabels(groups, segs, actW, titleW, shownW, 3, 430), { acts, titles: [{ i: 0, x: 31 }, { i: 3, x: 350 }] });
   // A playing title that fits its own span changes nothing.
-  assert.deepEqual(railLabels(groups, segs, actW, titleW, 2, 430), railLabels(groups, segs, actW, titleW));
+  assert.deepEqual(railLabels(groups, segs, actW, titleW, shownW, 2, 430), railLabels(groups, segs, actW, titleW, shownW));
 });
 
-test("on a phone the playing chapter's title stops short of the next day's label, cut with an ellipsis", () => {
+test("on a phone the playing chapter's title moves left of the next day's label, over its own day's", () => {
   const actW = (s: string) => s.length * 5;
   const groups = [{ day: 'Day 2', x0: 0, x1: 100 }, { day: 'Day 3', x0: 112, x1: 200 }];
   const segs = [
@@ -120,14 +125,14 @@ test("on a phone the playing chapter's title stops short of the next day's label
     { i: 2, day: 'Day 2', x0: 54, x1: 100 }, { i: 3, day: 'Day 3', x0: 112, x1: 200 },
   ];
   const acts = [{ text: 'Day 2', x: 0 }, { text: 'Day 3', x: 112 }];
-  assert.deepEqual(railLabels(groups, segs, actW, () => 80, -1, 200), { acts, titles: [] });
-  // The middle chapter's title would run over the next day's label, so it is cut at that label.
-  assert.deepEqual(railLabels(groups, segs, actW, () => 80, 1, 200), { acts, titles: [{ i: 1, x: 31, w: 75 }] });
+  assert.deepEqual(railLabels(groups, segs, actW, () => 80, shownW, -1, 200), { acts, titles: [] });
+  // The middle chapter's title would run over the next day's label, so it moves left, whole.
+  assert.deepEqual(railLabels(groups, segs, actW, () => 80, shownW, 1, 200), { acts: acts.slice(1), titles: [{ i: 1, x: 26 }] });
   // The last chapter's title stays on the rail, which pushes it back over its own act's label.
-  assert.deepEqual(railLabels(groups, segs, actW, () => 80, 3, 200), { acts: [{ text: 'Day 2', x: 0 }], titles: [{ i: 3, x: 120 }] });
+  assert.deepEqual(railLabels(groups, segs, actW, () => 80, shownW, 3, 200), { acts: [{ text: 'Day 2', x: 0 }], titles: [{ i: 3, x: 120 }] });
 });
 
-test('Before and After give way to the playing title, and a day label it stops at keeps them clear', () => {
+test("the playing title never touches another act's label, Before and After included", () => {
   const actW = (s: string) => s.length * 5;
   const groups = [{ day: 'Day 2', x0: 0, x1: 100 }, { day: 'Day 3', x0: 112, x1: 160 }, { day: 'After', x0: 172, x1: 230 }];
   const segs = [
@@ -136,10 +141,10 @@ test('Before and After give way to the playing title, and a day label it stops a
   ];
   const titleW = (i: number) => (i === 1 ? 150 : 80);
   const all = [{ text: 'Day 2', x: 0 }, { text: 'Day 3', x: 112 }, { text: 'After', x: 172 }];
-  // Cut at Day 3, the long title never reaches After, which shows.
-  assert.deepEqual(railLabels(groups, segs, actW, titleW, 1, 230), { acts: all, titles: [{ i: 1, x: 43, w: 63 }] });
-  // A Day 3 title runs on over After, which gives way, and keeps its own act's label beside it.
-  assert.deepEqual(railLabels(groups, segs, actW, titleW, 2, 230), { acts: all.slice(0, 2), titles: [{ i: 2, x: 143 }] });
+  // Too long to show whole before Day 3, the title is cut there, over its own day's label.
+  assert.deepEqual(railLabels(groups, segs, actW, titleW, shownW, 1, 230), { acts: all.slice(1), titles: [{ i: 1, x: 0, w: 106 }] });
+  // A Day 3 title moves left of After, over its own act's label.
+  assert.deepEqual(railLabels(groups, segs, actW, titleW, shownW, 2, 230), { acts: [all[0], all[2]], titles: [{ i: 2, x: 86 }] });
 });
 
 test("a title held back from the rail's end starts after the day's label before it", () => {
@@ -148,8 +153,25 @@ test("a title held back from the rail's end starts after the day's label before 
   const segs = [{ i: 0, day: 'Day 3', x0: 100, x1: 160 }, { i: 1, day: 'After', x0: 172, x1: 200 }];
   const acts = [{ text: 'Day 3', x: 100 }];
   // With room past the rail's end it moves right whole, and with less it is cut there.
-  assert.deepEqual(railLabels(groups, segs, actW, () => 75, 1, 200), { acts, titles: [{ i: 1, x: 131 }] });
-  assert.deepEqual(railLabels(groups, segs, actW, () => 90, 1, 200), { acts, titles: [{ i: 1, x: 131, w: 79 }] });
+  assert.deepEqual(railLabels(groups, segs, actW, () => 75, shownW, 1, 200), { acts, titles: [{ i: 1, x: 131 }] });
+  assert.deepEqual(railLabels(groups, segs, actW, () => 90, shownW, 1, 200), { acts, titles: [{ i: 1, x: 131, w: 79 }] });
+});
+
+test('a playing title that could show less than half its text is left off', () => {
+  const actW = (t: string) => t.length * 5;
+  const groups = [{ day: 'Day 1', x0: 0, x1: 60 }, { day: 'Day 2', x0: 72, x1: 200 }];
+  const segs = [{ i: 0, day: 'Day 1', x0: 0, x1: 60 }, { i: 1, day: 'Day 2', x0: 72, x1: 200 }];
+  const acts = [{ text: 'Day 1', x: 0 }, { text: 'Day 2', x: 72 }];
+  // The room before Day 2 is 66 px, so 46 px of text at the worst.
+  assert.deepEqual(railLabels(groups, segs, actW, () => 92, shownW, 0, 200), { acts: acts.slice(1), titles: [{ i: 0, x: 0, w: 66 }, { i: 1, x: 103 }] });
+  assert.deepEqual(railLabels(groups, segs, actW, () => 93, shownW, 0, 200), { acts, titles: [{ i: 1, x: 103 }] });
+});
+
+test('a cut title is measured by the text left before its ellipsis', () => {
+  const measure = (t: string) => t.length * 6;
+  assert.equal(shownWidth('The Invasion', 51, measure), 42);
+  assert.equal(shownWidth('The Invasion', 78, measure), 72);
+  assert.equal(shownWidth('The Invasion', 5, measure), 0);
 });
 
 // WIDTHS holds the rail's label widths, in px, measured in Chromium in the rail's own fonts.
@@ -161,7 +183,7 @@ const WIDTHS: Record<string, number> = {
   Before: 40.3, 'Day 1': 28.5, 'Day 2': 29.9, 'Day 3': 30.1, After: 33.1, 'D-Day': 33.1,
 };
 for (const id of ['gettysburg-1863', 'omaha-1944']) {
-  test(`no rail label touches another while any chapter plays, at any width: ${id}`, () => {
+  test(`no rail label touches another and no name is cut below half, at any width: ${id}`, () => {
     const scene = JSON.parse(readFileSync(new URL(`../../../../../data/scenes/${id}/scene.json`, import.meta.url), 'utf8')) as Scene;
     const chapters = scene.chapters.map((c) => ({ id: c.id, day: actOf(c), ms: c.endMs }));
     const wide = (t: string) => { assert.ok(WIDTHS[t], `no width for ${t}`); return WIDTHS[t]; };
@@ -169,10 +191,19 @@ for (const id of ['gettysburg-1863', 'omaha-1944']) {
     for (let width = 240; width <= 1000; width++) {
       const L = railLayout(chapters, width);
       chapters.forEach((c, i) => {
-        const got = railLabels(L.days, L.segs, actW, titleW, i, width), at = `${c.id} at ${width}`;
+        const got = railLabels(L.days, L.segs, actW, titleW, shownW, i, width), at = `${c.id} at ${width}`;
         const spans = [...got.acts.map((a) => [a.x, a.x + actW(a.text)]), ...got.titles.map((l) => [l.x, l.x + (l.w ?? titleW(l.i))])].sort((a, b) => a[0] - b[0]);
         spans.forEach(([x0, x1], k) => assert.ok(x0 >= 0 && x1 <= width + RAIL_OVERRUN + 0.01 && (!k || x0 >= spans[k - 1][1]), `${at}: labels touch or leave the rail`));
-        assert.ok(got.titles.some((l) => l.i === i), `${at}: the playing chapter is not named`);
+        // The playing chapter is named whole, or with half its text or more, or not at all when the
+        // room between the other acts' labels cannot hold half.
+        const own = got.titles.find((l) => l.i === i), full = titleW(i);
+        if (own) assert.ok(own.w === undefined || own.w - CUT_LOSS >= full / 2, `${at}: less than half the name shows`);
+        else {
+          const seg = L.segs[i], others = got.acts.filter((a) => a.text !== c.day);
+          const lo = Math.max(0, ...others.filter((a) => a.x < seg.x0).map((a) => a.x + actW(a.text) + RAIL_LABEL_GAP));
+          const hi = Math.min(width + RAIL_OVERRUN, ...others.filter((a) => a.x > seg.x0).map((a) => a.x - RAIL_LABEL_GAP));
+          assert.ok(hi - lo - CUT_LOSS < full / 2, `${at}: the playing chapter is not named, with room for it`);
+        }
       });
     }
   });

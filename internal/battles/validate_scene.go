@@ -360,6 +360,9 @@ func checkPlaces(frame LatLon, boxKm float64, own bool, catalog *LatLon, ch Chap
 		if f.At != nil {
 			at(f.ID, *f.At)
 		}
+		if f.WideAt != nil {
+			at(f.ID, *f.WideAt)
+		}
 		for _, s := range f.States {
 			for _, p := range s.Line {
 				at(f.ID+" "+s.Kind, p)

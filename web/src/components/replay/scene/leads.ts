@@ -82,3 +82,10 @@ export function labelTries(alts: number[], lh: number, owned: boolean): LabelTry
   const dys = [0, ...alts].flatMap((a) => [a, ...steps.map((k) => a + k * lh)]);
   return (owned ? [true, false] : [false]).flatMap((strict) => dys.map((dy) => ({ dy, strict })));
 }
+
+/** wholeNames returns whether each label shows, given which found room. The lines of one name share
+ * a group, and one line without room holds back the rest, so half a name never shows. */
+export function wholeNames(labels: { ok: boolean; group?: string }[]): boolean[] {
+  const cut = new Set(labels.filter((l) => !l.ok && l.group !== undefined).map((l) => l.group));
+  return labels.map((l) => l.ok && !(l.group !== undefined && cut.has(l.group)));
+}

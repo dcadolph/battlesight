@@ -17,12 +17,15 @@ func plotDrill(t *testing.T) SceneCheck {
 	t.Helper()
 	in := frameDrill(t)
 	ch := field(&in)
+	wedge := func(from, to float64) *PlotWedge {
+		return &PlotWedge{Center: LatLon{39.83, -77.24}, R: [2]float64{45, 57}, From: [2]float64{from, from}, To: [2]float64{to, to}, Rows: 3}
+	}
 	ch.Fixtures = append(ch.Fixtures, Fixture{
-		ID: "lot-a", Kind: plotKind, At: &LatLon{39.83, -77.24}, Label: "New York", Graves: 866, Row: "d-carlisle",
+		Wedge: wedge(20, 5), ID: "lot-a", Kind: plotKind, At: &LatLon{39.83, -77.24}, Label: "New York", Graves: 866, Row: "d-carlisle",
 		Laid:  &[2]int{1000, 3000},
 		Fills: []PlotFill{{From: 10000, To: 14000, Share: 0.34, Row: "d-carlisle"}},
 	}, Fixture{
-		ID: "lot-b", Kind: plotKind, At: &LatLon{39.8302, -77.2398}, Label: "Maine", Graves: 104, Ruling: "test",
+		Wedge: wedge(4, -8), ID: "lot-b", Kind: plotKind, At: &LatLon{39.8302, -77.2398}, Label: "Maine", Graves: 104, Ruling: "test",
 	})
 	ch.Document = &Document{
 		Read: "Read the full Address", Hear: "Hear the full Address", URL: "https://www.loc.gov/exhibits/a.html",
@@ -80,25 +83,33 @@ func TestValidatePlots(t *testing.T) { //nolint:funlen // Test function.
 		WantRules: []string{"S20"}, Change: func(in *SceneCheck) { lotA(in).Fills[0].To = 9000 },
 	}, { // Test 10: S20 a house with graves fails.
 		WantRules: []string{"S20"}, Change: func(in *SceneCheck) { lotA(in).Kind = "house" },
-	}, { // Test 11: S3 a fill with no row and no ruling fails.
+	}, { // Test 11: S20 a plot with no ground fails.
+		WantRules: []string{"S20"}, Change: func(in *SceneCheck) { lotA(in).Wedge = nil },
+	}, { // Test 12: S20 a wedge that runs inward fails.
+		WantRules: []string{"S20"}, Change: func(in *SceneCheck) { lotA(in).Wedge.R = [2]float64{57, 45} },
+	}, { // Test 13: S20 a wedge whose sides cross between its edges fails.
+		WantRules: []string{"S20"}, Change: func(in *SceneCheck) { lotA(in).Wedge.To[1] = 30 },
+	}, { // Test 14: S20 a wedge with no rows fails.
+		WantRules: []string{"S20"}, Change: func(in *SceneCheck) { lotA(in).Wedge.Rows = 0 },
+	}, { // Test 15: S3 a fill with no row and no ruling fails.
 		WantRules: []string{"S3"}, Change: func(in *SceneCheck) { lotA(in).Fills[0].Row = "" },
-	}, { // Test 12: S1 a fill past the chapter's end fails.
+	}, { // Test 16: S1 a fill past the chapter's end fails.
 		WantRules: []string{"S1"}, Change: func(in *SceneCheck) { lotA(in).Fills[0].To = 25000 },
-	}, { // Test 13: S21 a document link that is not https fails.
+	}, { // Test 17: S21 a document link that is not https fails.
 		WantRules: []string{"S21"}, Change: func(in *SceneCheck) { field(in).Document.URL = "http://www.loc.gov/a.html" },
-	}, { // Test 14: S21 a document with a space in its link fails.
+	}, { // Test 18: S21 a document with a space in its link fails.
 		WantRules: []string{"S21"}, Change: func(in *SceneCheck) { field(in).Document.URL = "https://www.loc.gov/a b.html" },
-	}, { // Test 15: S21 a document with no button words fails.
+	}, { // Test 19: S21 a document with no button words fails.
 		WantRules: []string{"S21"}, Change: func(in *SceneCheck) { field(in).Document.Hear = "" },
-	}, { // Test 16: S21 a document whose text changed since its reading fails.
+	}, { // Test 20: S21 a document whose text changed since its reading fails.
 		WantRules: []string{"S21"}, Change: func(in *SceneCheck) { field(in).Document.Text = drillDocText + " Now." },
-	}, { // Test 17: S21 a document whose clip is not in the manifest fails.
+	}, { // Test 21: S21 a document whose clip is not in the manifest fails.
 		WantRules: []string{"S21"}, Change: func(in *SceneCheck) { field(in).Document.Clip = "other.m4a" },
-	}, { // Test 18: S21 a document window that runs backward fails.
+	}, { // Test 22: S21 a document window that runs backward fails.
 		WantRules: []string{"S21"}, Change: func(in *SceneCheck) { field(in).Document.Until = 1000 },
-	}, { // Test 19: S3 a document with no row and no ruling fails.
+	}, { // Test 23: S3 a document with no row and no ruling fails.
 		WantRules: []string{"S3"}, Change: func(in *SceneCheck) { field(in).Document.Row = "" },
-	}, { // Test 20: S1 a document shown past the chapter's end fails.
+	}, { // Test 24: S1 a document shown past the chapter's end fails.
 		WantRules: []string{"S1"}, Change: func(in *SceneCheck) { field(in).Document.Until = 30000 },
 	}}
 	for testNum, test := range tests {

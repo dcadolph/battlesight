@@ -20657,7 +20657,7 @@
       ],
       "title": "The Cemetery",
       "kicker": "Gettysburg \u00b7 November 19, 1863 \u00b7 The dedication",
-      "endMs": 135347,
+      "endMs": 134547,
       "sentences": [
         {
           "at": 2400,
@@ -20779,7 +20779,7 @@
           "clip": "cemetery-v2-n12.m4a"
         },
         {
-          "at": 115900,
+          "at": 115100,
           "text": "The day after the battle ended, Vicksburg surrendered to Grant, and historians count the two victories together as the turning point of the war.",
           "clip": "cemetery-n13.m4a",
           "refs": [
@@ -20793,7 +20793,7 @@
           ]
         },
         {
-          "at": 124300,
+          "at": 123500,
           "text": "A year after the battle, Jubal Early took part of Lee's army into Maryland, in the last Confederate invasion of the North.",
           "clip": "cemetery-n14.m4a",
           "refs": [
@@ -20823,7 +20823,11 @@
             39.8197789,
             -77.231212
           ],
-          "label": "Soldiers' National Cemetery",
+          "label": "Soldiers'\nNational\nCemetery",
+          "wideAt": [
+            39.819565,
+            -77.230766
+          ],
           "labels": [
             [
               36400,
@@ -20858,11 +20862,30 @@
           "label": "Unknown",
           "labels": [
             [
-              44300,
+              48600,
               62100
             ]
           ],
           "row": "cem-lot-1",
+          "wedge": {
+            "center": [
+              39.8197789,
+              -77.231212
+            ],
+            "r": [
+              45.3,
+              57.7
+            ],
+            "from": [
+              50.8,
+              46.5
+            ],
+            "to": [
+              22.2,
+              22.1
+            ],
+            "rows": 3
+          },
           "graves": 143,
           "laid": [
             44600,
@@ -20872,7 +20895,7 @@
             {
               "from": 53600,
               "to": 60600,
-              "share": 0.3383,
+              "share": 0.3346,
               "row": "cem-reburied-dedication"
             }
           ]
@@ -20887,11 +20910,30 @@
           "label": "Illinois",
           "labels": [
             [
-              44300,
+              48600,
               62100
             ]
           ],
           "row": "cem-lot-2",
+          "wedge": {
+            "center": [
+              39.8197789,
+              -77.231212
+            ],
+            "r": [
+              45.3,
+              57.7
+            ],
+            "from": [
+              17.8,
+              18.6
+            ],
+            "to": [
+              13.3,
+              12.7
+            ],
+            "rows": 3
+          },
           "graves": 6,
           "laid": [
             44600,
@@ -20901,7 +20943,7 @@
             {
               "from": 53600,
               "to": 60600,
-              "share": 0.3383,
+              "share": 0.3346,
               "row": "cem-reburied-dedication"
             }
           ]
@@ -20916,11 +20958,30 @@
           "label": "West Virginia",
           "labels": [
             [
-              44300,
+              48600,
               62100
             ]
           ],
           "row": "cem-lot-3",
+          "wedge": {
+            "center": [
+              39.8197789,
+              -77.231212
+            ],
+            "r": [
+              45.3,
+              57.7
+            ],
+            "from": [
+              8.6,
+              9.3
+            ],
+            "to": [
+              3.9,
+              3.5
+            ],
+            "rows": 3
+          },
           "graves": 11,
           "laid": [
             44600,
@@ -20930,7 +20991,7 @@
             {
               "from": 53600,
               "to": 60600,
-              "share": 0.3383,
+              "share": 0.3346,
               "row": "cem-reburied-dedication"
             }
           ]
@@ -20945,11 +21006,30 @@
           "label": "Delaware",
           "labels": [
             [
-              44300,
+              48600,
               62100
             ]
           ],
           "row": "cem-lot-4",
+          "wedge": {
+            "center": [
+              39.8197789,
+              -77.231212
+            ],
+            "r": [
+              45.3,
+              57.7
+            ],
+            "from": [
+              0.7,
+              0.3
+            ],
+            "to": [
+              -4.5,
+              -5.2
+            ],
+            "rows": 3
+          },
           "graves": 15,
           "laid": [
             44600,
@@ -20959,7 +21039,7 @@
             {
               "from": 53600,
               "to": 60600,
-              "share": 0.3383,
+              "share": 0.3346,
               "row": "cem-reburied-dedication"
             }
           ]
@@ -20974,11 +21054,30 @@
           "label": "Rhode Island",
           "labels": [
             [
-              44300,
+              48600,
               62100
             ]
           ],
           "row": "cem-lot-5",
+          "wedge": {
+            "center": [
+              39.8197789,
+              -77.231212
+            ],
+            "r": [
+              45.3,
+              57.7
+            ],
+            "from": [
+              -8.3,
+              -8.4
+            ],
+            "to": [
+              -16.2,
+              -16.8
+            ],
+            "rows": 3
+          },
           "graves": 12,
           "laid": [
             44600,
@@ -20988,7 +21087,7 @@
             {
               "from": 53600,
               "to": 60600,
-              "share": 0.3383,
+              "share": 0.3346,
               "row": "cem-reburied-dedication"
             }
           ]
@@ -21003,11 +21102,30 @@
           "label": "New Hampshire",
           "labels": [
             [
-              44300,
+              48600,
               62100
             ]
           ],
           "row": "cem-lot-6",
+          "wedge": {
+            "center": [
+              39.8197789,
+              -77.231212
+            ],
+            "r": [
+              45.3,
+              57.7
+            ],
+            "from": [
+              -19.3,
+              -19.6
+            ],
+            "to": [
+              -31.4,
+              -31.6
+            ],
+            "rows": 3
+          },
           "graves": 49,
           "laid": [
             44600,
@@ -21017,7 +21135,7 @@
             {
               "from": 53600,
               "to": 60600,
-              "share": 0.3383,
+              "share": 0.3346,
               "row": "cem-reburied-dedication"
             }
           ]
@@ -21032,11 +21150,30 @@
           "label": "Vermont",
           "labels": [
             [
-              44300,
+              48600,
               62100
             ]
           ],
           "row": "cem-lot-7",
+          "wedge": {
+            "center": [
+              39.8197789,
+              -77.231212
+            ],
+            "r": [
+              45.3,
+              57.7
+            ],
+            "from": [
+              -35.5,
+              -34.9
+            ],
+            "to": [
+              -55.2,
+              -55.2
+            ],
+            "rows": 3
+          },
           "graves": 61,
           "laid": [
             44600,
@@ -21046,7 +21183,7 @@
             {
               "from": 53600,
               "to": 60600,
-              "share": 0.3383,
+              "share": 0.3346,
               "row": "cem-reburied-dedication"
             }
           ]
@@ -21061,11 +21198,30 @@
           "label": "New Jersey",
           "labels": [
             [
-              44300,
+              48600,
               62100
             ]
           ],
           "row": "cem-lot-8",
+          "wedge": {
+            "center": [
+              39.8197789,
+              -77.231212
+            ],
+            "r": [
+              45.3,
+              57.7
+            ],
+            "from": [
+              -58.7,
+              -58.6
+            ],
+            "to": [
+              -75.8,
+              -76.0
+            ],
+            "rows": 3
+          },
           "graves": 78,
           "laid": [
             44600,
@@ -21075,7 +21231,7 @@
             {
               "from": 53600,
               "to": 60600,
-              "share": 0.3383,
+              "share": 0.3346,
               "row": "cem-reburied-dedication"
             }
           ]
@@ -21090,11 +21246,30 @@
           "label": "Wisconsin",
           "labels": [
             [
-              44300,
+              48600,
               62100
             ]
           ],
           "row": "cem-lot-9",
+          "wedge": {
+            "center": [
+              39.8197789,
+              -77.231212
+            ],
+            "r": [
+              45.3,
+              57.7
+            ],
+            "from": [
+              -79.9,
+              -79.6
+            ],
+            "to": [
+              -94.6,
+              -94.9
+            ],
+            "rows": 3
+          },
           "graves": 73,
           "laid": [
             44600,
@@ -21104,7 +21279,7 @@
             {
               "from": 53600,
               "to": 60600,
-              "share": 0.3383,
+              "share": 0.3346,
               "row": "cem-reburied-dedication"
             }
           ]
@@ -21119,11 +21294,30 @@
           "label": "Connecticut",
           "labels": [
             [
-              44300,
+              48600,
               62100
             ]
           ],
           "row": "cem-lot-10",
+          "wedge": {
+            "center": [
+              39.8197789,
+              -77.231212
+            ],
+            "r": [
+              45.3,
+              57.7
+            ],
+            "from": [
+              -98.8,
+              -97.7
+            ],
+            "to": [
+              -111.7,
+              -112.7
+            ],
+            "rows": 3
+          },
           "graves": 22,
           "laid": [
             44600,
@@ -21133,7 +21327,7 @@
             {
               "from": 53600,
               "to": 60600,
-              "share": 0.3383,
+              "share": 0.3346,
               "row": "cem-reburied-dedication"
             }
           ]
@@ -21148,11 +21342,30 @@
           "label": "Minnesota",
           "labels": [
             [
-              44300,
+              48600,
               62100
             ]
           ],
           "row": "cem-lot-11",
+          "wedge": {
+            "center": [
+              39.8197789,
+              -77.231212
+            ],
+            "r": [
+              45.3,
+              57.7
+            ],
+            "from": [
+              -115.9,
+              -116.0
+            ],
+            "to": [
+              -122.9,
+              -123.9
+            ],
+            "rows": 3
+          },
           "graves": 52,
           "laid": [
             44600,
@@ -21162,7 +21375,7 @@
             {
               "from": 53600,
               "to": 60600,
-              "share": 0.3383,
+              "share": 0.3346,
               "row": "cem-reburied-dedication"
             }
           ]
@@ -21177,11 +21390,30 @@
           "label": "Maryland",
           "labels": [
             [
-              44300,
+              48600,
               62100
             ]
           ],
           "row": "cem-lot-12",
+          "wedge": {
+            "center": [
+              39.8197789,
+              -77.231212
+            ],
+            "r": [
+              45.3,
+              57.7
+            ],
+            "from": [
+              -126.7,
+              -126.8
+            ],
+            "to": [
+              -133.3,
+              -134.1
+            ],
+            "rows": 3
+          },
           "graves": 22,
           "laid": [
             44600,
@@ -21191,7 +21423,7 @@
             {
               "from": 53600,
               "to": 60600,
-              "share": 0.3383,
+              "share": 0.3346,
               "row": "cem-reburied-dedication"
             }
           ]
@@ -21206,11 +21438,30 @@
           "label": "U.S. Regulars",
           "labels": [
             [
-              44300,
+              48600,
               62100
             ]
           ],
           "row": "cem-lot-13",
+          "wedge": {
+            "center": [
+              39.8197789,
+              -77.231212
+            ],
+            "r": [
+              45.3,
+              57.7
+            ],
+            "from": [
+              -137.3,
+              -137.3
+            ],
+            "to": [
+              -166.3,
+              -162.2
+            ],
+            "rows": 3
+          },
           "graves": 138,
           "laid": [
             44600,
@@ -21220,7 +21471,7 @@
             {
               "from": 53600,
               "to": 60600,
-              "share": 0.3383,
+              "share": 0.3346,
               "row": "cem-reburied-dedication"
             }
           ]
@@ -21235,11 +21486,30 @@
           "label": "Unknown",
           "labels": [
             [
-              44300,
+              48600,
               62100
             ]
           ],
           "row": "cem-lot-14",
+          "wedge": {
+            "center": [
+              39.8197789,
+              -77.231212
+            ],
+            "r": [
+              62.3,
+              96
+            ],
+            "from": [
+              45.6,
+              40.7
+            ],
+            "to": [
+              21.9,
+              22.0
+            ],
+            "rows": 9
+          },
           "graves": 411,
           "laid": [
             44600,
@@ -21249,7 +21519,7 @@
             {
               "from": 53600,
               "to": 60600,
-              "share": 0.3383,
+              "share": 0.3346,
               "row": "cem-reburied-dedication"
             }
           ]
@@ -21264,11 +21534,30 @@
           "label": "Maine",
           "labels": [
             [
-              44300,
+              48600,
               62100
             ]
           ],
           "row": "cem-lot-15",
+          "wedge": {
+            "center": [
+              39.8197789,
+              -77.231212
+            ],
+            "r": [
+              62.3,
+              96
+            ],
+            "from": [
+              18.8,
+              19.7
+            ],
+            "to": [
+              13.2,
+              12.0
+            ],
+            "rows": 9
+          },
           "graves": 104,
           "laid": [
             44600,
@@ -21278,7 +21567,7 @@
             {
               "from": 53600,
               "to": 60600,
-              "share": 0.3383,
+              "share": 0.3346,
               "row": "cem-reburied-dedication"
             }
           ]
@@ -21293,11 +21582,30 @@
           "label": "Michigan",
           "labels": [
             [
-              44300,
+              48600,
               62100
             ]
           ],
           "row": "cem-lot-16",
+          "wedge": {
+            "center": [
+              39.8197789,
+              -77.231212
+            ],
+            "r": [
+              62.3,
+              96
+            ],
+            "from": [
+              9.4,
+              9.9
+            ],
+            "to": [
+              1.7,
+              1.5
+            ],
+            "rows": 9
+          },
           "graves": 171,
           "laid": [
             44600,
@@ -21307,7 +21615,7 @@
             {
               "from": 53600,
               "to": 60600,
-              "share": 0.3383,
+              "share": 0.3346,
               "row": "cem-reburied-dedication"
             }
           ]
@@ -21322,11 +21630,30 @@
           "label": "New York",
           "labels": [
             [
-              44300,
+              48600,
               62100
             ]
           ],
           "row": "cem-lot-17",
+          "wedge": {
+            "center": [
+              39.8197789,
+              -77.231212
+            ],
+            "r": [
+              62.3,
+              96
+            ],
+            "from": [
+              -0.9,
+              -0.8
+            ],
+            "to": [
+              -55.5,
+              -55.2
+            ],
+            "rows": 9
+          },
           "graves": 866,
           "laid": [
             44600,
@@ -21336,7 +21663,7 @@
             {
               "from": 53600,
               "to": 60600,
-              "share": 0.3383,
+              "share": 0.3346,
               "row": "cem-reburied-dedication"
             }
           ]
@@ -21351,11 +21678,30 @@
           "label": "Pennsylvania",
           "labels": [
             [
-              44300,
+              48600,
               62100
             ]
           ],
           "row": "cem-lot-18",
+          "wedge": {
+            "center": [
+              39.8197789,
+              -77.231212
+            ],
+            "r": [
+              62.3,
+              96
+            ],
+            "from": [
+              -59.1,
+              -57.7
+            ],
+            "to": [
+              -94.8,
+              -95.5
+            ],
+            "rows": 9
+          },
           "graves": 526,
           "laid": [
             44600,
@@ -21365,7 +21711,7 @@
             {
               "from": 53600,
               "to": 60600,
-              "share": 0.3383,
+              "share": 0.3346,
               "row": "cem-reburied-dedication"
             }
           ]
@@ -21380,11 +21726,30 @@
           "label": "Massachusetts",
           "labels": [
             [
-              44300,
+              48600,
               62100
             ]
           ],
           "row": "cem-lot-19",
+          "wedge": {
+            "center": [
+              39.8197789,
+              -77.231212
+            ],
+            "r": [
+              62.3,
+              96
+            ],
+            "from": [
+              -97.7,
+              -97.6
+            ],
+            "to": [
+              -112.3,
+              -113.3
+            ],
+            "rows": 9
+          },
           "graves": 159,
           "laid": [
             44600,
@@ -21394,7 +21759,7 @@
             {
               "from": 53600,
               "to": 60600,
-              "share": 0.3383,
+              "share": 0.3346,
               "row": "cem-reburied-dedication"
             }
           ]
@@ -21409,11 +21774,30 @@
           "label": "Ohio",
           "labels": [
             [
-              44300,
+              48600,
               62100
             ]
           ],
           "row": "cem-lot-20",
+          "wedge": {
+            "center": [
+              39.8197789,
+              -77.231212
+            ],
+            "r": [
+              62.3,
+              96
+            ],
+            "from": [
+              -115.8,
+              -115.5
+            ],
+            "to": [
+              -126.2,
+              -127.1
+            ],
+            "rows": 9
+          },
           "graves": 131,
           "laid": [
             44600,
@@ -21423,7 +21807,7 @@
             {
               "from": 53600,
               "to": 60600,
-              "share": 0.3383,
+              "share": 0.3346,
               "row": "cem-reburied-dedication"
             }
           ]
@@ -21438,11 +21822,30 @@
           "label": "Indiana",
           "labels": [
             [
-              44300,
+              48600,
               62100
             ]
           ],
           "row": "cem-lot-21",
+          "wedge": {
+            "center": [
+              39.8197789,
+              -77.231212
+            ],
+            "r": [
+              62.3,
+              96
+            ],
+            "from": [
+              -129.1,
+              -128.9
+            ],
+            "to": [
+              -134.3,
+              -135.0
+            ],
+            "rows": 9
+          },
           "graves": 80,
           "laid": [
             44600,
@@ -21452,7 +21855,7 @@
             {
               "from": 53600,
               "to": 60600,
-              "share": 0.3383,
+              "share": 0.3346,
               "row": "cem-reburied-dedication"
             }
           ]
@@ -21467,11 +21870,30 @@
           "label": "Unknown",
           "labels": [
             [
-              44300,
+              48600,
               62100
             ]
           ],
           "row": "cem-lot-22",
+          "wedge": {
+            "center": [
+              39.8197789,
+              -77.231212
+            ],
+            "r": [
+              62.3,
+              96
+            ],
+            "from": [
+              -137.3,
+              -136.9
+            ],
+            "to": [
+              -160.5,
+              -157.4
+            ],
+            "rows": 9
+          },
           "graves": 425,
           "laid": [
             44600,
@@ -21481,7 +21903,7 @@
             {
               "from": 53600,
               "to": 60600,
-              "share": 0.3383,
+              "share": 0.3346,
               "row": "cem-reburied-dedication"
             }
           ]
@@ -21602,11 +22024,11 @@
           32.3528055,
           -90.8777342
         ],
-        "from": 116100,
-        "until": 123600,
+        "from": 115300,
+        "until": 122800,
         "row": "ret-vicksburg"
       },
-      "note": "No source found gives the reburials by state at the dedication. Each section fills to the same share, 1,188 of the 3,512 moved, which is our own even spread.",
+      "note": "The sections and their rows follow Saunders's plan. The superintendent counted 3,512 bodies moved here, the 1865 report's list counts 3,555 burials, and the two counts differ. Each stone is one burial on that list, spaced evenly by us. On a phone or from farther out, one stone stands for four. By the dedication 1,188 had been reburied. No source found gives them by state, so they are spread evenly, which is ours.",
       "camera": {
         "views": {
           "wide": {
@@ -21848,21 +22270,31 @@
           "lots": {
             "top": {
               "c": [
-                -77.23136,
-                39.81984
+                -77.231464,
+                39.819676
               ],
-              "z": 17.1,
+              "z": 17.5,
               "p": 0,
-              "b": 0
+              "b": 0,
+              "nc": [
+                -77.231580,
+                39.819557
+              ],
+              "n": 0.55
             },
             "tilt": {
               "c": [
-                -77.23136,
-                39.81975
+                -77.231700,
+                39.819641
               ],
-              "z": 17.1,
+              "z": 18.1,
               "p": 45,
-              "b": 20
+              "b": 34,
+              "nc": [
+                -77.231966,
+                39.819628
+              ],
+              "n": 0.667
             }
           }
         },
@@ -21938,13 +22370,13 @@
           },
           {
             "view": "ridge",
-            "from": 116100,
-            "to": 120100
+            "from": 115300,
+            "to": 119300
           },
           {
             "view": "wide",
-            "from": 124500,
-            "to": 128500
+            "from": 123700,
+            "to": 127700
           }
         ],
         "narrow": 0.75,

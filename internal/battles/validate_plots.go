@@ -1,22 +1,23 @@
 package battles
 
 import (
+	"math"
 	"strings"
 )
 
 // plotKind is the fixture kind of a burial plot.
 const plotKind = "plot"
 
-// checkPlots applies S20 to the chapter's burial plots. A plot is a single place with a label and
-// a count of graves. Its laid window runs forward. Each fill runs forward, starts once the plot is
+// checkPlots applies S20 to the chapter's burial plots. A plot is a single place with a label, a
+// wedge of ground on its cemetery's plan, and a count of graves. Its laid window runs forward. Each fill runs forward, starts once the plot is
 // laid and the fill before it is done, and reaches a share above the last, no more than 1. Only a
-// plot takes graves, a laid window, or fills.
+// plot takes a wedge, graves, a laid window, or fills.
 func checkPlots(ch Chapter, add adder) {
 	for _, f := range ch.Fixtures {
 		where := ch.ID + "/" + f.ID
 		if f.Kind != plotKind {
-			if f.Graves != 0 || f.Laid != nil || len(f.Fills) > 0 {
-				add("S20", where, "only a plot takes graves, laid, or fills")
+			if f.Wedge != nil || f.Graves != 0 || f.Laid != nil || len(f.Fills) > 0 {
+				add("S20", where, "only a plot takes a wedge, graves, laid, or fills")
 			}
 			continue
 		}
@@ -26,6 +27,7 @@ func checkPlots(ch Chapter, add adder) {
 		if strings.TrimSpace(f.Label) == "" {
 			add("S20", where, "a plot has no label")
 		}
+		checkWedge(where, f.Wedge, add)
 		if f.Graves <= 0 {
 			add("S20", where, "a plot holds %d graves", f.Graves)
 		}
@@ -50,6 +52,25 @@ func checkPlots(ch Chapter, add adder) {
 			}
 			after, share = fl.To, fl.Share
 		}
+	}
+}
+
+// checkWedge applies S20 to a plot's ground: its rings run outward, its two sides stand apart the
+// same way round at both edges and under half a turn, and it holds at least one row.
+func checkWedge(where string, w *PlotWedge, add adder) {
+	if w == nil {
+		add("S20", where, "a plot has no wedge")
+		return
+	}
+	if w.R[0] <= 0 || w.R[1] <= w.R[0] {
+		add("S20", where, "the wedge runs from %.1f to %.1f m, not outward", w.R[0], w.R[1])
+	}
+	inner, outer := w.To[0]-w.From[0], w.To[1]-w.From[1]
+	if inner*outer <= 0 || math.Abs(inner) >= 180 || math.Abs(outer) >= 180 {
+		add("S20", where, "the wedge's sides turn %.1f and %.1f degrees", inner, outer)
+	}
+	if w.Rows < 1 {
+		add("S20", where, "the wedge holds %d rows", w.Rows)
 	}
 }
 

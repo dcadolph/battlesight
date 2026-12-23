@@ -13,11 +13,13 @@ import type { KitFrame } from './draw-kit';
 import { clamp, frameOf, hash, io, keepsName, lerp, pieceAt, seg, sentenceAt, spring, toLatLon, toXY, windowAlpha } from './engine';
 import type { Frame, PieceAt } from './engine';
 import { isKit, kitSize } from './kit';
-import { inPoly, labelTries, leadLine, segHitsBox, segHitsPoly, segsCross } from './leads';
+import { inPoly, labelTries, wholeNames, leadLine, segHitsBox, segHitsPoly, segsCross } from './leads';
 import { musketDots } from './musket';
 import type { TitleLines } from './acts';
 import type { Project } from './project';
-import { isPlot, plotAt, plotRadiusPx, plotScaleAlpha } from './plots';
+import { gravesPerStone, isPlot, plotAt, plotScaleAlpha, raisedStones, stoneRows, wedgeOutline } from './plots';
+import { placePlotNames, turnAlpha } from './plotnames';
+import type { PlotNames } from './plotnames';
 import { rallyAt, routColors } from './rout';
 import { inWindows, nameSide, routeAt, routeTowns, sideOrder } from './route';
 import type { NameSide } from './route';
@@ -74,6 +76,9 @@ interface LabelOpts {
   spots?: [number, number, number][];
   /** id names what the label belongs to, so a label with no room is listed in unplaced. */
   id?: string;
+  /** group ties the lines of one name together: each keeps its own place, and they show or fade
+   * as one, so half a name never shows. */
+  group?: string;
   /** lead, when given, holds further spots tried after spots, each drawn with a thin line back to
    * x and y that starts from px out, so a key name with no room beside its piece still shows. */
   lead?: { spots: [number, number, number][]; from: number };
@@ -151,6 +156,7 @@ export class LabelLayer {
     this.clock = now;
     const items = this.queue.splice(0).sort((a, b) => b.rank - a.rank || a.i - b.i);
     const placed: Box[] = [...chrome], lines: [Pt, Pt][] = [];
+    const found: { q: Queued; ok: boolean; dy: number; dx: number; lead?: [Pt, Pt] }[] = [];
     const hit = (b: Box) => placed.some((c) => Math.min(b[2], c[2]) - Math.max(b[0], c[0]) > 0 && Math.min(b[3], c[3]) - Math.max(b[1], c[1]) > 0);
     for (const q of items) {
       let dy = 0, dx = 0, ok = true, lead: [Pt, Pt] | undefined;
@@ -227,7 +233,7 @@ export class LabelLayer {
         }
         // A unit's name first looks for a spot off its own body; labelTries gives the order.
         const onOwn = (b: Box) => owner !== undefined && bodies.some((p) => d.ownerOf.get(p) === owner && rectHitsPoly(b, p));
-        const tries = q.o.spots ? [] : labelTries(q.o.alts ?? [], lh, owner !== undefined);
+        const tries = q.o.spots ? [] : q.o.group ? [{ dy: 0, strict: false }] : labelTries(q.o.alts ?? [], lh, owner !== undefined);
         for (const { dy: dd, strict } of tries) {
           const b1: Box = [b0[0], b0[1] + dd, b0[2], b0[3] + dd];
           for (const sx of slides(b1)) {
@@ -243,6 +249,11 @@ export class LabelLayer {
           if (ok) break;
         }
       }
+      found.push({ q, ok, dy, dx, lead });
+    }
+    const whole = wholeNames(found.map((l) => ({ ok: l.ok, group: l.q.o.group })));
+    for (const [i, { q, dy, dx, lead }] of found.entries()) {
+      const ok = whole[i];
       const s = this.seen.get(q.key) ?? { v: ok ? 1 : 0, dy, dx: 0 };
       s.v = this.snap ? (ok ? 1 : 0) : s.v + Math.max(-step, Math.min(step, (ok ? 1 : 0) - s.v));
       if (ok) {
@@ -470,6 +481,10 @@ function nearLine(p: Pt, line: Pt[]): number {
   return best;
 }
 
+/** LABEL_LINE_PX is the room from one line of a fixture's name to the next. It holds a line's box
+ * whole, so the lines never crowd each other out. */
+const LABEL_LINE_PX = 19;
+
 /** drawGround draws place names, ground names, and fixtures. Its labels lay out a frame behind. */
 export function drawGround(d: Drawer, L: LabelLayer, ch: Chapter, t: number, f: Frame): void {
   const g = d.g;
@@ -528,47 +543,97 @@ export function drawGround(d: Drawer, L: LabelLayer, ch: Chapter, t: number, f: 
         const [x, y] = d.P(c[0] + 70, c[1] + 10);
         L.add(d, fx.label, x + 34, y, { serif: true, caps: true, size: 10.5, alpha: la }, 1);
       }
-    } else if (isPlot(fx)) {
-      drawPlot(d, L, fx, t, la);
-    } else if (fx.at && fx.label && la > 0) {
-      const [x, y] = d.PG(fx.at);
-      L.add(d, fx.label, x, y, { serif: true, caps: true, size: 10.5, alpha: la }, 1);
+    } else if (!isPlot(fx) && fx.at && fx.label && la > 0) {
+      const lines = placeNameLines(d, fx);
+      for (const l of lines) L.add(d, l.text, l.x, l.y, { ...PLACE_NAME, alpha: la, group: lines.length > 1 ? fx.id : undefined }, 1);
     }
   }
   L.ground = false;
 }
 
-/** drawPlot draws a burial plot: a ring that draws on as the plot is laid, filled from its foot
- * by the share of its graves filled, and its name under it at label strength la. */
-function drawPlot(d: Drawer, L: LabelLayer, fx: Fixture, t: number, la: number): void {
-  const st = plotAt(fx, t);
-  if (st.laid <= 0) return;
-  // The scale at the plot's own place, since a tilted shot's scale changes across the screen.
-  const at = fx.at!, [x, y] = d.PG(at), step = 10;
-  const [ex, ey] = d.PG([at[0], at[1] + step / (111320 * Math.cos((at[0] * Math.PI) / 180))]);
-  const [nx, ny] = d.PG([at[0] + step / 111132, at[1]]);
+/** PLACE_NAME is how a labeled place's name is set. */
+const PLACE_NAME: LabelOpts = { serif: true, caps: true, size: 10.5 };
+
+/** placeNameLines returns the lines of a labeled place's name and the middle of each. */
+function placeNameLines(d: Drawer, fx: Fixture): { text: string; x: number; y: number }[] {
+  const at = d.phone ? fx.at : fx.wideAt ?? fx.at;
+  if (!at || !fx.label) return [];
+  const [x, y] = d.PG(at), lines = fx.label.split('\n');
+  return lines.map((text, i) => ({ text, x, y: y + (i - (lines.length - 1) / 2) * LABEL_LINE_PX }));
+}
+
+/** PLOT_NAME is how a section's name is set, and PLOT_NAME_FADE_MS how long it takes to fade. */
+const PLOT_NAME: LabelOpts = { serif: true, caps: true, size: 9.5 };
+const PLOT_NAME_FADE_MS = 300;
+/** PLOT_NAME_RANK sets section names over other place names, since each must show. */
+const PLOT_NAME_RANK = 1.2;
+
+/** drawPlots draws a cemetery's sections: each one's ground, its graves as faint outlines, a pale
+ * headstone where one is raised, and the names, clear of the other places named. */
+function drawPlots(d: Drawer, L: LabelLayer, ch: Chapter, t: number, chrome: Box[], fs: FrameState): void {
+  const plots = (ch.fixtures ?? []).filter(isPlot).filter((fx) => plotAt(fx, t).laid > 0);
+  if (!plots.length) return;
+  // The scale across the rings' center. A tilted shot foreshortens the way into the screen.
+  const [clat, clon] = plots[0].wedge.center, step = 20, [x, y] = d.PG([clat, clon]);
+  const [ex, ey] = d.PG([clat, clon + step / (111320 * Math.cos((clat * Math.PI) / 180))]), [nx, ny] = d.PG([clat + step / 111320, clon]);
   const ppm = Math.max(Math.hypot(ex - x, ey - y), Math.hypot(nx - x, ny - y)) / step;
   const show = plotScaleAlpha(ppm);
   if (show <= 0) return;
-  la *= show;
-  const g = d.g, r = plotRadiusPx(fx, ppm);
+  const g = d.g, per = gravesPerStone(ppm);
+  // A stone for several graves takes the room of about two, so it still reads as a stone.
+  const w = Math.max(1, (per > 1 ? 1.35 : 0.5) * ppm), h = Math.max(1.6, (per > 1 ? 2.1 : 1.15) * ppm);
   g.save();
-  g.globalAlpha = Math.min(1, st.laid * 2) * show;
-  g.fillStyle = 'rgba(20,24,16,0.45)'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
-  if (st.share > 0) {
-    g.save(); g.beginPath(); g.arc(x, y, r, 0, 7); g.clip();
-    g.fillStyle = 'rgba(206,190,142,0.92)'; g.fillRect(x - r, y + r - 2 * r * st.share, 2 * r, 2 * r * st.share);
-    g.restore();
+  for (const fx of plots) {
+    const st = plotAt(fx, t), ring = wedgeOutline(fx.wedge).map((p) => d.PG(p));
+    d.outlines.push(ring);
+    const trace = () => { g.beginPath(); ring.forEach(([px, py], i) => (i ? g.lineTo(px, py) : g.moveTo(px, py))); g.closePath(); };
+    g.globalAlpha = st.laid * show;
+    trace(); g.fillStyle = 'rgba(38,52,30,0.5)'; g.fill();
+    g.strokeStyle = 'rgba(236,226,198,0.5)'; g.lineWidth = 1; g.stroke();
+    const raised = raisedStones(fx, st.share, per), up = new Path2D(), shade = new Path2D(), open = new Path2D();
+    for (const row of stoneRows(fx, per)) {
+      const line = row.line.map((p) => d.PG(p)), last = line.length - 1;
+      for (let i = 0; i < row.stones; i++) {
+        const u = ((i + 0.5) / row.stones) * last, k = Math.min(last - 1, Math.floor(u)), v = u - k;
+        const sx = lerp(line[k][0], line[k + 1][0], v) - w / 2, sy = lerp(line[k][1], line[k + 1][1], v) - h;
+        if (row.first + i >= raised) { open.rect(sx, sy, w, h); continue; }
+        shade.rect(sx + w * 0.35, sy + h * 0.2, w, h * 0.9);
+        up.rect(sx, sy, w, h);
+      }
+    }
+    g.strokeStyle = 'rgba(236,226,198,0.4)'; g.lineWidth = 0.5; g.stroke(open);
+    g.fillStyle = 'rgba(12,16,10,0.55)'; g.fill(shade);
+    g.fillStyle = '#f4eedd'; g.fill(up);
   }
-  const sweep = st.laid * Math.PI * 2;
-  g.lineCap = 'round';
-  g.strokeStyle = '#14160f'; g.lineWidth = 3.2; g.beginPath(); g.arc(x, y, r, -Math.PI / 2, -Math.PI / 2 + sweep); g.stroke();
-  g.strokeStyle = '#ece2c6'; g.lineWidth = 1.5; g.beginPath(); g.arc(x, y, r, -Math.PI / 2, -Math.PI / 2 + sweep); g.stroke();
   g.restore();
-  // While its own name shows, a plot keeps other ground labels off it. After, the ground's names
-  // may read across it, as the cemetery's own name does across its sections.
-  if (la > 0) d.outlines.push([[x - r, y - r], [x + r, y - r], [x + r, y + r], [x - r, y + r]]);
-  if (fx.label && la > 0) L.add(d, fx.label, x, y + r + 9, { serif: true, caps: true, size: 9.5, alpha: la * st.laid }, 1);
+
+  const win = plots[0].labels?.find(([from, to]) => t >= from && t <= to);
+  const size = (fx: Fixture): [number, number] => { const b = d.labelBox(fx.label ?? '', 0, 0, PLOT_NAME); return [b[2] - b[0], b[3] - b[1]]; };
+  // A name is drawn from its baseline, which sits under the middle of its box.
+  const flat = d.labelBox('', 0, 0, PLOT_NAME), drop = -(flat[1] + flat[3]) / 2;
+  const titles = (ch.fixtures ?? []).filter((fx) => fx.kind === 'label' && windowAlpha(fx.labels, t, 1, ch.endMs) > 0);
+  const blocked = [...chrome, ...titles.flatMap((fx) => placeNameLines(d, fx).map((l) => d.labelBox(l.text, l.x, l.y, PLACE_NAME)))];
+  // The search for room is slow, so it runs again only when the camera or what the names keep off moves.
+  const key = win ? [d.W, d.H, plots.length, x, y, ex, ey, nx, ny, ...blocked.flat()].map(Math.round).join() : '';
+  if (win && fs.plotNames?.key !== key) {
+    fs.plotNames = { key, placed: placePlotNames(plots, (lon, lat) => d.PG([lat, lon]), [d.W, d.H], blocked, size) };
+  }
+  const placed = win ? fs.plotNames?.placed : undefined;
+  const spots = new Map(placed?.names.map((n) => [n.id, n]));
+  // Every name is queued each frame, a hidden one at no strength, so names alike keep their order.
+  for (const fx of plots) {
+    const n = spots.get(fx.id), al = n && win ? show * turnAlpha(n.turn, placed!.turns, win[0], win[1], t, PLOT_NAME_FADE_MS) : 0;
+    const [ax, ay] = n?.at ?? [0, 0];
+    if (n?.lead && al > 0) {
+      const [[lx, ly], [mx, my]] = n.lead;
+      g.save(); g.globalAlpha = al; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(lx, ly); g.lineTo(mx, my);
+      g.lineWidth = 2.6; g.strokeStyle = 'rgba(14,20,13,0.6)'; g.stroke(); g.lineWidth = 0.9; g.strokeStyle = 'rgba(239,228,200,0.9)'; g.stroke();
+      g.beginPath(); g.arc(lx, ly, 2, 0, 7); g.fillStyle = '#efe4c8'; g.fill();
+      g.restore();
+    }
+    L.add(d, fx.label ?? '', ax, ay + drop, { ...PLOT_NAME, id: fx.id, alpha: al, spots: [[0, 0, 0]] }, PLOT_NAME_RANK);
+  }
 }
 
 /** ROUTE_DASH is the dash of a march route's path between towns, which is drawn by us. */
@@ -800,11 +865,13 @@ export interface FrameState {
   /** keepCard is off only in the label sweep's card control, which lets labels lie under the
    * title card. */
   keepCard: boolean;
+  /** Where a cemetery's section names stood last frame, and the view they were laid out for. */
+  plotNames: { key: string; placed: PlotNames } | null;
 }
 
 /** newFrameState returns the state a stage keeps between frames. */
 export function newFrameState(): FrameState {
-  return { labels: new LabelLayer(), captionBox: null, card: null, keepCard: true };
+  return { labels: new LabelLayer(), captionBox: null, card: null, keepCard: true, plotNames: null };
 }
 
 /** drawFrame draws one frame of a chapter at scene time t and returns the person hotspots. */
@@ -838,6 +905,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   // label, so a unit near the edge keeps its contrast.
   const vg = g.createRadialGradient(W * 0.5, H * 0.45, Math.min(W, H) * 0.32, W * 0.5, H * 0.45, Math.max(W, H) * 0.85);
   vg.addColorStop(0, 'rgba(10,14,26,0)'); vg.addColorStop(1, 'rgba(10,14,26,0.5)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
+  drawPlots(d, L, ch, t, [...(input.chrome ?? []), ...(fs.captionBox ? [fs.captionBox] : [])], fs);
   drawRoutes(d, L, scene, ch, t);
   const kit: KitFrame = { d, L, scene, ch, f, t, states, chrome: input.chrome ?? [] };
   drawKitWorks(kit);

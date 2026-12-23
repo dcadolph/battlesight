@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { inPoly, labelTries, LEAD_GAP, LEAD_RINGS, leadLine, leadSpots, segHitsBox, segHitsPoly, segsCross } from './leads.ts';
+import { inPoly, labelTries, LEAD_GAP, LEAD_RINGS, leadLine, leadSpots, segHitsBox, segHitsPoly, segsCross, wholeNames } from './leads.ts';
 import type { Box, LabelTry, Pt } from './leads.ts';
 
 test('leadSpots tries the near ring first, below before above, aligned away from the piece', () => {
@@ -63,4 +63,9 @@ test('labelTries keeps a unit off its own body first, and a free label tries one
     ['a unit, off its body before on it', [], true, [...on([0, -10, 10, -20, 20], true), ...on([0, -10, 10, -20, 20], false)]],
   ];
   for (const [name, alts, owned, want] of cases) assert.deepEqual(labelTries(alts, 10, owned), want, name);
+});
+
+test('wholeNames shows a name in lines whole or not at all, and leaves other labels alone', () => {
+  const got = wholeNames([{ ok: true, group: 'a' }, { ok: false, group: 'a' }, { ok: true, group: 'b' }, { ok: true }, { ok: false }]);
+  assert.deepEqual(got, [false, false, true, true, false]);
 });

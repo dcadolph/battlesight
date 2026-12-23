@@ -365,7 +365,7 @@ A battle's prologue and its retreat happen far from the field. A chapter there t
 | Chapter `frame`               | The origin of the chapter's meter frame, `[lat, lon]`. Put it at the middle of what the chapter shows. The overlay projects the chapter about it, so a flat frame's drift stays small at a region's edges.                                                                                                                                                                      |
 | Chapter `ground`              | The ground the chapter is drawn on, every field of the scene's `ground`. It carries its own `credit`, which the stage shows while the chapter plays.                                                                                                                                                                                                                            |
 | Ground `scale`                | `field`, `county`, or `region`. A ground with none is a field. The scale sets the checker's box around the frame and its speed limit, below.                                                                                                                                                                                                                                    |
-| Ground `low`, `high`          | The tint's height ramp. Set it for the chapter's own ground: a region with mountains needs a ramp that reaches them, or every ridge is the top color. The stage counts a height more than 1,000 m below `low` or above `high` as missing and fills it from the heights around it, so a corrupt patch in the public terrain tiles draws as ground and not as a checkered square. |
+| Ground `low`, `high`          | The tint's height ramp. Set it for the chapter's own ground: a region with mountains needs a ramp that reaches them, or every ridge is the top color. The stage counts a height more than 1,000 m below `low` or above `high` as missing and fills it from the heights around it, so a corrupt patch in the public terrain tiles draws as ground and not as a checkered square. A patch that reaches sea level gets past that rule, so `scripts/mend_heights.py` cuts a mended copy of each such tile and the stage loads that one. |
 | Ground `rivers`               | A GeoJSON file of river lines in the battle's public folder. The stage draws them over the hillshade with no names.                                                                                                                                                                                                                                                             |
 
 | Scale    | Box around the frame | Speed limit for a piece | Sized for                                   |
@@ -449,18 +449,30 @@ Gettysburg.
 #### Burial plots
 
 A fixture of kind `plot` is one section of a burial ground, such as a state's lot in the
-Soldiers' National Cemetery. It is a single place with a `label` and a count of `graves`, which
-sizes its marker: a ring whose area follows the count, 0.25 m of radius per square root of the
-graves and never under 3 px. The ring draws on across `laid`, and `fills` raise the share of
-its graves filled, from its foot, each fill easing from the share before it and holding after.
-The plot's `row` places it, and each fill cites its own `row` or `ruling`. A plot never empties:
-each fill starts once the plot is laid and the fill before it is done, and reaches a higher
-share, at most 1.
+Soldiers' National Cemetery. It is a single place with a `label`, a count of `graves`, and a
+`wedge`, the ground it covers on the plan: the inner and outer edge `r` in meters from `center`,
+the bearing of each side (`from`, `to`) at the inner and at the outer edge, and how many curved
+`rows` of graves it holds. Each grave is one headstone, spread along the rows by their length.
+Under 3 px a meter, as on a phone, one stone stands for four, and the chapter's `note` must say
+so. The outline draws on across `laid`, the graves to come show as faint outlines, and `fills`
+raise stones row by row, each fill easing from the share before it and holding after. The plot's
+`row` places it, and each fill cites its own `row` or `ruling`. A plot never empties: each fill
+starts once the plot is laid and the fill before it is done, and reaches a higher share, at most 1.
+
+The outer ring is named from outside the half circle and the inner ring from the open middle, with
+a thin line to a section that is not next to its name. No line crosses another section. Where the
+middle cannot hold the inner names, as on a phone, all of them stand outside and take turns across
+the `labels` window, so each shows once. A test fails if any name finds no room at a phone, tablet,
+or desktop size, or if a line crosses another section at a size not on its list of exceptions.
+A label's `wideAt` is where it stands on a screen wider than a phone, when other names need the
+ground at `at`.
 
 ```json
 { "id": "lot-17", "kind": "plot", "at": [39.8202993, -77.2315459], "label": "New York",
-  "labels": [[44300, 62100]], "row": "cem-lot-17", "graves": 866, "laid": [44600, 50600],
-  "fills": [{ "from": 53600, "to": 60600, "share": 0.3383, "row": "cem-reburied-dedication" }] }
+  "labels": [[48600, 62100]], "row": "cem-lot-17", "graves": 866, "laid": [44600, 50600],
+  "wedge": { "center": [39.8197789, -77.231212], "r": [62.3, 96], "from": [-0.9, -0.8],
+    "to": [-55.5, -55.2], "rows": 9 },
+  "fills": [{ "from": 53600, "to": 60600, "share": 0.3342, "row": "cem-reburied-dedication" }] }
 ```
 
 Gettysburg's The Cemetery draws the 22 lots of William Saunders's plan, each its own grade 2
@@ -567,7 +579,7 @@ the build.
 | S17  | A far place has no text or no date, its window does not run forward, its point is not on the globe, or it lies inside the chapter's box                                                                                                                                                                                                                                                                                                                                                                                           |
 | S18  | Works have states, a role is not `held`, or a held line has a kind, is not a line, or names no side of the scene; a state is not `forming`, `bent`, `broken`, or `fading`, does not run forward, or starts before the last ends; a line forms after another change or changes after a fade; a bend has another count of points or moves none; a gap is missing, not two rising shares from 0 to 1, or over an earlier one; or an enemy piece crosses the drawn line outside an open gap                                           |
 | S19  | Musket fire is not between two pieces of two sides, a piece is not foot, horse, a company, or a strongpoint, it cites no row, or its row is not a `fire` row with a day and an hour or minute; or at some moment of its window a body does not show, the two lie over 1,000 m apart, or neither fights. S13 also fails musket fire that comes from a point, falls on open ground, sets an `every`, or lasts no time                                                                                                               |
-| S20  | A plot is not a single place, has no label, or holds no graves; its laid window or a fill does not run forward, a fill starts before the plot is laid or the fill before it is done, or reaches a share not above the last or over 1; or a fixture other than a plot has graves, laid, or fills                                                                                                                                                                                                                                   |
+| S20  | A plot is not a single place, has no label, no wedge that runs outward between two sides, no rows, or no graves; its laid window or a fill does not run forward, a fill starts before the plot is laid or the fill before it is done, or reaches a share not above the last or over 1; or a fixture other than a plot has a wedge, graves, laid, or fills                                                                                                                                                                                                                                   |
 | S21  | A document has no link or button words, no text, no clip, or a window that does not run forward, its link is not a clean https link, or its clip is not in the audio manifest or speaks other text                                                                                                                                                                                                                                                                                                                                |
 | S22  | A sentence's spoken words, or a document's text, hold a year or a date in digits, or a sentence's `say` leaves out a word of its caption                                                                                                                                                                                                                                                                                                                                                                                          |
 | R1   | A row has no source title, no place in the source, or (unless grade 3) no address                                                                                                                                                                                                                                                                                                                                                                                                                                                 |

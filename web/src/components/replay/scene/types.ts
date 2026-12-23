@@ -250,6 +250,8 @@ export interface Fixture extends Cited {
   line?: LatLon[];
   at?: LatLon;
   label?: string;
+  /** Where the label stands on a screen wider than a phone, when the ground at at is taken. */
+  wideAt?: LatLon;
   /** Windows as [from, to] when the label shows. Absent, it always shows. */
   labels?: [number, number][];
   /** The side whose work a fire trench, antitank wall, or wire is, or whose held line it is,
@@ -259,12 +261,27 @@ export interface Fixture extends Cited {
   role?: 'held';
   /** A held line's changes in rising time. Between them the line holds. */
   states?: HeldState[];
-  /** How many a burial plot holds when full, which sizes its marker. */
+  /** The ground a burial plot covers on its cemetery's plan. */
+  wedge?: PlotWedge;
+  /** How many a burial plot holds when full: one headstone each. */
   graves?: number;
-  /** When a burial plot's marker draws on, as [from, to]. Absent, it is there from the start. */
+  /** When a burial plot's outline draws on, as [from, to]. Absent, it is there from the start. */
   laid?: [number, number];
   /** A burial plot's rises in rising time. Between them the plot holds its share. */
   fills?: PlotFill[];
+}
+
+/** A section of a cemetery laid out in rings: the ground between two distances from a center and
+ * two sides. Each side is its bearing in degrees at the inner and at the outer edge, so a side cut
+ * straight across the rings holds its slant. */
+export interface PlotWedge {
+  center: LatLon;
+  /** The inner and outer edge, in meters from the center. */
+  r: [number, number];
+  from: [number, number];
+  to: [number, number];
+  /** How many curved rows of graves it holds. */
+  rows: number;
 }
 
 /** One rise of a burial plot's filled share across from to to. The share it reaches lasts. */

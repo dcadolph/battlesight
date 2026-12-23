@@ -284,6 +284,9 @@ type Fixture struct {
 	At *LatLon `json:"at,omitempty"`
 	// Label is the fixture's name on the ground.
 	Label string `json:"label,omitempty"`
+	// WideAt is where the label stands on a screen wider than a phone, when the ground at At is
+	// taken by other names.
+	WideAt *LatLon `json:"wideAt,omitempty"`
 	// Labels holds the windows when the label shows. None means it always shows.
 	Labels [][2]int `json:"labels,omitempty"`
 	// Row is the source row the fixture is read from.
@@ -298,13 +301,31 @@ type Fixture struct {
 	Role string `json:"role,omitempty"`
 	// States holds a held line's changes in rising time. Between them the line holds.
 	States []HeldState `json:"states,omitempty"`
-	// Graves is how many a burial plot holds when it is full, which sizes its marker.
+	// Wedge is the ground a burial plot covers on its cemetery's plan.
+	Wedge *PlotWedge `json:"wedge,omitempty"`
+	// Graves is how many a burial plot holds when it is full: one headstone each.
 	Graves int `json:"graves,omitempty"`
-	// Laid is the window in which a burial plot's marker draws on. Absent, it is there from the
+	// Laid is the window in which a burial plot's outline draws on. Absent, it is there from the
 	// chapter's start.
 	Laid *[2]int `json:"laid,omitempty"`
 	// Fills holds a burial plot's rises in rising time. Between them the plot holds its share.
 	Fills []PlotFill `json:"fills,omitempty"`
+}
+
+// PlotWedge is a section of a cemetery laid out in rings: the ground between two distances from a
+// center and two sides. Each side is its bearing in degrees at the inner and at the outer edge, so
+// a side cut straight across the rings holds its slant.
+type PlotWedge struct {
+	// Center is the point the rings run around.
+	Center LatLon `json:"center"`
+	// R is the inner and the outer edge, in meters from the center.
+	R [2]float64 `json:"r"`
+	// From is the first side's bearing at the inner and the outer edge.
+	From [2]float64 `json:"from"`
+	// To is the second side's bearing at the inner and the outer edge.
+	To [2]float64 `json:"to"`
+	// Rows is how many curved rows of graves the section holds.
+	Rows int `json:"rows"`
 }
 
 // PlotFill is one rise of a burial plot's filled share across a window of scene time. The share

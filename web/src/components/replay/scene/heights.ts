@@ -2,7 +2,8 @@
 // corrupt patch whose heights flip between the format's lowest and highest values, which the map
 // draws as a checkered square. A height outside the ground's own range counts as missing, and a
 // missing height takes the mean of the good heights beside it, spreading in from the patch's edge.
-// The mending is pure, so the checks run it on bare pixels.
+// A patch that reaches sea level looks like ground to that rule, so the few such tiles load from the
+// site's own mended copies. The mending is pure, so the checks run it on bare pixels.
 
 import type maplibregl from 'maplibre-gl';
 
@@ -16,6 +17,24 @@ export const HEIGHT_SLACK_M = 1000;
 
 /** MEND_PROTOCOL is the address scheme the stage's height tiles load through. */
 export const MEND_PROTOCOL = 'mended';
+
+/** MENDED_TILES are the shared height tiles with a corrupt patch that reaches sea level, a real
+ * height the mender cannot tell from ground. The site serves its own mended copy of each, cut by
+ * scripts/mend_heights.py. */
+export const MENDED_TILES: ReadonlySet<string> = new Set([
+  '11/576/776', '11/580/777', '12/1153/1552', '12/1153/1553', '12/1161/1555',
+  '12/1170/1556', '12/1170/1557', '13/2306/3105', '13/2306/3106', '13/2307/3105',
+  '13/2307/3106', '13/2322/3111', '13/2341/3113', '13/2341/3114', '14/4613/6211',
+  '14/4613/6212', '14/4644/6223', '14/4682/6227', '14/4682/6228', '15/9227/12423',
+  '15/9227/12424', '15/9289/12446', '15/9364/12455', '15/9364/12456',
+]);
+
+/** ownTile returns the path of the site's mended copy of a shared height tile, or null when the
+ * shared tile is sound or the address is not a shared tile's. */
+export function ownTile(url: string): string | null {
+  const m = /\/elevation-tiles-prod\/terrarium\/(\d+\/\d+\/\d+)\.png$/.exec(url);
+  return m && MENDED_TILES.has(m[1]) ? `/heights/${m[1]}.png` : null;
+}
 
 /** heightRange returns the heights that count on a ground, lowest and highest, in meters. */
 export function heightRange(g: Pick<SceneGround, 'low' | 'high'>): [number, number] {
@@ -98,8 +117,9 @@ export function registerMender(add: typeof maplibregl.addProtocol): void {
   add(MEND_PROTOCOL, async (params, abort) => {
     const at = parseMendedURL(params.url);
     if (!at) throw new Error(`not a mended tile address: ${params.url}`);
-    const r = await fetch(at.url, { signal: abort.signal });
-    if (!r.ok) throw new Error(`height tile ${r.status}: ${at.url}`);
+    const url = ownTile(at.url) ?? at.url;
+    const r = await fetch(url, { signal: abort.signal });
+    if (!r.ok) throw new Error(`height tile ${r.status}: ${url}`);
     const img = await createImageBitmap(await r.blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
     const c = new OffscreenCanvas(img.width, img.height), g = c.getContext('2d', { willReadFrequently: true });
     if (!g) return { data: img };

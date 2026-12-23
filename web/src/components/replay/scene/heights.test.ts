@@ -2,9 +2,10 @@
 // a corrupt patch is filled from the good heights around it.
 
 import assert from 'node:assert/strict';
+import { readdirSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { HEIGHT_SLACK_M, heightRange, mendedURL, mendHeights, parseMendedURL } from './heights.ts';
+import { HEIGHT_SLACK_M, heightRange, mendedURL, mendHeights, MENDED_TILES, ownTile, parseMendedURL } from './heights.ts';
 
 /** tile returns Terrarium RGBA bytes for rows of heights. */
 function tile(rows: number[][]): Uint8ClampedArray {
@@ -70,4 +71,17 @@ test('a tile with no good height takes the fill everywhere', () => {
   const px = tile([[-32768, 32767], [32767, -32768]]);
   assert.equal(mendHeights(px, 2, 2, -900, 1200, 100), 4);
   assert.deepEqual(heights(px), [100, 100, 100, 100]);
+});
+
+test('a shared tile with a known patch loads from the site, and every other tile does not', () => {
+  const shared = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium';
+  assert.equal(ownTile(`${shared}/13/2322/3111.png`), '/heights/13/2322/3111.png');
+  assert.equal(ownTile(`${shared}/13/2322/3112.png`), null);
+  assert.equal(ownTile('https://example.com/scenes/omaha-1944/heights/13/2322/3111.png'), null);
+});
+
+test('every mended tile listed is on the site, and every one on the site is listed', () => {
+  const dir = new URL('../../../../public/heights/', import.meta.url);
+  const files = readdirSync(dir, { recursive: true }).map(String).filter((f) => f.endsWith('.png')).map((f) => f.slice(0, -4));
+  assert.deepEqual(files.sort(), [...MENDED_TILES].sort());
 });

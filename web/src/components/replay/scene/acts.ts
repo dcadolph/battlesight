@@ -77,6 +77,10 @@ export interface RailLabels {
 /** RAIL_LABEL_GAP is the room between an act's label and the title after it, in px. */
 export const RAIL_LABEL_GAP = 6;
 
+/** RAIL_OVERRUN is how far past the rail's end a title pushed right by a day's label may run, in px.
+ * It stays inside the clear room between the rail and the camera buttons. */
+export const RAIL_OVERRUN = 10;
+
 /** FRAME_ACTS are the acts that frame a battle rather than mark one of its days. Their labels give
  * way to the playing chapter's title as a chapter's title does. */
 const FRAME_ACTS = new Set(['Before', 'After']);
@@ -85,8 +89,8 @@ const FRAME_ACTS = new Set(['Before', 'After']);
  * whenever the group is wide enough even when no chapter title fits. A title shows only inside its
  * own chapter's span, after its act's label. The playing chapter's title always shows, after its
  * act's label, running past its own span when it needs the room and kept inside the rail's width.
- * The labels of the days are landmarks for seeking: the title stops short of one with an ellipsis,
- * and only its own act's label gives way to it. Every other label in its way gives way. actW and
+ * The labels of the days are landmarks for seeking: the title stops short of one after
+ * it with an ellipsis, starts after one before it, and only its own act's label gives way to it. Every other label in its way gives way. actW and
  * titleW measure a label's width in px, and playing is the playing chapter's index, -1 for none. */
 export function railLabels(groups: RailGroup[], segs: RailSpan[], actW: (text: string) => number, titleW: (i: number) => number, playing = -1, width = Infinity): RailLabels {
   const out: RailLabels = { acts: [], titles: [] };
@@ -105,7 +109,13 @@ export function railLabels(groups: RailGroup[], segs: RailSpan[], actW: (text: s
   const landmark = (a: { text: string }) => !!ps && a.text !== ps.day && !FRAME_ACTS.has(a.text);
   if (ps) {
     let w = titleW(ps.i);
-    const x = Math.max(0, Math.min(Math.max(ps.x0, clear.get(ps.day) ?? ps.x0), width - w));
+    let x = Math.max(0, Math.min(Math.max(ps.x0, clear.get(ps.day) ?? ps.x0), width - w));
+    // Held back from the rail's end, the title may meet the label of a day before it.
+    const before = acts.filter((a) => landmark(a) && a.x <= x && a.x1 + RAIL_LABEL_GAP > x).pop();
+    if (before) {
+      x = before.x1 + RAIL_LABEL_GAP;
+      if (x + w > width + RAIL_OVERRUN) w = cut = Math.max(0, width + RAIL_OVERRUN - x);
+    }
     const stop = acts.find((a) => landmark(a) && a.x > x && a.x < x + w + RAIL_LABEL_GAP);
     if (stop) w = cut = Math.max(0, stop.x - RAIL_LABEL_GAP - x);
     own = [x - RAIL_LABEL_GAP, x + w + RAIL_LABEL_GAP];

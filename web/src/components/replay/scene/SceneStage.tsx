@@ -1492,7 +1492,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
                   aria-pressed={sel}
                   aria-label={m.label}
                   onClick={() => pickMode(m.id)}
-                  className="group/seg relative h-11 min-w-11 flex-1 whitespace-nowrap rounded-full px-3 text-[13px] outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#f0d36a]/70 sm:flex-none lg:px-3.5"
+                  className="group/seg relative h-11 min-w-11 flex-auto whitespace-nowrap rounded-full px-2.5 text-[13px] outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#f0d36a]/70 sm:flex-none sm:px-3 lg:px-3.5"
                 >
                   <span className={`absolute inset-[3px] rounded-full transition-colors ${sel ? 'bg-[#efe4c8] shadow-[0_1px_6px_rgba(0,0,0,0.35)]' : 'group-hover/seg:bg-white/[0.07]'}`} />
                   <span className={`relative ${sel ? 'font-semibold text-[#0b0e14]' : 'font-medium text-[#efe4c8]/70 group-hover/seg:text-[#efe4c8]'}`}>

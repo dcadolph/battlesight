@@ -111,7 +111,7 @@ var sceneNamedPlace = regexp.MustCompile(`(?:[A-Z][A-Za-z'’.]*\s+)+(?:Run|Ridg
 type ClipInfo struct {
 	// Ms is the clip's length in milliseconds.
 	Ms int `json:"ms"`
-	// TextHash is the SHA-256 of the sentence text the clip speaks, in hex.
+	// TextHash is the SHA-256 of the words the clip speaks, in hex.
 	TextHash string `json:"textHash"`
 	// Words is the start of each spoken word in milliseconds from the clip's start, in order, when
 	// the clip has word times. A jump starts the voice at the word under the playhead.
@@ -151,7 +151,7 @@ func TextHash(text string) string {
 	return hex.EncodeToString(sum[:])
 }
 
-// ValidateScene checks a scene against rules S1 to S21 and returns every problem found. A chapter
+// ValidateScene checks a scene against rules S1 to S22 and returns every problem found. A chapter
 // with its own frame or ground is checked against them, and the box and the speed limit grow with
 // the ground's scale.
 func ValidateScene(in SceneCheck) []SceneProblem {
@@ -175,6 +175,7 @@ func ValidateScene(in SceneCheck) []SceneProblem {
 		if in.Audio != nil {
 			checkClips(in.Audio, ch, add)
 		}
+		checkSpoken(ch, add)
 		checkDeadSentences(ch, add)
 		checkNamedPlaces(ch, add)
 		checkCamera(ch, add)
@@ -599,8 +600,8 @@ func checkClips(audio map[string]ClipInfo, ch Chapter, add adder) {
 		if end := s.At + info.Ms; end > next-sceneClipGapMs {
 			add("S6", where, "clip ends at %d, later than %d ms before %d", end, sceneClipGapMs, next)
 		}
-		if info.TextHash != TextHash(s.Text) {
-			add("S6", where, "the sentence text does not match the clip's recorded text")
+		if info.TextHash != TextHash(s.Spoken()) {
+			add("S6", where, "the spoken text does not match the clip's recorded text")
 		}
 		for k, w := range info.Words {
 			if w < 0 || w >= info.Ms || (k > 0 && w <= info.Words[k-1]) {

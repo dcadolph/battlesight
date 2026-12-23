@@ -157,8 +157,11 @@ type Chapter struct {
 type Sentence struct {
 	// At is when the sentence starts.
 	At int `json:"at"`
-	// Text is the sentence as shown in the caption and spoken.
+	// Text is the sentence as shown in the caption, and as spoken unless Say is set.
 	Text string `json:"text"`
+	// Say is the words sent to the voice when they differ from the caption, such as a year spelled
+	// out.
+	Say string `json:"say,omitempty"`
 	// Clip is the narration clip's file name in the battle's public folder.
 	Clip string `json:"clip,omitempty"`
 	// Refs links words of the text to marks, so a named person can be opened from the caption.

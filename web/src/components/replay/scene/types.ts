@@ -149,6 +149,8 @@ export interface FarPlace extends Cited {
 export interface Sentence {
   at: number;
   text: string;
+  /** The words sent to the voice when they differ from the caption, such as a year spelled out. */
+  say?: string;
   clip?: string;
   /** Words of the text that link to a mark about a person, or to a person with no mark, so a
    * named person can be opened from the caption. */

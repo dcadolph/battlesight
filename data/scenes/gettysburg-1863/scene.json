@@ -160,7 +160,8 @@
         {
           "at": 2400,
           "text": "June third, 1863. A month after Chancellorsville, Lee set out to draw Hooker's Union army away from Fredericksburg and, if he could, to carry the war north of the Potomac.",
-          "clip": "invasion-n0.m4a",
+          "say": "June third, eighteen sixty-three. A month after Chancellorsville, Lee set out to draw Hooker's Union army away from Fredericksburg and, if he could, to carry the war north of the Potomac.",
+          "clip": "invasion-v2-n0.m4a",
           "refs": [
             {
               "text": "Lee",
@@ -1569,7 +1570,8 @@
         {
           "at": 2400,
           "text": "Sunday night, June twenty-eighth, 1863. Lee's army is spread across southern Pennsylvania, from Chambersburg to Carlisle and York.",
-          "clip": "ten-roads-n0.m4a",
+          "say": "Sunday night, June twenty-eighth, eighteen sixty-three. Lee's army is spread across southern Pennsylvania, from Chambersburg to Carlisle and York.",
+          "clip": "ten-roads-v2-n0.m4a",
           "refs": [
             {
               "text": "Lee's",
@@ -1710,7 +1712,8 @@
         {
           "at": 59800,
           "text": "On June 30, Heth sent Pettigrew's brigade toward Gettysburg to search the town for supplies, \"shoes especially,\" as Heth's report put it that September.",
-          "clip": "ten-roads-n7.m4a",
+          "say": "On June thirtieth, Heth sent Pettigrew's brigade toward Gettysburg to search the town for supplies, \"shoes especially,\" as Heth's report put it that September.",
+          "clip": "ten-roads-v2-n7.m4a",
           "refs": [
             {
               "text": "Pettigrew's",
@@ -1801,7 +1804,8 @@
         {
           "at": 94400,
           "text": "Years later, in 1877, Heth wrote that he went to Gettysburg for shoes, but the battle came here because ten roads met here.",
-          "clip": "ten-roads-n11.m4a",
+          "say": "Years later, in eighteen seventy-seven, Heth wrote that he went to Gettysburg for shoes, but the battle came here because ten roads met here.",
+          "clip": "ten-roads-v2-n11.m4a",
           "refs": [
             {
               "text": "Heth",
@@ -17053,7 +17057,8 @@
         {
           "at": 72100,
           "text": "Alexander sees the Union guns in the cemetery limber up and pull back. In his account of 1877, he writes to Pickett again: \"For God's sake come quick; the 18 guns are gone.\"",
-          "clip": "cannonade-n7.m4a"
+          "say": "Alexander sees the Union guns in the cemetery limber up and pull back. In his account of eighteen seventy-seven, he writes to Pickett again: \"For God's sake come quick; the 18 guns are gone.\"",
+          "clip": "cannonade-v2-n7.m4a"
         },
         {
           "at": 84000,
@@ -19705,7 +19710,8 @@
         {
           "at": 2400,
           "text": "Saturday, July fourth, 1863. The two armies still face each other at Gettysburg, and rain falls nearly all day.",
-          "clip": "road-south-n0.m4a"
+          "say": "Saturday, July fourth, eighteen sixty-three. The two armies still face each other at Gettysburg, and rain falls nearly all day.",
+          "clip": "road-south-v2-n0.m4a"
         },
         {
           "at": 11100,
@@ -20656,7 +20662,8 @@
         {
           "at": 2400,
           "text": "Thursday, November nineteenth, 1863. Four and a half months after the battle, visitors fill the town of Gettysburg.",
-          "clip": "cemetery-n0.m4a"
+          "say": "Thursday, November nineteenth, eighteen sixty-three. Four and a half months after the battle, visitors fill the town of Gettysburg.",
+          "clip": "cemetery-v2-n0.m4a"
         },
         {
           "at": 10600,
@@ -20768,7 +20775,8 @@
         {
           "at": 106900,
           "text": "His army fought on the defensive from then on, until it surrendered at Appomattox Court House on April ninth, 1865.",
-          "clip": "cemetery-n12.m4a"
+          "say": "His army fought on the defensive from then on, until it surrendered at Appomattox Court House on April ninth, eighteen sixty-five.",
+          "clip": "cemetery-v2-n12.m4a"
         },
         {
           "at": 115900,

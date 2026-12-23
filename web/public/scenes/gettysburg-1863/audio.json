@@ -155,9 +155,9 @@
     "ms": 8533,
     "textHash": "0883538a197f0d8a09da388209459e44d08722c3b0d4c6eb31d9fab924f2c45d"
   },
-  "cannonade-n7.m4a": {
-    "ms": 11157,
-    "textHash": "c1d353fd9b0c495b0ddc39f34c90dc98d35e4ee13303e35caa5c9eecbaf9cd8a"
+  "cannonade-v2-n7.m4a": {
+    "ms": 11200,
+    "textHash": "644fa43e7748019123e7074af669ae1e197a35d6219b6feb95beff44064005dc"
   },
   "cannonade-n8.m4a": {
     "ms": 9131,
@@ -167,9 +167,9 @@
     "ms": 9152,
     "textHash": "2749d3f4f474af55fe53633ef166a71bd7aa32a75a6f950c47cb2421d854a13a"
   },
-  "cemetery-n0.m4a": {
-    "ms": 7403,
-    "textHash": "bea1d7ebbff8712842ad7c120ddf5daf4f23bf41e869c0fe7fd841ec70261c77"
+  "cemetery-v2-n0.m4a": {
+    "ms": 7360,
+    "textHash": "3b5f90a7730d8daacf7d116cc29c40df4645c0c5efb6e7228b20c16857056296"
   },
   "cemetery-n1.m4a": {
     "ms": 6208,
@@ -215,9 +215,9 @@
     "ms": 7403,
     "textHash": "df09a03356ff1e83320778190d90eac31cfab384c16e41c99c89fb6c745ef3a9"
   },
-  "ten-roads-n0.m4a": {
-    "ms": 8533,
-    "textHash": "9bdc27913c317c39f8fccc791ace3776517f0ff2c0f351bcf40bc05d0098a717"
+  "ten-roads-v2-n0.m4a": {
+    "ms": 8576,
+    "textHash": "42198caff01800763472392dfc549a084e478dc454440106bff1beb710a4b151"
   },
   "ten-roads-n1.m4a": {
     "ms": 7019,
@@ -243,9 +243,9 @@
     "ms": 8128,
     "textHash": "b3ebc9d0e4324b7fad7861c1886f7d8b76522132820fcdf6558af3469d5b2161"
   },
-  "ten-roads-n7.m4a": {
-    "ms": 9152,
-    "textHash": "434cafb02a57e24b5f0e11f5332a3155e201f46419476d11a4e08539d7bf2637"
+  "ten-roads-v2-n7.m4a": {
+    "ms": 9109,
+    "textHash": "d691a34a8986e30eaa976a918b5b718875cb04575589afc02e165226901ee496"
   },
   "ten-roads-n8.m4a": {
     "ms": 5184,
@@ -259,13 +259,13 @@
     "ms": 7787,
     "textHash": "e54ad45d2bf4c11cae8accd2c9750b13572f1e44b3ab9142d339a32c4810ee0a"
   },
-  "ten-roads-n11.m4a": {
-    "ms": 7957,
-    "textHash": "ee6b4a45741eee7131f62dbe58a8a755685a3ca3f10f22abbcd1617936da4ac4"
+  "ten-roads-v2-n11.m4a": {
+    "ms": 8043,
+    "textHash": "a3702add56fd367a3f2ae48a55ad0d7ec6cd9f49b7c4b67911dfc440ad42c62d"
   },
-  "invasion-n0.m4a": {
+  "invasion-v2-n0.m4a": {
     "ms": 10859,
-    "textHash": "b83f5802e42e8974510aa2ace2ecdb10a4d4dae88dd60e4b0908041a1f1fa549"
+    "textHash": "a925ad26ae14c8b255f0118555c3afc959d62fb74881ef40ca2db5009f048e88"
   },
   "invasion-n1.m4a": {
     "ms": 7189,
@@ -311,9 +311,9 @@
     "ms": 9280,
     "textHash": "63fc32fa173e620c27438d8dcdd75a8efb501eafffa5f7ef2ae694426e2ae29d"
   },
-  "road-south-n0.m4a": {
-    "ms": 7680,
-    "textHash": "8aa6c51e0283343751c1ef2ea6f156c5e406003b3cc961ab706874dfb7cd175d"
+  "road-south-v2-n0.m4a": {
+    "ms": 7701,
+    "textHash": "9261e38bacb443831eb6d84537c68bc163edda7e57545cf1bd0e80b6ab39358b"
   },
   "road-south-n1.m4a": {
     "ms": 7787,
@@ -615,9 +615,9 @@
     "ms": 8064,
     "textHash": "bbac4fde7c2a7abdedf21293be811a8a39ed06fb08fdd22ed6a00e9dbaddbca7"
   },
-  "cemetery-n12.m4a": {
-    "ms": 8299,
-    "textHash": "f270e5352bbfb2f9f88ce0050249436508beb819ae0cbcddb327828c926109b6"
+  "cemetery-v2-n12.m4a": {
+    "ms": 7467,
+    "textHash": "e0d5768996b0ba6e6cdb92c50dec92c78aceece7d5f37a241d290a856034efbc"
   },
   "cemetery-n13.m4a": {
     "ms": 7701,

@@ -48,9 +48,9 @@ export class Narration {
   soundOn = true;
 
   /** load returns the narration for these sentences, from the battle's public folder. A clip
-   * whose text does not match the manifest is left silent. */
+   * whose spoken words do not match the manifest is left silent. */
   static async load(sentences: Sentence[], base: string, manifest: Record<string, ClipInfo> | null): Promise<Narration> {
-    const ok = await Promise.all(sentences.map(async (s) => !!s.clip && !!manifest?.[s.clip] && manifest[s.clip].textHash === (await textHash(s.text))));
+    const ok = await Promise.all(sentences.map(async (s) => !!s.clip && !!manifest?.[s.clip] && manifest[s.clip].textHash === (await textHash(s.say ?? s.text))));
     return new Narration(sentences, base, ok, sentences.map((s) => (s.clip ? manifest?.[s.clip]?.words ?? [] : [])));
   }
 

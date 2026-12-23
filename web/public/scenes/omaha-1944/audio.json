@@ -115,8 +115,12 @@
     "ms": 7360,
     "textHash": "ed12c529d2facbe19c40d12f742759fbfdd2da33904a4396044ef4892bd550ff"
   },
-  "up-the-bluffs-n13.m4a": {
-    "ms": 11200,
-    "textHash": "42fa07ed6b7ccd18d23827d72f7274e88af2e6c786d8054e8cb42332bf5a90da"
+  "up-the-bluffs-v2-n13.m4a": {
+    "ms": 6950,
+    "textHash": "38a2e1c61ff222423b36e162271915c245875adc76846e5aa087a77c31fbab22"
+  },
+  "up-the-bluffs-n14.m4a": {
+    "ms": 4120,
+    "textHash": "3ce56c1aac0a3cbe814f2a6a6f3371df3cc281d2d3a429f6c98e14e4d1ae8c6a"
   }
 }

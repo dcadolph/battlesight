@@ -16243,6 +16243,11 @@
      "row": "s3-3-116"
     },
     {
+     "at": 88710,
+     "text": "June 6 · midmorning",
+     "row": "s3-spalding-e1"
+    },
+    {
      "at": 92774,
      "text": "June 6 · 1000",
      "row": "f-destroyers"
@@ -16263,9 +16268,9 @@
      "row": "w-d1-strongpoint"
     },
     {
-     "at": 146767,
+     "at": 141517,
      "text": "June 6 · 1300",
-     "row": "t-d1-silenced"
+     "row": "t-e1-open"
     }
    ],
    "title": "Up the bluffs",
@@ -16372,8 +16377,13 @@
     },
     {
      "at": 133867,
-     "text": "Between noon and one, the Texas and the destroyer McCook shell the strongpoint guarding the Vierville draw, and its men come out to surrender. By one, a road runs up the E-1 draw toward St-Laurent.",
-     "clip": "up-the-bluffs-n13.m4a"
+     "text": "Between noon and one, the Texas and the destroyer McCook shell the strongpoint guarding the Vierville draw, and its men come out to surrender.",
+     "clip": "up-the-bluffs-v2-n13.m4a"
+    },
+    {
+     "at": 141517,
+     "text": "By one, a road runs up the E-1 draw toward St-Laurent.",
+     "clip": "up-the-bluffs-n14.m4a"
     }
    ],
    "pieces": [
@@ -16400,7 +16410,7 @@
       {
        "kind": "burning",
        "from": 133867,
-       "to": 146767,
+       "to": 141517,
        "row": "w-d1-strongpoint",
        "ruling": "Heavy naval fire, including the main batteries of the Texas, between 1200 and 1300, the row's words: drawn as fire on the casemate, since no salvo is placed."
       },
@@ -16415,7 +16425,7 @@
      "named": [
       [
        133867,
-       148267
+       141517
       ]
      ]
     },
@@ -16966,7 +16976,7 @@
       ],
       [
        133867,
-       148267
+       141517
       ]
      ]
     },
@@ -17089,7 +17099,7 @@
       ],
       [
        133867,
-       148267
+       141517
       ]
      ]
     },
@@ -17546,17 +17556,17 @@
      "states": [
       {
        "kind": "fight",
-       "from": 41018,
+       "from": 23616,
        "to": 88710,
        "row": "s3-spalding-e1",
-       "ruling": "Two hours of confused fighting, to midmorning, the row's words, which give no hour for its start or its end. Drawn from his section's arrival at 0830 to about 0950, so the capture shows in the sentence that tells it."
+       "ruling": "Two hours of confused fighting, to midmorning, the row's words, which give no hour for its start or its end. It falls just as reinforcements begin to land in front of the draw, and the 18th Infantry begins landing there shortly after 1000 (row w-e1-west-falls), so the two hours are drawn from about 0750 to about 0950. Both hours are ours."
       },
       {
        "kind": "surrendered",
        "from": 88710,
        "to": 148267,
        "row": "s3-spalding-e1",
-       "ruling": "Neutralized by midmorning, with twenty-one prisoners. No row gives the hour: drawn at about 0950, as the sentence says it."
+       "ruling": "Neutralized by midmorning, with twenty-one prisoners. No row gives the hour: drawn at about 0950, as the sentence says it, two hours after the fight starts."
       }
      ],
      "named": [
@@ -17585,32 +17595,32 @@
        "ruling": "Working up the slope in the small draw's defilade at 0730 (row s3-g16-climb's note, page 67). The section is drawn as a company block at its class size, since the kit has no smaller body. Five hundred yards west of E-3, a small draw led up at a slight angle to the west (row s3-g16-climb's note): its foot is drawn on the shingle line 457 m west of E-3 along the shore, and its head 20 m past the first ground 44 m high inland of it, 50 m west, since the Map VIII fit fails and no row gives a point."
       },
       {
-       "t": 29423,
+       "t": 9781,
        "lat": 49.3609266,
        "lon": -0.8548292,
        "face": -129.1,
        "len": 150,
        "depth": 25,
        "row": "s3-spalding",
-       "ruling": "On the crest; no row gives the hour, so it is drawn ahead of Company G. Five hundred yards west of E-3, a small draw led up at a slight angle to the west (row s3-g16-climb's note): its foot is drawn on the shingle line 457 m west of E-3 along the shore, and its head 20 m past the first ground 44 m high inland of it, 50 m west, since the Map VIII fit fails and no row gives a point.",
+       "ruling": "On the crest at about 0740; no row gives the hour, so it is drawn ahead of Company G, in time to reach the strongpoint two hours before it falls. Five hundred yards west of E-3, a small draw led up at a slight angle to the west (row s3-g16-climb's note): its foot is drawn on the shingle line 457 m west of E-3 along the shore, and its head 20 m past the first ground 44 m high inland of it, 50 m west, since the Map VIII fit fails and no row gives a point.",
        "ease": "march"
       },
       {
-       "t": 41018,
+       "t": 23616,
        "lat": 49.3615471,
        "lon": -0.8618145,
        "face": 172.2,
        "len": 150,
        "depth": 25,
        "row": "s3-spalding",
-       "ruling": "West along the crest to the rear of the strongpoint guarding E-1, the row's words, drawn 130 m inland of it, in a straight line. The strongpoint guarding E-1 from the east side (row w-e1-east) has no coordinate: drawn on the bluff 300 m east of the draw road, at the first ground 40 m high, where its trenches overlook the beach.",
+       "ruling": "West along the crest to the rear of the strongpoint guarding E-1, the row's words, drawn 130 m inland of it, in a straight line. The strongpoint guarding E-1 from the east side (row w-e1-east) has no coordinate: drawn on the bluff 300 m east of the draw road, at the first ground 40 m high, where its trenches overlook the beach. No row gives the hour it arrives: drawn at about 0750, two hours before the strongpoint falls.",
        "ease": "march"
       }
      ],
      "states": [
       {
        "kind": "fight",
-       "from": 41018,
+       "from": 23616,
        "to": 88710,
        "row": "s3-spalding-e1"
       }
@@ -18582,6 +18592,10 @@
       [
        125807,
        133867
+      ],
+      [
+       141517,
+       148267
       ]
      ],
      "row": "g-e1-exit",
@@ -18615,7 +18629,7 @@
      "labels": [
       [
        133867,
-       148267
+       141517
       ]
      ],
      "row": "g-d1-exit",
@@ -18897,7 +18911,7 @@
      "size": 12.5
     }
    ],
-   "note": "Sources disagree on how close the destroyers came. Omaha Beachhead says two closed to within a thousand yards between 1000 and 1100, and Harrison says destroyers came within a few hundred yards of the beach. They also disagree on which E-1 strongpoint Spalding's section took. The text says the one on the east side of the draw, and a photo caption says the one to the west. And they disagree on where the F-1 draw lies. The text puts it 600 yards east of E-3, and Map V draws it farther east. Spalding's section is drawn at a company's size, larger than the section it stands for.",
+   "note": "Sources disagree on how close the destroyers came. Omaha Beachhead says two closed to within a thousand yards between 1000 and 1100, and Harrison says destroyers came within a few hundred yards of the beach. They also disagree on which E-1 strongpoint Spalding's section took. The text says the one on the east side of the draw, and a photo caption says the one to the west. And they disagree on where the F-1 draw lies. The text puts it 600 yards east of E-3, and Map V draws it farther east. Spalding's section is drawn at a company's size, larger than the section it stands for. The book says Spalding's fight took two hours and was over by midmorning, and gives no hour. The start near 0750 and the end near 0950 are ours.",
    "camera": {
     "views": {
      "wide": {
@@ -19140,6 +19154,34 @@
        "p": 50,
        "b": 210
       }
+     },
+     "e1road": {
+      "top": {
+       "c": [
+        -0.8688,
+        49.3632
+       ],
+       "nc": [
+        -0.8661103,
+        49.366234
+       ],
+       "z": 14.5,
+       "p": 0,
+       "b": 210
+      },
+      "tilt": {
+       "c": [
+        -0.8694898,
+        49.3624171
+       ],
+       "nc": [
+        -0.8668001,
+        49.3654511
+       ],
+       "z": 14.6,
+       "p": 50,
+       "b": 210
+      }
      }
     },
     "beats": [
@@ -19201,6 +19243,11 @@
       "view": "d1",
       "from": 133867,
       "to": 136467
+     },
+     {
+      "view": "e1road",
+      "from": 141517,
+      "to": 144117
      }
     ],
     "tilt": [
@@ -19273,6 +19320,11 @@
      },
      {
       "from": 136467,
+      "to": 141517,
+      "dz": 0.1
+     },
+     {
+      "from": 144117,
       "to": 148267,
       "dz": 0.1
      }

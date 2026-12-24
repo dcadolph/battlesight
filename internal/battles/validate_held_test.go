@@ -255,3 +255,30 @@ func TestHeldStartsCount(t *testing.T) {
 		t.Errorf("S7 mismatch (-want +got):\n%s", diff)
 	}
 }
+
+// TestArrivalsCount checks that a camera move that leaves during one sentence and arrives in the
+// next counts as something in the next one's window under S7, and that one arriving before it does
+// not.
+func TestArrivalsCount(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		Name string
+		To   int
+		Want []string
+	}{
+		{Name: "arrives in the sentence", To: 5900, Want: nil},
+		{Name: "arrives before the sentence", To: 4900, Want: []string{"S7 c/sentence 1"}},
+	}
+	for _, test := range tests {
+		t.Run(test.Name, func(t *testing.T) {
+			t.Parallel()
+			ch := Chapter{ID: "c", EndMs: 10000, Sentences: []Sentence{{At: 0}, {At: 5000}},
+				Camera: Camera{Beats: []Beat{{View: "a", From: 4000, To: test.To}}}}
+			var got []string
+			checkDeadSentences(ch, func(rule, where, _ string, _ ...any) { got = append(got, rule+" "+where) })
+			if diff := cmp.Diff(test.Want, got); diff != "" {
+				t.Errorf("S7 mismatch (-want +got):\n%s", diff)
+			}
+		})
+	}
+}

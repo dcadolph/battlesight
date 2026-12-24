@@ -615,7 +615,8 @@ func checkClips(audio map[string]ClipInfo, ch Chapter, add adder) {
 	}
 }
 
-// checkDeadSentences applies S7: every sentence's window holds the start of something.
+// checkDeadSentences applies S7: every sentence's window holds the start of something, or the
+// arrival of a camera move that left before the sentence so its place is in frame when named.
 func checkDeadSentences(ch Chapter, add adder) {
 	var starts []int
 	for _, p := range ch.Pieces {
@@ -666,7 +667,7 @@ func checkDeadSentences(ch Chapter, add adder) {
 	}
 	for _, b := range ch.Camera.Beats {
 		if b.T == nil {
-			starts = append(starts, b.From)
+			starts = append(starts, b.From, b.To)
 		}
 	}
 	sort.Ints(starts)

@@ -150,8 +150,8 @@ func TestValidateChapterFrame(t *testing.T) { //nolint:funlen // Test function.
 		},
 	}, { // Test 21: S16 a route with no name fails.
 		WantRules: []string{"S16"}, Change: func(in *SceneCheck) { region(in).Routes[0].Name = "" },
-	}, { // Test 22: S1 a town reached after the chapter ends fails, and S7 for the sentence it started.
-		WantRules: []string{"S1", "S7"}, Change: func(in *SceneCheck) { region(in).Routes[0].Towns[2].T = 40000 },
+	}, { // Test 22: S1 a town reached after the chapter ends fails. Its sentence still has the camera's arrival.
+		WantRules: []string{"S1"}, Change: func(in *SceneCheck) { region(in).Routes[0].Towns[2].T = 40000 },
 	}, { // Test 23: S17 a far place inside the chapter's box fails.
 		WantRules: []string{"S17"}, Change: func(in *SceneCheck) { region(in).Far.At = LatLon{39.0, -77.0} },
 	}, { // Test 24: S17 a far place with no date fails.

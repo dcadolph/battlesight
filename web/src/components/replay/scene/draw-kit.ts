@@ -12,6 +12,7 @@ import { hash, io, pieceAt, seg, toXY, windowAlpha } from './engine';
 import type { Frame, PieceAt } from './engine';
 import { artTurn, BLOCK_CASE_PX, BLOCK_HALO_PX, blockDepthPx, blockHalf, burnAt, CASE_DARK, CASE_LIGHT, craftYaw, DECK_LIFT, fadeRuns, flameTongues, grazeAt, groundShot, hullTurn, isKit, KIT_ART, KIT_MARK_DEPTH_PX, KIT_PLAN, KIT_TWO_TONE, kitSize, LOSS_PARTS, lostParts, noise, shotsAt, smokeAt, SORTIE_PX, sortieAt, spanRing, tankUnder, tideEdge, wakeFoam, zigzag } from './kit';
 import { leadSpots } from './leads';
+import { RIM_PAD, rimAlpha, rimField, rimStep } from './rim';
 import type { Chapter, Fire, KitKind, LatLon, Piece, Scene, Surf } from './types';
 
 type Pt = [number, number];
@@ -118,17 +119,14 @@ const LINE_CASE_PX = 1.2;
 // tone, a little lighter than the light casing, so the picture holds 3:1 on dim grass.
 const WORK_RING_PX = 2;
 // WORK_PART_PX is the thin dark edge about a work's picture inside its light outline, which parts
-// it from another work of its side it lies on once the two share one outline.
+// it from another work of its side it lies on once the two share one outline. A tank or a broken
+// craft takes a company block's dark casing and light halo instead.
 const WORK_PART_PX = 1;
 const RING_LIGHT = 'rgb(252,247,234)';
-// RING_KEY_PX is the dark keyline outside a tank's or a broken craft's light outline, so the
-// picture also holds where the ground around it is pale, under smoke or fire. ARMOR_RING_PX is
-// the light outline a tank's picture, or a broken craft's under its own smoke, stands in, which
-// holds it on dark water. Together they hold a tank under its own gun smoke at 3 to 1.
-const RING_KEY_PX = 3;
-const ARMOR_RING_PX = 3.6;
 // BROKEN_ALPHA is the strength a broken piece's picture fades to.
 const BROKEN_ALPHA = 0.75;
+// RIMS_KEPT is how many made rims stay in memory.
+const RIMS_KEPT = 64;
 const WORK_EDGE_PX = 1.6;
 const WORK_ROUND = 0.3;
 // BELT_NAME_PX is the least length of a belt's line in frame that earns it a name.
@@ -205,6 +203,8 @@ const tints = new Map<string, HTMLCanvasElement>();
 const halves = new WeakMap<HTMLCanvasElement, HTMLCanvasElement[]>();
 const sprites = new Map<string, HTMLCanvasElement>();
 const shades = new Map<string, string>();
+const fields = new Map<string, ReturnType<typeof rimField>>();
+const rims = new Map<string, HTMLCanvasElement>();
 const listeners = new Set<() => void>();
 
 /** onKitArt registers fn to run whenever a kit picture finishes loading, so a still frame can be
@@ -272,6 +272,45 @@ function fit(g: CanvasRenderingContext2D, c: HTMLCanvasElement, longPx: number):
     i++;
   }
   return list[i];
+}
+
+/** rim returns a picture's rim in one color, from inner to outer mask px outside its smoothed
+ * outline, on a canvas RIM_PAD larger than the picture on every side. With bare set the picture's
+ * own shape is cut from it, so a faded picture over it shows the ground and not the rim. The last
+ * RIMS_KEPT made are kept. */
+function rim(name: string, im: HTMLImageElement, color: string, inner: number, outer: number, bare: boolean): HTMLCanvasElement {
+  const key = `${name}|${color}|${inner.toFixed(2)}|${outer.toFixed(2)}|${bare}`;
+  let c = rims.get(key);
+  if (!c) {
+    const w = im.naturalWidth, h = im.naturalHeight;
+    let fl = fields.get(name);
+    if (!fl) {
+      const m = document.createElement('canvas');
+      m.width = w;
+      m.height = h;
+      const mg = m.getContext('2d', { willReadFrequently: true })!;
+      mg.drawImage(im, 0, 0);
+      const px = mg.getImageData(0, 0, w, h).data;
+      fields.set(name, (fl = rimField(Uint8Array.from({ length: w * h }, (_, i) => px[i * 4 + 3]), w, h)));
+    }
+    c = document.createElement('canvas');
+    c.width = fl.w;
+    c.height = fl.h;
+    const g = c.getContext('2d')!, data = g.createImageData(fl.w, fl.h), [r, gr, b] = rgbOf(color);
+    for (let i = 0; i < fl.field.length; i++) {
+      data.data.set([r, gr, b, Math.round(255 * rimAlpha(fl.field[i], inner, outer))], i * 4);
+    }
+    g.putImageData(data, 0, 0);
+    if (bare) {
+      g.globalCompositeOperation = 'destination-out';
+      g.drawImage(im, RIM_PAD, RIM_PAD);
+    }
+  }
+  // Set again on every use, so the oldest in the map is the one longest unused.
+  rims.delete(key);
+  rims.set(key, c);
+  if (rims.size > RIMS_KEPT) rims.delete(rims.keys().next().value!);
+  return c;
 }
 
 /** shade returns a color BELT_SHADE of the way to black, made once per color. */
@@ -471,41 +510,36 @@ function drawLayers(marks: Layers[]): void {
 /** pictureLayers returns the passes of a tinted picture centered at x and y with its long side
  * longPx, turned by rot, over a thin dark drop shadow cast lift times as far as a grounded
  * piece's, and its screen box. A two-tone picture's hull takes the ink and its deck a lighter tone
- * of it. With ring over 0 it stands in a light outline ring px wide, which holds a work's picture
- * on dark grass and sand; with key over 0 a dark keyline key px wide goes outside that, which holds
- * a tank's or a broken craft's picture on pale sand and smoke too. The keyline draws at full
- * strength down to the faded alpha of a broken piece, so a broken picture fades and its keyline
- * does not. With part over 0 a dark edge part px wide lies between the picture and its outline. It
- * returns null until the picture has loaded. */
-function pictureLayers(g: CanvasRenderingContext2D, name: string, fill: string, x: number, y: number, longPx: number, rot: number, alpha: number, lift = 1, ring = 0, key = 0, part = 0): Layers | null {
+ * of it. With light over 0 it stands in two rims, as a company's block does: a dark one dark px
+ * wide against the picture and a light one light px wide outside that, which hold it on any ground.
+ * The rims keep their full strength down to the faded alpha of a broken piece. It returns null
+ * until the picture has loaded. */
+function pictureLayers(g: CanvasRenderingContext2D, name: string, fill: string, x: number, y: number, longPx: number, rot: number, alpha: number, dark = 0, light = 0, lift = 1): Layers | null {
   const im = image(name);
   if (!im || alpha <= 0.01) return null;
-  const ar = im.naturalWidth / im.naturalHeight, w = ar >= 1 ? longPx : longPx * ar, h = ar >= 1 ? longPx / ar : longPx;
-  const stamp = (src: HTMLCanvasElement, out: number, n: number, a: number, cast: boolean) => {
+  const long = Math.max(im.naturalWidth, im.naturalHeight), k = longPx / long;
+  const w = im.naturalWidth * k, h = im.naturalHeight * k;
+  const stamp = (src: HTMLCanvasElement, a: number, cast: boolean) => {
     g.save();
     g.globalAlpha = a;
     if (cast) { g.shadowColor = SHADOW; g.shadowBlur = SHADOW_BLUR_PX; g.shadowOffsetX = SHADOW_DX * lift; g.shadowOffsetY = SHADOW_DY * lift; }
-    const c = fit(g, src, longPx);
     g.translate(x, y);
     if (rot) g.rotate(rot);
-    for (let i = 0; i < n; i++) g.drawImage(c, -w / 2 + out * Math.cos((i * 2 * Math.PI) / n), -h / 2 + out * Math.sin((i * 2 * Math.PI) / n), w, h);
+    const sw = src.width * k, sh = src.height * k;
+    g.drawImage(fit(g, src, Math.max(sw, sh)), -sw / 2, -sh / 2, sw, sh);
     g.restore();
   };
-  const light = ring + part, pad = light + key;
-  const cs = Math.abs(Math.cos(rot)), sn = Math.abs(Math.sin(rot)), hw = (w * cs + h * sn) / 2 + SHADOW_PAD_PX * lift + pad, hh = (w * sn + h * cs) / 2 + SHADOW_PAD_PX * lift + pad;
+  const held = Math.min(1, alpha / BROKEN_ALPHA), pad = dark + light + SHADOW_PAD_PX * lift;
+  // The light rim starts half a px inside the dark one's edge, so no ground shows between them.
+  const outer = () => rim(name, im, RING_LIGHT, rimStep(Math.max(0, dark - 0.5) / k), rimStep((dark + light) / k), false);
+  const cs = Math.abs(Math.cos(rot)), sn = Math.abs(Math.sin(rot)), hw = (w * cs + h * sn) / 2 + pad, hh = (w * sn + h * cs) / 2 + pad;
   return {
-    // The outline is the picture's own mask in the light tone, set out ring px all round. The
-    // outermost layer casts the shadow, and the layers over it lay clean on top with none.
-    shadow: () => {
-      if (key > 0) stamp(tint(name, im, CASE_DARK), light + key, 16, Math.min(1, alpha / BROKEN_ALPHA), true);
-      else if (ring > 0) stamp(tint(name, im, RING_LIGHT), light, 8, alpha, true);
-    },
-    ring: () => {
-      if (ring > 0) stamp(tint(name, im, RING_LIGHT), light, 8, key > 0 ? Math.min(1, alpha / BROKEN_ALPHA) : alpha, false);
-    },
+    // The outermost layer casts the shadow, and the layers over it lay clean on top with none.
+    shadow: () => { if (light > 0) stamp(outer(), held, true); },
+    ring: () => { if (light > 0) stamp(outer(), held, false); },
     body: () => {
-      if (part > 0) stamp(tint(name, im, CASE_DARK), part, 8, alpha, false);
-      stamp(KIT_TWO_TONE.has(name) ? tintTwo(name, im, ink(fill)) : tint(name, im, ink(fill)), 0, 1, alpha, !(ring > 0));
+      if (dark > 0) stamp(rim(name, im, CASE_DARK, 0, rimStep(dark / k), alpha < 1), held, false);
+      stamp(KIT_TWO_TONE.has(name) ? tintTwo(name, im, ink(fill)) : tint(name, im, ink(fill)), alpha, !(light > 0));
     },
     box: [x - hw, y - hh, x + hw, y + hh],
   };
@@ -937,7 +971,7 @@ export function drawKitWorks(k: KitFrame): void {
     if (p.art) {
       // A casemate or a machine-gun pit: its picture, its embrasure or gun turned to its field of fire.
       const sz = kitSize('strongpoint', st.len, st.depth, d.ppm, d.phone, p.art), [fx, fy] = faceVector(d, st, at);
-      const m = pictureLayers(g, p.art, fill, at[0], at[1], sz.px, artTurn(p.art, fx, fy), st.alpha * (st.broken ? BROKEN_ALPHA : 1), 1, WORK_RING_PX, 0, WORK_PART_PX);
+      const m = pictureLayers(g, p.art, fill, at[0], at[1], sz.px, artTurn(p.art, fx, fy), st.alpha * (st.broken ? BROKEN_ALPHA : 1), WORK_PART_PX, WORK_RING_PX);
       if (!m) continue;
       group(works, p.side).push(m);
       noted.push(() => {
@@ -1087,7 +1121,8 @@ function paintMover(k: KitFrame, p: Piece, idx: number, st: PieceAt, at: Pt): Bo
   } else if (p.wake) {
     drawWake(k, p, at, [fx, fy], px, travel(k, p, st, at).moving, alpha);
   }
-  return drawPicture(d.g, drawn, fillOf(scene, p, st), at[0], at[1], px, rot, alpha, 1, ringed ? ARMOR_RING_PX : 0, ringed ? RING_KEY_PX : 0);
+  const size = d.phone ? 1 : 0;
+  return drawPicture(d.g, drawn, fillOf(scene, p, st), at[0], at[1], px, rot, alpha, ringed ? BLOCK_CASE_PX[size] : 0, ringed ? BLOCK_HALO_PX[size] : 0);
 }
 
 /** travel returns the screen direction a piece moves in, read over TRAVEL_SAMPLE_MS, and whether
@@ -1454,7 +1489,7 @@ export function drawKitEffects(k: KitFrame): void {
     s.sprites.forEach((sp, i) => {
       const at = d.P(sp.x, sp.y), q = d.P(sp.x + Math.cos(sp.heading) / Math.max(d.ppm, 1e-9), sp.y + Math.sin(sp.heading) / Math.max(d.ppm, 1e-9));
       const rot = Math.atan2(q[1] - at[1], q[0] - at[0]) + Math.PI / 2;
-      const b = drawPicture(g, e.art, fill, at[0], at[1], px, rot, sp.alpha, SORTIE_LIFT);
+      const b = drawPicture(g, e.art, fill, at[0], at[1], px, rot, sp.alpha, 0, 0, SORTIE_LIFT);
       if (b) kitDrawn.push({ id: `sortie-${e.from}-${i}`, kind: 'sortie', art: e.art, side: e.side, mark: true, box: b, px, alpha: sp.alpha });
     });
   }

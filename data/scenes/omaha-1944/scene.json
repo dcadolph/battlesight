@@ -1842,6 +1842,45 @@
      ]
     },
     {
+     "id": "e3-west",
+     "name": "",
+     "side": "de",
+     "kind": "strongpoint",
+     "sized": "class",
+     "art": "mg-pit",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3604113,
+       "lon": -0.8476917,
+       "face": 61.8,
+       "len": 5,
+       "depth": 5,
+       "row": "g-sp-e3-west",
+       "ruling": "Placed where today's map puts a machine-gun nest on the bluff west of the draw, a volunteer's label and not a wartime record. Drawn with the kit's machine-gun pit, facing the shore."
+      }
+     ]
+    },
+    {
+     "id": "e3-east",
+     "name": "",
+     "side": "de",
+     "kind": "strongpoint",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3593844,
+       "lon": -0.8389027,
+       "face": 61.8,
+       "len": 12,
+       "depth": 8,
+       "row": "g-sp-e3-east",
+       "ruling": "Placed where today's map puts a bunker east of the draw, a volunteer's label and not a wartime record. Its type is not known, since the map gives none, so it is drawn as a plain square with no mark inside, at a reading size. It does not fire: no row says which gun hit whom."
+      }
+     ]
+    },
+    {
      "id": "b743-0",
      "name": "",
      "side": "us",
@@ -3518,16 +3557,13 @@
     {
      "kind": "fire",
      "weapon": "mg",
-     "at": [
-      49.3589583,
-      -0.8453793
-     ],
+     "piece": "e3-west",
      "target": "f16",
      "from": 69564,
      "ms": 19415,
      "every": 450,
      "row": "s1-f16-text",
-     "ruling": "The row puts two sections in front of the strongpoints defending E-3 without placing them; the machine-gun fire comes from the draw's mouth, the point of row g-e3-exit. The interval is a reading rate; no row gives one."
+     "ruling": "The row puts two sections in front of the strongpoints defending E-3 without placing their guns. The fire comes from the western work, whose place is today's map's (row g-sp-e3-west). No row says this gun hit this company. The interval is a reading rate; no row gives one."
     },
     {
      "kind": "fire",
@@ -6036,6 +6072,45 @@
      ]
     },
     {
+     "id": "e3-west",
+     "name": "",
+     "side": "de",
+     "kind": "strongpoint",
+     "sized": "class",
+     "art": "mg-pit",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3604113,
+       "lon": -0.8476917,
+       "face": 61.8,
+       "len": 5,
+       "depth": 5,
+       "row": "g-sp-e3-west",
+       "ruling": "Placed where today's map puts a machine-gun nest on the bluff west of the draw, a volunteer's label and not a wartime record. Drawn with the kit's machine-gun pit, facing the shore."
+      }
+     ]
+    },
+    {
+     "id": "e3-east",
+     "name": "",
+     "side": "de",
+     "kind": "strongpoint",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3593844,
+       "lon": -0.8389027,
+       "face": 61.8,
+       "len": 12,
+       "depth": 8,
+       "row": "g-sp-e3-east",
+       "ruling": "Placed where today's map puts a bunker east of the draw, a volunteer's label and not a wartime record. Its type is not known, since the map gives none, so it is drawn as a plain square with no mark inside, at a reading size. It does not fire: no row says which gun hit whom."
+      }
+     ]
+    },
+    {
      "id": "a116",
      "name": "Company A, 116th",
      "side": "us",
@@ -6994,7 +7069,7 @@
     },
     {
      "id": "ik116",
-     "name": "Companies I and K",
+     "name": "Third battalion, 116th",
      "side": "us",
      "kind": "company",
      "sized": "class",
@@ -7200,15 +7275,7 @@
        1
       ]
      ],
-     "states": [],
-     "named": [
-      [
-       47235,
-       55010,
-       600,
-       800
-      ]
-     ]
+     "states": []
     },
     {
      "id": "l116-craft-0",
@@ -7369,15 +7436,7 @@
        1
       ]
      ],
-     "states": [],
-     "named": [
-      [
-       48435,
-       55010,
-       600,
-       800
-      ]
-     ]
+     "states": []
     },
     {
      "id": "m116-craft-0",
@@ -8927,16 +8986,13 @@
     {
      "kind": "fire",
      "weapon": "mg",
-     "at": [
-      49.3589583,
-      -0.8453793
-     ],
+     "piece": "e3-west",
      "target": "g16",
      "from": 22497,
      "ms": 12559,
      "every": 450,
      "row": "s2-g16-cost",
-     "ruling": "The row names small-arms fire on the crossing without placing its guns; it comes from the E-3 draw's mouth, the point of row g-e3-exit, as in chapter 1. The interval is a reading rate; no row gives one."
+     "ruling": "The row names small-arms fire on the crossing without placing its guns. It comes from the western work at E-3, whose place is today's map's (row g-sp-e3-west), as in chapter 1. No row says this gun hit this company. The interval is a reading rate; no row gives one."
     },
     {
      "kind": "fire",
@@ -8994,16 +9050,13 @@
     {
      "kind": "fire",
      "weapon": "mg",
-     "at": [
-      49.3589583,
-      -0.8453793
-     ],
+     "piece": "e3-west",
      "target": "h16",
      "from": 53318,
      "ms": 45751,
      "every": 420,
      "row": "s2-h16",
-     "ruling": "The row says enemy fire was heavy on the stretch facing E-3 draw; it comes from the draw's mouth, the point of row g-e3-exit. The interval is a reading rate; no row gives one."
+     "ruling": "The row says enemy fire was heavy on the stretch facing E-3 draw. It comes from the western work there, whose place is today's map's (row g-sp-e3-west). No row says this gun hit this company. The interval is a reading rate; no row gives one."
     },
     {
      "kind": "fire",
@@ -18062,6 +18115,45 @@
      ]
     },
     {
+     "id": "e3-west",
+     "name": "",
+     "side": "de",
+     "kind": "strongpoint",
+     "sized": "class",
+     "art": "mg-pit",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3604113,
+       "lon": -0.8476917,
+       "face": 61.8,
+       "len": 5,
+       "depth": 5,
+       "row": "g-sp-e3-west",
+       "ruling": "Placed where today's map puts a machine-gun nest on the bluff west of the draw, a volunteer's label and not a wartime record. Drawn with the kit's machine-gun pit, facing the shore. It stands through the chapter and does not fire: no row says when it fell."
+      }
+     ]
+    },
+    {
+     "id": "e3-east",
+     "name": "",
+     "side": "de",
+     "kind": "strongpoint",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3593844,
+       "lon": -0.8389027,
+       "face": 61.8,
+       "len": 12,
+       "depth": 8,
+       "row": "g-sp-e3-east",
+       "ruling": "Placed where today's map puts a bunker east of the draw, a volunteer's label and not a wartime record. Its type is not known, since the map gives none, so it is drawn as a plain square with no mark inside, at a reading size. It stands through the chapter and does not fire: no row says when it fell."
+      }
+     ]
+    },
+    {
      "id": "l16",
      "name": "Company L, 16th",
      "side": "us",
@@ -18259,6 +18351,272 @@
       [
        92774,
        105698
+      ]
+     ]
+    },
+    {
+     "id": "e1-truck0",
+     "name": "",
+     "side": "us",
+     "kind": "armor",
+     "sized": "class",
+     "art": "truck",
+     "keys": [
+      {
+       "t": 144900,
+       "lat": 49.3652817,
+       "lon": -0.8634382,
+       "face": -64.4,
+       "len": 2.2,
+       "depth": 6.9,
+       "row": "t-e1-open",
+       "ruling": "The row says the movement of vehicles began almost at once and gives no kind, count, or place. A plain cargo truck is drawn for them, on the road's own line, at a reading pace."
+      },
+      {
+       "t": 145220,
+       "lat": 49.3649445,
+       "lon": -0.8631896,
+       "face": -71.3,
+       "len": 2.2,
+       "depth": 6.9,
+       "row": "t-e1-open",
+       "ruling": "The row says the movement of vehicles began almost at once and gives no kind, count, or place. A plain cargo truck is drawn for them, on the road's own line, at a reading pace.",
+       "ease": "linear"
+      },
+      {
+       "t": 145426,
+       "lat": 49.3647084,
+       "lon": -0.8631137,
+       "face": -85.2,
+       "len": 2.2,
+       "depth": 6.9,
+       "row": "t-e1-open",
+       "ruling": "The row says the movement of vehicles began almost at once and gives no kind, count, or place. A plain cargo truck is drawn for them, on the road's own line, at a reading pace.",
+       "ease": "linear"
+      },
+      {
+       "t": 145638,
+       "lat": 49.3644611,
+       "lon": -0.8631275,
+       "face": -103.0,
+       "len": 2.2,
+       "depth": 6.9,
+       "row": "t-e1-open",
+       "ruling": "The row says the movement of vehicles began almost at once and gives no kind, count, or place. A plain cargo truck is drawn for them, on the road's own line, at a reading pace.",
+       "ease": "linear"
+      },
+      {
+       "t": 145870,
+       "lat": 49.3642138,
+       "lon": -0.8632967,
+       "face": -122.2,
+       "len": 2.2,
+       "depth": 6.9,
+       "row": "t-e1-open",
+       "ruling": "The row says the movement of vehicles began almost at once and gives no kind, count, or place. A plain cargo truck is drawn for them, on the road's own line, at a reading pace.",
+       "ease": "linear"
+      },
+      {
+       "t": 146148,
+       "lat": 49.3639664,
+       "lon": -0.8636212,
+       "face": -131.8,
+       "len": 2.2,
+       "depth": 6.9,
+       "row": "t-e1-open",
+       "ruling": "The row says the movement of vehicles began almost at once and gives no kind, count, or place. A plain cargo truck is drawn for them, on the road's own line, at a reading pace.",
+       "ease": "linear"
+      },
+      {
+       "t": 146477,
+       "lat": 49.3636854,
+       "lon": -0.8640251,
+       "face": -134.1,
+       "len": 2.2,
+       "depth": 6.9,
+       "row": "t-e1-open",
+       "ruling": "The row says the movement of vehicles began almost at once and gives no kind, count, or place. A plain cargo truck is drawn for them, on the road's own line, at a reading pace.",
+       "ease": "linear"
+      },
+      {
+       "t": 146858,
+       "lat": 49.3633706,
+       "lon": -0.8645084,
+       "face": -131.5,
+       "len": 2.2,
+       "depth": 6.9,
+       "row": "t-e1-open",
+       "ruling": "The row says the movement of vehicles began almost at once and gives no kind, count, or place. A plain cargo truck is drawn for them, on the road's own line, at a reading pace.",
+       "ease": "linear"
+      },
+      {
+       "t": 147273,
+       "lat": 49.3629884,
+       "lon": -0.8649676,
+       "face": -125.1,
+       "len": 2.2,
+       "depth": 6.9,
+       "row": "t-e1-open",
+       "ruling": "The row says the movement of vehicles began almost at once and gives no kind, count, or place. A plain cargo truck is drawn for them, on the road's own line, at a reading pace.",
+       "ease": "linear"
+      },
+      {
+       "t": 147727,
+       "lat": 49.3625388,
+       "lon": -0.8654026,
+       "face": -119.4,
+       "len": 2.2,
+       "depth": 6.9,
+       "row": "t-e1-open",
+       "ruling": "The row says the movement of vehicles began almost at once and gives no kind, count, or place. A plain cargo truck is drawn for them, on the road's own line, at a reading pace.",
+       "ease": "linear"
+      },
+      {
+       "t": 148157,
+       "lat": 49.3620891,
+       "lon": -0.8657478,
+       "face": -113.4,
+       "len": 2.2,
+       "depth": 6.9,
+       "row": "t-e1-open",
+       "ruling": "The row says the movement of vehicles began almost at once and gives no kind, count, or place. A plain cargo truck is drawn for them, on the road's own line, at a reading pace.",
+       "ease": "linear"
+      },
+      {
+       "t": 148267,
+       "lat": 49.361969,
+       "lon": -0.8658161,
+       "face": -110.3,
+       "len": 2.2,
+       "depth": 6.9,
+       "row": "t-e1-open",
+       "ruling": "The row says the movement of vehicles began almost at once and gives no kind, count, or place. A plain cargo truck is drawn for them, on the road's own line, at a reading pace.",
+       "ease": "linear"
+      }
+     ],
+     "alpha": [
+      [
+       0,
+       0
+      ],
+      [
+       144900,
+       0
+      ],
+      [
+       145150,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "e1-truck1",
+     "name": "",
+     "side": "us",
+     "kind": "armor",
+     "sized": "class",
+     "art": "truck",
+     "keys": [
+      {
+       "t": 146600,
+       "lat": 49.3652817,
+       "lon": -0.8634382,
+       "face": -64.4,
+       "len": 2.2,
+       "depth": 6.9,
+       "row": "t-e1-open",
+       "ruling": "The row says the movement of vehicles began almost at once and gives no kind, count, or place. A plain cargo truck is drawn for them, on the road's own line, at a reading pace."
+      },
+      {
+       "t": 146920,
+       "lat": 49.3649445,
+       "lon": -0.8631896,
+       "face": -71.3,
+       "len": 2.2,
+       "depth": 6.9,
+       "row": "t-e1-open",
+       "ruling": "The row says the movement of vehicles began almost at once and gives no kind, count, or place. A plain cargo truck is drawn for them, on the road's own line, at a reading pace.",
+       "ease": "linear"
+      },
+      {
+       "t": 147126,
+       "lat": 49.3647084,
+       "lon": -0.8631137,
+       "face": -85.2,
+       "len": 2.2,
+       "depth": 6.9,
+       "row": "t-e1-open",
+       "ruling": "The row says the movement of vehicles began almost at once and gives no kind, count, or place. A plain cargo truck is drawn for them, on the road's own line, at a reading pace.",
+       "ease": "linear"
+      },
+      {
+       "t": 147338,
+       "lat": 49.3644611,
+       "lon": -0.8631275,
+       "face": -103.0,
+       "len": 2.2,
+       "depth": 6.9,
+       "row": "t-e1-open",
+       "ruling": "The row says the movement of vehicles began almost at once and gives no kind, count, or place. A plain cargo truck is drawn for them, on the road's own line, at a reading pace.",
+       "ease": "linear"
+      },
+      {
+       "t": 147570,
+       "lat": 49.3642138,
+       "lon": -0.8632967,
+       "face": -122.2,
+       "len": 2.2,
+       "depth": 6.9,
+       "row": "t-e1-open",
+       "ruling": "The row says the movement of vehicles began almost at once and gives no kind, count, or place. A plain cargo truck is drawn for them, on the road's own line, at a reading pace.",
+       "ease": "linear"
+      },
+      {
+       "t": 147848,
+       "lat": 49.3639664,
+       "lon": -0.8636212,
+       "face": -131.8,
+       "len": 2.2,
+       "depth": 6.9,
+       "row": "t-e1-open",
+       "ruling": "The row says the movement of vehicles began almost at once and gives no kind, count, or place. A plain cargo truck is drawn for them, on the road's own line, at a reading pace.",
+       "ease": "linear"
+      },
+      {
+       "t": 148177,
+       "lat": 49.3636854,
+       "lon": -0.8640251,
+       "face": -134.1,
+       "len": 2.2,
+       "depth": 6.9,
+       "row": "t-e1-open",
+       "ruling": "The row says the movement of vehicles began almost at once and gives no kind, count, or place. A plain cargo truck is drawn for them, on the road's own line, at a reading pace.",
+       "ease": "linear"
+      },
+      {
+       "t": 148267,
+       "lat": 49.363611,
+       "lon": -0.8641393,
+       "face": -131.5,
+       "len": 2.2,
+       "depth": 6.9,
+       "row": "t-e1-open",
+       "ruling": "The row says the movement of vehicles began almost at once and gives no kind, count, or place. A plain cargo truck is drawn for them, on the road's own line, at a reading pace.",
+       "ease": "linear"
+      }
+     ],
+     "alpha": [
+      [
+       0,
+       0
+      ],
+      [
+       146600,
+       0
+      ],
+      [
+       146850,
+       1
       ]
      ]
     }
@@ -18710,14 +19068,27 @@
       [
        125807,
        133867
-      ],
+      ]
+     ],
+     "row": "g-e1-exit",
+     "ruling": "The label sits 380 m inland of the draw's mouth."
+    },
+    {
+     "id": "lbl-e1-road",
+     "kind": "label",
+     "at": [
+      49.3596609,
+      -0.8667525
+     ],
+     "label": "E-1 draw",
+     "labels": [
       [
        141517,
        148267
       ]
      ],
      "row": "g-e1-exit",
-     "ruling": "The label sits 380 m inland of the draw's mouth."
+     "ruling": "While the road is cut the label sits just inland of the road's end, so neither the road nor the trucks on it lie over the name."
     },
     {
      "id": "lbl-e3",
@@ -18752,6 +19123,74 @@
      ],
      "row": "g-d1-exit",
      "ruling": "The label sits 330 m inland of the draw's mouth."
+    },
+    {
+     "id": "e1-road",
+     "kind": "track",
+     "line": [
+      [
+       49.3652817,
+       -0.8634382
+      ],
+      [
+       49.3649445,
+       -0.8631896
+      ],
+      [
+       49.3647084,
+       -0.8631137
+      ],
+      [
+       49.3644611,
+       -0.8631275
+      ],
+      [
+       49.3642138,
+       -0.8632967
+      ],
+      [
+       49.3639664,
+       -0.8636212
+      ],
+      [
+       49.3636854,
+       -0.8640251
+      ],
+      [
+       49.3633706,
+       -0.8645084
+      ],
+      [
+       49.3629884,
+       -0.8649676
+      ],
+      [
+       49.3625388,
+       -0.8654026
+      ],
+      [
+       49.3620891,
+       -0.8657478
+      ],
+      [
+       49.3616394,
+       -0.8660033
+      ],
+      [
+       49.3608076,
+       -0.8663382
+      ],
+      [
+       49.3606052,
+       -0.8664072
+      ]
+     ],
+     "laid": [
+      142467,
+      144900
+     ],
+     "row": "t-e1-open",
+     "ruling": "The row gives the slope, the hour, and the direction, and no line. The line is ours: it leaves the draw's mouth (row g-e1-exit), passes the pillbox there, climbs the western slope of the draw as the map's heights give it, from about 5 m to 46 m, and stops on the slope short of the village. It is cut once the camera has come to it, reaching its length at the village's name."
     }
    ],
    "guns": [],
@@ -19280,29 +19719,31 @@
      "e1road": {
       "top": {
        "c": [
-        -0.8688,
-        49.3632
+        -0.8682382,
+        49.3622057
        ],
        "nc": [
-        -0.8661103,
-        49.366234
+        -0.8684126,
+        49.3629982
        ],
-       "z": 14.4,
+       "z": 14.82,
        "p": 0,
-       "b": 210
+       "b": 210,
+       "n": 0.42
       },
       "tilt": {
        "c": [
-        -0.8694898,
-        49.3624171
+        -0.868928,
+        49.3614228
        ],
        "nc": [
-        -0.8668001,
-        49.3654511
+        -0.8691024,
+        49.3622153
        ],
-       "z": 14.5,
+       "z": 14.92,
        "p": 50,
-       "b": 210
+       "b": 210,
+       "n": 0.42
       }
      },
      "to-dogwhite": {
@@ -19516,7 +19957,7 @@
      {
       "from": 62561,
       "to": 70200,
-      "dz": 0.1
+      "dz": 0.03
      },
      {
       "from": 72200,

@@ -141,7 +141,8 @@ export function drawCompiled(input: CompiledDrawInput, fs: CompiledFrameState): 
   for (const r of info.regions) {
     if (t < r.from || t >= r.to + RIBBON_FADE_MS) continue;
     const a = t < r.to ? seg(t, r.from, r.from + 600) : 1 - seg(t, r.to, r.to + RIBBON_FADE_MS);
-    const ring = r.ring.map((p) => d.PG(p));
+    const [ring] = d.cutG(r.ring, true);
+    if (!ring) continue;
     g.save();
     g.beginPath();
     ring.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
@@ -257,7 +258,7 @@ export function drawCompiled(input: CompiledDrawInput, fs: CompiledFrameState): 
 /** ribbonEnds returns a movement's tail and head on screen. The head stops short of the first
  * enemy piece the line runs into. */
 function ribbonEnds(d: Drawer, rb: Ribbon, on: OnScreen[]): [Pt, Pt] {
-  const F = d.PG(rb.from), T0 = d.PG(rb.to);
+  const [F, T0] = d.cutG([rb.from, rb.to])[0] ?? [[0, 0], [0, 0]];
   const len = Math.hypot(T0[0] - F[0], T0[1] - F[1]);
   const foes = on.filter((o) => o.side !== rb.side && o.st.alpha > 0.5);
   if (len < 1 || !foes.length) return [F, T0];
@@ -300,7 +301,7 @@ function drawRibbon(g: CanvasRenderingContext2D, F: Pt, T: Pt, color: string, a:
 function drawWake(d: Drawer, f: Frame, ch: Chapter, id: string, from: number, o: OnScreen, color: string, a: number, markW: number): void {
   const p = ch.pieces.find((q) => q.id === id);
   if (!p) return;
-  const s0 = pieceAt(f, ch, p, from), S = d.P(s0.x, s0.y), E = o.at;
+  const s0 = pieceAt(f, ch, p, from), [S, E] = d.cut([[s0.x, s0.y], [o.st.x, o.st.y]])[0] ?? [o.at, o.at];
   const dx = E[0] - S[0], dy = E[1] - S[1], n = Math.hypot(dx, dy);
   if (n < 12) return;
   const lx = -dy / n, ly = dx / n, w = (o.mark ? markW : o.r * 2) * 0.4;

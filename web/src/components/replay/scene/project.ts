@@ -1,10 +1,11 @@
 // The fast projection over terrain. `map.project` queries the terrain per point, which ran a
 // phone at three frames a second. This reads heights from a cached grid of nodes 0.0001 degrees
-// apart, blends the four around a point, and projects with the map's own 3D matrix. Ported from
-// the Gettysburg study pages.
+// apart, blends the four around a point, and projects with the map's own 3D matrix. A point behind
+// the camera goes far below the frame, so nothing there is drawn upside down over the picture.
 
 import maplibregl from 'maplibre-gl';
 
+import { toScreen } from './behind';
 import { TERRAIN_SOURCE } from './ground';
 
 /** Grid spacing of the cached height nodes, in degrees. */
@@ -14,8 +15,10 @@ const GRID = 0.0001;
 interface Internals {
   transform: {
     zoom: number;
-    coordinatePoint?: (c: maplibregl.MercatorCoordinate, elevation: number, m: unknown) => { x: number; y: number };
-    _pixelMatrix3D?: unknown;
+    width: number;
+    height: number;
+    worldSize: number;
+    _pixelMatrix3D?: ArrayLike<number>;
   };
   terrain?: {
     getElevationForLngLatZoom: (ll: maplibregl.LngLat, z: number) => number;
@@ -47,15 +50,15 @@ export function makeProjector(map: maplibregl.Map, heightScale = 1): { project: 
   };
   const project: Project = (lon, lat) => {
     const tr = m.transform;
-    if (!m.terrain || !tr.coordinatePoint || !tr._pixelMatrix3D) {
+    if (!m.terrain || !tr._pixelMatrix3D) {
       const p = map.project([lon, lat]);
       return [p.x, p.y];
     }
     const z = Math.min(m.terrain.tileManager.maxzoom, Math.max(0, Math.floor(tr.zoom)));
     const fi = lat / GRID, fj = lon / GRID, i = Math.floor(fi), j = Math.floor(fj), a = fi - i, b = fj - j;
     const e = heightScale * ((node(i, j, z) * (1 - b) + node(i, j + 1, z) * b) * (1 - a) + (node(i + 1, j, z) * (1 - b) + node(i + 1, j + 1, z) * b) * a);
-    const p = tr.coordinatePoint(maplibregl.MercatorCoordinate.fromLngLat([lon, lat]), e, tr._pixelMatrix3D);
-    return [p.x, p.y];
+    const c = maplibregl.MercatorCoordinate.fromLngLat([lon, lat]);
+    return toScreen(tr._pixelMatrix3D, c.x * tr.worldSize, c.y * tr.worldSize, e, tr.width, tr.height);
   };
   return { project, stop: () => map.off('data', onData) };
 }

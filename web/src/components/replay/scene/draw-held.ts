@@ -5,6 +5,7 @@
 // strength at every shot. Its own side's bars replace it over their own length. Drawn first,
 // under everything.
 
+import { cutLine, inView } from './behind';
 import type { Drawer, LabelLayer } from './draw';
 import { windowAlpha } from './engine';
 import type { Frame, PieceAt } from './engine';
@@ -27,6 +28,8 @@ const STRANDS: [number, number][] = [[-1, 0.62], [0, 1], [1, 0.8]];
 const SEAM_PX = 2.2;
 /** BAR_ALPHA is the least strength at which a bar replaces the line under it. */
 const BAR_ALPHA = 0.3;
+/** NORMAL_M is how far either side of a line's middle its direction is read, in meters. */
+const NORMAL_M = 20;
 
 /** stroke strokes an open line of frame points. */
 function stroke(d: Drawer, pts: Pt[], color: string, w: number): void {
@@ -56,13 +59,13 @@ export function drawHeldLines(d: Drawer, L: LabelLayer, ch: Chapter, t: number, 
       // while the line moves and dies out after.
       for (const s of at.seams) {
         const off = ink.casing / 2 + SEAM_PX / 2;
-        const pts = s.line.map((p): Pt => {
+        const beside = (p: Pt): Pt => {
           const a = d.P(p[0], p[1]), b = d.P(p[0] + s.toward[0], p[1] + s.toward[1]), n = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
           return [a[0] + ((b[0] - a[0]) / n) * off, a[1] + ((b[1] - a[1]) / n) * off];
-        });
+        };
         g.save(); g.lineJoin = 'round'; g.lineCap = 'round'; g.lineWidth = SEAM_PX;
         g.strokeStyle = `rgba(255,232,170,${s.a * fade * (0.55 + 0.3 * Math.sin(t / 60))})`;
-        g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke();
+        d.trace(cutLine(s.line, beside, d.H)); g.stroke();
         g.restore();
       }
       named.push([fx, at.stretches]);
@@ -98,6 +101,7 @@ function drawFrays(d: Drawer, ends: ReturnType<typeof heldAt>['ends'], rgb: stri
   const g = d.g, k = ink.line / FRAY_INK.line;
   for (const e of ends) {
     const b = d.P(e.base[0], e.base[1]), z = d.P(e.edge[0], e.edge[1]), ahead = d.P(e.edge[0] + e.into[0], e.edge[1] + e.into[1]);
+    if (![b, z, ahead].every((p) => inView(p, d.H))) continue;
     const ux = ahead[0] - z[0], uy = ahead[1] - z[1], n = Math.hypot(ux, uy) || 1, nx = -uy / n, ny = ux / n;
     g.save(); g.globalAlpha = ink.alpha; g.lineCap = 'round';
     for (const [w, color] of [[ink.casing * 0.45, CASING], [ink.line * 0.5, `rgb(${rgb})`]] as const) {
@@ -129,7 +133,8 @@ function middle(d: Drawer, s: Pt[]): [number, number, number, number] {
     const l = Math.hypot(s[i][0] - s[i - 1][0], s[i][1] - s[i - 1][1]);
     if (run + l >= half || i === s.length - 1) {
       const u = l > 0 ? (half - run) / l : 0, x = s[i - 1][0] + (s[i][0] - s[i - 1][0]) * u, y = s[i - 1][1] + (s[i][1] - s[i - 1][1]) * u;
-      const a = d.P(s[i - 1][0], s[i - 1][1]), b = d.P(s[i][0], s[i][1]), [px, py] = d.P(x, y);
+      const ux = l > 0 ? (s[i][0] - s[i - 1][0]) / l : 0, uy = l > 0 ? (s[i][1] - s[i - 1][1]) / l : 0;
+      const a = d.P(x - ux * NORMAL_M, y - uy * NORMAL_M), b = d.P(x + ux * NORMAL_M, y + uy * NORMAL_M), [px, py] = d.P(x, y);
       const dx = b[0] - a[0], dy = b[1] - a[1], n = Math.hypot(dx, dy) || 1;
       return [px, py, -dy / n, dx / n];
     }

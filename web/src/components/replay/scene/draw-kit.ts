@@ -6,6 +6,7 @@
 // here and never drawn by hand.
 
 import { luminance } from '../look';
+import { inView } from './behind';
 import { bodyPoints, bodyRing, faceVector, markRing } from './body';
 import type { Drawer, LabelLayer } from './draw';
 import { hash, io, pieceAt, seg, toXY, windowAlpha } from './engine';
@@ -827,13 +828,7 @@ function drawFlood(k: KitFrame, s: SurfLine): void {
   if (!s.flood || s.flood.length < 2) return;
   const { d } = k, g = d.g;
   g.save();
-  g.beginPath();
-  [...s.line, ...[...s.flood].reverse()].forEach((p, i) => {
-    const [x, y] = d.P(p[0], p[1]);
-    if (i) g.lineTo(x, y);
-    else g.moveTo(x, y);
-  });
-  g.closePath();
+  d.poly([...s.line, ...[...s.flood].reverse()]);
   g.fillStyle = TIDE_FILL;
   g.fill();
   g.restore();
@@ -864,7 +859,7 @@ function drawSurf(k: KitFrame, s: SurfLine): void {
     const a = s.line[i - 1], b = s.line[i], len = Math.hypot(b[0] - a[0], b[1] - a[1]);
     if (len <= 0) continue;
     const A = d.P(a[0], a[1]), B = d.P(b[0], b[1]);
-    if ((A[0] < -pad && B[0] < -pad) || (A[0] > d.W + pad && B[0] > d.W + pad) || (A[1] < -pad && B[1] < -pad) || (A[1] > d.H + pad && B[1] > d.H + pad)) {
+    if (!inView(A, d.H) || !inView(B, d.H) || (A[0] < -pad && B[0] < -pad) || (A[0] > d.W + pad && B[0] > d.W + pad) || (A[1] < -pad && B[1] < -pad) || (A[1] > d.H + pad && B[1] > d.H + pad)) {
       cum += len;
       continue;
     }
@@ -1002,9 +997,9 @@ function drawWorkLines(k: KitFrame): void {
   const { d, scene, ch } = k, g = d.g;
   for (const fx of ch.fixtures ?? []) {
     if (!WORK_LINES.includes(fx.kind) || !fx.line || fx.line.length < 2) continue;
-    const color = ink(sideColor(scene, fx.side ?? '')), raw = fx.line.map((q) => d.PG(q) as Pt);
-    const pts = fx.kind === 'fire-trench' ? zigzag(raw, TRENCH_STEP_PX, TRENCH_AMP_PX) : raw;
-    d.strokes.push(pts);
+    const color = ink(sideColor(scene, fx.side ?? '')), raw = d.cutG(fx.line);
+    const runs = fx.kind === 'fire-trench' ? raw.map((r) => zigzag(r, TRENCH_STEP_PX, TRENCH_AMP_PX)) : raw;
+    d.strokes.push(...runs);
     const w = fx.kind === 'fire-trench' ? TRENCH_PX : fx.kind === 'antitank-wall' ? WALL_PX : WIRE_PX;
     g.save();
     g.lineJoin = fx.kind === 'fire-trench' ? 'miter' : 'round';
@@ -1012,8 +1007,7 @@ function drawWorkLines(k: KitFrame): void {
     for (const [c, lw] of [[casing(color), w + 2 * LINE_CASE_PX], [color, w]] as [string, number][]) {
       g.strokeStyle = c;
       g.lineWidth = lw;
-      g.beginPath();
-      pts.forEach((q, i) => (i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])));
+      d.trace(runs);
       g.stroke();
     }
     g.restore();
@@ -1474,7 +1468,7 @@ export function drawKitEffects(k: KitFrame): void {
     if (!s.sprites.length) continue;
     const fill = sideColor(scene, e.side), alpha = s.sprites[0].alpha;
     if (s.trail.length > 1) {
-      const pts = s.trail.map((p) => d.P(p[0], p[1]));
+      const pts = s.trail.map((p) => d.P(p[0], p[1])).filter((p) => inView(p, d.H));
       g.save();
       g.setLineDash([2, 5]);
       g.lineCap = 'round';

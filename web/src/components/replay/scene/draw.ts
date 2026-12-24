@@ -4,6 +4,7 @@
 // Ported from the two Gettysburg studies. Every chapter-specific flourish there is a rule here,
 // keyed only to the scene's data and its times, so the same code draws any curated scene.
 
+import { cutLine, inView } from './behind';
 import { bodyPoints, firingAt, firingGap, frontPoint } from './body';
 import type { Outline } from './body';
 import { cardAlpha, cardEnd, cardFrames, cardShift } from './card';
@@ -421,30 +422,51 @@ export class Drawer {
     return this.project(p[1], p[0]);
   }
 
-  /** measure sets the pixels per meter from 200 m across the given frame point. */
+  /** cut projects a line of frame points and returns the runs of it in front of the camera. */
+  cut(pts: Pt[], closed = false): Pt[][] {
+    return cutLine(pts, (p) => this.P(p[0], p[1]), this.H, closed);
+  }
+
+  /** cutG projects a line of places and returns the runs of it in front of the camera. */
+  cutG(pts: LatLon[], closed = false): Pt[][] {
+    return this.cut(pts.map((p) => toXY(this.f, p)), closed);
+  }
+
+  /** ring projects a closed outline, cut where it passes behind the camera, and is empty when all
+   * of it does. */
+  ring(pts: Pt[]): Pt[] {
+    return this.cut(pts, true)[0] ?? [];
+  }
+
+  /** measure sets the pixels per meter from 200 m across the given frame point, and leaves it as it
+   * is when that ground is behind the camera. */
   measure(at: Pt): void {
     const a = this.P(at[0] - 100, at[1]), b = this.P(at[0] + 100, at[1]);
+    if (!inView(a, this.H) || !inView(b, this.H)) return;
     this.ppm = Math.hypot(b[0] - a[0], b[1] - a[1]) / 200 || this.ppm;
   }
 
   /** poly traces frame points as a path. */
   poly(pts: Pt[], close = true): void {
+    this.trace(this.cut(pts, close), close);
+  }
+
+  /** trace traces runs of screen points as one path. */
+  trace(runs: Pt[][], close = false): void {
     const g = this.g;
     g.beginPath();
-    pts.forEach((p, i) => {
-      const [x, y] = this.P(p[0], p[1]);
-      if (i) g.lineTo(x, y);
-      else g.moveTo(x, y);
-    });
-    if (close) g.closePath();
+    for (const r of runs) {
+      r.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
+      if (close) g.closePath();
+    }
   }
 
   /** fillBody fills an outline with its side's stroke, or the stroke given, and a soft shadow. */
   fillBody(pts: Outline, fill: string, alpha: number, dashed: boolean, side: string, stroke?: string): void {
     const g = this.g, ring = [...pts.front, ...pts.rear.slice().reverse()];
     if (alpha > 0.3) {
-      const o = ring.map((p) => this.P(p[0], p[1]));
-      this.outlines.push(o);
+      const o = this.ring(ring);
+      if (o.length) this.outlines.push(o);
       if (this.owner !== undefined) this.ownerOf.set(o, this.owner);
     }
     g.save();
@@ -641,15 +663,15 @@ function drawPlots(d: Drawer, L: LabelLayer, ch: Chapter, t: number, chrome: Box
   const w = Math.max(1, (per > 1 ? 1.35 : 0.5) * ppm), h = Math.max(1.6, (per > 1 ? 2.1 : 1.15) * ppm);
   g.save();
   for (const fx of plots) {
-    const st = plotAt(fx, t), ring = wedgeOutline(fx.wedge).map((p) => d.PG(p));
-    d.outlines.push(ring);
-    const trace = () => { g.beginPath(); ring.forEach(([px, py], i) => (i ? g.lineTo(px, py) : g.moveTo(px, py))); g.closePath(); };
+    const st = plotAt(fx, t), rings = d.cutG(wedgeOutline(fx.wedge), true);
+    d.outlines.push(...rings);
     g.globalAlpha = st.laid * show;
-    trace(); g.fillStyle = 'rgba(38,52,30,0.5)'; g.fill();
+    d.trace(rings, true); g.fillStyle = 'rgba(38,52,30,0.5)'; g.fill();
     g.strokeStyle = 'rgba(236,226,198,0.5)'; g.lineWidth = 1; g.stroke();
     const raised = raisedStones(fx, st.share, per), up = new Path2D(), shade = new Path2D(), open = new Path2D();
     for (const row of stoneRows(fx, per)) {
       const line = row.line.map((p) => d.PG(p)), last = line.length - 1;
+      if (!line.every((p) => inView(p, d.H))) continue;
       for (let i = 0; i < row.stones; i++) {
         const u = ((i + 0.5) / row.stones) * last, k = Math.min(last - 1, Math.floor(u)), v = u - k;
         const sx = lerp(line[k][0], line[k + 1][0], v) - w / 2, sy = lerp(line[k][1], line[k + 1][1], v) - h;
@@ -768,10 +790,9 @@ function drawRoutes(d: Drawer, L: LabelLayer, scene: Scene, ch: Chapter, t: numb
     const at = ats[ri];
     if (!at.head) return;
     const [cr, cg, cb] = sideInk(scene, r.side), light = (k: number) => Math.round(k + (255 - k) * 0.35);
-    const pts = at.path.map((p) => d.PG(p));
     g.save(); g.lineCap = 'butt'; g.lineJoin = 'round'; g.setLineDash(ROUTE_DASH);
     g.strokeStyle = 'rgba(10,14,26,0.55)'; g.lineWidth = wide + 3;
-    g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke();
+    d.trace(d.cutG(at.path)); g.stroke();
     g.strokeStyle = `rgba(${light(cr)},${light(cg)},${light(cb)},0.85)`; g.lineWidth = wide;
     g.stroke();
     g.restore();
@@ -1015,9 +1036,9 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
     if (gi <= 0 || al <= 0) continue;
     const s = toXY(f, [p.keys[0].lat, p.keys[0].lon]), goal = toXY(f, it.to), br = brokenAt(p);
     g.save(); g.globalAlpha = al; g.setLineDash([7, 7]); g.lineWidth = 2; g.strokeStyle = `rgba(250,236,214,${br !== undefined && t > br ? 0.35 : 0.6})`;
-    const a = d.P(s[0], s[1]), z = d.P(lerp(s[0], goal[0], gi), lerp(s[1], goal[1], gi));
-    g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(z[0], z[1]); g.stroke(); g.restore();
-    const seen = it.label ? clipLine([a, z], W, H) : null;
+    const runs = d.cut([s, [lerp(s[0], goal[0], gi), lerp(s[1], goal[1], gi)]]);
+    d.trace(runs); g.stroke(); g.restore();
+    const seen = it.label && runs.length ? clipLine([runs[0][0], runs[0][1]], W, H) : null;
     if (seen) nameIntent(d, L, it.label!, seen, gi * al);
   }
 
@@ -1030,7 +1051,9 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
     const hx = st.x - (st.depth / 2) * ca, hy = st.y - (st.depth / 2) * sa;
     if (Math.hypot(hx - s[0], hy - s[1]) < 40) continue;
     const br = brokenAt(p), wa = br !== undefined && t > br ? lerp(0.34, 0.13, seg(t, br, br + 1500)) : 0.34;
-    const a0 = d.P(s[0], s[1]), a1 = d.P(hx, hy), gr = g.createLinearGradient(a0[0], a0[1], a1[0], a1[1]), rgb = routColors(p.side).wake;
+    const [walked] = d.cut([s, [hx, hy]]);
+    if (!walked) continue;
+    const [a0, a1] = walked, gr = g.createLinearGradient(a0[0], a0[1], a1[0], a1[1]), rgb = routColors(p.side).wake;
     gr.addColorStop(0, `rgba(${rgb},0)`); gr.addColorStop(0.3, `rgba(${rgb},${wa * 0.45})`); gr.addColorStop(1, `rgba(${rgb},${wa})`);
     const dx = hx - s[0], dy = hy - s[1], len = Math.hypot(dx, dy), nx = -dy / len, ny = dx / len, L0 = k0.len;
     g.fillStyle = gr;
@@ -1184,8 +1207,8 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
     const st = states.get(p.id)!, gp = toXY(f, gun.at), a = (st.face * Math.PI) / 180, lat = (e.u - 0.5) * st.len;
     const tx = st.x + Math.cos(a) * st.depth / 2 - Math.sin(a) * lat, ty = st.y + Math.sin(a) * st.depth / 2 + Math.cos(a) * lat;
     if (age < 260) {
-      const A = d.P(gp[0], gp[1]), B1 = d.P(tx - Math.sin(a) * 40, ty + Math.cos(a) * 40), B2 = d.P(tx + Math.sin(a) * 40, ty - Math.cos(a) * 40);
-      g.fillStyle = `rgba(255,244,214,${0.45 * (1 - age / 260)})`; g.beginPath(); g.moveTo(A[0], A[1]); g.lineTo(B1[0], B1[1]); g.lineTo(B2[0], B2[1]); g.closePath(); g.fill();
+      d.poly([gp, [tx - Math.sin(a) * 40, ty + Math.cos(a) * 40], [tx + Math.sin(a) * 40, ty - Math.cos(a) * 40]]);
+      g.fillStyle = `rgba(255,244,214,${0.45 * (1 - age / 260)})`; g.fill();
     }
     const u = age / 2200, fa = (gun.face * Math.PI) / 180, ahead = 20 + u * 40, side = u * 50 + (hash(e.t) - 0.5) * 30;
     d.smoke(gp[0] + Math.cos(fa) * ahead + Math.sin(fa) * side, gp[1] + Math.sin(fa) * ahead - Math.cos(fa) * side, 24 + u * 50, 0.6 * (1 - u));

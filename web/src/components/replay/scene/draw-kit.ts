@@ -758,7 +758,10 @@ function nameKit(k: KitFrame, p: Piece, st: PieceAt, at: Pt, reach: number): voi
   const al = st.alpha * windowAlpha(p.named ?? [], k.t, 500, k.ch.endMs);
   if (al <= 0.02) return;
   const v = reach + 13, h = reach + 6, c = reach * 0.7 + 4;
-  const spots: [number, number, number][] = [[0, v, 0], [0, -v, 0], [h, 0, 1], [-h, 0, -1], [c, c + 9, 1], [-c, c + 9, -1], [c, -c - 9, 1], [-c, -c - 9, -1]];
+  // A craft is small and sails among others, so a name off to its side reads as a neighbor's. It
+  // goes under or over the craft, or further out with a line.
+  const spots: [number, number, number][] = [[0, v, 0], [0, -v, 0]];
+  if (p.kind !== 'craft') spots.push([h, 0, 1], [-h, 0, -1], [c, c + 9, 1], [-c, c + 9, -1], [c, -c - 9, 1], [-c, -c - 9, -1]);
   k.L.add(k.d, p.name, at[0], at[1], { alpha: al, avoid: true, spots, id: p.id, lead: { spots: leadSpots(reach), from: reach } }, 2);
 }
 

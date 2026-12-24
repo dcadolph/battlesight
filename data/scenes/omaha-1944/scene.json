@@ -16577,6 +16577,16 @@
        "ruling": "Drawn with the kit's casemate picture, its embrasures turned east along the shore, as the row's caption says its gun fired eastward across the draw's mouth and down Dog Green; 16 by 11 m is the mapped structure's footprint. The kit's picture is a casemate's general plan, not this one's."
       }
      ],
+     "alpha": [
+      [
+       140800,
+       1
+      ],
+      [
+       142300,
+       0
+      ]
+     ],
      "states": [
       {
        "kind": "burning",
@@ -16618,6 +16628,16 @@
        "row": "g-sp-e1-west",
        "ruling": "The row is gathered for chapter 3; the work it places stands on the beach at 0630. Its 1945 caption says it protected E-1 draw from the draw's west side, and the heavier guns were sited for lateral fire along the beach (row g-ob-mg-basic), so its embrasures face east along the shore, across the draw's mouth."
       }
+     ],
+     "alpha": [
+      [
+       129900,
+       1
+      ],
+      [
+       131400,
+       0
+      ]
      ],
      "states": [
       {
@@ -17173,7 +17193,7 @@
        "t": 31657,
        "lat": 49.373502,
        "lon": -0.8855333,
-       "face": -145.3,
+       "face": -166.7,
        "len": 150,
        "depth": 25,
        "row": "s3-5rn-climb",
@@ -17182,25 +17202,36 @@
       },
       {
        "t": 41018,
-       "lat": 49.3707212,
-       "lon": -0.8916937,
-       "face": -145.3,
+       "lat": 49.3726591,
+       "lon": -0.891021,
+       "face": -130.3,
        "len": 150,
        "depth": 25,
        "row": "s3-5rn-climb",
-       "ruling": "On top by 0830, the row's time, behind Company C on the same stem. Drawn on Map VII's arrow (row s3-map-vii) through the sheet's fit, 14 control points, 19.3 m leave-one-out error, inside its control hull; the arrow was read by one reader. The climb from the shingle to the arrow's stem is drawn straight; the stem's head, Map VII's penetration symbol, lies past the fit's 100 m hull reach, so it is not drawn as a point.",
+       "ruling": "On top by 0830, the row's time, behind Company C and to its right in the same zone. The row gives the zone and no spot, so the block stands clear of Company C's; the two together are about as wide as the narrow front of less than 300 yards the advance took (row s3-c116-climb). The climb from the shingle is drawn straight.",
        "ease": "march"
       },
       {
-       "t": 99236,
-       "lat": 49.3707212,
-       "lon": -0.8916937,
-       "face": -145.3,
+       "t": 93400,
+       "lat": 49.3726591,
+       "lon": -0.891021,
+       "face": -130.3,
        "len": 150,
        "depth": 25,
        "row": "s3-dogwhite-top",
        "ruling": "Bunched on top until movement begins between 1000 and 1100.",
        "ease": "stop"
+      },
+      {
+       "t": 99236,
+       "lat": 49.3707212,
+       "lon": -0.8916937,
+       "face": -138.4,
+       "len": 150,
+       "depth": 25,
+       "row": "s3-dogwhite-top",
+       "ruling": "South behind Company C, onto Map VII's arrow for '5 RN (-)' (row s3-map-vii), as movement begins between 1000 and 1100. Drawn on Map VII's arrow through the sheet's fit, 14 control points, 19.3 m leave-one-out error, inside its control hull; the arrow was read by one reader.",
+       "ease": "march"
       },
       {
        "t": 103302,
@@ -17248,7 +17279,7 @@
       {
        "kind": "fight",
        "from": 33997,
-       "to": 41018,
+       "to": 37900,
        "row": "f3-rn5d-mg"
       },
       {
@@ -17293,13 +17324,23 @@
        "ruling": "Sited just below the crest on the battalion's left and firing along the beach, the row's words: drawn on the slope east of the Rangers' climb, its slit along the shore; no row gives the point."
       }
      ],
+     "alpha": [
+      [
+       37900,
+       1
+      ],
+      [
+       39400,
+       0
+      ]
+     ],
      "states": [
       {
        "kind": "broken",
-       "from": 41018,
+       "from": 37900,
        "to": 148267,
        "row": "f3-rn5d-mg",
-       "ruling": "Knocked out by 0830, when the other platoons are on top."
+       "ruling": "Knocked out between 0810 and 0830, the row's window: drawn once the words have said it. With its crew gone the gun is out of the fight, and it fades."
       }
      ]
     },
@@ -17724,6 +17765,16 @@
        "ruling": "The strongpoint guarding E-1 from the east side (row w-e1-east) has no coordinate: drawn on the bluff 300 m east of the draw road, at the first ground 40 m high, where its trenches overlook the beach."
       }
      ],
+     "alpha": [
+      [
+       90400,
+       1
+      ],
+      [
+       91900,
+       0
+      ]
+     ],
      "states": [
       {
        "kind": "fight",
@@ -18085,6 +18136,16 @@
        "row": "c-f1-distance-map",
        "ruling": "The map draws a strongpoint just east of F-1: drawn 150 m east of the draw and 40 m up the bluff, as a dark work, 60 by 30 m, since no row gives its works. The F-1 draw is drawn where Map V's label marks it, through that sheet's fit (row g-f1, row c-f1-distance-map); the point lies 219 m outside the fit's control hull, past its 100 m reach, so it is a ruling, not a fitted point, 824 m east of E-3. The text puts F-1 600 yards east of E-3 (the chapter's note)."
       }
+     ],
+     "alpha": [
+      [
+       59100,
+       1
+      ],
+      [
+       60600,
+       0
+      ]
      ],
      "states": [
       {
@@ -19339,7 +19400,7 @@
      "piece": "rn5",
      "target": "rn-crest-mg",
      "from": 33997,
-     "ms": 6553,
+     "ms": 3903,
      "row": "f3-rn5d-mg"
     },
     {

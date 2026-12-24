@@ -4,7 +4,7 @@
 // Ported from the two Gettysburg studies. Every chapter-specific flourish there is a rule here,
 // keyed only to the scene's data and its times, so the same code draws any curated scene.
 
-import { bodyPoints, frontPoint } from './body';
+import { bodyPoints, firingAt, firingGap, frontPoint } from './body';
 import type { Outline } from './body';
 import { cardAlpha, cardEnd, cardFrames, cardShift } from './card';
 import { EDGE_COVER_MS, edgesFor, edgeWordAlpha, nextEdgeSpot } from './compass';
@@ -1141,7 +1141,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
       const horse = p.kind === 'horse';
       d.fillBody({ front: pts.front, rear: pts.rear }, horse ? 'rgba(120,160,240,0.9)' : BLUE, al, horse, 'u');
       d.edge(pts.front, 'rgba(207,224,255,0.85)', horse ? 1 : 1.4);
-      if (fight) d.edge(pts.front, `rgba(255,232,170,${al * (0.5 + 0.3 * Math.sin(t / 60 + k))})`, 2.2);
+      if (fight) d.edge(fight.firing ? bodyPoints(ch, p, st, t, k, ...fight.firing).front : pts.front, `rgba(255,232,170,${al * (0.5 + 0.3 * Math.sin(t / 60 + k))})`, 2.2);
       if (snap > 0) d.edge(pts.front, `rgba(255,255,255,${snap})`, 3);
       if (rally > 0) d.edge(pts.front, `rgba(255,255,255,${al * rally})`, 3);
       continue;
@@ -1166,7 +1166,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
       const pts = bodyPoints(ch, p, st, t, k);
       d.fillBody(pts, fill, al, false, 'c');
       d.edge(pts.front, 'rgba(255,217,210,0.8)', 1.2);
-      if (fight) d.edge(pts.front, `rgba(255,232,170,${al * (0.5 + 0.3 * Math.sin(t / 60 + k))})`, 2.2);
+      if (fight) d.edge(fight.firing ? bodyPoints(ch, p, st, t, k, ...fight.firing).front : pts.front, `rgba(255,232,170,${al * (0.5 + 0.3 * Math.sin(t / 60 + k))})`, 2.2);
       if (rally > 0) d.edge(pts.front, `rgba(255,255,255,${al * rally})`, 3);
     }
   }
@@ -1195,9 +1195,10 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   // the kit, companies, works, and armor fire this way.
   ch.pieces.forEach((p, n) => {
     if (atWall(p) || p.kind === 'craft' || p.kind === 'warship' || p.kind === 'obstacles') return;
-    const horse = p.kind === 'horse', gap = horse ? 520 : 300;
+    const horse = p.kind === 'horse';
     for (const s of p.states ?? []) {
       if (s.kind !== 'fight') continue;
+      const gap = firingGap(s, horse ? 520 : 300);
       for (let i = 0; s.from + i * gap < s.to; i++) {
         const born = s.from + i * gap, age = t - born, life = 2400;
         if (age < 0 || age > life) continue;
@@ -1206,7 +1207,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
         // stands ARMOR_SMOKE_CLEAR_PX off the picture, so the smoke does not bury it.
         const rM = (horse ? 10 : 16) + u * (horse ? 16 : 26);
         const edge = p.kind === 'armor' ? Math.max(0, kitSize('armor', st.len, st.depth, d.ppm, d.phone).px / 2 / d.ppm - st.depth / 2) + Math.max(rM, 6 / d.ppm) + ARMOR_SMOKE_CLEAR_PX / d.ppm : 0;
-        const pt = frontPoint(st, (hash(i * 3 + n * 17) - 0.5) * 0.9, 8 + u * 14 + edge);
+        const pt = frontPoint(st, firingAt(s, hash(i * 3 + n * 17)), 8 + u * 14 + edge);
         d.smoke(pt[0], pt[1], rM, (horse ? 0.3 : 0.42) * (1 - u) * states.get(p.id)!.alpha);
       }
     }

@@ -224,6 +224,9 @@ export interface PieceState extends Cited {
   /** A company's waver only: where along its front the losses fall first, from -0.5 at its left
    * end to 0.5 at its right, facing its front. */
   lossAt?: number;
+  /** Fight only: the part of the front that fires, as two shares from -0.5 at the line's right end
+   * to 0.5 at its left, facing its front. Absent, the whole front fires. */
+  firing?: [number, number];
 }
 
 /** A piece's place at one time. */

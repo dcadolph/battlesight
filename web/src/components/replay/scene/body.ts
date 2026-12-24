@@ -6,7 +6,7 @@ import { hash, lerp } from './engine.ts';
 import { frayReach } from './rout.ts';
 import type { PieceAt } from './engine.ts';
 import type { Drawer } from './draw';
-import type { Chapter, Piece } from './types.ts';
+import type { Chapter, Piece, PieceState } from './types.ts';
 
 type Pt = [number, number];
 /** Placer is the part of a Drawer that places a mark: the projection and its scale. */
@@ -46,6 +46,19 @@ export function bodyPoints(ch: Chapter, p: Piece, st: PieceAt, t: number, k: num
 export function frontPoint(st: PieceAt, u: number, out: number): Pt {
   const a = (st.face * Math.PI) / 180, ca = Math.cos(a), sa = Math.sin(a), f = st.depth / 2 + out;
   return [st.x + f * ca - u * st.len * sa, st.y + f * sa + u * st.len * ca];
+}
+
+/** firingAt returns where along its front a fighting line's nth puff of smoke rises, for h from 0 to
+ * 1. A line that fires from part of its front keeps its smoke to that part. */
+export function firingAt(s: PieceState, h: number): number {
+  const [a, b] = s.firing ?? [-0.5, 0.5];
+  return (a + b) / 2 + (h - 0.5) * 0.9 * (b - a);
+}
+
+/** firingGap returns the time between a fighting line's puffs, longer as less of its front fires. */
+export function firingGap(s: PieceState, gap: number): number {
+  const [a, b] = s.firing ?? [-0.5, 0.5];
+  return Math.round(gap / (b - a));
 }
 
 /** faceVector returns the unit screen vector a piece faces along. */

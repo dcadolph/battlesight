@@ -265,6 +265,9 @@ type PieceState struct {
 	// LossAt is where along a wavering company's front its losses fall first, from -0.5 at its
 	// left end to 0.5 at its right, facing its front.
 	LossAt float64 `json:"lossAt,omitempty"`
+	// Firing is the part of a fighting line's front that fires, as two shares from -0.5 at its right
+	// end to 0.5 at its left, facing its front, or nil when the whole front fires.
+	Firing []float64 `json:"firing,omitempty"`
 	// Row is the source row the state is read from.
 	Row string `json:"row,omitempty"`
 	// Ruling is the owner ruling that set the state.

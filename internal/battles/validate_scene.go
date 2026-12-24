@@ -27,6 +27,7 @@ const (
 	sceneFightReachM  = 1000.0
 	sceneSortieMax    = 5
 	sceneMarginMax    = 5000.0
+	sceneFiringMin    = 0.1
 	sceneCraftYawDeg  = 25.0
 	sceneCraftMoveM   = 1.0
 	scenePivotLandM   = 1.0
@@ -956,6 +957,14 @@ func checkShape(ch Chapter, add adder) {
 			}
 			if st.Losses < 0 || st.Losses > 1 || math.Abs(st.LossAt) > 0.5 {
 				add("S12", where, "losses %.2f at %.2f are outside 0 to 1 at -0.5 to 0.5", st.Losses, st.LossAt)
+			}
+			if st.Firing != nil && st.Kind != "fight" {
+				add("S12", where, "state %s has a firing part, which belongs to a fight", st.Kind)
+			}
+			if st.Firing != nil && (len(st.Firing) != 2 || st.Firing[0] < -0.5 || st.Firing[1] > 0.5 ||
+				st.Firing[1]-st.Firing[0] < sceneFiringMin) {
+				add("S12", where, "firing part %v is not two shares from -0.5 to 0.5, at least %.1f apart",
+					st.Firing, sceneFiringMin)
 			}
 		}
 	}

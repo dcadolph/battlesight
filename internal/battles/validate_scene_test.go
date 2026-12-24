@@ -1455,6 +1455,20 @@ func TestValidateKit(t *testing.T) { //nolint:funlen // Test function.
 			p := kitPiece(t, in, "us-coy")
 			p.States = append(p.States, PieceState{Kind: "burning", From: 1000, To: 2000})
 		},
+	}, { // Test 78: A fight that fires from part of its front passes.
+		Change: func(t *testing.T, in *SceneCheck) {
+			p := kitPiece(t, in, "us-coy")
+			p.States[0].Firing = []float64{0, 0.5}
+		},
+	}, { // Test 79: S12 a firing part past the end of the front.
+		WantRules: []string{"S12"}, Change: func(t *testing.T, in *SceneCheck) {
+			kitPiece(t, in, "us-coy").States[0].Firing = []float64{0, 0.7}
+		},
+	}, { // Test 80: S12 a firing part on a state that is not a fight.
+		WantRules: []string{"S12"}, Change: func(t *testing.T, in *SceneCheck) {
+			p := kitPiece(t, in, "us-sec")
+			p.States[len(p.States)-1].Firing = []float64{0, 0.5}
+		},
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {

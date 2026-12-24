@@ -625,3 +625,10 @@ export function tankUnder(at: number, other: number, wrecked: boolean, tank: [nu
   const touch = tank[0] < company[2] && tank[2] > company[0] && tank[1] < company[3] && tank[3] > company[1];
   return touch && (wrecked || other > at);
 }
+
+/** looseAlpha returns how strongly a shot from no placed gun shows a share u of the way to its
+ * target. It comes up from nothing over the first half, so it reads as coming from that side and
+ * not from that spot. */
+export function looseAlpha(u: number): number {
+  return Math.max(0, Math.min(1, u / 0.5));
+}

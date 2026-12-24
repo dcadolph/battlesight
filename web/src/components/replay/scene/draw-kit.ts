@@ -10,7 +10,7 @@ import { bodyPoints, bodyRing, faceVector, markRing } from './body';
 import type { Drawer, LabelLayer } from './draw';
 import { hash, io, pieceAt, seg, toXY, windowAlpha } from './engine';
 import type { Frame, PieceAt } from './engine';
-import { artTurn, BLOCK_CASE_PX, BLOCK_HALO_PX, blockDepthPx, blockHalf, burnAt, CASE_DARK, CASE_LIGHT, craftYaw, DECK_LIFT, fadeRuns, flameTongues, grazeAt, groundShot, hullTurn, isKit, KIT_ART, KIT_MARK_DEPTH_PX, KIT_PLAN, KIT_TWO_TONE, kitSize, LOSS_PARTS, lostParts, noise, shotsAt, smokeAt, SORTIE_PX, sortieAt, spanRing, tankUnder, tideEdge, wakeFoam, zigzag } from './kit';
+import { artTurn, BLOCK_CASE_PX, BLOCK_HALO_PX, blockDepthPx, blockHalf, burnAt, CASE_DARK, CASE_LIGHT, craftYaw, DECK_LIFT, fadeRuns, flameTongues, grazeAt, groundShot, hullTurn, isKit, KIT_ART, KIT_MARK_DEPTH_PX, KIT_PLAN, KIT_TWO_TONE, kitSize, LOSS_PARTS, looseAlpha, lostParts, noise, shotsAt, smokeAt, SORTIE_PX, sortieAt, spanRing, tankUnder, tideEdge, wakeFoam, zigzag } from './kit';
 import { leadSpots } from './leads';
 import { RIM_PAD, rimAlpha, rimField, rimStep } from './rim';
 import type { Chapter, Fire, KitKind, LatLon, Piece, Scene, Surf } from './types';
@@ -1253,8 +1253,9 @@ function seaward(q: Pt, surf: SurfLine[]): boolean {
 }
 
 /** streak draws a projectile's glowing streak from S toward T, its head a share u of the way, its
- * tail share behind it but never over most px, climbing by lift of the way's length mid-flight. */
-function streak(g: CanvasRenderingContext2D, S: Pt, T: Pt, u: number, share: number, most: number, lift: number, core: string, width: number): void {
+ * tail share behind it but never over most px, climbing by lift of the way's length mid-flight, at
+ * alpha strength. */
+function streak(g: CanvasRenderingContext2D, S: Pt, T: Pt, u: number, share: number, most: number, lift: number, core: string, width: number, alpha = 1): void {
   const L = Math.hypot(T[0] - S[0], T[1] - S[1]) || 1, back = Math.min(share, most / L);
   const pt = (v: number): Pt => [S[0] + (T[0] - S[0]) * v, S[1] + (T[1] - S[1]) * v - Math.sin(Math.PI * v) * lift * L];
   const [x0, y0] = pt(Math.max(0, u - back)), [x, y] = pt(u);
@@ -1264,11 +1265,11 @@ function streak(g: CanvasRenderingContext2D, S: Pt, T: Pt, u: number, share: num
   g.save();
   g.lineCap = 'round';
   g.globalCompositeOperation = 'lighter';
-  g.globalAlpha = 0.3;
+  g.globalAlpha = 0.3 * alpha;
   g.strokeStyle = gr; g.lineWidth = width + 4;
   g.beginPath(); g.moveTo(x0, y0); g.lineTo(x, y); g.stroke();
   g.globalCompositeOperation = 'source-over';
-  g.globalAlpha = 1;
+  g.globalAlpha = alpha;
   g.lineWidth = width; g.stroke();
   g.restore();
 }
@@ -1301,8 +1302,9 @@ function grazeTo(d: Drawer, p: Piece, st: PieceAt, seed: number, fired: number, 
 /** drawFire draws one fire effect's live shots: machine-gun bursts of glowing tracer that graze
  * across the target and the ground about it, throwing up sand or splashing, a gun's flash and
  * shell that bursts or splashes, or indirect bursts and splashes with no line. Fire draws only
- * while its target shows, and from a piece only while that piece shows. Musket fire draws with
- * the line era's bodies instead. */
+ * while its target shows, and from a piece only while that piece shows. Fire from a point has no
+ * gun the source places, so it shows no flash and fades in on its way. Musket fire draws with the
+ * line era's bodies instead. */
 function drawFire(k: KitFrame, e: Fire, n: number, surf: SurfLine[]): void {
   if (e.weapon === 'musket') return;
   const { d, ch, t, f } = k, g = d.g;
@@ -1318,6 +1320,7 @@ function drawFire(k: KitFrame, e: Fire, n: number, surf: SurfLine[]): void {
   } else if (e.at) {
     S = d.PG(e.at);
   }
+  const placed = !!e.piece, shown = (u: number): number => (placed ? 1 : looseAlpha(u));
   // A shot leaves from the edge of the piece that fires it, so the piece does not hide its flash.
   const muzzle = (T: Pt): Pt => {
     const L = Math.hypot(T[0] - S![0], T[1] - S![1]) || 1, u = Math.min(0.4, out / L);
@@ -1331,7 +1334,7 @@ function drawFire(k: KitFrame, e: Fire, n: number, surf: SurfLine[]): void {
     const water = hull || (!!ground && seaward(ground, surf));
     if (e.weapon === 'mg' && S && !ground) {
       const fired = e.from + s.i * (e.every ?? 0);
-      if (s.age < (MG_ROUNDS - 1) * MG_GAP_MS + 60) {
+      if (placed && s.age < (MG_ROUNDS - 1) * MG_GAP_MS + 60) {
         const M = muzzle(d.P(ts!.x, ts!.y));
         g.save(); puff(g, '255,226,160', M[0], M[1], 4, 4, 0.5 + 0.4 * noise(seed + Math.floor(s.age / 40))); g.restore();
       }
@@ -1339,7 +1342,7 @@ function drawFire(k: KitFrame, e: Fire, n: number, surf: SurfLine[]): void {
         const a = s.age - r * MG_GAP_MS;
         if (a < 0) continue;
         const aim = grazeTo(d, tp!, ts!, seed, fired, r), T = d.P(aim[0], aim[1]);
-        if (a < MG_FLIGHT_MS) streak(g, muzzle(T), T, a / MG_FLIGHT_MS, 0.3, TRACER_PX, 0, 'rgba(255,214,140,1)', 2);
+        if (a < MG_FLIGHT_MS) streak(g, muzzle(T), T, a / MG_FLIGHT_MS, 0.3, TRACER_PX, 0, 'rgba(255,214,140,1)', 2, shown(a / MG_FLIGHT_MS));
         if (water || seaward(aim, surf)) splash(g, T, a - MG_FLIGHT_MS, 1);
         else kick(g, T, a - MG_FLIGHT_MS);
       }
@@ -1347,11 +1350,11 @@ function drawFire(k: KitFrame, e: Fire, n: number, surf: SurfLine[]): void {
     }
     const aim = ground ?? aimAt(d, tp!, ts!, seed), T = d.P(aim[0], aim[1]);
     if (e.weapon === 'gun' && S) {
-      if (s.age < 180) {
+      if (placed && s.age < 180) {
         const M = muzzle(T);
         g.save(); puff(g, '255,240,200', M[0], M[1], 4 + 8 * (s.age / 180), 4 + 8 * (s.age / 180), 0.9 * (1 - s.age / 180)); g.restore();
       }
-      if (s.age < SHELL_FLIGHT_MS) streak(g, muzzle(T), T, s.age / SHELL_FLIGHT_MS, 0.08, TRACER_PX, 0.04, 'rgba(255,244,214,0.95)', 1.8);
+      if (s.age < SHELL_FLIGHT_MS) streak(g, muzzle(T), T, s.age / SHELL_FLIGHT_MS, 0.08, TRACER_PX, 0.04, 'rgba(255,244,214,0.95)', 1.8, shown(s.age / SHELL_FLIGHT_MS));
       if (water) splash(g, T, s.age - SHELL_FLIGHT_MS, 1.4);
       else burstAt(d, aim[0], aim[1], s.age - SHELL_FLIGHT_MS);
     } else if (e.weapon === 'indirect') {

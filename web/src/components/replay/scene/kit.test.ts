@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import { luminance } from '../look.ts';
-import { artTurn, BLOCK_CASE_PX, BLOCK_HALO_PX, blockDepthPx, blockHalf, BURN_IN_MS, burnAt, CASE_DARK, CASE_LIGHT, COMPANY_BLOCK_PX, craftYaw, fadeRuns, flameTongues, flightPath, GRAZE_DEPTH, GRAZE_REACH, grazeAt, groundShot, hullTurn, isKit, KIT_ART, KIT_ART_MARK_PX, KIT_PLAN, KIT_TWO_TONE, wakeFoam, YAW_DEG, YAW_SWAY_DEG, KIT_MARK_DEPTH_PX, KIT_MARK_PX, KIT_MIN_PX, KIT_SETS, kitSize, lostParts, shotsAt, smokeAt, SMOKE_PUFFS, SORTIE_ART, SORTIE_PX, sortieAt, spanRing, tankUnder, tideEdge, zigzag } from './kit.ts';
+import { artTurn, BLOCK_CASE_PX, BLOCK_HALO_PX, blockDepthPx, blockHalf, BURN_IN_MS, burnAt, CASE_DARK, CASE_LIGHT, COMPANY_BLOCK_PX, craftYaw, fadeRuns, flameTongues, flightPath, GRAZE_DEPTH, GRAZE_REACH, grazeAt, groundShot, hullTurn, isKit, KIT_ART, KIT_ART_MARK_PX, KIT_PLAN, KIT_TWO_TONE, wakeFoam, YAW_DEG, YAW_SWAY_DEG, KIT_MARK_DEPTH_PX, KIT_MARK_PX, KIT_MIN_PX, KIT_SETS, kitSize, looseAlpha, lostParts, shotsAt, smokeAt, SMOKE_PUFFS, SORTIE_ART, SORTIE_PX, sortieAt, spanRing, tankUnder, tideEdge, zigzag } from './kit.ts';
 import type { SortiePath } from './kit.ts';
 
 type Pt = [number, number];
@@ -378,4 +378,11 @@ test('a tank goes under a company it would hide', () => {
     ['a wreck that only meets the company edge to edge', 2, 5, true, off, false],
   ];
   for (const [name, at, other, wrecked, company, want] of cases) assert.equal(tankUnder(at, other, wrecked, tank, company), want, name);
+});
+
+test('a shot from no placed gun comes up from nothing over the first half of its way', () => {
+  assert.equal(looseAlpha(0), 0);
+  assert.equal(looseAlpha(0.25), 0.5);
+  assert.equal(looseAlpha(0.5), 1);
+  assert.equal(looseAlpha(0.9), 1);
 });

@@ -434,6 +434,8 @@ export interface Intent extends Cited {
   to: LatLon;
   from: number;
   until: number;
+  /** label says what the line is, in small map lettering beside it while it shows. */
+  label?: string;
 }
 
 /** A freeze of scene time. */

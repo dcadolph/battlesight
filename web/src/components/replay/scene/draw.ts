@@ -10,7 +10,7 @@ import { cardAlpha, cardEnd, cardFrames, cardShift } from './card';
 import { EDGE_COVER_MS, edgesFor, edgeWordAlpha, nextEdgeSpot } from './compass';
 import type { EdgeSpot } from './compass';
 import { drawHeldLines } from './draw-held';
-import { drawKitEffects, drawKitMovers, drawKitWorks } from './draw-kit';
+import { clipLine, drawKitEffects, drawKitMovers, drawKitWorks } from './draw-kit';
 import type { KitFrame } from './draw-kit';
 import { clamp, frameOf, hash, io, keepsName, lerp, pieceAt, seg, sentenceAt, spring, toLatLon, toXY, windowAlpha } from './engine';
 import type { Frame, PieceAt } from './engine';
@@ -912,6 +912,24 @@ export function newFrameState(): FrameState {
   return { labels: new LabelLayer(), captionBox: null, card: null, cardShift: null, keepCard: true, plotNames: null, edgeSpots: new Map(), edgeClock: 0 };
 }
 
+/** INTENT_OUT_MS is how long a planned line and its label take to leave. */
+const INTENT_OUT_MS = 800;
+
+/** nameIntent queues a planned line's label beside the part of the line in frame, near its middle
+ * first and then toward either end, above or below it. */
+function nameIntent(d: Drawer, L: LabelLayer, text: string, [a, z]: [Pt, Pt], alpha: number): void {
+  const mid: Pt = [(a[0] + z[0]) / 2, (a[1] + z[1]) / 2], half = d.labelBox(text, 0, 0, PLACE_NAME)[2];
+  const slope = Math.abs(z[0] - a[0]) > 1 ? Math.abs((z[1] - a[1]) / (z[0] - a[0])) : Infinity;
+  // A label set over or under a sloped line stands off by the line's rise across half its width,
+  // and one set beside a steep line by a little room.
+  const off = Math.min(half * slope, Math.hypot(z[0] - a[0], z[1] - a[1]) / 2) + 16;
+  const spots = [0.5, 0.35, 0.65, 0.2, 0.8].flatMap((u): [number, number, number][] => {
+    const x = a[0] + (z[0] - a[0]) * u - mid[0], y = a[1] + (z[1] - a[1]) * u - mid[1];
+    return slope > 1 ? [[x + 10, y, 1], [x - 10, y, -1]] : [[x, y - off, 0], [x, y + off, 0]];
+  });
+  L.add(d, text, mid[0], mid[1], { ...PLACE_NAME, alpha, avoid: true, spots }, 1.4);
+}
+
 /** drawFrame draws one frame of a chapter at scene time t and returns the person hotspots. */
 export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   const { g, width: W, height: H, project, scene, chapter: ch, t } = input;
@@ -949,16 +967,19 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
 
   const brokenAt = (p: Piece) => p.states?.find((s) => s.kind === 'broken')?.from;
 
-  // Intents: where an attack means to go. They draw out over 800 ms and fade over the last 1.5 s.
+  // Intents: where an attack means to go. Each draws out over 800 ms and leaves whole, with its
+  // label, over the last INTENT_OUT_MS.
   for (const it of ch.intents ?? []) {
     const p = ch.pieces.find((q) => q.id === it.piece);
     if (!p) continue;
-    const gi = io(seg(t, it.from, it.from + 800)) * (it.until >= ch.endMs ? 1 : 1 - seg(t, it.until - 1500, it.until));
-    if (gi <= 0) continue;
+    const gi = io(seg(t, it.from, it.from + 800)), al = it.until >= ch.endMs ? 1 : 1 - seg(t, it.until - INTENT_OUT_MS, it.until);
+    if (gi <= 0 || al <= 0) continue;
     const s = toXY(f, [p.keys[0].lat, p.keys[0].lon]), goal = toXY(f, it.to), br = brokenAt(p);
-    g.save(); g.setLineDash([7, 7]); g.lineWidth = 2; g.strokeStyle = `rgba(250,236,214,${br !== undefined && t > br ? 0.35 : 0.6})`;
+    g.save(); g.globalAlpha = al; g.setLineDash([7, 7]); g.lineWidth = 2; g.strokeStyle = `rgba(250,236,214,${br !== undefined && t > br ? 0.35 : 0.6})`;
     const a = d.P(s[0], s[1]), z = d.P(lerp(s[0], goal[0], gi), lerp(s[1], goal[1], gi));
     g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(z[0], z[1]); g.stroke(); g.restore();
+    const seen = it.label ? clipLine([a, z], W, H) : null;
+    if (seen) nameIntent(d, L, it.label!, seen, gi * al);
   }
 
   // Wakes: where a body has walked from its first key, widest at the body. A body that marches

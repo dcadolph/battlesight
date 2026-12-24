@@ -524,6 +524,8 @@ type Intent struct {
 	From int `json:"from"`
 	// Until is when the intent leaves.
 	Until int `json:"until"`
+	// Label says what the line is, in small map lettering beside it while it shows.
+	Label string `json:"label,omitempty"`
 	// Row is the source row the goal is read from.
 	Row string `json:"row,omitempty"`
 	// Ruling is the owner ruling that set the goal when no row does.

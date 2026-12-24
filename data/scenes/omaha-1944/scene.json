@@ -4522,6 +4522,7 @@
      ],
      "from": 42320,
      "until": 52023,
+     "label": "Planned landing, Dog White",
      "row": "s1-g116-text",
      "ruling": "The planned landing is the middle of Dog White, between the sector ends the rows' derivations give (rows s1-a116-text and s1-f116-text)."
     }
@@ -7558,7 +7559,7 @@
     },
     {
      "id": "lcvp71",
-     "name": "LCVP 71",
+     "name": "Canham and Cota",
      "side": "us",
      "kind": "craft",
      "sized": "class",
@@ -7583,7 +7584,7 @@
        "depth": 11,
        "ease": "linear",
        "row": "p-cota-canham-landing",
-       "ruling": "LCVP 71 grounds on Dog White in three feet of water (row p-cota-canham-landing), drawn 60 m east of Company C's spot, since the row has Company C to the group's right and left. A craft runs in a straight line on the wave's heading, its landing's line square to the shore turned 12 degrees east for the set (row s1-g116-text), over the 9 s before it grounds 10 m off the water's edge; no row places a craft before it grounds. It draws with the kit's picture from above, its bow along its run. Company sections ride LCVPs; the Rangers rode British LCAs, drawn with the LCVP picture, which has no LCA. Two or three craft stand for a unit's boat sections, since no row places each craft."
+       "ruling": "LCVP 71 grounds on Dog White in three feet of water (row p-cota-canham-landing), drawn 60 m east of Company C's spot, since the row has Company C to the group's right and left. A craft runs in a straight line on the wave's heading, its landing's line square to the shore turned 12 degrees east for the set (row s1-g116-text), over the 9 s before it grounds 10 m off the water's edge; no row places a craft before it grounds. It draws with the kit's picture from above, its bow along its run. Company sections ride LCVPs; the Rangers rode British LCAs, drawn with the LCVP picture, which has no LCA. Two or three craft stand for a unit's boat sections, since no row places each craft. It stays on the sand through the sentence that names the command group, so the label it carries can name Canham and Cota (row p-cota-canham)."
       }
      ],
      "alpha": [
@@ -7596,20 +7597,20 @@
        1
       ],
       [
-       58610,
+       67283,
        1
       ],
       [
-       60110,
+       68083,
        0
       ]
      ],
      "named": [
       [
        52610,
-       58110,
+       68083,
        400,
-       600
+       800
       ]
      ]
     },
@@ -8631,23 +8632,6 @@
        -0.8764891
       ]
      ]
-    },
-    {
-     "id": "lbl-cota",
-     "kind": "label",
-     "at": [
-      49.3754126,
-      -0.8848588
-     ],
-     "label": "Canham and Cota",
-     "labels": [
-      [
-       57110,
-       68083
-      ]
-     ],
-     "row": "p-cota-canham",
-     "ruling": "The label sits on the water 90 m off the spot where LCVP 71 grounds, square to the shore: the sand between the water and the shingle is too narrow for it on a phone."
     },
     {
      "id": "lbl-dog-green",

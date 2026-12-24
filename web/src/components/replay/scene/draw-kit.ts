@@ -763,7 +763,7 @@ function nameKit(k: KitFrame, p: Piece, st: PieceAt, at: Pt, reach: number): voi
 }
 
 /** clipLine returns the part of a screen line inside the canvas, or null when none is. */
-function clipLine([a, b]: [Pt, Pt], W: number, H: number): [Pt, Pt] | null {
+export function clipLine([a, b]: [Pt, Pt], W: number, H: number): [Pt, Pt] | null {
   let t0 = 0, t1 = 1;
   const dx = b[0] - a[0], dy = b[1] - a[1];
   for (const [p, q] of [[-dx, a[0]], [dx, W - a[0]], [-dy, a[1]], [dy, H - a[1]]]) {

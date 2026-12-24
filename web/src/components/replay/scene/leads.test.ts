@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { bandSpots, boxSpots, GLIDE_MS, inFrame, inPoly, labelTries, LEAD_GAP, LEAD_RINGS, leadLine, leadSpots, nearestOn, markGap, ptsBox, readsOwn, segHitsBox, segHitsPoly, segsCross, shownShift, standOf, takeSpot, wholeNames } from './leads.ts';
+import { bandSpots, boxSpots, GLIDE_MS, inFrame, inPoly, labelTries, LEAD_GAP, LEAD_RINGS, leadLine, leadSpots, nearestOn, markGap, PLACE_SPOTS, placeSpots, ptsBox, readsOwn, segHitsBox, segHitsPoly, segsCross, shownShift, standOf, takeSpot, wholeNames } from './leads.ts';
 import type { Box, LabelTry, NameSpot, Pt, UnitMark } from './leads.ts';
 
 test('leadSpots tries the near ring first, below before above, aligned away from the piece', () => {
@@ -63,6 +63,12 @@ test('labelTries keeps a unit off its own body first, and a free label tries one
     ['a unit, off its body before on it', [], true, [...on([0, -10, 10, -20, 20], true), ...on([0, -10, 10, -20, 20], false)]],
   ];
   for (const [name, alts, owned, want] of cases) assert.deepEqual(labelTries(alts, 10, owned), want, name);
+});
+
+test('placeSpots tries a place name where labelTries does first, and beside its point last', () => {
+  const spots = placeSpots(-4, 20), usual = spots.slice(0, PLACE_SPOTS), last = spots.slice(PLACE_SPOTS);
+  assert.deepEqual(usual.map(([x, y, al]) => [x, y + 4, al]), labelTries([], 20, false).map(({ dy }) => [0, dy, 0]));
+  assert.ok(last.length > 0 && last.every(([x, y, al]) => y === -4 && al === Math.sign(x)), 'the rest stand beside the point, clear of it');
 });
 
 test('wholeNames shows a name in lines whole or not at all, and leaves other labels alone', () => {

@@ -102,6 +102,19 @@ export function labelTries(alts: number[], lh: number, owned: boolean): LabelTry
   return (owned ? [true, false] : [false]).flatMap((strict) => dys.map((dy) => ({ dy, strict })));
 }
 
+/** PLACE_SPOTS is how many of placeSpots' spots are a place name's usual ones. The rest are a last
+ * resort. */
+export const PLACE_SPOTS = 3;
+/** PLACE_SIDES_PX are how far from its point a place name stands when it has to stand beside it. */
+const PLACE_SIDES_PX = [8, 32];
+
+/** placeSpots returns the spots of a place name the sentence says: its own, whose middle is mid under
+ * its point, one line up and one down, and then beside the point, right before left, near before
+ * far. A column of men and markers can fill the first three, and the name must still show. */
+export function placeSpots(mid: number, lh: number): [number, number, number][] {
+  return [[0, mid, 0], [0, mid - lh, 0], [0, mid + lh, 0], ...PLACE_SIDES_PX.flatMap((x): [number, number, number][] => [[x, mid, 1], [-x, mid, -1]])];
+}
+
 /** HOLD_PX is how far a name's spot may shift in one frame and still count as the same spot. */
 export const HOLD_PX = 8;
 /** LEAD_HOLD_MS is how long a name keeps its leader line before it may go back beside its piece. */

@@ -18,7 +18,7 @@ import type { KitFrame } from './draw-kit';
 import { alphaAt, clamp, frameOf, gunNow, hash, io, keepsName, lerp, pieceAt, seg, sentenceAt, spring, toLatLon, toXY, windowAlpha } from './engine';
 import type { Frame, PieceAt } from './engine';
 import { isKit, kitSize } from './kit';
-import { inFrame, inPoly, labelTries, wholeNames, bandSpots, boxSpots, leadLine, leadSpots, nearestOn, ptsBox, readsOwn, sameSpot, segHitsBox, segHitsPoly, segsCross, shownShift, standOf, STAND_PX, takeSpot, trimLine, LEAD_HOLD_MS, RETURN_MS, type NameSpot, type Stand, type UnitMark } from './leads';
+import { bandSpots, boxSpots, inFrame, inPoly, labelTries, LEAD_HOLD_MS, leadLine, leadSpots, type NameSpot, nearestOn, PLACE_SPOTS, placeSpots, ptsBox, readsOwn, RETURN_MS, sameSpot, segHitsBox, segHitsPoly, segsCross, shownShift, type Stand, STAND_PX, standOf, takeSpot, trimLine, type UnitMark, wholeNames } from './leads';
 import { musketDots } from './musket';
 import type { TitleLines } from './acts';
 import { nameParts, personInView } from './people';
@@ -85,6 +85,9 @@ interface LabelOpts {
   /** spots, when given, are the only places tried, each as a shift from x and y and an
    * alignment: -1 sets the label's right edge on the spot, 1 its left edge, 0 its center. */
   spots?: [number, number, number][];
+  /** usual is how many of the spots are the label's usual ones. The look ahead takes one past them
+   * only over hiding the name. */
+  usual?: number;
   /** soft lets the label lie on a unit in the first of its spots clear of the chrome and every
    * other label, when no spot or line keeps it off them all, so it is never dropped for units. */
   soft?: boolean;
@@ -507,6 +510,8 @@ const PLAN_ROOM_PX = 2;
 const TIGHT_COST = 0.2;
 /** GUN_COST is what a unit's name costs over a battery, more than a line does, so it stands off. */
 const GUN_COST = 0.5;
+/** LAST_COST is what a spot past a name's usual ones costs, more than a spot with less room does. */
+const LAST_COST = 0.3;
 
 /** PlanLayer lists each name's open spots in place of laying the names out, for the look ahead. */
 export class PlanLayer extends LabelLayer {
@@ -541,7 +546,7 @@ export class PlanLayer extends LabelLayer {
           const shaky = c.line ? !!s?.onEnemy : !readsOwn(s, STAND_PX - PLAN_ROOM_PX) && s!.other < Infinity;
           const own = owner !== undefined && bodies.some((p) => d.ownerOf.get(p) === owner && rectHitsPoly(b, p));
           const gun = owner !== undefined && bodies.some((p) => d.guns.has(p) && rectHitsPoly(b, p));
-          cands.push({ ...c, cost: order * 0.002 + (gun ? GUN_COST : 0) + (over || (c.line && shaky) ? 0.5 : tight || shaky ? TIGHT_COST : 0) + (own ? 0.15 : 0) + (c.line ? 0.12 : 0) + (slid ? 0.05 : 0) });
+          cands.push({ ...c, cost: order * 0.002 + (q.o.usual !== undefined && order >= q.o.usual ? LAST_COST : 0) + (gun ? GUN_COST : 0) + (over || (c.line && shaky) ? 0.5 : tight || shaky ? TIGHT_COST : 0) + (own ? 0.15 : 0) + (c.line ? 0.12 : 0) + (slid ? 0.05 : 0) });
         }
       });
       this.open.set(q.key, { rank: q.rank, i: q.i, cands });
@@ -856,7 +861,14 @@ export function drawGround(d: Drawer, L: LabelLayer, ch: Chapter, t: number, f: 
   drawRoads(d, ch, t, f);
   for (const p of ch.places ?? []) {
     const at = d.PG(p.at), [x, y] = p.words ? d.PG(p.words) : at;
-    if (x > -80 && x < d.W + 80 && y > -20 && y < d.H + 20) L.add(d, p.text, x, y, { serif: true, caps: true, size: p.size, tie: p.words && at }, said?.has(p.text) ? SAID_PLACE_RANK : PLACE_RANK);
+    if (!(x > -80 && x < d.W + 80 && y > -20 && y < d.H + 20)) continue;
+    const o: LabelOpts = { serif: true, caps: true, size: p.size, tie: p.words && at }, spoken = !!said?.has(p.text);
+    if (spoken && !p.words) {
+      const b = d.labelBox(p.text, 0, 0, o);
+      o.spots = placeSpots((b[1] + b[3]) / 2, b[3] - b[1] + 3);
+      o.usual = PLACE_SPOTS;
+    }
+    L.add(d, p.text, x, y, o, spoken ? SAID_PLACE_RANK : PLACE_RANK);
   }
   for (const n of ch.names ?? []) {
     const a = d.PG(n.a), b = d.PG(n.b), [x, y] = d.PG(n.at ?? [(n.a[0] + n.b[0]) / 2, (n.a[1] + n.b[1]) / 2]);

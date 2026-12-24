@@ -5144,6 +5144,60 @@
     "derive": "page-line"
   },
   {
+    "id": "u-parsons",
+    "battle": "gettysburg-1863",
+    "chapter": 10,
+    "piece": "Parsons's battery (A, 1st New Jersey)",
+    "kind": "Gun line, monument position",
+    "lat": 39.8075456,
+    "lon": -77.234897,
+    "latlon_derivation": "OpenStreetMap node 6681508258 at 39.8075456, -77.2353763, moved 41 m (45 yards) east, as the monument's own side says the guns stood 45 yards east of the stone.",
+    "time": "3 p.m., July 3",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: New Jersey Battery A",
+      "part": "Monument text as transcribed on the page",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/union-monuments/new-jersey/new-jersey-battery-a/"
+    },
+    "read": "galloped into action at 3 p.m., July 3, 1863 ... Position in action 45 yards E. of this stone",
+    "grade": 1,
+    "note": "Hunt (row u-reserve-batteries-hunt) lists Parsons's among the four batteries that reached the line about 3 p.m.",
+    "role": "gun",
+    "pieceId": "parsons-battery",
+    "side": "u",
+    "echelon": "battery",
+    "when": {
+      "day": "1863-07-03",
+      "precision": "hour"
+    },
+    "derive": "map-element"
+  },
+  {
+    "id": "u-weir",
+    "battle": "gettysburg-1863",
+    "chapter": 11,
+    "piece": "Weir's battery (C, 5th U.S.)",
+    "kind": "Gun line",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 3, during Longstreet's Assault",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: 5th U.S. Artillery, Battery C",
+      "part": "War Department tablet text as transcribed on the page",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/us-regulars/us-artillery/5th-us-artillery-battery-c/"
+    },
+    "read": "July 3 In the rear of the line until Longstreet's Assault was made when the Battery was moved up to Brig. General A.S. Webb's line and opened with canister at short range on the advancing Confederates.",
+    "grade": 1,
+    "note": "The tablet names Webb's line and no point on it. Barnett (page of row can-barnett-angle) puts a section of Weir's possibly beside Arnold, north of the Angle.",
+    "role": "time",
+    "when": {
+      "day": "1863-07-03",
+      "precision": "part"
+    }
+  },
+  {
     "id": "u-cowan",
     "battle": "gettysburg-1863",
     "chapter": 11,
@@ -8314,6 +8368,60 @@
     }
   },
   {
+    "id": "can-alexander-copse",
+    "battle": "gettysburg-1863",
+    "chapter": 10,
+    "piece": "Alexander's point of attack, and the hill and ridge he confused",
+    "kind": "Claim",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 3; his letter to Hunt, 1879",
+    "source": {
+      "title": "D. Scott Hartwig, Pickett's Charge Hit Where It Was Aiming, HistoryNet",
+      "part": "The passages on Alexander's letter to Hunt and on the clump of trees",
+      "page": "web page",
+      "url": "https://www.historynet.com/picketts-charge-hit-where-it-was-aiming/"
+    },
+    "read": "admitted in an 1879 letter to Union Brig. Gen. Henry Hunt that he never realized there was a distinction between Cemetery Hill and Cemetery Ridge, “and consequently have them confused.” ... “A clump of trees in the enemy’s line was pointed out to me as the proposed point of our attack, which I was incorrectly told was the cemetery of the town.”",
+    "grade": "C",
+    "note": "Alexander's words as the article quotes them; the letter itself was not read. It bears on which guns he saw withdraw (row can-alexander-notes), and no source settles that.",
+    "role": "claim",
+    "when": {
+      "day": "1863-07-03",
+      "precision": "day"
+    },
+    "claimant": "Col. Edward Porter Alexander",
+    "claimed": "1879"
+  },
+  {
+    "id": "can-barnett-angle",
+    "battle": "gettysburg-1863",
+    "chapter": 10,
+    "piece": "A modern reading of Alexander's cemetery",
+    "kind": "Claim",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 3",
+    "source": {
+      "title": "Bert Barnett, Union Artillery on July 3, Gettysburg Seminar Papers, National Park Service",
+      "part": "The passage on Alexander's first note and the slackening fire",
+      "page": "web page",
+      "url": "http://npshistory.com/series/symposia/gettysburg_seminars/6/essay7.htm"
+    },
+    "read": "He also observed batteries in the \"cemetery\" [probably the Angle] limbering up and apparently leaving the field.",
+    "grade": "C",
+    "note": "The bracketed words are the paper's own gloss, and it says probably.",
+    "role": "claim",
+    "when": {
+      "day": "1863-07-03",
+      "precision": "day"
+    },
+    "claimant": "Bert Barnett",
+    "claimed": "undated"
+  },
+  {
     "id": "cem-dedication",
     "battle": "gettysburg-1863",
     "chapter": 13,
@@ -10092,6 +10200,28 @@
     "read": "Fact 1#: The battle was fought at Gettysburg because of the area road system—it had nothing to do with shoes. The Town of Gettysburg, population 2,000, was a town on the rise. It boasted three newspapers, two institutes of higher learning, several churches and banks, but no shoe factory or warehouse. The ten roads that led into town are what brought the armies to Gettysburg. The shoe myth can be traced to a late-1870s statement by Confederate general Henry Heth.",
     "grade": 2,
     "note": "The plan named an NPS David Wills House tour transcript for 'ten major roads'. It was not found on nps.gov in this pass. The Trust's 'late-1870s' is about the July 1 story: Heth's own report of September 1863 already names shoes for June 30 (row q-heth-report-shoes).",
+    "claim_group": "ten-roads",
+    "role": "claim"
+  },
+  {
+    "id": "g-ten-roads-handbook",
+    "battle": "gettysburg-1863",
+    "chapter": 0,
+    "piece": "Ten roads in the park's handbook",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "1863",
+    "source": {
+      "title": "Gettysburg National Military Park, Historical Handbook Number Nine, National Park Service",
+      "part": "The passage on Seminary Ridge and the town",
+      "page": "web page",
+      "url": "https://www.gutenberg.org/files/56209/56209-h/56209-h.htm"
+    },
+    "read": "In 1863, 10 roads radiated from Gettysburg, the one leading to Emmitsburg extending diagonally across the valley between Seminary and Cemetery Ridges.",
+    "grade": 2,
+    "note": "The handbook counts the roads and names only the Emmitsburg one. The choice of the ten the map lights is ours: Chambersburg Pike, Mummasburg Road, Carlisle Road, Harrisburg Road, York Pike, Hanover Road, Baltimore Pike, Taneytown Road, Emmitsburg Road, and Fairfield Road.",
     "claim_group": "ten-roads",
     "role": "claim"
   },

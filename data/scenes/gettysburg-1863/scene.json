@@ -553,7 +553,7 @@
             ],
             [
               41200,
-              42600
+              41600
             ]
           ]
         },
@@ -1178,7 +1178,12 @@
         },
         {
           "id": "union",
-          "name": "Army of the Potomac",
+          "name": "Hooker's army",
+          "renamed": {
+            "t": 100300,
+            "name": "Meade's army",
+            "row": "p-meade-command"
+          },
           "side": "u",
           "towns": [
             {
@@ -2195,6 +2200,332 @@
           ]
         }
       ],
+      "fixtures": [
+        {
+          "id": "chambersburg-pike",
+          "kind": "road",
+          "line": [
+            [
+              39.842447,
+              -77.26147
+            ],
+            [
+              39.836782,
+              -77.249296
+            ],
+            [
+              39.836585,
+              -77.249236
+            ],
+            [
+              39.831098,
+              -77.236972
+            ],
+            [
+              39.831062,
+              -77.231369
+            ]
+          ],
+          "laid": [
+            101300,
+            102800
+          ],
+          "row": "g-ten-roads-handbook",
+          "ruling": "Traced from the park's 1863 street and 1895 road layers. The choice of ten is ours. The layers leave a gap at the town's west edge, drawn straight."
+        },
+        {
+          "id": "mummasburg-road",
+          "kind": "road",
+          "line": [
+            [
+              39.841953,
+              -77.239122
+            ],
+            [
+              39.83879,
+              -77.235864
+            ],
+            [
+              39.833191,
+              -77.231404
+            ],
+            [
+              39.831062,
+              -77.231369
+            ]
+          ],
+          "laid": [
+            101300,
+            102800
+          ],
+          "row": "g-ten-roads-handbook",
+          "ruling": "Traced from the park's 1863 street and 1895 road layers. The choice of ten is ours. The layers leave a gap at the town's north edge, drawn straight."
+        },
+        {
+          "id": "carlisle-road",
+          "kind": "road",
+          "line": [
+            [
+              39.843211,
+              -77.231298
+            ],
+            [
+              39.831062,
+              -77.231369
+            ]
+          ],
+          "laid": [
+            101300,
+            102800
+          ],
+          "row": "g-ten-roads-handbook",
+          "ruling": "Traced from the park's 1863 street and 1895 road layers. The choice of ten is ours."
+        },
+        {
+          "id": "harrisburg-road",
+          "kind": "road",
+          "line": [
+            [
+              39.840162,
+              -77.226361
+            ],
+            [
+              39.836901,
+              -77.228913
+            ],
+            [
+              39.83346,
+              -77.231264
+            ],
+            [
+              39.831062,
+              -77.231369
+            ]
+          ],
+          "laid": [
+            101300,
+            102800
+          ],
+          "row": "g-ten-roads-handbook",
+          "ruling": "Traced from the park's 1863 street and 1895 road layers. The choice of ten is ours. The layers leave a gap north of the town, drawn straight."
+        },
+        {
+          "id": "york-pike",
+          "kind": "road",
+          "line": [
+            [
+              39.831825,
+              -77.225696
+            ],
+            [
+              39.83108,
+              -77.227053
+            ],
+            [
+              39.831062,
+              -77.231369
+            ]
+          ],
+          "laid": [
+            101300,
+            102800
+          ],
+          "row": "g-ten-roads-handbook",
+          "ruling": "Traced from the park's 1863 street and 1895 road layers. The choice of ten is ours. The layers hold it only to the town's east edge."
+        },
+        {
+          "id": "hanover-road",
+          "kind": "road",
+          "line": [
+            [
+              39.829374,
+              -77.212949
+            ],
+            [
+              39.830967,
+              -77.217733
+            ],
+            [
+              39.831062,
+              -77.231369
+            ]
+          ],
+          "laid": [
+            101300,
+            102800
+          ],
+          "row": "g-ten-roads-handbook",
+          "ruling": "Traced from the park's 1863 street and 1895 road layers. The choice of ten is ours. The layers leave a gap east of the town, drawn straight."
+        },
+        {
+          "id": "baltimore-pike",
+          "kind": "road",
+          "line": [
+            [
+              39.8045,
+              -77.210575
+            ],
+            [
+              39.806251,
+              -77.215607
+            ],
+            [
+              39.807509,
+              -77.217644
+            ],
+            [
+              39.822996,
+              -77.231239
+            ],
+            [
+              39.831062,
+              -77.231369
+            ]
+          ],
+          "laid": [
+            101300,
+            102800
+          ],
+          "row": "g-ten-roads-handbook",
+          "ruling": "Traced from the park's 1863 street and 1895 road layers. The choice of ten is ours."
+        },
+        {
+          "id": "taneytown-road",
+          "kind": "road",
+          "line": [
+            [
+              39.788564,
+              -77.230745
+            ],
+            [
+              39.795503,
+              -77.231144
+            ],
+            [
+              39.796822,
+              -77.230941
+            ],
+            [
+              39.798856,
+              -77.229617
+            ],
+            [
+              39.799972,
+              -77.229221
+            ],
+            [
+              39.800838,
+              -77.229168
+            ],
+            [
+              39.803236,
+              -77.230016
+            ],
+            [
+              39.808611,
+              -77.230692
+            ],
+            [
+              39.813802,
+              -77.231958
+            ],
+            [
+              39.82119,
+              -77.233354
+            ],
+            [
+              39.826408,
+              -77.233521
+            ],
+            [
+              39.831062,
+              -77.23358
+            ],
+            [
+              39.831062,
+              -77.231369
+            ]
+          ],
+          "laid": [
+            101300,
+            102800
+          ],
+          "row": "g-ten-roads-handbook",
+          "ruling": "Traced from the park's 1863 street and 1895 road layers. The choice of ten is ours."
+        },
+        {
+          "id": "emmitsburg-road",
+          "kind": "road",
+          "line": [
+            [
+              39.785409,
+              -77.256915
+            ],
+            [
+              39.801629,
+              -77.25024
+            ],
+            [
+              39.806058,
+              -77.246716
+            ],
+            [
+              39.811479,
+              -77.240305
+            ],
+            [
+              39.823983,
+              -77.231252
+            ],
+            [
+              39.831062,
+              -77.231369
+            ]
+          ],
+          "laid": [
+            101300,
+            102800
+          ],
+          "row": "g-ten-roads-handbook",
+          "ruling": "Traced from the park's 1863 street and 1895 road layers. The choice of ten is ours. The layers leave a short gap before Baltimore Street, drawn straight."
+        },
+        {
+          "id": "fairfield-road",
+          "kind": "road",
+          "line": [
+            [
+              39.824295,
+              -77.26188
+            ],
+            [
+              39.825516,
+              -77.258356
+            ],
+            [
+              39.826334,
+              -77.254784
+            ],
+            [
+              39.829631,
+              -77.244131
+            ],
+            [
+              39.83108,
+              -77.236972
+            ],
+            [
+              39.831062,
+              -77.231369
+            ]
+          ],
+          "laid": [
+            101300,
+            102800
+          ],
+          "row": "g-ten-roads-handbook",
+          "ruling": "Traced from the park's 1863 street and 1895 road layers. The choice of ten is ours. The layers leave a gap at the town's west edge, drawn straight."
+        }
+      ],
       "names": [
         {
           "kind": "ridge",
@@ -2404,6 +2735,22 @@
           "id": "buford",
           "name": "Buford's cavalry",
           "side": "u",
+          "named": [
+            [
+              53000,
+              101800
+            ]
+          ],
+          "alpha": [
+            [
+              101300,
+              1
+            ],
+            [
+              102800,
+              0.35
+            ]
+          ],
           "towns": [
             {
               "name": "Emmitsburg",
@@ -3647,6 +3994,181 @@
               "to": 74500
             }
           ]
+        },
+        {
+          "id": "amsberg",
+          "name": "",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 63000,
+              "lat": 39.8312,
+              "lon": -77.2334,
+              "face": 90,
+              "len": 70,
+              "depth": 170,
+              "row": "u-schurz-report"
+            },
+            {
+              "t": 69500,
+              "lat": 39.8372,
+              "lon": -77.2335,
+              "face": 90,
+              "len": 70,
+              "depth": 170,
+              "row": "u-11corps-tablet",
+              "ease": "march"
+            }
+          ],
+          "alpha": [
+            [
+              63000,
+              0
+            ],
+            [
+              64000,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "krzyz",
+          "name": "",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 63400,
+              "lat": 39.8315,
+              "lon": -77.2311,
+              "face": 90,
+              "len": 70,
+              "depth": 170,
+              "row": "u-krzyzanowski-tablet"
+            },
+            {
+              "t": 70200,
+              "lat": 39.838,
+              "lon": -77.2311,
+              "face": 90,
+              "len": 70,
+              "depth": 170,
+              "row": "u-11corps-tablet",
+              "ease": "march"
+            }
+          ],
+          "alpha": [
+            [
+              63400,
+              0
+            ],
+            [
+              64400,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "barlow",
+          "name": "",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 65000,
+              "lat": 39.8312,
+              "lon": -77.2302,
+              "face": 70,
+              "len": 70,
+              "depth": 170,
+              "row": "u-ames-report"
+            },
+            {
+              "t": 73000,
+              "lat": 39.8394,
+              "lon": -77.2266,
+              "face": 90,
+              "len": 70,
+              "depth": 170,
+              "row": "u-11corps-tablet",
+              "ease": "march"
+            }
+          ],
+          "alpha": [
+            [
+              65000,
+              0
+            ],
+            [
+              66000,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "rodes",
+          "name": "Rodes's division",
+          "side": "c",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 68500,
+              "lat": 39.8568,
+              "lon": -77.2447,
+              "face": -90,
+              "len": 450,
+              "depth": 60,
+              "row": "c-rodes-report"
+            },
+            {
+              "t": 73800,
+              "lat": 39.8502,
+              "lon": -77.2447,
+              "face": -90,
+              "len": 450,
+              "depth": 60,
+              "row": "c-rodes-tablet",
+              "ease": "march"
+            }
+          ],
+          "alpha": [
+            [
+              68500,
+              0
+            ],
+            [
+              69500,
+              1
+            ]
+          ],
+          "named": [
+            [
+              69900,
+              74500
+            ]
+          ]
+        }
+      ],
+      "groups": [
+        {
+          "id": "eleventh",
+          "name": "Eleventh Corps",
+          "pieces": [
+            "amsberg",
+            "krzyz",
+            "barlow"
+          ],
+          "named": [
+            [
+              65400,
+              74500
+            ]
+          ]
         }
       ],
       "fixtures": [
@@ -4166,31 +4688,31 @@
           "end": {
             "top": {
               "c": [
-                -77.251542,
-                39.837718
+                -77.243,
+                39.8395
               ],
-              "z": 13.91,
+              "z": 13.75,
               "p": 0,
               "b": 0,
               "nc": [
-                -77.247631,
-                39.8372
+                -77.244,
+                39.8385
               ],
-              "n": 0.427
+              "n": 0.72
             },
             "tilt": {
               "c": [
-                -77.246803,
-                39.836199
+                -77.2425,
+                39.8385
               ],
-              "z": 14.48,
-              "p": 50,
+              "z": 13.9,
+              "p": 40,
               "b": -15,
               "nc": [
-                -77.247378,
-                39.837545
+                -77.243,
+                39.8365
               ],
-              "n": 0.916
+              "n": 0.8
             }
           }
         },
@@ -5118,36 +5640,6 @@
               "ease": "stop"
             }
           ],
-          "alpha": [
-            [
-              11000,
-              0
-            ],
-            [
-              12500,
-              1
-            ]
-          ],
-          "states": [
-            {
-              "kind": "fight",
-              "from": 31000,
-              "to": 46500
-            },
-            {
-              "kind": "broken",
-              "from": 46500,
-              "to": 50000
-            },
-            {
-              "kind": "waver",
-              "from": 50000,
-              "to": 69000,
-              "ramp": 600,
-              "sway": 0.5,
-              "stragglers": true
-            }
-          ],
           "named": [
             [
               17000,
@@ -5253,36 +5745,6 @@
               "depth": 40,
               "row": "u-schurz-cemetery",
               "ease": "stop"
-            }
-          ],
-          "alpha": [
-            [
-              11500,
-              0
-            ],
-            [
-              13000,
-              1
-            ]
-          ],
-          "states": [
-            {
-              "kind": "fight",
-              "from": 31000,
-              "to": 46500
-            },
-            {
-              "kind": "broken",
-              "from": 46500,
-              "to": 49500
-            },
-            {
-              "kind": "waver",
-              "from": 49500,
-              "to": 69500,
-              "ramp": 600,
-              "sway": 0.5,
-              "stragglers": true
             }
           ],
           "named": [
@@ -5410,36 +5872,6 @@
               "depth": 40,
               "row": "u-schurz-cemetery",
               "ease": "stop"
-            }
-          ],
-          "alpha": [
-            [
-              13500,
-              0
-            ],
-            [
-              15000,
-              1
-            ]
-          ],
-          "states": [
-            {
-              "kind": "fight",
-              "from": 37500,
-              "to": 44500
-            },
-            {
-              "kind": "broken",
-              "from": 44500,
-              "to": 48500
-            },
-            {
-              "kind": "waver",
-              "from": 48500,
-              "to": 70000,
-              "ramp": 600,
-              "sway": 0.5,
-              "stragglers": true
             }
           ],
           "named": [
@@ -5620,6 +6052,39 @@
             [
               71200,
               80200
+            ]
+          ]
+        },
+        {
+          "id": "rodes",
+          "name": "Rodes's division",
+          "side": "c",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.8502,
+              "lon": -77.2447,
+              "face": -90,
+              "len": 450,
+              "depth": 60,
+              "row": "c-rodes-tablet",
+              "ruling": "Where McPherson's Ridge leaves the division, on Oak Hill. It is one body until its brigades show in their own places, and it fades out as they fade in."
+            }
+          ],
+          "alpha": [
+            [
+              0,
+              1
+            ],
+            [
+              3500,
+              1
+            ],
+            [
+              6000,
+              0
             ]
           ]
         },
@@ -7681,7 +8146,7 @@
               "ease": "linear"
             },
             {
-              "t": 111200,
+              "t": 111800,
               "lat": 39.8175,
               "lon": -77.263,
               "face": -90,
@@ -7691,7 +8156,7 @@
               "ease": "linear"
             },
             {
-              "t": 114700,
+              "t": 115864,
               "lat": 39.81,
               "lon": -77.2625,
               "face": -85,
@@ -7716,7 +8181,7 @@
             ],
             [
               111700,
-              0
+              0.45
             ]
           ],
           "named": [
@@ -7795,7 +8260,7 @@
               "ease": "linear"
             },
             {
-              "t": 107700,
+              "t": 110000,
               "lat": 39.8175,
               "lon": -77.2598,
               "face": -90,
@@ -7805,7 +8270,7 @@
               "ease": "linear"
             },
             {
-              "t": 111200,
+              "t": 115864,
               "lat": 39.811,
               "lon": -77.259,
               "face": -85,
@@ -7825,18 +8290,34 @@
               1
             ],
             [
-              105200,
+              109700,
               1
             ],
             [
-              107700,
-              0
+              111700,
+              0.45
             ]
           ],
           "named": [
             [
               78100,
               82100
+            ]
+          ]
+        }
+      ],
+      "groups": [
+        {
+          "id": "longstreet",
+          "name": "Longstreet's men",
+          "pieces": [
+            "mclaws",
+            "hood"
+          ],
+          "named": [
+            [
+              109400,
+              115864
             ]
           ]
         }
@@ -9128,6 +9609,16 @@
               14100,
               20100
             ]
+          ],
+          "alpha": [
+            [
+              111700,
+              1
+            ],
+            [
+              113200,
+              0
+            ]
           ]
         },
         {
@@ -9171,6 +9662,16 @@
               15600,
               21600
             ]
+          ],
+          "alpha": [
+            [
+              111700,
+              1
+            ],
+            [
+              113200,
+              0
+            ]
           ]
         },
         {
@@ -9208,6 +9709,16 @@
               "row": "rt-detrobriand-tablet",
               "ease": "march"
             }
+          ],
+          "alpha": [
+            [
+              111700,
+              1
+            ],
+            [
+              113200,
+              0
+            ]
           ]
         },
         {
@@ -9295,6 +9806,16 @@
             [
               43400,
               53400
+            ]
+          ],
+          "alpha": [
+            [
+              111700,
+              1
+            ],
+            [
+              113200,
+              0
             ]
           ]
         },
@@ -10203,6 +10724,12 @@
                 1.0
               ],
               "row": "rt-ward-tablet"
+            },
+            {
+              "kind": "fading",
+              "from": 111700,
+              "to": 113200,
+              "row": "wf-humphreys-tablet"
             }
           ],
           "kind": ""
@@ -10498,7 +11025,9 @@
             "t": 51300,
             "side": "c",
             "row": "rt-benning-report"
-          }
+          },
+          "come": [12000, 13500],
+          "gone": [54800, 56300]
         },
         {
           "id": "hazlett",
@@ -10508,7 +11037,8 @@
             -77.236611
           ],
           "face": -150,
-          "row": "g-battery-d5-lrt"
+          "row": "g-battery-d5-lrt",
+          "come": [73400, 74600]
         },
         {
           "id": "latham",
@@ -13133,7 +13663,8 @@
             -77.246889
           ],
           "face": 205,
-          "row": "wf-9mass-tablet"
+          "row": "wf-9mass-tablet",
+          "gone": [47500, 49000]
         },
         {
           "id": "mcgilvery",
@@ -13143,7 +13674,8 @@
             -77.2475525
           ],
           "face": 200,
-          "row": "wf-mcgilvery-tablet"
+          "row": "wf-mcgilvery-tablet",
+          "gone": [47500, 49000]
         },
         {
           "id": "bigelow-trostle",
@@ -13153,7 +13685,9 @@
             -77.242472
           ],
           "face": 215,
-          "row": "wf-9mass-trostle"
+          "row": "wf-9mass-trostle",
+          "come": [49000, 50500],
+          "gone": [73400, 74900]
         }
       ],
       "marks": [
@@ -13232,7 +13766,7 @@
           "labels": [
             [
               70300,
-              76000
+              74900
             ]
           ],
           "row": "wf-barksdale-monument"
@@ -16476,12 +17010,15 @@
             ]
           ],
           "label": "Greene's breastworks",
+          "at": [39.8219, -77.21767],
+          "wideAt": [39.82127, -77.21854],
           "labels": [
             [
               36500,
               46500
             ]
           ],
+          "lit": [[36500, 43500]],
           "row": "f-cul-upper-works"
         },
         {
@@ -16513,22 +17050,10 @@
               -77.2166253
             ]
           ],
-          "row": "f-cul-lower-works"
-        },
-        {
-          "id": "lower-works-name",
-          "kind": "label",
-          "at": [
-            39.8169,
-            -77.2189
-          ],
           "label": "Captured works",
-          "labels": [
-            [
-              8500,
-              20400
-            ]
-          ],
+          "at": [39.81512, -77.22095],
+          "labels": [[8500, 20400]],
+          "lit": [[8500, 18400]],
           "row": "f-cul-lower-works"
         },
         {
@@ -17180,6 +17705,7 @@
       "title": "The Cannonade",
       "kicker": "Gettysburg \u00b7 July 3, 1863 \u00b7 About one in the afternoon",
       "endMs": 106952,
+      "note": "Alexander's account has the batteries in the cemetery limber up and withdraw. Major Thomas Osborn, who commanded the guns on Cemetery Hill, reported that none of his batteries showed a disposition to retire, so they stay on the map. Alexander later wrote that he had confused Cemetery Hill with Cemetery Ridge, and that the clump of trees given him as the point of attack was wrongly called the town's cemetery. Brown's battery did leave the line near those trees before the cannonade ended, as Hancock reported. No source says which guns he saw. Hunt names four fresh batteries, and Fitzhugh's is not drawn because its monument and Arnold's guns share the same ground.",
       "sentences": [
         {
           "at": 2400,
@@ -17290,7 +17816,7 @@
       "pieces": [
         {
           "id": "gibbon",
-          "name": "Gibbon",
+          "name": "Gibbon's division",
           "side": "u",
           "kind": "foot",
           "sized": "class",
@@ -17316,7 +17842,7 @@
         },
         {
           "id": "hays",
-          "name": "Hays",
+          "name": "Hays's division",
           "side": "u",
           "kind": "foot",
           "sized": "class",
@@ -17342,7 +17868,7 @@
         },
         {
           "id": "pickett",
-          "name": "Pickett",
+          "name": "Pickett's division",
           "side": "c",
           "kind": "foot",
           "sized": "class",
@@ -17396,7 +17922,7 @@
         },
         {
           "id": "pettigrew",
-          "name": "Pettigrew",
+          "name": "Pettigrew's division",
           "side": "c",
           "kind": "foot",
           "sized": "class",
@@ -17438,7 +17964,7 @@
         },
         {
           "id": "trimble",
-          "name": "Trimble",
+          "name": "Trimble's men",
           "side": "c",
           "kind": "foot",
           "sized": "class",
@@ -17577,7 +18103,10 @@
           "text": "Emmitsburg Road"
         }
       ],
+      "groups": [{"id": "fresh-batteries", "name": "Fresh batteries", "guns": ["cowan", "parsons"], "named": [[102400, 106952]]}],
       "guns": [
+        {"id": "cowan", "side": "u", "at": [39.812361, -77.235639], "face": 180, "come": [99400, 102400], "from": [39.8122, -77.2313], "row": "u-cowan", "ruling": "The way it came up is ours: Hunt has it reach the line and names no road, so it rolls in from the Taneytown Road side, behind the line."},
+        {"id": "parsons", "side": "u", "at": [39.8075456, -77.234897], "face": 180, "come": [99400, 102400], "from": [39.8074, -77.2313], "row": "u-parsons", "ruling": "The way it came up is ours: Hunt has it reach the line and names no road, so it rolls in from the Taneytown Road side, behind the line."},
         {
           "id": "woodruff",
           "side": "u",
@@ -17616,7 +18145,16 @@
             -77.235417
           ],
           "face": 180,
-          "row": "u-brown"
+          "row": "u-brown",
+          "ruling": "The way it left is ours: Hancock has it retire before the cannonade ended and names no road, so it rolls about 250 m east, toward the Taneytown Road.",
+          "gone": [
+            74800,
+            77800
+          ],
+          "to": [
+            39.8122,
+            -77.2325
+          ]
         },
         {
           "id": "rorty",
@@ -18705,7 +19243,7 @@
       "pieces": [
         {
           "id": "pickett",
-          "name": "Pickett",
+          "name": "Pickett's division",
           "side": "c",
           "kind": "foot",
           "sized": "class",
@@ -18817,7 +19355,7 @@
         },
         {
           "id": "pettigrew",
-          "name": "Pettigrew",
+          "name": "Pettigrew's division",
           "side": "c",
           "kind": "foot",
           "sized": "class",
@@ -18925,7 +19463,7 @@
         },
         {
           "id": "trimble",
-          "name": "Trimble",
+          "name": "Trimble's men",
           "side": "c",
           "kind": "foot",
           "sized": "class",
@@ -19028,7 +19566,7 @@
         },
         {
           "id": "gibbon",
-          "name": "Gibbon",
+          "name": "Gibbon's division",
           "side": "u",
           "kind": "foot",
           "sized": "class",
@@ -19067,7 +19605,7 @@
         },
         {
           "id": "hays",
-          "name": "Hays",
+          "name": "Hays's division",
           "side": "u",
           "kind": "foot",
           "sized": "class",
@@ -19333,6 +19871,9 @@
         }
       ],
       "guns": [
+        {"id": "cowan", "side": "u", "at": [39.812361, -77.235639], "face": 180, "row": "u-cowan"},
+        {"id": "parsons", "side": "u", "at": [39.8075456, -77.234897], "face": 180, "row": "u-parsons"},
+        {"id": "weir", "side": "u", "at": [39.8115, -77.23566], "face": 180, "come": [34500, 36500], "from": [39.8113, -77.2325], "row": "u-weir", "ruling": "The place is ours: the tablet has the battery move up to Webb's line and names no point, so it stands on the clear ground just south of Cowan's. Barnett puts a section of it possibly beside Arnold, north of the Angle. The monument near Rorty's is not where the tablet puts the fight. The way it came up is ours too."},
         {
           "id": "woodruff",
           "side": "u",
@@ -19481,6 +20022,7 @@
         }
       ],
       "effects": [
+        {"kind": "gunfire", "gun": "weir", "from": 37100, "every": 900, "count": 8},
         {
           "kind": "gunfire",
           "gun": "alexander-orchard",
@@ -19841,7 +20383,12 @@
               ],
               "z": 13.9,
               "p": 0,
-              "b": 0
+              "b": 0,
+              "nc": [
+                -77.238,
+                39.8115
+              ],
+              "n": 0.08
             },
             "tilt": {
               "c": [

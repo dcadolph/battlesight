@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { namedPeople, PERSON_ROOM_PX, personInView, scrollToShow, spokenAt } from './people.ts';
+import { namedPeople, nameParts, PERSON_ROOM_PX, personInView, scrollToShow, spokenAt } from './people.ts';
 import type { Chapter } from './types';
 
 test('a chapter names each person once, from the first time it names them', () => {
@@ -95,4 +95,17 @@ test('a name shows only while its person stands in the frame, clear of the edge 
     ['under a panel', [200, 550], false],
   ];
   for (const [name, at, want] of cases) assert.equal(personInView(at, 390, 700, [panel]), want, name);
+});
+
+test('a name that breaks across caption lines keeps a part on each line', () => {
+  const cases: { name: string; lines: string[]; want: string[] }[] = [
+    { name: 'Norman Cota', lines: ['Colonel Charles', 'Canham and Norman Cota land'], want: ['1:Norman Cota'] },
+    { name: 'Charles Canham', lines: ['Colonel Charles', 'Canham and Norman Cota land'], want: ['0:Charles', '1:Canham'] },
+    { name: 'Norman Cota', lines: ["General Norman", "Cota's command party"], want: ['0:Norman', '1:Cota'] },
+    { name: 'A B C', lines: ['x A', 'B', 'C y'], want: ['0:A', '1:B', '2:C'] },
+    { name: 'George Taylor', lines: ['Colonel Charles', 'Canham'], want: [] },
+  ];
+  for (const { name, lines, want } of cases) {
+    assert.deepEqual(nameParts(lines, name).map((p) => `${p.line}:${lines[p.line].slice(p.from, p.to)}`), want, name);
+  }
 });

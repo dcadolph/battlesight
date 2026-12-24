@@ -84,3 +84,25 @@ function fit(scroll: number, height: number, top: number, bottom: number): numbe
   if (bottom > scroll + height) return bottom - height;
   return scroll;
 }
+
+/** NamePart is the piece of a name on one caption line: the line, and where the piece starts and
+ * ends in it. */
+export interface NamePart {
+  line: number;
+  from: number;
+  to: number;
+}
+
+/** nameParts finds a name in a caption broken into lines at its spaces, one part for each line the
+ * name runs over, so a name that breaks across two lines keeps its link on both. */
+export function nameParts(lines: string[], name: string): NamePart[] {
+  const at = lines.join(' ').indexOf(name), parts: NamePart[] = [];
+  if (at < 0) return parts;
+  let start = 0;
+  lines.forEach((l, line) => {
+    const from = Math.max(0, at - start), to = Math.min(l.length, at + name.length - start);
+    if (from < to) parts.push({ line, from, to });
+    start += l.length + 1;
+  });
+  return parts;
+}

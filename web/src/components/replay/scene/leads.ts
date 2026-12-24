@@ -133,3 +133,132 @@ export function wholeNames(labels: { ok: boolean; group?: string }[]): boolean[]
   const cut = new Set(labels.filter((l) => !l.ok && l.group !== undefined).map((l) => l.group));
   return labels.map((l) => l.ok && !(l.group !== undefined && cut.has(l.group)));
 }
+
+/** UnitMark is what one unit draws: its body's outline, or its march's line when open. name lets two
+ * pieces of one unit, such as a company and its craft, count as one. faint marks one still fading in
+ * or out, and thing one that is no unit, such as an obstacle belt: neither can claim another's name. */
+export interface UnitMark {
+  id: string;
+  name?: string;
+  side: string;
+  pts: Pt[];
+  box: Box;
+  open?: boolean;
+  faint?: boolean;
+  thing?: boolean;
+}
+
+/** ptsBox returns the box around some points. */
+export function ptsBox(pts: Pt[]): Box {
+  const b: Box = [Infinity, Infinity, -Infinity, -Infinity];
+  for (const [x, y] of pts) {
+    b[0] = Math.min(b[0], x); b[1] = Math.min(b[1], y); b[2] = Math.max(b[2], x); b[3] = Math.max(b[3], y);
+  }
+  return b;
+}
+
+const boxPoint = (b: Box, [x, y]: Pt): Pt => [Math.max(b[0], Math.min(b[2], x)), Math.max(b[1], Math.min(b[3], y))];
+
+/** segPoint returns the point of a segment nearest to p. */
+function segPoint(a: Pt, b: Pt, p: Pt): Pt {
+  const dx = b[0] - a[0], dy = b[1] - a[1], n = dx * dx + dy * dy;
+  const u = n ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / n)) : 0;
+  return [a[0] + dx * u, a[1] + dy * u];
+}
+
+/** markGap returns the shortest way from a mark to a label's box: its length, 0 when they touch, and
+ * its ends on the mark and on the box. */
+export function markGap(b: Box, m: Pick<UnitMark, 'pts' | 'open'>): { d: number; line: [Pt, Pt] } {
+  const { pts, open } = m, corners: Pt[] = [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]];
+  let d = Infinity, line: [Pt, Pt] = [corners[0], corners[0]];
+  const take = (p: Pt, q: Pt) => { const n = Math.hypot(p[0] - q[0], p[1] - q[1]); if (n < d) { d = n; line = [p, q]; } };
+  if (!open && pts.length > 2 && inPoly(corners[0], pts)) return { d: 0, line };
+  for (let i = open && pts.length > 1 ? 1 : 0; i < pts.length; i++) {
+    const p = pts[(i || pts.length) - 1], q = pts[i];
+    if (segHitsBox(p, q, b)) return { d: 0, line: [q, boxPoint(b, q)] };
+    take(q, boxPoint(b, q));
+    take(p, boxPoint(b, p));
+    for (const c of corners) take(segPoint(p, q, c), c);
+  }
+  return { d, line };
+}
+
+/** Stand is how a label's box stands to the units: how far its own mark and the nearest other unit's
+ * are, whether it lies on the other side's mark, and the way from its own mark to it. */
+export interface Stand {
+  own: number;
+  other: number;
+  onEnemy: boolean;
+  gap: [Pt, Pt];
+}
+
+/** standOf reads a box that names unit id against every mark, or returns null when the unit draws no
+ * mark. Another unit is measured only as far out as the box's own unit, so other is Infinity when
+ * none is nearer than that. */
+export function standOf(b: Box, id: string, marks: UnitMark[]): Stand | null {
+  let own = Infinity, gap: [Pt, Pt] | null = null, name: string | undefined, side = '';
+  for (const m of marks) {
+    if (m.id !== id) continue;
+    const g = markGap(b, m);
+    if (g.d < own) { own = g.d; gap = g.line; }
+    name = m.name;
+    side = m.side;
+  }
+  if (!gap) return null;
+  let other = Infinity, onEnemy = false;
+  for (const m of marks) {
+    if (m.id === id || m.faint || m.thing || (name !== undefined && m.name === name)) continue;
+    const far = Math.hypot(Math.max(0, m.box[0] - b[2], b[0] - m.box[2]), Math.max(0, m.box[1] - b[3], b[1] - m.box[3]));
+    // A mark the box may lie on is always read, since a friend's under it does not hide a foe's.
+    if (far > own || (far > 0 && far >= other)) continue;
+    const { d } = markGap(b, m);
+    if (d <= own) other = Math.min(other, d);
+    if (d === 0 && m.side !== side) onEnemy = true;
+  }
+  return { own, other, onEnemy, gap };
+}
+
+/** STAND_PX is how much nearer another unit may be before a name reads as that unit's, so two
+ * columns on one road do not trade names over a hair. */
+export const STAND_PX = 0.5;
+
+/** readsOwn reports whether a name standing so, with no line, reads as its own unit's: its own mark is
+ * the nearest and it is off the other side's. */
+export function readsOwn(s: Stand | null, slack = STAND_PX): boolean {
+  return !s || (!s.onEnemy && s.own <= s.other + slack);
+}
+
+/** BAND_AT are the places along a body that its name's far spots stand off from, as parts of its
+ * length from the middle. */
+const BAND_AT = [0, -0.35, 0.35];
+
+/** bandSpots lists the far spots of a long body's name, nearest ring first: behind the body and then
+ * before it, off its middle and toward each end, then past its ends, straight and at a slant. a and b are the ends of its middle line, back a
+ * point behind its middle, and half its half depth, all on the screen. Each spot is a shift from
+ * at, and an alignment, as leadSpots gives. */
+export function bandSpots(a: Pt, b: Pt, back: Pt, half: number, at: Pt): [number, number, number][] {
+  const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  let nx = back[0] - mx, ny = back[1] - my;
+  if (len > 1) {
+    const ux = -(b[1] - a[1]) / len, uy = (b[0] - a[0]) / len, k = ux * nx + uy * ny < 0 ? -1 : 1;
+    nx = ux * k; ny = uy * k;
+  }
+  const n = Math.hypot(nx, ny) || 1, out: [number, number, number][] = [];
+  nx /= n; ny /= n;
+  // Along the body, from a to b. It is across the way back, so a body seen end on has one too.
+  const s = (b[0] - a[0]) * ny - (b[1] - a[1]) * nx < 0 ? -1 : 1, ax = ny * s, ay = -nx * s;
+  const put = (x: number, y: number, dx: number) => out.push([x - at[0], y - at[1], Math.abs(dx) > 0.3 ? Math.sign(dx) : 0]);
+  for (const ring of LEAD_RINGS) {
+    for (const k of [1, -1]) for (const u of BAND_AT) put(mx + (b[0] - a[0]) * u + nx * k * (half + ring), my + (b[1] - a[1]) * u + ny * k * (half + ring), nx * k);
+    for (const e of [1, -1]) for (const k of [0, 1, -1]) {
+      const c = k ? Math.SQRT1_2 : 1, dx = ax * e * c + nx * k * c, dy = ay * e * c + ny * k * c;
+      put(mx + ax * e * (len / 2) + dx * ring, my + ay * e * (len / 2) + dy * ring, dx);
+    }
+  }
+  return out;
+}
+
+/** trimLine returns a line with LEAD_GAP left at both ends, or null when it is too short to draw. */
+export function trimLine([p, q]: [Pt, Pt]): [Pt, Pt] | null {
+  return leadLine(p, [q[0], q[1], q[0], q[1]], 0);
+}

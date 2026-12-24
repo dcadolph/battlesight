@@ -311,7 +311,7 @@ export interface SceneDocument extends Cited {
  * formed, a bend stays bent, a gap stays open, a faded line is gone. A line forms from its first
  * point to its last. A bend moves the points to line, point for point. A break opens gap, as
  * shares of the line's length from its first point, from its middle outward. A fade takes the
- * whole line and its name out together. */
+ * whole line and its name out together, or with a gap only that part of the line. */
 export interface HeldState extends Cited {
   kind: 'forming' | 'bent' | 'broken' | 'fading';
   from: number;
@@ -451,6 +451,9 @@ export interface Hold {
 /** A place name on the wider field. */
 export interface Place {
   at: LatLon;
+  /** Where the name's words stand when units cover the place itself, tied back to it by a short
+   * line that ends in a dot. */
+  words?: LatLon;
   text: string;
   size?: number;
 }

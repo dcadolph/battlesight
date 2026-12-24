@@ -11,12 +11,14 @@ import { cardAlpha, cardEnd, cardFrames, cardShift } from './card';
 import { EDGE_COVER_MS, edgesFor, edgeWordAlpha, nextEdgeSpot } from './compass';
 import type { EdgeSpot } from './compass';
 import { drawHeldLines } from './draw-held';
+import { HIDDEN, isSaid, SAID_PLACE_RANK, SAID_RANK, SAID_TOWN_RANK, UNIT_RANK } from './lookahead';
+import type { Cand, PlanItem } from './lookahead';
 import { clipLine, drawKitEffects, drawKitMovers, drawKitWorks } from './draw-kit';
 import type { KitFrame } from './draw-kit';
 import { clamp, frameOf, hash, io, keepsName, lerp, pieceAt, seg, sentenceAt, spring, toLatLon, toXY, windowAlpha } from './engine';
 import type { Frame, PieceAt } from './engine';
 import { isKit, kitSize } from './kit';
-import { inFrame, inPoly, labelTries, wholeNames, leadLine, leadSpots, sameSpot, segHitsBox, segHitsPoly, segsCross, shownShift, takeSpot, LEAD_HOLD_MS, RETURN_MS, type NameSpot } from './leads';
+import { inFrame, inPoly, labelTries, wholeNames, bandSpots, leadLine, leadSpots, ptsBox, readsOwn, sameSpot, segHitsBox, segHitsPoly, segsCross, shownShift, standOf, STAND_PX, takeSpot, trimLine, LEAD_HOLD_MS, RETURN_MS, type NameSpot, type Stand, type UnitMark } from './leads';
 import { musketDots } from './musket';
 import type { TitleLines } from './acts';
 import { nameParts, personInView } from './people';
@@ -27,6 +29,7 @@ import type { PlotNames } from './plotnames';
 import { rallyAt, routColors } from './rout';
 import { inWindows, nameSide, routeAt, routeTowns, sideOrder } from './route';
 import type { NameSide } from './route';
+import { placesIn, saidIn } from './said';
 import { trackRing } from './track';
 import type { Chapter, Fixture, LatLon, Mark, Piece, Rig, Scene } from './types';
 
@@ -93,10 +96,14 @@ interface LabelOpts {
    * as one, so half a name never shows. */
   group?: string;
   /** lead, when given, holds further spots tried after spots, each drawn with a thin line back to
-   * x and y that starts from px out, so a key name with no room beside its piece still shows. */
-  lead?: { spots: [number, number, number][]; from: number };
+   * x and y that starts from px out, so a key name with no room beside its piece still shows. With
+   * body set, the line runs to the nearest point of the unit's own mark instead. */
+  lead?: { spots: [number, number, number][]; from: number; body?: boolean };
+  /** tie is the point a ground name's words belong to when they stand away from it: a short line
+   * runs back to it and ends in a dot. */
+  tie?: Pt;
 }
-interface Queued {
+export interface Queued {
   key: string;
   text: string;
   x: number;
@@ -115,7 +122,16 @@ interface Shown extends NameSpot {
   lead?: boolean;
   out?: boolean;
   room?: number;
+  /** lost is since when a planned name has not had its planned spot. */
+  lost?: number;
 }
+
+/** PLACE_RANK is a place name's rank while no sentence says it, under every other name's. */
+const PLACE_RANK = 1;
+/** isPlace reports whether a rank is a place name's, which keeps off every unit. */
+const isPlace = (rank: number): boolean => rank <= PLACE_RANK || rank === SAID_PLACE_RANK;
+/** LOST_MS is how long a planned name waits for its spot before it looks for another. */
+const LOST_MS = 500;
 
 const SERIF = '"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif';
 const SANS = '-apple-system, Inter, Arial, sans-serif';
@@ -136,7 +152,10 @@ const PHONE_PX = 520;
  * slides to a new one, so no name hops as the camera moves. Ground labels use the previous frame's
  * layout. */
 export class LabelLayer {
-  private queue: Queued[] = [];
+  protected queue: Queued[] = [];
+  /** guide returns the spots the look ahead planned for a name now, best first, or nothing for a
+   * name it did not plan. */
+  guide: ((key: string) => number[] | undefined) | null = null;
   private seen = new Map<string, Shown>();
   private clock = 0;
   /** snap shows the final layout at once, for a jump or a still. */
@@ -149,7 +168,9 @@ export class LabelLayer {
   owned = true;
   /** visible holds last frame's upright labels shown at over a sixth of full strength, with the
    * piece each names, for the label sweep's body and title card rules. */
-  visible: { text: string; box: Box; owner?: string }[] = [];
+  visible: { text: string; box: Box; owner?: string; id?: string; rank: number; line: boolean }[] = [];
+  /** marks holds last frame's unit marks, for the count of names that stand nearer another unit. */
+  marks: UnitMark[] = [];
   /** bodies holds last frame's unit bodies with the piece each belongs to, for the label sweep. */
   bodies: { owner: string; poly: Pt[] }[] = [];
   /** drawn holds last frame's upright labels shown at over half strength, for the label sweep. */
@@ -171,7 +192,9 @@ export class LabelLayer {
       // A label faded out keeps its last offset, so it is not drawn at all, as in flush.
       const s = this.seen.get(key), a = (o.alpha ?? 1) * (s ? s.v : 1);
       const [sx, sy] = s ? shownShift(s, performance.now()) : [0, 0];
-      if (a > 0.01) d.drawLabel(text, x + (o.spots ? sx : 0), y + sy, { ...o, alpha: a });
+      const lx = x + (o.spots ? sx : 0);
+      if (a > 0.01 && o.tie) drawTie(d, o.tie, d.labelBox(text, lx, y + sy, o), a);
+      if (a > 0.01) d.drawLabel(text, lx, y + sy, { ...o, alpha: a });
     }
   }
 
@@ -180,8 +203,12 @@ export class LabelLayer {
   flush(d: Drawer, chrome: Box[], bodies: Pt[][], bands: Pt[][] = []): void {
     const now = performance.now(), step = this.clock ? Math.min(1, (now - this.clock) / 180) : 1;
     this.clock = now;
-    const items = this.queue.splice(0).sort((a, b) => b.rank - a.rank || a.i - b.i);
-    const placed: Box[] = [...chrome], lines: [Pt, Pt][] = [];
+    // A name with a planned spot goes before others of its rank, so none takes its place.
+    const plans = new Map(this.queue.map((q) => [q, this.guide && planned(q) ? this.guide(q.key) : undefined]));
+    const sure = (q: Queued) => ((plans.get(q)?.[0] ?? HIDDEN) >= 0 ? 0 : 1);
+    const items = this.queue.splice(0).sort((a, b) => b.rank - a.rank || sure(a) - sure(b) || a.i - b.i);
+    // gaps holds the way from each unit to its name where no line shows it, which no other name may cut.
+    const placed: Box[] = [...chrome], lines: [Pt, Pt][] = [], gaps: [Pt, Pt][] = [];
     const found: { q: Queued; ok: boolean; dy: number; dx: number; lead?: boolean }[] = [];
     const hit = (b: Box) => placed.some((c) => Math.min(b[2], c[2]) - Math.max(b[0], c[0]) > 0 && Math.min(b[3], c[3]) - Math.max(b[1], c[1]) > 0);
     for (const q of items) {
@@ -219,7 +246,14 @@ export class LabelLayer {
         const owner = this.owned ? q.o.owner : undefined;
         const onOther = (b: Box) => owner !== undefined && bodies.some((p) => { const o = d.ownerOf.get(p); return o !== undefined && o !== owner && rectHitsPoly(b, p); });
         const open = (b: Box) => !edgeCut(b) && !hit(b) && !lines.some(([a, c]) => segHitsBox(a, c, b));
-        const free = (b: Box) => open(b) && !onOther(b) && !((q.rank === 1 || q.o.avoid) && (bodies.some((p) => rectHitsPoly(b, p)) || bands.some((p) => rectHitsPoly(b, p))));
+        // A name with no line stands nearest its own unit, off the other side's marks, and with no
+        // other name between. On a line it need only keep off the other side's marks.
+        const unit = unitOf(q), names = placed.length > chrome.length;
+        const stand = (b: Box) => (unit === undefined ? null : standOf(b, unit, d.marks));
+        const reads = (b: Box, s: Stand | null) => readsOwn(s, LIVE_STAND_PX) &&
+          !(q.rank >= UNIT_RANK && gaps.some(([a, c]) => segHitsBox(a, c, b))) &&
+          !(s && names && s.own > 0 && placed.slice(chrome.length).some((c) => segHitsBox(s.gap[0], s.gap[1], c)));
+        const free = (b: Box) => open(b) && !onOther(b) && !((isPlace(q.rank) || q.o.avoid) && (bodies.some((p) => rectHitsPoly(b, p)) || bands.some((p) => rectHitsPoly(b, p))));
         // The spot the label holds is tried first, so it moves only when that spot is taken. One on a
         // leader line goes back beside its piece once the line has stood a while.
         const was = this.snap ? undefined : this.seen.get(q.key), held = was && was.v > 0.01 && !was.out ? was : undefined;
@@ -233,8 +267,11 @@ export class LabelLayer {
             const ex = q.o.serif ? 0 : b1[0] < 4 ? 4 - b1[0] : b1[2] > d.W - 4 ? d.W - 4 - b1[2] : 0;
             for (const sl of slides([b1[0] + ex, b1[1], b1[2] + ex, b1[3]])) {
               const b: Box = [b1[0] + ex + sl, b1[1], b1[2] + ex + sl, b1[3]];
-              if (may(mx + ex + sl, my) && fits(b)) {
+              if (!may(mx + ex + sl, my) || !fits(b)) continue;
+              const s = stand(b);
+              if (reads(b, s)) {
                 placed.push(b);
+                if (s && s.own > 0) gaps.push(s.gap);
                 dx = mx + ex + sl;
                 dy = my;
                 ok = true;
@@ -245,18 +282,16 @@ export class LabelLayer {
         };
         // A leader line stays on the screen and off the chrome, every label, every other line, and
         // every piece but its own.
-        const tryLeads = (may: (mx: number, my: number) => boolean) => {
+        const tryLeads = (may: (mx: number, my: number) => boolean, anywhere = false) => {
           if (!q.o.lead) return;
           const w = raw[2] - raw[0], cx = (raw[0] + raw[2]) / 2, cy = (raw[1] + raw[3]) / 2, at: Pt = [q.x, q.y];
-          const clear = ([a, c]: [Pt, Pt]) => [a, c].every(([x, y]) => x >= 0 && x <= d.W && y >= 0 && y <= d.H) &&
-            !placed.some((b) => segHitsBox(a, c, b)) && !lines.some(([e, f]) => segsCross(a, c, e, f)) &&
-            !bodies.some((p) => !inPoly(at, p) && segHitsPoly(a, c, p));
           for (const [sx, sy, al] of q.o.lead.spots) {
             const mx = q.x + sx + (al * w) / 2 - cx, my = q.y + sy - cy;
             const b: Box = [raw[0] + mx, raw[1] + my, raw[2] + mx, raw[3] + my];
             if (!may(mx, my) || b[0] < 4 || b[2] > d.W - 4 || !free(b)) continue;
-            const l = leadLine(at, b, q.o.lead.from);
-            if (!l || !clear(l)) continue;
+            if (!anywhere && stand(b)?.onEnemy) continue;
+            const l = leadOf(d, q, b);
+            if (!l || !leadClear(d, at, l, placed, lines, bodies, owner)) continue;
             placed.push(b);
             lines.push(l);
             dx = mx;
@@ -266,24 +301,40 @@ export class LabelLayer {
             return;
           }
         };
-        if (held?.lead && now - held.at < LEAD_HOLD_MS) tryLeads(holds);
+        const plan = plans.get(q);
+        for (const id of plan ?? []) {
+          const c = plan![0] !== HIDDEN && id >= 0 && !ok ? spotAt(d, q, id, chrome) : null;
+          if (!c || edgeCut(c.box) || !(q.o.soft ? open(c.box) : free(c.box))) continue;
+          const s = stand(c.box);
+          if (c.line ? s?.onEnemy && q.rank !== SAID_RANK : !reads(c.box, s)) continue;
+          if (c.line && !leadClear(d, [q.x, q.y], c.line, placed, lines, bodies, owner)) continue;
+          placed.push(c.box);
+          if (c.line) lines.push(c.line);
+          else if (s && s.own > 0) gaps.push(s.gap);
+          dx = c.dx; dy = c.dy; lead = !!c.line; ok = true;
+        }
+        const seenAs = this.seen.get(q.key);
+        if (seenAs) seenAs.lost = plan && !ok ? seenAs.lost ?? now : undefined;
+        // A name the plan lets go stays only while its last spot does. One whose planned spot is taken
+        // waits a little before it looks for another by itself. One the sentence says never waits.
+        const wait = !!plan && !ok && !isSaid(q.rank) && (plan[0] === HIDDEN || (!this.snap && !!seenAs && now - seenAs.lost! < LOST_MS));
+        if (!ok && held?.lead && now - held.at < LEAD_HOLD_MS) tryLeads(holds);
         if (!ok && held && !held.lead) trySpots(free, holds);
-        if (!ok) trySpots(free, any);
-        if (!ok && held?.lead) tryLeads(holds);
-        if (!ok) tryLeads(any);
-        if (!ok && q.o.soft && held) trySpots(open, holds);
-        if (!ok && q.o.soft) trySpots(open, any);
+        if (!ok && !wait) trySpots(free, any);
         // A unit's name first looks for a spot off its own body; labelTries gives the order.
         const onOwn = (b: Box) => owner !== undefined && bodies.some((p) => d.ownerOf.get(p) === owner && rectHitsPoly(b, p));
         const tries = q.o.spots ? [] : q.o.group ? [{ dy: 0, strict: false }] : labelTries(q.o.alts ?? [], lh, owner !== undefined);
-        const base = dx, order = [...tries.filter((x) => held && (x.strict || owner === undefined)).map((x) => ({ ...x, may: holds })), ...tries.map((x) => ({ ...x, may: any }))];
+        const base = dx, order = [...tries.filter((x) => held && (x.strict || owner === undefined)).map((x) => ({ ...x, may: holds })), ...(wait ? [] : tries.map((x) => ({ ...x, may: any })))];
         for (const { dy: dd, strict, may } of order) {
           if (ok) break;
           const b1: Box = [b0[0], b0[1] + dd, b0[2], b0[3] + dd];
           for (const sx of slides(b1)) {
             const b: Box = [b1[0] + sx, b1[1], b1[2] + sx, b1[3]];
-            if (may(base + sx, dd) && free(b) && !(strict && onOwn(b))) {
+            if (!may(base + sx, dd) || !free(b) || (strict && onOwn(b))) continue;
+            const s = stand(b);
+            if (reads(b, s)) {
               placed.push(b);
+              if (s && s.own > 0) gaps.push(s.gap);
               dy = dd;
               dx = base + sx;
               ok = true;
@@ -291,6 +342,12 @@ export class LabelLayer {
             }
           }
         }
+        if (!ok && held?.lead) tryLeads(holds);
+        if (!ok && !wait) tryLeads(any);
+        // A name the sentence says takes the nearest line it can get, even over the other side's.
+        if (!ok && q.rank === SAID_RANK) tryLeads(any, true);
+        if (!ok && q.o.soft && held) trySpots(open, holds);
+        if (!ok && !wait && q.o.soft) trySpots(open, any);
       }
       // A place name that gave way comes back only once its room has stayed clear, so it does not
       // blink as units pass over it.
@@ -326,22 +383,145 @@ export class LabelLayer {
     this.leads = [];
     this.shown = [];
     this.visible = [];
+    this.marks = d.marks;
     this.bodies = bodies.flatMap((poly) => { const owner = d.ownerOf.get(poly); return owner === undefined ? [] : [{ owner, poly }]; });
     for (const q of items.sort((a, b) => a.i - b.i)) {
       const la = (q.o.alpha ?? 1) * (q.s?.v ?? 0), [sx, sy] = q.s ? shownShift(q.s, now) : [0, 0], x = q.x + sx, y = q.y + sy;
       if (q.s && la > 0.01) this.shown.push(d.labelBox(q.text, x, y, q.o));
-      const line = !q.ground && q.s?.lead && q.o.lead && la > 0.01 ? leadLine([q.x, q.y], d.labelBox(q.text, x, y, q.o), q.o.lead.from) : null;
+      // Ground names lie under the units, so a unit on the place would hide the dot. It then draws
+      // again, over the unit.
+      const tie = q.ground && la > 0.01 ? q.o.tie : undefined, e = TIE_DOT_PX + 1;
+      if (tie && bodies.some((p) => rectHitsPoly([tie[0] - e, tie[1] - e, tie[0] + e, tie[1] + e], p))) drawTie(d, tie, d.labelBox(q.text, x, y, q.o), la);
+      const line = !q.ground && q.s?.lead && q.o.lead && la > 0.01 ? leadOf(d, q, d.labelBox(q.text, x, y, q.o)) : null;
       if (line) {
         const [[ax, ay], [bx, by]] = line, g = d.g;
         g.save(); g.globalAlpha = la; g.lineCap = 'round'; g.beginPath(); g.moveTo(ax, ay); g.lineTo(bx, by);
         g.lineWidth = 3; g.strokeStyle = 'rgba(10,14,26,0.6)'; g.stroke(); g.lineWidth = 1.2; g.strokeStyle = 'rgba(255,255,255,0.85)'; g.stroke(); g.restore();
-        if (la > 0.5 && q.o.id) this.leads.push({ id: q.o.id, line, box: d.labelBox(q.text, x, y, q.o) });
+        const id = q.o.id ?? q.o.owner;
+        if (la > 0.5 && id) this.leads.push({ id, line, box: d.labelBox(q.text, x, y, q.o) });
       }
       if (!q.ground && q.s && q.s.v > 0.01) d.drawLabel(q.text, x, y, { ...q.o, alpha: (q.o.alpha ?? 1) * q.s.v });
       if (q.s && q.o.rot === undefined && (q.o.alpha ?? 1) * q.s.v > 0.5) this.drawn.push({ text: q.text, box: d.labelBox(q.text, x, y, q.o) });
-      if (q.s && q.o.rot === undefined && (q.o.alpha ?? 1) * q.s.v > 0.16) this.visible.push({ text: q.text, box: d.labelBox(q.text, x, y, q.o), owner: q.o.owner });
+      if (q.s && q.o.rot === undefined && (q.o.alpha ?? 1) * q.s.v > 0.16) this.visible.push({ text: q.text, box: d.labelBox(q.text, x, y, q.o), owner: q.o.owner, id: q.o.id, rank: q.rank, line: !!line });
     }
   }
+}
+
+/** planned reports whether the look ahead sets a label's spot: an upright event or unit name, or a
+ * route town's or a spoken place's while it ranks with them. */
+function planned(q: Queued): boolean {
+  return q.rank >= UNIT_RANK && (!q.ground || !!q.o.spots || q.rank === SAID_PLACE_RANK) && q.o.rot === undefined && q.o.group === undefined;
+}
+
+/** LIVE_STAND_PX is the slack a shown name has before it reads as a nearer unit's. It is over the
+ * plan's, so a name does not leave its planned spot for a hair between two steps. */
+const LIVE_STAND_PX = 2;
+
+/** unitOf returns the unit a label names, or undefined for an event's or a place's. */
+function unitOf(q: Queued): string | undefined {
+  return q.ground || q.rank < UNIT_RANK || q.rank > SAID_RANK ? undefined : q.o.owner ?? q.o.id;
+}
+
+/** leadOf returns the line from a label's box back to its piece, or null when it is too close. */
+function leadOf(d: Drawer, q: Queued, b: Box): [Pt, Pt] | null {
+  const s = q.o.lead?.body && q.o.owner !== undefined ? standOf(b, q.o.owner, d.marks) : null;
+  return s ? trimLine(s.gap) : q.o.lead?.body ? null : leadLine([q.x, q.y], b, q.o.lead?.from ?? 0);
+}
+
+/** LEAD_ID and TRY_ID are where the ids of leader spots and of line shifts start. SLIDE_ID is added
+ * for the same spot slid left off the chrome, and twice that for right. */
+const LEAD_ID = 100;
+const TRY_ID = 200;
+const SLIDE_ID = 1000;
+
+/** spotAt returns the place a label's numbered spot has now, or null when it has no such spot. */
+function spotAt(d: Drawer, q: Queued, id: number, chrome: Box[]): Omit<Cand, 'cost'> | null {
+  const slide = Math.floor(id / SLIDE_ID), n = id % SLIDE_ID, raw = d.labelBox(q.text, q.x, q.y, q.o);
+  const w = raw[2] - raw[0], cx = (raw[0] + raw[2]) / 2, cy = (raw[1] + raw[3]) / 2;
+  let dx = 0, dy = 0;
+  if (n >= TRY_ID) {
+    const lh = raw[3] - raw[1] + 3, t = labelTries(q.o.alts ?? [], lh, q.o.owner !== undefined).filter((x) => !x.strict)[n - TRY_ID];
+    if (!t || q.o.spots) return null;
+    dy = t.dy;
+  } else {
+    const s = n >= LEAD_ID ? q.o.lead?.spots[n - LEAD_ID] : q.o.spots?.[n];
+    if (!s) return null;
+    dx = q.x + s[0] + (s[2] * w) / 2 - cx;
+    dy = q.y + s[1] - cy;
+  }
+  const lead = n >= LEAD_ID && n < TRY_ID;
+  if (!q.o.serif && !lead) dx += raw[0] + dx < 4 ? 4 - raw[0] - dx : raw[2] + dx > d.W - 4 ? d.W - 4 - raw[2] - dx : 0;
+  const at = (x: number): Box => [raw[0] + x, raw[1] + dy, raw[2] + x, raw[3] + dy];
+  if (slide) {
+    if (q.o.serif || lead) return null;
+    const b = at(dx), c = chrome.find((k) => Math.min(b[2], k[2]) > Math.max(b[0], k[0]) && Math.min(b[3], k[3]) > Math.max(b[1], k[1]));
+    const sx = !c ? 0 : slide === 1 ? c[0] - 4 - b[2] : c[2] + 4 - b[0];
+    if (Math.abs(sx) > w / 2 || b[0] + sx < 4 || b[2] + sx > d.W - 4) return null;
+    dx += sx;
+  }
+  const box = at(dx);
+  if (!lead) return { id, dx, dy, box };
+  const line = leadOf(d, q, box);
+  return line && box[0] >= 4 && box[2] <= d.W - 4 ? { id, dx, dy, box, line } : null;
+}
+
+/** leadClear reports whether a leader line stays on the screen and off every label, every other
+ * line, and every piece but its own. */
+function leadClear(d: Drawer, at: Pt, [a, c]: [Pt, Pt], placed: Box[], lines: [Pt, Pt][], bodies: Pt[][], owner?: string): boolean {
+  return [a, c].every(([x, y]) => x >= 0 && x <= d.W && y >= 0 && y <= d.H) && !placed.some((b) => segHitsBox(a, c, b)) &&
+    !lines.some(([e, f]) => segsCross(a, c, e, f)) && !bodies.some((p) => !(owner !== undefined ? d.ownerOf.get(p) === owner : inPoly(at, p)) && segHitsPoly(a, c, p));
+}
+
+/** PLAN_ROOM_PX is the room a planned spot likes to keep from what it must not touch, so what moves
+ * between two steps does not take it. TIGHT_COST is what a spot with less room costs. */
+const PLAN_ROOM_PX = 2;
+const TIGHT_COST = 0.2;
+
+/** PlanLayer lists each name's open spots in place of laying the names out, for the look ahead. */
+export class PlanLayer extends LabelLayer {
+  /** open holds the last frame's names and the spots open to each. */
+  open = new Map<string, PlanItem>();
+
+  override flush(d: Drawer, chrome: Box[], bodies: Pt[][], bands: Pt[][] = []): void {
+    this.open = new Map();
+    const e = PLAN_ROOM_PX, hits = (b: Box, c: Box) => Math.min(b[2], c[2]) > Math.max(b[0], c[0]) && Math.min(b[3], c[3]) > Math.max(b[1], c[1]);
+    for (const q of this.queue.splice(0)) {
+      if (!planned(q) || q.o.gone || (q.o.alpha ?? 1) <= 0.02) continue;
+      const cands: Cand[] = [], owner = q.o.owner, near = isPlace(q.rank) || !!q.o.avoid;
+      const tries = q.o.spots ? 0 : labelTries(q.o.alts ?? [], 1, owner !== undefined).filter((x) => !x.strict).length;
+      const ids = [...(q.o.spots ?? []).map((_, k) => k), ...(q.o.lead?.spots ?? []).map((_, k) => LEAD_ID + k), ...Array.from({ length: tries }, (_, k) => TRY_ID + k)];
+      ids.forEach((id, order) => {
+        const c0 = spotAt(d, q, id, chrome);
+        if (!c0) return;
+        const slid = chrome.some((c) => hits(c0.box, c)) && !c0.line;
+        for (const c of slid ? [spotAt(d, q, id + SLIDE_ID, chrome), spotAt(d, q, id + 2 * SLIDE_ID, chrome)] : [c0]) {
+          if (!c) continue;
+          const b = c.box, r: Box = [b[0] - e, b[1] - e, b[2] + e, b[3] + e];
+          if (q.o.serif && (b[0] < 0 || b[2] > d.W)) continue;
+          if (chrome.some((k) => hits(b, k))) continue;
+          const onAny = (x: Box) => (owner !== undefined && bodies.some((p) => { const o = d.ownerOf.get(p); return o !== undefined && o !== owner && rectHitsPoly(x, p); })) ||
+            (near && (bodies.some((p) => rectHitsPoly(x, p)) || bands.some((p) => rectHitsPoly(x, p))));
+          const tight = onAny(r), over = tight && onAny(b);
+          if (over && (!q.o.soft || c.line)) continue;
+          if (c.line && !leadClear(d, [q.x, q.y], c.line, chrome, [], bodies, owner)) continue;
+          const unit = unitOf(q), s = unit === undefined ? null : standOf(b, unit, d.marks);
+          if (c.line ? s?.onEnemy && q.rank !== SAID_RANK : !readsOwn(s)) continue;
+          if (!c.line && s && s.own > 0) c.gap = s.gap;
+          const shaky = c.line ? !!s?.onEnemy : !readsOwn(s, STAND_PX - PLAN_ROOM_PX) && s!.other < Infinity;
+          const own = owner !== undefined && bodies.some((p) => d.ownerOf.get(p) === owner && rectHitsPoly(b, p));
+          cands.push({ ...c, cost: order * 0.002 + (over || (c.line && shaky) ? 0.5 : tight || shaky ? TIGHT_COST : 0) + (own ? 0.15 : 0) + (c.line ? 0.12 : 0) + (slid ? 0.05 : 0) });
+        }
+      });
+      this.open.set(q.key, { rank: q.rank, i: q.i, cands });
+    }
+  }
+}
+
+/** seatCaption sets the caption's box for the input's own time, which drawFrame reads a frame
+ * behind. */
+export function seatCaption(input: DrawInput, fs: FrameState): void {
+  const { chapter: ch } = input, d = new Drawer(input.g, input.width, input.height, input.project, frameOf(input.scene, ch));
+  fs.captionBox = drawCaption(d, ch, input.t, new Map((ch.marks ?? []).map((m) => [m.id, m]))).box;
 }
 
 /** rectHitsPoly reports whether a label box touches a screen outline. */
@@ -399,6 +579,9 @@ export class Drawer {
   /** lines holds the outlines of long thin marks, such as obstacle bands, that labels keep off
    * but leader lines may cross. */
   readonly lines: Pt[][] = [];
+  /** marks holds what each unit draws, and names each unit's name by its id. */
+  readonly marks: UnitMark[] = [];
+  names = new Map<string, string | undefined>();
   /** strokes holds the works drawn as lines, such as walls and wire, which the edge words keep off. */
   readonly strokes: Pt[][] = [];
   private readonly project: Project;
@@ -439,6 +622,11 @@ export class Drawer {
     return this.cut(pts, true)[0] ?? [];
   }
 
+  /** mark notes what a unit draws at a strength, so a name stands nearest its own unit. */
+  mark(id: string, side: string, pts: Pt[], alpha: number, kind: { open?: boolean; thing?: boolean } = {}): void {
+    if (pts.length && alpha > 0.02) this.marks.push({ id, name: this.names.get(id), side, pts, box: ptsBox(pts), faint: alpha <= 0.3, ...kind });
+  }
+
   /** measure sets the pixels per meter from 200 m across the given frame point, and leaves it as it
    * is when that ground is behind the camera. */
   measure(at: Pt): void {
@@ -465,8 +653,9 @@ export class Drawer {
   /** fillBody fills an outline with its side's stroke, or the stroke given, and a soft shadow. */
   fillBody(pts: Outline, fill: string, alpha: number, dashed: boolean, side: string, stroke?: string): void {
     const g = this.g, ring = [...pts.front, ...pts.rear.slice().reverse()];
+    const o = alpha > 0.02 ? this.ring(ring) : [];
+    if (this.owner !== undefined) this.mark(this.owner, side, o, alpha);
     if (alpha > 0.3) {
-      const o = this.ring(ring);
       if (o.length) this.outlines.push(o);
       if (this.owner !== undefined) this.ownerOf.set(o, this.owner);
     }
@@ -538,6 +727,20 @@ export class Drawer {
   }
 }
 
+/** TIE_DOT_PX is the size of the dot a tied name's line ends in. */
+const TIE_DOT_PX = 2.6;
+
+/** drawTie draws the short line from a place to its name's words, with a dot on the place. */
+function drawTie(d: Drawer, at: Pt, box: Box, alpha: number): void {
+  const g = d.g, line = leadLine(at, box, 0);
+  g.save(); g.globalAlpha = alpha; g.lineCap = 'round';
+  for (const [w, style] of [[3, 'rgba(14,20,13,0.7)'], [1.2, 'rgba(239,228,200,0.9)']] as const) {
+    if (line) { g.beginPath(); g.moveTo(...at); g.lineTo(...line[1]); g.lineWidth = w; g.strokeStyle = style; g.stroke(); }
+    g.beginPath(); g.arc(at[0], at[1], TIE_DOT_PX + (w > 2 ? 1 : 0), 0, 7); g.fillStyle = style; g.fill();
+  }
+  g.restore();
+}
+
 /** upright turns a text angle so the text never reads upside down. */
 function upright(a: number): number {
   while (a > Math.PI / 2) a -= Math.PI;
@@ -588,11 +791,12 @@ function drawTrack(d: Drawer, line: Pt[], share: number): void {
 export function drawGround(d: Drawer, L: LabelLayer, ch: Chapter, t: number, f: Frame): void {
   const g = d.g;
   L.ground = true;
+  const said = placesIn(ch)[sentenceAt(ch.sentences, t)];
   // A track goes down first, so every name on the ground reads over it.
   for (const fx of ch.fixtures ?? []) if (fx.kind === TRACK) drawTrack(d, (fx.line ?? []).map((p) => toXY(f, p)), fx.laid ? seg(t, fx.laid[0], fx.laid[1]) : 1);
   for (const p of ch.places ?? []) {
-    const [x, y] = d.PG(p.at);
-    if (x > -80 && x < d.W + 80 && y > -20 && y < d.H + 20) L.add(d, p.text, x, y, { serif: true, caps: true, size: p.size }, 1);
+    const at = d.PG(p.at), [x, y] = p.words ? d.PG(p.words) : at;
+    if (x > -80 && x < d.W + 80 && y > -20 && y < d.H + 20) L.add(d, p.text, x, y, { serif: true, caps: true, size: p.size, tie: p.words && at }, said?.has(p.text) ? SAID_PLACE_RANK : PLACE_RANK);
   }
   for (const n of ch.names ?? []) {
     const a = d.PG(n.a), b = d.PG(n.b), [x, y] = d.PG(n.at ?? [(n.a[0] + n.b[0]) / 2, (n.a[1] + n.b[1]) / 2]);
@@ -777,10 +981,15 @@ function drawMusket(d: Drawer, scene: Scene, ch: Chapter, states: Map<string, Pi
 }
 
 /** TOWN_RANK is a route town's name's rank: over a place name, so a town a row dates keeps its
- * name where a nearby place would take the room, and under a unit's name. Inside a town's
- * priority windows it takes TOWN_FIRST_RANK, over route and unit names and under events. */
+ * name where a nearby place would take the room, and under a unit's name. While the sentence says
+ * it, it takes SAID_TOWN_RANK, over the units said, since they have more spots. Inside a town's
+ * priority windows it takes TOWN_FIRST_RANK, over route and unit names, said or not, and under
+ * events. */
 const TOWN_RANK = 1.5;
-const TOWN_FIRST_RANK = 2.5;
+const TOWN_FIRST_RANK = 2.7;
+
+/** ROUTE_LINE_PX is how far a route's name moves for a line of room. */
+const ROUTE_LINE_PX = 24;
 
 /** drawRoutes draws each march route as a headed ribbon: the path between reached towns dashed
  * and lighter, since it is ours, each reached town a solid dot, since a row places it, and a
@@ -788,7 +997,8 @@ const TOWN_FIRST_RANK = 2.5;
  * beside it. Every town's name lies on the ground from the start, once however many routes meet
  * it and however often one comes back to it. */
 function drawRoutes(d: Drawer, L: LabelLayer, scene: Scene, ch: Chapter, t: number): void {
-  const g = d.g, wide = d.phone ? 4 : 5, routes = ch.routes ?? [];
+  const g = d.g, wide = d.phone ? 4 : 5, routes = ch.routes ?? [], now = sentenceAt(ch.sentences, t);
+  const said = saidIn(ch)[now], saidTowns = placesIn(ch)[now];
   const ats = routes.map((r) => routeAt(r, t));
   // The town each head rests on, if any: the last one reached, while the head has not left it.
   const rests = ats.map((at) => (at.head && at.path.length === at.reached ? at.reached - 1 : -1));
@@ -805,7 +1015,7 @@ function drawRoutes(d: Drawer, L: LabelLayer, scene: Scene, ch: Chapter, t: numb
     const spot = ([px, py]: Pt): [number, number, number] => [px - lx + cx0 - lx, py - ly + cy0 - ly, 0];
     const spots = [spot([lx, ly]), spot([lx, ly - lh]), spot([lx, ly + lh]), ...sideOrder(side).slice(1).map((s) => spot(anchor(s)))];
     L.ground = true;
-    L.add(d, w.name, lx, ly, { ...o, spots }, inWindows(w.priority, t) ? TOWN_FIRST_RANK : TOWN_RANK);
+    L.add(d, w.name, lx, ly, { ...o, spots }, inWindows(w.priority, t) ? TOWN_FIRST_RANK : saidTowns?.has(w.name) ? SAID_TOWN_RANK : TOWN_RANK);
     L.ground = false;
   }
   routes.forEach((r, ri) => {
@@ -814,7 +1024,9 @@ function drawRoutes(d: Drawer, L: LabelLayer, scene: Scene, ch: Chapter, t: numb
     const [cr, cg, cb] = sideInk(scene, r.side), light = (k: number) => Math.round(k + (255 - k) * 0.35);
     g.save(); g.lineCap = 'butt'; g.lineJoin = 'round'; g.setLineDash(ROUTE_DASH);
     g.strokeStyle = 'rgba(10,14,26,0.55)'; g.lineWidth = wide + 3;
-    d.trace(d.cutG(at.path)); g.stroke();
+    const path = d.cutG(at.path);
+    d.trace(path); g.stroke();
+    for (const run of path) d.mark('route-' + r.id, r.side, run, 1, { open: true });
     g.strokeStyle = `rgba(${light(cr)},${light(cg)},${light(cb)},0.85)`; g.lineWidth = wide;
     g.stroke();
     g.restore();
@@ -829,7 +1041,9 @@ function drawRoutes(d: Drawer, L: LabelLayer, scene: Scene, ch: Chapter, t: numb
     g.restore();
     // The head's box, from its tip back along the way it came, which labels keep off.
     const bx = hx - Math.cos(a) * s * 0.55, by = hy - Math.sin(a) * s * 0.55;
-    d.outlines.push([[bx - s * 0.7, by - s * 0.7], [bx + s * 0.7, by - s * 0.7], [bx + s * 0.7, by + s * 0.7], [bx - s * 0.7, by + s * 0.7]]);
+    const tip: Pt[] = [[bx - s * 0.7, by - s * 0.7], [bx + s * 0.7, by - s * 0.7], [bx + s * 0.7, by + s * 0.7], [bx - s * 0.7, by + s * 0.7]];
+    d.outlines.push(tip);
+    d.mark('route-' + r.id, r.side, tip, 1);
     for (let i = 0; i < at.reached; i++) {
       const [x, y] = d.PG(r.towns[i].at);
       g.fillStyle = `rgb(${cr},${cg},${cb})`; g.strokeStyle = '#0a0e1a'; g.lineWidth = 1.6;
@@ -837,11 +1051,16 @@ function drawRoutes(d: Drawer, L: LabelLayer, scene: Scene, ch: Chapter, t: numb
       d.outlines.push([[x - 6, y - 6], [x + 6, y - 6], [x + 6, y + 6], [x - 6, y + 6]]);
     }
     // The route's name lies below the head, and below the dot when the head rests on a town, so
-    // it clears a town name set beside the dot. A head off the stage gets no name, so none is
+    // it clears a town name set beside the dot. With no room there it goes above or beside the
+    // head, and last farther out on a short line, so columns that meet each keep a name. A head off the stage gets no name, so none is
     // pinned to the edge away from its column. A route with name windows shows it only inside
     // them.
     const na = windowAlpha(r.named, t, 500, ch.endMs);
-    if (r.name && na > 0.02 && hx >= 0 && hx <= d.W && hy >= 0 && hy <= d.H) L.add(d, r.name, bx, (rests[ri] >= 0 ? Math.max(by, hy) : by) + s + 8, { id: 'route-' + r.id, alpha: na }, 2);
+    if (r.name && na > 0.02 && hx >= 0 && hx <= d.W && hy >= 0 && hy <= d.H) {
+      const gap = s + 8, low = (rests[ri] >= 0 ? Math.max(0, hy - by) : 0) + gap, side = s + 6;
+      const spots: [number, number, number][] = [[0, low, 0], [0, -gap, 0], [side, 0, 1], [-side, 0, -1], [0, low + ROUTE_LINE_PX, 0], [0, -gap - ROUTE_LINE_PX, 0]];
+      L.add(d, r.name, bx, by, { id: 'route-' + r.id, alpha: na, spots, lead: { spots: leadSpots(gap), from: s } }, said?.has(r.name) ? SAID_RANK : UNIT_RANK);
+    }
   });
 }
 
@@ -1017,6 +1236,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   const { g, width: W, height: H, project, scene, chapter: ch, t } = input;
   const f = frameOf(scene, ch);
   const d = new Drawer(g, W, H, project, f);
+  d.names = new Map([...ch.pieces.map((p) => [p.id, p.name] as const), ...(ch.routes ?? []).map((r) => ['route-' + r.id, r.name] as const)]);
   const L = fs.labels;
   const hot: Hotspot[] = [];
   g.clearRect(0, 0, W, H);
@@ -1312,13 +1532,17 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
     if (m.person && t >= m.t && t < last) hot.push(drawPersonBadge(d, mx + (d.phone ? 14 : 12), my - 12, seg(t, m.t, m.t + 400) * (1 - seg(t, last - 400, last)), m));
   }
 
-  // Unit names inside their windows, behind each body.
+  // Unit names inside their windows, behind each body. One the sentence says goes before the rest.
+  const said = saidIn(ch)[sentenceAt(ch.sentences, t)];
   for (const p of line) {
     if (!p.name) continue;
     const st = states.get(p.id)!, al = st.alpha * windowAlpha(p.named ?? [], t, 500, ch.endMs);
     if (al <= 0.02 || !keepsName(p, t)) continue;
     const a = (st.face * Math.PI) / 180, back = st.depth / 2 + 46, [x, y] = d.P(st.x - Math.cos(a) * back, st.y - Math.sin(a) * back);
-    L.add(d, p.name, x, y, { alpha: al, owner: p.id, gone: !inFrame(d.P(st.x, st.y), W, H, panels) }, 2);
+    // With no room behind the body, or another unit nearer, it stands farther off on a short line.
+    const mid = d.P(st.x, st.y), hx = (Math.sin(a) * st.len) / 2, hy = (-Math.cos(a) * st.len) / 2;
+    const spots = bandSpots(d.P(st.x - hx, st.y - hy), d.P(st.x + hx, st.y + hy), [x, y], (st.depth * d.ppm) / 2, [x, y]);
+    L.add(d, p.name, x, y, { alpha: al, owner: p.id, gone: !inFrame(mid, W, H, panels), lead: { spots, from: 0, body: true } }, said?.has(p.name) ? SAID_RANK : UNIT_RANK);
   }
 
   // While the title shows, the labels under it give way, so no place or unit name prints through

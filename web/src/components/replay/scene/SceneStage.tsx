@@ -46,6 +46,7 @@ import { addPeriodLayers, applyTerrain, groundKey, groundStyle, TERRAIN_EXAGGERA
 import type { PeriodBundle } from './ground';
 import { registerMender, mendedURL } from './heights';
 import { makeProjector } from './project';
+import { Rehearsal } from './rehearse';
 import type { Project } from './project';
 import { actOf, chipText, nextLabel, railLabels, shownWidth, titleLines } from './acts';
 import { darkAt, NIGHT_FADE_MS, nightFilter } from './night';
@@ -106,6 +107,9 @@ function camMode(L: { flat: boolean; mode: CamMode }): CamMode {
   return L.flat && L.mode === 'story' ? 'top' : L.mode;
 }
 
+/** SCALE_ROOM_PX is the width the scale and its label may grow to. */
+const SCALE_ROOM_PX = 112;
+
 /** viewAt returns the camera for the loop's time and mode at a map width, fitted to the stage left
  * below the top bar and the strip. */
 function viewAt(ch: Chapter, L: { t: number; flat: boolean; mode: CamMode; fit: number }, widthPx: number): Rig {
@@ -127,6 +131,7 @@ interface Loop {
   fs: FrameState;
   /** chrome holds the screen boxes, in canvas px, that labels keep clear of. */
   chrome: Box[];
+  planChrome: Box[];
   /** stopAt pauses play when scene time reaches it. Only the gate sets it. */
   stopAt: number | null;
   /** carry is the play time summed across frames, read only by the pure control. */
@@ -379,6 +384,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
   const mapRef = useRef<maplibregl.Map | null>(null);
   const narrRef = useRef<Narration | null>(null);
   const projRef = useRef<Project | null>(null);
+  const lookRef = useRef<Rehearsal | null>(null);
   const [loop0] = useState<Loop>(() => ({
     t: t0,
     playing: false,
@@ -390,7 +396,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
     ready: false,
     hot: [],
     fs: newFrameState(),
-    chrome: [],
+    chrome: [], planChrome: [],
     stopAt: null,
     carry: 0,
     rec: null,
@@ -628,6 +634,12 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
       if (r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden') add(r.left, r.top, r.right, r.bottom);
     });
     loop.current.chrome = boxes;
+    // The look ahead plans round the scale at its widest and the strip's whole row, so neither a
+    // zoom nor a change of hour sets the names out again.
+    const grown = root.querySelector('[data-scale]')?.getBoundingClientRect(), row = root.querySelector('[data-strip]')?.getBoundingClientRect();
+    loop.current.planChrome = [...boxes.filter((b) => ![grown, row].some((r) => r && r.width > 0 && b[0] >= r.left - c.left - 1 && b[2] <= r.right - c.left + 1 && b[1] >= r.top - c.top - 1 && b[3] <= r.bottom - c.top + 1)),
+      ...(grown && grown.width > 0 ? [[grown.left - c.left, grown.top - c.top, grown.left - c.left + SCALE_ROOM_PX, grown.bottom - c.top] as Box] : []),
+      ...(row && row.width > 0 ? [[row.left - c.left, row.top - c.top, row.right - c.left, row.bottom - c.top] as Box] : [])];
   }, []);
   useLayoutEffect(measureChrome);
 
@@ -703,7 +715,8 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
     // A kit picture that arrives after a still frame draws that frame again.
     const offArt = onKitArt(() => map.triggerRepaint());
     const fast = makeProjector(map, off.has('exag') ? 1 / TERRAIN_EXAGGERATION : 1);
-    const stop = fast.stop;
+    const stop = fast.stop, look = new Rehearsal();
+    lookRef.current = look;
     const project: Project = off.has('fastproj')
       ? (lon, lat) => {
           const p = map.project([lon, lat]);
@@ -748,6 +761,11 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
       const gg = list ? recorder(g, list) : g;
       // The card control leaves the title card at its usual height, whatever stands there.
       const views = off.has('cardmove') ? undefined : { key: `${camMode(L)}|${L.fit}`, at: (t: number) => viewAt(ch, { ...L, t }, map.getContainer().clientWidth) };
+      if (views && L.follow && !L.swapping && !off.has('look')) {
+        const boxes = L.planChrome.map((b) => b.map((v) => Math.round(v / 24)).join()).join(';');
+        look.step([ch.id, W, H, views.key, !!map.getTerrain()].join('|'), boxes, { width: W, height: H, scene, chapter: ch, chrome: L.planChrome, card: cardRef.current ?? undefined, views }, fast.ahead);
+        look.lead(L.fs.labels, L.t);
+      } else L.fs.labels.guide = null;
       L.hot = drawFrame({ g: gg, width: W, height: H, project, scene, chapter: ch, t: L.t, chrome: L.chrome, bearing: map.getBearing(), card: cardRef.current ?? undefined, views, veiled: L.swapping }, L.fs);
       // The pure control: a puff that drifts with play time summed across frames, so a scrubbed
       // frame and a played one at the same time differ.
@@ -1061,7 +1079,9 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
       play: (v: boolean) => gate.current.setPlaying(v),
       t: () => L.t,
       labels: () => L.fs.labels.drawn,
+      look: () => lookRef.current?.cost,
       visible: () => L.fs.labels.visible,
+      marks: () => L.fs.labels.marks,
       bodies: () => L.fs.labels.bodies,
       card: () => L.fs.card,
       draws: () => fps.current.draw,
@@ -1229,7 +1249,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
               <div className="relative">
                 {/* The scale bar and compass hold the stage's top left. */}
                 <div data-scale-row className={`flex items-start justify-between gap-4 ${!wide && panelOpen ? 'invisible' : ''}`} style={{ textShadow: '0 1px 2px rgba(0,0,0,0.85)' }}>
-                  <div data-ui data-chrome="" className="flex shrink-0 flex-col items-start gap-0.5 pt-0.5" aria-label="Scale">
+                  <div data-ui data-chrome="" data-scale className="flex shrink-0 flex-col items-start gap-0.5 pt-0.5" aria-label="Scale">
                     <span ref={scaleTextEl} className="text-[10px] font-semibold text-[#efe4c8]/85 sm:text-[11px]" />
                     <div ref={scaleBarEl} className="h-[5px] border-x-2 border-b-2 border-[#efe4c8]/85 shadow-[0_1px_2px_rgba(0,0,0,0.6)]" style={{ width: 0 }} />
                     {/* The compass: a needle and its N, turned with the camera so the N marks north. */}

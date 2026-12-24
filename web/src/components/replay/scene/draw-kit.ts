@@ -9,10 +9,12 @@ import { luminance } from '../look';
 import { inView } from './behind';
 import { bodyPoints, bodyRing, faceVector, markRing } from './body';
 import type { Drawer, LabelLayer } from './draw';
-import { hash, io, pieceAt, seg, toXY, windowAlpha } from './engine';
+import { hash, io, pieceAt, seg, sentenceAt, toXY, windowAlpha } from './engine';
 import type { Frame, PieceAt } from './engine';
 import { artTurn, BLOCK_CASE_PX, BLOCK_HALO_PX, blockDepthPx, blockHalf, burnAt, CASE_DARK, CASE_LIGHT, craftYaw, DECK_LIFT, fadeRuns, flameTongues, grazeAt, groundShot, hullTurn, isKit, KIT_ART, KIT_MARK_DEPTH_PX, KIT_PLAN, KIT_TWO_TONE, kitSize, LOSS_PARTS, looseAlpha, lostParts, noise, shotsAt, smokeAt, SORTIE_PX, sortieAt, spanRing, tankUnder, tideEdge, wakeFoam, zigzag } from './kit';
 import { inFrame, leadSpots } from './leads';
+import { SAID_RANK, UNIT_RANK } from './lookahead';
+import { saidIn } from './said';
 import { RIM_PAD, rimAlpha, rimField, rimStep } from './rim';
 import type { Chapter, Fire, KitKind, LatLon, Piece, Scene, Surf } from './types';
 
@@ -222,6 +224,10 @@ function image(name: string): HTMLImageElement | null {
   }
   return im.complete && im.naturalWidth > 0 ? im : null;
 }
+
+/** noPaint holds the canvases that paint nothing, which the look ahead draws on. Pictures drawn there
+ * give their boxes and make no tints or rims, which are slow and would never be seen. */
+export const noPaint = new WeakSet<CanvasRenderingContext2D>();
 
 /** loadKitArt loads every kit picture and resolves once all have loaded or failed. */
 export function loadKitArt(): Promise<void> {
@@ -448,7 +454,7 @@ function softSprite(rgb: string): HTMLCanvasElement {
 
 /** puff draws a soft puff of a color at x and y, rx by ry px, at opacity a. */
 function puff(g: CanvasRenderingContext2D, rgb: string, x: number, y: number, rx: number, ry: number, a: number): void {
-  if (a <= 0.004 || rx <= 0.2 || ry <= 0.2) return;
+  if (a <= 0.004 || rx <= 0.2 || ry <= 0.2 || noPaint.has(g)) return;
   g.globalAlpha = Math.min(1, a);
   g.drawImage(softSprite(rgb), x - rx, y - ry, 2 * rx, 2 * ry);
 }
@@ -458,7 +464,7 @@ function puff(g: CanvasRenderingContext2D, rgb: string, x: number, y: number, rx
  * copy of itself for a shadow, which is cheaper than the canvas shadow for many pictures. */
 function drawSmall(g: CanvasRenderingContext2D, name: string, fill: string, x: number, y: number, size: number, rot: number, alpha: number): void {
   const im = image(name);
-  if (!im || alpha <= 0.01) return;
+  if (!im || alpha <= 0.01 || noPaint.has(g)) return;
   const ar = im.naturalWidth / im.naturalHeight, w = ar >= 1 ? size : size * ar, h = ar >= 1 ? size / ar : size;
   g.save();
   g.translate(x, y);
@@ -528,6 +534,8 @@ function pictureLayers(g: CanvasRenderingContext2D, name: string, fill: string, 
   // The light rim starts half a px inside the dark one's edge, so no ground shows between them.
   const outer = () => rim(name, im, RING_LIGHT, rimStep(Math.max(0, dark - 0.5) / k), rimStep((dark + light) / k), false);
   const cs = Math.abs(Math.cos(rot)), sn = Math.abs(Math.sin(rot)), hw = (w * cs + h * sn) / 2 + pad, hh = (w * sn + h * cs) / 2 + pad;
+  const none = () => {}, box: Box = [x - hw, y - hh, x + hw, y + hh];
+  if (noPaint.has(g)) return { shadow: none, ring: none, body: none, box };
   return {
     // The outermost layer casts the shadow, and the layers over it lay clean on top with none.
     shadow: () => { if (light > 0) stamp(outer(), held, true); },
@@ -536,7 +544,7 @@ function pictureLayers(g: CanvasRenderingContext2D, name: string, fill: string, 
       if (dark > 0) stamp(rim(name, im, CASE_DARK, 0, rimStep(dark / k), alpha < 1), held, false);
       stamp(KIT_TWO_TONE.has(name) ? tintTwo(name, im, ink(fill)) : tint(name, im, ink(fill)), alpha, !(light > 0));
     },
-    box: [x - hw, y - hh, x + hw, y + hh],
+    box,
   };
 }
 
@@ -746,7 +754,8 @@ function splitBlock(ring: Pt[], gone: number[], last: number[]): Pick<Block, 'pa
 }
 
 /** nameKit queues a kit piece's name inside its windows, on spots touching the piece, then on
- * spots further out with a line back to it, as the compiled stage lays out unit names. */
+ * spots further out with a line back to it, as the compiled stage lays out unit names. One the
+ * sentence says goes before the rest. */
 function nameKit(k: KitFrame, p: Piece, st: PieceAt, at: Pt, reach: number): void {
   if (!p.name || !inFrame(at, k.d.W, k.d.H, k.chrome)) return;
   const al = st.alpha * windowAlpha(p.named ?? [], k.t, 500, k.ch.endMs);
@@ -756,7 +765,8 @@ function nameKit(k: KitFrame, p: Piece, st: PieceAt, at: Pt, reach: number): voi
   // goes under or over the craft, or further out with a line.
   const spots: [number, number, number][] = [[0, v, 0], [0, -v, 0]];
   if (p.kind !== 'craft') spots.push([h, 0, 1], [-h, 0, -1], [c, c + 9, 1], [-c, c + 9, -1], [c, -c - 9, 1], [-c, -c - 9, -1]);
-  k.L.add(k.d, p.name, at[0], at[1], { alpha: al, avoid: true, spots, id: p.id, lead: { spots: leadSpots(reach), from: reach } }, 2);
+  k.L.add(k.d, p.name, at[0], at[1], { alpha: al, avoid: true, spots, id: p.id, lead: { spots: leadSpots(reach), from: reach } },
+    saidIn(k.ch)[sentenceAt(k.ch.sentences, k.t)]?.has(p.name) ? SAID_RANK : UNIT_RANK);
 }
 
 /** clipLine returns the part of a screen line inside the canvas, or null when none is. */
@@ -779,6 +789,7 @@ export function clipLine([a, b]: [Pt, Pt], W: number, H: number): [Pt, Pt] | nul
 /** record notes a drawn kit item for the gates and, when shut is set, keeps labels off it. */
 function record(k: KitFrame, item: Omit<KitDrawn, 'alpha'>, alpha: number, shut = true): void {
   kitDrawn.push({ ...item, alpha });
+  k.d.mark(item.id, item.side, item.ring ?? boxRing(item.box), alpha, { thing: item.kind === 'obstacles' });
   if (shut && alpha > 0.3) k.d.outlines.push(boxRing(item.box));
 }
 
@@ -1068,6 +1079,7 @@ export function drawKitMovers(k: KitFrame): void {
     if (kind === 'company') {
       const { ring } = blocks.get(p.id)!, sector = (p.margin ?? 0) > 0;
       if (alpha > 0.3) d.outlines.push(ring);
+      d.mark(p.id, p.side, ring, alpha);
       // The gates' box is the block as drawn, casing and halo included.
       const ext = BLOCK_CASE_PX[d.phone ? 1 : 0] + BLOCK_HALO_PX[d.phone ? 1 : 0], rb = ringBox(ring), box: Box = [rb[0] - ext, rb[1] - ext, rb[2] + ext, rb[3] + ext];
       kitDrawn.push({ id: p.id, kind, art: '', side: p.side, mark: sz.mark && !sector, box, px: sector ? Math.hypot(ring[1][0] - ring[0][0], ring[1][1] - ring[0][1]) : sz.px, ring, alpha });

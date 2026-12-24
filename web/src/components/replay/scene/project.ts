@@ -7,19 +7,28 @@ import maplibregl from 'maplibre-gl';
 
 import { toScreen } from './behind';
 import { TERRAIN_SOURCE } from './ground';
+import type { Rig } from './types';
 
 /** Grid spacing of the cached height nodes, in degrees. */
 const GRID = 0.0001;
 
 /** The parts of MapLibre's internals the projection reads. Present in 5.24. */
+interface Transform {
+  zoom: number;
+  tileZoom: number;
+  width: number;
+  height: number;
+  worldSize: number;
+  _pixelMatrix3D?: ArrayLike<number>;
+  clone: () => Transform;
+  setCenter: (c: maplibregl.LngLat) => void;
+  setZoom: (z: number) => void;
+  setPitch: (p: number) => void;
+  setBearing: (b: number) => void;
+  setElevation: (e: number) => void;
+}
 interface Internals {
-  transform: {
-    zoom: number;
-    width: number;
-    height: number;
-    worldSize: number;
-    _pixelMatrix3D?: ArrayLike<number>;
-  };
+  transform: Transform;
   terrain?: {
     getElevationForLngLatZoom: (ll: maplibregl.LngLat, z: number) => number;
     tileManager: { maxzoom: number };
@@ -32,7 +41,7 @@ export type Project = (lon: number, lat: number) => [number, number];
 /** makeProjector returns the map's fast projection and a stop function. The height cache clears
  * whenever a terrain tile arrives. heightScale multiplies the heights read, and is 1 except in
  * the ground-lock gate's control. */
-export function makeProjector(map: maplibregl.Map, heightScale = 1): { project: Project; stop: () => void } {
+export function makeProjector(map: maplibregl.Map, heightScale = 1): { project: Project; ahead: (v: Rig) => Project; stop: () => void } {
   const elev = new Map<number, number>();
   const onData = (e: maplibregl.MapSourceDataEvent) => {
     if (e.sourceId === TERRAIN_SOURCE && e.tile) elev.clear();
@@ -48,17 +57,35 @@ export function makeProjector(map: maplibregl.Map, heightScale = 1): { project: 
     }
     return v;
   };
-  const project: Project = (lon, lat) => {
-    const tr = m.transform;
-    if (!m.terrain || !tr._pixelMatrix3D) {
-      const p = map.project([lon, lat]);
-      return [p.x, p.y];
-    }
-    const z = Math.min(m.terrain.tileManager.maxzoom, Math.max(0, Math.floor(tr.zoom)));
-    const fi = lat / GRID, fj = lon / GRID, i = Math.floor(fi), j = Math.floor(fj), a = fi - i, b = fj - j;
-    const e = heightScale * ((node(i, j, z) * (1 - b) + node(i, j + 1, z) * b) * (1 - a) + (node(i + 1, j, z) * (1 - b) + node(i + 1, j + 1, z) * b) * a);
+  // on projects a point at height e.
+  const on = (tr: Transform, lon: number, lat: number, e: number): [number, number] => {
+    if (!tr._pixelMatrix3D) return [0, 0];
     const c = maplibregl.MercatorCoordinate.fromLngLat([lon, lat]);
     return toScreen(tr._pixelMatrix3D, c.x * tr.worldSize, c.y * tr.worldSize, e, tr.width, tr.height);
   };
-  return { project, stop: () => map.off('data', onData) };
+  const through = (tr: Transform, lon: number, lat: number): [number, number] => {
+    if (!m.terrain) return on(tr, lon, lat, 0);
+    const z = Math.min(m.terrain.tileManager.maxzoom, Math.max(0, Math.floor(tr.zoom)));
+    const fi = lat / GRID, fj = lon / GRID, i = Math.floor(fi), j = Math.floor(fj), a = fi - i, b = fj - j;
+    const e = heightScale * ((node(i, j, z) * (1 - b) + node(i, j + 1, z) * b) * (1 - a) + (node(i + 1, j, z) * (1 - b) + node(i + 1, j + 1, z) * b) * a);
+    return on(tr, lon, lat, e);
+  };
+  const project: Project = (lon, lat) => {
+    const tr = m.transform;
+    if (m.terrain && tr._pixelMatrix3D) return through(tr, lon, lat);
+    const p = map.project([lon, lat]);
+    return [p.x, p.y];
+  };
+  // ahead projects as the map will once its camera stands at v, with the camera's middle set on the
+  // ground as the map sets it.
+  const ahead = (v: Rig): Project => {
+    const tr = m.transform.clone(), c = new maplibregl.LngLat(v.c[0], v.c[1]);
+    tr.setCenter(c);
+    tr.setZoom(v.z);
+    tr.setPitch(v.p);
+    tr.setBearing(v.b);
+    tr.setElevation(m.terrain ? m.terrain.getElevationForLngLatZoom(c, tr.tileZoom) : 0);
+    return (lon, lat) => through(tr, lon, lat);
+  };
+  return { project, ahead, stop: () => map.off('data', onData) };
 }

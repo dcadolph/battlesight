@@ -5,8 +5,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { GLIDE_MS, inFrame, inPoly, labelTries, LEAD_GAP, LEAD_RINGS, leadLine, leadSpots, segHitsBox, segHitsPoly, segsCross, shownShift, takeSpot, wholeNames } from './leads.ts';
-import type { Box, LabelTry, NameSpot, Pt } from './leads.ts';
+import { bandSpots, GLIDE_MS, inFrame, inPoly, labelTries, LEAD_GAP, LEAD_RINGS, leadLine, leadSpots, markGap, ptsBox, readsOwn, segHitsBox, segHitsPoly, segsCross, shownShift, standOf, takeSpot, wholeNames } from './leads.ts';
+import type { Box, LabelTry, NameSpot, Pt, UnitMark } from './leads.ts';
 
 test('leadSpots tries the near ring first, below before above, aligned away from the piece', () => {
   const s = leadSpots(10);
@@ -93,4 +93,66 @@ test('a point is in the frame only on the stage and under no chrome', () => {
   assert.ok(!inFrame([200, 30], 390, 615, chrome));
   assert.ok(!inFrame([-1, 300], 390, 615, chrome));
   assert.ok(!inFrame([391, 300], 390, 615, chrome));
+});
+
+const mark = (id: string, side: string, pts: Pt[], more: Partial<UnitMark> = {}): UnitMark => ({ id, side, pts, box: ptsBox(pts), ...more });
+const bar = (y: number): Pt[] => [[0, y], [100, y], [100, y + 10], [0, y + 10]];
+
+test('markGap measures a box to an outline or an open line, and is 0 when they touch', () => {
+  const g = markGap([20, 30, 60, 45], { pts: bar(0) });
+  assert.equal(g.d, 20);
+  assert.equal(g.line[0][1], 10);
+  assert.equal(g.line[1][1], 30);
+  // A box wholly inside an outline touches it, and one inside the bend of an open line does not.
+  assert.equal(markGap([40, 3, 50, 7], { pts: bar(0) }).d, 0);
+  const bend: Pt[] = [[0, 0], [100, 0], [100, 100]];
+  assert.equal(markGap([20, 40, 40, 60], { pts: bend, open: true }).d, 40);
+  // A small mark over a wide box is measured to the box's side, not to its corners.
+  assert.equal(markGap([0, 0, 200, 20], { pts: [[95, 30], [105, 30], [105, 40], [95, 40]] }).d, 10);
+  assert.equal(markGap([0, 0, 10, 10], { pts: [[13, 14]], open: true }).d, 5);
+});
+
+test('a name reads as its own only when its own unit is the nearest', () => {
+  const marks = [mark('a', 'c', bar(0)), mark('b', 'c', bar(40))];
+  assert.ok(readsOwn(standOf([20, 14, 60, 28], 'a', marks)));
+  assert.ok(!readsOwn(standOf([20, 24, 60, 38], 'a', marks)));
+  // Past the other unit, which then stands between.
+  assert.ok(!readsOwn(standOf([20, 60, 60, 74], 'a', marks)));
+  // A unit that draws nothing sets no rule.
+  assert.equal(standOf([20, 60, 60, 74], 'z', marks), null);
+  assert.ok(readsOwn(null));
+});
+
+test('a name never lies on the other side, and may share its own road with a friend', () => {
+  const road: Pt[] = [[0, 0], [200, 0]];
+  const friend = [mark('a', 'c', road, { open: true }), mark('b', 'c', road, { open: true })];
+  assert.ok(readsOwn(standOf([20, 5, 60, 19], 'a', friend)));
+  const foe = [mark('a', 'c', road, { open: true }), mark('b', 'u', road, { open: true })];
+  assert.ok(readsOwn(standOf([20, 5, 60, 19], 'a', foe)));
+  const s = standOf([20, -5, 60, 9], 'a', foe)!;
+  assert.ok(s.onEnemy);
+  assert.ok(!readsOwn(s));
+  // A friend's mark under the name too does not hide the foe's.
+  assert.ok(standOf([20, -5, 60, 9], 'a', [mark('a', 'c', road, { open: true }), mark('d', 'c', road, { open: true }), mark('b', 'u', road, { open: true })])!.onEnemy);
+});
+
+test('faint marks, things, and pieces of the same name claim nobody else\'s name', () => {
+  const near = bar(20), box: Box = [20, 33, 60, 45];
+  assert.ok(!readsOwn(standOf(box, 'a', [mark('a', 'c', bar(0)), mark('b', 'c', near)])));
+  for (const more of [{ faint: true }, { thing: true }, { name: 'E Company' }]) {
+    assert.ok(readsOwn(standOf(box, 'a', [mark('a', 'c', bar(0), { name: 'E Company' }), mark('b', 'c', near, more)])));
+  }
+});
+
+test('bandSpots stand off a body behind it first, then before it, clear of its depth', () => {
+  const s = bandSpots([0, 0], [100, 0], [50, 20], 5, [50, 20]);
+  assert.equal(s.length, 12 * LEAD_RINGS.length);
+  assert.deepEqual(s[0], [0, 5 + LEAD_RINGS[0] - 20, 0]);
+  assert.deepEqual(s[3], [0, -(5 + LEAD_RINGS[0]) - 20, 0]);
+  // Past each end, the name starts or stops at the ring, on the body's own line.
+  assert.deepEqual(s.slice(6).filter(([, y]) => Math.abs(y + 20) < 1e-9).map(([x, , al]) => [x, al]).slice(0, 2), [[50 + LEAD_RINGS[0], 1], [-50 - LEAD_RINGS[0], -1]]);
+  // A body standing up and down the screen has its names set out to its sides.
+  const up = bandSpots([0, 0], [0, 100], [20, 50], 5, [0, 50]);
+  assert.deepEqual(up[0], [5 + LEAD_RINGS[0], 0, 1]);
+  assert.deepEqual(up[3], [-(5 + LEAD_RINGS[0]), 0, -1]);
 });

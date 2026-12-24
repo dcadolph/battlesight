@@ -348,7 +348,7 @@ type PlotFill struct {
 
 // HeldState is one change to a held line across a window of scene time. What the change leaves
 // lasts after the window: a formed line stays formed, a bend stays bent, a gap stays open, and a
-// faded line is gone.
+// faded line, or the part of it that faded, is gone.
 type HeldState struct {
 	// Kind is forming, bent, broken, or fading.
 	Kind string `json:"kind"`
@@ -359,7 +359,8 @@ type HeldState struct {
 	// Line is a bend's new shape, point for point with the held line's own points.
 	Line []LatLon `json:"line,omitempty"`
 	// Gap is a break's opening as shares of the line's length from its first point, such as
-	// [0.4, 0.5]. The gap opens from its middle outward.
+	// [0.4, 0.5]. The gap opens from its middle outward. On a fade it is the part of the line that
+	// goes, and the whole line and its name go without one.
 	Gap *[2]float64 `json:"gap,omitempty"`
 	// Row is the source row the change is read from.
 	Row string `json:"row,omitempty"`
@@ -547,6 +548,9 @@ type Hold struct {
 type Place struct {
 	// At is the place's point.
 	At LatLon `json:"at"`
+	// Words is where the name's words stand when units cover the place itself, tied back to it by
+	// a short line that ends in a dot.
+	Words *LatLon `json:"words,omitempty"`
 	// Text is the place's name.
 	Text string `json:"text"`
 	// Size is the label's font size, when it is not the default.

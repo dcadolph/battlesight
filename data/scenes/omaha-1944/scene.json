@@ -19049,8 +19049,8 @@
      "id": "lbl-easy-red",
      "kind": "label",
      "at": [
-      49.3648573,
-      -0.8476799
+      49.3636891,
+      -0.8487155
      ],
      "label": "Easy Red",
      "labels": [
@@ -19060,7 +19060,7 @@
       ]
      ],
      "row": "s2-map-vi",
-     "ruling": "The label sits 330 m seaward of the small draw's foot, on the sector Map VI names."
+     "ruling": "The label sits 180 m seaward of the small draw's foot, on the sector Map VI names."
     },
     {
      "id": "lbl-dog-white",

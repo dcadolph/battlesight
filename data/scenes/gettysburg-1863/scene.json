@@ -10714,6 +10714,10 @@
             39.7908,
             -77.2432
           ],
+          "words": [
+            39.7901,
+            -77.2409
+          ],
           "text": "Devil's Den",
           "size": 11
         },
@@ -12933,6 +12937,16 @@
               "row": "wf-3corps-tablet"
             },
             {
+              "kind": "fading",
+              "from": 55800,
+              "to": 57800,
+              "gap": [
+                0,
+                0.414
+              ],
+              "row": "wf-caldwell-flank"
+            },
+            {
               "kind": "broken",
               "from": 76000,
               "to": 78500,
@@ -12940,6 +12954,12 @@
                 0.736,
                 0.929
               ],
+              "row": "wf-humphreys-tablet"
+            },
+            {
+              "kind": "fading",
+              "from": 78500,
+              "to": 80500,
               "row": "wf-humphreys-tablet"
             }
           ],
@@ -14961,6 +14981,12 @@
                 0.15,
                 0.95
               ],
+              "row": "dk-ech-line"
+            },
+            {
+              "kind": "fading",
+              "from": 78500,
+              "to": 80500,
               "row": "dk-ech-line"
             }
           ],

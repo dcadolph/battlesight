@@ -79,6 +79,24 @@ test('a fade takes the whole line out across its window, eased, and it is gone a
   assert.deepEqual(heldAt(f, fading, 12000).stretches, []);
 });
 
+test('a fade with a gap takes only that part out, with the frayed end beside it', () => {
+  const part: Fixture = { ...line, states: [...line.states!, { kind: 'fading', from: 10000, to: 12000, gap: [0, 0.4] }] };
+  assert.equal(heldFade(part, 12000), 1);
+  assert.deepEqual(heldAt(f, part, 9900, 20), heldAt(f, line, 9900, 20));
+  const mid = heldAt(f, part, 11000, 20);
+  assert.deepEqual(mid.alphas, [0.5, 1]);
+  assert.deepEqual(mid.ends.map((e) => e.alpha), [0.5, 1]);
+  const gone = heldAt(f, part, 12000, 20);
+  assert.deepEqual(gone.stretches, heldAt(f, line, 12000, 20).stretches.slice(1));
+  assert.deepEqual(gone.ends.map((e) => e.into[0] < 0), [true]);
+});
+
+test('a fade that starts inside a stretch splits it there', () => {
+  const part: Fixture = { ...line, states: [{ kind: 'fading', from: 0, to: 2000, gap: [0.5, 1] }] };
+  assert.deepEqual(heldAt(f, part, 1000).alphas, [1, 0.5]);
+  assert.equal(heldAt(f, part, 2000).stretches.length, 1);
+});
+
 test('the pressed stretch takes the seam while it bends, and the seam dies out after', () => {
   const during = heldAt(f, line, 5000);
   assert.equal(during.seams.length, 1);

@@ -121,6 +121,22 @@ func TestValidateHeldLine(t *testing.T) { //nolint:funlen // Test function.
 			st[3].From, st[3].To = 11500, 12000
 			blueLine(in).States = []HeldState{st[0], st[1], st[3]}
 		},
+	}, { // Test 25: A fade of one part may come before a break elsewhere, and passes.
+		WantRules: nil, Change: func(in *SceneCheck) {
+			st := blueLine(in).States
+			part := HeldState{Kind: "fading", From: st[3].From, To: st[3].From + 500, Gap: &[2]float64{0, 0.1}, Ruling: "Drill."}
+			last := HeldState{Kind: "broken", From: part.To, To: part.To + 500, Gap: &[2]float64{0.8, 0.9}, Ruling: "Drill."}
+			blueLine(in).States = []HeldState{st[0], st[1], st[2], part, last}
+		},
+	}, { // Test 26: S18 a break in a part that has faded fails.
+		WantRules: []string{"S18"}, Change: func(in *SceneCheck) {
+			st := blueLine(in).States
+			part := HeldState{Kind: "fading", From: st[3].From, To: st[3].From + 500, Gap: &[2]float64{0, 0.1}, Ruling: "Drill."}
+			last := HeldState{Kind: "broken", From: part.To, To: part.To + 500, Gap: &[2]float64{0.05, 0.2}, Ruling: "Drill."}
+			blueLine(in).States = []HeldState{st[0], st[1], st[2], part, last}
+		},
+	}, { // Test 27: S18 a fade whose shares run backward fails.
+		WantRules: []string{"S18"}, Change: func(in *SceneCheck) { blueLine(in).States[3].Gap = &[2]float64{0.4, 0.1} },
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
@@ -221,6 +237,21 @@ func TestHeldStretches(t *testing.T) {
 				t.Errorf("stretches mismatch (-want +got):\n%s", diff)
 			}
 		})
+	}
+}
+
+// TestHeldPartFade checks that a fade with a gap takes only that part of the line out.
+func TestHeldPartFade(t *testing.T) {
+	t.Parallel()
+	f := Fixture{States: []HeldState{
+		{Kind: "broken", From: 1000, To: 2000, Gap: &[2]float64{0.4, 0.6}},
+		{Kind: "fading", From: 3000, To: 4000, Gap: &[2]float64{0, 0.4}},
+	}}
+	if diff := cmp.Diff([][2]float64{{0, 0.4}, {0.6, 1}}, heldKeep(f, 3900), cmpopts.EquateApprox(0, 1e-9)); diff != "" {
+		t.Errorf("while it fades mismatch (-want +got):\n%s", diff)
+	}
+	if diff := cmp.Diff([][2]float64{{0.6, 1}}, heldKeep(f, 4000), cmpopts.EquateApprox(0, 1e-9)); diff != "" {
+		t.Errorf("after the fade mismatch (-want +got):\n%s", diff)
 	}
 }
 

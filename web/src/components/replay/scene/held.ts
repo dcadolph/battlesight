@@ -33,12 +33,16 @@ export interface HeldEnd {
   into: Pt;
   /** open is how far the gap has opened, 0 to 1. */
   open: number;
+  /** alpha is how strongly the line beside the gap shows, 0 to 1. */
+  alpha: number;
 }
 
 /** A held line at one moment, in frame meters. */
 export interface HeldAt {
   /** stretches are the solid runs of line drawn. */
   stretches: Pt[][];
+  /** alphas are how strongly each stretch shows, 0 to 1. */
+  alphas: number[];
   /** seams are the pressed runs of a bend, each with its strength from 0 to 1 and the unit
    * direction the press came from, which is the face the seam lies on. */
   seams: { line: Pt[]; a: number; toward: Pt }[];
@@ -77,25 +81,32 @@ export function heldShape(f: Frame, fx: Fixture, t: number): { shape: Pt[]; pres
 /** heldFade returns how strongly a held line is drawn at t, from 1 to 0: full until a fade
  * starts, eased out across its window, and gone after. */
 export function heldFade(fx: Fixture, t: number): number {
-  const s = (fx.states ?? []).find((x) => x.kind === 'fading');
+  const s = (fx.states ?? []).find((x) => x.kind === 'fading' && !x.gap);
   return s ? 1 - io(seg(t, s.from, s.to)) : 1;
+}
+
+/** partFade returns how strongly the part of a held line at a share of its length shows at t, from
+ * 1 to 0, by the fades that take only a part of the line. */
+export function partFade(fx: Fixture, share: number, t: number): number {
+  return (fx.states ?? []).reduce((m, s) => (s.kind === 'fading' && s.gap && share >= s.gap[0] && share <= s.gap[1] ? Math.min(m, 1 - io(seg(t, s.from, s.to))) : m), 1);
 }
 
 /** heldKeep returns the shares of a held line's length drawn at t, as rising intervals from 0 to
  * 1, and each gap open at t with how far it has opened. A line that forms is drawn from its
  * first point to the share formed, eased across the window, and not at all before it. A gap
  * opens from its middle outward, eased across its window. A line that fades is drawn until its
- * fade ends, and not at all after. */
+ * fade ends, and not at all after, and so is a part of it that fades by itself. */
 export function heldKeep(fx: Fixture, t: number): { keep: [number, number][]; gaps: { a: number; b: number; open: number }[] } {
   let formed = 1;
   for (const s of fx.states ?? []) {
     if (s.kind === 'forming') formed = io(seg(t, s.from, s.to));
-    else if (s.kind === 'fading' && t >= s.to) formed = 0;
+    else if (s.kind === 'fading' && !s.gap && t >= s.to) formed = 0;
   }
   if (formed <= 0) return { keep: [], gaps: [] };
   let keep: [number, number][] = [[0, formed]];
   const gaps: { a: number; b: number; open: number }[] = [];
   for (const s of fx.states ?? []) {
+    if (s.kind === 'fading' && s.gap && t >= s.to) keep = cutInterval(keep, s.gap[0], s.gap[1]);
     if (s.kind !== 'broken' || !s.gap || t <= s.from) continue;
     const open = io(seg(t, s.from, s.to)), mid = (s.gap[0] + s.gap[1]) / 2, half = ((s.gap[1] - s.gap[0]) / 2) * open;
     if (half <= 0) continue;
@@ -111,22 +122,24 @@ export function heldAt(f: Frame, fx: Fixture, t: number, fray = 0): HeldAt {
   const { shape, pressed, seam, toward } = heldShape(f, fx, t);
   const { keep, gaps } = heldKeep(fx, t);
   const cum = cumulative(shape), total = cum[cum.length - 1];
-  if (!total || !keep.length) return { stretches: [], seams: [], ends: [] };
-  const formed = keep[keep.length - 1][1];
+  if (!total || !keep.length) return { stretches: [], alphas: [], seams: [], ends: [] };
+  let formed = 1;
+  for (const s of fx.states ?? []) if (s.kind === 'forming') formed = io(seg(t, s.from, s.to));
   // The solid line stops short of each open gap's edges by the fray, which grows as the gap opens.
   let solid = keep;
   const ends: HeldEnd[] = [];
   for (const g of gaps) {
     const trim = (fray * g.open) / total;
-    if (g.a > 0 && g.a < formed) {
+    const before = partFade(fx, g.a - EDGE, t), after = partFade(fx, g.b + EDGE, t);
+    if (g.a > 0 && g.a < formed && before > 0) {
       const base = Math.max(0, g.a - trim);
       solid = cutInterval(solid, base, g.a);
-      ends.push({ edge: pointAt(shape, cum, g.a * total), base: pointAt(shape, cum, base * total), into: dirAt(shape, cum, g.a * total, 1), open: g.open });
+      ends.push({ edge: pointAt(shape, cum, g.a * total), base: pointAt(shape, cum, base * total), into: dirAt(shape, cum, g.a * total, 1), open: g.open, alpha: before });
     }
-    if (g.b < formed) {
+    if (g.b < formed && after > 0) {
       const base = Math.min(formed, g.b + trim);
       solid = cutInterval(solid, g.b, base);
-      ends.push({ edge: pointAt(shape, cum, g.b * total), base: pointAt(shape, cum, base * total), into: dirAt(shape, cum, g.b * total, -1), open: g.open });
+      ends.push({ edge: pointAt(shape, cum, g.b * total), base: pointAt(shape, cum, base * total), into: dirAt(shape, cum, g.b * total, -1), open: g.open, alpha: after });
     }
   }
   const seams: { line: Pt[]; a: number; toward: Pt }[] = [];
@@ -138,7 +151,9 @@ export function heldAt(f: Frame, fx: Fixture, t: number, fray = 0): HeldAt {
       }
     }
   }
-  return { stretches: solid.map(([a, b]) => cutShares(shape, cum, a, b)), seams, ends };
+  // A part on its way out is its own stretch, so it can show fainter than the line beside it.
+  for (const s of fx.states ?? []) if (s.kind === 'fading' && s.gap && t > s.from && t < s.to) solid = s.gap.reduce(splitAt, solid);
+  return { stretches: solid.map(([a, b]) => cutShares(shape, cum, a, b)), alphas: solid.map(([a, b]) => partFade(fx, (a + b) / 2, t)), seams, ends };
 }
 
 /** HeldInk is how a held line is drawn: its width and its casing's width in px, and its
@@ -159,6 +174,14 @@ export function heldInk(ppm: number): HeldInk {
 /** FRAY_INK is the ink a gap's frayed ends are drawn in at every shot: the field shot's, at full
  * strength, so a break reads at any zoom. */
 export const FRAY_INK: Readonly<HeldInk> = { line: FIELD_LINE_PX, casing: FIELD_CASING_PX, alpha: 1 };
+
+/** EDGE is how far past a gap's edge the line beside it is read, as a share of its length. */
+const EDGE = 1e-6;
+
+/** splitAt cuts the interval that holds a share into two at it. */
+function splitAt(keep: [number, number][], at: number): [number, number][] {
+  return keep.flatMap(([a, b]): [number, number][] => (at > a && at < b ? [[a, at], [at, b]] : [[a, b]]));
+}
 
 /** cutInterval removes the open stretch from a to b from rising intervals. */
 export function cutInterval(keep: [number, number][], a: number, b: number): [number, number][] {

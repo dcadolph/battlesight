@@ -1,6 +1,6 @@
 // The held line on the overlay: the position a side holds, a line in the side color on a dark
 // casing. It forms along its length, holds, bends with the pressed stretch taking the seam,
-// breaks to a gap with frayed ends, and may fade out whole with its name. In a close shot it
+// breaks to a gap with frayed ends, and may fade out whole with its name, or a part at a time. In a close shot it
 // thins and lightens a little, and the bars carry the frame. A gap's frayed ends keep full
 // strength at every shot. Its own side's bars replace it over their own length. Drawn first,
 // under everything.
@@ -30,6 +30,12 @@ const SEAM_PX = 2.2;
 const BAR_ALPHA = 0.3;
 /** NORMAL_M is how far either side of a line's middle its direction is read, in meters. */
 const NORMAL_M = 20;
+/** NAME_GAP_PX is the clear ground between a held line and its name, NAME_STEPS_PX the further steps
+ * out a name takes to clear a bar lying on the line, and NAME_SHARES the places along the line it
+ * tries, the middle first. */
+const NAME_GAP_PX = 5;
+const NAME_STEPS_PX = [0, 12, 24];
+const NAME_SHARES = [0.5, 0.3, 0.7];
 
 /** stroke strokes an open line of frame points. */
 function stroke(d: Drawer, pts: Pt[], color: string, w: number): void {
@@ -51,8 +57,10 @@ export function drawHeldLines(d: Drawer, L: LabelLayer, ch: Chapter, t: number, 
     for (const fx of lines.filter((l) => (l.side ?? '') === side)) {
       const at = heldAt(f, fx, t, FRAY_PX / ppm), fade = heldFade(fx, t);
       g.save(); g.globalAlpha = ink.alpha * fade; g.lineJoin = 'round'; g.lineCap = 'round';
-      for (const s of at.stretches) stroke(d, s, CASING, ink.casing);
-      for (const s of at.stretches) stroke(d, s, `rgb(${rgb})`, ink.line);
+      for (const [color, w] of [[CASING, ink.casing], [`rgb(${rgb})`, ink.line]] as const) at.stretches.forEach((s, i) => {
+        g.globalAlpha = ink.alpha * fade * at.alphas[i];
+        stroke(d, s, color, w);
+      });
       g.restore();
       drawFrays(d, at.ends, rgb, { ...FRAY_INK, alpha: FRAY_INK.alpha * fade });
       // The pressed stretch of a bend takes the seam on the face the press came from. It flickers
@@ -82,14 +90,15 @@ export function drawHeldLines(d: Drawer, L: LabelLayer, ch: Chapter, t: number, 
     }
     g.restore();
   }
-  // Each line's name lies beside the middle of its longest stretch, after the bars are cut out.
+  // Each line's name lies beside its longest stretch, clear of the line by its own size, so a line
+  // running up the screen never strikes through its name.
   for (const [fx, stretches] of named) {
     const la = windowAlpha(fx.labels, t, 1, ch.endMs) * heldFade(fx, t);
     const longest = stretches.reduce<Pt[] | null>((m, s) => (!m || length(s) > length(m) ? s : m), null);
     if (!fx.label || la <= 0 || !longest) continue;
-    const [x, y, nx, ny] = middle(d, longest);
+    const style = { serif: true, caps: true, size: 10.5 }, [x, y] = spotOn(d, longest, 0.5);
     L.ground = true;
-    L.add(d, fx.label, x + nx * 16, y + ny * 16, { serif: true, caps: true, size: 10.5, alpha: la * ink.alpha, alts: [-26, 26], avoid: true }, 1);
+    L.add(d, fx.label, x, y, { ...style, alpha: la * ink.alpha, avoid: true, spots: nameSpots(d, longest, d.labelBox(fx.label, 0, 0, style), ink.casing / 2 + NAME_GAP_PX) }, 1);
     L.ground = false;
   }
 }
@@ -103,7 +112,7 @@ function drawFrays(d: Drawer, ends: ReturnType<typeof heldAt>['ends'], rgb: stri
     const b = d.P(e.base[0], e.base[1]), z = d.P(e.edge[0], e.edge[1]), ahead = d.P(e.edge[0] + e.into[0], e.edge[1] + e.into[1]);
     if (![b, z, ahead].every((p) => inView(p, d.H))) continue;
     const ux = ahead[0] - z[0], uy = ahead[1] - z[1], n = Math.hypot(ux, uy) || 1, nx = -uy / n, ny = ux / n;
-    g.save(); g.globalAlpha = ink.alpha; g.lineCap = 'round';
+    g.save(); g.globalAlpha = ink.alpha * e.alpha; g.lineCap = 'round';
     for (const [w, color] of [[ink.casing * 0.45, CASING], [ink.line * 0.5, `rgb(${rgb})`]] as const) {
       g.strokeStyle = color; g.lineWidth = w;
       for (const [side, reach] of STRANDS) {
@@ -125,14 +134,25 @@ function length(s: Pt[]): number {
   return l;
 }
 
-/** middle returns the screen point halfway along a stretch and the unit normal to its right. */
-function middle(d: Drawer, s: Pt[]): [number, number, number, number] {
-  const half = length(s) / 2;
+/** nameSpots returns the shifts from the line's middle at which its name, whose box about its own
+ * point is box, stands clear of the line by gap: either side, stepping out, then along the line. */
+function nameSpots(d: Drawer, line: Pt[], box: readonly number[], gap: number): [number, number, number][] {
+  const [x0, y0] = spotOn(d, line, 0.5), hw = (box[2] - box[0]) / 2, hh = (box[3] - box[1]) / 2, mid = (box[1] + box[3]) / 2;
+  return NAME_SHARES.flatMap((share) => {
+    const [x, y, nx, ny] = spotOn(d, line, share), clear = gap + Math.abs(nx) * hw + Math.abs(ny) * hh;
+    return NAME_STEPS_PX.flatMap((step) => [1, -1].map((side): [number, number, number] =>
+      [x - x0 + side * nx * (clear + step), y - y0 + side * ny * (clear + step) - mid, 0]));
+  });
+}
+
+/** spotOn returns the screen point a share of the way along a line and the line's normal there. */
+function spotOn(d: Drawer, s: Pt[], share: number): [number, number, number, number] {
+  const want = length(s) * share;
   let run = 0;
   for (let i = 1; i < s.length; i++) {
     const l = Math.hypot(s[i][0] - s[i - 1][0], s[i][1] - s[i - 1][1]);
-    if (run + l >= half || i === s.length - 1) {
-      const u = l > 0 ? (half - run) / l : 0, x = s[i - 1][0] + (s[i][0] - s[i - 1][0]) * u, y = s[i - 1][1] + (s[i][1] - s[i - 1][1]) * u;
+    if (run + l >= want || i === s.length - 1) {
+      const u = l > 0 ? (want - run) / l : 0, x = s[i - 1][0] + (s[i][0] - s[i - 1][0]) * u, y = s[i - 1][1] + (s[i][1] - s[i - 1][1]) * u;
       const ux = l > 0 ? (s[i][0] - s[i - 1][0]) / l : 0, uy = l > 0 ? (s[i][1] - s[i - 1][1]) / l : 0;
       const a = d.P(x - ux * NORMAL_M, y - uy * NORMAL_M), b = d.P(x + ux * NORMAL_M, y + uy * NORMAL_M), [px, py] = d.P(x, y);
       const dx = b[0] - a[0], dy = b[1] - a[1], n = Math.hypot(dx, dy) || 1;

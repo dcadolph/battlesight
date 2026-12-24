@@ -7,16 +7,18 @@
 import { bodyPoints, frontPoint } from './body';
 import type { Outline } from './body';
 import { cardAlpha, cardEnd, cardFrames, cardShift } from './card';
-import { edgesFor, edgeWordAlpha } from './compass';
+import { EDGE_COVER_MS, edgesFor, edgeWordAlpha, nextEdgeSpot } from './compass';
+import type { EdgeSpot } from './compass';
 import { drawHeldLines } from './draw-held';
 import { drawKitEffects, drawKitMovers, drawKitWorks } from './draw-kit';
 import type { KitFrame } from './draw-kit';
 import { clamp, frameOf, hash, io, keepsName, lerp, pieceAt, seg, sentenceAt, spring, toLatLon, toXY, windowAlpha } from './engine';
 import type { Frame, PieceAt } from './engine';
 import { isKit, kitSize } from './kit';
-import { inPoly, labelTries, wholeNames, leadLine, segHitsBox, segHitsPoly, segsCross } from './leads';
+import { inPoly, labelTries, wholeNames, leadLine, leadSpots, segHitsBox, segHitsPoly, segsCross } from './leads';
 import { musketDots } from './musket';
 import type { TitleLines } from './acts';
+import { personInView } from './people';
 import type { Project } from './project';
 import { gravesPerStone, isPlot, plotAt, plotScaleAlpha, raisedStones, stoneRows, wedgeOutline } from './plots';
 import { placePlotNames, turnAlpha } from './plotnames';
@@ -78,6 +80,11 @@ interface LabelOpts {
   /** spots, when given, are the only places tried, each as a shift from x and y and an
    * alignment: -1 sets the label's right edge on the spot, 1 its left edge, 0 its center. */
   spots?: [number, number, number][];
+  /** soft lets the label lie on a unit in the first of its spots clear of the chrome and every
+   * other label, when no spot or line keeps it off them all, so it is never dropped for units. */
+  soft?: boolean;
+  /** gone fades the label out where it last stood and gives its room to others. */
+  gone?: boolean;
   /** id names what the label belongs to, so a label with no room is listed in unplaced. */
   id?: string;
   /** group ties the lines of one name together: each keeps its own place, and they show or fade
@@ -164,7 +171,9 @@ export class LabelLayer {
     const hit = (b: Box) => placed.some((c) => Math.min(b[2], c[2]) - Math.max(b[0], c[0]) > 0 && Math.min(b[3], c[3]) - Math.max(b[1], c[1]) > 0);
     for (const q of items) {
       let dy = 0, dx = 0, ok = true, lead: [Pt, Pt] | undefined;
-      if (!this.layout) {
+      if (q.o.gone) {
+        ok = false;
+      } else if (!this.layout) {
         ok = true;
       } else if (q.o.rot !== undefined && (q.o.alpha ?? 1) > 0.02) {
         const r = d.labelBox(q.text, q.x, q.y, q.o), hw = (r[2] - r[0]) / 2, hh = (r[3] - r[1]) / 2;
@@ -194,25 +203,27 @@ export class LabelLayer {
         ok = false;
         const owner = this.owned ? q.o.owner : undefined;
         const onOther = (b: Box) => owner !== undefined && bodies.some((p) => { const o = d.ownerOf.get(p); return o !== undefined && o !== owner && rectHitsPoly(b, p); });
-        const free = (b: Box) => !edgeCut(b) && !hit(b) && !lines.some(([a, c]) => segHitsBox(a, c, b)) && !onOther(b) && !((q.rank === 1 || q.o.avoid) && (bodies.some((p) => rectHitsPoly(b, p)) || bands.some((p) => rectHitsPoly(b, p))));
-        if (q.o.spots) {
+        const open = (b: Box) => !edgeCut(b) && !hit(b) && !lines.some(([a, c]) => segHitsBox(a, c, b));
+        const free = (b: Box) => open(b) && !onOther(b) && !((q.rank === 1 || q.o.avoid) && (bodies.some((p) => rectHitsPoly(b, p)) || bands.some((p) => rectHitsPoly(b, p))));
+        const trySpots = (fits: (b: Box) => boolean) => {
           const w = raw[2] - raw[0], cx = (raw[0] + raw[2]) / 2, cy = (raw[1] + raw[3]) / 2;
-          spot: for (const [sx, sy, al] of q.o.spots) {
+          for (const [sx, sy, al] of q.o.spots ?? []) {
             const mx = q.x + sx + (al * w) / 2 - cx, my = q.y + sy - cy;
             const b1: Box = [raw[0] + mx, raw[1] + my, raw[2] + mx, raw[3] + my];
             const ex = q.o.serif ? 0 : b1[0] < 4 ? 4 - b1[0] : b1[2] > d.W - 4 ? d.W - 4 - b1[2] : 0;
             for (const sl of slides([b1[0] + ex, b1[1], b1[2] + ex, b1[3]])) {
               const b: Box = [b1[0] + ex + sl, b1[1], b1[2] + ex + sl, b1[3]];
-              if (free(b)) {
+              if (fits(b)) {
                 placed.push(b);
                 dx = mx + ex + sl;
                 dy = my;
                 ok = true;
-                break spot;
+                return;
               }
             }
           }
-        }
+        };
+        trySpots(free);
         if (!ok && q.o.lead) {
           // A leader line stays on the screen and off the chrome, every label, every other line,
           // and every piece but its own.
@@ -235,6 +246,7 @@ export class LabelLayer {
             break;
           }
         }
+        if (!ok && q.o.soft) trySpots(open);
         // A unit's name first looks for a spot off its own body; labelTries gives the order.
         const onOwn = (b: Box) => owner !== undefined && bodies.some((p) => d.ownerOf.get(p) === owner && rectHitsPoly(b, p));
         const tries = q.o.spots ? [] : q.o.group ? [{ dy: 0, strict: false }] : labelTries(q.o.alts ?? [], lh, owner !== undefined);
@@ -269,7 +281,7 @@ export class LabelLayer {
       q.s = s;
       q.ok = ok;
     }
-    this.unplaced = items.filter((q) => q.o.id && !q.ok && (q.o.alpha ?? 1) > 0.02).map((q) => q.o.id!);
+    this.unplaced = items.filter((q) => q.o.id && !q.o.gone && !q.ok && (q.o.alpha ?? 1) > 0.02).map((q) => q.o.id!);
     this.drawn = [];
     this.leads = [];
     this.shown = [];
@@ -346,6 +358,8 @@ export class Drawer {
   /** lines holds the outlines of long thin marks, such as obstacle bands, that labels keep off
    * but leader lines may cross. */
   readonly lines: Pt[][] = [];
+  /** strokes holds the works drawn as lines, such as walls and wire, which the edge words keep off. */
+  readonly strokes: Pt[][] = [];
   private readonly project: Project;
 
   constructor(g: CanvasRenderingContext2D, W: number, H: number, project: Project, f: Frame) {
@@ -887,11 +901,15 @@ export interface FrameState {
   keepCard: boolean;
   /** Where a cemetery's section names stood last frame, and the view they were laid out for. */
   plotNames: { key: string; placed: PlotNames } | null;
+  /** edgeSpots holds where each edge word stood last frame, by word and edge, and edgeClock when
+   * that frame drew. */
+  edgeSpots: Map<string, EdgeSpot>;
+  edgeClock: number;
 }
 
 /** newFrameState returns the state a stage keeps between frames. */
 export function newFrameState(): FrameState {
-  return { labels: new LabelLayer(), captionBox: null, card: null, cardShift: null, keepCard: true, plotNames: null };
+  return { labels: new LabelLayer(), captionBox: null, card: null, cardShift: null, keepCard: true, plotNames: null, edgeSpots: new Map(), edgeClock: 0 };
 }
 
 /** drawFrame draws one frame of a chapter at scene time t and returns the person hotspots. */
@@ -1153,6 +1171,9 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   // piece's flag, which falls at the event. Every mark about a person carries its badge, to the
   // chapter's end or, when it says so, to its label's last window.
   const marks = new Map((ch.marks ?? []).map((m) => [m.id, m]));
+  const panels: Box[] = [...(input.chrome ?? []), ...(fs.captionBox ? [fs.captionBox] : [])];
+  // A person's name shows only while they are in the frame.
+  const unseen = (m: Mark, at: Pt) => !!m.person && !personInView(at, W, H, panels);
   for (const m of ch.marks ?? []) {
     const rider = m.piece ? ch.pieces.find((p) => p.id === m.piece) : undefined;
     const [mx, my] = d.PG(m.at);
@@ -1164,14 +1185,19 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
         const red = m.kind === 'surrendered';
         drawFlag(d, sx, sy, seg(t, at, at + 600), st.alpha, red ? '#c8473a' : '#f4f1e8', red ? '#f4f1e8' : '#15171c');
       }
-      if (m.label && la > 0) L.add(d, m.label, sx, sy - (m.kind === 'fell' ? 30 : 34), { alpha: la * Math.max(st.alpha, m.kind === 'captured' ? 1 : 0) }, 3);
+      if (m.label && la > 0) L.add(d, m.label, sx, sy - (m.kind === 'fell' ? 30 : 34), { alpha: la * Math.max(st.alpha, m.kind === 'captured' ? 1 : 0), gone: unseen(m, [sx, sy]) }, 3);
     } else if (t >= m.t && (m.kind === 'fell' || m.kind === 'highwater')) {
       drawMarkSymbol(d, mx, my, t - m.t, m.kind === 'fell');
       if (m.label && la > 0) {
         const hwm = m.kind === 'highwater';
         const lx = hwm && !d.phone ? mx + 70 : mx, ly = hwm ? (d.phone ? my - 22 : my) : my - 24;
-        L.add(d, m.label, lx, ly, { serif: true, caps: true, size: 11.5, alpha: la * seg(t - m.t, 300, 600) }, 3);
+        L.add(d, m.label, lx, ly, { serif: true, caps: true, size: 11.5, alpha: la * seg(t - m.t, 300, 600), gone: unseen(m, [mx, my]) }, 3);
       }
+    } else if (m.label && la > 0 && m.person) {
+      // A person's name goes beside their spot and off every unit, on a line back to it if need be.
+      const wide = 2 * d.labelBox(m.label, 0, 0, {})[2], spots: [number, number, number][] = [[-12, 0, -1], [0, -34, 0], [0, 26, 0]];
+      if (mx + 26 + wide <= W - 4) spots.unshift([26, 0, 1]);
+      L.add(d, m.label, mx, my, { alpha: la, gone: unseen(m, [mx, my]), avoid: true, soft: true, spots, id: m.id, lead: { spots: leadSpots(14), from: 12 } }, 3);
     } else if (m.label && la > 0) {
       L.add(d, m.label, mx + 60, my, { alpha: la }, 3);
     }
@@ -1195,10 +1221,11 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   const chrome: Box[] = [...(input.chrome ?? [])];
   if (fs.captionBox) chrome.push(fs.captionBox);
   if (card && fs.keepCard && ta > 0.05) chrome.push(card.box);
-  L.flush(d, chrome, d.outlines.splice(0), d.lines.splice(0));
+  const bodies = d.outlines.splice(0), bands = d.lines.splice(0);
+  L.flush(d, chrome, bodies, bands);
 
   if (card) drawTitleCard(d, card, ta);
-  if (input.bearing !== undefined) drawEdgeWords(d, ch, t, input.bearing, [...chrome, ...L.shown]);
+  if (input.bearing !== undefined) drawEdgeWords(d, ch, t, input.bearing, [...chrome, ...L.shown], [...bodies, ...bands], fs);
   const cap = drawCaption(d, ch, t, marks);
   fs.captionBox = cap.box;
   return [...hot, ...cap.hot];
@@ -1314,35 +1341,54 @@ function drawTitleCard(d: Drawer, card: TitleCard, alpha: number): void {
   g.restore();
 }
 
+/** EDGE_CLEAR_PX is the room in px an edge word keeps from any unit or work, so it has gone before
+ * one reaches it. */
+const EDGE_CLEAR_PX = 8;
+
 /** drawEdgeWords writes a faint WEST and EAST at the screen edges they lie toward while a
  * sentence names either, in the caption's type at low emphasis. Each tries spots along its edge
- * and draws at the first clear of the chrome and every label, or not at all, so it never lands on
- * a label. */
-function drawEdgeWords(d: Drawer, ch: Chapter, t: number, bearing: number, keep: Box[]): void {
-  const a = edgeWordAlpha(ch.sentences, t);
-  if (a <= 0.01) return;
-  const g = d.g, sides = edgesFor(bearing), fs = d.phone ? 11 : 12, pad = d.phone ? 10 : 16;
+ * and stands at the first clear of the chrome, every label, and every unit and work in bodies. The
+ * two share a row wherever one is clear for both. The whole word goes while anything covers part
+ * of it. */
+function drawEdgeWords(d: Drawer, ch: Chapter, t: number, bearing: number, keep: Box[], bodies: Pt[][], fs: FrameState): void {
+  const a = edgeWordAlpha(ch.sentences, t), now = performance.now();
+  const step = fs.labels.snap || !fs.edgeClock ? 1 : Math.min(1, (now - fs.edgeClock) / EDGE_COVER_MS);
+  fs.edgeClock = now;
+  if (a <= 0.01) {
+    fs.edgeSpots.clear();
+    return;
+  }
+  const g = d.g, sides = edgesFor(bearing), px = d.phone ? 11 : 12, pad = d.phone ? 10 : 16;
   g.save();
-  g.font = `600 ${fs}px ${SANS}`;
+  g.font = `600 ${px}px ${SANS}`;
   g.letterSpacing = '0.32em';
   g.textAlign = 'center';
   g.textBaseline = 'middle';
-  for (const [word, edge] of [['WEST', sides.west], ['EAST', sides.east]] as const) {
-    const w = g.measureText(word).width, h = fs + 6;
+  const words = ([['WEST', sides.west], ['EAST', sides.east]] as const).map(([word, edge]) => {
+    const w = g.measureText(word).width, h = px + 6;
     const steps = [0, -1, 1, -2, 2, -3, 3].map((k) => k * (h + 10));
     const spots: Pt[] = edge === 'left' || edge === 'right'
       ? steps.map((s) => [edge === 'left' ? pad + w / 2 : d.W - pad - w / 2, d.H * 0.42 + s])
       : steps.map((s) => [d.W / 2 + s * 2.5, edge === 'top' ? d.H * 0.2 : d.H * 0.66]);
-    const at = spots.find(([x, y]) => {
-      const b: Box = [x - w / 2 - 4, y - h / 2, x + w / 2 + 4, y + h / 2];
-      return b[0] >= 0 && b[2] <= d.W && b[1] >= 0 && b[3] <= d.H && !keep.some((c) => Math.min(b[2], c[2]) > Math.max(b[0], c[0]) && Math.min(b[3], c[3]) > Math.max(b[1], c[1]));
+    const clear = spots.map(([x, y]) => {
+      const b: Box = [x - w / 2 - 4, y - h / 2, x + w / 2 + 4, y + h / 2], e = EDGE_CLEAR_PX, r: Box = [b[0] - e, b[1] - e, b[2] + e, b[3] + e];
+      return b[0] >= 0 && b[2] <= d.W && b[1] >= 0 && b[3] <= d.H && !keep.some((c) => Math.min(b[2], c[2]) > Math.max(b[0], c[0]) && Math.min(b[3], c[3]) > Math.max(b[1], c[1])) &&
+        !bodies.some((p) => rectHitsPoly(r, p)) && !d.strokes.some((p) => p.some((q, i) => i > 0 && segHitsBox(p[i - 1], q, r)));
     });
-    if (!at) continue;
-    g.globalAlpha = a * EDGE_WORD_A;
+    return { word, key: `${word}|${edge}`, spots, clear };
+  });
+  const both = words[0].clear.map((c, i) => c && words[1].clear[i]);
+  // A jump lays the words out afresh.
+  if (fs.labels.snap) fs.edgeSpots.clear();
+  for (const { word, key, spots, clear } of words) {
+    const at = nextEdgeSpot(fs.edgeSpots.get(key) ?? { spot: -1, show: 0 }, both.includes(true) ? both : clear, step);
+    fs.edgeSpots.set(key, at);
+    if (at.spot < 0 || at.show <= 0) continue;
+    g.globalAlpha = a * at.show * EDGE_WORD_A;
     g.shadowColor = 'rgba(0,0,0,0.85)';
     g.shadowBlur = 4;
     g.fillStyle = '#efe4c8';
-    g.fillText(word, at[0], at[1]);
+    g.fillText(word, ...spots[at.spot]);
   }
   g.restore();
 }

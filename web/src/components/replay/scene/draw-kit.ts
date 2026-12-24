@@ -1008,6 +1008,7 @@ function drawWorkLines(k: KitFrame): void {
     if (!WORK_LINES.includes(fx.kind) || !fx.line || fx.line.length < 2) continue;
     const color = ink(sideColor(scene, fx.side ?? '')), raw = fx.line.map((q) => d.PG(q) as Pt);
     const pts = fx.kind === 'fire-trench' ? zigzag(raw, TRENCH_STEP_PX, TRENCH_AMP_PX) : raw;
+    d.strokes.push(pts);
     const w = fx.kind === 'fire-trench' ? TRENCH_PX : fx.kind === 'antitank-wall' ? WALL_PX : WIRE_PX;
     g.save();
     g.lineJoin = fx.kind === 'fire-trench' ? 'miter' : 'round';

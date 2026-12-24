@@ -52,3 +52,25 @@ export function edgeWordAlpha(sentences: Sentence[], t: number): number {
   });
   return a;
 }
+
+/** EDGE_COVER_MS is how long an edge word takes to go once something covers its spot, and to come
+ * back once a spot is clear. */
+export const EDGE_COVER_MS = 120;
+
+/** EdgeSpot is where an edge word stands: its place in the list of spots it may take, or -1 for
+ * none yet, and how strongly it shows there, 0 to 1. */
+export interface EdgeSpot {
+  spot: number;
+  show: number;
+}
+
+/** nextEdgeSpot moves an edge word on by step, a share of EDGE_COVER_MS gone by. The word holds its
+ * spot while that is clear, goes whole once anything covers part of it, and only then takes the
+ * first clear spot, so it never jumps while a viewer reads it. */
+export function nextEdgeSpot(was: EdgeSpot, clear: boolean[], step: number): EdgeSpot {
+  if (was.spot >= 0 && clear[was.spot]) return { spot: was.spot, show: Math.min(1, was.show + step) };
+  const show = Math.max(0, was.show - step);
+  if (was.spot >= 0 && show > 0) return { spot: was.spot, show };
+  const spot = clear.indexOf(true);
+  return { spot, show: spot < 0 ? 0 : Math.min(1, step) };
+}

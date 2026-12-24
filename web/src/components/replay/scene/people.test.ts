@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { namedPeople, scrollToShow, spokenAt } from './people.ts';
+import { namedPeople, PERSON_ROOM_PX, personInView, scrollToShow, spokenAt } from './people.ts';
 import type { Chapter } from './types';
 
 test('a chapter names each person once, from the first time it names them', () => {
@@ -81,4 +81,18 @@ test('when the spoken rows do not fit, the panel shows the newest name, the one 
     const s = scrollToShow(0, 300, rows), [top, bottom] = rows[rows.length - 1];
     assert.ok(top >= s && bottom <= s + 300, `newest row ${top} to ${bottom} in view at ${s}`);
   }
+});
+
+test('a name shows only while its person stands in the frame, clear of the edge and the panels', () => {
+  const panel: [number, number, number, number] = [100, 500, 300, 600], r = PERSON_ROOM_PX;
+  const cases: [string, [number, number], boolean][] = [
+    ['the middle', [200, 300], true],
+    ['far off the left', [-900, 300], false],
+    ['far off the right', [1300, 300], false],
+    ['at the right edge', [390 - r / 2, 300], false],
+    ['just clear of the edge', [390 - r, 300], true],
+    ['at the top', [200, r / 2], false],
+    ['under a panel', [200, 550], false],
+  ];
+  for (const [name, at, want] of cases) assert.equal(personInView(at, 390, 700, [panel]), want, name);
 });

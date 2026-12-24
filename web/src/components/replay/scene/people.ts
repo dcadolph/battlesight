@@ -49,6 +49,18 @@ export function spokenAt(ch: Pick<Chapter, 'marks' | 'sentences'>, t: number): s
   return [...last].sort((a, b) => a[1] - b[1]).map(([name]) => name);
 }
 
+/** PERSON_ROOM_PX is how far inside the frame a person's spot must stand for their name to show. */
+export const PERSON_ROOM_PX = 28;
+
+/** personInView reports whether a person's spot on screen stands in a frame w by h, clear of its
+ * edges and under none of the panels laid over it, so no name stands at the edge for a person
+ * nobody can see. */
+export function personInView([x, y]: [number, number], w: number, h: number, panels: [number, number, number, number][]): boolean {
+  const r = PERSON_ROOM_PX;
+  if (x < r || y < r || x > w - r || y > h - r) return false;
+  return !panels.some((b) => x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3]);
+}
+
 /** Rows are the top and bottom of each row the playing sentence names, in the list's scroll space,
  * in the order the sentence speaks them, so the last is the newest name. */
 export type Rows = [number, number][];

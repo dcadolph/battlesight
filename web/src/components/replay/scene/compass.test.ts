@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { EDGE_IN_MS, EDGE_OUT_MS, edgesFor, edgeWordAlpha, eastOf, namesDirection } from './compass.ts';
+import { EDGE_IN_MS, EDGE_OUT_MS, edgesFor, edgeWordAlpha, eastOf, namesDirection, nextEdgeSpot } from './compass.ts';
 
 test('east and west lie on the edges a camera at each bearing puts them', () => {
   const cases: [string, number, string, string][] = [
@@ -37,4 +37,17 @@ test('the edge words come in with their sentence and go after it', () => {
   assert.equal(edgeWordAlpha(ss, 20000 + EDGE_OUT_MS / 2), 0.5, 'halfway out after the next starts');
   assert.equal(edgeWordAlpha(ss, 20000 + EDGE_OUT_MS), 0, 'gone');
   assert.equal(edgeWordAlpha([{ at: 0, text: 'Farther east.' }], 99999), 1, 'the last sentence holds to the end');
+});
+
+test('an edge word holds its spot, goes whole when covered, and only then moves', () => {
+  let at = nextEdgeSpot({ spot: -1, show: 0 }, [true, true], 1);
+  assert.deepEqual(at, { spot: 0, show: 1 });
+  // Another spot coming clear does not move it, and a cover starts it out where it stands.
+  assert.deepEqual(nextEdgeSpot({ spot: 1, show: 1 }, [true, true], 0.5), { spot: 1, show: 1 });
+  at = nextEdgeSpot(at, [false, true], 0.5);
+  assert.deepEqual(at, { spot: 0, show: 0.5 });
+  at = nextEdgeSpot(at, [false, true], 0.5);
+  assert.deepEqual(at, { spot: 1, show: 0.5 });
+  // With no clear spot the word is gone.
+  assert.deepEqual(nextEdgeSpot({ spot: 1, show: 0.4 }, [false, false], 0.5), { spot: -1, show: 0 });
 });

@@ -62,3 +62,34 @@ test('stageFit leaves a stage that lost nothing alone, and fits the top alone on
   assert.equal(stageFit(0, 112, 104), 0);
   assert.ok(Math.abs(2 ** stageFit(168, 112, 104) - 168 / 280) < 1e-9);
 });
+
+/** pullBack returns a chapter that pulls back over 2 s, then moves in over 2 s with no rest between. */
+const pullBack = (): Chapter => {
+  const at = (x: number, z: number) => ({ top: { ...rig(z), c: [x, 0] as [number, number] }, tilt: { ...rig(z), c: [x, 0] as [number, number] } });
+  return {
+    ...chapter(),
+    camera: { views: { a: at(0, 14), mid: at(5, 12), b: at(10, 14) }, beats: [{ view: 'a', t: 0 }, { view: 'mid', from: 1000, to: 3000 }, { view: 'b', from: 3000, to: 5000 }] },
+  } as unknown as Chapter;
+};
+
+test('a pull back runs through its wide frame without a stop and rests at both ends', () => {
+  const ch = pullBack(), x = (t: number) => camAt(ch, t, 'top', 1440).c[0], z = (t: number) => camAt(ch, t, 'top', 1440).z;
+  const speed = (t: number) => (x(t + 25) - x(t - 25)) / 50;
+  assert.equal(x(1000), 0);
+  assert.equal(x(3000), 5);
+  assert.equal(x(5000), 10);
+  assert.ok(speed(3000) > 0.8 * (10 / 4000), 'the camera keeps its speed at the wide frame');
+  assert.ok(speed(1025) < 0.2 * (10 / 4000) && speed(4975) < 0.2 * (10 / 4000), 'it starts and ends at rest');
+  for (let t = 1000; t < 5000; t += 50) assert.ok(x(t + 50) >= x(t), `it never turns back at ${t}`);
+  assert.equal(z(3000), 12);
+  for (let t = 1000; t <= 5000; t += 50) assert.ok(z(t) >= 12 - 1e-9 && z(t) <= 14 + 1e-9, `the zoom never overshoots at ${t}`);
+});
+
+test('two moves with a rest between them each ease on their own', () => {
+  const ch = pullBack();
+  ch.camera.beats = [{ view: 'a', t: 0 }, { view: 'mid', from: 1000, to: 3000 }, { view: 'b', from: 3500, to: 5500 }];
+  const x = (t: number) => camAt(ch, t, 'top', 1440).c[0];
+  assert.equal(x(3000), 5);
+  assert.equal(x(3250), 5);
+  assert.ok(x(3050) === 5 && 5 - x(2950) < 0.02, 'it stops at the wide frame');
+});

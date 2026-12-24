@@ -260,7 +260,37 @@ function mixRig(a: Rig, b: Rig, u: number): Rig {
   };
 }
 
-/** rigFor walks the chapter's beats and drifts in time order for one family of views. */
+/** glide returns a value at t on the smooth curve through vs at times ts. It rests at both ends,
+ * never passes a value it was not asked for, and turns gently where the values turn, so a move
+ * made of parts runs through its middle without a stop. */
+export function glide(ts: number[], vs: number[], t: number): number {
+  const n = ts.length - 1;
+  if (t <= ts[0]) return vs[0];
+  if (t >= ts[n]) return vs[n];
+  const slope = (i: number) => (vs[i + 1] - vs[i]) / (ts[i + 1] - ts[i]);
+  // The speed at a middle point is the harmonic mean of the speeds either side, or 0 at a turn.
+  const speed = (i: number) => {
+    if (i === 0 || i === n) return 0;
+    const a = slope(i - 1), b = slope(i);
+    return a * b <= 0 ? 0 : (2 * a * b) / (a + b);
+  };
+  let i = 0;
+  while (t > ts[i + 1]) i++;
+  const h = ts[i + 1] - ts[i], u = (t - ts[i]) / h, u2 = u * u, u3 = u2 * u;
+  return vs[i] * (2 * u3 - 3 * u2 + 1) + speed(i) * h * (u3 - 2 * u2 + u) + vs[i + 1] * (3 * u2 - 2 * u3) + speed(i + 1) * h * (u3 - u2);
+}
+
+/** glideRig returns the camera at t on one glide through rigs at times ts. */
+function glideRig(ts: number[], rigs: Rig[], t: number): Rig {
+  const g = (f: (r: Rig) => number) => glide(ts, rigs.map(f), t);
+  return {
+    c: [g((r) => r.c[0]), g((r) => r.c[1])], z: g((r) => r.z), p: g((r) => r.p), b: g((r) => r.b),
+    n: g((r) => r.n ?? 0), nc: [g((r) => (r.nc ?? r.c)[0]), g((r) => (r.nc ?? r.c)[1])],
+  };
+}
+
+/** rigFor walks the chapter's beats and drifts in time order for one family of views. Moves that
+ * follow each other with no rest between are one glide. */
 function rigFor(ch: Chapter, family: 'top' | 'tilt', t: number): Rig {
   // Each view's rig carries its narrow pull, its own or the chapter's, so a move blends it.
   const views = Object.fromEntries(Object.entries(ch.camera.views).map(([k, v]) => [k, {
@@ -270,13 +300,18 @@ function rigFor(ch: Chapter, family: 'top' | 'tilt', t: number): Rig {
   type Step = { from: number; apply: (v: Rig) => Rig };
   const steps: Step[] = [];
   let v: Rig | undefined;
+  let run: { ts: number[]; rigs: Rig[] } | undefined;
   for (const beat of ch.camera.beats) {
     const target = views[beat.view][family];
     if ('t' in beat) {
       if (v === undefined && beat.t === 0) v = { ...target, c: [...target.c] };
       else steps.push({ from: beat.t, apply: (r) => (t >= beat.t ? { ...target, c: [...target.c] } : r) });
+    } else if (run && run.ts[run.ts.length - 1] === beat.from) {
+      run.ts.push(beat.to);
+      run.rigs.push(target);
     } else {
-      steps.push({ from: beat.from, apply: (r) => mixRig(r, target, io(seg(t, beat.from, beat.to))) });
+      const own = (run = { ts: [beat.from, beat.to], rigs: [target] });
+      steps.push({ from: beat.from, apply: (r) => (own.rigs.length > 1 ? (t <= beat.from ? r : glideRig(own.ts, [r, ...own.rigs], t)) : mixRig(r, target, io(seg(t, beat.from, beat.to)))) });
     }
   }
   for (const d of ch.camera.drift ?? []) {

@@ -15,7 +15,7 @@ import type { KitFrame } from './draw-kit';
 import { clamp, frameOf, hash, io, keepsName, lerp, pieceAt, seg, sentenceAt, spring, toLatLon, toXY, windowAlpha } from './engine';
 import type { Frame, PieceAt } from './engine';
 import { isKit, kitSize } from './kit';
-import { inPoly, labelTries, wholeNames, leadLine, leadSpots, segHitsBox, segHitsPoly, segsCross } from './leads';
+import { inFrame, inPoly, labelTries, wholeNames, leadLine, leadSpots, sameSpot, segHitsBox, segHitsPoly, segsCross, shownShift, takeSpot, LEAD_HOLD_MS, RETURN_MS, type NameSpot } from './leads';
 import { musketDots } from './musket';
 import type { TitleLines } from './acts';
 import { nameParts, personInView } from './people';
@@ -103,8 +103,16 @@ interface Queued {
   ground: boolean;
   i: number;
   rank: number;
-  s?: { v: number; dy: number; dx: number; lead?: [Pt, Pt] };
+  s?: Shown;
   ok?: boolean;
+}
+/** Shown is a label as last drawn: its spot, how strongly it shows, whether it stands off on a
+ * leader line, and, for a place name that gave way, that it is out and since when it had room. */
+interface Shown extends NameSpot {
+  v: number;
+  lead?: boolean;
+  out?: boolean;
+  room?: number;
 }
 
 const SERIF = '"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif';
@@ -122,10 +130,12 @@ const PHONE_PX = 520;
 
 /** Labels never collide. Each frame they are queued and laid out once by rank: events, then unit
  * names, then place names. A label that would overlap one already placed tries one line up,
- * then one line down, else fades out. Ground labels use the previous frame's layout. */
+ * then one line down, else fades out. A label keeps the spot it holds while the spot stays free, and
+ * slides to a new one, so no name hops as the camera moves. Ground labels use the previous frame's
+ * layout. */
 export class LabelLayer {
   private queue: Queued[] = [];
-  private seen = new Map<string, { v: number; dy: number; dx: number; lead?: [Pt, Pt] }>();
+  private seen = new Map<string, Shown>();
   private clock = 0;
   /** snap shows the final layout at once, for a jump or a still. */
   snap = false;
@@ -151,12 +161,15 @@ export class LabelLayer {
 
   /** add queues a label and draws it at once if it belongs to the ground. */
   add(d: Drawer, text: string, x: number, y: number, o: LabelOpts, rank: number): void {
-    const n = this.queue.filter((q) => q.text === text).length, key = `${text}#${n}`;
+    // Two labels may read the same, as a company's craft and the company do, so each is known by
+    // what it belongs to and holds its own spot.
+    const name = `${o.id ?? o.owner ?? ''}|${text}`, n = this.queue.filter((q) => q.key.startsWith(`${name}#`)).length, key = `${name}#${n}`;
     this.queue.push({ key, text, x, y, o, ground: this.ground, i: this.queue.length, rank });
     if (this.ground) {
       // A label faded out keeps its last offset, so it is not drawn at all, as in flush.
       const s = this.seen.get(key), a = (o.alpha ?? 1) * (s ? s.v : 1);
-      if (a > 0.01) d.drawLabel(text, x + (s && o.spots ? s.dx : 0), y + (s ? s.dy : 0), { ...o, alpha: a });
+      const [sx, sy] = s ? shownShift(s, performance.now()) : [0, 0];
+      if (a > 0.01) d.drawLabel(text, x + (o.spots ? sx : 0), y + sy, { ...o, alpha: a });
     }
   }
 
@@ -167,10 +180,10 @@ export class LabelLayer {
     this.clock = now;
     const items = this.queue.splice(0).sort((a, b) => b.rank - a.rank || a.i - b.i);
     const placed: Box[] = [...chrome], lines: [Pt, Pt][] = [];
-    const found: { q: Queued; ok: boolean; dy: number; dx: number; lead?: [Pt, Pt] }[] = [];
+    const found: { q: Queued; ok: boolean; dy: number; dx: number; lead?: boolean }[] = [];
     const hit = (b: Box) => placed.some((c) => Math.min(b[2], c[2]) - Math.max(b[0], c[0]) > 0 && Math.min(b[3], c[3]) - Math.max(b[1], c[1]) > 0);
     for (const q of items) {
-      let dy = 0, dx = 0, ok = true, lead: [Pt, Pt] | undefined;
+      let dy = 0, dx = 0, ok = true, lead = false;
       if (q.o.gone) {
         ok = false;
       } else if (!this.layout) {
@@ -205,7 +218,12 @@ export class LabelLayer {
         const onOther = (b: Box) => owner !== undefined && bodies.some((p) => { const o = d.ownerOf.get(p); return o !== undefined && o !== owner && rectHitsPoly(b, p); });
         const open = (b: Box) => !edgeCut(b) && !hit(b) && !lines.some(([a, c]) => segHitsBox(a, c, b));
         const free = (b: Box) => open(b) && !onOther(b) && !((q.rank === 1 || q.o.avoid) && (bodies.some((p) => rectHitsPoly(b, p)) || bands.some((p) => rectHitsPoly(b, p))));
-        const trySpots = (fits: (b: Box) => boolean) => {
+        // The spot the label holds is tried first, so it moves only when that spot is taken. One on a
+        // leader line goes back beside its piece once the line has stood a while.
+        const was = this.snap ? undefined : this.seen.get(q.key), held = was && was.v > 0.01 && !was.out ? was : undefined;
+        const holds = (mx: number, my: number) => !!held && sameSpot(held, mx, my);
+        const any = () => true;
+        const trySpots = (fits: (b: Box) => boolean, may: (mx: number, my: number) => boolean) => {
           const w = raw[2] - raw[0], cx = (raw[0] + raw[2]) / 2, cy = (raw[1] + raw[3]) / 2;
           for (const [sx, sy, al] of q.o.spots ?? []) {
             const mx = q.x + sx + (al * w) / 2 - cx, my = q.y + sy - cy;
@@ -213,7 +231,7 @@ export class LabelLayer {
             const ex = q.o.serif ? 0 : b1[0] < 4 ? 4 - b1[0] : b1[2] > d.W - 4 ? d.W - 4 - b1[2] : 0;
             for (const sl of slides([b1[0] + ex, b1[1], b1[2] + ex, b1[3]])) {
               const b: Box = [b1[0] + ex + sl, b1[1], b1[2] + ex + sl, b1[3]];
-              if (fits(b)) {
+              if (may(mx + ex + sl, my) && fits(b)) {
                 placed.push(b);
                 dx = mx + ex + sl;
                 dy = my;
@@ -223,10 +241,10 @@ export class LabelLayer {
             }
           }
         };
-        trySpots(free);
-        if (!ok && q.o.lead) {
-          // A leader line stays on the screen and off the chrome, every label, every other line,
-          // and every piece but its own.
+        // A leader line stays on the screen and off the chrome, every label, every other line, and
+        // every piece but its own.
+        const tryLeads = (may: (mx: number, my: number) => boolean) => {
+          if (!q.o.lead) return;
           const w = raw[2] - raw[0], cx = (raw[0] + raw[2]) / 2, cy = (raw[1] + raw[3]) / 2, at: Pt = [q.x, q.y];
           const clear = ([a, c]: [Pt, Pt]) => [a, c].every(([x, y]) => x >= 0 && x <= d.W && y >= 0 && y <= d.H) &&
             !placed.some((b) => segHitsBox(a, c, b)) && !lines.some(([e, f]) => segsCross(a, c, e, f)) &&
@@ -234,47 +252,67 @@ export class LabelLayer {
           for (const [sx, sy, al] of q.o.lead.spots) {
             const mx = q.x + sx + (al * w) / 2 - cx, my = q.y + sy - cy;
             const b: Box = [raw[0] + mx, raw[1] + my, raw[2] + mx, raw[3] + my];
-            if (b[0] < 4 || b[2] > d.W - 4 || !free(b)) continue;
+            if (!may(mx, my) || b[0] < 4 || b[2] > d.W - 4 || !free(b)) continue;
             const l = leadLine(at, b, q.o.lead.from);
             if (!l || !clear(l)) continue;
             placed.push(b);
             lines.push(l);
             dx = mx;
             dy = my;
-            lead = [[l[0][0] - q.x, l[0][1] - q.y], [l[1][0] - q.x, l[1][1] - q.y]];
+            lead = true;
             ok = true;
-            break;
+            return;
           }
-        }
-        if (!ok && q.o.soft) trySpots(open);
+        };
+        if (held?.lead && now - held.at < LEAD_HOLD_MS) tryLeads(holds);
+        if (!ok && held && !held.lead) trySpots(free, holds);
+        if (!ok) trySpots(free, any);
+        if (!ok && held?.lead) tryLeads(holds);
+        if (!ok) tryLeads(any);
+        if (!ok && q.o.soft && held) trySpots(open, holds);
+        if (!ok && q.o.soft) trySpots(open, any);
         // A unit's name first looks for a spot off its own body; labelTries gives the order.
         const onOwn = (b: Box) => owner !== undefined && bodies.some((p) => d.ownerOf.get(p) === owner && rectHitsPoly(b, p));
         const tries = q.o.spots ? [] : q.o.group ? [{ dy: 0, strict: false }] : labelTries(q.o.alts ?? [], lh, owner !== undefined);
-        for (const { dy: dd, strict } of tries) {
+        const base = dx, order = [...tries.filter((x) => held && (x.strict || owner === undefined)).map((x) => ({ ...x, may: holds })), ...tries.map((x) => ({ ...x, may: any }))];
+        for (const { dy: dd, strict, may } of order) {
+          if (ok) break;
           const b1: Box = [b0[0], b0[1] + dd, b0[2], b0[3] + dd];
           for (const sx of slides(b1)) {
             const b: Box = [b1[0] + sx, b1[1], b1[2] + sx, b1[3]];
-            if (free(b) && !(strict && onOwn(b))) {
+            if (may(base + sx, dd) && free(b) && !(strict && onOwn(b))) {
               placed.push(b);
               dy = dd;
-              dx += sx;
+              dx = base + sx;
               ok = true;
               break;
             }
           }
-          if (ok) break;
         }
       }
+      // A place name that gave way comes back only once its room has stayed clear, so it does not
+      // blink as units pass over it.
+      const s = this.seen.get(q.key);
+      if (s && q.o.serif && !this.snap) {
+        if (!ok) {
+          s.out = true;
+          s.room = undefined;
+        } else if (s.out) {
+          s.room ??= now;
+          if (now - s.room < RETURN_MS) ok = false;
+          else s.out = false;
+        }
+      } else if (s) s.out = false;
       found.push({ q, ok, dy, dx, lead });
     }
     const whole = wholeNames(found.map((l) => ({ ok: l.ok, group: l.q.o.group })));
     for (const [i, { q, dy, dx, lead }] of found.entries()) {
       const ok = whole[i];
-      const s = this.seen.get(q.key) ?? { v: ok ? 1 : 0, dy, dx: 0 };
+      const s: Shown = this.seen.get(q.key) ?? { v: ok ? 1 : 0, dy, dx, at: -Infinity, gx: 0, gy: 0 }, showing = !this.snap && s.v > 0.01;
       s.v = this.snap ? (ok ? 1 : 0) : s.v + Math.max(-step, Math.min(step, (ok ? 1 : 0) - s.v));
       if (ok) {
-        s.dy = dy;
-        s.dx = dx;
+        takeSpot(s, dx, dy, now, showing);
+        if (this.snap) s.gx = s.gy = 0;
         s.lead = lead;
       }
       this.seen.set(q.key, s);
@@ -288,17 +326,18 @@ export class LabelLayer {
     this.visible = [];
     this.bodies = bodies.flatMap((poly) => { const owner = d.ownerOf.get(poly); return owner === undefined ? [] : [{ owner, poly }]; });
     for (const q of items.sort((a, b) => a.i - b.i)) {
-      const la = (q.o.alpha ?? 1) * (q.s?.v ?? 0);
-      if (q.s && la > 0.01) this.shown.push(d.labelBox(q.text, q.x + q.s.dx, q.y + q.s.dy, q.o));
-      if (!q.ground && q.s?.lead && la > 0.01) {
-        const [[ax, ay], [bx, by]] = q.s.lead, g = d.g;
-        g.save(); g.globalAlpha = la; g.lineCap = 'round'; g.beginPath(); g.moveTo(q.x + ax, q.y + ay); g.lineTo(q.x + bx, q.y + by);
+      const la = (q.o.alpha ?? 1) * (q.s?.v ?? 0), [sx, sy] = q.s ? shownShift(q.s, now) : [0, 0], x = q.x + sx, y = q.y + sy;
+      if (q.s && la > 0.01) this.shown.push(d.labelBox(q.text, x, y, q.o));
+      const line = !q.ground && q.s?.lead && q.o.lead && la > 0.01 ? leadLine([q.x, q.y], d.labelBox(q.text, x, y, q.o), q.o.lead.from) : null;
+      if (line) {
+        const [[ax, ay], [bx, by]] = line, g = d.g;
+        g.save(); g.globalAlpha = la; g.lineCap = 'round'; g.beginPath(); g.moveTo(ax, ay); g.lineTo(bx, by);
         g.lineWidth = 3; g.strokeStyle = 'rgba(10,14,26,0.6)'; g.stroke(); g.lineWidth = 1.2; g.strokeStyle = 'rgba(255,255,255,0.85)'; g.stroke(); g.restore();
-        if (la > 0.5 && q.o.id) this.leads.push({ id: q.o.id, line: [[q.x + ax, q.y + ay], [q.x + bx, q.y + by]], box: d.labelBox(q.text, q.x + q.s.dx, q.y + q.s.dy, q.o) });
+        if (la > 0.5 && q.o.id) this.leads.push({ id: q.o.id, line, box: d.labelBox(q.text, x, y, q.o) });
       }
-      if (!q.ground && q.s && q.s.v > 0.01) d.drawLabel(q.text, q.x + q.s.dx, q.y + q.s.dy, { ...q.o, alpha: (q.o.alpha ?? 1) * q.s.v });
-      if (q.s && q.o.rot === undefined && (q.o.alpha ?? 1) * q.s.v > 0.5) this.drawn.push({ text: q.text, box: d.labelBox(q.text, q.x + q.s.dx, q.y + q.s.dy, q.o) });
-      if (q.s && q.o.rot === undefined && (q.o.alpha ?? 1) * q.s.v > 0.16) this.visible.push({ text: q.text, box: d.labelBox(q.text, q.x + q.s.dx, q.y + q.s.dy, q.o), owner: q.o.owner });
+      if (!q.ground && q.s && q.s.v > 0.01) d.drawLabel(q.text, x, y, { ...q.o, alpha: (q.o.alpha ?? 1) * q.s.v });
+      if (q.s && q.o.rot === undefined && (q.o.alpha ?? 1) * q.s.v > 0.5) this.drawn.push({ text: q.text, box: d.labelBox(q.text, x, y, q.o) });
+      if (q.s && q.o.rot === undefined && (q.o.alpha ?? 1) * q.s.v > 0.16) this.visible.push({ text: q.text, box: d.labelBox(q.text, x, y, q.o), owner: q.o.owner });
     }
   }
 }
@@ -1233,7 +1272,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
     const st = states.get(p.id)!, al = st.alpha * windowAlpha(p.named ?? [], t, 500, ch.endMs);
     if (al <= 0.02 || !keepsName(p, t)) continue;
     const a = (st.face * Math.PI) / 180, back = st.depth / 2 + 46, [x, y] = d.P(st.x - Math.cos(a) * back, st.y - Math.sin(a) * back);
-    L.add(d, p.name, x, y, { alpha: al, owner: p.id }, 2);
+    L.add(d, p.name, x, y, { alpha: al, owner: p.id, gone: !inFrame(d.P(st.x, st.y), W, H, panels) }, 2);
   }
 
   // While the title shows, the labels under it give way, so no place or unit name prints through

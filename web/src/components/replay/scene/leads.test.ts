@@ -5,8 +5,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { inPoly, labelTries, LEAD_GAP, LEAD_RINGS, leadLine, leadSpots, segHitsBox, segHitsPoly, segsCross, wholeNames } from './leads.ts';
-import type { Box, LabelTry, Pt } from './leads.ts';
+import { GLIDE_MS, inFrame, inPoly, labelTries, LEAD_GAP, LEAD_RINGS, leadLine, leadSpots, segHitsBox, segHitsPoly, segsCross, shownShift, takeSpot, wholeNames } from './leads.ts';
+import type { Box, LabelTry, NameSpot, Pt } from './leads.ts';
 
 test('leadSpots tries the near ring first, below before above, aligned away from the piece', () => {
   const s = leadSpots(10);
@@ -68,4 +68,29 @@ test('labelTries keeps a unit off its own body first, and a free label tries one
 test('wholeNames shows a name in lines whole or not at all, and leaves other labels alone', () => {
   const got = wholeNames([{ ok: true, group: 'a' }, { ok: false, group: 'a' }, { ok: true, group: 'b' }, { ok: true }, { ok: false }]);
   assert.deepEqual(got, [false, false, true, true, false]);
+});
+
+test('a name follows the spot it holds, and slides to a new one from where it shows', () => {
+  const s: NameSpot = { dx: 0, dy: 20, at: 0, gx: 0, gy: 0 };
+  takeSpot(s, 3, 22, 1000, true);
+  assert.deepEqual(shownShift(s, 1000), [3, 22]);
+  takeSpot(s, 3, -40, 2000, true);
+  assert.deepEqual(shownShift(s, 2000), [3, 22]);
+  const [, half] = shownShift(s, 2000 + GLIDE_MS / 2);
+  assert.ok(half < 22 && half > -40);
+  assert.deepEqual(shownShift(s, 2000 + GLIDE_MS), [3, -40]);
+});
+
+test('a name that was not showing takes a new spot at once', () => {
+  const s: NameSpot = { dx: 0, dy: 20, at: 0, gx: 0, gy: 0 };
+  takeSpot(s, 0, -40, 2000, false);
+  assert.deepEqual(shownShift(s, 2000), [0, -40]);
+});
+
+test('a point is in the frame only on the stage and under no chrome', () => {
+  const chrome: Box[] = [[0, 0, 390, 60]];
+  assert.ok(inFrame([200, 300], 390, 615, chrome));
+  assert.ok(!inFrame([200, 30], 390, 615, chrome));
+  assert.ok(!inFrame([-1, 300], 390, 615, chrome));
+  assert.ok(!inFrame([391, 300], 390, 615, chrome));
 });

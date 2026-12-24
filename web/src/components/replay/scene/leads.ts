@@ -35,6 +35,13 @@ export function leadLine(p: Pt, b: Box, from: number): [Pt, Pt] | null {
   return [[p[0] + ux * a, p[1] + uy * a], [p[0] + ux * z, p[1] + uy * z]];
 }
 
+/** inFrame reports whether a screen point is in a frame w by h and under no chrome. A piece out of
+ * frame gets no name, so no label stands at the edge for a piece nobody can see. */
+export function inFrame([x, y]: Pt, w: number, h: number, chrome: Box[]): boolean {
+  if (x < 0 || y < 0 || x > w || y > h) return false;
+  return !chrome.some((c) => x >= c[0] && x <= c[2] && y >= c[1] && y <= c[3]);
+}
+
 /** inPoly reports whether a point lies inside an outline. */
 export function inPoly(pt: Pt, pts: Pt[]): boolean {
   let c = false;
@@ -81,6 +88,43 @@ export function labelTries(alts: number[], lh: number, owned: boolean): LabelTry
   const steps = owned ? [-1, 1, -2, 2] : [-1, 1];
   const dys = [0, ...alts].flatMap((a) => [a, ...steps.map((k) => a + k * lh)]);
   return (owned ? [true, false] : [false]).flatMap((strict) => dys.map((dy) => ({ dy, strict })));
+}
+
+/** HOLD_PX is how far a name's spot may shift in one frame and still count as the same spot. */
+export const HOLD_PX = 8;
+/** LEAD_HOLD_MS is how long a name keeps its leader line before it may go back beside its piece. */
+export const LEAD_HOLD_MS = 1200;
+/** GLIDE_MS is how long a name takes to slide to a new spot. */
+export const GLIDE_MS = 200;
+/** RETURN_MS is how long a place name that gave way needs clear room before it comes back. */
+export const RETURN_MS = 400;
+
+/** NameSpot is where a name last stood: its shift from its own point, when it took that spot, and
+ * how far from the spot it was at that moment, which it slides off over GLIDE_MS. */
+export type NameSpot = { dx: number; dy: number; at: number; gx: number; gy: number };
+
+/** sameSpot reports whether a shift is the spot a name already holds. */
+export function sameSpot(s: { dx: number; dy: number }, dx: number, dy: number): boolean {
+  return Math.hypot(dx - s.dx, dy - s.dy) <= HOLD_PX;
+}
+
+/** shownShift returns the shift a name is drawn at now, part way to its spot while it slides. */
+export function shownShift(s: NameSpot, now: number): Pt {
+  const u = Math.max(0, Math.min(1, (now - s.at) / GLIDE_MS)), k = 1 - u * u * (3 - 2 * u);
+  return [s.dx + s.gx * k, s.dy + s.gy * k];
+}
+
+/** takeSpot moves a name to a shift. The same spot is followed as it is. A new one is slid to from
+ * where the name shows now, or taken at once when the name was not showing. */
+export function takeSpot(s: NameSpot, dx: number, dy: number, now: number, showing: boolean): void {
+  if (!sameSpot(s, dx, dy)) {
+    const [x, y] = showing ? shownShift(s, now) : [dx, dy];
+    s.gx = x - dx;
+    s.gy = y - dy;
+    s.at = now;
+  }
+  s.dx = dx;
+  s.dy = dy;
 }
 
 /** wholeNames returns whether each label shows, given which found room. The lines of one name share

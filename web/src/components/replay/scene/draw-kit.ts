@@ -11,7 +11,7 @@ import type { Drawer, LabelLayer } from './draw';
 import { hash, io, pieceAt, seg, toXY, windowAlpha } from './engine';
 import type { Frame, PieceAt } from './engine';
 import { artTurn, BLOCK_CASE_PX, BLOCK_HALO_PX, blockDepthPx, blockHalf, burnAt, CASE_DARK, CASE_LIGHT, craftYaw, DECK_LIFT, fadeRuns, flameTongues, grazeAt, groundShot, hullTurn, isKit, KIT_ART, KIT_MARK_DEPTH_PX, KIT_PLAN, KIT_TWO_TONE, kitSize, LOSS_PARTS, looseAlpha, lostParts, noise, shotsAt, smokeAt, SORTIE_PX, sortieAt, spanRing, tankUnder, tideEdge, wakeFoam, zigzag } from './kit';
-import { leadSpots } from './leads';
+import { inFrame, leadSpots } from './leads';
 import { RIM_PAD, rimAlpha, rimField, rimStep } from './rim';
 import type { Chapter, Fire, KitKind, LatLon, Piece, Scene, Surf } from './types';
 
@@ -754,7 +754,7 @@ function splitBlock(ring: Pt[], gone: number[], last: number[]): Pick<Block, 'pa
 /** nameKit queues a kit piece's name inside its windows, on spots touching the piece, then on
  * spots further out with a line back to it, as the compiled stage lays out unit names. */
 function nameKit(k: KitFrame, p: Piece, st: PieceAt, at: Pt, reach: number): void {
-  if (!p.name || !inFrame(k, at)) return;
+  if (!p.name || !inFrame(at, k.d.W, k.d.H, k.chrome)) return;
   const al = st.alpha * windowAlpha(p.named ?? [], k.t, 500, k.ch.endMs);
   if (al <= 0.02) return;
   const v = reach + 13, h = reach + 6, c = reach * 0.7 + 4;
@@ -780,13 +780,6 @@ export function clipLine([a, b]: [Pt, Pt], W: number, H: number): [Pt, Pt] | nul
     if (t0 > t1) return null;
   }
   return [[a[0] + dx * t0, a[1] + dy * t0], [a[0] + dx * t1, a[1] + dy * t1]];
-}
-
-/** inFrame reports whether a screen point is in the frame: on the canvas and under no chrome. A
- * piece out of frame gets no name, so no label stands at the edge for a piece nobody can see. */
-function inFrame(k: KitFrame, [x, y]: Pt): boolean {
-  if (x < 0 || y < 0 || x > k.d.W || y > k.d.H) return false;
-  return !k.chrome.some((c) => x >= c[0] && x <= c[2] && y >= c[1] && y <= c[3]);
 }
 
 /** record notes a drawn kit item for the gates and, when shut is set, keeps labels off it. */

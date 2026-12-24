@@ -9324,14 +9324,24 @@
               "row": "rt-chamberlain-hold"
             },
             {
+              "t": 60700,
+              "lat": 39.791844,
+              "lon": -77.237006,
+              "face": -90,
+              "len": 170,
+              "depth": 30,
+              "ease": "linear",
+              "ruling": "round tops fades 1, 12-24"
+            },
+            {
               "t": 61600,
               "lat": 39.7907,
               "lon": -77.2371,
-              "face": 180,
+              "face": -180,
               "len": 170,
               "depth": 30,
               "row": "rt-rice-arrive",
-              "ease": "march"
+              "ease": "linear"
             }
           ],
           "alpha": [
@@ -9372,8 +9382,8 @@
           "keys": [
             {
               "t": 0,
-              "lat": 39.7962,
-              "lon": -77.2358,
+              "lat": 39.797617,
+              "lon": -77.235674,
               "face": -90,
               "len": 110,
               "depth": 25,
@@ -9381,22 +9391,42 @@
             },
             {
               "t": 56800,
-              "lat": 39.7962,
-              "lon": -77.2358,
+              "lat": 39.797617,
+              "lon": -77.235674,
               "face": -90,
               "len": 110,
               "depth": 25,
               "row": "rt-chamberlain-hold"
             },
             {
-              "t": 62400,
+              "t": 61600,
+              "lat": 39.791257,
+              "lon": -77.235697,
+              "face": -90,
+              "len": 110,
+              "depth": 25,
+              "ease": "linear",
+              "ruling": "round tops fades 1, 12-24"
+            },
+            {
+              "t": 62300,
+              "lat": 39.790251,
+              "lon": -77.235791,
+              "face": -90,
+              "len": 110,
+              "depth": 25,
+              "ease": "linear",
+              "ruling": "round tops fades 1, 12-24"
+            },
+            {
+              "t": 62800,
               "lat": 39.789472,
               "lon": -77.236139,
               "face": -135,
               "len": 110,
               "depth": 25,
               "row": "rt-20me-monument",
-              "ease": "march"
+              "ease": "linear"
             },
             {
               "t": 76400,
@@ -9461,11 +9491,11 @@
               0
             ],
             [
-              59500,
+              60700,
               0
             ],
             [
-              60300,
+              61400,
               1
             ]
           ],
@@ -10208,8 +10238,8 @@
           "states": [
             {
               "kind": "forming",
-              "from": 59800,
-              "to": 63200,
+              "from": 61400,
+              "to": 63400,
               "row": "rt-vincent-tablet"
             },
             {
@@ -16026,7 +16056,7 @@
           ],
           "named": [
             [
-              50800,
+              55000,
               60700
             ]
           ]

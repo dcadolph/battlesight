@@ -834,6 +834,7 @@
               14300
             ]
           ],
+          "badgeEnds": true,
           "row": "p-lee-army-fredericksburg",
           "person": {
             "name": "Robert E. Lee",
@@ -855,6 +856,7 @@
               14300
             ]
           ],
+          "badgeEnds": true,
           "row": "u-hooker-falmouth",
           "person": {
             "name": "Joseph Hooker",

@@ -87,7 +87,7 @@ var (
 	// Tobruk pit, an open gun pit, a mortar pit, or a shelter, or none as a dark work. An obstacle belt draws a ticked band with no picture, or a scatter of one
 	// obstacle along its line.
 	sceneKitArt = map[string][]string{
-		"armor":       {"sherman", "sherman-dd"},
+		"armor":       {"sherman", "sherman-dd", "truck"},
 		"craft":       {"lcvp", "lct", "lci"},
 		"warship":     {"destroyer", "battleship"},
 		"strongpoint": {"", "casemate", "h677", "pillbox", "mg-pit", "tobruk", "gun-pit", "mortar-pit", "shelter"},
@@ -195,6 +195,7 @@ func ValidateScene(in SceneCheck) []SceneProblem {
 		checkRoutes(in.Rows, sc, ch, add)
 		checkFar(frame, boxKm, ch, add)
 		checkPlots(ch, add)
+		checkTracks(ch, add)
 		checkDocument(in.Audio, ch, add)
 	}
 	checkGround("scene ground", sc.Ground, false, add)

@@ -125,6 +125,44 @@ func TestValidatePlots(t *testing.T) { //nolint:funlen // Test function.
 	}
 }
 
+// TestValidateTracks checks a cut track passes, and that each broken one fails by the shape rule.
+func TestValidateTracks(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		Change    func(f *Fixture)
+		WantRules []string
+	}{{ // Test 0: A track with a line, a laid window, and a ruling passes.
+		Change: func(*Fixture) {},
+	}, { // Test 1: A track there from the start passes.
+		Change: func(f *Fixture) { f.Laid = nil },
+	}, { // Test 2: S12 a track of one point fails.
+		WantRules: []string{"S12"}, Change: func(f *Fixture) { f.Line = f.Line[:1] },
+	}, { // Test 3: S12 a laid window that runs backward fails.
+		WantRules: []string{"S12"}, Change: func(f *Fixture) { f.Laid = &[2]int{3000, 1000} },
+	}, { // Test 4: S12 a track whose line no ruling explains fails.
+		WantRules: []string{"S12"}, Change: func(f *Fixture) { f.Ruling = "" },
+	}, { // Test 5: S12 a track with a side fails.
+		WantRules: []string{"S12"}, Change: func(f *Fixture) { f.Side = "us" },
+	}, { // Test 6: S20 a track with graves fails.
+		WantRules: []string{"S20"}, Change: func(f *Fixture) { f.Graves = 4 },
+	}, { // Test 7: S1 a track cut past the chapter's end fails.
+		WantRules: []string{"S1"}, Change: func(f *Fixture) { f.Laid = &[2]int{1000, 90000} },
+	}}
+	for testNum, test := range tests {
+		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
+			t.Parallel()
+			in := plotDrill(t)
+			f := Fixture{ID: "road", Kind: trackKind, Line: []LatLon{{39.83, -77.24}, {39.831, -77.24}},
+				Laid: &[2]int{1000, 3000}, Row: "d-carlisle", Ruling: "test"}
+			test.Change(&f)
+			field(&in).Fixtures = append(field(&in).Fixtures, f)
+			if diff := cmp.Diff(test.WantRules, rulesOf(in), cmpopts.EquateEmpty()); diff != "" {
+				t.Errorf("rules mismatch (-want +got):\n%s\nproblems: %v", diff, ValidateScene(in))
+			}
+		})
+	}
+}
+
 // TestShiftPlotsAndDocument checks that a shift moves a plot's laid window and fills and the
 // document's window with the chapter's other times.
 func TestShiftPlotsAndDocument(t *testing.T) {

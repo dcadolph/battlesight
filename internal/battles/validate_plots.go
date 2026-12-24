@@ -8,16 +8,19 @@ import (
 // plotKind is the fixture kind of a burial plot.
 const plotKind = "plot"
 
+// trackKind is the fixture kind of a dirt track cut into the ground.
+const trackKind = "track"
+
 // checkPlots applies S20 to the chapter's burial plots. A plot is a single place with a label, a
 // wedge of ground on its cemetery's plan, and a count of graves. Its laid window runs forward. Each fill runs forward, starts once the plot is
 // laid and the fill before it is done, and reaches a share above the last, no more than 1. Only a
-// plot takes a wedge, graves, a laid window, or fills.
+// plot takes a wedge, graves, or fills, and only a plot or a track a laid window.
 func checkPlots(ch Chapter, add adder) {
 	for _, f := range ch.Fixtures {
 		where := ch.ID + "/" + f.ID
 		if f.Kind != plotKind {
-			if f.Wedge != nil || f.Graves != 0 || f.Laid != nil || len(f.Fills) > 0 {
-				add("S20", where, "only a plot takes a wedge, graves, laid, or fills")
+			if f.Wedge != nil || f.Graves != 0 || f.Laid != nil && f.Kind != trackKind || len(f.Fills) > 0 {
+				add("S20", where, "only a plot takes a wedge, graves, or fills, and only a plot or a track laid")
 			}
 			continue
 		}
@@ -51,6 +54,29 @@ func checkPlots(ch Chapter, add adder) {
 				add("S20", where, "fill at %d reaches %.3f, not above %.3f and at most 1", fl.From, fl.Share, share)
 			}
 			after, share = fl.To, fl.Share
+		}
+	}
+}
+
+// checkTracks applies S12 to a track cut into the ground: it is a line of two or more points with no
+// place, label, or side, a ruling says where its line comes from, and its laid window runs forward.
+func checkTracks(ch Chapter, add adder) {
+	for _, f := range ch.Fixtures {
+		if f.Kind != trackKind {
+			continue
+		}
+		where := ch.ID + "/" + f.ID
+		if len(f.Line) < 2 {
+			add("S12", where, "a track has %d points, not a line", len(f.Line))
+		}
+		if f.At != nil || f.Label != "" || f.Side != "" {
+			add("S12", where, "a track takes no place, label, or side")
+		}
+		if strings.TrimSpace(f.Ruling) == "" {
+			add("S12", where, "no ruling says where the track's line comes from")
+		}
+		if f.Laid != nil && f.Laid[1] <= f.Laid[0] {
+			add("S12", where, "laid from %d to %d does not run forward", f.Laid[0], f.Laid[1])
 		}
 	}
 }

@@ -166,7 +166,7 @@ export interface Cited {
 
 /** The line era's kinds, which Gettysburg proved. */
 export type LineKind = 'foot' | 'horse' | 'guns' | 'staff';
-/** The 1914 kit's kinds: companies as small bars, armor, landing craft, warships, strongpoints
+/** The 1914 kit's kinds: companies as small bars, armor and trucks, landing craft, warships, strongpoints
  * as their casemates, pillboxes, and pits, and obstacle belts as rows of obstacles. */
 export type KitKind = 'company' | 'armor' | 'craft' | 'warship' | 'strongpoint' | 'obstacles';
 export type PieceKind = LineKind | KitKind;
@@ -268,7 +268,8 @@ export interface Fixture extends Cited {
   wedge?: PlotWedge;
   /** How many a burial plot holds when full: one headstone each. */
   graves?: number;
-  /** When a burial plot's outline draws on, as [from, to]. Absent, it is there from the start. */
+  /** When a burial plot's outline draws on or a track is cut, as [from, to]. Absent, it is there
+   * from the start. */
   laid?: [number, number];
   /** A burial plot's rises in rising time. Between them the plot holds its share. */
   fills?: PlotFill[];

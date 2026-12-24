@@ -1,5 +1,5 @@
 // The 1914 kit on the overlay: companies as small bars, armor, landing craft, warships, and air
-// sorties as one of the owner's pictures each, strongpoints as dark works set into the ground,
+// sorties as one of the owner's pictures each, strongpoints as works set into the ground,
 // obstacle belts as bands ticked on their enemy side, naval gunfire, and fire into a piece. A kind draws at its true
 // footprint where that is at least 14 px on screen, else as its fixed mark, in its side's color.
 // Bars are drawn the way the line era draws bodies. Pictures are masks under /kits/ww2/, tinted
@@ -72,22 +72,19 @@ const SHADOW_DX = 2.2;
 const SHADOW_DY = 2.8;
 const SHADOW_BLUR_PX = 0;
 const SHADOW_PAD_PX = 3.5;
-// INK_DARK_MIN is the least luminance a dark side color's picture, tick, or work edge draws at,
+// INK_DARK_MIN is the least luminance a dark side color's picture or tick draws at,
 // and INK_LIGHT_MIN a light one's. A side color under its floor is lightened toward white to
 // reach it, so the mark holds on deep water and on the paler water inshore, while its dark
 // shadow or casing holds it on sand. A dark color is held lower so it still reads as itself.
 const INK_DARK_MIN = 0.24;
 const INK_LIGHT_MIN = 0.43;
-// WORK_EDGE_MIN is the least luminance a work's edge draws at. The edge alone holds a dark work
-// on dark ground, and a thin line's soft rim reads darker than its color.
-const WORK_EDGE_MIN = 0.3;
 // SPAN_SOFT is the share of a sector company's wash, at each end, over which it fades in;
 // WASH_ALPHA is the wash's strength, and WASH_PAD_PX how far it reaches past the block's depth
 // on each side.
 const SPAN_SOFT = 0.22;
 const WASH_ALPHA = 0.18;
 const WASH_PAD_PX = 6;
-// WORK_HALO_PX is the light ring outside a work's edge, which holds the dark mark against dark
+// WORK_HALO_PX is the light ring outside a work's edge, which holds the mark against dark
 // ground and pale roads alike.
 const WORK_HALO_PX = 2.2;
 // BAND_PX is an obstacle band's width, BAND_CASE_PX the casing on each side of the band, and
@@ -101,10 +98,6 @@ const BAND_KEY_PX = 1.5;
 const TICK_PX = 4.5;
 const TICK_W_PX = 1.6;
 const TICK_GAP_PX = 11;
-// WORK_FILL is a work's near-black fill, WORK_EDGE_PX its side-colored edge, and WORK_ROUND the
-// share of its shorter side its corners round off by, so a square footprint does not read as a
-// framed tile.
-const WORK_FILL = 'rgb(9,8,11)';
 // WORK_LINES lists the fixture kinds drawn as a side's works: a fire trench as a zigzag of teeth
 // TRENCH_STEP_PX long standing TRENCH_AMP_PX off its line, TRENCH_PX wide; an antitank wall as a
 // heavy WALL_PX line; and wire as a fine WIRE_PX line. Each takes a dark casing LINE_CASE_PX wide
@@ -128,8 +121,10 @@ const RING_LIGHT = 'rgb(252,247,234)';
 const BROKEN_ALPHA = 0.75;
 // RIMS_KEPT is how many made rims stay in memory.
 const RIMS_KEPT = 64;
+// WORK_EDGE_PX is a plain work's dark edge, and WORK_ROUND the share of its shorter side its corners
+// round off by, a little, as the other works' pictures do.
 const WORK_EDGE_PX = 1.6;
-const WORK_ROUND = 0.3;
+const WORK_ROUND = 0.12;
 // BELT_NAME_PX is the least length of a belt's line in frame that earns it a name.
 const BELT_NAME_PX = 40;
 // SHOT_FLIGHT_MS is how long a shell flies, and BURST_MS how long its burst and smoke last.
@@ -372,19 +367,18 @@ export function sideColor(scene: Scene, side: string): string {
 
 /** ink returns the color a picture, tick, or work edge draws a fill in: the fill lightened toward
  * white in steps until it reaches its floor, INK_DARK_MIN for a dark fill and INK_LIGHT_MIN for
- * a light one, or least when that is higher. */
-function ink(fill: string, least = 0): string {
+ * a light one. */
+function ink(fill: string): string {
   if (!fill.startsWith('#')) return fill;
-  const key = `${fill}|${least}`;
-  let c = inks.get(key);
+  let c = inks.get(fill);
   if (c) return c;
   const n = parseInt(fill.slice(1), 16), rgb = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
   c = fill;
-  const floor = Math.max(least, luminance(fill) < CASE_DARK_BELOW ? INK_DARK_MIN : INK_LIGHT_MIN);
+  const floor = luminance(fill) < CASE_DARK_BELOW ? INK_DARK_MIN : INK_LIGHT_MIN;
   for (let k = 1; k <= 20 && luminance(c) < floor; k++) {
     c = `#${rgb.map((v) => Math.round(v + ((255 - v) * k) / 20).toString(16).padStart(2, '0')).join('')}`;
   }
-  inks.set(key, c);
+  inks.set(fill, c);
   return c;
 }
 
@@ -613,12 +607,11 @@ function bandOf(ring: Pt[]): { ends: [Pt, Pt]; front: Pt } {
   return { ends, front: [ly / m, -lx / m] };
 }
 
-/** workLayers returns the passes of a strongpoint as a solid dark mark set into the ground: its
- * outline filled near black with its corners rounded off, ringed in light, edged in its side's
- * ink, and dashed once broken. Its fight shows in the smoke over it, not in its edge. A taken work
- * fills with fill, the gray of a surrendered piece, inside a dark edge, as a taken casemate's
- * picture does. */
-function workLayers(g: CanvasRenderingContext2D, ring: Pt[], fill: string, alpha: number, dashed: boolean, taken: boolean): Layers {
+/** workLayers returns the passes of a strongpoint whose type is not known as a plain mark set into
+ * the ground: its outline filled in its side's color as the works with pictures are, with nothing
+ * inside, edged in dark, ringed in light, and dashed once broken. Its fight shows in the smoke over
+ * it, not in its edge. A taken work's fill is the gray of a surrendered piece. */
+function workLayers(g: CanvasRenderingContext2D, ring: Pt[], fill: string, alpha: number, dashed: boolean): Layers {
   const n = ring.length, side = Math.min(...ring.map((p, i) => Math.hypot(ring[(i + 1) % n][0] - p[0], ring[(i + 1) % n][1] - p[1])));
   const r = side * WORK_ROUND, mid = (i: number): Pt => [(ring[i][0] + ring[(i + 1) % n][0]) / 2, (ring[i][1] + ring[(i + 1) % n][1]) / 2];
   const pass = (draw: () => void) => () => {
@@ -641,10 +634,10 @@ function workLayers(g: CanvasRenderingContext2D, ring: Pt[], fill: string, alpha
       g.stroke();
     }),
     body: pass(() => {
-      g.fillStyle = taken ? fill : WORK_FILL;
+      g.fillStyle = ink(fill);
       g.fill();
       g.lineWidth = WORK_EDGE_PX;
-      g.strokeStyle = taken ? CASE_DARK : ink(fill, WORK_EDGE_MIN);
+      g.strokeStyle = CASE_DARK;
       if (dashed) g.setLineDash([5, 4]);
       g.stroke();
     }),
@@ -972,8 +965,8 @@ export function drawKitWorks(k: KitFrame): void {
       continue;
     }
     const sz = kitSize('strongpoint', st.len, st.depth, d.ppm, d.phone);
-    const ring = sz.mark ? markRing(d, st, at, sz.px, sz.px * 0.8) : bodyRing(d, st);
-    const m = workLayers(g, ring, fill, st.alpha, st.broken, st.surrendered);
+    const ring = sz.mark ? markRing(d, st, at, sz.px, sz.px) : bodyRing(d, st);
+    const m = workLayers(g, ring, fill, st.alpha, st.broken);
     group(works, p.side).push(m);
     noted.push(() => {
       record(k, { id: p.id, kind: 'strongpoint', art: 'work', side: p.side, mark: sz.mark, box: m.box, px: sz.px }, st.alpha);

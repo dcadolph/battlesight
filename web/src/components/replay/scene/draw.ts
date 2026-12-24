@@ -27,6 +27,7 @@ import type { PlotNames } from './plotnames';
 import { rallyAt, routColors } from './rout';
 import { inWindows, nameSide, routeAt, routeTowns, sideOrder } from './route';
 import type { NameSide } from './route';
+import { trackRing } from './track';
 import type { Chapter, Fixture, LatLon, Mark, Piece, Rig, Scene } from './types';
 
 /** A tappable spot on the overlay: a person link on a mark or in the caption. */
@@ -564,10 +565,31 @@ function nearLine(p: Pt, line: Pt[]): number {
  * whole, so the lines never crowd each other out. */
 const LABEL_LINE_PX = 19;
 
+/** TRACK is the fixture kind of a dirt track cut into the ground. TRACK_HALF_M is half its width in
+ * meters, and TRACK_HALF_PX the least that draws as, on a desk and on a phone. */
+const TRACK = 'track';
+const TRACK_HALF_M = 4;
+const TRACK_HALF_PX: [number, number] = [3.4, 2.8];
+
+/** drawTrack draws the first share of a dirt track as turned earth: a dark bank at each uneven
+ * edge and a brown bed. */
+function drawTrack(d: Drawer, line: Pt[], share: number): void {
+  const g = d.g, half = Math.max(TRACK_HALF_M, TRACK_HALF_PX[d.phone ? 1 : 0] / Math.max(d.ppm, 1e-9));
+  g.save(); g.lineJoin = 'round';
+  for (const [h, style] of [[half * 1.5, 'rgba(44,29,14,0.75)'], [half, '#9a6a3c'], [half * 0.35, 'rgba(196,150,98,0.55)']] as [number, string][]) {
+    const ring = trackRing(line, share, h);
+    if (!ring.length) break;
+    g.fillStyle = style; d.poly(ring); g.fill();
+  }
+  g.restore();
+}
+
 /** drawGround draws place names, ground names, and fixtures. Its labels lay out a frame behind. */
 export function drawGround(d: Drawer, L: LabelLayer, ch: Chapter, t: number, f: Frame): void {
   const g = d.g;
   L.ground = true;
+  // A track goes down first, so every name on the ground reads over it.
+  for (const fx of ch.fixtures ?? []) if (fx.kind === TRACK) drawTrack(d, (fx.line ?? []).map((p) => toXY(f, p)), fx.laid ? seg(t, fx.laid[0], fx.laid[1]) : 1);
   for (const p of ch.places ?? []) {
     const [x, y] = d.PG(p.at);
     if (x > -80 && x < d.W + 80 && y > -20 && y < d.H + 20) L.add(d, p.text, x, y, { serif: true, caps: true, size: p.size }, 1);

@@ -21,6 +21,7 @@ export type KitView = 'hull' | 'top' | 'upright';
 export const KIT_ART: Record<string, KitView> = {
   sherman: 'top',
   'sherman-dd': 'top',
+  truck: 'top',
   lcvp: 'hull',
   lct: 'hull',
   lci: 'hull',
@@ -65,7 +66,7 @@ export function artTurn(name: string, fx: number, fy: number): number {
  * obstacle along its line. */
 export const KIT_SETS: Record<KitKind, string[]> = {
   company: [],
-  armor: ['sherman', 'sherman-dd'],
+  armor: ['sherman', 'sherman-dd', 'truck'],
   craft: ['lcvp', 'lct', 'lci'],
   warship: ['destroyer', 'battleship'],
   strongpoint: ['casemate', 'h677', 'pillbox', 'mg-pit', 'tobruk', 'gun-pit', 'mortar-pit', 'shelter'],
@@ -93,8 +94,8 @@ export const SORTIE_ART = ['p47', 'b26'];
 /** KIT_MARK_PX is each kind's fixed mark size in px, on a desk and on a phone: a company's
  * frontage, a vehicle's or ship's length, a work's long side, and an obstacle band's length.
  * Tanks, landing craft, and warships step up in size as the real ones do, from 28 px on a desk
- * and 22 on a phone, so one picture reads as its unit. A work with no picture is a small dark
- * mark. */
+ * and 22 on a phone, so one picture reads as its unit. A work with no picture is a small plain
+ * square. */
 export const KIT_MARK_PX: Record<KitKind, [number, number]> = {
   company: [26, 22],
   armor: [32, 26],
@@ -110,6 +111,7 @@ export const KIT_MARK_PX: Record<KitKind, [number, number]> = {
  * machine-gun pit mark large enough to show their embrasure and gun on a phone, and so do the other
  * works: a pillbox its slit, a Tobruk its ring, a gun or mortar pit its weapon, a shelter its door. */
 export const KIT_ART_MARK_PX: Record<string, [number, number]> = {
+  truck: [36, 30],
   lcvp: [34, 28],
   casemate: [26, 24],
   h677: [26, 24],

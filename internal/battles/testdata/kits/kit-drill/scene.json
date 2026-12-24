@@ -381,6 +381,31 @@
      "art": "sherman-dd"
     },
     {
+     "id": "us-truck",
+     "name": "US truck",
+     "side": "us",
+     "kind": "armor",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3722,
+       "lon": -0.8925,
+       "face": 245.0,
+       "len": 2.2,
+       "depth": 6.9,
+       "ruling": "Kit drill, never ships."
+      }
+     ],
+     "named": [
+      [
+       0,
+       20000
+      ]
+     ],
+     "art": "truck"
+    },
+    {
      "id": "us-tank",
      "name": "US tank",
      "side": "us",

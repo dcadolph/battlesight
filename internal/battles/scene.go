@@ -203,7 +203,7 @@ type Piece struct {
 	Named [][]int `json:"named,omitempty"`
 	// Wake reports that the piece trails a wake from its first key to its body.
 	Wake bool `json:"wake,omitempty"`
-	// Art is the picture a kit piece draws, from its kind's set: sherman or sherman-dd for
+	// Art is the picture a kit piece draws, from its kind's set: sherman, sherman-dd, or truck for
 	// armor, lcvp, lct, or lci for craft, and destroyer or battleship for a warship. A company,
 	// a strongpoint, and an obstacle belt have none. For a vehicle or ship the key's Depth is its
 	// length and Len its beam.
@@ -279,7 +279,7 @@ type Fixture struct {
 	// ID is the fixture id, unique within the chapter.
 	ID string `json:"id"`
 	// Kind is the fixture kind, such as trench, wall, copse, house, or a side's fire-trench,
-	// antitank-wall, or wire.
+	// antitank-wall, or wire, or a track cut into the ground.
 	Kind string `json:"kind"`
 	// Line holds the fixture's points when it is a line or an area.
 	Line []LatLon `json:"line,omitempty"`
@@ -308,8 +308,8 @@ type Fixture struct {
 	Wedge *PlotWedge `json:"wedge,omitempty"`
 	// Graves is how many a burial plot holds when it is full: one headstone each.
 	Graves int `json:"graves,omitempty"`
-	// Laid is the window in which a burial plot's outline draws on. Absent, it is there from the
-	// chapter's start.
+	// Laid is the window in which a burial plot's outline draws on or a track is cut. Absent, it is
+	// there from the chapter's start.
 	Laid *[2]int `json:"laid,omitempty"`
 	// Fills holds a burial plot's rises in rising time. Between them the plot holds its share.
 	Fills []PlotFill `json:"fills,omitempty"`

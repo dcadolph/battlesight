@@ -14437,7 +14437,7 @@
     },
     "read": "July 3. ... marched at 2 A. M. from its position in town to Culp's Hill to reinforce Johnson's Division. Arrived at daybreak and was soon under fire but not actively engaged until 8 A. M. when it advanced against breastworks on the eastern slope of the main summit of the Hill gaining there a position near the Union works and holding it under a terrific fire for three hours until withdrawn by Gen. Johnson with his entire line to the base of the hill near the creek.",
     "grade": 1,
-    "note": "The tablet on East Confederate Avenue gives no coordinate line. The brigade is drawn on the main summit's east slope.",
+    "note": "The tablet on East Confederate Avenue gives no coordinate line. The brigade is drawn on the main summit's east slope, just north of Nicholls, which is an estimate from the tablet's words.",
     "role": "position",
     "pieceId": "oneal-brigade",
     "side": "c",
@@ -14447,6 +14447,68 @@
       "from": "08:00",
       "precision": "hour"
     }
+  },
+  {
+    "id": "cul-oneal-report",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "O'Neal's brigade: the wait from daylight, the attack at 8 a.m., the three hours",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "daylight; 8 a. m.; three hours",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Col. Edward A. O'Neal",
+      "page": "p. 593",
+      "url": "https://ehistory.osu.edu/books/official-records/044/0593"
+    },
+    "read": "About 2 a. m. on July 3, I was ordered to move to the left of our lines, to re-enforce General Edward Johnson, and arrived there at daylight, and was soon under a severe fire of artillery and infantry, but did not actively engage the foe until 8 a. m., when I was ordered to attack the works of the enemy, strongly posted in a long fort on the spur of the mountain ... gained a hill near the enemy's works, which it held for three hours, exposed to a murderous fire.",
+    "grade": 2,
+    "note": "The report gives the hours and the wait. It does not name the brigade he waited behind.",
+    "role": "time",
+    "pieceId": "oneal-brigade",
+    "side": "c",
+    "echelon": "brigade",
+    "when": {
+      "day": "1863-07-03",
+      "from": "08:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "cul-oneal-wait",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "O'Neal's brigade in reserve before 8 a.m.",
+    "kind": "Modern account",
+    "lat": 39.8194,
+    "lon": -77.2157,
+    "latlon_derivation": "An estimate. Placed about 100 m behind the join between Jones's and Nicholls' lines, because the account names both brigades, on the ground of row f-cul-upper-works.",
+    "time": "around 4 a.m. to about 8 a.m.",
+    "source": {
+      "title": "The Stonewall Brigade at Gettysburg, Part Three: Maelstrom on Culp's Hill",
+      "part": "Text at notes 7 and 71",
+      "page": "web page",
+      "url": "https://stonewallbrigade.net/stonewall-brigade-at-gettysburg-part-three"
+    },
+    "read": "When they arrived at around 4 a.m., Daniel's Brigade and O'Neal's Brigade formed to the right of the Stonewall Brigade, behind Nicholl's and Jones' Brigades respectively. ... After spending the morning waiting in reserve behind Nicholl's Brigade, orders now rang out for the Alabama regiments of O'Neal's Brigade to advance. The fresh troops marched forward ... along the northern slope of the spur, advancing to support the imperiled right flank of the Stonewall Brigade and Steuart's men.",
+    "grade": "R",
+    "note": "The account puts him behind Jones in one passage and behind Nicholls in another. His own report (row cul-oneal-report) gives the wait but not the place. It puts his attack on the lower hill. The scene follows his tablet (row cul-oneal-tablet) for that place, as an estimate.",
+    "role": "position",
+    "pieceId": "oneal-brigade",
+    "side": "c",
+    "echelon": "brigade",
+    "when": {
+      "day": "1863-07-03",
+      "from": "04:00",
+      "precision": "hour"
+    },
+    "derive": "named-ground",
+    "at": "f-cul-upper-works",
+    "scholar": "Austin Williams",
+    "work": "The Stonewall Brigade at Gettysburg, Part Three: Maelstrom on Culp's Hill (2021)"
   },
   {
     "id": "cul-smith-tablet",

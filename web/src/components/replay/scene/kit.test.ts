@@ -6,7 +6,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { artTurn, blockDepthPx, blockHalf, BURN_IN_MS, burnAt, craftYaw, flameTongues, flightPath, GRAZE_DEPTH, GRAZE_REACH, grazeAt, groundShot, hullTurn, isKit, KIT_ART, KIT_ART_MARK_PX, KIT_PLAN, KIT_TWO_TONE, wakeFoam, YAW_DEG, YAW_SWAY_DEG, KIT_MARK_DEPTH_PX, KIT_MARK_PX, KIT_MIN_PX, KIT_SETS, kitSize, lostParts, shotsAt, smokeAt, SMOKE_PUFFS, SORTIE_ART, SORTIE_PX, sortieAt, spanRing, tideEdge, zigzag } from './kit.ts';
+import { luminance } from '../look.ts';
+import { artTurn, BLOCK_CASE_PX, BLOCK_HALO_PX, blockDepthPx, blockHalf, BURN_IN_MS, burnAt, CASE_DARK, CASE_LIGHT, COMPANY_BLOCK_PX, craftYaw, fadeRuns, flameTongues, flightPath, GRAZE_DEPTH, GRAZE_REACH, grazeAt, groundShot, hullTurn, isKit, KIT_ART, KIT_ART_MARK_PX, KIT_PLAN, KIT_TWO_TONE, wakeFoam, YAW_DEG, YAW_SWAY_DEG, KIT_MARK_DEPTH_PX, KIT_MARK_PX, KIT_MIN_PX, KIT_SETS, kitSize, lostParts, shotsAt, smokeAt, SMOKE_PUFFS, SORTIE_ART, SORTIE_PX, sortieAt, spanRing, tankUnder, tideEdge, zigzag } from './kit.ts';
 import type { SortiePath } from './kit.ts';
 
 type Pt = [number, number];
@@ -149,6 +150,33 @@ test('a block loses its parts nearest the loss point first, one after another, a
     { name: 'before the waver', n: 6, losses: 2 / 3, at: 0, p: 0, want: [0, 0, 0, 0, 0, 0] },
   ];
   for (const c of cases) assert.deepEqual(lostParts(c.n, c.losses, c.at, c.p), c.want, c.name);
+});
+
+test('lost parts fade out away from the body, and evenly between two standing parts', () => {
+  const cases: { name: string; last: number[]; want: ReturnType<typeof fadeRuns> }[] = [
+    { name: 'no losses', last: [0, 0, 0, 0, 0, 0], want: [] },
+    { name: 'the right end', last: [0, 0, 0, 0, 1, 1], want: [{ i: 4, j: 6, body: 'left' }] },
+    { name: 'the left end', last: [1, 0, 0, 0, 0, 0], want: [{ i: 0, j: 1, body: 'right' }] },
+    { name: 'the middle', last: [0, 1, 1, 1, 1, 0], want: [{ i: 1, j: 5, body: 'both' }] },
+    { name: 'the whole block', last: [1, 1, 1, 1, 1, 1], want: [{ i: 0, j: 6, body: 'both' }] },
+    { name: 'both ends', last: [1, 0, 0, 0, 1, 1], want: [{ i: 0, j: 1, body: 'right' }, { i: 4, j: 6, body: 'left' }] },
+  ];
+  for (const c of cases) assert.deepEqual(fadeRuns(c.last), c.want, c.name);
+});
+
+test("a company block's rims stay thinner than its fill and hold it on any ground", () => {
+  const hex = (rgb: string) => `#${rgb.match(/\d+/g)!.map((v) => Number(v).toString(16).padStart(2, '0')).join('')}`;
+  const ratio = (a: number, b: number) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+  const dark = luminance(hex(CASE_DARK)), light = luminance(hex(CASE_LIGHT)), blue = luminance('#6aa8ff');
+  for (const i of [0, 1]) {
+    const rims = 2 * (BLOCK_CASE_PX[i] + BLOCK_HALO_PX[i]);
+    assert.ok(rims < 0.4 * (COMPANY_BLOCK_PX.depth[i] + rims), 'the fill takes at least three fifths of the block');
+    assert.ok(BLOCK_CASE_PX[i] >= 1.5 && BLOCK_HALO_PX[i] >= 1.5, 'each rim is wide enough to see');
+  }
+  assert.ok(ratio(blue, dark) >= 3, 'the fill holds against its casing');
+  for (let g = 0; g <= 1; g += 0.01) {
+    assert.ok(Math.max(ratio(g, dark), ratio(g, light), ratio(g, blue)) >= 3, `one tone holds on a ground of luminance ${g.toFixed(2)}`);
+  }
 });
 
 test('shots of fire are alive only from their firing for their life, and none fire after the fire ends', () => {
@@ -338,4 +366,16 @@ test('a fire flickers with time, holds still at one moment, and two fires flicke
       assert.ok(Math.abs(q.lean) <= 0.13, `lean ${q.lean}`);
     }
   }
+});
+
+test('a tank goes under a company it would hide', () => {
+  const tank: [number, number, number, number] = [0, 0, 20, 20], on: typeof tank = [10, 5, 60, 18], off: typeof tank = [20, 5, 60, 18];
+  const cases: [string, number, number, boolean, typeof tank, boolean][] = [
+    ['a wreck under a company listed before it', 5, 2, true, on, true],
+    ['a wreck under a company listed after it', 2, 5, true, on, true],
+    ['a working tank under a company listed after it', 2, 5, false, on, true],
+    ['a working tank over a company listed before it', 5, 2, false, on, false],
+    ['a wreck that only meets the company edge to edge', 2, 5, true, off, false],
+  ];
+  for (const [name, at, other, wrecked, company, want] of cases) assert.equal(tankUnder(at, other, wrecked, tank, company), want, name);
 });

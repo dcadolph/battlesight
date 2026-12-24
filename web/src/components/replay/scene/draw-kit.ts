@@ -10,7 +10,7 @@ import { bodyPoints, bodyRing, faceVector, markRing } from './body';
 import type { Drawer, LabelLayer } from './draw';
 import { hash, io, pieceAt, seg, toXY, windowAlpha } from './engine';
 import type { Frame, PieceAt } from './engine';
-import { artTurn, blockDepthPx, blockHalf, burnAt, craftYaw, DECK_LIFT, flameTongues, grazeAt, groundShot, hullTurn, isKit, KIT_ART, KIT_MARK_DEPTH_PX, KIT_PLAN, KIT_TWO_TONE, kitSize, LOSS_PARTS, lostParts, noise, shotsAt, smokeAt, SORTIE_PX, sortieAt, spanRing, tideEdge, wakeFoam, zigzag } from './kit';
+import { artTurn, BLOCK_CASE_PX, BLOCK_HALO_PX, blockDepthPx, blockHalf, burnAt, CASE_DARK, CASE_LIGHT, craftYaw, DECK_LIFT, fadeRuns, flameTongues, grazeAt, groundShot, hullTurn, isKit, KIT_ART, KIT_MARK_DEPTH_PX, KIT_PLAN, KIT_TWO_TONE, kitSize, LOSS_PARTS, lostParts, noise, shotsAt, smokeAt, SORTIE_PX, sortieAt, spanRing, tankUnder, tideEdge, wakeFoam, zigzag } from './kit';
 import { leadSpots } from './leads';
 import type { Chapter, Fire, KitKind, LatLon, Piece, Scene, Surf } from './types';
 
@@ -59,10 +59,8 @@ export const kitSwitch = { off: false, same: false };
 const ART_BASE = '/kits/ww2/';
 // SIDE_FALLBACK colors a side with no color of its own, by its place in the scene's sides.
 const SIDE_FALLBACK = ['#3f7de8', '#dc4a3c'];
-// CASE_LIGHT and CASE_DARK are the casings a picture or bar holds against the ground with: light
-// around a dark fill, dark around any other. CASE_DARK_BELOW is the fill luminance that splits them.
-const CASE_LIGHT = 'rgb(239,228,200)';
-const CASE_DARK = 'rgb(10,14,26)';
+// A picture or bar holds against the ground with CASE_LIGHT around a dark fill and CASE_DARK
+// around any other. CASE_DARK_BELOW is the fill luminance that splits them.
 const CASE_DARK_BELOW = 0.18;
 // SHADOW is the thin dark drop shadow under a picture, which holds it on sand, SHADOW_DX and
 // SHADOW_DY its offset and SHADOW_BLUR_PX its blur, and SHADOW_PAD_PX how far it reaches past the
@@ -81,12 +79,6 @@ const INK_LIGHT_MIN = 0.43;
 // WORK_EDGE_MIN is the least luminance a work's edge draws at. The edge alone holds a dark work
 // on dark ground, and a thin line's soft rim reads darker than its color.
 const WORK_EDGE_MIN = 0.3;
-// BAR_HALO_PX is the halo around a bar or a work's area, a narrow rim of the casing's opposite
-// tone that holds a bar on dark grass and the shadowed shingle without framing it.
-const BAR_HALO_PX = 3;
-// BAR_CASE_PX is a bar's casing width. On smoke and pale sand the dark casing carries a bar and on
-// dark ground the light halo, so the casing is the heavier of the two and the halo stays light.
-const BAR_CASE_PX = 3.6;
 // SPAN_SOFT is the share of a sector company's wash, at each end, over which it fades in;
 // WASH_ALPHA is the wash's strength, and WASH_PAD_PX how far it reaches past the block's depth
 // on each side.
@@ -125,6 +117,9 @@ const LINE_CASE_PX = 1.2;
 // WORK_RING_PX is the light outline a casemate's or a pit's picture stands in, and RING_LIGHT its
 // tone, a little lighter than the light casing, so the picture holds 3:1 on dim grass.
 const WORK_RING_PX = 2;
+// WORK_PART_PX is the thin dark edge about a work's picture inside its light outline, which parts
+// it from another work of its side it lies on once the two share one outline.
+const WORK_PART_PX = 1;
 const RING_LIGHT = 'rgb(252,247,234)';
 // RING_KEY_PX is the dark keyline outside a tank's or a broken craft's light outline, so the
 // picture also holds where the ground around it is pale, under smoke or fire. ARMOR_RING_PX is
@@ -147,12 +142,8 @@ const SORTIE_GAP_PX = 14;
 // SORTIE_LIFT is how many times farther an aircraft's shadow falls than a grounded piece's.
 const SORTIE_LIFT = 1.8;
 const SORTIE_TURN_PX = 8;
-// PART_GAP_PX is the room between a lost part of a company's block and the body, opened over
-// PART_OPEN_MS, and LOST_FADE how much of a lost part's strength goes, so it stays as a faint
-// dashed ghost where it fell.
-const PART_GAP_PX = 3;
-const PART_OPEN_MS = 600;
-const LOST_FADE = 0.8;
+// FADE_ALPHA is the strength of the soft fade where a company's lost parts fell, at the body's end.
+const FADE_ALPHA = 0.5;
 // LOST_SHOW is how far a part goes before it shows as going, so a loss reads as a part fading
 // out, not as a hole that opens at once.
 const LOST_SHOW = 0.3;
@@ -190,6 +181,8 @@ const SHELL_FLIGHT_MS = 450;
 const SPLASH_MS = 1300;
 const NEAR_MISS_PX = 12;
 const TRACER_PX = 40;
+// MUZZLE_PX is how far past the edge of a piece's picture its shots leave from.
+const MUZZLE_PX = 3;
 const FIRE_LIFE: Record<Exclude<Fire['weapon'], 'musket'>, number> = {
   mg: MG_FLIGHT_MS + (MG_ROUNDS - 1) * MG_GAP_MS + Math.max(KICK_MS, SPLASH_MS),
   gun: SHELL_FLIGHT_MS + Math.max(BURST_MS, SPLASH_MS),
@@ -209,6 +202,7 @@ const SURF_STEP_M = 4;
 const images = new Map<string, HTMLImageElement>();
 const inks = new Map<string, string>();
 const tints = new Map<string, HTMLCanvasElement>();
+const halves = new WeakMap<HTMLCanvasElement, HTMLCanvasElement[]>();
 const sprites = new Map<string, HTMLCanvasElement>();
 const shades = new Map<string, string>();
 const listeners = new Set<() => void>();
@@ -257,6 +251,27 @@ function tint(name: string, im: HTMLImageElement, color: string): HTMLCanvasElem
     tints.set(key, c);
   }
   return c;
+}
+
+/** fit returns a tinted picture halved until its long side is under twice longPx on the canvas's own
+ * pixels, each half made once. One step down from the full picture skips most of its pixels and
+ * leaves jagged edges. */
+function fit(g: CanvasRenderingContext2D, c: HTMLCanvasElement, longPx: number): HTMLCanvasElement {
+  const m = g.getTransform(), want = longPx * Math.hypot(m.a, m.b);
+  let list = halves.get(c);
+  if (!list) halves.set(c, (list = [c]));
+  let i = 0;
+  while (Math.max(list[i].width, list[i].height) >= 2 * want && Math.min(list[i].width, list[i].height) > 2) {
+    if (!list[i + 1]) {
+      const h = document.createElement('canvas');
+      h.width = Math.ceil(list[i].width / 2);
+      h.height = Math.ceil(list[i].height / 2);
+      h.getContext('2d')!.drawImage(list[i], 0, 0, h.width, h.height);
+      list.push(h);
+    }
+    i++;
+  }
+  return list[i];
 }
 
 /** shade returns a color BELT_SHADE of the way to black, made once per color. */
@@ -343,19 +358,34 @@ function halo(fill: string): string {
   return casing(fill) === CASE_DARK ? CASE_LIGHT : CASE_DARK;
 }
 
-/** strokeHalo strokes a closed screen outline in the halo's tone, wide enough to stand out
- * BAR_HALO_PX past a casing stroke of width cased, in paint when given. Fill the outline after it. */
-function strokeHalo(g: CanvasRenderingContext2D, ring: Pt[], fill: string, alpha: number, cased: number, paint?: CanvasGradient): void {
+/** strokeRim strokes a closed screen outline in one tone, reaching px out past it. The outline's
+ * own fill goes on after and covers the inner half. A faded outline would show that half through
+ * its fill, so its rim draws only outside it. */
+function strokeRim(g: CanvasRenderingContext2D, ring: Pt[], color: string, alpha: number, px: number, shadow: boolean): void {
   g.save();
-  g.globalAlpha = alpha;
+  if (alpha < 1) {
+    g.beginPath();
+    g.rect(-1e4, -1e4, 3e4, 3e4);
+    trace(g, ring);
+    g.clip('evenodd');
+  }
+  // A rim holds its strength down to a broken piece's faded alpha, as a picture's outline does.
+  g.globalAlpha = Math.min(1, alpha / BROKEN_ALPHA);
+  if (shadow) { g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 5; g.shadowOffsetX = 2; g.shadowOffsetY = 2.5; }
   g.beginPath();
-  ring.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
-  g.closePath();
-  g.lineJoin = 'round';
-  g.lineWidth = cased + 2 * BAR_HALO_PX;
-  g.strokeStyle = paint ?? halo(fill);
+  trace(g, ring);
+  g.lineJoin = 'miter';
+  g.miterLimit = 3;
+  g.lineWidth = 2 * px;
+  g.strokeStyle = color;
   g.stroke();
   g.restore();
+}
+
+/** trace adds a closed screen outline to the path being drawn. */
+function trace(g: CanvasRenderingContext2D, ring: Pt[]): void {
+  ring.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
+  g.closePath();
 }
 
 /** rgba returns a hex color as an rgba string at an opacity. */
@@ -400,9 +430,9 @@ function drawSmall(g: CanvasRenderingContext2D, name: string, fill: string, x: n
   g.translate(x, y);
   g.rotate(rot);
   g.globalAlpha = alpha * 0.6;
-  g.drawImage(tint(name, im, SHADOW), -w / 2 + 1.4, -h / 2 + 1.8, w, h);
+  g.drawImage(fit(g, tint(name, im, SHADOW), size), -w / 2 + 1.4, -h / 2 + 1.8, w, h);
   g.globalAlpha = alpha;
-  g.drawImage(tint(name, im, shade(fill)), -w / 2, -h / 2, w, h);
+  g.drawImage(fit(g, tint(name, im, shade(fill)), size), -w / 2, -h / 2, w, h);
   g.restore();
 }
 
@@ -422,49 +452,71 @@ function artOf(p: Piece): string {
   return p.art ?? '';
 }
 
-/** drawPicture draws a tinted picture centered at x and y with its long side longPx, turned by
- * rot, over a thin dark drop shadow cast lift times as far as a
- * grounded piece's, and returns its screen box. A two-tone picture's hull takes the ink and its
- * deck a lighter tone of it. With ring over 0 it stands in a light outline ring px wide, which
- * holds a work's picture on dark grass and sand; with key over 0 a dark keyline key px wide goes
- * outside that, which holds a tank's or a broken craft's picture on pale sand and smoke too. The
- * outline and keyline draw at full strength down to the faded alpha of a broken piece, so a
- * broken picture fades and its outline does not. It draws nothing until the picture has loaded. */
-export function drawPicture(g: CanvasRenderingContext2D, name: string, fill: string, x: number, y: number, longPx: number, rot: number, alpha: number, lift = 1, ring = 0, key = 0): Box | null {
+/** Layers draws one mark in three passes, so marks standing together can share one outer ring: every
+ * mark's shadow goes down first, then every light ring, then every mark itself. */
+interface Layers {
+  shadow: () => void;
+  ring: () => void;
+  body: () => void;
+  box: Box;
+}
+
+/** drawLayers draws marks that share one outer ring, pass by pass. */
+function drawLayers(marks: Layers[]): void {
+  for (const m of marks) m.shadow();
+  for (const m of marks) m.ring();
+  for (const m of marks) m.body();
+}
+
+/** pictureLayers returns the passes of a tinted picture centered at x and y with its long side
+ * longPx, turned by rot, over a thin dark drop shadow cast lift times as far as a grounded
+ * piece's, and its screen box. A two-tone picture's hull takes the ink and its deck a lighter tone
+ * of it. With ring over 0 it stands in a light outline ring px wide, which holds a work's picture
+ * on dark grass and sand; with key over 0 a dark keyline key px wide goes outside that, which holds
+ * a tank's or a broken craft's picture on pale sand and smoke too. The keyline draws at full
+ * strength down to the faded alpha of a broken piece, so a broken picture fades and its keyline
+ * does not. With part over 0 a dark edge part px wide lies between the picture and its outline. It
+ * returns null until the picture has loaded. */
+function pictureLayers(g: CanvasRenderingContext2D, name: string, fill: string, x: number, y: number, longPx: number, rot: number, alpha: number, lift = 1, ring = 0, key = 0, part = 0): Layers | null {
   const im = image(name);
   if (!im || alpha <= 0.01) return null;
   const ar = im.naturalWidth / im.naturalHeight, w = ar >= 1 ? longPx : longPx * ar, h = ar >= 1 ? longPx / ar : longPx;
-  g.save();
-  g.globalAlpha = alpha;
-  g.shadowColor = SHADOW;
-  g.shadowBlur = SHADOW_BLUR_PX;
-  g.shadowOffsetX = SHADOW_DX * lift;
-  g.shadowOffsetY = SHADOW_DY * lift;
-  g.translate(x, y);
-  if (rot) g.rotate(rot);
-  if (ring > 0) {
-    // The outline is the picture's own mask in the light casing tone, set out ring px all round.
-    // The first pass casts the shadow, the second lays the whole outline clean over it, and the
-    // picture goes on top with none.
-    // With a keyline, it goes outside first and casts the shadow itself.
-    const light = tint(name, im, RING_LIGHT);
-    if (key > 0) {
-      g.globalAlpha = Math.min(1, alpha / BROKEN_ALPHA);
-      const dark = tint(name, im, CASE_DARK), out = ring + key;
-      for (let i = 0; i < 16; i++) g.drawImage(dark, -w / 2 + out * Math.cos((i * Math.PI) / 8), -h / 2 + out * Math.sin((i * Math.PI) / 8), w, h);
-      g.shadowColor = 'transparent';
-    }
-    for (const pass of key > 0 ? [1] : [0, 1]) {
-      if (pass) g.shadowColor = 'transparent';
-      for (let i = 0; i < 8; i++) g.drawImage(light, -w / 2 + ring * Math.cos((i * Math.PI) / 4), -h / 2 + ring * Math.sin((i * Math.PI) / 4), w, h);
-    }
-    g.globalAlpha = alpha;
-  }
-  g.drawImage(KIT_TWO_TONE.has(name) ? tintTwo(name, im, ink(fill)) : tint(name, im, ink(fill)), -w / 2, -h / 2, w, h);
-  g.restore();
-  const pad = ring + key;
+  const stamp = (src: HTMLCanvasElement, out: number, n: number, a: number, cast: boolean) => {
+    g.save();
+    g.globalAlpha = a;
+    if (cast) { g.shadowColor = SHADOW; g.shadowBlur = SHADOW_BLUR_PX; g.shadowOffsetX = SHADOW_DX * lift; g.shadowOffsetY = SHADOW_DY * lift; }
+    const c = fit(g, src, longPx);
+    g.translate(x, y);
+    if (rot) g.rotate(rot);
+    for (let i = 0; i < n; i++) g.drawImage(c, -w / 2 + out * Math.cos((i * 2 * Math.PI) / n), -h / 2 + out * Math.sin((i * 2 * Math.PI) / n), w, h);
+    g.restore();
+  };
+  const light = ring + part, pad = light + key;
   const cs = Math.abs(Math.cos(rot)), sn = Math.abs(Math.sin(rot)), hw = (w * cs + h * sn) / 2 + SHADOW_PAD_PX * lift + pad, hh = (w * sn + h * cs) / 2 + SHADOW_PAD_PX * lift + pad;
-  return [x - hw, y - hh, x + hw, y + hh];
+  return {
+    // The outline is the picture's own mask in the light tone, set out ring px all round. The
+    // outermost layer casts the shadow, and the layers over it lay clean on top with none.
+    shadow: () => {
+      if (key > 0) stamp(tint(name, im, CASE_DARK), light + key, 16, Math.min(1, alpha / BROKEN_ALPHA), true);
+      else if (ring > 0) stamp(tint(name, im, RING_LIGHT), light, 8, alpha, true);
+    },
+    ring: () => {
+      if (ring > 0) stamp(tint(name, im, RING_LIGHT), light, 8, key > 0 ? Math.min(1, alpha / BROKEN_ALPHA) : alpha, false);
+    },
+    body: () => {
+      if (part > 0) stamp(tint(name, im, CASE_DARK), part, 8, alpha, false);
+      stamp(KIT_TWO_TONE.has(name) ? tintTwo(name, im, ink(fill)) : tint(name, im, ink(fill)), 0, 1, alpha, !(ring > 0));
+    },
+    box: [x - hw, y - hh, x + hw, y + hh],
+  };
+}
+
+/** drawPicture draws a picture on its own, all its passes at once, and returns its screen box, or
+ * null until the picture has loaded. */
+function drawPicture(...at: Parameters<typeof pictureLayers>): Box | null {
+  const m = pictureLayers(...at);
+  if (m) drawLayers([m]);
+  return m && m.box;
 }
 
 /** drawBand draws an obstacle belt as military maps do: one band from a to b in the side's color,
@@ -526,30 +578,43 @@ function bandOf(ring: Pt[]): { ends: [Pt, Pt]; front: Pt } {
   return { ends, front: [ly / m, -lx / m] };
 }
 
-/** drawWork draws a strongpoint as a solid dark mark set into the ground: its outline filled near
- * black with its corners rounded off, ringed in light, edged in its side's ink, and dashed once
- * broken. Its fight shows in the smoke over it, not in its edge. A taken work fills with fill,
- * the gray of a surrendered piece, inside a dark edge, as a taken casemate's picture does. */
-function drawWork(g: CanvasRenderingContext2D, ring: Pt[], fill: string, alpha: number, dashed: boolean, taken: boolean): void {
+/** workLayers returns the passes of a strongpoint as a solid dark mark set into the ground: its
+ * outline filled near black with its corners rounded off, ringed in light, edged in its side's
+ * ink, and dashed once broken. Its fight shows in the smoke over it, not in its edge. A taken work
+ * fills with fill, the gray of a surrendered piece, inside a dark edge, as a taken casemate's
+ * picture does. */
+function workLayers(g: CanvasRenderingContext2D, ring: Pt[], fill: string, alpha: number, dashed: boolean, taken: boolean): Layers {
   const n = ring.length, side = Math.min(...ring.map((p, i) => Math.hypot(ring[(i + 1) % n][0] - p[0], ring[(i + 1) % n][1] - p[1])));
   const r = side * WORK_ROUND, mid = (i: number): Pt => [(ring[i][0] + ring[(i + 1) % n][0]) / 2, (ring[i][1] + ring[(i + 1) % n][1]) / 2];
-  g.save();
-  g.globalAlpha = alpha;
-  g.beginPath();
-  g.moveTo(...mid(n - 1));
-  for (let i = 0; i < n; i++) g.arcTo(ring[i][0], ring[i][1], ...mid(i), r);
-  g.closePath();
-  g.lineJoin = 'round';
-  g.lineWidth = WORK_EDGE_PX + 2 * WORK_HALO_PX;
-  g.strokeStyle = CASE_LIGHT;
-  g.stroke();
-  g.fillStyle = taken ? fill : WORK_FILL;
-  g.fill();
-  g.lineWidth = WORK_EDGE_PX;
-  g.strokeStyle = taken ? CASE_DARK : ink(fill, WORK_EDGE_MIN);
-  if (dashed) g.setLineDash([5, 4]);
-  g.stroke();
-  g.restore();
+  const pass = (draw: () => void) => () => {
+    g.save();
+    g.globalAlpha = alpha;
+    g.beginPath();
+    g.moveTo(...mid(n - 1));
+    for (let i = 0; i < n; i++) g.arcTo(ring[i][0], ring[i][1], ...mid(i), r);
+    g.closePath();
+    g.lineJoin = 'round';
+    draw();
+    g.restore();
+  };
+  const rb = ringBox(ring), ext = WORK_EDGE_PX / 2 + WORK_HALO_PX;
+  return {
+    shadow: () => {},
+    ring: pass(() => {
+      g.lineWidth = WORK_EDGE_PX + 2 * WORK_HALO_PX;
+      g.strokeStyle = CASE_LIGHT;
+      g.stroke();
+    }),
+    body: pass(() => {
+      g.fillStyle = taken ? fill : WORK_FILL;
+      g.fill();
+      g.lineWidth = WORK_EDGE_PX;
+      g.strokeStyle = taken ? CASE_DARK : ink(fill, WORK_EDGE_MIN);
+      if (dashed) g.setLineDash([5, 4]);
+      g.stroke();
+    }),
+    box: [rb[0] - ext, rb[1] - ext, rb[2] + ext, rb[3] + ext],
+  };
 }
 
 /** boxRing returns a screen box as an outline labels keep clear of. */
@@ -562,48 +627,94 @@ function ringBox(r: Pt[]): Box {
   return [Math.min(...r.map((p) => p[0])), Math.min(...r.map((p) => p[1])), Math.max(...r.map((p) => p[0])), Math.max(...r.map((p) => p[1]))];
 }
 
-/** caseRing strokes a closed screen outline with a bar's casing, over a body the shared drawer
- * filled with its thinner stroke. */
-function caseRing(g: CanvasRenderingContext2D, ring: Pt[], color: string, alpha: number, dashed: boolean): void {
+/** Block is one company's body as drawn this frame. */
+interface Block {
+  /** ring is the whole outline on screen, front edge first. */
+  ring: Pt[];
+  /** parts are the outlines still standing or going, each with how much of it shows, from 0 to 1:
+   * one whole outline until the company takes losses. */
+  parts: { ring: Pt[]; show: number }[];
+  /** fades are the outlines of the parts lost, each with how far it has gone and the ends its soft
+   * fade runs between, strongest at from. An even fade has no to. */
+  fades: { ring: Pt[]; gone: number; from: Pt; to?: Pt }[];
+  fill: string;
+  alpha: number;
+  fight: boolean;
+}
+
+/** drawBlocks draws one side's company blocks in passes, so blocks that touch share one outer
+ * ring: the fades of the parts lost, every light ring over every shadow, and then each block's own
+ * dark casing and fill, so its casing still parts it from a block it lies on. The rims go outside
+ * the fill and never into it. A fight lights the front edge gold. */
+function drawBlocks(k: KitFrame, blocks: Block[]): void {
+  const { d, t } = k, g = d.g, cased = BLOCK_CASE_PX[d.phone ? 1 : 0], ringed = cased + BLOCK_HALO_PX[d.phone ? 1 : 0];
+  for (const b of blocks) for (const f of b.fades) drawFade(g, f, b.fill, b.alpha);
+  for (const shadow of [true, false]) {
+    for (const b of blocks) for (const p of b.parts) strokeRim(g, p.ring, halo(b.fill), b.alpha * p.show, ringed, shadow);
+  }
+  for (const b of blocks) {
+    for (const p of b.parts) strokeRim(g, p.ring, casing(b.fill), b.alpha * p.show, cased, false);
+    for (const p of b.parts) {
+      g.save();
+      g.globalAlpha = b.alpha * p.show;
+      g.beginPath();
+      trace(g, p.ring);
+      g.fillStyle = b.fill;
+      g.fill();
+      if (b.fight) {
+        g.beginPath();
+        p.ring.slice(0, p.ring.length / 2).forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
+        g.lineWidth = 2.4;
+        g.strokeStyle = `rgba(255,232,170,${0.6 + 0.3 * Math.sin(t / 60)})`;
+        g.stroke();
+      }
+      g.restore();
+    }
+  }
+}
+
+/** drawFade draws where part of a company fell as a soft wash of its side's color. */
+function drawFade(g: CanvasRenderingContext2D, f: Block['fades'][number], fill: string, alpha: number): void {
   g.save();
-  g.globalAlpha = alpha;
+  g.globalAlpha = alpha * f.gone;
   g.beginPath();
-  ring.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
-  g.closePath();
-  g.lineJoin = 'round';
-  g.lineWidth = BAR_CASE_PX;
-  g.strokeStyle = color;
-  if (dashed) g.setLineDash([5, 4]);
-  g.stroke();
+  trace(g, f.ring);
+  if (f.to) {
+    const gr = g.createLinearGradient(f.from[0], f.from[1], f.to[0], f.to[1]);
+    gr.addColorStop(0, rgba(fill, FADE_ALPHA));
+    gr.addColorStop(1, rgba(fill, 0));
+    g.fillStyle = gr;
+  } else {
+    g.fillStyle = rgba(fill, FADE_ALPHA / 2);
+  }
+  g.fill();
   g.restore();
 }
 
-/** fillRing fills and cases a screen outline as the compiled stage fills a piece, with its front
- * edge lit, and gold while it fights. */
-function fillRing(g: CanvasRenderingContext2D, ring: Pt[], fill: string, alpha: number, dashed: boolean, fight: boolean, t: number): void {
-  strokeHalo(g, ring, fill, alpha, BAR_CASE_PX);
-  g.save();
-  g.globalAlpha = alpha;
-  g.beginPath();
-  ring.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
-  g.closePath();
-  g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 5; g.shadowOffsetX = 2; g.shadowOffsetY = 2.5;
-  g.fillStyle = fill;
-  g.fill();
-  g.shadowColor = 'transparent';
-  g.lineJoin = 'round';
-  g.lineWidth = BAR_CASE_PX;
-  g.strokeStyle = casing(fill);
-  if (dashed) g.setLineDash([4, 3]);
-  g.stroke();
-  g.setLineDash([]);
-  g.beginPath();
-  g.moveTo(ring[0][0], ring[0][1]);
-  g.lineTo(ring[1][0], ring[1][1]);
-  g.lineWidth = fight ? 2.4 : 1.3;
-  g.strokeStyle = fight ? `rgba(255,232,170,${0.6 + 0.3 * Math.sin(t / 60)})` : 'rgba(255,245,225,0.75)';
-  g.stroke();
-  g.restore();
+/** splitBlock splits a block outline into the parts standing or going and the fades of the parts
+ * lost, gone being each part's share gone, left end first, and last the same once the loss is
+ * done. Parts under LOST_SHOW gone side by side draw as one body. */
+function splitBlock(ring: Pt[], gone: number[], last: number[]): Pick<Block, 'parts' | 'fades'> {
+  const n = gone.length, [fl, fr, rr, rl] = ring, on = (a: Pt, b: Pt, u: number): Pt => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
+  const span = (i: number, j: number): Pt[] => [on(fl, fr, i / n), on(fl, fr, j / n), on(rl, rr, j / n), on(rl, rr, i / n)];
+  const shown = gone.map((v) => Math.max(0, (v - LOST_SHOW) / (1 - LOST_SHOW)));
+  // Neighbors gone as far as each other draw as one outline, so no seam shows between them.
+  const runs: { i: number; j: number; u: number }[] = [];
+  shown.forEach((u, i) => {
+    const was = runs[runs.length - 1];
+    if (was && was.u === u) was.j = i + 1;
+    else runs.push({ i, j: i + 1, u });
+  });
+  const mid = (i: number) => on(on(fl, fr, i / n), on(rl, rr, i / n), 0.5);
+  const fades: Block['fades'] = [];
+  for (const f of fadeRuns(last)) {
+    const [from, to] = f.body === 'left' ? [mid(f.i), mid(f.j)] : [mid(f.j), mid(f.i)];
+    for (const r of runs) {
+      const i = Math.max(r.i, f.i), j = Math.min(r.j, f.j);
+      if (r.u > 0 && i < j) fades.push({ ring: span(i, j), gone: r.u, from, to: f.body === 'both' ? undefined : to });
+    }
+  }
+  return { parts: runs.filter((r) => r.u < 1).map((r) => ({ ring: span(r.i, r.j), show: 1 - r.u })), fades };
 }
 
 /** nameKit queues a kit piece's name inside its windows, on spots touching the piece, then on
@@ -815,24 +926,44 @@ export function drawKitWorks(k: KitFrame): void {
     nameKit(k, p, st, [seen[0][0] + (seen[1][0] - seen[0][0]) * u, seen[0][1] + (seen[1][1] - seen[0][1]) * u], BAND_PX / 2 + TICK_PX);
   });
   drawWorkLines(k);
+  // Fire falls on the ground, so it goes under every work and body and stops at their edges.
+  if (!kitSwitch.off) (k.ch.effects ?? []).forEach((e, n) => {
+    if (e.kind === 'fire') drawFire(k, e, n, surf);
+  });
+  // A side's works share one outer ring where they stand close, and never the other side's.
+  const works = new Map<string, Layers[]>(), noted: (() => void)[] = [];
   for (const p of kitPieces(k, ['strongpoint'])) {
     const st = k.states.get(p.id)!, fill = fillOf(scene, p, st), at = d.P(st.x, st.y);
     if (p.art) {
       // A casemate or a machine-gun pit: its picture, its embrasure or gun turned to its field of fire.
       const sz = kitSize('strongpoint', st.len, st.depth, d.ppm, d.phone, p.art), [fx, fy] = faceVector(d, st, at);
-      const b = drawPicture(g, p.art, fill, at[0], at[1], sz.px, artTurn(p.art, fx, fy), st.alpha * (st.broken ? BROKEN_ALPHA : 1), 1, WORK_RING_PX);
-      if (!b) continue;
-      record(k, { id: p.id, kind: 'strongpoint', art: p.art, side: p.side, mark: sz.mark, box: b, px: sz.px }, st.alpha);
-      nameKit(k, p, st, at, Math.max(b[2] - b[0], b[3] - b[1]) / 2);
+      const m = pictureLayers(g, p.art, fill, at[0], at[1], sz.px, artTurn(p.art, fx, fy), st.alpha * (st.broken ? BROKEN_ALPHA : 1), 1, WORK_RING_PX, 0, WORK_PART_PX);
+      if (!m) continue;
+      group(works, p.side).push(m);
+      noted.push(() => {
+        record(k, { id: p.id, kind: 'strongpoint', art: p.art!, side: p.side, mark: sz.mark, box: m.box, px: sz.px }, st.alpha);
+        nameKit(k, p, st, at, Math.max(m.box[2] - m.box[0], m.box[3] - m.box[1]) / 2);
+      });
       continue;
     }
     const sz = kitSize('strongpoint', st.len, st.depth, d.ppm, d.phone);
     const ring = sz.mark ? markRing(d, st, at, sz.px, sz.px * 0.8) : bodyRing(d, st);
-    drawWork(g, ring, fill, st.alpha, st.broken, st.surrendered);
-    const rb = ringBox(ring), ext = WORK_EDGE_PX / 2 + WORK_HALO_PX, box: Box = [rb[0] - ext, rb[1] - ext, rb[2] + ext, rb[3] + ext];
-    record(k, { id: p.id, kind: 'strongpoint', art: 'work', side: p.side, mark: sz.mark, box, px: sz.px }, st.alpha);
-    nameKit(k, p, st, at, Math.max(box[2] - box[0], box[3] - box[1]) / 2);
+    const m = workLayers(g, ring, fill, st.alpha, st.broken, st.surrendered);
+    group(works, p.side).push(m);
+    noted.push(() => {
+      record(k, { id: p.id, kind: 'strongpoint', art: 'work', side: p.side, mark: sz.mark, box: m.box, px: sz.px }, st.alpha);
+      nameKit(k, p, st, at, Math.max(m.box[2] - m.box[0], m.box[3] - m.box[1]) / 2);
+    });
   }
+  for (const side of works.values()) drawLayers(side);
+  for (const note of noted) note();
+}
+
+/** group returns the list a map holds under a key, made empty the first time. */
+function group<T>(m: Map<string, T[]>, key: string): T[] {
+  let list = m.get(key);
+  if (!list) m.set(key, (list = []));
+  return list;
 }
 
 /** drawWorkLines draws the chapter's trenches, antitank walls, and wire in their side's color,
@@ -858,92 +989,105 @@ function drawWorkLines(k: KitFrame): void {
   }
 }
 
-/** drawKitMovers draws companies, armor, landing craft, and warships, over the works. */
+/** blockOf returns a company's body as drawn this frame. A company the rows place only by beach
+ * sector stands as a filled block at its frontage where the scene sets it, and loses parts as it
+ * takes losses. Any other draws at its true footprint, or as its fixed mark. */
+function blockOf(k: KitFrame, p: Piece, idx: number, st: PieceAt): Block {
+  const { d, ch, scene, t } = k, sz = kitSize('company', st.len, st.depth, d.ppm, d.phone, artOf(p));
+  const own = { fill: fillOf(scene, p, st), alpha: st.alpha * (st.broken ? BROKEN_ALPHA : 1), fight: st.fight };
+  if ((p.margin ?? 0) > 0) {
+    const ring = spanRing((x, y) => d.P(x, y), st.x, st.y, st.face, blockHalf(st.len, d.ppm, d.phone), blockDepthPx(st.depth, d.ppm, d.phone));
+    const loss = p.states?.find((s) => s.kind === 'waver' && (s.losses ?? 0) > 0);
+    if (!loss || t < loss.from) return { ...own, ring, parts: [{ ring, show: 1 }], fades: [] };
+    const gone = (u: number) => lostParts(LOSS_PARTS, loss.losses ?? 0, loss.lossAt ?? 0, u);
+    return { ...own, ring, ...splitBlock(ring, gone(seg(t, loss.from, loss.to)), gone(1)) };
+  }
+  let ring: Pt[];
+  if (sz.mark) {
+    ring = markRing(d, st, d.P(st.x, st.y), sz.px, KIT_MARK_DEPTH_PX[d.phone ? 1 : 0]);
+  } else {
+    const pts = bodyPoints(ch, p, st, t, idx);
+    ring = [...pts.front, ...pts.rear.slice().reverse()].map((q) => d.P(q[0], q[1]));
+  }
+  return { ...own, ring, parts: [{ ring, show: 1 }], fades: [] };
+}
+
+/** drawKitMovers draws companies, armor, landing craft, and warships, over the works. Tanks that
+ * would hide a company go down first, then companies, a side at a time, so blocks that touch share
+ * one outer ring, then everything else. */
 export function drawKitMovers(k: KitFrame): void {
-  const { d, scene, ch, t } = k, g = d.g;
+  const { d, ch } = k;
+  const blocks = new Map<string, Block>(), sides = new Map<string, Block[]>();
+  if (!kitSwitch.off) ch.pieces.forEach((p, idx) => {
+    const st = k.states.get(p.id);
+    if (p.kind !== 'company' || !st || st.alpha <= 0.01) return;
+    const b = blockOf(k, p, idx, st);
+    blocks.set(p.id, b);
+    group(sides, p.side).push(b);
+    // A faint wash lies over the stretch a sector company may be on.
+    if ((p.margin ?? 0) > 0) drawWash(k, st, p.margin!, blockDepthPx(st.depth, d.ppm, d.phone) + 2 * WASH_PAD_PX, b.fill, b.alpha);
+  });
+  const under = new Map<string, Box | null>();
+  if (!kitSwitch.off) ch.pieces.forEach((p, idx) => {
+    const st = k.states.get(p.id);
+    if (p.kind !== 'armor' || !st || st.alpha <= 0.01) return;
+    const at = d.P(st.x, st.y), half = moverSize(k, p, st).px / 2;
+    const box: Box = [at[0] - half, at[1] - half, at[0] + half, at[1] + half];
+    const covers = ch.pieces.some((c, j) => {
+      const b = blocks.get(c.id);
+      return !!b && tankUnder(idx, j, !!st.broken, box, ringBox(b.ring));
+    });
+    if (covers) under.set(p.id, paintMover(k, p, idx, st, at));
+  });
+  for (const side of sides.values()) drawBlocks(k, side);
   ch.pieces.forEach((p, idx) => {
     if (kitSwitch.off || !isKit(p.kind) || p.kind === 'obstacles' || p.kind === 'strongpoint') return;
     const st = k.states.get(p.id)!;
     if (!st || st.alpha <= 0.01) return;
-    const kind = p.kind as KitKind, fill = fillOf(scene, p, st), at = d.P(st.x, st.y);
-    const sz = kitSize(kitSwitch.same && kind === 'armor' ? 'craft' : kind, st.len, st.depth, d.ppm, d.phone, artOf(p));
+    const kind = p.kind as KitKind, at = d.P(st.x, st.y);
+    const sz = moverSize(k, p, st);
     const alpha = st.alpha * (st.broken ? BROKEN_ALPHA : 1);
     if (kind === 'company') {
-      let ring: Pt[];
-      const sector = (p.margin ?? 0) > 0, dep = blockDepthPx(st.depth, d.ppm, d.phone);
-      if (sector) {
-        // A company the rows place only by beach sector: a faint wash over the stretch it may
-        // be on, and a filled block at its frontage where the scene sets it.
-        drawWash(k, st, p.margin ?? 0, dep + 2 * WASH_PAD_PX, fill, alpha);
-        ring = spanRing((x, y) => d.P(x, y), st.x, st.y, st.face, blockHalf(st.len, d.ppm, d.phone), dep);
-        const loss = p.states?.find((s) => s.kind === 'waver' && (s.losses ?? 0) > 0);
-        if (loss && t >= loss.from) {
-          const gone = lostParts(LOSS_PARTS, loss.losses ?? 0, loss.lossAt ?? 0, seg(t, loss.from, loss.to));
-          drawParts(g, ring, gone, PART_GAP_PX * seg(t, loss.from, loss.from + PART_OPEN_MS), fill, alpha, st.broken, st.fight, t);
-        } else {
-          fillRing(g, ring, fill, alpha, st.broken, st.fight, t);
-        }
-        if (alpha > 0.3) d.outlines.push(ring);
-      } else if (!sz.mark) {
-        const pts = bodyPoints(ch, p, st, t, idx);
-        const outline = [...pts.front, ...pts.rear.slice().reverse()].map((q) => d.P(q[0], q[1]));
-        strokeHalo(g, outline, fill, alpha, BAR_CASE_PX);
-        d.fillBody(pts, fill, alpha, st.broken, p.side, casing(fill));
-        caseRing(g, outline, casing(fill), alpha, st.broken);
-        d.edge(pts.front, 'rgba(255,245,225,0.8)', 1.3);
-        if (st.fight) d.edge(pts.front, `rgba(255,232,170,${alpha * (0.5 + 0.3 * Math.sin(t / 60 + idx))})`, 2.2);
-        ring = [...pts.front, ...pts.rear.slice().reverse()].map((q) => d.P(q[0], q[1]));
-      } else {
-        ring = markRing(d, st, at, sz.px, KIT_MARK_DEPTH_PX[d.phone ? 1 : 0]);
-        fillRing(g, ring, fill, alpha, st.broken, st.fight, t);
-        if (alpha > 0.3) d.outlines.push(ring);
-      }
-      // The gates' box is the bar as drawn, casing and halo included.
-      const ext = BAR_CASE_PX / 2 + BAR_HALO_PX, rb = ringBox(ring), box: Box = [rb[0] - ext, rb[1] - ext, rb[2] + ext, rb[3] + ext];
+      const { ring } = blocks.get(p.id)!, sector = (p.margin ?? 0) > 0;
+      if (alpha > 0.3) d.outlines.push(ring);
+      // The gates' box is the block as drawn, casing and halo included.
+      const ext = BLOCK_CASE_PX[d.phone ? 1 : 0] + BLOCK_HALO_PX[d.phone ? 1 : 0], rb = ringBox(ring), box: Box = [rb[0] - ext, rb[1] - ext, rb[2] + ext, rb[3] + ext];
       kitDrawn.push({ id: p.id, kind, art: '', side: p.side, mark: sz.mark && !sector, box, px: sector ? Math.hypot(ring[1][0] - ring[0][0], ring[1][1] - ring[0][1]) : sz.px, ring, alpha });
       // A block's name sits beside its depth, not out past its length.
-      const reach = sector ? dep / 2 + 2 : Math.max(box[2] - box[0], box[3] - box[1]) / 2;
+      const reach = sector ? blockDepthPx(st.depth, d.ppm, d.phone) / 2 + 2 : Math.max(box[2] - box[0], box[3] - box[1]) / 2;
       nameKit(k, p, st, at, reach);
       return;
     }
-    const name = artOf(p), view = KIT_ART[name], [fx, fy] = faceVector(d, st, at);
-    let rot = view === 'top' ? artTurn(name, fx, fy) : 0, drawn = name;
-    if (view === 'hull') {
-      // A craft is drawn from above, its bow leading along its travel, a few degrees off for the
-      // current and the helm.
-      const { dir, moving } = travel(k, p, st, at);
-      rot = hullTurn(dir, craftYaw(idx * 7.31 + 3, t));
-      drawn = KIT_PLAN[name];
-      if (p.wake) drawWake(k, p, at, [Math.sin(rot), -Math.cos(rot)], sz.px, moving, alpha);
-    } else if (p.wake) {
-      drawWake(k, p, at, [fx, fy], sz.px, travel(k, p, st, at).moving, alpha);
-    }
-    const b = drawPicture(g, drawn, fill, at[0], at[1], sz.px, rot, alpha, 1, kind === 'armor' || st.broken ? ARMOR_RING_PX : 0, kind === 'armor' || st.broken ? RING_KEY_PX : 0);
+    const b = under.has(p.id) ? under.get(p.id)! : paintMover(k, p, idx, st, at);
     if (!b) return;
-    record(k, { id: p.id, kind, art: name, side: p.side, mark: sz.mark, box: b, px: sz.px }, alpha);
+    record(k, { id: p.id, kind, art: artOf(p), side: p.side, mark: sz.mark, box: b, px: sz.px }, alpha);
     nameKit(k, p, st, at, Math.max(b[2] - b[0], b[3] - b[1]) / 2);
   });
 }
 
-/** drawParts draws a company's block as parts along its front, left end first, each part's share
- * gone in gone. Parts under LOST_SHOW gone side by side draw as one body. A part past it fades
- * and stays as a faint dashed ghost, gap px clear of the body on each side. */
-function drawParts(g: CanvasRenderingContext2D, ring: Pt[], gone: number[], gap: number, fill: string, alpha: number, broken: boolean, fight: boolean, t: number): void {
-  const n = gone.length, [fl, fr, rr, rl] = ring, len = Math.hypot(fr[0] - fl[0], fr[1] - fl[1]) || 1;
-  const along = (a: Pt, b: Pt, u: number, px: number): Pt => [a[0] + (b[0] - a[0]) * u + ((fr[0] - fl[0]) / len) * px, a[1] + (b[1] - a[1]) * u + ((fr[1] - fl[1]) / len) * px];
-  const span = (i: number, j: number, h0: number, h1: number): Pt[] => [along(fl, fr, i / n, h0), along(fl, fr, j / n, h1), along(rl, rr, j / n, h1), along(rl, rr, i / n, h0)];
-  const whole = (i: number) => gone[i] < LOST_SHOW;
-  for (let i = 0; i < n; ) {
-    let j = i + 1;
-    if (whole(i)) {
-      while (j < n && whole(j)) j++;
-      fillRing(g, span(i, j, i > 0 ? gap / 2 : 0, j < n ? -gap / 2 : 0), fill, alpha, broken, fight, t);
-    } else {
-      const u = (gone[i] - LOST_SHOW) / (1 - LOST_SHOW);
-      fillRing(g, span(i, j, i > 0 ? gap / 2 : 0, j < n ? -gap / 2 : 0), fill, alpha * (1 - LOST_FADE * u), true, false, t);
-    }
-    i = j;
+/** moverSize returns the size a moving piece draws at. */
+function moverSize(k: KitFrame, p: Piece, st: PieceAt): ReturnType<typeof kitSize> {
+  const kind = p.kind as KitKind;
+  return kitSize(kitSwitch.same && kind === 'armor' ? 'craft' : kind, st.len, st.depth, k.d.ppm, k.d.phone, artOf(p));
+}
+
+/** paintMover paints a tank, craft, or ship with its wake, and returns the box its picture fills,
+ * or null when the picture is not loaded. */
+function paintMover(k: KitFrame, p: Piece, idx: number, st: PieceAt, at: Pt): Box | null {
+  const { d, scene, t } = k, name = artOf(p), view = KIT_ART[name], [fx, fy] = faceVector(d, st, at);
+  const px = moverSize(k, p, st).px, alpha = st.alpha * (st.broken ? BROKEN_ALPHA : 1), ringed = p.kind === 'armor' || st.broken;
+  let rot = view === 'top' ? artTurn(name, fx, fy) : 0, drawn = name;
+  if (view === 'hull') {
+    // A craft is drawn from above, its bow leading along its travel, a few degrees off for the
+    // current and the helm.
+    const { dir, moving } = travel(k, p, st, at);
+    rot = hullTurn(dir, craftYaw(idx * 7.31 + 3, t));
+    drawn = KIT_PLAN[name];
+    if (p.wake) drawWake(k, p, at, [Math.sin(rot), -Math.cos(rot)], px, moving, alpha);
+  } else if (p.wake) {
+    drawWake(k, p, at, [fx, fy], px, travel(k, p, st, at).moving, alpha);
   }
+  return drawPicture(d.g, drawn, fillOf(scene, p, st), at[0], at[1], px, rot, alpha, 1, ringed ? ARMOR_RING_PX : 0, ringed ? RING_KEY_PX : 0);
 }
 
 /** travel returns the screen direction a piece moves in, read over TRAVEL_SAMPLE_MS, and whether
@@ -1126,14 +1270,20 @@ function drawFire(k: KitFrame, e: Fire, n: number, surf: SurfLine[]): void {
   const land = e.land ? (toXY(f, e.land) as Pt) : null;
   const tp = land ? undefined : ch.pieces.find((q) => q.id === e.target), ts = tp ? k.states.get(tp.id) : undefined;
   if (!land && (!tp || !ts || ts.alpha < 0.05)) return;
-  let S: Pt | null = null;
+  let S: Pt | null = null, out = 0;
   if (e.piece) {
-    const s = k.states.get(e.piece);
-    if (!s || s.alpha < 0.05) return;
+    const s = k.states.get(e.piece), by = ch.pieces.find((q) => q.id === e.piece);
+    if (!s || !by || s.alpha < 0.05) return;
     S = d.P(s.x, s.y);
+    if (isKit(by.kind)) out = kitSize(by.kind as KitKind, s.len, s.depth, d.ppm, d.phone, artOf(by)).px / 2 + MUZZLE_PX;
   } else if (e.at) {
     S = d.PG(e.at);
   }
+  // A shot leaves from the edge of the piece that fires it, so the piece does not hide its flash.
+  const muzzle = (T: Pt): Pt => {
+    const L = Math.hypot(T[0] - S![0], T[1] - S![1]) || 1, u = Math.min(0.4, out / L);
+    return [S![0] + (T[0] - S![0]) * u, S![1] + (T[1] - S![1]) * u];
+  };
   const hull = !!tp && (tp.kind === 'craft' || tp.kind === 'warship');
   for (const s of shotsAt(e.from, e.ms, e.every ?? 0, FIRE_LIFE[e.weapon], t)) {
     const seed = s.i * 7 + n * 131;
@@ -1143,13 +1293,14 @@ function drawFire(k: KitFrame, e: Fire, n: number, surf: SurfLine[]): void {
     if (e.weapon === 'mg' && S && !ground) {
       const fired = e.from + s.i * (e.every ?? 0);
       if (s.age < (MG_ROUNDS - 1) * MG_GAP_MS + 60) {
-        g.save(); puff(g, '255,226,160', S[0], S[1], 4, 4, 0.5 + 0.4 * noise(seed + Math.floor(s.age / 40))); g.restore();
+        const M = muzzle(d.P(ts!.x, ts!.y));
+        g.save(); puff(g, '255,226,160', M[0], M[1], 4, 4, 0.5 + 0.4 * noise(seed + Math.floor(s.age / 40))); g.restore();
       }
       for (let r = 0; r < MG_ROUNDS; r++) {
         const a = s.age - r * MG_GAP_MS;
         if (a < 0) continue;
         const aim = grazeTo(d, tp!, ts!, seed, fired, r), T = d.P(aim[0], aim[1]);
-        if (a < MG_FLIGHT_MS) streak(g, S, T, a / MG_FLIGHT_MS, 0.3, TRACER_PX, 0, 'rgba(255,214,140,1)', 2);
+        if (a < MG_FLIGHT_MS) streak(g, muzzle(T), T, a / MG_FLIGHT_MS, 0.3, TRACER_PX, 0, 'rgba(255,214,140,1)', 2);
         if (water || seaward(aim, surf)) splash(g, T, a - MG_FLIGHT_MS, 1);
         else kick(g, T, a - MG_FLIGHT_MS);
       }
@@ -1158,9 +1309,10 @@ function drawFire(k: KitFrame, e: Fire, n: number, surf: SurfLine[]): void {
     const aim = ground ?? aimAt(d, tp!, ts!, seed), T = d.P(aim[0], aim[1]);
     if (e.weapon === 'gun' && S) {
       if (s.age < 180) {
-        g.save(); puff(g, '255,240,200', S[0], S[1], 4 + 8 * (s.age / 180), 4 + 8 * (s.age / 180), 0.9 * (1 - s.age / 180)); g.restore();
+        const M = muzzle(T);
+        g.save(); puff(g, '255,240,200', M[0], M[1], 4 + 8 * (s.age / 180), 4 + 8 * (s.age / 180), 0.9 * (1 - s.age / 180)); g.restore();
       }
-      if (s.age < SHELL_FLIGHT_MS) streak(g, S, T, s.age / SHELL_FLIGHT_MS, 0.08, TRACER_PX, 0.04, 'rgba(255,244,214,0.95)', 1.8);
+      if (s.age < SHELL_FLIGHT_MS) streak(g, muzzle(T), T, s.age / SHELL_FLIGHT_MS, 0.08, TRACER_PX, 0.04, 'rgba(255,244,214,0.95)', 1.8);
       if (water) splash(g, T, s.age - SHELL_FLIGHT_MS, 1.4);
       else burstAt(d, aim[0], aim[1], s.age - SHELL_FLIGHT_MS);
     } else if (e.weapon === 'indirect') {
@@ -1238,8 +1390,8 @@ function drawBurning(k: KitFrame): void {
   });
 }
 
-/** drawKitEffects draws smoke, the fire on burning pieces, naval gunfire, air sorties, and fire,
- * over every piece. Musket fire is the line era's and draws with the bodies. */
+/** drawKitEffects draws smoke, the fire on burning pieces, naval gunfire, and air sorties, over every
+ * piece. Musket fire is the line era's and draws with the bodies, and other fire under the works. */
 export function drawKitEffects(k: KitFrame): void {
   if (kitSwitch.off) return;
   const { d, scene, ch, f, t } = k, g = d.g;
@@ -1248,10 +1400,6 @@ export function drawKitEffects(k: KitFrame): void {
     for (const p of smokeAt(e.route.map((q) => toXY(f, q) as Pt), e.from, e.ms, t)) d.smoke(p.x, p.y, p.r, p.a);
   }
   drawBurning(k);
-  const surf = surfLines(k);
-  (ch.effects ?? []).forEach((e, n) => {
-    if (e.kind === 'fire') drawFire(k, e, n, surf);
-  });
   for (const e of ch.effects ?? []) {
     if (e.kind !== 'naval') continue;
     const st = k.states.get(e.piece);

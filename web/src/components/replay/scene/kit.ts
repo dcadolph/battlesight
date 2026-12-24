@@ -130,6 +130,17 @@ export const KIT_MARK_DEPTH_PX: [number, number] = [11, 10];
  * body at the chapter's zoom the way a brigade does; its true frontage takes over when wider. */
 export const COMPANY_BLOCK_PX: { front: [number, number]; depth: [number, number] } = { front: [56, 44], depth: [18, 15] };
 
+/** CASE_LIGHT and CASE_DARK are the two rim tones every kit mark stands in, light and dark, so one of
+ * them holds it on any ground. */
+export const CASE_LIGHT = 'rgb(239,228,200)';
+export const CASE_DARK = 'rgb(10,14,26)';
+
+/** BLOCK_CASE_PX and BLOCK_HALO_PX are the rims of a company's block on a desk and on a phone, each
+ * side: the dark casing outside its fill, and the light halo outside that. The casing holds the
+ * block on smoke and pale sand, and the halo on grass, wet sand, and water. */
+export const BLOCK_CASE_PX: [number, number] = [2.5, 2];
+export const BLOCK_HALO_PX: [number, number] = [2, 2];
+
 /** blockHalf returns half a sector company's block frontage in meters at ppm px per meter: half
  * its frontage, or half the least frontage, whichever is wider. */
 export function blockHalf(len: number, ppm: number, phone: boolean): number {
@@ -399,6 +410,29 @@ export function lostParts(n: number, losses: number, at: number, p: number): num
   return out;
 }
 
+/** FadeRun is a run of a block's lost parts, from part i up to j, and which end of it the parts
+ * still standing are on. */
+export interface FadeRun {
+  i: number;
+  j: number;
+  body: 'left' | 'right' | 'both';
+}
+
+/** fadeRuns returns the runs of lost parts in a block, last being each part's share gone once the
+ * loss is done. A run at an end of the block fades out away from the body, and a run between two
+ * standing parts, or a whole block lost, fades evenly. */
+export function fadeRuns(last: number[]): FadeRun[] {
+  const out: FadeRun[] = [];
+  for (let i = 0; i < last.length; i++) {
+    if (last[i] <= 0) continue;
+    let j = i + 1;
+    while (j < last.length && last[j] > 0) j++;
+    out.push({ i, j, body: i > 0 === j < last.length ? 'both' : i > 0 ? 'left' : 'right' });
+    i = j;
+  }
+  return out;
+}
+
 /** One shot of fire alive at a moment: its number and how long ago it was fired. */
 export interface Shot {
   i: number;
@@ -581,4 +615,13 @@ export function flameTongues(seed: number, t: number): Tongue[] {
     const a = t / 97 + seed * 1.7 + i * 2.3, b = t / 151 + seed * 0.9 + i * 1.1;
     return { x, h: h * (0.8 + 0.14 * Math.sin(a) + 0.06 * Math.sin(b * 2.7)), lean: 0.09 * Math.sin(b) + 0.04 * Math.sin(a * 1.9) };
   });
+}
+
+/** tankUnder reports whether a tank is painted below a company, so the men the story names are not
+ * hidden behind it. Both boxes are on screen, and at and other are the two pieces' places in the
+ * scene's list. A wreck always goes below a company it touches, and a working tank goes below one
+ * listed after it, so a tank listed with its own infantry stays in view. */
+export function tankUnder(at: number, other: number, wrecked: boolean, tank: [number, number, number, number], company: [number, number, number, number]): boolean {
+  const touch = tank[0] < company[2] && tank[2] > company[0] && tank[1] < company[3] && tank[3] > company[1];
+  return touch && (wrecked || other > at);
 }

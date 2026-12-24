@@ -60,6 +60,12 @@ test('a sentence says the places it names, with their capitals', () => {
   assert.deepEqual(placesIn(ch).map((s) => [...s]), [["Devil's Den"], ['Big Round Top']]);
 });
 
+test('a sentence says the labeled ground it names, but no line or house', () => {
+  const ch = { sentences: [{ at: 0, text: 'Company A grounds on Dog Green, near the Codori Farm.' }], pieces: [],
+    fixtures: [{ kind: 'label', label: 'Dog Green' }, { kind: 'label', label: 'Dog White' }, { kind: 'house', label: 'Codori Farm' }] } as unknown as Chapter;
+  assert.deepEqual([...placesIn(ch)[0]], ['Dog Green']);
+});
+
 test('a sentence says the towns of its march routes too, once each', () => {
   const towns = ['Gettysburg', 'York', 'Frederick'].map((name) => ({ name }));
   const ch = { sentences: [{ at: 0, text: "Early's division reached Gettysburg on its way to York." }], pieces: [], routes: [{ towns }, { towns }] } as unknown as Chapter;

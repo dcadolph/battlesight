@@ -863,11 +863,7 @@ export function drawGround(d: Drawer, L: LabelLayer, ch: Chapter, t: number, f: 
     const at = d.PG(p.at), [x, y] = p.words ? d.PG(p.words) : at;
     if (!(x > -80 && x < d.W + 80 && y > -20 && y < d.H + 20)) continue;
     const o: LabelOpts = { serif: true, caps: true, size: p.size, tie: p.words && at }, spoken = !!said?.has(p.text);
-    if (spoken && !p.words) {
-      const b = d.labelBox(p.text, 0, 0, o);
-      o.spots = placeSpots((b[1] + b[3]) / 2, b[3] - b[1] + 3);
-      o.usual = PLACE_SPOTS;
-    }
+    if (spoken && !p.words) Object.assign(o, saidPlace(d, p.text, o));
     L.add(d, p.text, x, y, o, spoken ? SAID_PLACE_RANK : PLACE_RANK);
   }
   for (const n of ch.names ?? []) {
@@ -927,10 +923,19 @@ export function drawGround(d: Drawer, L: LabelLayer, ch: Chapter, t: number, f: 
       }
     } else if (!isPlot(fx) && fx.at && fx.label && la > 0) {
       const lines = placeNameLines(d, fx);
-      for (const l of lines) L.add(d, l.text, l.x, l.y, { ...PLACE_NAME, alpha: la, group: lines.length > 1 ? fx.id : undefined }, 1);
+      const o: LabelOpts = { ...PLACE_NAME, alpha: la, group: lines.length > 1 ? fx.id : undefined };
+      const spoken = fx.kind === 'label' && lines.length === 1 && !!said?.has(fx.label);
+      if (spoken) Object.assign(o, saidPlace(d, fx.label, o));
+      for (const l of lines) L.add(d, l.text, l.x, l.y, o, spoken ? SAID_PLACE_RANK : PLACE_RANK);
     }
   }
   L.ground = false;
+}
+
+/** saidPlace returns the spots a place name tries while the sentence says it. */
+function saidPlace(d: Drawer, text: string, o: LabelOpts): Pick<LabelOpts, 'spots' | 'usual'> {
+  const b = d.labelBox(text, 0, 0, o);
+  return { spots: placeSpots((b[1] + b[3]) / 2, b[3] - b[1] + 3), usual: PLACE_SPOTS };
 }
 
 /** PLACE_NAME is how a labeled place's name is set. */

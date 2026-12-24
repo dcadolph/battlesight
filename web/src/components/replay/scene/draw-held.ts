@@ -35,7 +35,7 @@ const NORMAL_M = 20;
  * tries, the middle first. */
 const NAME_GAP_PX = 5;
 const NAME_STEPS_PX = [0, 12, 24];
-const NAME_SHARES = [0.5, 0.3, 0.7];
+const NAME_SHARES = [0.5, 0.3, 0.7, 0.4, 0.6];
 
 /** stroke strokes an open line of frame points. */
 function stroke(d: Drawer, pts: Pt[], color: string, w: number): void {
@@ -135,14 +135,16 @@ function length(s: Pt[]): number {
 }
 
 /** nameSpots returns the shifts from the line's middle at which its name, whose box about its own
- * point is box, stands clear of the line by gap: either side, stepping out, then along the line. */
+ * point is box, stands clear of the line by gap: either side, stepping out, then along the line, and
+ * last past its two ends, under the lower one before over the upper. */
 function nameSpots(d: Drawer, line: Pt[], box: readonly number[], gap: number): [number, number, number][] {
   const [x0, y0] = spotOn(d, line, 0.5), hw = (box[2] - box[0]) / 2, hh = (box[3] - box[1]) / 2, mid = (box[1] + box[3]) / 2;
-  return NAME_SHARES.flatMap((share) => {
+  const ends = [spotOn(d, line, 0), spotOn(d, line, 1)].sort((a, b) => b[1] - a[1]);
+  return [...NAME_SHARES.flatMap((share) => {
     const [x, y, nx, ny] = spotOn(d, line, share), clear = gap + Math.abs(nx) * hw + Math.abs(ny) * hh;
     return NAME_STEPS_PX.flatMap((step) => [1, -1].map((side): [number, number, number] =>
       [x - x0 + side * nx * (clear + step), y - y0 + side * ny * (clear + step) - mid, 0]));
-  });
+  }), ...ends.map(([x, y], i): [number, number, number] => [x - x0, y - y0 + (i ? -1 : 1) * (gap + hh) - mid, 0])];
 }
 
 /** spotOn returns the screen point a share of the way along a line and the line's normal there. */

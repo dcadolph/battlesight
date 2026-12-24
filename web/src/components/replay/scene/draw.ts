@@ -1072,6 +1072,9 @@ const TOWN_FIRST_RANK = 2.7;
 
 /** ROUTE_LINE_PX is how far a route's name moves for a line of room. */
 const ROUTE_LINE_PX = 24;
+/** ROUTE_NEAR are the short lines a route's name tries last: how far past the head's own spots the name
+ * stands, and how far above level, in px. */
+const ROUTE_NEAR = [[8, 20], [20, 15], [20, 12], [20, 9]];
 
 /** RENAME_MS is how long a route's name takes to change to its next. */
 const RENAME_MS = 700;
@@ -1145,9 +1148,11 @@ function drawRoutes(d: Drawer, L: LabelLayer, scene: Scene, ch: Chapter, t: numb
     if (r.name && na > 0.02 && hx >= 0 && hx <= d.W && hy >= 0 && hy <= d.H) {
       const gap = s + 8, low = (rests[ri] >= 0 ? Math.max(0, hy - by) : 0) + gap, side = s + 6;
       const spots: [number, number, number][] = [[0, low, 0], [0, -gap, 0], [side, 0, 1], [-side, 0, -1], [0, low + ROUTE_LINE_PX, 0], [0, -gap - ROUTE_LINE_PX, 0]];
+      // Towns can box a head in, so last a short line runs a little above level between their names.
+      const near = ROUTE_NEAR.flatMap(([out, up]) => [1, -1].map((h): [number, number, number] => [h * (gap + out), -up, h]));
       // A route that changes its name is one label from the start, so the change never moves it.
       const to = r.renamed, was = to && { text: r.name, u: io(seg(t, to.t, to.t + RENAME_MS)) }, spoken = [r.name, to?.name].some((n) => n && said?.has(n));
-      L.add(d, to?.name ?? r.name, bx, by, { id: 'route-' + r.id, alpha: na, spots, lead: { spots: leadSpots(gap), from: s }, was }, spoken ? SAID_RANK : UNIT_RANK);
+      L.add(d, to?.name ?? r.name, bx, by, { id: 'route-' + r.id, alpha: na, spots, lead: { spots: [...leadSpots(gap), ...near], from: s }, was }, spoken ? SAID_RANK : UNIT_RANK);
     }
   });
 }

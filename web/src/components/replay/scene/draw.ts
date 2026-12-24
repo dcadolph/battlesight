@@ -11,14 +11,14 @@ import { cardAlpha, cardEnd, cardFrames, cardShift } from './card';
 import { EDGE_COVER_MS, edgesFor, edgeWordAlpha, nextEdgeSpot } from './compass';
 import type { EdgeSpot } from './compass';
 import { drawHeldLines } from './draw-held';
-import { HIDDEN, isSaid, SAID_PLACE_RANK, SAID_RANK, SAID_TOWN_RANK, UNIT_RANK } from './lookahead';
+import { HIDDEN, isSaid, SAID_PLACE_RANK, SAID_RANK, SAID_TOWN_RANK, UNIT_RANK, WORKS_RANK } from './lookahead';
 import type { Cand, PlanItem } from './lookahead';
 import { clipLine, drawKitEffects, drawKitMovers, drawKitWorks } from './draw-kit';
 import type { KitFrame } from './draw-kit';
-import { clamp, frameOf, hash, io, keepsName, lerp, pieceAt, seg, sentenceAt, spring, toLatLon, toXY, windowAlpha } from './engine';
+import { alphaAt, clamp, frameOf, gunNow, hash, io, keepsName, lerp, pieceAt, seg, sentenceAt, spring, toLatLon, toXY, windowAlpha } from './engine';
 import type { Frame, PieceAt } from './engine';
 import { isKit, kitSize } from './kit';
-import { inFrame, inPoly, labelTries, wholeNames, bandSpots, leadLine, leadSpots, ptsBox, readsOwn, sameSpot, segHitsBox, segHitsPoly, segsCross, shownShift, standOf, STAND_PX, takeSpot, trimLine, LEAD_HOLD_MS, RETURN_MS, type NameSpot, type Stand, type UnitMark } from './leads';
+import { inFrame, inPoly, labelTries, wholeNames, bandSpots, boxSpots, leadLine, leadSpots, nearestOn, ptsBox, readsOwn, sameSpot, segHitsBox, segHitsPoly, segsCross, shownShift, standOf, STAND_PX, takeSpot, trimLine, LEAD_HOLD_MS, RETURN_MS, type NameSpot, type Stand, type UnitMark } from './leads';
 import { musketDots } from './musket';
 import type { TitleLines } from './acts';
 import { nameParts, personInView } from './people';
@@ -30,7 +30,7 @@ import { rallyAt, routColors } from './rout';
 import { inWindows, nameSide, routeAt, routeTowns, sideOrder } from './route';
 import type { NameSide } from './route';
 import { placesIn, saidIn } from './said';
-import { trackRing } from './track';
+import { linePart, trackRing } from './track';
 import type { Chapter, Fixture, LatLon, Mark, Piece, Rig, Scene } from './types';
 
 /** A tappable spot on the overlay: a person link on a mark or in the caption. */
@@ -99,9 +99,15 @@ interface LabelOpts {
    * x and y that starts from px out, so a key name with no room beside its piece still shows. With
    * body set, the line runs to the nearest point of the unit's own mark instead. */
   lead?: { spots: [number, number, number][]; from: number; body?: boolean };
+  /** arms are the points a name for several batteries belongs to, the first of them first: a short
+   * line runs from the name to each. The first always draws, and another only where it has room. */
+  arms?: Pt[];
   /** tie is the point a ground name's words belong to when they stand away from it: a short line
    * runs back to it and ends in a dot. */
   tie?: Pt;
+  /** was holds the words a label is changing from and how far the change has gone, 0 to 1. The new
+   * words come up over the old in the same place, and the label holds room for the wider. */
+  was?: { text: string; u: number };
 }
 export interface Queued {
   key: string;
@@ -114,6 +120,8 @@ export interface Queued {
   rank: number;
   s?: Shown;
   ok?: boolean;
+  /** arms are the points of o.arms whose lines have room this frame. */
+  arms?: Pt[];
 }
 /** Shown is a label as last drawn: its spot, how strongly it shows, whether it stands off on a
  * leader line, and, for a place name that gave way, that it is out and since when it had room. */
@@ -325,12 +333,14 @@ export class LabelLayer {
         const onOwn = (b: Box) => owner !== undefined && bodies.some((p) => d.ownerOf.get(p) === owner && rectHitsPoly(b, p));
         const tries = q.o.spots ? [] : q.o.group ? [{ dy: 0, strict: false }] : labelTries(q.o.alts ?? [], lh, owner !== undefined);
         const base = dx, order = [...tries.filter((x) => held && (x.strict || owner === undefined)).map((x) => ({ ...x, may: holds })), ...(wait ? [] : tries.map((x) => ({ ...x, may: any })))];
-        for (const { dy: dd, strict, may } of order) {
+        // A spot over a battery waits until no line has room either.
+        const onGun = (b: Box) => owner !== undefined && bodies.some((p) => d.guns.has(p) && rectHitsPoly(b, p));
+        const tryShifts = (guns: boolean) => { for (const { dy: dd, strict, may } of order) {
           if (ok) break;
           const b1: Box = [b0[0], b0[1] + dd, b0[2], b0[3] + dd];
           for (const sx of slides(b1)) {
             const b: Box = [b1[0] + sx, b1[1], b1[2] + sx, b1[3]];
-            if (!may(base + sx, dd) || !free(b) || (strict && onOwn(b))) continue;
+            if (!may(base + sx, dd) || !free(b) || (strict && onOwn(b)) || (!guns && onGun(b))) continue;
             const s = stand(b);
             if (reads(b, s)) {
               placed.push(b);
@@ -341,13 +351,24 @@ export class LabelLayer {
               break;
             }
           }
-        }
+        } };
+        tryShifts(false);
         if (!ok && held?.lead) tryLeads(holds);
         if (!ok && !wait) tryLeads(any);
+        tryShifts(true);
         // A name the sentence says takes the nearest line it can get, even over the other side's.
         if (!ok && q.rank === SAID_RANK) tryLeads(any, true);
         if (!ok && q.o.soft && held) trySpots(open, holds);
         if (!ok && !wait && q.o.soft) trySpots(open, any);
+        if (ok && q.o.arms) {
+          const b: Box = [raw[0] + dx, raw[1] + dy, raw[2] + dx, raw[3] + dy];
+          q.arms = q.o.arms.filter((p, i) => {
+            const l = leadLine(p, b, ARM_FROM_PX);
+            if (!l || (i > 0 && !leadClear(d, p, l, placed.filter((c) => c.some((v, k) => v !== b[k])), lines, bodies))) return false;
+            lines.push(l);
+            return true;
+          });
+        }
       }
       // A place name that gave way comes back only once its room has stayed clear, so it does not
       // blink as units pass over it.
@@ -392,19 +413,25 @@ export class LabelLayer {
       // again, over the unit.
       const tie = q.ground && la > 0.01 ? q.o.tie : undefined, e = TIE_DOT_PX + 1;
       if (tie && bodies.some((p) => rectHitsPoly([tie[0] - e, tie[1] - e, tie[0] + e, tie[1] + e], p))) drawTie(d, tie, d.labelBox(q.text, x, y, q.o), la);
-      const line = !q.ground && q.s?.lead && q.o.lead && la > 0.01 ? leadOf(d, q, d.labelBox(q.text, x, y, q.o)) : null;
-      if (line) {
-        const [[ax, ay], [bx, by]] = line, g = d.g;
+      const nb = d.labelBox(q.text, x, y, q.o), line = !q.ground && !q.o.arms && q.s?.lead && q.o.lead && la > 0.01 ? leadOf(d, q, nb) : null;
+      for (const l of line ? [line] : la > 0.01 ? (q.arms ?? []).map((p) => leadLine(p, nb, ARM_FROM_PX)) : []) {
+        if (!l) continue;
+        const [[ax, ay], [bx, by]] = l, g = d.g;
         g.save(); g.globalAlpha = la; g.lineCap = 'round'; g.beginPath(); g.moveTo(ax, ay); g.lineTo(bx, by);
         g.lineWidth = 3; g.strokeStyle = 'rgba(10,14,26,0.6)'; g.stroke(); g.lineWidth = 1.2; g.strokeStyle = 'rgba(255,255,255,0.85)'; g.stroke(); g.restore();
         const id = q.o.id ?? q.o.owner;
-        if (la > 0.5 && id) this.leads.push({ id, line, box: d.labelBox(q.text, x, y, q.o) });
+        if (la > 0.5 && id) this.leads.push({ id, line: l, box: nb });
       }
       if (!q.ground && q.s && q.s.v > 0.01) d.drawLabel(q.text, x, y, { ...q.o, alpha: (q.o.alpha ?? 1) * q.s.v });
-      if (q.s && q.o.rot === undefined && (q.o.alpha ?? 1) * q.s.v > 0.5) this.drawn.push({ text: q.text, box: d.labelBox(q.text, x, y, q.o) });
-      if (q.s && q.o.rot === undefined && (q.o.alpha ?? 1) * q.s.v > 0.16) this.visible.push({ text: q.text, box: d.labelBox(q.text, x, y, q.o), owner: q.o.owner, id: q.o.id, rank: q.rank, line: !!line });
+      if (q.s && q.o.rot === undefined && (q.o.alpha ?? 1) * q.s.v > 0.5) this.drawn.push({ text: wordsNow(q), box: d.labelBox(q.text, x, y, q.o) });
+      if (q.s && q.o.rot === undefined && (q.o.alpha ?? 1) * q.s.v > 0.16) this.visible.push({ text: wordsNow(q), box: d.labelBox(q.text, x, y, q.o), owner: q.o.owner, id: q.o.id, rank: q.rank, line: !!line });
     }
   }
+}
+
+/** wordsNow returns the words a label mostly shows: its own, or those it is changing from. */
+function wordsNow(q: Queued): string {
+  return q.o.was && q.o.was.u < 0.5 ? q.o.was.text : q.text;
 }
 
 /** planned reports whether the look ahead sets a label's spot: an upright event or unit name, or a
@@ -424,7 +451,7 @@ function unitOf(q: Queued): string | undefined {
 
 /** leadOf returns the line from a label's box back to its piece, or null when it is too close. */
 function leadOf(d: Drawer, q: Queued, b: Box): [Pt, Pt] | null {
-  const s = q.o.lead?.body && q.o.owner !== undefined ? standOf(b, q.o.owner, d.marks) : null;
+  const own = q.o.owner ?? q.o.id, s = q.o.lead?.body && own !== undefined ? standOf(b, own, d.marks) : null;
   return s ? trimLine(s.gap) : q.o.lead?.body ? null : leadLine([q.x, q.y], b, q.o.lead?.from ?? 0);
 }
 
@@ -466,16 +493,20 @@ function spotAt(d: Drawer, q: Queued, id: number, chrome: Box[]): Omit<Cand, 'co
 }
 
 /** leadClear reports whether a leader line stays on the screen and off every label, every other
- * line, and every piece but its own. */
+ * line, and every piece but its own. A battery that stands on the unit's own body is no bar to it. */
 function leadClear(d: Drawer, at: Pt, [a, c]: [Pt, Pt], placed: Box[], lines: [Pt, Pt][], bodies: Pt[][], owner?: string): boolean {
+  const mine = owner === undefined ? [] : bodies.filter((p) => d.ownerOf.get(p) === owner);
+  const aboard = (p: Pt[]) => d.guns.has(p) && mine.some((o) => rectHitsPoly(ptsBox(p), o));
   return [a, c].every(([x, y]) => x >= 0 && x <= d.W && y >= 0 && y <= d.H) && !placed.some((b) => segHitsBox(a, c, b)) &&
-    !lines.some(([e, f]) => segsCross(a, c, e, f)) && !bodies.some((p) => !(owner !== undefined ? d.ownerOf.get(p) === owner : inPoly(at, p)) && segHitsPoly(a, c, p));
+    !lines.some(([e, f]) => segsCross(a, c, e, f)) && !bodies.some((p) => !(owner !== undefined ? d.ownerOf.get(p) === owner : inPoly(at, p)) && segHitsPoly(a, c, p) && !aboard(p));
 }
 
 /** PLAN_ROOM_PX is the room a planned spot likes to keep from what it must not touch, so what moves
  * between two steps does not take it. TIGHT_COST is what a spot with less room costs. */
 const PLAN_ROOM_PX = 2;
 const TIGHT_COST = 0.2;
+/** GUN_COST is what a unit's name costs over a battery, more than a line does, so it stands off. */
+const GUN_COST = 0.5;
 
 /** PlanLayer lists each name's open spots in place of laying the names out, for the look ahead. */
 export class PlanLayer extends LabelLayer {
@@ -509,7 +540,8 @@ export class PlanLayer extends LabelLayer {
           if (!c.line && s && s.own > 0) c.gap = s.gap;
           const shaky = c.line ? !!s?.onEnemy : !readsOwn(s, STAND_PX - PLAN_ROOM_PX) && s!.other < Infinity;
           const own = owner !== undefined && bodies.some((p) => d.ownerOf.get(p) === owner && rectHitsPoly(b, p));
-          cands.push({ ...c, cost: order * 0.002 + (over || (c.line && shaky) ? 0.5 : tight || shaky ? TIGHT_COST : 0) + (own ? 0.15 : 0) + (c.line ? 0.12 : 0) + (slid ? 0.05 : 0) });
+          const gun = owner !== undefined && bodies.some((p) => d.guns.has(p) && rectHitsPoly(b, p));
+          cands.push({ ...c, cost: order * 0.002 + (gun ? GUN_COST : 0) + (over || (c.line && shaky) ? 0.5 : tight || shaky ? TIGHT_COST : 0) + (own ? 0.15 : 0) + (c.line ? 0.12 : 0) + (slid ? 0.05 : 0) });
         }
       });
       this.open.set(q.key, { rank: q.rank, i: q.i, cands });
@@ -576,6 +608,8 @@ export class Drawer {
    * belongs to, so a unit's name keeps off every body but its own. */
   owner: string | undefined;
   readonly ownerOf = new WeakMap<Pt[], string>();
+  /** guns holds the outlines that are batteries, which a unit's name keeps off while it can. */
+  readonly guns = new WeakSet<Pt[]>();
   /** lines holds the outlines of long thin marks, such as obstacle bands, that labels keep off
    * but leader lines may cross. */
   readonly lines: Pt[][] = [];
@@ -703,7 +737,7 @@ export class Drawer {
   labelBox(text: string, x: number, y: number, o: LabelOpts): Box {
     const g = this.g;
     g.save();
-    const [s, fs] = this.labelFont(text, o), tw = g.measureText(s).width;
+    const [s, fs] = this.labelFont(text, o), tw = Math.max(g.measureText(s).width, o.was ? g.measureText(o.was.text).width : 0);
     g.restore();
     if (o.serif) return [x - tw / 2 - 5, y - fs * 0.95 - 2, x + tw / 2 + 5, y + fs * 0.35 + 2];
     return [x - tw / 2 - 6, y - fs / 2 - 4, x + tw / 2 + 6, y + fs / 2 + 4];
@@ -719,9 +753,12 @@ export class Drawer {
       g.textAlign = 'center'; g.lineWidth = 3.4; g.strokeStyle = 'rgba(14,20,13,0.8)'; g.fillStyle = o.fill ?? 'rgba(239,228,200,0.92)';
       g.lineJoin = 'round'; g.strokeText(s, 0, 0); g.fillText(s, 0, 0);
     } else {
-      const w = g.measureText(s).width + 12, h = fs + 8;
+      const u = o.was?.u ?? 1, w = lerp(o.was ? g.measureText(o.was.text).width : 0, g.measureText(s).width, u) + 12, h = fs + 8;
       g.fillStyle = 'rgba(10,14,26,0.8)'; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, 4); g.fill();
-      g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, 0, 0.5);
+      g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      const a = g.globalAlpha;
+      if (o.was && u < 1) { g.globalAlpha = a * (1 - u); g.fillText(o.was.text, 0, 0.5); }
+      if (u > 0) { g.globalAlpha = a * u; g.fillText(s, 0, 0.5); }
     }
     g.restore();
   }
@@ -787,6 +824,28 @@ function drawTrack(d: Drawer, line: Pt[], share: number): void {
   g.restore();
 }
 
+/** TRENCH_INK is a trench's earth as r, g, b. LIT_MS is how long it takes to brighten to twice that
+ * while a sentence speaks of it, and to settle back. */
+const TRENCH_INK = [92, 74, 48];
+const LIT_MS = 1000;
+
+/** ROAD is the fixture kind of a road of the day lit over the ground's own, and ROAD_PX how wide it
+ * draws. */
+const ROAD = 'road';
+const ROAD_PX = 2.4;
+
+/** drawRoads lights each road from its far end in, in the warm cream of the ground's roads, which the
+ * night dims and these are not. They share one path, so roads that share a street are no brighter. */
+function drawRoads(d: Drawer, ch: Chapter, t: number, f: Frame): void {
+  const g = d.g, runs = (ch.fixtures ?? []).filter((fx) => fx.kind === ROAD).flatMap((fx) => {
+    const part = linePart((fx.line ?? []).map((p) => toXY(f, p)), fx.laid ? io(seg(t, fx.laid[0], fx.laid[1])) : 1);
+    return part.length ? d.cut(part) : [];
+  });
+  if (!runs.length) return;
+  g.save(); g.lineCap = 'round'; g.lineJoin = 'round'; g.lineWidth = ROAD_PX; g.strokeStyle = '#d9c48e';
+  d.trace(runs); g.stroke(); g.restore();
+}
+
 /** drawGround draws place names, ground names, and fixtures. Its labels lay out a frame behind. */
 export function drawGround(d: Drawer, L: LabelLayer, ch: Chapter, t: number, f: Frame): void {
   const g = d.g;
@@ -794,6 +853,7 @@ export function drawGround(d: Drawer, L: LabelLayer, ch: Chapter, t: number, f: 
   const said = placesIn(ch)[sentenceAt(ch.sentences, t)];
   // A track goes down first, so every name on the ground reads over it.
   for (const fx of ch.fixtures ?? []) if (fx.kind === TRACK) drawTrack(d, (fx.line ?? []).map((p) => toXY(f, p)), fx.laid ? seg(t, fx.laid[0], fx.laid[1]) : 1);
+  drawRoads(d, ch, t, f);
   for (const p of ch.places ?? []) {
     const at = d.PG(p.at), [x, y] = p.words ? d.PG(p.words) : at;
     if (x > -80 && x < d.W + 80 && y > -20 && y < d.H + 20) L.add(d, p.text, x, y, { serif: true, caps: true, size: p.size, tie: p.words && at }, said?.has(p.text) ? SAID_PLACE_RANK : PLACE_RANK);
@@ -815,12 +875,17 @@ export function drawGround(d: Drawer, L: LabelLayer, ch: Chapter, t: number, f: 
       d.outlines.push([[x - 7, y - 7], [x + 7, y - 7], [x + 7, y + 6], [x - 7, y + 6]]);
       if (fx.label && la > 0) L.add(d, fx.label, x, y + 18, { serif: true, caps: true, size: 10.5, alpha: la, alts: [-34] }, 1);
     } else if (fx.kind === 'trench' && line.length > 1) {
+      const lit = fx.lit ? io(windowAlpha(fx.lit, t, LIT_MS, ch.endMs)) : 0;
       g.save(); g.lineJoin = 'round'; g.lineCap = 'round';
       g.strokeStyle = '#120e08'; g.lineWidth = Math.max(6, 22 * d.ppm); d.poly(line, false); g.stroke();
-      g.strokeStyle = '#5c4a30'; g.lineWidth = Math.max(3, 12 * d.ppm); d.poly(line, false); g.stroke();
-      g.strokeStyle = 'rgba(226,211,168,0.55)'; g.lineWidth = 1; g.setLineDash([2, 4]); d.poly(line, false); g.stroke();
+      g.strokeStyle = `rgb(${TRENCH_INK.map((c) => Math.round(c * (1 + lit))).join(',')})`; g.lineWidth = Math.max(3, 12 * d.ppm); d.poly(line, false); g.stroke();
+      g.strokeStyle = `rgba(226,211,168,${lerp(0.55, 1, lit)})`; g.lineWidth = lerp(1, 1.6, lit); g.setLineDash([2, 4]); d.poly(line, false); g.stroke();
       g.restore();
-      if (fx.label && la > 0) {
+      const apart = placeNameLines(d, fx)[0];
+      if (apart && la > 0) {
+        const tie = nearestOn([apart.x, apart.y], line.map((p) => d.P(p[0], p[1])));
+        L.add(d, apart.text, apart.x, apart.y, { ...PLACE_NAME, id: fx.id, alpha: la, avoid: true, spots: [[0, 0, 0]], tie }, WORKS_RANK);
+      } else if (fx.label && la > 0) {
         const m = line[Math.min(1, line.length - 1)], [x, y] = d.P(m[0] + 45, m[1] + 62);
         L.add(d, fx.label, x, y, { serif: true, caps: true, size: 10.5, alpha: la }, 1);
       }
@@ -991,6 +1056,9 @@ const TOWN_FIRST_RANK = 2.7;
 /** ROUTE_LINE_PX is how far a route's name moves for a line of room. */
 const ROUTE_LINE_PX = 24;
 
+/** RENAME_MS is how long a route's name takes to change to its next. */
+const RENAME_MS = 700;
+
 /** drawRoutes draws each march route as a headed ribbon: the path between reached towns dashed
  * and lighter, since it is ours, each reached town a solid dot, since a row places it, and a
  * solid head whose tip is the column's place, pointing the way it goes, with the route's name
@@ -1022,7 +1090,8 @@ function drawRoutes(d: Drawer, L: LabelLayer, scene: Scene, ch: Chapter, t: numb
     const at = ats[ri];
     if (!at.head) return;
     const [cr, cg, cb] = sideInk(scene, r.side), light = (k: number) => Math.round(k + (255 - k) * 0.35);
-    g.save(); g.lineCap = 'butt'; g.lineJoin = 'round'; g.setLineDash(ROUTE_DASH);
+    const ra = alphaAt(r, t);
+    g.save(); g.globalAlpha = ra; g.lineCap = 'butt'; g.lineJoin = 'round'; g.setLineDash(ROUTE_DASH);
     g.strokeStyle = 'rgba(10,14,26,0.55)'; g.lineWidth = wide + 3;
     const path = d.cutG(at.path);
     d.trace(path); g.stroke();
@@ -1034,7 +1103,7 @@ function drawRoutes(d: Drawer, L: LabelLayer, scene: Scene, ch: Chapter, t: numb
     const from = at.from ? d.PG(at.from) : null;
     const a = from && Math.hypot(hx - from[0], hy - from[1]) > 0.5 ? Math.atan2(hy - from[1], hx - from[0]) : -Math.PI / 2;
     const s = d.phone ? 12 : 15;
-    g.save(); g.translate(hx, hy); g.rotate(a);
+    g.save(); g.globalAlpha = ra; g.translate(hx, hy); g.rotate(a);
     g.beginPath(); g.moveTo(0, 0); g.lineTo(-s * 1.1, s * 0.55); g.lineTo(-s * 0.85, 0); g.lineTo(-s * 1.1, -s * 0.55); g.closePath();
     g.fillStyle = `rgb(${cr},${cg},${cb})`; g.strokeStyle = '#0a0e1a'; g.lineWidth = 1.8; g.lineJoin = 'round';
     g.fill(); g.stroke();
@@ -1059,7 +1128,9 @@ function drawRoutes(d: Drawer, L: LabelLayer, scene: Scene, ch: Chapter, t: numb
     if (r.name && na > 0.02 && hx >= 0 && hx <= d.W && hy >= 0 && hy <= d.H) {
       const gap = s + 8, low = (rests[ri] >= 0 ? Math.max(0, hy - by) : 0) + gap, side = s + 6;
       const spots: [number, number, number][] = [[0, low, 0], [0, -gap, 0], [side, 0, 1], [-side, 0, -1], [0, low + ROUTE_LINE_PX, 0], [0, -gap - ROUTE_LINE_PX, 0]];
-      L.add(d, r.name, bx, by, { id: 'route-' + r.id, alpha: na, spots, lead: { spots: leadSpots(gap), from: s } }, said?.has(r.name) ? SAID_RANK : UNIT_RANK);
+      // A route that changes its name is one label from the start, so the change never moves it.
+      const to = r.renamed, was = to && { text: r.name, u: io(seg(t, to.t, to.t + RENAME_MS)) }, spoken = [r.name, to?.name].some((n) => n && said?.has(n));
+      L.add(d, to?.name ?? r.name, bx, by, { id: 'route-' + r.id, alpha: na, spots, lead: { spots: leadSpots(gap), from: s }, was }, spoken ? SAID_RANK : UNIT_RANK);
     }
   });
 }
@@ -1067,34 +1138,44 @@ function drawRoutes(d: Drawer, L: LabelLayer, scene: Scene, ch: Chapter, t: numb
 /** GUN_TAKE_MS is how long a taken battery takes to turn to the taking side's color. */
 const GUN_TAKE_MS = 600;
 
+/** GUN_MARK starts the mark id of a battery, so none meets a piece's. */
+const GUN_MARK = 'gun-';
+
 /** gunInk returns a battery's color as r, g, b for its side. */
 function gunInk(side: string): [number, number, number] {
   return side === 'u' ? [63, 125, 232] : [220, 74, 60];
 }
 
 /** drawGuns draws each battery as four pieces across its facing, in its side's color, and a taken
- * battery turns to the taking side's color over a short fade. */
+ * battery turns to the taking side's color over a short fade. One with a come window comes in
+ * across it, and one with a gone window leaves across it. One a group names is marked, so the name
+ * finds it. */
 function drawGuns(d: Drawer, ch: Chapter, f: Frame, t: number, card: { box: Box; alpha: number } | null): void {
-  const g = d.g;
+  const g = d.g, grouped = new Set((ch.groups ?? []).flatMap((gr) => gr.guns ?? []));
   for (const gun of ch.guns ?? []) {
+    const now = gunNow(gun, t);
     const own = gunInk(gun.side), u = gun.taken ? io(seg(t, gun.taken.t, gun.taken.t + GUN_TAKE_MS)) : 0;
     const to = gun.taken ? gunInk(gun.taken.side) : own, ink = `rgb(${own.map((c, i) => Math.round(lerp(c, to[i], u))).join(',')})`;
-    const p = toXY(f, gun.at), facing = (gun.face * Math.PI) / 180;
+    const p = toXY(f, now.at), facing = (gun.face * Math.PI) / 180;
     const c = d.P(p[0], p[1]), l = d.P(p[0] - Math.sin(facing) * 18, p[1] + Math.cos(facing) * 18);
     const lx = l[0] - c[0], ly = l[1] - c[1];
     const xs = [c[0] - lx * 1.5, c[0] + lx * 1.5], ys = [c[1] - ly * 1.5, c[1] + ly * 1.5];
     const x0 = Math.min(...xs) - 9, x1 = Math.max(...xs) + 9, y0 = Math.min(...ys) - 9, y1 = Math.max(...ys) + 9;
     // A battery under the title card gives way while the card shows, as the map labels do.
     const under = card && x1 > card.box[0] && x0 < card.box[2] && y1 > card.box[1] && y0 < card.box[3];
-    const ga = under ? 1 - card.alpha : 1;
+    const ga = (under ? 1 - card.alpha : 1) * now.alpha;
     if (ga <= 0.01) continue;
-    d.outlines.push([[x0, y0], [x1, y0], [x1, y1], [x0, y1]]);
+    const ring: Pt[] = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+    d.outlines.push(ring);
+    d.guns.add(ring);
+    if (grouped.has(gun.id)) d.mark(GUN_MARK + gun.id, gun.side, ring, ga);
     g.save(); g.globalAlpha *= ga;
     for (let k = -1.5; k <= 1.5; k++) {
       g.save(); g.translate(c[0] + lx * k, c[1] + ly * k); g.rotate(Math.atan2(ly, lx));
       g.fillStyle = '#111'; g.fillRect(-3.5, -4.5, 7, 9);
       g.fillStyle = ink; g.fillRect(-2.5, -3.5, 5, 7);
-      g.fillStyle = '#eee'; g.fillRect(-1, -7, 2, 4);
+      // The barrel points the way the battery faces, which is down once the pieces are turned in line.
+      g.fillStyle = '#eee'; g.fillRect(-1, 3, 2, 4);
       g.restore();
     }
     g.restore();
@@ -1213,6 +1294,13 @@ export function newFrameState(): FrameState {
   return { labels: new LabelLayer(), captionBox: null, card: null, cardShift: null, keepCard: true, plotNames: null, edgeSpots: new Map(), edgeClock: 0 };
 }
 
+/** ARM_FROM_PX is how far from a battery's middle its line to a shared name starts, and ARM_ROOM_PX
+ * how much farther out such a name stands, so each line has a length that reads. */
+const ARM_FROM_PX = 8;
+const ARM_ROOM_PX = 12;
+/** GROUP_FAR_PX is how much farther out a group's name stands on a line than beside its pieces. */
+const GROUP_FAR_PX = 34;
+
 /** INTENT_OUT_MS is how long a planned line and its label take to leave. */
 const INTENT_OUT_MS = 800;
 
@@ -1229,6 +1317,26 @@ function nameIntent(d: Drawer, L: LabelLayer, text: string, [a, z]: [Pt, Pt], al
     return slope > 1 ? [[x + 10, y, 1], [x - 10, y, -1]] : [[x, y - off, 0], [x, y + off, 0]];
   });
   L.add(d, text, mid[0], mid[1], { ...PLACE_NAME, alpha, avoid: true, spots }, 1.4);
+}
+
+/** nameGroups queues the name of each group of pieces and batteries beside the box around them, at
+ * full strength while any of them shows. Their marks take the group's name, so it stands nearest them. */
+function nameGroups(d: Drawer, L: LabelLayer, ch: Chapter, t: number, said: Set<string> | undefined, panels: Box[]): void {
+  for (const gr of ch.groups ?? []) {
+    const alpha = windowAlpha(gr.named, t, 500, ch.endMs), id = 'group-' + gr.id;
+    const ids = new Set([...(gr.pieces ?? []), ...(gr.guns ?? []).map((x) => GUN_MARK + x)]);
+    const own = alpha > 0.02 ? d.marks.filter((m) => ids.has(m.id)) : [];
+    if (!own.length) continue;
+    const at = own.map((m) => m.id);
+    for (const m of own) { m.id = id; m.name = gr.name; m.faint = false; }
+    const b = ptsBox(own.flatMap((m) => m.pts)), x = (b[0] + b[2]) / 2, y = (b[1] + b[3]) / 2;
+    const seen = own.some((m) => inFrame([(m.box[0] + m.box[2]) / 2, (m.box[1] + m.box[3]) / 2], d.W, d.H, panels));
+    // A name for batteries runs a line to each, in the order the group lists them.
+    const arms = (gr.guns ?? []).flatMap((q) => own.filter((_, i) => at[i] === GUN_MARK + q)).map((m): Pt => [(m.box[0] + m.box[2]) / 2, (m.box[1] + m.box[3]) / 2]);
+    // Beside them comes first, where the lines do not run into each other.
+    const near = arms.length ? boxSpots(b, ARM_ROOM_PX) : boxSpots(b), spots = arms.length ? [near[2], near[3], ...near.filter((_, i) => i !== 2 && i !== 3)] : near;
+    L.add(d, gr.name, x, y, { id, alpha, avoid: true, gone: !seen, arms: arms.length ? arms : undefined, spots, lead: { spots: boxSpots(b, GROUP_FAR_PX), from: 0, body: true } }, said?.has(gr.name) ? SAID_RANK : UNIT_RANK);
+  }
 }
 
 /** drawFrame draws one frame of a chapter at scene time t and returns the person hotspots. */
@@ -1317,7 +1425,6 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   // The title over the wide shot, until the first camera move ends its fade.
   const ta = cardAlpha(ch, t);
   const card = ta > 0 ? layoutTitleCard(d, input, fs) : null;
-  drawGuns(d, ch, f, t, card ? { box: card.box, alpha: ta } : null);
 
   // Gunfire: smoke drifting ahead of a battery on its schedule.
   const gunSmoke = new Map<string, number>();
@@ -1405,7 +1512,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
       const pts = bodyPoints(ch, p, st, t, k, -0.5, 0.5, back);
       const horse = p.kind === 'horse';
       d.fillBody({ front: pts.front, rear: pts.rear }, horse ? 'rgba(120,160,240,0.9)' : BLUE, al, horse, 'u');
-      d.edge(pts.front, 'rgba(207,224,255,0.85)', horse ? 1 : 1.4);
+      d.edge(pts.front, `rgba(207,224,255,${0.85 * al})`, horse ? 1 : 1.4);
       if (fight) d.edge(fight.firing ? bodyPoints(ch, p, st, t, k, ...fight.firing).front : pts.front, `rgba(255,232,170,${al * (0.5 + 0.3 * Math.sin(t / 60 + k))})`, 2.2);
       if (snap > 0) d.edge(pts.front, `rgba(255,255,255,${snap})`, 3);
       if (rally > 0) d.edge(pts.front, `rgba(255,255,255,${al * rally})`, 3);
@@ -1430,13 +1537,14 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
       const fill = `rgb(${Math.round(lerp(220, 168, st.waver))},${Math.round(lerp(74, 88, st.waver))},${Math.round(lerp(60, 78, st.waver))})`;
       const pts = bodyPoints(ch, p, st, t, k);
       d.fillBody(pts, fill, al, false, 'c');
-      d.edge(pts.front, 'rgba(255,217,210,0.8)', 1.2);
+      d.edge(pts.front, `rgba(255,217,210,${0.8 * al})`, 1.2);
       if (fight) d.edge(fight.firing ? bodyPoints(ch, p, st, t, k, ...fight.firing).front : pts.front, `rgba(255,232,170,${al * (0.5 + 0.3 * Math.sin(t / 60 + k))})`, 2.2);
       if (rally > 0) d.edge(pts.front, `rgba(255,255,255,${al * rally})`, 3);
     }
   }
-
   d.owner = undefined;
+  // A battery stands on top of any body it overlaps, so no bar hides it.
+  drawGuns(d, ch, f, t, card ? { box: card.box, alpha: ta } : null);
   drawKitMovers(kit);
 
   // Salvos: a fan of canister from the battery, then the bite and the smoke.
@@ -1544,6 +1652,8 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
     const spots = bandSpots(d.P(st.x - hx, st.y - hy), d.P(st.x + hx, st.y + hy), [x, y], (st.depth * d.ppm) / 2, [x, y]);
     L.add(d, p.name, x, y, { alpha: al, owner: p.id, gone: !inFrame(mid, W, H, panels), lead: { spots, from: 0, body: true } }, said?.has(p.name) ? SAID_RANK : UNIT_RANK);
   }
+
+  nameGroups(d, L, ch, t, said, panels);
 
   // While the title shows, the labels under it give way, so no place or unit name prints through
   // it.

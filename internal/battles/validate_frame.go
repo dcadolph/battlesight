@@ -20,7 +20,7 @@ func checkGround(where string, g SceneGround, chapter bool, add adder) {
 }
 
 // checkRoutes applies S16 to march routes. A route has an id unique in the chapter, a name for
-// its head, a side of the scene, and two or more towns reached in rising time. Each town has a
+// its head, a side of the scene, a new name with a row when it is renamed, and two or more towns reached in rising time. Each town has a
 // name and a row, never a ruling: the row resolves, is not a grade 3 gap, is dated with a day,
 // gives a point within 1 km of the town's, and, when it names a side, names the route's. A leg
 // is bounded by the rows of its two towns: the later town's day does not come before the
@@ -36,6 +36,19 @@ func checkRoutes(rows map[string]SourceRow, sc Scene, ch Chapter, add adder) {
 		ids[r.ID] = true
 		if strings.TrimSpace(r.Name) == "" {
 			add("S16", where, "the route has no name for its head")
+		}
+		if n := r.Renamed; n != nil {
+			if strings.TrimSpace(n.Name) == "" || n.Name == r.Name {
+				add("S16", where, "the route is renamed %q, which is not a new name", n.Name)
+			}
+			if row, ok := rows[n.Row]; !ok || row.Grade == "3" {
+				add("S16", where, "the new name's row %q does not resolve or is grade 3", n.Row)
+			}
+		}
+		for _, a := range r.Alpha {
+			if a[1] < 0 || a[1] > 1 {
+				add("S16", where, "opacity %.2f at %.0f is outside 0 to 1", a[1], a[0])
+			}
 		}
 		if _, ok := sc.Sides[r.Side]; !ok {
 			add("S16", where, "the route marches for side %q, which the scene does not have", r.Side)

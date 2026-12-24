@@ -162,6 +162,36 @@ func TestValidateChapterFrame(t *testing.T) { //nolint:funlen // Test function.
 		WantRules: []string{"S3"}, Change: func(in *SceneCheck) { region(in).Far.Ruling = "" },
 	}, { // Test 27: S1 a far place shown past the chapter's end fails.
 		WantRules: []string{"S1"}, Change: func(in *SceneCheck) { region(in).Far.Until = 40000 },
+	}, { // Test 28: A route that takes a new name with a row passes.
+		WantRules: nil, Change: func(in *SceneCheck) {
+			r := &region(in).Routes[0]
+			r.Renamed = &RouteName{T: r.Towns[1].T, Name: "Another army", Row: r.Towns[1].Row}
+		},
+	}, { // Test 29: S16 a new name that is the old one fails.
+		WantRules: []string{"S16"}, Change: func(in *SceneCheck) {
+			r := &region(in).Routes[0]
+			r.Renamed = &RouteName{T: r.Towns[1].T, Name: r.Name, Row: r.Towns[1].Row}
+		},
+	}, { // Test 30: S16 a new name whose row does not resolve fails.
+		WantRules: []string{"S16"}, Change: func(in *SceneCheck) {
+			r := &region(in).Routes[0]
+			r.Renamed = &RouteName{T: r.Towns[1].T, Name: "Another army", Row: "d-nowhere"}
+		},
+	}, { // Test 31: A route that fades to a faint ribbon passes.
+		WantRules: nil, Change: func(in *SceneCheck) {
+			r := &region(in).Routes[0]
+			r.Alpha = [][2]float64{{float64(r.Towns[0].T), 1}, {float64(r.Towns[1].T), 0.35}}
+		},
+	}, { // Test 32: S16 a route's opacity over 1 fails.
+		WantRules: []string{"S16"}, Change: func(in *SceneCheck) {
+			r := &region(in).Routes[0]
+			r.Alpha = [][2]float64{{float64(r.Towns[1].T), 1.5}}
+		},
+	}, { // Test 33: S1 a route's opacity keys out of order fail.
+		WantRules: []string{"S1"}, Change: func(in *SceneCheck) {
+			r := &region(in).Routes[0]
+			r.Alpha = [][2]float64{{float64(r.Towns[1].T), 1}, {float64(r.Towns[0].T), 0.35}}
+		},
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {

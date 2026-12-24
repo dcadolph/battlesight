@@ -147,6 +147,10 @@ func TestValidateTracks(t *testing.T) {
 		WantRules: []string{"S20"}, Change: func(f *Fixture) { f.Graves = 4 },
 	}, { // Test 7: S1 a track cut past the chapter's end fails.
 		WantRules: []string{"S1"}, Change: func(f *Fixture) { f.Laid = &[2]int{1000, 90000} },
+	}, { // Test 8: A lit road with a line, a laid window, and a ruling passes.
+		Change: func(f *Fixture) { f.Kind = roadKind },
+	}, { // Test 9: S12 a lit road whose line no ruling explains fails.
+		WantRules: []string{"S12"}, Change: func(f *Fixture) { f.Kind, f.Ruling = roadKind, "" },
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
@@ -163,11 +167,101 @@ func TestValidateTracks(t *testing.T) {
 	}
 }
 
+// TestValidateTrenches checks a trench that lights up with its name set apart passes, and that each
+// broken one fails.
+func TestValidateTrenches(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		Change    func(f *Fixture)
+		WantRules []string
+	}{{ // Test 0: A lit trench with a place for its name passes.
+		Change: func(*Fixture) {},
+	}, { // Test 1: A trench with no light and no place for its name passes.
+		Change: func(f *Fixture) { f.Lit, f.At, f.WideAt = nil, nil, nil },
+	}, { // Test 2: S12 a trench lit too short to brighten and settle fails.
+		WantRules: []string{"S12"}, Change: func(f *Fixture) { f.Lit = [][2]int{{1000, 2900}} },
+	}, { // Test 3: S12 a place for a name it does not have fails.
+		WantRules: []string{"S12"}, Change: func(f *Fixture) { f.Label = "" },
+	}, { // Test 4: S12 a place on a wide screen only fails.
+		WantRules: []string{"S12"}, Change: func(f *Fixture) { f.At = nil },
+	}, { // Test 5: S12 a lit wall fails.
+		WantRules: []string{"S12"}, Change: func(f *Fixture) { f.Kind = "wall" },
+	}, { // Test 6: S1 a trench lit past the chapter's end fails.
+		WantRules: []string{"S1"}, Change: func(f *Fixture) { f.Lit = [][2]int{{1000, 90000}} },
+	}}
+	for testNum, test := range tests {
+		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
+			t.Parallel()
+			in := plotDrill(t)
+			f := Fixture{ID: "works", Kind: trenchKind, Line: []LatLon{{39.83, -77.24}, {39.831, -77.24}}, Label: "Works",
+				At: &LatLon{39.83, -77.241}, WideAt: &LatLon{39.83, -77.242}, Lit: [][2]int{{1000, 4000}}, Row: "d-carlisle"}
+			test.Change(&f)
+			field(&in).Fixtures = append(field(&in).Fixtures, f)
+			if diff := cmp.Diff(test.WantRules, rulesOf(in), cmpopts.EquateEmpty()); diff != "" {
+				t.Errorf("rules mismatch (-want +got):\n%s\nproblems: %v", diff, ValidateScene(in))
+			}
+		})
+	}
+}
+
+// TestValidateRolledGuns checks batteries that roll in under one name pass, and that each broken one
+// fails.
+func TestValidateRolledGuns(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		Change    func(ch *Chapter)
+		WantRules []string
+	}{{ // Test 0: Two batteries that roll in, then take one name, pass.
+		Change: func(*Chapter) {},
+	}, { // Test 1: S13 a battery that rolls in with no window fails.
+		WantRules: []string{"S13"}, Change: func(ch *Chapter) { ch.Guns[0].Come = nil },
+	}, { // Test 2: S13 a battery that rolls in under a second fails.
+		WantRules: []string{"S13"}, Change: func(ch *Chapter) { ch.Guns[0].Come = &[2]int{1000, 1900} },
+	}, { // Test 3: S11 a name shown before a battery is in place fails.
+		WantRules: []string{"S11"}, Change: func(ch *Chapter) { ch.Groups[0].Named = [][2]int{{3000, 9000}} },
+	}, { // Test 4: S11 a name shown after a battery leaves fails.
+		WantRules: []string{"S11"}, Change: func(ch *Chapter) { ch.Guns[1].Gone = &[2]int{8000, 9500} },
+	}, { // Test 5: S11 a name for a battery that does not exist fails.
+		WantRules: []string{"S11"}, Change: func(ch *Chapter) { ch.Groups[0].Guns = []string{"first", "none"} },
+	}, { // Test 6: S11 a name for one battery fails.
+		WantRules: []string{"S11"}, Change: func(ch *Chapter) { ch.Groups[0].Guns = []string{"first"} },
+	}, { // Test 7: S11 a name for batteries of two sides fails.
+		WantRules: []string{"S11"}, Change: func(ch *Chapter) { ch.Guns[1].Side = "c" },
+	}, { // Test 8: A battery that rolls out across its gone window passes.
+		Change: func(ch *Chapter) {
+			ch.Guns[0].Gone, ch.Guns[0].To = &[2]int{9000, 12000}, ch.Guns[0].From
+		},
+	}, { // Test 9: S13 a battery that rolls out with no window fails.
+		WantRules: []string{"S13"}, Change: func(ch *Chapter) { ch.Guns[0].To = ch.Guns[0].From },
+	}, { // Test 10: S13 a battery that rolls out in under a second fails.
+		WantRules: []string{"S13"}, Change: func(ch *Chapter) {
+			ch.Guns[0].Gone, ch.Guns[0].To = &[2]int{9000, 9900}, ch.Guns[0].From
+		},
+	}}
+	for testNum, test := range tests {
+		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
+			t.Parallel()
+			in := plotDrill(t)
+			ch := field(&in)
+			gun := Gun{ID: "first", Side: "u", At: LatLon{39.83, -77.24}, From: &LatLon{39.83, -77.235}, Come: &[2]int{1000, 4000}, Row: "d-carlisle"}
+			second := gun
+			second.ID, second.At = "second", LatLon{39.832, -77.24}
+			ch.Guns = []Gun{gun, second}
+			ch.Groups = []GroupName{{ID: "fresh", Name: "Fresh batteries", Guns: []string{"first", "second"}, Named: [][2]int{{4000, 9000}}}}
+			test.Change(ch)
+			if diff := cmp.Diff(test.WantRules, rulesOf(in), cmpopts.EquateEmpty()); diff != "" {
+				t.Errorf("rules mismatch (-want +got):\n%s\nproblems: %v", diff, ValidateScene(in))
+			}
+		})
+	}
+}
+
 // TestShiftPlotsAndDocument checks that a shift moves a plot's laid window and fills and the
 // document's window with the chapter's other times.
 func TestShiftPlotsAndDocument(t *testing.T) {
 	t.Parallel()
 	in := plotDrill(t)
+	field(&in).Fixtures[0].Lit = [][2]int{{1000, 10000}}
 	got, err := ShiftScene(in.Scene, Shift{Chapter: "field", Sentence: 1, Ms: 500})
 	if err != nil {
 		t.Fatalf("shift: %v", err)
@@ -176,6 +270,9 @@ func TestShiftPlotsAndDocument(t *testing.T) {
 	lot := ch.Fixtures[len(ch.Fixtures)-2]
 	want := []int{1000, 3000, 10500, 14500, 2000, 9000}
 	have := []int{lot.Laid[0], lot.Laid[1], lot.Fills[0].From, lot.Fills[0].To, ch.Document.From, ch.Document.Until}
+	if lit := ch.Fixtures[0].Lit[0]; lit != [2]int{1000, 10500} {
+		t.Errorf("shifted light runs %v, not from 1000 to 10500", lit)
+	}
 	if diff := cmp.Diff(want, have); diff != "" {
 		t.Errorf("shifted times mismatch (-want +got):\n%s", diff)
 	}

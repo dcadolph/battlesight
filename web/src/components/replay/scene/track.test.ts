@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { trackRing } from './track.ts';
+import { linePart, trackRing } from './track.ts';
 
 type Pt = [number, number];
 const line: Pt[] = [[0, 0], [200, 0], [200, 150]];
@@ -31,4 +31,12 @@ test('its edges are uneven, stay near the half width, and hold still as it grows
   assert.ok(Math.max(...body) - Math.min(...body) > 1);
   // The points well behind the end being cut do not move.
   for (let k = 0; k < 9; k++) assert.deepEqual(some[k], whole[k]);
+});
+
+test('linePart gives nothing before it begins, a part that ends on the line, and the whole at 1', () => {
+  const line: [number, number][] = [[0, 0], [100, 0], [100, 100]];
+  assert.deepEqual(linePart(line, 0), []);
+  assert.deepEqual(linePart(line, 0.25), [[0, 0], [50, 0]]);
+  assert.deepEqual(linePart(line, 0.75), [[0, 0], [100, 0], [100, 50]]);
+  assert.deepEqual(linePart(line, 1), line);
 });

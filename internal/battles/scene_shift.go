@@ -109,6 +109,12 @@ func ShiftScene(sc Scene, sh Shift) (Scene, error) {
 			mv(&ch.Marks[i].Labels[k][1])
 		}
 	}
+	for i := range ch.Groups {
+		for k := range ch.Groups[i].Named {
+			mv(&ch.Groups[i].Named[k][0])
+			mv(&ch.Groups[i].Named[k][1])
+		}
+	}
 	for i := range ch.Fixtures {
 		for k := range ch.Fixtures[i].Labels {
 			mv(&ch.Fixtures[i].Labels[k][0])
@@ -117,6 +123,10 @@ func ShiftScene(sc Scene, sh Shift) (Scene, error) {
 		for k := range ch.Fixtures[i].States {
 			mv(&ch.Fixtures[i].States[k].From)
 			mv(&ch.Fixtures[i].States[k].To)
+		}
+		for k := range ch.Fixtures[i].Lit {
+			mv(&ch.Fixtures[i].Lit[k][0])
+			mv(&ch.Fixtures[i].Lit[k][1])
 		}
 		if l := ch.Fixtures[i].Laid; l != nil {
 			mv(&l[0])
@@ -146,6 +156,14 @@ func ShiftScene(sc Scene, sh Shift) (Scene, error) {
 	}
 	for i := range ch.Routes {
 		r := &ch.Routes[i]
+		if r.Renamed != nil {
+			mv(&r.Renamed.T)
+		}
+		for k := range r.Alpha {
+			if r.Alpha[k][0] >= float64(anchor) {
+				r.Alpha[k][0] += float64(sh.Ms)
+			}
+		}
 		for k := range r.Named {
 			mv(&r.Named[k][0])
 			mv(&r.Named[k][1])
@@ -161,6 +179,12 @@ func ShiftScene(sc Scene, sh Shift) (Scene, error) {
 	for i := range ch.Guns {
 		if ch.Guns[i].Taken != nil {
 			mv(&ch.Guns[i].Taken.T)
+		}
+		for _, w := range []*[2]int{ch.Guns[i].Come, ch.Guns[i].Gone} {
+			if w != nil {
+				mv(&w[0])
+				mv(&w[1])
+			}
 		}
 	}
 	if ch.Far != nil {

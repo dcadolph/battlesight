@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { bandSpots, GLIDE_MS, inFrame, inPoly, labelTries, LEAD_GAP, LEAD_RINGS, leadLine, leadSpots, markGap, ptsBox, readsOwn, segHitsBox, segHitsPoly, segsCross, shownShift, standOf, takeSpot, wholeNames } from './leads.ts';
+import { bandSpots, boxSpots, GLIDE_MS, inFrame, inPoly, labelTries, LEAD_GAP, LEAD_RINGS, leadLine, leadSpots, nearestOn, markGap, ptsBox, readsOwn, segHitsBox, segHitsPoly, segsCross, shownShift, standOf, takeSpot, wholeNames } from './leads.ts';
 import type { Box, LabelTry, NameSpot, Pt, UnitMark } from './leads.ts';
 
 test('leadSpots tries the near ring first, below before above, aligned away from the piece', () => {
@@ -142,6 +142,24 @@ test('faint marks, things, and pieces of the same name claim nobody else\'s name
   for (const more of [{ faint: true }, { thing: true }, { name: 'E Company' }]) {
     assert.ok(readsOwn(standOf(box, 'a', [mark('a', 'c', bar(0), { name: 'E Company' }), mark('b', 'c', near, more)])));
   }
+});
+
+test('nearestOn finds the nearest point along a line, its corners and its ends', () => {
+  const line: [number, number][] = [[0, 0], [100, 0], [100, 100]];
+  assert.deepEqual(nearestOn([40, -30], line), [40, 0]);
+  assert.deepEqual(nearestOn([130, -20], line), [100, 0]);
+  assert.deepEqual(nearestOn([-50, 10], line), [0, 0]);
+  assert.deepEqual(nearestOn([90, 300], line), [100, 100]);
+});
+
+test('boxSpots stand clear of the box on every side, nearest under its middle, and farther with out', () => {
+  const b: Box = [100, 100, 200, 160], s = boxSpots(b);
+  assert.equal(s[0][0], 0);
+  assert.ok(s.every(([x, y]) => Math.abs(x) > 50 || Math.abs(y) > 30));
+  assert.deepEqual([s[2][2], s[3][2]], [1, -1]);
+  const far = boxSpots(b, 34);
+  assert.equal(far[0][1], s[0][1] + 34);
+  assert.equal(far[2][0], s[2][0] + 34);
 });
 
 test('bandSpots stand off a body behind it first, then before it, clear of its depth', () => {

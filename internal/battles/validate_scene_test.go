@@ -143,6 +143,23 @@ func testCheck() SceneCheck {
 	}
 }
 
+// testGroup gives the blue side a second, unnamed body behind its first and one name for the two, and
+// returns the group.
+func testGroup(in *SceneCheck) *GroupName {
+	ch := &in.Scene.Chapters[0]
+	first := ch.Pieces[0]
+	first.Named = nil
+	ch.Pieces[0] = first
+	second := first
+	second.ID, second.Name, second.Keys = "reserve", "", slices.Clone(first.Keys)
+	for i := range second.Keys {
+		second.Keys[i].Lat -= 0.002
+	}
+	ch.Pieces = append(ch.Pieces, second)
+	ch.Groups = []GroupName{{ID: "both", Name: "First Corps", Pieces: []string{first.ID, "reserve"}, Named: [][2]int{{3000, 9000}}}}
+	return &ch.Groups[0]
+}
+
 // TestValidateScene checks that the good scene passes and that each rule's control fails by
 // that rule alone.
 func TestValidateScene(t *testing.T) { //nolint:funlen // Test function.
@@ -368,6 +385,73 @@ func TestValidateScene(t *testing.T) { //nolint:funlen // Test function.
 		WantRules: []string{"S10"}, Change: func(in *SceneCheck) {
 			m := &in.Scene.Chapters[0].Marks[0]
 			m.BadgeEnds, m.Labels = true, nil
+		},
+	}, { // Test 59: A battery gone after it is taken and has fired its last passes.
+		WantRules: nil, Change: func(in *SceneCheck) {
+			g := &in.Scene.Chapters[0].Guns[0]
+			g.Taken, g.Gone = &GunTaken{T: 13000, Side: "c", Row: "r-blue"}, &[2]int{14000, 15500}
+		},
+	}, { // Test 60: S13 a battery gone before it is taken.
+		WantRules: []string{"S13"}, Change: func(in *SceneCheck) {
+			g := &in.Scene.Chapters[0].Guns[0]
+			g.Taken, g.Gone = &GunTaken{T: 14000, Side: "c", Row: "r-blue"}, &[2]int{13000, 14500}
+		},
+	}, { // Test 61: S13 gunfire from a battery after it is gone.
+		WantRules: []string{"S13"}, Change: func(in *SceneCheck) {
+			in.Scene.Chapters[0].Guns[0].Gone = &[2]int{4000, 5500}
+		},
+	}, { // Test 62: S1 a battery gone past the chapter's end.
+		WantRules: []string{"S1"}, Change: func(in *SceneCheck) {
+			in.Scene.Chapters[0].Guns[0].Gone = &[2]int{19000, 25000}
+		},
+	}, { // Test 63: One name for two pieces of one side passes.
+		WantRules: nil, Change: func(in *SceneCheck) { testGroup(in) },
+	}, { // Test 64: S11 a group with one piece.
+		WantRules: []string{"S11"}, Change: func(in *SceneCheck) {
+			g := testGroup(in)
+			g.Pieces = g.Pieces[:1]
+		},
+	}, { // Test 65: S11 a group that names a piece the chapter lacks.
+		WantRules: []string{"S11"}, Change: func(in *SceneCheck) { testGroup(in).Pieces[1] = "nobody" },
+	}, { // Test 66: S11 a group of two sides.
+		WantRules: []string{"S11"}, Change: func(in *SceneCheck) { testGroup(in).Pieces[1] = "gray" },
+	}, { // Test 67: S11 a group whose piece shows its own name at the same time.
+		WantRules: []string{"S11"}, Change: func(in *SceneCheck) {
+			testGroup(in)
+			p := in.Scene.Chapters[0].Pieces
+			p[len(p)-1].Name, p[len(p)-1].Named = "Reserve", [][]int{{4000, 6000}}
+		},
+	}, { // Test 68: S11 a group with no window.
+		WantRules: []string{"S11"}, Change: func(in *SceneCheck) { testGroup(in).Named = nil },
+	}, { // Test 69: S11 a group that takes a piece's id.
+		WantRules: []string{"S11"}, Change: func(in *SceneCheck) { testGroup(in).ID = "gray" },
+	}, { // Test 70: S1 a group named past the chapter's end.
+		WantRules: []string{"S1"}, Change: func(in *SceneCheck) { testGroup(in).Named[0][1] = 25000 },
+	}, { // Test 71: A battery that comes before its first shot and goes after its last passes.
+		WantRules: nil, Change: func(in *SceneCheck) {
+			g := &in.Scene.Chapters[0].Guns[0]
+			g.Come, g.Gone = &[2]int{500, 2000}, &[2]int{14000, 15500}
+		},
+	}, { // Test 72: S13 gunfire from a battery before it has come.
+		WantRules: []string{"S13"}, Change: func(in *SceneCheck) {
+			in.Scene.Chapters[0].Guns[0].Come = &[2]int{1000, 2500}
+		},
+	}, { // Test 73: S13 a battery gone before it has come.
+		WantRules: []string{"S13"}, Change: func(in *SceneCheck) {
+			g := &in.Scene.Chapters[0].Guns[0]
+			g.Come, g.Gone = &[2]int{500, 2000}, &[2]int{1500, 3000}
+			in.Scene.Chapters[0].Effects = nil
+		},
+	}, { // Test 74: S13 a battery taken before it has come.
+		WantRules: []string{"S13"}, Change: func(in *SceneCheck) {
+			g := &in.Scene.Chapters[0].Guns[0]
+			g.Come, g.Taken = &[2]int{12000, 13500}, &GunTaken{T: 13000, Side: "c", Row: "r-blue"}
+			in.Scene.Chapters[0].Effects = nil
+		},
+	}, { // Test 75: S1 a battery that comes past the chapter's end.
+		WantRules: []string{"S1"}, Change: func(in *SceneCheck) {
+			in.Scene.Chapters[0].Guns[0].Come = &[2]int{19000, 25000}
+			in.Scene.Chapters[0].Effects = nil
 		},
 	}}
 	for testNum, test := range tests {

@@ -35,6 +35,18 @@ export function leadLine(p: Pt, b: Box, from: number): [Pt, Pt] | null {
   return [[p[0] + ux * a, p[1] + uy * a], [p[0] + ux * z, p[1] + uy * z]];
 }
 
+/** nearestOn returns the point of a polyline nearest to p. */
+export function nearestOn(p: Pt, line: Pt[]): Pt {
+  let best: Pt = line[0], least = Infinity;
+  for (let i = 1; i < line.length; i++) {
+    const [ax, ay] = line[i - 1], dx = line[i][0] - ax, dy = line[i][1] - ay;
+    const u = Math.max(0, Math.min(1, ((p[0] - ax) * dx + (p[1] - ay) * dy) / (dx * dx + dy * dy || 1)));
+    const q: Pt = [ax + u * dx, ay + u * dy], off = Math.hypot(p[0] - q[0], p[1] - q[1]);
+    if (off < least) { least = off; best = q; }
+  }
+  return best;
+}
+
 /** inFrame reports whether a screen point is in a frame w by h and under no chrome. A piece out of
  * frame gets no name, so no label stands at the edge for a piece nobody can see. */
 export function inFrame([x, y]: Pt, w: number, h: number, chrome: Box[]): boolean {
@@ -226,6 +238,18 @@ export const STAND_PX = 0.5;
  * the nearest and it is off the other side's. */
 export function readsOwn(s: Stand | null, slack = STAND_PX): boolean {
   return !s || (!s.onEnemy && s.own <= s.other + slack);
+}
+
+/** BOX_ROOM_PX is the room from a box around several bodies to the middle line of their name, above
+ * or below, and to its near end at the sides. */
+const BOX_ROOM_PX = 18;
+
+/** boxSpots lists the spots of a name round a box, out px farther than beside it: under and over the
+ * middle, past each side, then under and over each end. Each is a shift from the box's middle and an
+ * alignment, as leadSpots gives. */
+export function boxSpots(b: Box, out = 0): [number, number, number][] {
+  const w = (b[2] - b[0]) / 2, h = (b[3] - b[1]) / 2 + BOX_ROOM_PX + out, side = w + BOX_ROOM_PX / 2 + out;
+  return [[0, h, 0], [0, -h, 0], [side, 0, 1], [-side, 0, -1], [w, h, 0], [-w, h, 0], [w, -h, 0], [-w, -h, 0]];
 }
 
 /** BAND_AT are the places along a body that its name's far spots stand off from, as parts of its

@@ -51,7 +51,7 @@ test('the morning of July first says these units, sentence by sentence', () => {
   const scene = JSON.parse(readFileSync(new URL('../../../../../data/scenes/gettysburg-1863/scene.json', import.meta.url), 'utf8')) as { chapters: Chapter[] };
   const ch = scene.chapters.find((c) => c.id === 'july1-morning')!;
   assert.deepEqual(saidIn(ch).map((s) => [...s].sort()), [[], ["Buford's cavalry"], ['Cutler', 'Iron Brigade'], ['Iron Brigade'], ['Archer', 'Iron Brigade'],
-    ['Cutler', 'Davis'], ['6th Wisconsin', 'New York regiments'], []]);
+    ['Cutler', 'Davis'], ['6th Wisconsin', 'New York regiments'], ['Eleventh Corps', "Rodes's division"]]);
 });
 
 test('a sentence says the places it names, with their capitals', () => {
@@ -64,4 +64,9 @@ test('a sentence says the towns of its march routes too, once each', () => {
   const towns = ['Gettysburg', 'York', 'Frederick'].map((name) => ({ name }));
   const ch = { sentences: [{ at: 0, text: "Early's division reached Gettysburg on its way to York." }], pieces: [], routes: [{ towns }, { towns }] } as unknown as Chapter;
   assert.deepEqual([...placesIn(ch)[0]], ['Gettysburg', 'York']);
+});
+
+test('a renamed route is said by both its names', () => {
+  const ch = { pieces: [], routes: [{ name: "Hooker's army", renamed: { t: 5, name: "Meade's army", row: 'r' } }], sentences: [{ at: 0, text: "Now Hooker's army left." }, { at: 9, text: "Meade's army came up." }] };
+  assert.deepEqual(saidIn(ch as unknown as Chapter).map((s) => [...s]), [["Hooker's army"], ["Meade's army"]]);
 });

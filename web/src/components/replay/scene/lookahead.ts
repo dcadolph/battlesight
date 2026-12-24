@@ -41,6 +41,9 @@ const MOVE_PX = 12;
  * over both. */
 export const UNIT_RANK = 2;
 export const SAID_RANK = 2.5;
+/** WORKS_RANK is the rank of a work's name set apart from it, over a unit's name and under one the
+ * sentence says. */
+export const WORKS_RANK = 2.45;
 /** SAID_TOWN_RANK is a town's rank while the sentence says it. A town's name has one place to be and a
  * column's can move, so the town goes first. */
 export const SAID_TOWN_RANK = 2.6;

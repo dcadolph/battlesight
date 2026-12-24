@@ -92,6 +92,8 @@ export interface Chapter {
   names?: GroundName[];
   guns?: Gun[];
   marks?: Mark[];
+  /** Names that stand for several pieces at once, such as a corps whose brigades are drawn apart. */
+  groups?: GroupName[];
   effects?: Effect[];
   intents?: Intent[];
   holds?: Hold[];
@@ -108,6 +110,19 @@ export interface Chapter {
   camera: Camera;
 }
 
+/** One name for several pieces of one side. It shows beside them at full strength while any of them
+ * shows, however faint they are drawn. */
+export interface GroupName {
+  id: string;
+  name: string;
+  /** The ids of the pieces the name stands for. */
+  pieces?: string[];
+  /** The ids of the batteries the name stands for. */
+  guns?: string[];
+  /** Windows as [from, to] when the name shows. */
+  named: [number, number][];
+}
+
 /** A column's march, drawn as a headed ribbon along the towns it reached. Each town is placed and
  * dated by a source row. The path between two towns is drawn by us, and the stage says so. */
 export interface MarchRoute {
@@ -119,6 +134,12 @@ export interface MarchRoute {
   towns: RouteTown[];
   /** Windows as [from, to] when the name shows at the head. Absent, it always shows. */
   named?: [number, number][];
+  /** The name the column takes from t on, such as when its commander changes. It comes up in the
+   * old name's place. */
+  renamed?: { t: number; name: string; row: string };
+  /** The ribbon's opacity as [time, opacity] keys, linear between. Its town dots and its name stay
+   * at full strength. */
+  alpha?: [number, number][];
 }
 
 /** A town a march route reaches when its head gets there. */
@@ -268,11 +289,13 @@ export interface Fixture extends Cited {
   wedge?: PlotWedge;
   /** How many a burial plot holds when full: one headstone each. */
   graves?: number;
-  /** When a burial plot's outline draws on or a track is cut, as [from, to]. Absent, it is there
-   * from the start. */
+  /** When a burial plot's outline draws on, a track is cut, or a road lights from its first point to
+   * its last, as [from, to]. Absent, it is there from the start. */
   laid?: [number, number];
   /** A burial plot's rises in rising time. Between them the plot holds its share. */
   fills?: PlotFill[];
+  /** Windows as [from, to] when a trench draws brighter, while a sentence speaks of it. */
+  lit?: [number, number][];
 }
 
 /** A section of a cemetery laid out in rings: the ground between two distances from a center and
@@ -337,6 +360,16 @@ export interface Gun extends Cited {
   face: number;
   /** When the battery falls to side, which turns it to that side's color over a short fade. */
   taken?: { t: number; side: string } & Cited;
+  /** When the battery reaches its place and fades onto the map, as [from, to]. Absent, it stands
+   * there from the chapter's start. */
+  come?: [number, number];
+  /** When the battery fades from the map, as [from, to], once the words have said it is taken or
+   * its source has it leave the place. Absent, it stays to the chapter's end. */
+  gone?: [number, number];
+  /** Where the battery rolls in from across come, in place of fading in where it stands. */
+  from?: LatLon;
+  /** Where the battery rolls out to across gone, in place of fading out where it stands. */
+  to?: LatLon;
 }
 
 /** An event at a point. */

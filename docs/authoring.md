@@ -187,9 +187,35 @@ the person's page, from `t` to the chapter's end. With `"badgeEnds": true` the b
 with the label's last window instead, so a fall told early does not leave a lone badge on the
 ground for the rest of the chapter.
 
+A chapter's `groups` give one name to several bodies: `{ "id": "longstreet", "name": "Longstreet's men",
+"pieces": ["mclaws", "hood"], "named": [[109400, 115864]] }`. The name stands beside the box around
+them at full strength, however faint the bodies are drawn, so a pair drawn at 45 percent keeps a
+name that reads. Its pieces show no names of their own while it shows.
+
 A gun may be `taken`: `{ "t": 51300, "side": "c", "row": "rt-benning-report" }` turns the
 battery to the taking side's color over 600 ms at `t`. The taking cites its own row or ruling,
 names another side of the scene, and the battery fires no gunfire or salvo after it.
+
+A gun or work that the words say is knocked out or taken leaves the map, unless a source says the
+enemy used it again. It starts to fade once the words have said it and takes about a second and a
+half. A work is a piece, so its `alpha` fades it. A gun has `gone`, `[54800, 56300]`, which starts
+no earlier than its `taken`, and it fires nothing after. One that fell with no sentence saying so
+stays as it is.
+
+A battery stands on the map only while its source has it at that place. One that arrives during the
+chapter has `come`, `[73400, 74600]`, and fades in across it, and fires nothing before it is there.
+One that leaves has `gone`. A battery that moves is two guns, the first gone before the second has
+come, so it is never drawn in two places.
+
+A battery the words bring up rolls in: `from` is where it sets out, and it runs from there to `at`
+across `come`, a second or more. No source gives the way it came, so its `ruling` says the way is
+ours. One the words send off rolls out the same way: `to` is where it goes, across `gone`, and it
+fades over the last second. A battery draws on top of any body it overlaps, so no bar hides it, and a
+unit's name keeps off batteries while it has another spot.
+
+A group may name batteries by `guns`, beside its `pieces` or without them, and shows only while each
+is in place. A short line runs from the name to each battery, in the order `guns` lists them. The
+first always draws, and another only where it has room.
 
 A sentence's `refs` link words of its text to a mark about a person, so the person's page opens
 from the caption: `{ "text": "John Reynolds", "mark": "reynolds" }`. The text itself is not
@@ -448,9 +474,33 @@ A route's `named` holds the windows, as `[from, to]`, when its name shows at its
 keeps the town and drops a route's name instead. The Road South ends Imboden's wagon train's name
 after the river beats, and The Invasion gives Frederick priority in its last view.
 
+A route may be `renamed`: `{ "t": 100300, "name": "Meade's army", "row": "p-meade-command" }`
+changes its name in place over 700 ms from `t`, such as when its commander changes. The change
+cites its row.
+
 `internal/battles/testdata/chapters/frame-drill` is a drill of all of this that never ships: a
 region chapter with a march of three dated towns and a far place, then a field chapter at
 Gettysburg.
+
+A route may have `alpha`, opacity keys as a piece has: `[[101300, 1], [102800, 0.35]]` leaves a
+faint ribbon and head. Its town dots and its name keep their strength, so a name that should go
+with it ends by `named`.
+
+#### Lit roads
+
+A fixture of kind `road` lights one road of the day over the ground's own, in the same warm cream,
+which the night look does not dim. Its `line` runs from its far end in, its `laid` window lights it
+that way, and its `ruling` says what it was traced from. Ten Roads lights ten at once as the
+sentence says they met.
+
+#### Earthworks
+
+A fixture of kind `trench` is a line of earthworks. `lit` holds the windows when it draws about twice
+as bright, `[[36500, 43500]]`: it brightens over a second and settles back over the last. Light the
+works a sentence speaks of, for as long as it speaks. With an `at`, its `label` stands there with a
+line back to the nearest point of the works, and `wideAt` is that place on a screen wider than a
+phone. That name takes its room before the units' names, but gives way to one the sentence says, so
+where both do not fit the lit works do the telling.
 
 #### Burial plots
 
@@ -577,15 +627,15 @@ the build.
 | S8   | The narration names a feature that is not drawn in the chapter                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | S9   | A beat names a missing view, beats overlap, pitch passes 60, or a tilt window leaves the chapter                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | S10  | A person mark has no clean https link or no row, a ref is not found once in its sentence or names no person mark, a sentence names a person in their mark's window without a ref, or one name carries two links. A clean link has every space, parenthesis, quote, and bracket percent-encoded, or a mark that ends its badge with its label has no person or no label windows                                                                                                                                                    |
-| S11  | A label is over four words, or two pieces or chapters share an id                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| S12  | An ease, state, piece kind, or sizing is not in the vocabulary, a key has a via and a pivot, a pivot key misses its turn by over 1 m, a march leg is under 800 ms, a stop leg under 520 ms, a non-waver has ramp, sway, or stragglers, a non-broken state has shards, a state other than a fight has a firing part or its part is not two shares at least 0.1 apart from -0.5 to 0.5, a piece other than armor, a craft, a warship, or a strongpoint burns, or a fire trench, antitank wall, or wire is not a line or names no side of the scene; a track has no line or no ruling, takes a place, label, or side, or its laid window does not run forward; a ground's scale is not `field`, `county`, or `region`, or a chapter's own ground has no credit |
+| S11  | A label is over four words, or two pieces or chapters share an id; or a group has no name or no window, shares an id, names under two pieces, one that does not exist, or pieces of two sides, or shows while one of its pieces shows its own name or one of its batteries is not in place                                                                                                                                                                                                                                                                                |
+| S12  | An ease, state, piece kind, or sizing is not in the vocabulary, a key has a via and a pivot, a pivot key misses its turn by over 1 m, a march leg is under 800 ms, a stop leg under 520 ms, a non-waver has ramp, sway, or stragglers, a non-broken state has shards, a state other than a fight has a firing part or its part is not two shares at least 0.1 apart from -0.5 to 0.5, a piece other than armor, a craft, a warship, or a strongpoint burns, or a fire trench, antitank wall, or wire is not a line or names no side of the scene; a track or a road has no line or no ruling, takes a place, label, or side, or its laid window does not run forward; a fixture other than a trench is lit, a trench is lit for under 2 s, or has a place for a name it does not have, or for a wide screen only; a ground's scale is not `field`, `county`, or `region`, or a chapter's own ground has no credit |
 | S14  | Two landing craft come within 20 m of each other or their tracks cross while both show, or a tank that fires faces over 20 degrees off its target                                                                                                                                                                                                                                                                                                                                                                                 |
 | S15  | A clock label has no words, no row, a row that does not resolve, or a grade 3 row, or its time does not follow the label before it or is outside 0 to `endMs`; a scene that names acts leaves a chapter without one, or an act's chapters do not sit together; a scene of more than one act has no `span`; or a day card has no words or names an act the chapters do not reach in that order                                                                                                                                     |
 | S16  | A march route has no id of its own, no name, a side the scene lacks, or under two towns; its towns are unnamed or not in rising time; a town has no row, or its row does not resolve, is grade 3, gives no day as `YYYY-MM-DD`, gives no point or one over 1 km from the town's, or is about the other side; a later town's day comes before an earlier's; or the chip reads another day at a town's time                                                                                                                         |
 | S17  | A far place has no text or no date, its window does not run forward, its point is not on the globe, or it lies inside the chapter's box                                                                                                                                                                                                                                                                                                                                                                                           |
 | S18  | Works have states, a role is not `held`, or a held line has a kind, is not a line, or names no side of the scene; a state is not `forming`, `bent`, `broken`, or `fading`, does not run forward, or starts before the last ends; a line forms after another change or changes after a fade; a bend has another count of points or moves none; a gap is missing, not two rising shares from 0 to 1, or over an earlier one; or an enemy piece crosses the drawn line outside an open gap                                           |
 | S19  | Musket fire is not between two pieces of two sides, a piece is not foot, horse, a company, or a strongpoint, it cites no row, or its row is not a `fire` row with a day and an hour or minute; or at some moment of its window a body does not show, the two lie over 1,000 m apart, or neither fights. S13 also fails musket fire that comes from a point, falls on open ground, sets an `every`, or lasts no time                                                                                                               |
-| S20  | A plot is not a single place, has no label, no wedge that runs outward between two sides, no rows, or no graves; its laid window or a fill does not run forward, a fill starts before the plot is laid or the fill before it is done, or reaches a share not above the last or over 1; or a fixture other than a plot has a wedge, graves, or fills, or one other than a plot or a track is laid                                                                                                                                                                                                                                   |
+| S20  | A plot is not a single place, has no label, no wedge that runs outward between two sides, no rows, or no graves; its laid window or a fill does not run forward, a fill starts before the plot is laid or the fill before it is done, or reaches a share not above the last or over 1; or a fixture other than a plot has a wedge, graves, or fills, or one other than a plot, a track, or a road is laid                                                                                                                                                                                                                                   |
 | S21  | A document has no link or button words, no text, no clip, or a window that does not run forward, its link is not a clean https link, or its clip is not in the audio manifest or speaks other text                                                                                                                                                                                                                                                                                                                                |
 | S22  | A sentence's spoken words, or a document's text, hold a year or a date in digits, or a sentence's `say` leaves out a word of its caption                                                                                                                                                                                                                                                                                                                                                                                          |
 | R1   | A row has no source title, no place in the source, or (unless grade 3) no address                                                                                                                                                                                                                                                                                                                                                                                                                                                 |

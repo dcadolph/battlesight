@@ -132,6 +132,9 @@ type Chapter struct {
 	Guns []Gun `json:"guns,omitempty"`
 	// Marks holds events at a point, such as where a general fell.
 	Marks []Mark `json:"marks,omitempty"`
+	// Groups holds the names that stand for several pieces at once, such as a corps whose
+	// brigades are drawn apart.
+	Groups []GroupName `json:"groups,omitempty"`
 	// Effects holds smoke and fire.
 	Effects []Effect `json:"effects,omitempty"`
 	// Intents holds the dashed lines that show where a piece means to go.
@@ -313,6 +316,8 @@ type Fixture struct {
 	Laid *[2]int `json:"laid,omitempty"`
 	// Fills holds a burial plot's rises in rising time. Between them the plot holds its share.
 	Fills []PlotFill `json:"fills,omitempty"`
+	// Lit holds the windows when a trench draws brighter, while a sentence speaks of it.
+	Lit [][2]int `json:"lit,omitempty"`
 }
 
 // PlotWedge is a section of a cemetery laid out in rings: the ground between two distances from a
@@ -398,6 +403,16 @@ type Gun struct {
 	Ruling string `json:"ruling,omitempty"`
 	// Taken is when the battery falls to the other side, which turns it to that side's color.
 	Taken *GunTaken `json:"taken,omitempty"`
+	// Come is when the battery reaches its place and fades onto the map, as [from, to]. Absent, it
+	// stands there from the chapter's start.
+	Come *[2]int `json:"come,omitempty"`
+	// Gone is when the battery fades from the map, as [from, to], once the words have said it is
+	// taken or its source has it leave the place. Absent, it stays to the chapter's end.
+	Gone *[2]int `json:"gone,omitempty"`
+	// From is where the battery rolls in from across Come, in place of fading in where it stands.
+	From *LatLon `json:"from,omitempty"`
+	// To is where the battery rolls out to across Gone, in place of fading out where it stands.
+	To *LatLon `json:"to,omitempty"`
 }
 
 // GunTaken is the moment a battery falls to the other side.
@@ -557,6 +572,21 @@ type Place struct {
 	Size float64 `json:"size,omitempty"`
 }
 
+// GroupName is one name for several pieces of one side. It shows beside them at full strength while
+// any of them shows, however faint they are drawn.
+type GroupName struct {
+	// ID is the group id, unique among the chapter's groups and pieces.
+	ID string `json:"id"`
+	// Name is the name as the map shows it.
+	Name string `json:"name"`
+	// Pieces holds the ids of the pieces the name stands for. With Guns, it is two or more.
+	Pieces []string `json:"pieces,omitempty"`
+	// Guns holds the ids of the batteries the name stands for.
+	Guns []string `json:"guns,omitempty"`
+	// Named holds the windows when the name shows.
+	Named [][2]int `json:"named"`
+}
+
 // MarchRoute is a column's march, drawn as a headed ribbon along the towns it reached. Each town is
 // placed and dated by a source row. The path between two towns is drawn by us.
 type MarchRoute struct {
@@ -571,6 +601,22 @@ type MarchRoute struct {
 	// Named holds the windows when the route's name shows at its head. None means it always
 	// shows.
 	Named [][2]int `json:"named,omitempty"`
+	// Renamed is the name the column takes partway, such as when its commander changes. None
+	// means it keeps its first.
+	Renamed *RouteName `json:"renamed,omitempty"`
+	// Alpha holds the ribbon's opacity as [time, opacity] keys, linear between. Its town dots and its
+	// name stay at full strength. None means it is always opaque.
+	Alpha [][2]float64 `json:"alpha,omitempty"`
+}
+
+// RouteName is the name a march route takes from a moment of scene time on.
+type RouteName struct {
+	// T is when the name starts to change.
+	T int `json:"t"`
+	// Name is the new label at the ribbon's head.
+	Name string `json:"name"`
+	// Row is the source row the change is read from.
+	Row string `json:"row"`
 }
 
 // RouteTown is a town a march route reaches at a moment of scene time.

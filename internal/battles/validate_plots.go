@@ -11,16 +11,28 @@ const plotKind = "plot"
 // trackKind is the fixture kind of a dirt track cut into the ground.
 const trackKind = "track"
 
+// trenchKind is the fixture kind of a line of earthworks.
+const trenchKind = "trench"
+
+// sceneLitMs is the least a trench stays lit: a second to brighten and a second to settle back.
+const sceneLitMs = 2000
+
+// roadKind is the fixture kind of a road of the day lit over the ground's own roads.
+const roadKind = "road"
+
+// drawnLine reports whether a fixture kind is a line that draws on across a laid window.
+func drawnLine(kind string) bool { return kind == trackKind || kind == roadKind }
+
 // checkPlots applies S20 to the chapter's burial plots. A plot is a single place with a label, a
 // wedge of ground on its cemetery's plan, and a count of graves. Its laid window runs forward. Each fill runs forward, starts once the plot is
 // laid and the fill before it is done, and reaches a share above the last, no more than 1. Only a
-// plot takes a wedge, graves, or fills, and only a plot or a track a laid window.
+// plot takes a wedge, graves, or fills, and only a plot, a track, or a road a laid window.
 func checkPlots(ch Chapter, add adder) {
 	for _, f := range ch.Fixtures {
 		where := ch.ID + "/" + f.ID
 		if f.Kind != plotKind {
-			if f.Wedge != nil || f.Graves != 0 || f.Laid != nil && f.Kind != trackKind || len(f.Fills) > 0 {
-				add("S20", where, "only a plot takes a wedge, graves, or fills, and only a plot or a track laid")
+			if f.Wedge != nil || f.Graves != 0 || f.Laid != nil && !drawnLine(f.Kind) || len(f.Fills) > 0 {
+				add("S20", where, "only a plot takes a wedge, graves, or fills, and only a plot, a track, or a road laid")
 			}
 			continue
 		}
@@ -58,25 +70,50 @@ func checkPlots(ch Chapter, add adder) {
 	}
 }
 
-// checkTracks applies S12 to a track cut into the ground: it is a line of two or more points with no
+// checkTracks applies S12 to a track cut into the ground and to a lit road: it is a line of two or more points with no
 // place, label, or side, a ruling says where its line comes from, and its laid window runs forward.
 func checkTracks(ch Chapter, add adder) {
 	for _, f := range ch.Fixtures {
-		if f.Kind != trackKind {
+		if !drawnLine(f.Kind) {
 			continue
 		}
 		where := ch.ID + "/" + f.ID
 		if len(f.Line) < 2 {
-			add("S12", where, "a track has %d points, not a line", len(f.Line))
+			add("S12", where, "a %s has %d points, not a line", f.Kind, len(f.Line))
 		}
 		if f.At != nil || f.Label != "" || f.Side != "" {
-			add("S12", where, "a track takes no place, label, or side")
+			add("S12", where, "a %s takes no place, label, or side", f.Kind)
 		}
 		if strings.TrimSpace(f.Ruling) == "" {
-			add("S12", where, "no ruling says where the track's line comes from")
+			add("S12", where, "no ruling says where the %s's line comes from", f.Kind)
 		}
 		if f.Laid != nil && f.Laid[1] <= f.Laid[0] {
 			add("S12", where, "laid from %d to %d does not run forward", f.Laid[0], f.Laid[1])
+		}
+	}
+}
+
+// checkTrenches applies S12 to a trench's light and its name's place: only a trench is lit, each time
+// long enough to brighten and settle back, and a trench with a place for its name has a name.
+func checkTrenches(ch Chapter, add adder) {
+	for _, f := range ch.Fixtures {
+		where := ch.ID + "/" + f.ID
+		if f.Kind != trenchKind {
+			if len(f.Lit) > 0 {
+				add("S12", where, "a %s is lit, which only a trench is", f.Kind)
+			}
+			continue
+		}
+		for _, w := range f.Lit {
+			if w[1]-w[0] < sceneLitMs {
+				add("S12", where, "lit from %d to %d, under %d ms", w[0], w[1], sceneLitMs)
+			}
+		}
+		if (f.At != nil || f.WideAt != nil) && strings.TrimSpace(f.Label) == "" {
+			add("S12", where, "a place for a name it does not have")
+		}
+		if f.WideAt != nil && f.At == nil {
+			add("S12", where, "a place for its name on a wide screen and none on a phone")
 		}
 	}
 }

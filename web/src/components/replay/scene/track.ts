@@ -22,6 +22,19 @@ function alongLine(line: Pt[], dist: number): { at: Pt; way: Pt } {
   }
 }
 
+/** linePart returns the first share of a line, from its first point. */
+export function linePart(line: Pt[], share: number): Pt[] {
+  const whole = line.slice(1).reduce((s, p, i) => s + Math.hypot(p[0] - line[i][0], p[1] - line[i][1]), 0), end = whole * Math.min(1, share);
+  if (line.length < 2 || end <= 0) return [];
+  const out: Pt[] = [line[0]];
+  for (let i = 1, gone = 0; i < line.length; i++) {
+    gone += Math.hypot(line[i][0] - line[i - 1][0], line[i][1] - line[i - 1][1]);
+    if (gone >= end) break;
+    out.push(line[i]);
+  }
+  return [...out, alongLine(line, end).at];
+}
+
 /** trackRing returns the outline of the first share of a track, half meters to each side of its
  * line, or no points before it is begun. Its edges are uneven, and each point of them stays where
  * it was cut, so the track grows and never shimmers. */

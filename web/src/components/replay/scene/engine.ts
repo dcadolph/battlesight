@@ -2,7 +2,7 @@
 // and no canvas. Ported from the two Gettysburg studies, which stay the reference, and checked
 // against their golden traces.
 
-import type { Chapter, Effect, Key, LatLon, Piece, PieceState, Rig, Scene, SceneGround, Sentence } from './types';
+import type { Chapter, Effect, Gun, Key, LatLon, Piece, PieceState, Rig, Scene, SceneGround, Sentence } from './types';
 
 /** Meters to a degree of latitude, the studies' frame. */
 export const M_PER_DEG_LAT = 111132;
@@ -105,8 +105,9 @@ export function keepsName(p: Piece, t: number): boolean {
   return !broken || !!broken.named;
 }
 
-/** alphaAt returns the piece's opacity at t, linear between its alpha keys, or 1 without any. */
-export function alphaAt(p: Piece, t: number): number {
+/** alphaAt returns the opacity of a piece or a route at t, linear between its alpha keys, or 1
+ * without any. */
+export function alphaAt(p: Pick<Piece, 'alpha'>, t: number): number {
   const a = p.alpha;
   if (!a || a.length === 0) return 1;
   if (t <= a[0][0]) return a[0][1];
@@ -351,6 +352,23 @@ export function sentenceAt(sentences: Sentence[], t: number): number {
   let i = -1;
   for (let k = 0; k < sentences.length; k++) if (sentences[k].at <= t) i = k;
   return i;
+}
+
+/** ROLL_SHOW_MS is how long a battery that rolls in takes to appear where it sets out. */
+const ROLL_SHOW_MS = 400;
+
+/** ROLL_HIDE_MS is how long a battery that rolls out takes to fade at the end of its way. */
+const ROLL_HIDE_MS = 1000;
+
+/** gunNow returns where a battery stands at t and how strongly it shows. One with a from rolls in
+ * from there across its come window, and one with a to rolls out to there across its gone window and
+ * fades at the end of it. One with only the window fades where it stands. */
+export function gunNow(gun: Gun, t: number): { at: LatLon; alpha: number } {
+  const [a, b] = gun.come ?? [0, 0], [y, z] = gun.gone ?? [0, 0];
+  const shown = !gun.come ? 1 : seg(t, a, gun.from ? a + ROLL_SHOW_MS : b), left = !gun.gone ? 1 : 1 - seg(t, gun.to ? z - ROLL_HIDE_MS : y, z);
+  const off = gun.gone && gun.to && t > y, u = off ? io(seg(t, y, z)) : gun.come && gun.from ? io(seg(t, a, b)) : 1;
+  const p = off ? gun.at : gun.from ?? gun.at, q = off ? gun.to! : gun.at;
+  return { at: [lerp(p[0], q[0], u), lerp(p[1], q[1], u)], alpha: shown * left };
 }
 
 /** windowAlpha returns 0 to 1 for a label shown inside any of its windows, fading over ms unless a

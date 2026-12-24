@@ -23,6 +23,7 @@ const (
 	sceneClipGapMs    = 400
 	sceneMaxPitch     = 60.0
 	sceneLabelWords   = 4
+	sceneRollMs       = 1000
 	scenePresentAlpha = 0.05
 	sceneFightReachM  = 1000.0
 	sceneSortieMax    = 5
@@ -196,6 +197,7 @@ func ValidateScene(in SceneCheck) []SceneProblem {
 		checkFar(frame, boxKm, ch, add)
 		checkPlots(ch, add)
 		checkTracks(ch, add)
+		checkTrenches(ch, add)
 		checkDocument(in.Audio, ch, add)
 	}
 	checkGround("scene ground", sc.Ground, false, add)
@@ -278,13 +280,23 @@ func checkTimes(ch Chapter, add adder) {
 		in("mark "+m.ID, m.T)
 		windows("mark "+m.ID+" labels", m.Labels)
 	}
+	for _, g := range ch.Groups {
+		windows("group "+g.ID+" named", g.Named)
+	}
 	for _, g := range ch.Guns {
 		if g.Taken != nil {
 			in(g.ID+" taken", g.Taken.T)
 		}
+		if g.Come != nil {
+			windows(g.ID+" come", [][2]int{*g.Come})
+		}
+		if g.Gone != nil {
+			windows(g.ID+" gone", [][2]int{*g.Gone})
+		}
 	}
 	for _, f := range ch.Fixtures {
 		windows(f.ID+" labels", f.Labels)
+		windows(f.ID+" lit", f.Lit)
 		for _, s := range f.States {
 			in(f.ID+" "+s.Kind, s.From)
 			in(f.ID+" "+s.Kind, s.To)
@@ -311,6 +323,15 @@ func checkTimes(ch Chapter, add adder) {
 	}
 	for _, r := range ch.Routes {
 		windows("route "+r.ID+" named", r.Named)
+		if r.Renamed != nil {
+			in("route "+r.ID+" renamed", r.Renamed.T)
+		}
+		for i, a := range r.Alpha {
+			in("route "+r.ID+" alpha", int(a[0]))
+			if i > 0 && a[0] <= r.Alpha[i-1][0] {
+				add("S1", ch.ID+"/route "+r.ID, "alpha key at %.0f does not follow %.0f", a[0], r.Alpha[i-1][0])
+			}
+		}
 		for _, tw := range r.Towns {
 			in("route "+r.ID+" "+tw.Name, tw.T)
 			windows("route "+r.ID+" "+tw.Name+" priority", tw.Priority)
@@ -380,6 +401,12 @@ func checkPlaces(frame LatLon, boxKm float64, own bool, catalog *LatLon, ch Chap
 	}
 	for _, g := range ch.Guns {
 		at(g.ID, g.At)
+		if g.From != nil {
+			at(g.ID+" from", *g.From)
+		}
+		if g.To != nil {
+			at(g.ID+" to", *g.To)
+		}
 	}
 	for _, m := range ch.Marks {
 		at(m.ID, m.At)
@@ -655,6 +682,9 @@ func checkDeadSentences(ch Chapter, add adder) {
 		if f.Laid != nil {
 			starts = append(starts, f.Laid[0])
 		}
+		for _, w := range f.Lit {
+			starts = append(starts, w[0])
+		}
 		for _, fl := range f.Fills {
 			starts = append(starts, fl.From)
 		}
@@ -714,8 +744,14 @@ func checkNamedPlaces(ch Chapter, add adder) {
 	for _, m := range ch.Marks {
 		keep(m.Label)
 	}
+	for _, g := range ch.Groups {
+		keep(g.Name)
+	}
 	for _, r := range ch.Routes {
 		keep(r.Name)
+		if r.Renamed != nil {
+			keep(r.Renamed.Name)
+		}
 		for _, tw := range r.Towns {
 			keep(tw.Name)
 		}
@@ -882,6 +918,67 @@ func checkLabels(ch Chapter, add adder) {
 	}
 	for _, f := range ch.Fixtures {
 		long(f.ID, f.Label)
+	}
+	for _, g := range ch.Groups {
+		if ids[g.ID] {
+			add("S11", ch.ID+"/"+g.ID, "a group shares its id with another group or a piece")
+		}
+		ids[g.ID] = true
+		long(g.ID, g.Name)
+		checkGroup(ch, g, add)
+	}
+}
+
+// checkGroup applies S11 to a name for several pieces or batteries: it has words and windows, it
+// stands for two or more of one side, no piece of it shows a name of its own while it shows, and
+// every battery of it is in place while it shows.
+func checkGroup(ch Chapter, g GroupName, add adder) {
+	where := ch.ID + "/" + g.ID
+	if strings.TrimSpace(g.Name) == "" || len(g.Named) == 0 {
+		add("S11", where, "the group has no name or no window")
+	}
+	if n := len(g.Pieces) + len(g.Guns); n < 2 {
+		add("S11", where, "the group names %d pieces, not two or more", n)
+	}
+	side := ""
+	for _, id := range g.Pieces {
+		i := slices.IndexFunc(ch.Pieces, func(p Piece) bool { return p.ID == id })
+		if i < 0 {
+			add("S11", where, "the group names piece %q, which does not exist", id)
+			continue
+		}
+		p := ch.Pieces[i]
+		if side != "" && p.Side != side {
+			add("S11", where, "the group names pieces of two sides")
+		}
+		side = p.Side
+		if p.Name == "" {
+			continue
+		}
+		for _, n := range p.Named {
+			for _, w := range g.Named {
+				if len(n) > 1 && n[0] < w[1] && w[0] < n[1] {
+					add("S11", where, "piece %q shows its own name from %d to %d, inside the group's window", id, n[0], n[1])
+				}
+			}
+		}
+	}
+	for _, id := range g.Guns {
+		i := slices.IndexFunc(ch.Guns, func(q Gun) bool { return q.ID == id })
+		if i < 0 {
+			add("S11", where, "the group names battery %q, which does not exist", id)
+			continue
+		}
+		q := ch.Guns[i]
+		if side != "" && q.Side != side {
+			add("S11", where, "the group names pieces of two sides")
+		}
+		side = q.Side
+		for _, w := range g.Named {
+			if q.Come != nil && w[0] < q.Come[1] || q.Gone != nil && w[1] > q.Gone[0] {
+				add("S11", where, "the name shows from %d to %d, while battery %q is not in place", w[0], w[1], id)
+			}
+		}
 	}
 }
 
@@ -1138,9 +1235,30 @@ func checkSides(sc Scene, add adder) {
 // rate. Every other fire sets one.
 func checkEffects(sc Scene, ch Chapter, add adder) {
 	guns, pieces := map[string]bool{}, map[string]Piece{}
-	taken := map[string]int{}
+	come, taken, gone := map[string]int{}, map[string]int{}, map[string]int{}
 	for _, g := range ch.Guns {
 		guns[g.ID] = true
+		if g.From != nil && (g.Come == nil || g.Come[1]-g.Come[0] < sceneRollMs) {
+			add("S13", ch.ID+"/"+g.ID, "rolls in with no come window of %d ms or more", sceneRollMs)
+		}
+		if g.To != nil && (g.Gone == nil || g.Gone[1]-g.Gone[0] < sceneRollMs) {
+			add("S13", ch.ID+"/"+g.ID, "rolls out with no gone window of %d ms or more", sceneRollMs)
+		}
+		if g.Come != nil {
+			come[g.ID] = g.Come[1]
+			if g.Gone != nil && g.Gone[0] < g.Come[1] {
+				add("S13", ch.ID+"/"+g.ID, "gone from %d, before it has come at %d", g.Gone[0], g.Come[1])
+			}
+			if g.Taken != nil && g.Taken.T < g.Come[1] {
+				add("S13", ch.ID+"/"+g.ID, "taken at %d, before it has come at %d", g.Taken.T, g.Come[1])
+			}
+		}
+		if g.Gone != nil {
+			gone[g.ID] = g.Gone[0]
+			if g.Taken != nil && g.Gone[0] < g.Taken.T {
+				add("S13", ch.ID+"/"+g.ID, "gone from %d, before it is taken at %d", g.Gone[0], g.Taken.T)
+			}
+		}
 		if g.Taken == nil {
 			continue
 		}
@@ -1165,12 +1283,18 @@ func checkEffects(sc Scene, ch Chapter, add adder) {
 			if _, ok := pieces[e.Piece]; e.Kind == "salvo" && !ok {
 				add("S13", where, "salvo strikes piece %q, which does not exist", e.Piece)
 			}
-			last := e.T
+			first, last := e.T, e.T
 			if e.Kind == "gunfire" {
-				last = e.From + max(0, e.Count-1)*e.Every
+				first, last = e.From, e.From+max(0, e.Count-1)*e.Every
+			}
+			if t, ok := come[e.Gun]; ok && first < t {
+				add("S13", where, "%s from battery %q at %d, before it has come at %d", e.Kind, e.Gun, first, t)
 			}
 			if t, ok := taken[e.Gun]; ok && last > t {
 				add("S13", where, "%s from battery %q at %d, after it is taken at %d", e.Kind, e.Gun, last, t)
+			}
+			if t, ok := gone[e.Gun]; ok && last > t {
+				add("S13", where, "%s from battery %q at %d, after it is gone from %d", e.Kind, e.Gun, last, t)
 			}
 		case "naval":
 			if p, ok := pieces[e.Piece]; !ok || p.Kind != "warship" {

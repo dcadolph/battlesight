@@ -121,7 +121,7 @@ const chapters = new WeakMap<Chapter, Set<string>[]>(), grounds = new WeakMap<Ch
 export function saidIn(ch: Chapter): Set<string>[] {
   let said = chapters.get(ch);
   if (!said) {
-    const stage: Named[] = [...ch.pieces, ...(ch.routes ?? []).map((r) => ({ name: r.name ?? '', kind: 'foot' as const }))];
+    const stage: Named[] = [...ch.pieces, ...[...(ch.groups ?? []).map((g) => g.name), ...(ch.routes ?? []).flatMap((r) => [r.name, r.renamed?.name ?? ''])].map((name) => ({ name, kind: 'foot' as const }))];
     chapters.set(ch, (said = ch.sentences.map((s) => saidNames(s.text, stage))));
   }
   return said;

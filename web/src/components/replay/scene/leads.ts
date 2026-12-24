@@ -109,10 +109,17 @@ export const PLACE_SPOTS = 3;
 const PLACE_SIDES_PX = [8, 32];
 
 /** placeSpots returns the spots of a place name the sentence says: its own, whose middle is mid under
- * its point, one line up and one down, and then beside the point, right before left, near before
- * far. A column of men and markers can fill the first three, and the name must still show. */
+ * its point, one line up and one down, then beside the point, right before left, near before far, then
+ * at its corners, low before high, and last two lines down and two up. Men and markers around a hill
+ * can fill the nearer ones, and the name must still show. */
 export function placeSpots(mid: number, lh: number): [number, number, number][] {
-  return [[0, mid, 0], [0, mid - lh, 0], [0, mid + lh, 0], ...PLACE_SIDES_PX.flatMap((x): [number, number, number][] => [[x, mid, 1], [-x, mid, -1]])];
+  const sides = (x: number, y: number): [number, number, number][] => [[x, y, 1], [-x, y, -1]];
+  return [
+    [0, mid, 0], [0, mid - lh, 0], [0, mid + lh, 0],
+    ...PLACE_SIDES_PX.flatMap((x) => sides(x, mid)),
+    ...[mid + lh, mid - lh].flatMap((y) => sides(PLACE_SIDES_PX[0], y)),
+    [0, mid + 2 * lh, 0], [0, mid - 2 * lh, 0],
+  ];
 }
 
 /** HOLD_PX is how far a name's spot may shift in one frame and still count as the same spot. */

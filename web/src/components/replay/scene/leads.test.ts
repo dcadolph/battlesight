@@ -65,10 +65,13 @@ test('labelTries keeps a unit off its own body first, and a free label tries one
   for (const [name, alts, owned, want] of cases) assert.deepEqual(labelTries(alts, 10, owned), want, name);
 });
 
-test('placeSpots tries a place name where labelTries does first, and beside its point last', () => {
+test('placeSpots tries a place name where labelTries does first, and around its point last', () => {
   const spots = placeSpots(-4, 20), usual = spots.slice(0, PLACE_SPOTS), last = spots.slice(PLACE_SPOTS);
   assert.deepEqual(usual.map(([x, y, al]) => [x, y + 4, al]), labelTries([], 20, false).map(({ dy }) => [0, dy, 0]));
-  assert.ok(last.length > 0 && last.every(([x, y, al]) => y === -4 && al === Math.sign(x)), 'the rest stand beside the point, clear of it');
+  assert.ok(last.length > 0 && last.every(([x, , al]) => al === Math.sign(x)), 'a name beside its point reads away from it');
+  const lines = last.map(([, y]) => Math.abs(y + 4) / 20);
+  assert.deepEqual(lines, [...lines].sort((a, b) => a - b), 'level with the point first, then its corners, then two lines off');
+  assert.equal(new Set(spots.map(String)).size, spots.length, 'no spot is tried twice');
 });
 
 test('wholeNames shows a name in lines whole or not at all, and leaves other labels alone', () => {

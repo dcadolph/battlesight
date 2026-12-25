@@ -8066,20 +8066,31 @@
      "sized": "figure",
      "keys": [
       {
-       "t": 54797,
-       "lat": -28.361268,
-       "lon": 30.649697,
+       "t": 55650,
+       "lat": -28.357955,
+       "lon": 30.653198,
+       "face": 232,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 56259,
+       "lat": -28.359949,
+       "lon": 30.651429,
        "face": 221,
        "len": 44,
        "depth": 70,
+       "ease": "linear",
        "row": "u-fugitives",
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 55391,
-       "lat": -28.362493,
-       "lon": 30.647978,
-       "face": 174,
+       "t": 57175,
+       "lat": -28.362503,
+       "lon": 30.648088,
+       "face": 132,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -8087,10 +8098,10 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 55982,
-       "lat": -28.361075,
-       "lon": 30.646677,
-       "face": 154,
+       "t": 57602,
+       "lat": -28.361081,
+       "lon": 30.646646,
+       "face": 183,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -8098,10 +8109,10 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 56406,
-       "lat": -28.361125,
-       "lon": 30.645406,
-       "face": 187,
+       "t": 57909,
+       "lat": -28.361143,
+       "lon": 30.645417,
+       "face": 192,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -8109,21 +8120,43 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 57229,
-       "lat": -28.361628,
-       "lon": 30.642754,
-       "face": 198,
-       "len": 44,
-       "depth": 70,
-       "ease": "linear",
-       "row": "u-fugitives",
-       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
-      },
-      {
-       "t": 57699,
-       "lat": -28.362171,
-       "lon": 30.641325,
+       "t": 58504,
+       "lat": -28.361644,
+       "lon": 30.642765,
        "face": 203,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 59392,
+       "lat": -28.363085,
+       "lon": 30.638961,
+       "face": 191,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 60272,
+       "lat": -28.36374,
+       "lon": 30.63505,
+       "face": 239,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 61450,
+       "lat": -28.367815,
+       "lon": 30.632284,
+       "face": 239,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -8134,19 +8167,19 @@
      "named": [],
      "alpha": [
       [
-       54797,
+       55650,
        0
       ],
       [
-       55802,
+       56000,
        1
       ],
       [
-       57166,
+       61450,
        1
       ],
       [
-       57699,
+       62050,
        0
       ]
      ]
@@ -8159,20 +8192,64 @@
      "sized": "figure",
      "keys": [
       {
-       "t": 54797,
-       "lat": -28.361595,
-       "lon": 30.642737,
+       "t": 55850,
+       "lat": -28.357566,
+       "lon": 30.652635,
+       "face": 232,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 56536,
+       "lat": -28.359506,
+       "lon": 30.65092,
+       "face": 222,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 57569,
+       "lat": -28.361894,
+       "lon": 30.647896,
+       "face": 120,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 58050,
+       "lat": -28.360537,
+       "lon": 30.647008,
+       "face": 179,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 58397,
+       "lat": -28.360518,
+       "lon": 30.645312,
        "face": 192,
        "len": 44,
        "depth": 70,
+       "ease": "linear",
        "row": "u-fugitives",
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 55909,
-       "lat": -28.363034,
-       "lon": 30.638943,
-       "face": 197,
+       "t": 59067,
+       "lat": -28.361046,
+       "lon": 30.642536,
+       "face": 203,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -8180,10 +8257,10 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 57004,
-       "lat": -28.363706,
-       "lon": 30.634999,
-       "face": 215,
+       "t": 60068,
+       "lat": -28.362482,
+       "lon": 30.638749,
+       "face": 192,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -8191,9 +8268,9 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 58491,
-       "lat": -28.367834,
-       "lon": 30.6322,
+       "t": 61059,
+       "lat": -28.363248,
+       "lon": 30.634602,
        "face": 239,
        "len": 44,
        "depth": 70,
@@ -8202,9 +8279,9 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 58760,
-       "lat": -28.368593,
-       "lon": 30.631683,
+       "t": 61600,
+       "lat": -28.364973,
+       "lon": 30.63341,
        "face": 239,
        "len": 44,
        "depth": 70,
@@ -8216,19 +8293,19 @@
      "named": [],
      "alpha": [
       [
-       54797,
+       55850,
        0
       ],
       [
-       55802,
+       56200,
        1
       ],
       [
-       58094,
+       61600,
        1
       ],
       [
-       58760,
+       62200,
        0
       ]
      ]
@@ -8241,9 +8318,9 @@
      "sized": "figure",
      "keys": [
       {
-       "t": 55803,
-       "lat": -28.357954,
-       "lon": 30.653198,
+       "t": 56200,
+       "lat": -28.357899,
+       "lon": 30.653118,
        "face": 232,
        "len": 44,
        "depth": 70,
@@ -8251,10 +8328,10 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 56484,
-       "lat": -28.359944,
-       "lon": 30.651434,
-       "face": 227,
+       "t": 56980,
+       "lat": -28.359885,
+       "lon": 30.651357,
+       "face": 221,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -8262,10 +8339,10 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 57510,
-       "lat": -28.362511,
-       "lon": 30.647975,
-       "face": 174,
+       "t": 58154,
+       "lat": -28.362416,
+       "lon": 30.648061,
+       "face": 130,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -8273,10 +8350,10 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 57987,
-       "lat": -28.361091,
-       "lon": 30.646668,
-       "face": 154,
+       "t": 58701,
+       "lat": -28.361004,
+       "lon": 30.646698,
+       "face": 182,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -8284,10 +8361,10 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 58330,
-       "lat": -28.361143,
-       "lon": 30.645408,
-       "face": 187,
+       "t": 59095,
+       "lat": -28.361053,
+       "lon": 30.645402,
+       "face": 192,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -8295,10 +8372,10 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 58995,
-       "lat": -28.361645,
-       "lon": 30.64276,
-       "face": 198,
+       "t": 59857,
+       "lat": -28.361559,
+       "lon": 30.642733,
+       "face": 203,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -8306,9 +8383,9 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 59643,
-       "lat": -28.362575,
-       "lon": 30.640311,
+       "t": 60000,
+       "lat": -28.36174,
+       "lon": 30.642255,
        "face": 203,
        "len": 44,
        "depth": 70,
@@ -8320,19 +8397,19 @@
      "named": [],
      "alpha": [
       [
-       55803,
+       56200,
        0
       ],
       [
-       56378,
+       56550,
        1
       ],
       [
-       59031,
+       60000,
        1
       ],
       [
-       59643,
+       60600,
        0
       ]
      ]
@@ -8345,31 +8422,20 @@
      "sized": "figure",
      "keys": [
       {
-       "t": 54797,
-       "lat": -28.363448,
-       "lon": 30.636999,
-       "face": 191,
+       "t": 56600,
+       "lat": -28.357677,
+       "lon": 30.652796,
+       "face": 232,
        "len": 44,
        "depth": 70,
        "row": "u-fugitives",
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 55379,
-       "lat": -28.363765,
-       "lon": 30.635046,
-       "face": 215,
-       "len": 44,
-       "depth": 70,
-       "ease": "linear",
-       "row": "u-fugitives",
-       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
-      },
-      {
-       "t": 56908,
-       "lat": -28.367871,
-       "lon": 30.63227,
-       "face": 239,
+       "t": 57348,
+       "lat": -28.359633,
+       "lon": 30.651065,
+       "face": 222,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -8377,10 +8443,65 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 57892,
-       "lat": -28.370574,
-       "lon": 30.630428,
-       "face": 239,
+       "t": 58473,
+       "lat": -28.362068,
+       "lon": 30.647951,
+       "face": 124,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 58998,
+       "lat": -28.360692,
+       "lon": 30.646904,
+       "face": 180,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 59375,
+       "lat": -28.360697,
+       "lon": 30.645342,
+       "face": 192,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 60106,
+       "lat": -28.361217,
+       "lon": 30.642601,
+       "face": 203,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 61197,
+       "lat": -28.362655,
+       "lon": 30.63881,
+       "face": 192,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 61700,
+       "lat": -28.362997,
+       "lon": 30.636908,
+       "face": 192,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -8391,19 +8512,19 @@
      "named": [],
      "alpha": [
       [
-       54797,
+       56600,
        0
       ],
       [
-       55802,
+       56950,
        1
       ],
       [
-       57429,
+       61700,
        1
       ],
       [
-       57892,
+       62300,
        0
       ]
      ]
@@ -8416,9 +8537,9 @@
      "sized": "figure",
      "keys": [
       {
-       "t": 57170,
-       "lat": -28.357932,
-       "lon": 30.653166,
+       "t": 57300,
+       "lat": -28.35801,
+       "lon": 30.653279,
        "face": 232,
        "len": 44,
        "depth": 70,
@@ -8426,10 +8547,10 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 57888,
-       "lat": -28.359919,
-       "lon": 30.651404,
-       "face": 227,
+       "t": 58131,
+       "lat": -28.360012,
+       "lon": 30.651502,
+       "face": 221,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -8437,10 +8558,10 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 58970,
-       "lat": -28.362475,
-       "lon": 30.64798,
-       "face": 174,
+       "t": 59381,
+       "lat": -28.36259,
+       "lon": 30.648116,
+       "face": 133,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -8448,10 +8569,10 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 59473,
-       "lat": -28.361058,
-       "lon": 30.646686,
-       "face": 154,
+       "t": 59963,
+       "lat": -28.361159,
+       "lon": 30.646594,
+       "face": 184,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -8459,10 +8580,10 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 59836,
-       "lat": -28.361107,
-       "lon": 30.645403,
-       "face": 187,
+       "t": 60382,
+       "lat": -28.361232,
+       "lon": 30.645432,
+       "face": 192,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -8470,10 +8591,10 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 60537,
-       "lat": -28.36161,
-       "lon": 30.642748,
-       "face": 198,
+       "t": 61193,
+       "lat": -28.36173,
+       "lon": 30.642798,
+       "face": 203,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -8481,21 +8602,10 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 61584,
-       "lat": -28.363051,
-       "lon": 30.638949,
-       "face": 197,
-       "len": 44,
-       "depth": 70,
-       "ease": "linear",
-       "row": "u-fugitives",
-       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
-      },
-      {
-       "t": 61745,
-       "lat": -28.363166,
-       "lon": 30.638298,
-       "face": 191,
+       "t": 61750,
+       "lat": -28.362392,
+       "lon": 30.641048,
+       "face": 203,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -8506,19 +8616,19 @@
      "named": [],
      "alpha": [
       [
-       57170,
+       57300,
        0
       ],
       [
-       57700,
+       57650,
        1
       ],
       [
-       61296,
+       61750,
        1
       ],
       [
-       61745,
+       62350,
        0
       ]
      ]
@@ -8531,9 +8641,9 @@
      "sized": "figure",
      "keys": [
       {
-       "t": 58094,
-       "lat": -28.357954,
-       "lon": 30.653198,
+       "t": 58100,
+       "lat": -28.357788,
+       "lon": 30.652957,
        "face": 232,
        "len": 44,
        "depth": 70,
@@ -8541,10 +8651,10 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 58972,
-       "lat": -28.359944,
-       "lon": 30.651434,
-       "face": 227,
+       "t": 59082,
+       "lat": -28.359759,
+       "lon": 30.651211,
+       "face": 221,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -8552,10 +8662,10 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 60293,
-       "lat": -28.362511,
-       "lon": 30.647975,
-       "face": 174,
+       "t": 60560,
+       "lat": -28.362242,
+       "lon": 30.648006,
+       "face": 127,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -8563,10 +8673,10 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 60908,
-       "lat": -28.361091,
-       "lon": 30.646668,
-       "face": 154,
+       "t": 61248,
+       "lat": -28.360848,
+       "lon": 30.646801,
+       "face": 181,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -8574,10 +8684,10 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 61350,
-       "lat": -28.361143,
-       "lon": 30.645408,
-       "face": 187,
+       "t": 61743,
+       "lat": -28.360875,
+       "lon": 30.645372,
+       "face": 192,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -8585,32 +8695,10 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 62207,
-       "lat": -28.361645,
-       "lon": 30.64276,
-       "face": 198,
-       "len": 44,
-       "depth": 70,
-       "ease": "linear",
-       "row": "u-fugitives",
-       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
-      },
-      {
-       "t": 63486,
-       "lat": -28.363085,
-       "lon": 30.638961,
-       "face": 197,
-       "len": 44,
-       "depth": 70,
-       "ease": "linear",
-       "row": "u-fugitives",
-       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
-      },
-      {
-       "t": 64049,
-       "lat": -28.363404,
-       "lon": 30.637145,
-       "face": 191,
+       "t": 62500,
+       "lat": -28.36128,
+       "lon": 30.643238,
+       "face": 192,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -8621,19 +8709,19 @@
      "named": [],
      "alpha": [
       [
-       58094,
+       58100,
        0
       ],
       [
-       58406,
+       58450,
        1
       ],
       [
-       63147,
+       62050,
        1
       ],
       [
-       64049,
+       62500,
        0
       ]
      ]
@@ -8646,19 +8734,129 @@
      "sized": "figure",
      "keys": [
       {
-       "t": 54797,
-       "lat": -28.38322,
-       "lon": 30.622731,
+       "t": 55650,
+       "lat": -28.357788,
+       "lon": 30.652957,
+       "face": 232,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 55901,
+       "lat": -28.359759,
+       "lon": 30.651211,
+       "face": 221,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 56278,
+       "lat": -28.362242,
+       "lon": 30.648006,
+       "face": 127,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 56454,
+       "lat": -28.360848,
+       "lon": 30.646801,
+       "face": 181,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 56580,
+       "lat": -28.360875,
+       "lon": 30.645372,
+       "face": 192,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 56825,
+       "lat": -28.361388,
+       "lon": 30.642667,
+       "face": 203,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 57191,
+       "lat": -28.362827,
+       "lon": 30.63887,
+       "face": 191,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 57553,
+       "lat": -28.363529,
+       "lon": 30.634858,
+       "face": 239,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 58043,
+       "lat": -28.367722,
+       "lon": 30.63199,
+       "face": 239,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 58754,
+       "lat": -28.373805,
+       "lon": 30.627846,
        "face": 243,
        "len": 44,
        "depth": 70,
+       "ease": "linear",
        "row": "u-fugitives",
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 55755,
-       "lat": -28.387383,
-       "lon": 30.620373,
+       "t": 59505,
+       "lat": -28.380509,
+       "lon": 30.624038,
+       "face": 243,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 60266,
+       "lat": -28.387303,
+       "lon": 30.62019,
        "face": 244,
        "len": 44,
        "depth": 70,
@@ -8667,10 +8865,10 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 56304,
-       "lat": -28.389776,
-       "lon": 30.619036,
-       "face": 244,
+       "t": 60534,
+       "lat": -28.389696,
+       "lon": 30.618853,
+       "face": 245,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -8678,10 +8876,10 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 58677,
-       "lat": -28.400162,
-       "lon": 30.61324,
-       "face": 229,
+       "t": 61694,
+       "lat": -28.400161,
+       "lon": 30.613238,
+       "face": 215,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -8689,9 +8887,9 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 59297,
-       "lat": -28.401907,
-       "lon": 30.610388,
+       "t": 62000,
+       "lat": -28.401903,
+       "lon": 30.61039,
        "face": 215,
        "len": 44,
        "depth": 70,
@@ -8703,19 +8901,19 @@
      "named": [],
      "alpha": [
       [
-       54797,
+       55650,
        0
       ],
       [
-       55802,
+       56000,
        1
       ],
       [
-       58875,
+       61500,
        1
       ],
       [
-       59297,
+       62000,
        0
       ]
      ]
@@ -8728,20 +8926,20 @@
      "sized": "figure",
      "keys": [
       {
-       "t": 54797,
-       "lat": -28.371302,
-       "lon": 30.629861,
-       "face": 239,
+       "t": 55950,
+       "lat": -28.358122,
+       "lon": 30.653439,
+       "face": 232,
        "len": 44,
        "depth": 70,
        "row": "u-fugitives",
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 55439,
-       "lat": -28.373918,
-       "lon": 30.628078,
-       "face": 241,
+       "t": 56209,
+       "lat": -28.360138,
+       "lon": 30.651648,
+       "face": 221,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -8749,9 +8947,86 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 57013,
-       "lat": -28.380614,
-       "lon": 30.624276,
+       "t": 56598,
+       "lat": -28.362763,
+       "lon": 30.648171,
+       "face": 136,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 56779,
+       "lat": -28.361315,
+       "lon": 30.646491,
+       "face": 186,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 56909,
+       "lat": -28.36141,
+       "lon": 30.645462,
+       "face": 192,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 57162,
+       "lat": -28.361901,
+       "lon": 30.642864,
+       "face": 203,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 57539,
+       "lat": -28.363344,
+       "lon": 30.639051,
+       "face": 190,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 57912,
+       "lat": -28.363951,
+       "lon": 30.635242,
+       "face": 239,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 58419,
+       "lat": -28.368002,
+       "lon": 30.632514,
+       "face": 239,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 59152,
+       "lat": -28.374066,
+       "lon": 30.628383,
        "face": 243,
        "len": 44,
        "depth": 70,
@@ -8760,9 +9035,20 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 58606,
-       "lat": -28.387407,
-       "lon": 30.620428,
+       "t": 59927,
+       "lat": -28.380752,
+       "lon": 30.624586,
+       "face": 243,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 60712,
+       "lat": -28.387545,
+       "lon": 30.620738,
        "face": 244,
        "len": 44,
        "depth": 70,
@@ -8771,10 +9057,10 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 59166,
-       "lat": -28.3898,
-       "lon": 30.619091,
-       "face": 244,
+       "t": 60987,
+       "lat": -28.389929,
+       "lon": 30.619406,
+       "face": 245,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -8782,10 +9068,10 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 61586,
-       "lat": -28.400197,
-       "lon": 30.613286,
-       "face": 229,
+       "t": 62184,
+       "lat": -28.400444,
+       "lon": 30.613761,
+       "face": 215,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -8793,9 +9079,9 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 62139,
-       "lat": -28.401736,
-       "lon": 30.610776,
+       "t": 62500,
+       "lat": -28.402348,
+       "lon": 30.610739,
        "face": 215,
        "len": 44,
        "depth": 70,
@@ -8807,19 +9093,19 @@
      "named": [],
      "alpha": [
       [
-       54797,
+       55950,
        0
       ],
       [
-       55802,
+       56300,
        1
       ],
       [
-       61687,
+       62000,
        1
       ],
       [
-       62139,
+       62500,
        0
       ]
      ]
@@ -8832,20 +9118,97 @@
      "sized": "figure",
      "keys": [
       {
-       "t": 54797,
-       "lat": -28.36785,
-       "lon": 30.632261,
+       "t": 56250,
+       "lat": -28.35751,
+       "lon": 30.652555,
+       "face": 232,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 56520,
+       "lat": -28.359443,
+       "lon": 30.650847,
+       "face": 222,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 56926,
+       "lat": -28.361808,
+       "lon": 30.647869,
+       "face": 118,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 57115,
+       "lat": -28.360459,
+       "lon": 30.647059,
+       "face": 179,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 57251,
+       "lat": -28.360429,
+       "lon": 30.645297,
+       "face": 192,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 57515,
+       "lat": -28.360961,
+       "lon": 30.642503,
+       "face": 203,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 57909,
+       "lat": -28.362396,
+       "lon": 30.638719,
+       "face": 192,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 58299,
+       "lat": -28.363178,
+       "lon": 30.634538,
        "face": 239,
        "len": 44,
        "depth": 70,
+       "ease": "linear",
        "row": "u-fugitives",
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 56274,
-       "lat": -28.373935,
-       "lon": 30.628114,
-       "face": 241,
+       "t": 58827,
+       "lat": -28.367489,
+       "lon": 30.631553,
+       "face": 239,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -8853,9 +9216,9 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 57831,
-       "lat": -28.38063,
-       "lon": 30.624312,
+       "t": 59592,
+       "lat": -28.373588,
+       "lon": 30.627399,
        "face": 243,
        "len": 44,
        "depth": 70,
@@ -8864,9 +9227,9 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 59187,
-       "lat": -28.386472,
-       "lon": 30.621003,
+       "t": 60401,
+       "lat": -28.380307,
+       "lon": 30.623582,
        "face": 243,
        "len": 44,
        "depth": 70,
@@ -8875,9 +9238,9 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 59738,
-       "lat": -28.387423,
-       "lon": 30.620464,
+       "t": 61221,
+       "lat": -28.387102,
+       "lon": 30.619733,
        "face": 244,
        "len": 44,
        "depth": 70,
@@ -8886,9 +9249,9 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 61199,
-       "lat": -28.389955,
-       "lon": 30.61905,
+       "t": 61450,
+       "lat": -28.389015,
+       "lon": 30.618664,
        "face": 244,
        "len": 44,
        "depth": 70,
@@ -8900,19 +9263,19 @@
      "named": [],
      "alpha": [
       [
-       54797,
+       56250,
        0
       ],
       [
-       55802,
+       56600,
        1
       ],
       [
-       60593,
+       61500,
        1
       ],
       [
-       61199,
+       62100,
        0
       ]
      ]
@@ -8925,20 +9288,20 @@
      "sized": "figure",
      "keys": [
       {
-       "t": 54797,
-       "lat": -28.363035,
-       "lon": 30.639046,
-       "face": 203,
+       "t": 56550,
+       "lat": -28.35801,
+       "lon": 30.653279,
+       "face": 232,
        "len": 44,
        "depth": 70,
        "row": "u-fugitives",
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 55551,
-       "lat": -28.363735,
-       "lon": 30.635023,
-       "face": 215,
+       "t": 56876,
+       "lat": -28.360012,
+       "lon": 30.651502,
+       "face": 221,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -8946,9 +9309,64 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 56558,
-       "lat": -28.367852,
-       "lon": 30.632235,
+       "t": 57366,
+       "lat": -28.36259,
+       "lon": 30.648116,
+       "face": 133,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 57594,
+       "lat": -28.361159,
+       "lon": 30.646594,
+       "face": 184,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 57759,
+       "lat": -28.361232,
+       "lon": 30.645432,
+       "face": 192,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 58077,
+       "lat": -28.36173,
+       "lon": 30.642798,
+       "face": 203,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 58552,
+       "lat": -28.363172,
+       "lon": 30.638991,
+       "face": 191,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 59022,
+       "lat": -28.36381,
+       "lon": 30.635114,
        "face": 239,
        "len": 44,
        "depth": 70,
@@ -8957,10 +9375,10 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 58017,
-       "lat": -28.373927,
-       "lon": 30.628096,
-       "face": 241,
+       "t": 59660,
+       "lat": -28.367908,
+       "lon": 30.63234,
+       "face": 239,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -8968,9 +9386,9 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 58094,
-       "lat": -28.374255,
-       "lon": 30.62791,
+       "t": 60584,
+       "lat": -28.373979,
+       "lon": 30.628204,
        "face": 243,
        "len": 44,
        "depth": 70,
@@ -8979,9 +9397,9 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 60039,
-       "lat": -28.379284,
-       "lon": 30.625054,
+       "t": 61500,
+       "lat": -28.380259,
+       "lon": 30.624637,
        "face": 243,
        "len": 44,
        "depth": 70,
@@ -8993,19 +9411,19 @@
      "named": [],
      "alpha": [
       [
-       54797,
+       56550,
        0
       ],
       [
-       55802,
+       56900,
        1
       ],
       [
-       59644,
+       61550,
        1
       ],
       [
-       60039,
+       62150,
        0
       ]
      ]
@@ -9018,9 +9436,9 @@
      "sized": "figure",
      "keys": [
       {
-       "t": 57114,
-       "lat": -28.35791,
-       "lon": 30.653134,
+       "t": 57150,
+       "lat": -28.357566,
+       "lon": 30.652635,
        "face": 232,
        "len": 44,
        "depth": 70,
@@ -9028,10 +9446,10 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 57687,
-       "lat": -28.359895,
-       "lon": 30.651374,
-       "face": 227,
+       "t": 57543,
+       "lat": -28.359506,
+       "lon": 30.65092,
+       "face": 222,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -9039,10 +9457,10 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 58549,
-       "lat": -28.362439,
-       "lon": 30.647984,
-       "face": 174,
+       "t": 58135,
+       "lat": -28.361894,
+       "lon": 30.647896,
+       "face": 120,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -9050,10 +9468,10 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 58951,
-       "lat": -28.361026,
-       "lon": 30.646704,
-       "face": 154,
+       "t": 58411,
+       "lat": -28.360537,
+       "lon": 30.647008,
+       "face": 179,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -9061,10 +9479,10 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 59240,
-       "lat": -28.361071,
-       "lon": 30.645398,
-       "face": 187,
+       "t": 58609,
+       "lat": -28.360518,
+       "lon": 30.645312,
+       "face": 192,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -9072,10 +9490,10 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 59799,
-       "lat": -28.361576,
-       "lon": 30.642736,
-       "face": 198,
+       "t": 58993,
+       "lat": -28.361046,
+       "lon": 30.642536,
+       "face": 203,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -9083,10 +9501,10 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 60635,
-       "lat": -28.363016,
-       "lon": 30.638937,
-       "face": 197,
+       "t": 59567,
+       "lat": -28.362482,
+       "lon": 30.638749,
+       "face": 192,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -9094,20 +9512,9 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 61462,
-       "lat": -28.363691,
-       "lon": 30.634987,
-       "face": 215,
-       "len": 44,
-       "depth": 70,
-       "ease": "linear",
-       "row": "u-fugitives",
-       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
-      },
-      {
-       "t": 62584,
-       "lat": -28.367824,
-       "lon": 30.632182,
+       "t": 60135,
+       "lat": -28.363248,
+       "lon": 30.634602,
        "face": 239,
        "len": 44,
        "depth": 70,
@@ -9116,9 +9523,20 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 64049,
-       "lat": -28.373301,
-       "lon": 30.628451,
+       "t": 60904,
+       "lat": -28.367536,
+       "lon": 30.63164,
+       "face": 239,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 61900,
+       "lat": -28.372976,
+       "lon": 30.627934,
        "face": 239,
        "len": 44,
        "depth": 70,
@@ -9130,19 +9548,19 @@
      "named": [],
      "alpha": [
       [
-       57114,
+       57150,
        0
       ],
       [
-       57170,
+       57500,
        1
       ],
       [
-       63147,
+       61900,
        1
       ],
       [
-       64049,
+       62500,
        0
       ]
      ]
@@ -9155,9 +9573,9 @@
      "sized": "figure",
      "keys": [
       {
-       "t": 54797,
-       "lat": -28.358278,
-       "lon": 30.651927,
+       "t": 56200,
+       "lat": -28.358122,
+       "lon": 30.653439,
        "face": 232,
        "len": 44,
        "depth": 70,
@@ -9165,10 +9583,10 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 55169,
-       "lat": -28.359475,
-       "lon": 30.65087,
-       "face": 227,
+       "t": 56756,
+       "lat": -28.360138,
+       "lon": 30.651648,
+       "face": 221,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -9176,10 +9594,10 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 56067,
-       "lat": -28.361831,
-       "lon": 30.648053,
-       "face": 174,
+       "t": 57594,
+       "lat": -28.362763,
+       "lon": 30.648171,
+       "face": 136,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -9187,10 +9605,10 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 56485,
-       "lat": -28.360475,
-       "lon": 30.647005,
-       "face": 154,
+       "t": 57984,
+       "lat": -28.361315,
+       "lon": 30.646491,
+       "face": 186,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -9198,10 +9616,10 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 56787,
-       "lat": -28.360464,
-       "lon": 30.645318,
-       "face": 187,
+       "t": 58265,
+       "lat": -28.36141,
+       "lon": 30.645462,
+       "face": 192,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -9209,10 +9627,10 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 57369,
-       "lat": -28.360993,
-       "lon": 30.642524,
-       "face": 198,
+       "t": 58808,
+       "lat": -28.361901,
+       "lon": 30.642864,
+       "face": 203,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -9220,10 +9638,10 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 58239,
-       "lat": -28.362432,
-       "lon": 30.638731,
-       "face": 197,
+       "t": 59620,
+       "lat": -28.363344,
+       "lon": 30.639051,
+       "face": 190,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -9231,20 +9649,9 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 59100,
-       "lat": -28.36319,
-       "lon": 30.634589,
-       "face": 215,
-       "len": 44,
-       "depth": 70,
-       "ease": "linear",
-       "row": "c-wings-meet-mehlokazulu",
-       "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
-      },
-      {
-       "t": 60269,
-       "lat": -28.367509,
-       "lon": 30.631588,
+       "t": 60423,
+       "lat": -28.363951,
+       "lon": 30.635242,
        "face": 239,
        "len": 44,
        "depth": 70,
@@ -9253,32 +9660,10 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 61963,
-       "lat": -28.373606,
-       "lon": 30.627434,
-       "face": 241,
-       "len": 44,
-       "depth": 70,
-       "ease": "linear",
-       "row": "c-wings-meet-mehlokazulu",
-       "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
-      },
-      {
-       "t": 63754,
-       "lat": -28.380324,
-       "lon": 30.623618,
-       "face": 243,
-       "len": 44,
-       "depth": 70,
-       "ease": "linear",
-       "row": "c-wings-meet-mehlokazulu",
-       "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
-      },
-      {
-       "t": 64049,
-       "lat": -28.381429,
-       "lon": 30.622992,
-       "face": 243,
+       "t": 61400,
+       "lat": -28.367582,
+       "lon": 30.632797,
+       "face": 239,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -9289,19 +9674,19 @@
      "named": [],
      "alpha": [
       [
-       54797,
+       56200,
        0
       ],
       [
-       55802,
+       56550,
        1
       ],
       [
-       63147,
+       62050,
        1
       ],
       [
-       64049,
+       62600,
        0
       ]
      ]
@@ -9314,31 +9699,20 @@
      "sized": "figure",
      "keys": [
       {
-       "t": 54797,
-       "lat": -28.361806,
-       "lon": 30.648014,
-       "face": 127,
+       "t": 56450,
+       "lat": -28.357343,
+       "lon": 30.652314,
+       "face": 232,
        "len": 44,
        "depth": 70,
        "row": "c-wings-meet-mehlokazulu",
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 55134,
-       "lat": -28.360605,
-       "lon": 30.646934,
-       "face": 154,
-       "len": 44,
-       "depth": 70,
-       "ease": "linear",
-       "row": "c-wings-meet-mehlokazulu",
-       "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
-      },
-      {
-       "t": 55434,
-       "lat": -28.360607,
-       "lon": 30.645337,
-       "face": 187,
+       "t": 57075,
+       "lat": -28.359253,
+       "lon": 30.650628,
+       "face": 222,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -9346,10 +9720,10 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 56017,
-       "lat": -28.36113,
-       "lon": 30.642574,
-       "face": 198,
+       "t": 58015,
+       "lat": -28.361547,
+       "lon": 30.647786,
+       "face": 111,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -9357,10 +9731,10 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 56888,
-       "lat": -28.36257,
-       "lon": 30.638779,
-       "face": 197,
+       "t": 58453,
+       "lat": -28.360226,
+       "lon": 30.647215,
+       "face": 178,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -9368,10 +9742,10 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 57748,
-       "lat": -28.363308,
-       "lon": 30.634682,
-       "face": 215,
+       "t": 58769,
+       "lat": -28.360161,
+       "lon": 30.645253,
+       "face": 192,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -9379,10 +9753,10 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 58918,
-       "lat": -28.367583,
-       "lon": 30.631728,
-       "face": 239,
+       "t": 59379,
+       "lat": -28.360705,
+       "lon": 30.642404,
+       "face": 203,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -9390,10 +9764,10 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 60612,
-       "lat": -28.373675,
-       "lon": 30.627577,
-       "face": 241,
+       "t": 60291,
+       "lat": -28.362138,
+       "lon": 30.638628,
+       "face": 192,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -9401,10 +9775,10 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 62402,
-       "lat": -28.380388,
-       "lon": 30.623764,
-       "face": 243,
+       "t": 61193,
+       "lat": -28.362967,
+       "lon": 30.634346,
+       "face": 238,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -9412,10 +9786,10 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 64049,
-       "lat": -28.386557,
-       "lon": 30.62027,
-       "face": 243,
+       "t": 61550,
+       "lat": -28.364246,
+       "lon": 30.633454,
+       "face": 238,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -9426,19 +9800,19 @@
      "named": [],
      "alpha": [
       [
-       54797,
+       56450,
        0
       ],
       [
-       55802,
+       56800,
        1
       ],
       [
-       63147,
+       62050,
        1
       ],
       [
-       64049,
+       62600,
        0
       ]
      ]
@@ -9451,9 +9825,9 @@
      "sized": "figure",
      "keys": [
       {
-       "t": 56983,
-       "lat": -28.357567,
-       "lon": 30.652635,
+       "t": 57250,
+       "lat": -28.357899,
+       "lon": 30.653118,
        "face": 232,
        "len": 44,
        "depth": 70,
@@ -9461,10 +9835,10 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 57564,
-       "lat": -28.359512,
-       "lon": 30.650914,
-       "face": 227,
+       "t": 57916,
+       "lat": -28.359885,
+       "lon": 30.651357,
+       "face": 221,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -9472,10 +9846,10 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 58439,
-       "lat": -28.361884,
-       "lon": 30.648046,
-       "face": 174,
+       "t": 58919,
+       "lat": -28.362416,
+       "lon": 30.648061,
+       "face": 130,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -9483,10 +9857,10 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 58847,
-       "lat": -28.360524,
-       "lon": 30.646979,
-       "face": 154,
+       "t": 59386,
+       "lat": -28.361004,
+       "lon": 30.646698,
+       "face": 182,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -9494,10 +9868,10 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 59139,
-       "lat": -28.360517,
-       "lon": 30.645325,
-       "face": 187,
+       "t": 59723,
+       "lat": -28.361053,
+       "lon": 30.645402,
+       "face": 192,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -9505,10 +9879,10 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 59707,
-       "lat": -28.361045,
-       "lon": 30.642543,
-       "face": 198,
+       "t": 60374,
+       "lat": -28.361559,
+       "lon": 30.642733,
+       "face": 203,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -9516,10 +9890,10 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 60554,
-       "lat": -28.362484,
-       "lon": 30.638749,
-       "face": 197,
+       "t": 61346,
+       "lat": -28.362999,
+       "lon": 30.63893,
+       "face": 191,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -9527,32 +9901,10 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 61392,
-       "lat": -28.363235,
-       "lon": 30.634624,
-       "face": 215,
-       "len": 44,
-       "depth": 70,
-       "ease": "linear",
-       "row": "c-wings-meet-mehlokazulu",
-       "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
-      },
-      {
-       "t": 62531,
-       "lat": -28.367537,
-       "lon": 30.63164,
-       "face": 239,
-       "len": 44,
-       "depth": 70,
-       "ease": "linear",
-       "row": "c-wings-meet-mehlokazulu",
-       "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
-      },
-      {
-       "t": 64049,
-       "lat": -28.373135,
-       "lon": 30.627826,
-       "face": 239,
+       "t": 61650,
+       "lat": -28.363211,
+       "lon": 30.637683,
+       "face": 191,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -9563,19 +9915,19 @@
      "named": [],
      "alpha": [
       [
-       56983,
+       57250,
        0
       ],
       [
-       57169,
+       57600,
        1
       ],
       [
-       63147,
+       62050,
        1
       ],
       [
-       64049,
+       62600,
        0
       ]
      ]
@@ -9588,20 +9940,75 @@
      "sized": "figure",
      "keys": [
       {
-       "t": 54797,
-       "lat": -28.361579,
-       "lon": 30.641025,
+       "t": 56900,
+       "lat": -28.358177,
+       "lon": 30.65352,
+       "face": 232,
+       "len": 44,
+       "depth": 70,
+       "row": "c-wings-meet-mehlokazulu",
+       "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
+      },
+      {
+       "t": 57204,
+       "lat": -28.360202,
+       "lon": 30.651721,
+       "face": 220,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "c-wings-meet-mehlokazulu",
+       "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
+      },
+      {
+       "t": 57663,
+       "lat": -28.36285,
+       "lon": 30.648198,
+       "face": 137,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "c-wings-meet-mehlokazulu",
+       "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
+      },
+      {
+       "t": 57876,
+       "lat": -28.361393,
+       "lon": 30.646439,
+       "face": 187,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "c-wings-meet-mehlokazulu",
+       "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
+      },
+      {
+       "t": 58030,
+       "lat": -28.3615,
+       "lon": 30.645476,
+       "face": 192,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "c-wings-meet-mehlokazulu",
+       "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
+      },
+      {
+       "t": 58327,
+       "lat": -28.361986,
+       "lon": 30.642897,
        "face": 203,
        "len": 44,
        "depth": 70,
+       "ease": "linear",
        "row": "c-wings-meet-mehlokazulu",
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 55332,
-       "lat": -28.362449,
-       "lon": 30.638737,
-       "face": 197,
+       "t": 58771,
+       "lat": -28.36343,
+       "lon": 30.639082,
+       "face": 190,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -9609,20 +10016,9 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 56192,
-       "lat": -28.363205,
-       "lon": 30.6346,
-       "face": 215,
-       "len": 44,
-       "depth": 70,
-       "ease": "linear",
-       "row": "c-wings-meet-mehlokazulu",
-       "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
-      },
-      {
-       "t": 57362,
-       "lat": -28.367518,
-       "lon": 30.631605,
+       "t": 59211,
+       "lat": -28.364021,
+       "lon": 30.635306,
        "face": 239,
        "len": 44,
        "depth": 70,
@@ -9631,10 +10027,10 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 59056,
-       "lat": -28.373615,
-       "lon": 30.627452,
-       "face": 241,
+       "t": 59807,
+       "lat": -28.368048,
+       "lon": 30.632602,
+       "face": 239,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -9642,9 +10038,9 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 60846,
-       "lat": -28.380332,
-       "lon": 30.623636,
+       "t": 60671,
+       "lat": -28.374109,
+       "lon": 30.628472,
        "face": 243,
        "len": 44,
        "depth": 70,
@@ -9653,32 +10049,10 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 62660,
-       "lat": -28.387127,
-       "lon": 30.619787,
-       "face": 244,
-       "len": 44,
-       "depth": 70,
-       "ease": "linear",
-       "row": "c-wings-meet-mehlokazulu",
-       "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
-      },
-      {
-       "t": 63297,
-       "lat": -28.389522,
-       "lon": 30.61845,
-       "face": 244,
-       "len": 44,
-       "depth": 70,
-       "ease": "linear",
-       "row": "c-wings-meet-mehlokazulu",
-       "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
-      },
-      {
-       "t": 64049,
-       "lat": -28.392347,
-       "lon": 30.616875,
-       "face": 244,
+       "t": 61450,
+       "lat": -28.379818,
+       "lon": 30.62523,
+       "face": 243,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -9689,19 +10063,19 @@
      "named": [],
      "alpha": [
       [
-       54797,
+       56900,
        0
       ],
       [
-       55802,
+       57250,
        1
       ],
       [
-       63147,
+       62050,
        1
       ],
       [
-       64049,
+       62600,
        0
       ]
      ]
@@ -9714,9 +10088,9 @@
      "sized": "figure",
      "keys": [
       {
-       "t": 58344,
-       "lat": -28.357589,
-       "lon": 30.652667,
+       "t": 58000,
+       "lat": -28.358233,
+       "lon": 30.6536,
        "face": 232,
        "len": 44,
        "depth": 70,
@@ -9724,10 +10098,10 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 58993,
-       "lat": -28.359537,
-       "lon": 30.650944,
-       "face": 227,
+       "t": 58720,
+       "lat": -28.360265,
+       "lon": 30.651794,
+       "face": 220,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -9735,10 +10109,10 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 59971,
-       "lat": -28.36192,
-       "lon": 30.648042,
-       "face": 174,
+       "t": 59803,
+       "lat": -28.362937,
+       "lon": 30.648226,
+       "face": 138,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -9746,10 +10120,10 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 60426,
-       "lat": -28.360556,
-       "lon": 30.646961,
-       "face": 154,
+       "t": 60307,
+       "lat": -28.36147,
+       "lon": 30.646387,
+       "face": 189,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -9757,10 +10131,10 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 60752,
-       "lat": -28.360553,
-       "lon": 30.64533,
-       "face": 187,
+       "t": 60670,
+       "lat": -28.361589,
+       "lon": 30.645491,
+       "face": 192,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -9768,10 +10142,10 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 61387,
-       "lat": -28.361079,
-       "lon": 30.642556,
-       "face": 198,
+       "t": 61373,
+       "lat": -28.362071,
+       "lon": 30.64293,
+       "face": 203,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -9779,32 +10153,10 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 62333,
-       "lat": -28.362518,
-       "lon": 30.638761,
-       "face": 197,
-       "len": 44,
-       "depth": 70,
-       "ease": "linear",
-       "row": "c-wings-meet-mehlokazulu",
-       "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
-      },
-      {
-       "t": 63269,
-       "lat": -28.363264,
-       "lon": 30.634647,
-       "face": 215,
-       "len": 44,
-       "depth": 70,
-       "ease": "linear",
-       "row": "c-wings-meet-mehlokazulu",
-       "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
-      },
-      {
-       "t": 64049,
-       "lat": -28.365933,
-       "lon": 30.632785,
-       "face": 239,
+       "t": 61700,
+       "lat": -28.362521,
+       "lon": 30.641741,
+       "face": 203,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -9815,19 +10167,19 @@
      "named": [],
      "alpha": [
       [
-       58344,
+       58000,
        0
       ],
       [
-       58761,
+       58350,
        1
       ],
       [
-       63147,
+       62050,
        1
       ],
       [
-       64049,
+       62600,
        0
       ]
      ]
@@ -9840,9 +10192,9 @@
      "sized": "figure",
      "keys": [
       {
-       "t": 59265,
-       "lat": -28.357556,
-       "lon": 30.652619,
+       "t": 58900,
+       "lat": -28.35801,
+       "lon": 30.653279,
        "face": 232,
        "len": 44,
        "depth": 70,
@@ -9850,10 +10202,10 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 59938,
-       "lat": -28.3595,
-       "lon": 30.650899,
-       "face": 227,
+       "t": 59744,
+       "lat": -28.360012,
+       "lon": 30.651502,
+       "face": 221,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -9861,10 +10213,10 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 60951,
-       "lat": -28.361866,
-       "lon": 30.648049,
-       "face": 174,
+       "t": 61014,
+       "lat": -28.36259,
+       "lon": 30.648116,
+       "face": 133,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -9872,10 +10224,10 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 61423,
-       "lat": -28.360507,
-       "lon": 30.646988,
-       "face": 154,
+       "t": 61606,
+       "lat": -28.361159,
+       "lon": 30.646594,
+       "face": 184,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -9883,10 +10235,10 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 61761,
-       "lat": -28.360499,
-       "lon": 30.645322,
-       "face": 187,
+       "t": 62032,
+       "lat": -28.361232,
+       "lon": 30.645432,
+       "face": 192,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -9894,32 +10246,10 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 62419,
-       "lat": -28.361028,
-       "lon": 30.642537,
-       "face": 198,
-       "len": 44,
-       "depth": 70,
-       "ease": "linear",
-       "row": "c-wings-meet-mehlokazulu",
-       "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
-      },
-      {
-       "t": 63399,
-       "lat": -28.362466,
-       "lon": 30.638743,
-       "face": 197,
-       "len": 44,
-       "depth": 70,
-       "ease": "linear",
-       "row": "c-wings-meet-mehlokazulu",
-       "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
-      },
-      {
-       "t": 64049,
-       "lat": -28.362927,
-       "lon": 30.636101,
-       "face": 191,
+       "t": 62500,
+       "lat": -28.361514,
+       "lon": 30.643937,
+       "face": 192,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -9930,19 +10260,19 @@
      "named": [],
      "alpha": [
       [
-       59265,
+       58900,
        0
       ],
       [
-       59644,
+       59250,
        1
       ],
       [
-       63147,
+       62050,
        1
       ],
       [
-       64049,
+       62600,
        0
       ]
      ]
@@ -9955,19 +10285,85 @@
      "sized": "figure",
      "keys": [
       {
-       "t": 54797,
-       "lat": -28.364778,
-       "lon": 30.633599,
-       "face": 239,
+       "t": 56400,
+       "lat": -28.357732,
+       "lon": 30.652877,
+       "face": 232,
        "len": 44,
        "depth": 70,
        "row": "u-survivors-helpmakaar",
        "ruling": "The row has many slain on the banks. How many figures, where and when are ours."
       },
       {
-       "t": 55495,
-       "lat": -28.367565,
-       "lon": 30.631693,
+       "t": 56664,
+       "lat": -28.359696,
+       "lon": 30.651138,
+       "face": 221,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "u-survivors-helpmakaar",
+       "ruling": "The row has many slain on the banks. How many figures, where and when are ours."
+      },
+      {
+       "t": 57061,
+       "lat": -28.362155,
+       "lon": 30.647979,
+       "face": 126,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "u-survivors-helpmakaar",
+       "ruling": "The row has many slain on the banks. How many figures, where and when are ours."
+      },
+      {
+       "t": 57246,
+       "lat": -28.36077,
+       "lon": 30.646853,
+       "face": 181,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "u-survivors-helpmakaar",
+       "ruling": "The row has many slain on the banks. How many figures, where and when are ours."
+      },
+      {
+       "t": 57379,
+       "lat": -28.360786,
+       "lon": 30.645357,
+       "face": 192,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "u-survivors-helpmakaar",
+       "ruling": "The row has many slain on the banks. How many figures, where and when are ours."
+      },
+      {
+       "t": 57637,
+       "lat": -28.361303,
+       "lon": 30.642634,
+       "face": 203,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "u-survivors-helpmakaar",
+       "ruling": "The row has many slain on the banks. How many figures, where and when are ours."
+      },
+      {
+       "t": 58022,
+       "lat": -28.362741,
+       "lon": 30.63884,
+       "face": 191,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "u-survivors-helpmakaar",
+       "ruling": "The row has many slain on the banks. How many figures, where and when are ours."
+      },
+      {
+       "t": 58403,
+       "lat": -28.363459,
+       "lon": 30.634794,
        "face": 239,
        "len": 44,
        "depth": 70,
@@ -9976,10 +10372,10 @@
        "ruling": "The row has many slain on the banks. How many figures, where and when are ours."
       },
       {
-       "t": 57018,
-       "lat": -28.373658,
-       "lon": 30.627541,
-       "face": 241,
+       "t": 58920,
+       "lat": -28.367675,
+       "lon": 30.631903,
+       "face": 239,
        "len": 44,
        "depth": 70,
        "ease": "linear",
@@ -9987,9 +10383,9 @@
        "ruling": "The row has many slain on the banks. How many figures, where and when are ours."
       },
       {
-       "t": 58627,
-       "lat": -28.380372,
-       "lon": 30.623728,
+       "t": 59669,
+       "lat": -28.373762,
+       "lon": 30.627757,
        "face": 243,
        "len": 44,
        "depth": 70,
@@ -9998,9 +10394,20 @@
        "ruling": "The row has many slain on the banks. How many figures, where and when are ours."
       },
       {
-       "t": 60257,
-       "lat": -28.387167,
-       "lon": 30.619879,
+       "t": 60460,
+       "lat": -28.380469,
+       "lon": 30.623947,
+       "face": 243,
+       "len": 44,
+       "depth": 70,
+       "ease": "linear",
+       "row": "u-survivors-helpmakaar",
+       "ruling": "The row has many slain on the banks. How many figures, where and when are ours."
+      },
+      {
+       "t": 61261,
+       "lat": -28.387263,
+       "lon": 30.620099,
        "face": 244,
        "len": 44,
        "depth": 70,
@@ -10009,20 +10416,9 @@
        "ruling": "The row has many slain on the banks. How many figures, where and when are ours."
       },
       {
-       "t": 60671,
-       "lat": -28.388898,
-       "lon": 30.618912,
-       "face": 244,
-       "len": 44,
-       "depth": 70,
-       "ease": "linear",
-       "row": "u-survivors-helpmakaar",
-       "ruling": "The row has many slain on the banks. How many figures, where and when are ours."
-      },
-      {
-       "t": 64049,
-       "lat": -28.389466,
-       "lon": 30.618594,
+       "t": 61400,
+       "lat": -28.388443,
+       "lon": 30.619439,
        "face": 244,
        "len": 44,
        "depth": 70,
@@ -10034,19 +10430,19 @@
      "named": [],
      "alpha": [
       [
-       54797,
+       56400,
        0
       ],
       [
-       55802,
+       56750,
        1
       ],
       [
-       63147,
+       62050,
        1
       ],
       [
-       64049,
+       62600,
        0
       ]
      ]
@@ -10395,12 +10791,12 @@
       ]
      ],
      "laid": [
-      55801,
-      57892
+      55650,
+      58400
      ],
      "gone": [
-      62546,
-      64350
+      62200,
+      63800
      ],
      "row": "u-fugitives",
      "ruling": "The ravine is traced from the survey. The way on to the river and the place where it meets it are ours."

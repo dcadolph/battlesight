@@ -7,6 +7,9 @@ import type { Outline } from './body';
 import type { Drawer } from './draw';
 import { noPaint } from './draw-kit';
 import { nameBehind } from './draw-mass';
+import { brokenAt, depthIn } from './broken';
+import { drawBlocks, drawFronts, roughRing, splitCells } from './draw-broken';
+import type { Broken } from './draw-broken';
 import { lerp, seg } from './engine';
 import type { PieceAt } from './engine';
 import { companiesOf, RANKS, type RibbonAt, SLICES, stirAt, trembleAt } from './ribbon';
@@ -48,6 +51,12 @@ export interface RibbonLook {
   ink: RibbonInk;
   alpha: number;
   seed: number;
+  /** turned reports that the body stands along its long side, so what ran across it runs front to back. */
+  turned?: boolean;
+  /** closed keeps its companies close, however near the camera comes. */
+  closed?: boolean;
+  /** line is how strongly a light line runs along the front of a bar of troops, which has none on its own. */
+  line?: number;
 }
 
 /** OPEN_PPM is where, in pixels per meter, a body's companies start to draw apart and where they stand
@@ -75,7 +84,7 @@ const GIVE_PX: Pt = [1.8, 1.2];
 
 /** Grid places a point inside a ribbon on the screen, at share s from its right end to its left and share
  * v from its front to its far edge. */
-type Grid = (s: number, v: number) => Pt;
+export type Grid = (s: number, v: number) => Pt;
 
 /** gridOf returns a ribbon's grid, with the side it faces trembling while it fights. */
 export function gridOf(d: Drawer, body: Outline, p: Piece, r: Pick<RibbonAt, 'faces'>, seed: number, t: number): Grid {
@@ -99,7 +108,7 @@ export function gridOf(d: Drawer, body: Outline, p: Piece, r: Pick<RibbonAt, 'fa
 }
 
 /** Cell is a stretch of a ribbon: its shares along the front and back from it. */
-type Cell = [number, number, number, number];
+export type Cell = [number, number, number, number];
 export const WHOLE: Cell = [0, 1, 0, 1];
 
 /** SIDE_STEPS is how many steps the side of a ribbon is drawn in. */
@@ -145,13 +154,16 @@ export function drawRibbon(d: Drawer, p: Piece, r: RibbonAt, body: Outline, look
     g.restore();
     return;
   }
-  const at = gridOf(d, body, p, r, look.seed, t), open = seg(d.ppm, ...OPEN_PPM), cells = cellsOf(p, open), rings = cells.map((c) => ringOf(at, c));
+  const at = gridOf(d, body, p, r, look.seed, t), open = look.closed ? 0 : seg(d.ppm, ...OPEN_PPM), b = p.breaks?.some((q) => t > q.from) ? { p, at, ink, t, seed: look.seed, round: 0 } : undefined;
+  const { whole: cells, blocks } = b && open > 0 ? splitCells(b, cellsOf(p, open), open) : { whole: cellsOf(p, open), blocks: [] };
+  const rings = b && open <= 0 ? [roughRing(d, b)] : [...cells.map((c) => ringOf(at, c)), ...blocks];
   d.trace(rings, true); g.fill(); g.shadowColor = 'transparent';
   if (p.grain === 'companies') drawTones(d, p, at, cells, tint(ink.second));
   g.save();
   d.trace(rings, true); g.clip();
   g.lineCap = 'butt';
-  drawGrain(d, p, at, ink, 1 - open);
+  drawGrain(d, p, at, ink, 1 - open, b, look.turned);
+  if (b && open < 1) drawBlocks(d, b, 1 - open);
   // The light line lies inside the edge, on the side each company faces.
   const rows = cells.length / (open > 0 ? companiesOf(p) : 1);
   for (const face of ['front', 'left', 'right'] as RibbonFace[]) {
@@ -159,9 +171,17 @@ export function drawRibbon(d: Drawer, p: Piece, r: RibbonAt, body: Outline, look
     const lines = cells.filter((_, i) => face !== 'front' || p.grain !== 'parts' || i < cells.length / rows).map((c) => (face === 'front' ? acrossOf(at, c, c[2]) : sideOf(at, c, face === 'left' ? c[1] : c[0])));
     d.trace(lines); g.strokeStyle = tint(ink.light, r.faces[face]); g.lineWidth = 2 * (LIGHT_PX[desk] + EDGE_PX[desk] / 2); g.stroke();
   }
+  drawFronts(d, blocks, tint(ink.light), LIGHT_PX[desk]);
   g.restore();
   d.trace(rings, true); g.strokeStyle = tint(ink.edge); g.lineWidth = lerp(EDGE_PX[desk], EDGE_PX[desk] * 0.7, open); g.stroke();
   g.restore();
+}
+
+/** frontLine draws the light line along a ribbon's whole front, inside its edge. */
+export function frontLine(d: Drawer, at: Grid, light: string): void {
+  const desk = d.phone ? 1 : 0;
+  d.trace([acrossOf(at, WHOLE, 0)]);
+  d.g.strokeStyle = light; d.g.lineWidth = 2 * (LIGHT_PX[desk] + EDGE_PX[desk] / 2); d.g.stroke();
 }
 
 /** drawTones fills every other company of a body in two tones with the second. */
@@ -172,12 +192,17 @@ function drawTones(d: Drawer, p: Piece, at: Grid, cells: Cell[], second: string)
 }
 
 /** drawGrain draws what shows inside a ribbon whose companies stand close: the files of a close body
- * front to back and its three lines across, or the two cuts of a solid one. */
-function drawGrain(d: Drawer, p: Piece, at: Grid, ink: RibbonInk, a: number): void {
+ * front to back and its three lines across, or the two cuts of a solid one, which run front to back once
+ * it has turned. Where b says its lines have broken they are gone. */
+export function drawGrain(d: Drawer, p: Piece, at: Grid, ink: RibbonInk, a: number, b?: Broken, turned?: boolean): void {
   if (a <= 0 || p.grain === 'companies') return;
+  if (b) {
+    drawTornGrain(d, p, at, ink, a, b);
+    return;
+  }
   const g = d.g, across = Array.from({ length: RANKS - 1 }, (_, j) => acrossOf(at, WHOLE, (j + 1) / RANKS));
   if (p.grain === 'parts') {
-    d.trace(across); g.strokeStyle = `rgba(${ink.light.join(',')},${0.6 * a})`; g.lineWidth = d.phone ? 1 : 1.3; g.stroke();
+    d.trace(turned ? across.map((_, j) => [at((j + 1) / RANKS, 0), at((j + 1) / RANKS, 1)]) : across); g.strokeStyle = `rgba(${ink.light.join(',')},${0.6 * a})`; g.lineWidth = d.phone ? 1 : 1.3; g.stroke();
     return;
   }
   const n = companiesOf(p), [x0, y0] = at(0, 0), [x1, y1] = at(1, 0), px = Math.hypot(x1 - x0, y1 - y0) / n, up = seg(d.ppm, ...FILE_PPM);
@@ -189,6 +214,41 @@ function drawGrain(d: Drawer, p: Piece, at: Grid, ink: RibbonInk, a: number): vo
     d.trace(lines); g.strokeStyle = `rgba(${ink.edge.join(',')},${0.42 * show * a})`; g.lineWidth = d.phone ? 0.9 : 1.1; g.stroke();
   }
   d.trace(across); g.strokeStyle = `rgba(${ink.edge.join(',')},${0.62 * a})`; g.lineWidth = d.phone ? 1.1 : 1.5; g.stroke();
+}
+
+/** TORN_STEPS is how many short strokes each line across a body is drawn in where its lines break, and
+ * TORN_TONES how many strengths they fade through. */
+const TORN_STEPS = 40;
+const TORN_TONES = 5;
+
+/** drawTornGrain draws the straight lines of a close body that is breaking: each short stroke of them as
+ * strongly as the lines there still hold. */
+function drawTornGrain(d: Drawer, p: Piece, at: Grid, ink: RibbonInk, a: number, b: Broken): void {
+  const g = d.g, n = companiesOf(p), [x0, y0] = at(0, 0), [x1, y1] = at(1, 0), px = Math.hypot(x1 - x0, y1 - y0) / n, up = seg(d.ppm, ...FILE_PPM);
+  const held = (s: number, v: number): number => {
+    const depth = depthIn(s, v, b.round);
+    return (1 - seg(brokenAt(p.breaks, s, depth, b.t), 0, 0.5)) * (b.left?.(depth) ?? 1);
+  };
+  // Strokes of nearly one strength draw together, so a whole body takes a few strokes and not hundreds.
+  const lay = (strokes: [Pt[], number][], strength: number, wide: number): void => {
+    for (let k = 1; k <= TORN_TONES; k++) {
+      const run = strokes.filter(([, w]) => Math.ceil(w * TORN_TONES) === k).map(([q]) => q);
+      if (!run.length) continue;
+      d.trace(run); g.strokeStyle = `rgba(${ink.edge.join(',')},${(strength * a * k) / TORN_TONES})`; g.lineWidth = wide; g.stroke();
+    }
+  };
+  for (let level = 0; level <= FILE_LEVELS; level++) {
+    const step = 2 ** level, show = up * (level === FILE_LEVELS ? 1 : seg(px * step, ...FILE_PX)), strokes: [Pt[], number][] = [];
+    if (show <= 0.01) continue;
+    for (let i = step; i < n; i += step) {
+      if (level < FILE_LEVELS && i % (2 * step) === 0) continue;
+      for (let j = 0; j < RANKS; j++) strokes.push([[at(i / n, j / RANKS), at(i / n, (j + 1) / RANKS)], held(i / n, (j + 0.5) / RANKS)]);
+    }
+    lay(strokes, 0.42 * show, d.phone ? 0.9 : 1.1);
+  }
+  const across: [Pt[], number][] = [];
+  for (let j = 1; j < RANKS; j++) for (let i = 0; i < TORN_STEPS; i++) across.push([[at(i / TORN_STEPS, j / RANKS), at((i + 1) / TORN_STEPS, j / RANKS)], held((i + 0.5) / TORN_STEPS, j / RANKS)]);
+  lay(across, 0.62, d.phone ? 1.1 : 1.5);
 }
 
 /** nameUnder returns the middle of a name set behind a ribbon, as nameBehind does, and farther back where

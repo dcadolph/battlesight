@@ -3361,10 +3361,7 @@
      "refs": [
       {
        "text": "Hannibal",
-       "person": {
-        "name": "Hannibal",
-        "link": "https://en.wikipedia.org/wiki/Hannibal"
-       }
+       "mark": "hannibal-mark"
       }
      ]
     },
@@ -3382,10 +3379,7 @@
      "refs": [
       {
        "text": "Hasdrubal",
-       "person": {
-        "name": "Hasdrubal",
-        "link": "https://en.wikipedia.org/wiki/Hasdrubal_%28quartermaster%29"
-       }
+       "mark": "hasdrubal-mark"
       }
      ]
     },
@@ -3395,10 +3389,7 @@
      "refs": [
       {
        "text": "Varro",
-       "person": {
-        "name": "Gaius Terentius Varro",
-        "link": "https://en.wikipedia.org/wiki/Gaius_Terentius_Varro"
-       }
+       "mark": "varro-mark"
       }
      ]
     },
@@ -3408,10 +3399,7 @@
      "refs": [
       {
        "text": "Hasdrubal",
-       "person": {
-        "name": "Hasdrubal",
-        "link": "https://en.wikipedia.org/wiki/Hasdrubal_%28quartermaster%29"
-       }
+       "mark": "hasdrubal-mark"
       }
      ]
     },
@@ -3425,10 +3413,7 @@
      "refs": [
       {
        "text": "Paullus",
-       "person": {
-        "name": "Lucius Aemilius Paullus",
-        "link": "https://en.wikipedia.org/wiki/Lucius_Aemilius_Paullus_%28consul_219_BC%29"
-       }
+       "mark": "paullus-mark"
       }
      ]
     },
@@ -3499,7 +3484,1643 @@
      ]
     }
    ],
-   "pieces": [],
+   "pieces": [
+    {
+     "id": "legions",
+     "name": "Roman and allied infantry",
+     "side": "r",
+     "kind": "ribbon",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 41.299774,
+       "lon": 16.1788039,
+       "face": 232.5,
+       "len": 1340,
+       "depth": 240,
+       "front": [
+        [
+         -670,
+         -265
+        ],
+        [
+         -447,
+         -85
+        ],
+        [
+         -223,
+         -17
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         223,
+         -17
+        ],
+        [
+         447,
+         -85
+        ],
+        [
+         670,
+         -265
+        ]
+       ],
+       "depths": [
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240
+       ],
+       "row": "c3-01-both-sides",
+       "ruling": "The move is in the row. How far and how fast are ours, from the plan."
+      },
+      {
+       "t": 8200,
+       "lat": 41.2995456,
+       "lon": 16.178571,
+       "face": 232.5,
+       "len": 1320,
+       "depth": 245,
+       "front": [
+        [
+         -660,
+         -222
+        ],
+        [
+         -440,
+         -67
+        ],
+        [
+         -220,
+         -12
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         220,
+         -12
+        ],
+        [
+         440,
+         -67
+        ],
+        [
+         660,
+         -222
+        ]
+       ],
+       "depths": [
+        245,
+        245,
+        245,
+        245,
+        245,
+        245,
+        245
+       ],
+       "row": "c3-01-both-sides",
+       "ruling": "The move is in the row. How far and how fast are ours, from the plan."
+      },
+      {
+       "t": 22500,
+       "lat": 41.2996099,
+       "lon": 16.1786365,
+       "face": 232.5,
+       "len": 1250,
+       "depth": 250,
+       "front": [
+        [
+         -625,
+         -233
+        ],
+        [
+         -417,
+         -68
+        ],
+        [
+         -208,
+         -11
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         208,
+         -11
+        ],
+        [
+         417,
+         -68
+        ],
+        [
+         625,
+         -233
+        ]
+       ],
+       "depths": [
+        250,
+        250,
+        250,
+        250,
+        250,
+        250,
+        250
+       ],
+       "row": "c3-01-both-sides",
+       "ruling": "The move is in the row. How far and how fast are ours, from the plan."
+      },
+      {
+       "t": 55600,
+       "lat": 41.2996099,
+       "lon": 16.1786365,
+       "face": 232.5,
+       "len": 1250,
+       "depth": 250,
+       "front": [
+        [
+         -625,
+         -233
+        ],
+        [
+         -417,
+         -68
+        ],
+        [
+         -208,
+         -11
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         208,
+         -11
+        ],
+        [
+         417,
+         -68
+        ],
+        [
+         625,
+         -233
+        ]
+       ],
+       "depths": [
+        250,
+        250,
+        250,
+        250,
+        250,
+        250,
+        250
+       ],
+       "row": "c3-01-both-sides",
+       "ruling": "The move is in the row. How far and how fast are ours, from the plan."
+      },
+      {
+       "t": 59100,
+       "lat": 41.2996099,
+       "lon": 16.1786365,
+       "face": 232.5,
+       "len": 1250,
+       "depth": 250,
+       "front": [
+        [
+         -625,
+         -233
+        ],
+        [
+         -417,
+         -68
+        ],
+        [
+         -208,
+         -11
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         208,
+         -11
+        ],
+        [
+         417,
+         -68
+        ],
+        [
+         625,
+         -233
+        ]
+       ],
+       "depths": [
+        120,
+        195,
+        240,
+        250,
+        240,
+        195,
+        120
+       ],
+       "row": "c3-01-both-sides",
+       "ruling": "The move is in the row. How far and how fast are ours, from the plan."
+      }
+     ],
+     "grain": "files",
+     "named": [
+      [
+       20800,
+       26400
+      ]
+     ],
+     "states": [
+      {
+       "kind": "fight",
+       "from": 0,
+       "to": 80000,
+       "row": "c3-04-singly"
+      }
+     ],
+     "breaks": [
+      {
+       "from": 19500,
+       "to": 25500,
+       "part": [
+        0,
+        0.3
+       ],
+       "row": "c3-04-singly"
+      },
+      {
+       "from": 60900,
+       "to": 69500,
+       "part": [
+        0,
+        1
+       ],
+       "row": "c3-04-singly"
+      }
+     ]
+    },
+    {
+     "id": "center",
+     "name": "Gauls and Spaniards",
+     "side": "c",
+     "kind": "ribbon",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 41.2996313,
+       "lon": 16.1786583,
+       "face": 52.5,
+       "len": 1510,
+       "depth": 70,
+       "front": [
+        [
+         -755,
+         240
+        ],
+        [
+         -503,
+         75
+        ],
+        [
+         -252,
+         15
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         252,
+         15
+        ],
+        [
+         503,
+         75
+        ],
+        [
+         755,
+         240
+        ]
+       ],
+       "depths": [
+        36,
+        46,
+        60,
+        70,
+        60,
+        46,
+        36
+       ],
+       "row": "c3-01-both-sides",
+       "ruling": "The move is in the row. How far and how fast are ours, from the plan."
+      },
+      {
+       "t": 8200,
+       "lat": 41.2993814,
+       "lon": 16.1784035,
+       "face": 52.5,
+       "len": 1490,
+       "depth": 70,
+       "front": [
+        [
+         -745,
+         200
+        ],
+        [
+         -497,
+         60
+        ],
+        [
+         -248,
+         11
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         248,
+         11
+        ],
+        [
+         497,
+         60
+        ],
+        [
+         745,
+         200
+        ]
+       ],
+       "depths": [
+        36,
+        46,
+        60,
+        70,
+        60,
+        46,
+        36
+       ],
+       "row": "c3-01-both-sides",
+       "ruling": "The move is in the row. How far and how fast are ours, from the plan."
+      },
+      {
+       "t": 9500,
+       "lat": 41.2993814,
+       "lon": 16.1784035,
+       "face": 52.5,
+       "len": 1490,
+       "depth": 70,
+       "front": [
+        [
+         -745,
+         200
+        ],
+        [
+         -497,
+         60
+        ],
+        [
+         -248,
+         11
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         248,
+         11
+        ],
+        [
+         497,
+         60
+        ],
+        [
+         745,
+         200
+        ]
+       ],
+       "depths": [
+        36,
+        46,
+        60,
+        70,
+        60,
+        46,
+        36
+       ],
+       "row": "c3-01-both-sides",
+       "ruling": "The move is in the row. How far and how fast are ours, from the plan."
+      },
+      {
+       "t": 13500,
+       "lat": 41.2993814,
+       "lon": 16.1784035,
+       "face": 52.5,
+       "len": 1300,
+       "depth": 70,
+       "front": [
+        [
+         -650,
+         145
+        ],
+        [
+         -433,
+         45
+        ],
+        [
+         -217,
+         9
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         217,
+         9
+        ],
+        [
+         433,
+         45
+        ],
+        [
+         650,
+         145
+        ]
+       ],
+       "depths": [
+        36,
+        46,
+        60,
+        70,
+        60,
+        46,
+        36
+       ],
+       "row": "c3-01-both-sides",
+       "ruling": "The move is in the row. How far and how fast are ours, from the plan."
+      }
+     ],
+     "grain": "companies",
+     "named": [
+      [
+       62300,
+       80000
+      ]
+     ],
+     "states": [
+      {
+       "kind": "fight",
+       "from": 0,
+       "to": 80000,
+       "row": "c3-01-both-sides"
+      }
+     ],
+     "alpha": [
+      [
+       102600,
+       1
+      ],
+      [
+       106800,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "africans-west",
+     "name": "African infantry",
+     "side": "c",
+     "kind": "ribbon",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 41.3061875,
+       "lon": 16.1726065,
+       "face": 52.5,
+       "len": 110,
+       "depth": 420,
+       "row": "c3-02-turn-in-west",
+       "ruling": "The move is in the row. How far and how fast are ours, from the plan.",
+       "front": [
+        [
+         -55.0,
+         210.0
+        ],
+        [
+         -36.667,
+         210.0
+        ],
+        [
+         -18.333,
+         210.0
+        ],
+        [
+         0.0,
+         210.0
+        ],
+        [
+         18.333,
+         210.0
+        ],
+        [
+         36.667,
+         210.0
+        ],
+        [
+         55.0,
+         210.0
+        ]
+       ],
+       "depths": [
+        420,
+        420,
+        420,
+        420,
+        420,
+        420,
+        420
+       ]
+      },
+      {
+       "t": 9500,
+       "lat": 41.3061875,
+       "lon": 16.1726065,
+       "face": 52.5,
+       "len": 110,
+       "depth": 420,
+       "row": "c3-02-turn-in-west",
+       "ruling": "The move is in the row. How far and how fast are ours, from the plan.",
+       "front": [
+        [
+         -55.0,
+         210.0
+        ],
+        [
+         -36.667,
+         210.0
+        ],
+        [
+         -18.333,
+         210.0
+        ],
+        [
+         0.0,
+         210.0
+        ],
+        [
+         18.333,
+         210.0
+        ],
+        [
+         36.667,
+         210.0
+        ],
+        [
+         55.0,
+         210.0
+        ]
+       ],
+       "depths": [
+        420,
+        420,
+        420,
+        420,
+        420,
+        420,
+        420
+       ]
+      },
+      {
+       "t": 11500,
+       "lat": 41.3061875,
+       "lon": 16.1726065,
+       "face": 52.5,
+       "len": 110,
+       "depth": 420,
+       "row": "c3-02-turn-in-west",
+       "ruling": "The move is in the row. How far and how fast are ours, from the plan.",
+       "front": [
+        [
+         -55.0,
+         210.0
+        ],
+        [
+         -36.667,
+         210.0
+        ],
+        [
+         -18.333,
+         210.0
+        ],
+        [
+         0.0,
+         210.0
+        ],
+        [
+         18.333,
+         210.0
+        ],
+        [
+         36.667,
+         210.0
+        ],
+        [
+         55.0,
+         210.0
+        ]
+       ],
+       "depths": [
+        420,
+        420,
+        420,
+        420,
+        420,
+        420,
+        420
+       ],
+       "faces": "right"
+      },
+      {
+       "t": 13500,
+       "lat": 41.305316,
+       "lon": 16.1735266,
+       "face": 52.5,
+       "len": 110,
+       "depth": 420,
+       "row": "c3-02-turn-in-west",
+       "ruling": "The move is in the row. How far and how fast are ours, from the plan.",
+       "front": [
+        [
+         -55.0,
+         210.0
+        ],
+        [
+         -36.667,
+         210.0
+        ],
+        [
+         -18.333,
+         210.0
+        ],
+        [
+         0.0,
+         210.0
+        ],
+        [
+         18.333,
+         210.0
+        ],
+        [
+         36.667,
+         210.0
+        ],
+        [
+         55.0,
+         210.0
+        ]
+       ],
+       "depths": [
+        420,
+        420,
+        420,
+        420,
+        420,
+        420,
+        420
+       ],
+       "faces": "right"
+      }
+     ],
+     "grain": "parts",
+     "named": [
+      [
+       1700,
+       14700
+      ],
+      [
+       62300,
+       80000
+      ]
+     ],
+     "lit": [
+      [
+       1500,
+       8800
+      ]
+     ],
+     "states": [
+      {
+       "kind": "fight",
+       "from": 13500,
+       "to": 80000,
+       "row": "c3-02-turn-in-west"
+      }
+     ],
+     "alpha": [
+      [
+       102600,
+       1
+      ],
+      [
+       106800,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "africans-east",
+     "name": "African infantry",
+     "side": "c",
+     "kind": "ribbon",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 41.29693,
+       "lon": 16.1886418,
+       "face": 52.5,
+       "len": 110,
+       "depth": 420,
+       "row": "c3-02-turn-in-east",
+       "ruling": "The move is in the row. How far and how fast are ours, from the plan.",
+       "front": [
+        [
+         -55.0,
+         210.0
+        ],
+        [
+         -36.667,
+         210.0
+        ],
+        [
+         -18.333,
+         210.0
+        ],
+        [
+         0.0,
+         210.0
+        ],
+        [
+         18.333,
+         210.0
+        ],
+        [
+         36.667,
+         210.0
+        ],
+        [
+         55.0,
+         210.0
+        ]
+       ],
+       "depths": [
+        420,
+        420,
+        420,
+        420,
+        420,
+        420,
+        420
+       ]
+      },
+      {
+       "t": 9500,
+       "lat": 41.29693,
+       "lon": 16.1886418,
+       "face": 52.5,
+       "len": 110,
+       "depth": 420,
+       "row": "c3-02-turn-in-east",
+       "ruling": "The move is in the row. How far and how fast are ours, from the plan.",
+       "front": [
+        [
+         -55.0,
+         210.0
+        ],
+        [
+         -36.667,
+         210.0
+        ],
+        [
+         -18.333,
+         210.0
+        ],
+        [
+         0.0,
+         210.0
+        ],
+        [
+         18.333,
+         210.0
+        ],
+        [
+         36.667,
+         210.0
+        ],
+        [
+         55.0,
+         210.0
+        ]
+       ],
+       "depths": [
+        420,
+        420,
+        420,
+        420,
+        420,
+        420,
+        420
+       ]
+      },
+      {
+       "t": 11500,
+       "lat": 41.29693,
+       "lon": 16.1886418,
+       "face": 52.5,
+       "len": 110,
+       "depth": 420,
+       "row": "c3-02-turn-in-east",
+       "ruling": "The move is in the row. How far and how fast are ours, from the plan.",
+       "front": [
+        [
+         -55.0,
+         210.0
+        ],
+        [
+         -36.667,
+         210.0
+        ],
+        [
+         -18.333,
+         210.0
+        ],
+        [
+         0.0,
+         210.0
+        ],
+        [
+         18.333,
+         210.0
+        ],
+        [
+         36.667,
+         210.0
+        ],
+        [
+         55.0,
+         210.0
+        ]
+       ],
+       "depths": [
+        420,
+        420,
+        420,
+        420,
+        420,
+        420,
+        420
+       ],
+       "faces": "left"
+      },
+      {
+       "t": 13500,
+       "lat": 41.2973732,
+       "lon": 16.1872848,
+       "face": 52.5,
+       "len": 110,
+       "depth": 420,
+       "row": "c3-02-turn-in-east",
+       "ruling": "The move is in the row. How far and how fast are ours, from the plan.",
+       "front": [
+        [
+         -55.0,
+         210.0
+        ],
+        [
+         -36.667,
+         210.0
+        ],
+        [
+         -18.333,
+         210.0
+        ],
+        [
+         0.0,
+         210.0
+        ],
+        [
+         18.333,
+         210.0
+        ],
+        [
+         36.667,
+         210.0
+        ],
+        [
+         55.0,
+         210.0
+        ]
+       ],
+       "depths": [
+        420,
+        420,
+        420,
+        420,
+        420,
+        420,
+        420
+       ],
+       "faces": "left"
+      }
+     ],
+     "grain": "parts",
+     "named": [
+      [
+       1700,
+       14700
+      ],
+      [
+       62300,
+       80000
+      ]
+     ],
+     "lit": [
+      [
+       1500,
+       8800
+      ]
+     ],
+     "states": [
+      {
+       "kind": "fight",
+       "from": 13500,
+       "to": 80000,
+       "row": "c3-02-turn-in-east"
+      }
+     ],
+     "alpha": [
+      [
+       102600,
+       1
+      ],
+      [
+       106800,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "allied-horse",
+     "name": "Allied cavalry",
+     "side": "r",
+     "kind": "horse",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 41.3005563,
+       "lon": 16.2006314,
+       "face": 232.5,
+       "len": 850,
+       "depth": 60,
+       "row": "c3-05-numidians-hold",
+       "ruling": "The move is in the row. How far and how fast are ours, from the plan."
+      },
+      {
+       "t": 28500,
+       "lat": 41.3005563,
+       "lon": 16.2006314,
+       "face": 232.5,
+       "len": 850,
+       "depth": 60,
+       "row": "c3-05-numidians-hold",
+       "ruling": "The move is in the row. How far and how fast are ours, from the plan."
+      },
+      {
+       "t": 29900,
+       "lat": 41.3005646,
+       "lon": 16.2007153,
+       "face": 225.5,
+       "len": 850,
+       "depth": 60,
+       "row": "c3-05-numidians-hold",
+       "ruling": "The move is in the row. How far and how fast are ours, from the plan."
+      },
+      {
+       "t": 31300,
+       "lat": 41.3005646,
+       "lon": 16.2007153,
+       "face": 225.5,
+       "len": 850,
+       "depth": 60,
+       "row": "c3-05-numidians-hold",
+       "ruling": "The move is in the row. How far and how fast are ours, from the plan."
+      },
+      {
+       "t": 32700,
+       "lat": 41.3006194,
+       "lon": 16.2006204,
+       "face": 239.5,
+       "len": 850,
+       "depth": 60,
+       "row": "c3-05-numidians-hold",
+       "ruling": "The move is in the row. How far and how fast are ours, from the plan."
+      },
+      {
+       "t": 34200,
+       "lat": 41.300592,
+       "lon": 16.2006678,
+       "face": 232.5,
+       "len": 850,
+       "depth": 60,
+       "row": "c3-05-numidians-hold",
+       "ruling": "The move is in the row. How far and how fast are ours, from the plan."
+      },
+      {
+       "t": 43800,
+       "lat": 41.300592,
+       "lon": 16.2006678,
+       "face": 232.5,
+       "len": 850,
+       "depth": 60,
+       "row": "c3-05-numidians-hold",
+       "ruling": "The move is in the row. How far and how fast are ours, from the plan."
+      },
+      {
+       "t": 46000,
+       "lat": 41.3006941,
+       "lon": 16.201375,
+       "face": 224.5,
+       "len": 820,
+       "depth": 60,
+       "row": "c3-07-allies-run",
+       "ruling": "The move is in the row. How far and how fast are ours, from the plan."
+      },
+      {
+       "t": 53000,
+       "lat": 41.3018583,
+       "lon": 16.2085922,
+       "face": 192.5,
+       "len": 560,
+       "depth": 60,
+       "row": "c3-07-allies-run",
+       "ruling": "The move is in the row. How far and how fast are ours, from the plan."
+      },
+      {
+       "t": 57500,
+       "lat": 41.3031503,
+       "lon": 16.217749,
+       "face": 192.5,
+       "len": 300,
+       "depth": 50,
+       "row": "c3-07-allies-run",
+       "ruling": "The move is in the row. How far and how fast are ours, from the plan."
+      }
+     ],
+     "look": "troops",
+     "named": [
+      [
+       28600,
+       33200
+      ],
+      [
+       43700,
+       46700
+      ]
+     ],
+     "states": [
+      {
+       "kind": "fight",
+       "from": 0,
+       "to": 43800,
+       "row": "c3-05-numidians-hold"
+      },
+      {
+       "kind": "broken",
+       "from": 43800,
+       "to": 57500,
+       "named": true,
+       "row": "c3-07-allies-run"
+      }
+     ],
+     "alpha": [
+      [
+       43800,
+       1
+      ],
+      [
+       53000,
+       0.75
+      ],
+      [
+       57500,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "numidians",
+     "name": "Numidian cavalry",
+     "side": "c",
+     "kind": "horse",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 41.2991452,
+       "lon": 16.199343,
+       "face": 52.5,
+       "len": 900,
+       "depth": 170,
+       "row": "c3-05-numidians-hold",
+       "ruling": "The move is in the row. How far and how fast are ours, from the plan."
+      },
+      {
+       "t": 27100,
+       "lat": 41.2991452,
+       "lon": 16.199343,
+       "face": 52.5,
+       "len": 900,
+       "depth": 170,
+       "row": "c3-05-numidians-hold",
+       "ruling": "The move is in the row. How far and how fast are ours, from the plan."
+      },
+      {
+       "t": 28700,
+       "lat": 41.2998998,
+       "lon": 16.1990574,
+       "face": 46.5,
+       "len": 900,
+       "depth": 180,
+       "row": "c3-05-numidians-hold",
+       "ruling": "The move is in the row. How far and how fast are ours, from the plan."
+      },
+      {
+       "t": 30000,
+       "lat": 41.2990239,
+       "lon": 16.1987671,
+       "face": 52.5,
+       "len": 900,
+       "depth": 170,
+       "row": "c3-05-numidians-hold",
+       "ruling": "The move is in the row. How far and how fast are ours, from the plan."
+      },
+      {
+       "t": 31700,
+       "lat": 41.2991877,
+       "lon": 16.2002909,
+       "face": 58.5,
+       "len": 900,
+       "depth": 180,
+       "row": "c3-05-numidians-hold",
+       "ruling": "The move is in the row. How far and how fast are ours, from the plan."
+      },
+      {
+       "t": 33200,
+       "lat": 41.298931,
+       "lon": 16.1991246,
+       "face": 52.5,
+       "len": 900,
+       "depth": 170,
+       "row": "c3-05-numidians-hold",
+       "ruling": "The move is in the row. How far and how fast are ours, from the plan."
+      },
+      {
+       "t": 45200,
+       "lat": 41.298931,
+       "lon": 16.1991246,
+       "face": 52.5,
+       "len": 900,
+       "depth": 170,
+       "row": "c3-05-numidians-hold",
+       "ruling": "The move is in the row. How far and how fast are ours, from the plan."
+      },
+      {
+       "t": 47400,
+       "lat": 41.2992996,
+       "lon": 16.2002542,
+       "face": 42.5,
+       "len": 880,
+       "depth": 170,
+       "row": "c3-08-leaves-chase",
+       "ruling": "The move is in the row. How far and how fast are ours, from the plan."
+      },
+      {
+       "t": 57500,
+       "lat": 41.3013554,
+       "lon": 16.2106421,
+       "face": 12.5,
+       "len": 760,
+       "depth": 210,
+       "row": "c3-08-leaves-chase",
+       "ruling": "The move is in the row. How far and how fast are ours, from the plan."
+      },
+      {
+       "t": 61300,
+       "lat": 41.3029347,
+       "lon": 16.2220516,
+       "face": 12.5,
+       "len": 700,
+       "depth": 200,
+       "row": "c3-08-leaves-chase",
+       "ruling": "The move is in the row. How far and how fast are ours, from the plan."
+      }
+     ],
+     "look": "riders",
+     "named": [
+      [
+       28600,
+       33200
+      ],
+      [
+       53400,
+       55600
+      ]
+     ],
+     "states": [
+      {
+       "kind": "fight",
+       "from": 0,
+       "to": 43800,
+       "row": "c3-05-numidians-hold"
+      }
+     ],
+     "alpha": [
+      [
+       57500,
+       1
+      ],
+      [
+       61300,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "hasdrubal",
+     "name": "Hasdrubal's cavalry",
+     "side": "c",
+     "kind": "horse",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 41.3163512,
+       "lon": 16.1819168,
+       "face": 60.5,
+       "len": 320,
+       "depth": 100,
+       "row": "c3-06-hasdrubal-crosses",
+       "ruling": "The move is in the row. How far and how fast are ours, from the plan."
+      },
+      {
+       "t": 33900,
+       "lat": 41.3163512,
+       "lon": 16.1819168,
+       "face": 60.5,
+       "len": 320,
+       "depth": 100,
+       "row": "c3-06-hasdrubal-crosses",
+       "ruling": "The move is in the row. How far and how fast are ours, from the plan."
+      },
+      {
+       "t": 34800,
+       "lat": 41.3162853,
+       "lon": 16.1824828,
+       "face": 44.5,
+       "len": 326,
+       "depth": 100,
+       "row": "c3-06-hasdrubal-crosses",
+       "ease": "linear",
+       "ruling": "That he crossed is in the row. The way behind the Romans is ours, after modern writers, and so is his pace."
+      },
+      {
+       "t": 35700,
+       "lat": 41.3158813,
+       "lon": 16.1841059,
+       "face": 356.5,
+       "len": 340,
+       "depth": 100,
+       "row": "c3-06-hasdrubal-crosses",
+       "ease": "linear",
+       "ruling": "That he crossed is in the row. The way behind the Romans is ours, after modern writers, and so is his pace."
+      },
+      {
+       "t": 36670,
+       "lat": 41.3150301,
+       "lon": 16.1862679,
+       "face": 331.5,
+       "len": 340,
+       "depth": 100,
+       "row": "c3-06-hasdrubal-crosses",
+       "ease": "linear",
+       "ruling": "That he crossed is in the row. The way behind the Romans is ours, after modern writers, and so is his pace."
+      },
+      {
+       "t": 37630,
+       "lat": 41.3140055,
+       "lon": 16.1882981,
+       "face": 327.5,
+       "len": 340,
+       "depth": 100,
+       "row": "c3-06-hasdrubal-crosses",
+       "ease": "linear",
+       "ruling": "That he crossed is in the row. The way behind the Romans is ours, after modern writers, and so is his pace."
+      },
+      {
+       "t": 38600,
+       "lat": 41.3128682,
+       "lon": 16.1902287,
+       "face": 323.5,
+       "len": 340,
+       "depth": 100,
+       "row": "c3-06-hasdrubal-crosses",
+       "ease": "linear",
+       "ruling": "That he crossed is in the row. The way behind the Romans is ours, after modern writers, and so is his pace."
+      },
+      {
+       "t": 39570,
+       "lat": 41.3116294,
+       "lon": 16.1920405,
+       "face": 319.5,
+       "len": 340,
+       "depth": 100,
+       "row": "c3-06-hasdrubal-crosses",
+       "ease": "linear",
+       "ruling": "That he crossed is in the row. The way behind the Romans is ours, after modern writers, and so is his pace."
+      },
+      {
+       "t": 40530,
+       "lat": 41.3102961,
+       "lon": 16.193741,
+       "face": 312.5,
+       "len": 340,
+       "depth": 100,
+       "row": "c3-06-hasdrubal-crosses",
+       "ease": "linear",
+       "ruling": "That he crossed is in the row. The way behind the Romans is ours, after modern writers, and so is his pace."
+      },
+      {
+       "t": 41500,
+       "lat": 41.3088562,
+       "lon": 16.1952724,
+       "face": 306.5,
+       "len": 340,
+       "depth": 100,
+       "row": "c3-06-hasdrubal-crosses",
+       "ease": "linear",
+       "ruling": "That he crossed is in the row. The way behind the Romans is ours, after modern writers, and so is his pace."
+      },
+      {
+       "t": 42400,
+       "lat": 41.3077724,
+       "lon": 16.1961871,
+       "face": 301.5,
+       "len": 340,
+       "depth": 100,
+       "row": "c3-06-hasdrubal-crosses",
+       "ease": "linear",
+       "ruling": "That he crossed is in the row. The way behind the Romans is ours, after modern writers, and so is his pace."
+      },
+      {
+       "t": 43300,
+       "lat": 41.3073941,
+       "lon": 16.1964495,
+       "face": 300.5,
+       "len": 340,
+       "depth": 100,
+       "row": "c3-06-hasdrubal-crosses",
+       "ease": "linear",
+       "ruling": "That he crossed is in the row. The way behind the Romans is ours, after modern writers, and so is his pace."
+      },
+      {
+       "t": 49600,
+       "lat": 41.3057323,
+       "lon": 16.1971668,
+       "face": 282.5,
+       "len": 340,
+       "depth": 100,
+       "row": "c3-06-hasdrubal-crosses",
+       "ruling": "That he crossed is in the row. The way behind the Romans is ours, after modern writers, and so is his pace."
+      },
+      {
+       "t": 50800,
+       "lat": 41.3057323,
+       "lon": 16.1971668,
+       "face": 282.5,
+       "len": 340,
+       "depth": 100,
+       "row": "c3-06-hasdrubal-crosses",
+       "ruling": "The move is in the row. How far and how fast are ours, from the plan."
+      },
+      {
+       "t": 51700,
+       "lat": 41.3055294,
+       "lon": 16.1966734,
+       "face": 277.5,
+       "len": 346,
+       "depth": 99,
+       "row": "c3-08-rear-charge",
+       "ease": "linear",
+       "ruling": "The move is in the row. How far and how fast are ours, from the plan."
+      },
+      {
+       "t": 52600,
+       "lat": 41.3052334,
+       "lon": 16.1950448,
+       "face": 261.5,
+       "len": 375,
+       "depth": 98,
+       "row": "c3-08-rear-charge",
+       "ease": "linear",
+       "ruling": "The move is in the row. How far and how fast are ours, from the plan."
+      },
+      {
+       "t": 53620,
+       "lat": 41.3052058,
+       "lon": 16.1924992,
+       "face": 238.5,
+       "len": 540,
+       "depth": 95,
+       "row": "c3-08-rear-charge",
+       "ease": "linear",
+       "ruling": "The move is in the row. How far and how fast are ours, from the plan."
+      },
+      {
+       "t": 54640,
+       "lat": 41.3052376,
+       "lon": 16.1899688,
+       "face": 221.5,
+       "len": 704,
+       "depth": 93,
+       "row": "c3-08-rear-charge",
+       "ease": "linear",
+       "ruling": "The move is in the row. How far and how fast are ours, from the plan."
+      },
+      {
+       "t": 55660,
+       "lat": 41.3050641,
+       "lon": 16.1874402,
+       "face": 223.5,
+       "len": 869,
+       "depth": 90,
+       "row": "c3-08-rear-charge",
+       "ease": "linear",
+       "ruling": "The move is in the row. How far and how fast are ours, from the plan."
+      },
+      {
+       "t": 56680,
+       "lat": 41.3045083,
+       "lon": 16.1850041,
+       "face": 225.5,
+       "len": 1007,
+       "depth": 86,
+       "row": "c3-08-rear-charge",
+       "ease": "linear",
+       "ruling": "The move is in the row. How far and how fast are ours, from the plan."
+      },
+      {
+       "t": 57700,
+       "lat": 41.3034876,
+       "lon": 16.1828626,
+       "face": 229.5,
+       "len": 1139,
+       "depth": 83,
+       "row": "c3-08-rear-charge",
+       "ease": "linear",
+       "ruling": "The move is in the row. How far and how fast are ours, from the plan."
+      },
+      {
+       "t": 58400,
+       "lat": 41.3028042,
+       "lon": 16.1819245,
+       "face": 231.5,
+       "len": 1207,
+       "depth": 81,
+       "row": "c3-08-rear-charge",
+       "ease": "linear",
+       "ruling": "The move is in the row. How far and how fast are ours, from the plan."
+      },
+      {
+       "t": 59100,
+       "lat": 41.3025582,
+       "lon": 16.1816434,
+       "face": 232.5,
+       "len": 1230,
+       "depth": 80,
+       "row": "c3-08-rear-charge",
+       "ease": "linear",
+       "ruling": "The move is in the row. How far and how fast are ours, from the plan."
+      }
+     ],
+     "look": "troops",
+     "named": [
+      [
+       36800,
+       49800
+      ],
+      [
+       53400,
+       59600
+      ],
+      [
+       62300,
+       80000
+      ]
+     ],
+     "trail": {
+      "from": 33900,
+      "to": 53400,
+      "ms": 17000
+     },
+     "states": [
+      {
+       "kind": "fight",
+       "from": 58800,
+       "to": 80000,
+       "row": "c3-08-rear-charge"
+      }
+     ],
+     "alpha": [
+      [
+       102600,
+       1
+      ],
+      [
+       106800,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "hannibal",
+     "name": "",
+     "side": "c",
+     "kind": "staff",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 0,
+       "lat": 41.2986675,
+       "lon": 16.1776754,
+       "face": 52.5,
+       "len": 12,
+       "depth": 10,
+       "row": "c2-02-hasdrubal-left",
+       "ruling": "In the center, by the row. How far behind the line is ours."
+      },
+      {
+       "t": 9500,
+       "lat": 41.2986675,
+       "lon": 16.1776754,
+       "face": 52.5,
+       "len": 12,
+       "depth": 10,
+       "row": "c2-02-hasdrubal-left",
+       "ruling": "In the center, by the row. How far behind the line is ours."
+      },
+      {
+       "t": 13500,
+       "lat": 41.2984891,
+       "lon": 16.1774934,
+       "face": 52.5,
+       "len": 12,
+       "depth": 10,
+       "row": "c2-02-hasdrubal-left",
+       "ruling": "In the center, by the row. How far behind the line is ours."
+      }
+     ],
+     "alpha": [
+      [
+       17600,
+       1
+      ],
+      [
+       18400,
+       0
+      ]
+     ]
+    }
+   ],
    "places": [
     {
      "at": [
@@ -3530,16 +5151,16 @@
      "text": "Aufidus"
     }
    ],
-   "note": "Where was this fought? Most follow Polybius to the south bank, below the hill, where Johannes Kromayer placed it in 1912. Peter Connolly and Adrian Goldsworthy think the river ran farther north then, and put the fight closer under the hill. Earlier writers chose the other bank. Nobody has found the field. The river on this map is today's Ofanto. The pale band is the flat ground it could have run on, drawn by us from the heights. Who closed the ring? Polybius says Hasdrubal's horsemen, charging the rear at many points. Livy says the Africans' two wings stretched round and met behind the Romans. Martin Samuels doubts that the horsemen were enough to seal it. Hasdrubal's way behind the Romans is ours, after modern writers. Polybius calls the trap a plan, and also says the moment showed the Africans what to do. How Paullus died: Polybius has him fighting in the center, covered with wounds. Livy has him hurt by a sling stone early on, then sitting on a boulder, refusing a horse. How many died? Polybius has about 70,000 Roman foot killed and 10,000 taken. Livy has 45,500 foot and 2,700 horse killed, which we add up. Appian and Plutarch say 50,000. Polybius's own figures add up to more men than he put on the field. Hannibal's dead: Polybius has 4,000 Gauls, 1,500 Spaniards and Africans, and about 200 horsemen, which we add up. Livy has as many as 8,000. Appian alone gives the hours. When Varro came home, Livy says, Rome thanked him for not despairing.",
+   "note": "Where was this fought? Most follow Polybius to the south bank, below the hill, where Johannes Kromayer placed it in 1912. Peter Connolly and Adrian Goldsworthy think the river ran farther north then, and put the fight closer under the hill. Earlier writers chose the other bank. Nobody has found the field. The river on this map is today's Ofanto. The pale band is the flat ground it could have run on, drawn by us from the heights. Who closed the ring? Polybius says Hasdrubal's horsemen, charging the rear at many points. Livy says the Africans' two wings stretched round and met behind the Romans. Martin Samuels doubts that the horsemen were enough to seal it. Hasdrubal's way behind the Romans is ours, after modern writers. Where the Roman line first comes apart, where men break out of the ring, and how many we show are ours too. Polybius calls the trap a plan, and also says the moment showed the Africans what to do. How Paullus died: Polybius has him fighting in the center, covered with wounds. Livy has him hurt by a sling stone early on, then sitting on a boulder, refusing a horse. How many died? Polybius has about 70,000 Roman foot killed and 10,000 taken. Livy has 45,500 foot and 2,700 horse killed, which we add up. Appian and Plutarch say 50,000. Polybius's own figures add up to more men than he put on the field. Hannibal's dead: Polybius has 4,000 Gauls, 1,500 Spaniards and Africans, and about 200 horsemen, which we add up. Livy has as many as 8,000. Appian alone gives the hours. When Varro came home, Livy says, Rome thanked him for not despairing.",
    "camera": {
     "views": {
      "pocket": {
       "top": {
        "c": [
-        16.181425,
-        41.302344
+        16.18128,
+        41.302201
        ],
-       "z": 15.17,
+       "z": 14.99,
        "p": 0,
        "b": 37.5,
        "n": 1.1,
@@ -3547,10 +5168,10 @@
       },
       "tilt": {
        "c": [
-        16.181425,
-        41.302344
+        16.18128,
+        41.302201
        ],
-       "z": 15.17,
+       "z": 14.99,
        "p": 0,
        "b": 37.5,
        "n": 1.1,
@@ -3560,10 +5181,10 @@
      "pocket-in": {
       "top": {
        "c": [
-        16.181279,
-        41.302201
+        16.181025,
+        41.301971
        ],
-       "z": 15.23,
+       "z": 15.04,
        "p": 0,
        "b": 37.5,
        "n": 1.1,
@@ -3571,10 +5192,10 @@
       },
       "tilt": {
        "c": [
-        16.181279,
-        41.302201
+        16.181025,
+        41.301971
        ],
-       "z": 15.23,
+       "z": 15.04,
        "p": 0,
        "b": 37.5,
        "n": 1.1,
@@ -3584,23 +5205,23 @@
      "flank": {
       "top": {
        "c": [
-        16.175276,
-        41.305554
+        16.176819,
+        41.303093
        ],
-       "z": 16.44,
+       "z": 15.85,
        "p": 0,
        "b": 37.5,
-       "n": 0.6
+       "n": 0.68
       },
       "tilt": {
        "c": [
-        16.175276,
-        41.305554
+        16.176819,
+        41.303093
        ],
-       "z": 16.44,
-       "p": 48,
+       "z": 15.85,
+       "p": 45,
        "b": 37.5,
-       "n": 0.6
+       "n": 0.68
       }
      },
      "open": {
@@ -3628,8 +5249,8 @@
      "ride": {
       "top": {
        "c": [
-        16.19113,
-        41.305134
+        16.189174,
+        41.303219
        ],
        "z": 14.17,
        "p": 0,
@@ -3639,8 +5260,8 @@
       },
       "tilt": {
        "c": [
-        16.19113,
-        41.305134
+        16.189174,
+        41.303219
        ],
        "z": 14.17,
        "p": 0,
@@ -3652,10 +5273,10 @@
      "ride-in": {
       "top": {
        "c": [
-        16.191823,
-        41.305075
+        16.189923,
+        41.302787
        ],
-       "z": 14.23,
+       "z": 14.2,
        "p": 0,
        "b": 37.5,
        "n": 1.05,
@@ -3663,10 +5284,10 @@
       },
       "tilt": {
        "c": [
-        16.191823,
-        41.305075
+        16.189923,
+        41.302787
        ],
-       "z": 14.23,
+       "z": 14.2,
        "p": 0,
        "b": 37.5,
        "n": 1.05,
@@ -3676,23 +5297,25 @@
      "rear": {
       "top": {
        "c": [
-        16.187266,
-        41.304302
+        16.188314,
+        41.301507
        ],
-       "z": 14.94,
+       "z": 14.42,
        "p": 0,
        "b": 37.5,
-       "n": 0.9
+       "n": 0.9,
+       "m": 1
       },
       "tilt": {
        "c": [
-        16.187266,
-        41.304302
+        16.188314,
+        41.301507
        ],
-       "z": 14.94,
-       "p": 38,
+       "z": 14.42,
+       "p": 0,
        "b": 37.5,
-       "n": 0.9
+       "n": 0.9,
+       "m": 1
       }
      },
      "ring": {
@@ -3701,7 +5324,7 @@
         16.180114,
         41.301059
        ],
-       "z": 15.3,
+       "z": 15.1,
        "p": 0,
        "b": 37.5,
        "n": 1.0,
@@ -3712,7 +5335,7 @@
         16.180114,
         41.301059
        ],
-       "z": 15.3,
+       "z": 15.1,
        "p": 0,
        "b": 37.5,
        "n": 1.0,
@@ -3842,10 +5465,10 @@
      "pocket-in-1": {
       "top": {
        "c": [
-        16.181357,
-        41.302277
+        16.181207,
+        41.302149
        ],
-       "z": 15.198,
+       "z": 15.0,
        "p": 0.0,
        "b": 37.5,
        "n": 1.1,
@@ -3853,10 +5476,10 @@
       },
       "tilt": {
        "c": [
-        16.181357,
-        41.302277
+        16.181207,
+        41.302149
        ],
-       "z": 15.198,
+       "z": 15.0,
        "p": 0.0,
        "b": 37.5,
        "n": 1.1,
@@ -3866,10 +5489,10 @@
      "pocket-in-2": {
       "top": {
        "c": [
-        16.181303,
-        41.302224
+        16.181097,
+        41.302042
        ],
-       "z": 15.22,
+       "z": 15.02,
        "p": 0.0,
        "b": 37.5,
        "n": 1.1,
@@ -3877,10 +5500,10 @@
       },
       "tilt": {
        "c": [
-        16.181303,
-        41.302224
+        16.181097,
+        41.302042
        ],
-       "z": 15.22,
+       "z": 15.02,
        "p": 0.0,
        "b": 37.5,
        "n": 1.1,
@@ -3893,7 +5516,7 @@
         16.180071,
         41.301017
        ],
-       "z": 15.377,
+       "z": 15.2,
        "p": 0.0,
        "b": 37.5,
        "n": 1.0,
@@ -3904,7 +5527,7 @@
         16.180071,
         41.301017
        ],
-       "z": 15.377,
+       "z": 15.2,
        "p": 0.0,
        "b": 37.5,
        "n": 1.0,
@@ -3917,7 +5540,7 @@
         16.18003,
         41.300976
        ],
-       "z": 15.451,
+       "z": 15.4,
        "p": 0.0,
        "b": 37.5,
        "n": 1.0,
@@ -3928,7 +5551,7 @@
         16.18003,
         41.300976
        ],
-       "z": 15.451,
+       "z": 15.4,
        "p": 0.0,
        "b": 37.5,
        "n": 1.0,
@@ -3941,7 +5564,7 @@
         16.179994,
         41.300941
        ],
-       "z": 15.515,
+       "z": 15.5,
        "p": 0.0,
        "b": 37.5,
        "n": 1.0,
@@ -3952,7 +5575,7 @@
         16.179994,
         41.300941
        ],
-       "z": 15.515,
+       "z": 15.5,
        "p": 0.0,
        "b": 37.5,
        "n": 1.0,
@@ -4093,7 +5716,297 @@
      }
     ],
     "narrow": 0.8
-   }
+   },
+   "ring": {
+    "id": "ring",
+    "come": [
+     60500,
+     62200
+    ],
+    "keys": [
+     {
+      "t": 62200,
+      "lat": 41.3007735,
+      "lon": 16.1798232,
+      "face": 52.5,
+      "len": 1260,
+      "depth": 410,
+      "row": "c3-11-circle"
+     },
+     {
+      "t": 72900,
+      "lat": 41.3007735,
+      "lon": 16.1798232,
+      "face": 52.5,
+      "len": 1200,
+      "depth": 390,
+      "row": "c3-11-circle"
+     },
+     {
+      "t": 74500,
+      "lat": 41.300814,
+      "lon": 16.1797138,
+      "face": 52.5,
+      "len": 1000,
+      "depth": 336,
+      "row": "c3-11-circle"
+     },
+     {
+      "t": 75500,
+      "lat": 41.300814,
+      "lon": 16.1797138,
+      "face": 52.5,
+      "len": 988,
+      "depth": 332,
+      "row": "c3-11-circle"
+     },
+     {
+      "t": 77300,
+      "lat": 41.3007818,
+      "lon": 16.1799071,
+      "face": 52.5,
+      "len": 720,
+      "depth": 266,
+      "row": "c3-11-circle"
+     },
+     {
+      "t": 78300,
+      "lat": 41.3007818,
+      "lon": 16.1799071,
+      "face": 52.5,
+      "len": 710,
+      "depth": 264,
+      "row": "c3-11-circle"
+     },
+     {
+      "t": 79500,
+      "lat": 41.3007856,
+      "lon": 16.1798808,
+      "face": 52.5,
+      "len": 592,
+      "depth": 236,
+      "row": "c3-11-circle"
+     },
+     {
+      "t": 86800,
+      "lat": 41.3007856,
+      "lon": 16.1798808,
+      "face": 52.5,
+      "len": 580,
+      "depth": 232,
+      "row": "c3-11-circle"
+     }
+    ],
+    "middle": {
+     "piece": "legions",
+     "thins": [
+      81500,
+      86500
+     ]
+    },
+    "arcs": [
+     {
+      "piece": "hasdrubal",
+      "from": 36
+     },
+     {
+      "piece": "africans-west",
+      "from": 144
+     },
+     {
+      "piece": "center",
+      "from": 208
+     },
+     {
+      "piece": "africans-east",
+      "from": 332
+     }
+    ],
+    "leaks": [
+     {
+      "seam": 1,
+      "from": 80600,
+      "ms": 4800,
+      "reach": 190,
+      "row": "n-breakout-appian",
+      "ruling": "That some broke out is in the row. Which seams, when, and how many show are ours."
+     },
+     {
+      "seam": 0,
+      "from": 81300,
+      "ms": 4600,
+      "reach": 160,
+      "row": "n-breakout-appian",
+      "ruling": "That some broke out is in the row. Which seams, when, and how many show are ours."
+     },
+     {
+      "seam": 2,
+      "from": 82100,
+      "ms": 4400,
+      "reach": 170,
+      "row": "n-breakout-appian",
+      "ruling": "That some broke out is in the row. Which seams, when, and how many show are ours."
+     }
+    ]
+   },
+   "marks": [
+    {
+     "id": "hannibal-mark",
+     "kind": "post",
+     "at": [
+      41.298668,
+      16.177675
+     ],
+     "piece": "hannibal",
+     "t": 0,
+     "label": "Hannibal",
+     "labels": [
+      [
+       15000,
+       18200
+      ]
+     ],
+     "row": "c3-03-planned",
+     "ruling": "The badge rides with him.",
+     "person": {
+      "name": "Hannibal",
+      "link": "https://en.wikipedia.org/wiki/Hannibal"
+     },
+     "badgeEnds": true
+    },
+    {
+     "id": "hasdrubal-mark",
+     "kind": "post",
+     "at": [
+      41.316351,
+      16.181917
+     ],
+     "piece": "hasdrubal",
+     "t": 0,
+     "label": "Hasdrubal",
+     "labels": [
+      [
+       50300,
+       53000
+      ]
+     ],
+     "row": "c3-08-leaves-chase",
+     "ruling": "The badge rides with his horsemen.",
+     "person": {
+      "name": "Hasdrubal",
+      "link": "https://en.wikipedia.org/wiki/Hasdrubal_%28quartermaster%29"
+     },
+     "badgeEnds": true
+    },
+    {
+     "id": "varro-mark",
+     "kind": "post",
+     "at": [
+      41.300556,
+      16.200631
+     ],
+     "piece": "allied-horse",
+     "t": 43300,
+     "label": "Varro",
+     "labels": [
+      [
+       47000,
+       50200
+      ]
+     ],
+     "row": "c3-07-varro-escapes",
+     "ruling": "The badge rides with his horsemen.",
+     "person": {
+      "name": "Gaius Terentius Varro",
+      "link": "https://en.wikipedia.org/wiki/Gaius_Terentius_Varro"
+     },
+     "badgeEnds": true
+    },
+    {
+     "id": "paullus-mark",
+     "kind": "post",
+     "at": [
+      41.300773,
+      16.179823
+     ],
+     "t": 64600,
+     "label": "Paullus",
+     "labels": [
+      [
+       64900,
+       69400
+      ]
+     ],
+     "row": "c3-10-rides-centre",
+     "ruling": "In the middle, by the row. Where in it is ours.",
+     "person": {
+      "name": "Lucius Aemilius Paullus",
+      "link": "https://en.wikipedia.org/wiki/Lucius_Aemilius_Paullus_%28consul_219_BC%29"
+     },
+     "badgeEnds": true
+    },
+    {
+     "id": "paullus-fell",
+     "kind": "fell",
+     "at": [
+      41.300773,
+      16.179823
+     ],
+     "t": 69300,
+     "labels": [
+      [
+       69300,
+       84000
+      ]
+     ],
+     "row": "c3-10-falls",
+     "ruling": "In the middle, by the row. Where in it is ours."
+    },
+    {
+     "id": "paullus-killed",
+     "kind": "post",
+     "at": [
+      41.300773,
+      16.179823
+     ],
+     "t": 69500,
+     "label": "Paullus killed",
+     "labels": [
+      [
+       69600,
+       72300
+      ]
+     ],
+     "row": "c3-10-falls",
+     "ruling": "In the middle, by the row. Where in it is ours."
+    }
+   ],
+   "effects": [
+    {
+     "kind": "dust",
+     "route": [
+      [
+       41.305938,
+       16.170091
+      ],
+      [
+       41.30006,
+       16.179095
+      ],
+      [
+       41.294983,
+       16.189068
+      ]
+     ],
+     "at": [
+      41.31034,
+      16.189579
+     ],
+     "from": 0,
+     "ms": 80200,
+     "row": "c2-08-wind-livy"
+    }
+   ]
   }
  ]
 }

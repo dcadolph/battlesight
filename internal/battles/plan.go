@@ -135,7 +135,8 @@ func (p PlanPlacing) Face(deg float64) float64 {
 	return math.Mod(math.Mod(deg-p.Up, 360)+360, 360)
 }
 
-// Placed lays one key of a body on the ground. It reports false for an oval, which faces no way.
+// Placed lays one key of a body on the ground. An oval is as wide and as high as its whole width and
+// height, and its height runs up the plan. It reports false for one of no size, which is gone.
 func (u PlanUnit) Placed(p PlanPlacing, k PlanKey) (PlacedKey, bool) {
 	ahead, way := 1.0, 90.0
 	if u.Behind == "up" {
@@ -159,6 +160,8 @@ func (u PlanUnit) Placed(p PlanPlacing, k PlanKey) (PlacedKey, bool) {
 			out.Depths = append(out.Depths, k.Depths[j])
 			out.Depth = max(out.Depth, k.Depths[j])
 		}
+	case k.Oval[0] > 0 && k.Oval[1] > 0:
+		out.Len, out.Depth, out.Face = 2*k.Oval[0], 2*k.Oval[1], p.Face(90+k.Turn)
 	case k.Wide == 0:
 		return PlacedKey{}, false
 	}

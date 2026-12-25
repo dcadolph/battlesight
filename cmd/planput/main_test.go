@@ -10,7 +10,7 @@ import (
 )
 
 // TestPut checks the camps and crossings come first, by name, and each body's keys follow by chapter,
-// all from the one placing.
+// all from the one placing. An oval of no size is left out.
 func TestPut(t *testing.T) {
 	t.Parallel()
 	plan := battles.Plan{
@@ -20,6 +20,8 @@ func TestPut(t *testing.T) {
 		Units: map[string]battles.PlanUnit{"horse": {Side: "a", Behind: "down", Keys: map[string][]battles.PlanKey{
 			"2": {{T: 500, Wide: 200, Deep: 60}},
 			"1": {{T: 0, Wide: 200, Deep: 60}, {T: 900, At: battles.PlanPoint{0, 111.132}, Wide: 200, Deep: 60}},
+		}}, "ring": {Kind: "ring", Keys: map[string][]battles.PlanKey{
+			"2": {{T: 700, Oval: battles.PlanPoint{60, 20}}, {T: 900}},
 		}}},
 	}
 	var b strings.Builder
@@ -34,6 +36,7 @@ func TestPut(t *testing.T) {
 		`horse 1: {"t":0,"lat":41,"lon":16,"face":90,"len":200,"depth":60}`,
 		`horse 1: {"t":900,"lat":41.001,"lon":16,"face":90,"len":200,"depth":60}`,
 		`horse 2: {"t":500,"lat":41,"lon":16,"face":90,"len":200,"depth":60}`,
+		`ring 2: {"t":700,"lat":41,"lon":16,"face":90,"len":120,"depth":40}`,
 		``,
 	}, "\n")
 	if diff := cmp.Diff(want, b.String()); diff != "" {

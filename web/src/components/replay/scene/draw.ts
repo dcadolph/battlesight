@@ -17,7 +17,10 @@ import type { Cand, PlanItem } from './lookahead';
 import { drawFigure } from './draw-loose';
 import { drawLook } from './draw-looks';
 import { drawFigures, drawMass, figuresAt, holdsName, MASS_EDGE, MASS_NAME_INK, nameBehind } from './draw-mass';
-import { drawRibbon, nameUnder, ribbonInk } from './draw-ribbon';
+import { drawRibbon, nameUnder, ribbonInk, type RibbonLook } from './draw-ribbon';
+import { drawLeaks } from './draw-leak';
+import { drawMiddle } from './draw-ring';
+import { drawTrail } from './draw-trail';
 import { dustOver, layDust, veilDust } from './draw-dust';
 import { clipLine, drawKitEffects, drawKitMovers, drawKitWorks } from './draw-kit';
 import type { JoinedMarks, KitFrame } from './draw-kit';
@@ -37,11 +40,13 @@ import { gravesPerStone, isPlot, plotAt, plotFarAlpha, plotGrowth, plotScaleAlph
 import { placePlotNames, turnAlpha } from './plotnames';
 import type { PlotNames } from './plotnames';
 import { middleOf, outlineOf, type RibbonAt, ribbonAt, SLICES } from './ribbon';
+import { faceOf, ringAt, seatOf, type Seat } from './ring';
 import { rallyAt, routColors } from './rout';
 import { cameFrom, inWindows, nameSide, ownsName, routeAt, routeShown, routeTowns, sideOrder } from './route';
 import type { NameSide } from './route';
 import { placesIn, saidIn } from './said';
 import type { LaidMass } from './seam';
+import { trailAt } from './trail';
 import { TENT, TENT_PX, tentsAlpha, TENTS_KIND, tentSpots, tentsUp } from './tents';
 import { linePart, trackRing } from './track';
 import type { Chapter, Fixture, GroundName, LatLon, Mark, Piece, Rig, Scene, Sentence } from './types';
@@ -1829,10 +1834,16 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   for (const p of ch.pieces) if (p.figures) states.set(p.id, figuresAt(d, states.get(p.id)!));
   // A ribbon stands where its front bends, not at its own place, and a body with a look of its own where
   // that look draws it.
-  const shapes = new Map<string, { at?: RibbonAt; body: Outline }>();
+  const shapes = new Map<string, { at?: RibbonAt; body: Outline; seat?: Seat }>(), ring = ringAt(f, ch.ring, ch.pieces, t);
   for (const p of ch.pieces) {
     const at = p.kind === 'ribbon' ? ribbonAt(f, p, t) : undefined, body = at ? outlineOf(p, at, d) : lookOutline(p, states.get(p.id)!, d);
     if (!body) continue;
+    const seat = ring && seatOf(p, body, ch.ring!, ring, d, t);
+    if (seat) {
+      shapes.set(p.id, { at: at && { ...at, faces: { front: 1, left: 0, right: 0 } }, body: seat.body, seat });
+      states.set(p.id, middleOf(f, seat.body, { ...states.get(p.id)!, face: faceOf(seat.body) }));
+      continue;
+    }
     shapes.set(p.id, { at, body });
     states.set(p.id, middleOf(f, body, states.get(p.id)!));
   }
@@ -1894,6 +1905,11 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
       }
       g.restore();
     }
+  }
+
+  // Trails: the way a body has just walked, with every turn it took.
+  for (const p of ch.pieces) {
+    if (p.trail) drawTrail(d, trailAt(f, p.keys, p.trail, t), ribbonInk(scene.sides[p.side], sideInk(scene, p.side), false).second);
   }
 
   // The title over the wide shot, until the first camera move ends its fade.
@@ -1985,9 +2001,10 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
     }
     const shape = shapes.get(p.id);
     if (shape) {
-      const look = { ink: ribbonInk(scene.sides[p.side], sideInk(scene, p.side), !!st.surrendered), alpha: st.broken ? al * 0.85 : al, seed: k };
+      const look: RibbonLook = { ink: ribbonInk(scene.sides[p.side], sideInk(scene, p.side), !!st.surrendered), alpha: st.broken ? al * 0.85 : al, seed: k, turned: shape.seat?.turned, closed: !!shape.seat, line: shape.seat ? ring!.come : 0 };
       d.note([...shape.body.front, ...shape.body.rear.slice().reverse()], p.side, al);
-      if (shape.at) { drawRibbon(d, p, shape.at, shape.body, look, t); d.light(shape.body, al * lit); } else drawLook(d, p, shape.body, look, t, lit, { pieces: ch.pieces, states });
+      if (ring && shape.seat?.middle) drawMiddle(d, p, ring, shape.body, look, t);
+      else if (shape.at) { drawRibbon(d, p, shape.at, shape.body, look, t); d.light(shape.body, al * lit); } else drawLook(d, p, shape.body, look, t, lit, { pieces: ch.pieces, states });
       if (rally > 0 && (shape.at || p.look === 'troops')) d.edge(shape.body.front, `rgba(255,255,255,${al * rally})`, 3);
       continue;
     }
@@ -2052,6 +2069,9 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
     }
   }
   d.owner = undefined;
+  const held = ring && ch.pieces.find((q) => q.id === ch.ring!.middle.piece);
+  if (held) drawLeaks(d, ch.ring!, ring, ribbonInk(scene.sides[held.side], sideInk(scene, held.side), false), t);
+
   // A battery stands on top of any body it overlaps, so no bar hides it.
   drawGuns(d, ch, f, t, card ? { box: card.box, alpha: ta } : null);
   drawKitMovers(kit);

@@ -105,7 +105,12 @@ func ShiftScene(sc Scene, sh Shift) (Scene, error) {
 			mv(&p.Lit[k][0])
 			mv(&p.Lit[k][1])
 		}
+		if tr := p.Trail; tr != nil {
+			mv(&tr.From)
+			mv(&tr.To)
+		}
 	}
+	shiftRing(&ch, mv)
 	for i := range ch.Marks {
 		mv(&ch.Marks[i].T)
 		for k := range ch.Marks[i].Labels {

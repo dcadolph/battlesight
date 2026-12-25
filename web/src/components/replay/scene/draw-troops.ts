@@ -5,7 +5,7 @@ import { inView } from './behind';
 import type { Outline } from './body';
 import type { Drawer } from './draw';
 import { noPaint } from './draw-kit';
-import { EDGE_PX, gridOf, ringOf, WHOLE } from './draw-ribbon';
+import { EDGE_PX, frontLine, gridOf, ringOf, WHOLE } from './draw-ribbon';
 import type { RibbonLook } from './draw-ribbon';
 import { lerp } from './engine';
 import { wedgesIn, wedgesOf } from './troops';
@@ -37,6 +37,7 @@ export function drawTroops(d: Drawer, p: Piece, body: Outline, look: RibbonLook,
     g.lineJoin = 'miter'; g.miterLimit = 3;
     d.trace(wedgesOf(n).map((w) => w.map(([s, v]) => at(s, 1 - lerp(INSET, 1 - INSET, v)))));
     g.strokeStyle = tint(ink.light); g.lineWidth = LINE_PX[desk]; g.stroke();
+    if (look.line) frontLine(d, at, tint(ink.light, look.line));
     g.restore();
   }
   d.trace([ring], true); g.strokeStyle = tint(ink.edge); g.lineWidth = EDGE_PX[desk]; g.stroke();

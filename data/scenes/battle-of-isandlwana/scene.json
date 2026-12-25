@@ -347,7 +347,16 @@
     },
     {
      "at": 10300,
-     "text": "The Zulu king, Cetshwayo, sends his army to drive it back across."
+     "text": "The Zulu king, Cetshwayo, sends his army to drive it back across.",
+     "refs": [
+      {
+       "text": "Cetshwayo",
+       "person": {
+        "name": "Cetshwayo",
+        "link": "https://en.wikipedia.org/wiki/Cetshwayo"
+       }
+      }
+     ]
     },
     {
      "at": 18300,
@@ -359,7 +368,16 @@
     },
     {
      "at": 28900,
-     "text": "Before dawn on the twenty-second the general, Lord Chelmsford, marches out with about half his men, after Zulus seen to the southeast."
+     "text": "Before dawn on the twenty-second the general, Lord Chelmsford, marches out with about half his men, after Zulus seen to the southeast.",
+     "refs": [
+      {
+       "text": "Lord Chelmsford",
+       "person": {
+        "name": "Lord Chelmsford",
+        "link": "https://en.wikipedia.org/wiki/Frederic_Thesiger,_2nd_Baron_Chelmsford"
+       }
+      }
+     ]
     },
     {
      "at": 39800,

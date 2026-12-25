@@ -150,8 +150,8 @@ export interface GroupName {
   pieces?: string[];
   /** The ids of the batteries the name stands for. */
   guns?: string[];
-  /** Windows as [from, to] when the name shows. */
-  named: [number, number][];
+  /** Windows when the name shows: [from, to], or [from, to, in, out] with its own fades in ms. */
+  named: ([number, number] | [number, number, number, number])[];
   /** True when the name shows only on a screen wider than a phone. */
   wideLabel?: boolean;
 }

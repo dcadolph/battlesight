@@ -273,7 +273,7 @@ func TestValidateRolledGuns(t *testing.T) {
 	}, { // Test 2: S13 a battery that rolls in under a second fails.
 		WantRules: []string{"S13"}, Change: func(ch *Chapter) { ch.Guns[0].Come = &[2]int{1000, 1900} },
 	}, { // Test 3: S11 a name shown before a battery is in place fails.
-		WantRules: []string{"S11"}, Change: func(ch *Chapter) { ch.Groups[0].Named = [][2]int{{3000, 9000}} },
+		WantRules: []string{"S11"}, Change: func(ch *Chapter) { ch.Groups[0].Named = [][]int{{3000, 9000}} },
 	}, { // Test 4: S11 a name shown after a battery leaves fails.
 		WantRules: []string{"S11"}, Change: func(ch *Chapter) { ch.Guns[1].Gone = &[2]int{8000, 9500} },
 	}, { // Test 5: S11 a name for a battery that does not exist fails.
@@ -302,7 +302,7 @@ func TestValidateRolledGuns(t *testing.T) {
 			second := gun
 			second.ID, second.At = "second", LatLon{39.832, -77.24}
 			ch.Guns = []Gun{gun, second}
-			ch.Groups = []GroupName{{ID: "fresh", Name: "Fresh batteries", Guns: []string{"first", "second"}, Named: [][2]int{{4000, 9000}}}}
+			ch.Groups = []GroupName{{ID: "fresh", Name: "Fresh batteries", Guns: []string{"first", "second"}, Named: [][]int{{4000, 9000}}}}
 			test.Change(ch)
 			if diff := cmp.Diff(test.WantRules, rulesOf(in), cmpopts.EquateEmpty()); diff != "" {
 				t.Errorf("rules mismatch (-want +got):\n%s\nproblems: %v", diff, ValidateScene(in))

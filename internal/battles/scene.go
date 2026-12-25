@@ -682,8 +682,9 @@ type GroupName struct {
 	Pieces []string `json:"pieces,omitempty"`
 	// Guns holds the ids of the batteries the name stands for.
 	Guns []string `json:"guns,omitempty"`
-	// Named holds the windows when the name shows.
-	Named [][2]int `json:"named"`
+	// Named holds the windows when the name shows, each a start and an end, or those and the two
+	// fades in ms.
+	Named [][]int `json:"named"`
 	// WideLabel is true when the name shows only on a screen wider than a phone.
 	WideLabel bool `json:"wideLabel,omitempty"`
 }

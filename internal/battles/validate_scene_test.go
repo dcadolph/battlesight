@@ -157,7 +157,7 @@ func testGroup(in *SceneCheck) *GroupName {
 		second.Keys[i].Lat -= 0.002
 	}
 	ch.Pieces = append(ch.Pieces, second)
-	ch.Groups = []GroupName{{ID: "both", Name: "First Corps", Pieces: []string{first.ID, "reserve"}, Named: [][2]int{{3000, 9000}}}}
+	ch.Groups = []GroupName{{ID: "both", Name: "First Corps", Pieces: []string{first.ID, "reserve"}, Named: [][]int{{3000, 9000}}}}
 	return &ch.Groups[0]
 }
 
@@ -498,6 +498,10 @@ func TestValidateScene(t *testing.T) { //nolint:funlen // Test function.
 			g := testGroup(in)
 			g.Pieces, g.WideLabel = nil, true
 		},
+	}, { // Test 86: A group's window may set both of its fades.
+		WantRules: nil, Change: func(in *SceneCheck) { testGroup(in).Named[0] = []int{3000, 9000, 400, 300} },
+	}, { // Test 87: S1 a group's window with one fade.
+		WantRules: []string{"S1"}, Change: func(in *SceneCheck) { testGroup(in).Named[0] = []int{3000, 9000, 400} },
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
@@ -1244,6 +1248,84 @@ func TestRowsFileRoundTrip(t *testing.T) {
 			t.Errorf("%s: writing the rows back changes the file", path)
 		}
 	}
+}
+
+// TestSceneFileKeepsEveryValue checks that the server serves every value a shipped scene file holds.
+// Decoding into a fixed-length array drops extra numbers without an error, so a window's own fades
+// could be lost between the file and the page.
+func TestSceneFileKeepsEveryValue(t *testing.T) {
+	t.Parallel()
+	paths, err := filepath.Glob("../../data/scenes/*/" + sceneFileName)
+	if err != nil || len(paths) == 0 {
+		t.Fatalf("no scene files: %v", err)
+	}
+	for _, path := range paths {
+		sc, _, err := ReadScene(path)
+		if err != nil {
+			t.Fatalf("%s: %v", path, err)
+		}
+		served, err := json.Marshal(sc)
+		if err != nil {
+			t.Fatalf("%s: %v", path, err)
+		}
+		file, err := os.ReadFile(path)
+		if err != nil {
+			t.Fatalf("%s: %v", path, err)
+		}
+		if diff := cmp.Diff(filled(t, file), filled(t, served)); diff != "" {
+			t.Errorf("%s: served scene parts from the file (-file +served):\n%s", path, diff)
+		}
+	}
+}
+
+// filled decodes JSON and drops every empty member of an object, since the server leaves those out.
+func filled(t *testing.T, data []byte) any {
+	t.Helper()
+	var v any
+	if err := json.Unmarshal(data, &v); err != nil {
+		t.Fatalf("decode: %v", err)
+	}
+	var walk func(any) any
+	walk = func(v any) any {
+		switch v := v.(type) {
+		case map[string]any:
+			out := map[string]any{}
+			for k, x := range v {
+				switch x := walk(x).(type) {
+				case nil:
+				case bool:
+					if x {
+						out[k] = x
+					}
+				case float64:
+					if x != 0 {
+						out[k] = x
+					}
+				case string:
+					if x != "" {
+						out[k] = x
+					}
+				case []any:
+					if len(x) > 0 {
+						out[k] = x
+					}
+				case map[string]any:
+					if len(x) > 0 {
+						out[k] = x
+					}
+				}
+			}
+			return out
+		case []any:
+			out := make([]any, len(v))
+			for i, x := range v {
+				out[i] = walk(x)
+			}
+			return out
+		}
+		return v
+	}
+	return walk(v)
 }
 
 // TestGradeJSON checks grades read from numbers and strings and write back the same way.

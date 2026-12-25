@@ -233,7 +233,7 @@ name that reads. Its pieces show no names of their own while it shows. A group m
 battery, which has no name of its own. It may hold a single piece that has one, which gives that
 body another name for a while, as a wing of the army goes by its place first and by its regiment
 later. With `"wideLabel": true` it may hold a single piece that has none, which names that body on a
-desk and not on a phone.
+desk and not on a phone. A group's window may set its own fades, as a unit's does.
 
 A phone has room for about five names at once and a desk for nine. A place or a group with
 `"wideLabel": true` shows its name only on a screen wider than a phone, as a held line's does. A

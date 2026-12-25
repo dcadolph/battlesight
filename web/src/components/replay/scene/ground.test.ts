@@ -6,7 +6,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { FLOOR_SLACK_M, addPeriodLayers, applyTerrain, floorBounds, groundKey, groundStyle } from './ground.ts';
+import { FLOOR_SLACK_M, addPeriodLayers, applyTerrain, floorBounds, groundKey, groundStyle, redrawGround } from './ground.ts';
 import type { MinMax, PeriodBundle } from './ground.ts';
 
 // The period patterns paint on a canvas, so a context that takes any call stands in for one.
@@ -111,4 +111,34 @@ test('two chapters on one ground share a key, and a change of ground or rivers c
   assert.notEqual(groundKey(field), groundKey({ ...field, scale: 'region' }));
   assert.notEqual(groundKey(field), groundKey({ ...field, rivers: 'rivers.geojson' }));
   assert.notEqual(groundKey(field), groundKey({ ...field, low: 90, high: 650 }));
+});
+
+test('the hillshade lights stay put on the ground, turned as asked, and a turn is another ground', () => {
+  const g = { low: 140, high: 185 } as Parameters<typeof groundStyle>[0];
+  const paint = (turn?: number) => (groundStyle(g, undefined, undefined, turn).layers.find((l) => l.id === 'shade') as unknown as { paint: Record<string, unknown> }).paint;
+  const cases: [string, number | undefined, number[]][] = [
+    ['north up', undefined, [315, 280, 350]],
+    ['turned past north', 210, [165, 130, 200]],
+    ['turned the other way', -300, [15, 340, 50]],
+  ];
+  for (const [name, turn, want] of cases) {
+    assert.equal(paint(turn)['hillshade-illumination-anchor'], 'map', name);
+    assert.deepEqual(paint(turn)['hillshade-illumination-direction'], want, name);
+  }
+  assert.equal(groundKey(g), groundKey(g, 0));
+  assert.notEqual(groundKey(g), groundKey(g, 210));
+});
+
+test('kept ground tiles are drawn again only when the zoom enters another quarter level', () => {
+  let zoom = 14.1, freed = 0;
+  const map = { getZoom: () => zoom, terrain: { tileManager: { freeRtt: () => { freed++; } } } } as unknown as Parameters<typeof redrawGround>[0];
+  let step = redrawGround(map, NaN);
+  assert.equal(freed, 1);
+  for (const [z, want] of [[14.2, 1], [14.3, 2], [14.3, 2], [15, 3], [14.9, 4]]) {
+    zoom = z;
+    step = redrawGround(map, step);
+    assert.equal(freed, want, `zoom ${z}`);
+  }
+  const flat = { getZoom: () => 14, terrain: null } as unknown as Parameters<typeof redrawGround>[0];
+  assert.equal(redrawGround(flat, 0), 56);
 });

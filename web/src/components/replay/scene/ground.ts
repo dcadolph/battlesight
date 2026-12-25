@@ -45,12 +45,19 @@ function dem(maxzoom = 15, tiles = SHARED_HEIGHTS): maplibregl.RasterDEMSourceSp
  * about 25 m a pixel they average into a smooth ramp. */
 const COAST_MAXZOOM = 12;
 
-/** shadeLayer is the three-light hillshade over the second height source. */
-function shadeLayer(): LayerSpecification {
+/** LIGHTS are the compass directions the hillshade's three lights come from, in degrees, on a
+ * ground whose camera opens looking north. */
+const LIGHTS = [315, 280, 350];
+
+/** shadeLayer is the three-light hillshade over the second height source. The lights stay put on the
+ * ground, turned by turn degrees. A light that follows the camera cannot work here: under the
+ * terrain mesh the map keeps each ground tile's picture, so after a turn the old tiles hold the old
+ * light beside new ones in the new, with a hard edge between them. */
+function shadeLayer(turn = 0): LayerSpecification {
   return {
     id: 'shade', type: 'hillshade', source: 'dem2', paint: {
       'hillshade-method': 'multidirectional', 'hillshade-exaggeration': 1.0,
-      'hillshade-illumination-direction': [315, 280, 350], 'hillshade-illumination-altitude': [32, 28, 40],
+      'hillshade-illumination-anchor': 'map', 'hillshade-illumination-direction': LIGHTS.map((d) => (((d + turn) % 360) + 360) % 360), 'hillshade-illumination-altitude': [32, 28, 40],
       'hillshade-highlight-color': ['#ffe2a8', '#ffd08f', '#c9dcff'],
       'hillshade-shadow-color': ['#0a1122', '#101a2c', '#0a1122'],
     },
@@ -102,9 +109,10 @@ function riverLayers(): LayerSpecification[] {
 }
 
 /** groundKey names what a ground's map style is built from, so two chapters whose keys match
- * share a map and a change of key swaps the style. The credit is not part of it. */
-export function groundKey(g: SceneGround): string {
-  return JSON.stringify([g.low, g.high, g.exaggeration, g.period ?? '', !!g.modern, g.heights ?? '', g.scale ?? 'field', g.rivers ?? '']);
+ * share a map and a change of key swaps the style. turn is how far its lights are turned. The credit
+ * is not part of it. */
+export function groundKey(g: SceneGround, turn = 0): string {
+  return JSON.stringify([turn, g.low, g.high, g.exaggeration, g.period ?? '', !!g.modern, g.heights ?? '', g.scale ?? 'field', g.rivers ?? '']);
 }
 
 /** groundStyle returns the map style: background, height tint, and hillshade. A coastal ground,
@@ -113,8 +121,8 @@ export function groundKey(g: SceneGround): string {
  * height tiles, at heights, reads all three sources from them at full depth. A ground with rivers
  * draws the river lines read from that address over the hillshade. The tint's ramp runs from the
  * ground's own low to its high, so a region ground sets one for its mountains and a field for its
- * ridges. */
-export function groundStyle(ground: SceneGround, heights?: string, rivers?: string): StyleSpecification {
+ * ridges. turn turns the hillshade's lights, in degrees. */
+export function groundStyle(ground: SceneGround, heights?: string, rivers?: string, turn = 0): StyleSpecification {
   const relief = [
     'interpolate', ['linear'], ['elevation'],
     ...RAMP.flatMap(([u, c]) => [ground.low + u * (ground.high - ground.low), c]),
@@ -131,7 +139,7 @@ export function groundStyle(ground: SceneGround, heights?: string, rivers?: stri
     layers: [
       { id: 'bg', type: 'background', paint: { 'background-color': '#33452a' } },
       { id: 'tint', type: 'color-relief', source: coast ? 'dem2' : 'dem', paint: { 'color-relief-color': relief, 'color-relief-opacity': 1 } },
-      shadeLayer(),
+      shadeLayer(turn),
       ...(coast ? [shoreLayer()] : []),
       ...(rivers ? riverLayers() : []),
     ] as LayerSpecification[],
@@ -493,4 +501,17 @@ export function applyTerrain(map: maplibregl.Map, overhead: boolean, floor = tru
     t.getMinMaxElevation = floorBounds(t.getMinMaxElevation.bind(t));
     floored.add(t);
   }
+}
+
+/** GROUND_STEPS is how many times in one zoom level the kept ground tiles are drawn again. */
+const GROUND_STEPS = 4;
+
+/** redrawGround drops the pictures the map keeps of its ground tiles once the zoom has passed into
+ * another step, and returns the step. The map draws a tile's woods, roads, and streams at the zoom it
+ * had when the tile came in and keeps that picture, so tiles from before and after a zoom stand side
+ * by side with trees and roads of two sizes. */
+export function redrawGround(map: maplibregl.Map, was: number): number {
+  const step = Math.floor(map.getZoom() * GROUND_STEPS);
+  if (step !== was) (map as unknown as { terrain?: { tileManager?: { freeRtt?: () => void } } | null }).terrain?.tileManager?.freeRtt?.();
+  return step;
 }

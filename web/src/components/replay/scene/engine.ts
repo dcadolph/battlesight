@@ -335,6 +335,11 @@ export function camAt(ch: Chapter, t: number, mode: CamMode, widthPx: number): R
   return rig;
 }
 
+/** openingBearing returns the bearing a chapter's story camera opens on, in whole degrees. */
+export function openingBearing(ch: Chapter): number {
+  return Math.round(camAt(ch, 0, 'story', NARROW_REF_PX).b);
+}
+
 /** stageFit returns the zoom to add to a view framed for a stage lostPx taller, so what showed from
  * that stage's top down to its caption still shows on one stagePx tall. captionPx is the height the
  * caption keeps at the stage's foot. It is never above 0. */

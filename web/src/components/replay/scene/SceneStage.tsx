@@ -36,13 +36,13 @@ import { SCENE_BAR_PHONE, SCENE_ROW } from '../../../lib/phoneLayout';
 import { drawFrame, newFrameState } from './draw';
 import { kitDrawn, kitSwitch, loadKitArt, onKitArt } from './draw-kit';
 import type { FrameState, Hotspot } from './draw';
-import { camAt, groundOf, stageFit, tiltWeight } from './engine';
+import { camAt, groundOf, openingBearing, stageFit, tiltWeight } from './engine';
 import type { CamMode } from './engine';
 import { namedPeople, scrollToShow, spokenAt } from './people';
 import type { Named } from './people';
 import { reachStop, seek } from './seek';
 import FarCard from './FarCard';
-import { addPeriodLayers, applyTerrain, groundKey, groundStyle, TERRAIN_EXAGGERATION, WARM_WASH } from './ground';
+import { addPeriodLayers, applyTerrain, groundKey, groundStyle, redrawGround, TERRAIN_EXAGGERATION, WARM_WASH } from './ground';
 import type { PeriodBundle } from './ground';
 import { registerMender, mendedURL } from './heights';
 import { makeProjector } from './project';
@@ -152,6 +152,8 @@ interface Loop {
   projections: number;
   /** ground is the key of the ground the map's style is built from. */
   ground: string;
+  /** groundStep is the zoom step the map's kept ground tiles were last drawn at. */
+  groundStep: number;
   /** swapping is true from a change of chapter until the new view's tiles are in. Scene time
    * holds and the veil covers the map while it is. */
   swapping: boolean;
@@ -196,10 +198,10 @@ function groundURL(battleId: string, file: string | undefined): string | undefin
   return file ? `${window.location.origin}/scenes/${battleId}/${file}` : undefined;
 }
 
-/** styleFor returns the map style a ground is drawn with. Its height tiles load through the
- * mender, so a height outside the ground's range counts as missing. */
-function styleFor(battleId: string, g: SceneGround): maplibregl.StyleSpecification {
-  const style = groundStyle(g, g.heights ? `${groundURL(battleId, g.heights)}/{z}/{x}/{y}.png` : undefined, groundURL(battleId, g.rivers));
+/** styleFor returns the map style a ground is drawn with, its lights turned by turn degrees. Its
+ * height tiles load through the mender, so a height outside the ground's range counts as missing. */
+function styleFor(battleId: string, g: SceneGround, turn: number): maplibregl.StyleSpecification {
+  const style = groundStyle(g, g.heights ? `${groundURL(battleId, g.heights)}/{z}/{x}/{y}.png` : undefined, groundURL(battleId, g.rivers), turn);
   for (const src of Object.values(style.sources)) {
     if (src.type === 'raster-dem' && src.tiles) src.tiles = src.tiles.map((t) => mendedURL(t, g));
   }
@@ -407,6 +409,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
     firstFrames: [],
     projections: 0,
     ground: '',
+    groundStep: NaN,
     swapping: false,
     swaps: 0,
     shown: '',
@@ -672,7 +675,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
     const ch0 = chRef.current ?? scene.chapters[0];
     const g0 = groundOf(scene, ch0);
     const L = loop.current;
-    L.ground = groundKey(g0);
+    L.ground = groundKey(g0, openingBearing(ch0));
     L.shown = ch0.id;
     const v0 = viewAt(ch0, L, mapEl.current.clientWidth);
     registerMender(maplibregl.addProtocol);
@@ -685,7 +688,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
       maxPitch: 70,
       attributionControl: false,
       fadeDuration: 0,
-      style: styleFor(battleId, g0),
+      style: styleFor(battleId, g0, openingBearing(ch0)),
       pixelRatio: devicePixelRatio || 1,
     });
     mapRef.current = map;
@@ -817,7 +820,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
     if (!scene || !chapter || !map || !L.ready) return;
     if (chapter.id === L.shown) return;
     L.shown = chapter.id;
-    const g = groundOf(scene, chapter), key = groundKey(g);
+    const g = groundOf(scene, chapter), turn = openingBearing(chapter), key = groundKey(g, turn);
     L.swapping = true;
     const token = ++L.swaps;
     const lift = () => {
@@ -846,7 +849,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
     // has a projection, which throws. The veil is up, so the mesh goes until dressGround lays it
     // again.
     if (map.getTerrain()) map.setTerrain(null);
-    map.setStyle(styleFor(battleId, g), { diff: false });
+    map.setStyle(styleFor(battleId, g, turn), { diff: false });
   }, [scene, chapter, battleId, dressGround]);
 
   // Each chapter gets its own narration, and opens at its start with fresh labels.
@@ -944,6 +947,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
         const v = viewAt(ch, L, map.getContainer().clientWidth);
         map.jumpTo({ center: v.c, zoom: v.z, pitch: v.p, bearing: v.b });
       }
+      L.groundStep = redrawGround(map, L.groundStep);
       if (L.ready) map.triggerRepaint();
       const n = narrRef.current;
       if (n) L.t = n.sync(ch.sentences, L.t, moving ? dt * L.rate : 0, L.playing && !L.swapping, L.rate, ch.endMs);

@@ -6,7 +6,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { camAt, stageFit } from './engine.ts';
+import { camAt, openingBearing, stageFit } from './engine.ts';
 import type { Chapter, Rig } from './types.ts';
 
 /** rig returns an overhead rig at zoom z with an optional narrow pull. */
@@ -92,4 +92,10 @@ test('two moves with a rest between them each ease on their own', () => {
   assert.equal(x(3000), 5);
   assert.equal(x(3250), 5);
   assert.ok(x(3050) === 5 && 5 - x(2950) < 0.02, 'it stops at the wide frame');
+});
+
+test('a chapter opens on its first view\'s overhead bearing, however its tilted views turn', () => {
+  const ch = chapter();
+  ch.camera.views.wide = { top: { ...rig(13), b: 210 }, tilt: { ...rig(13), b: -150 } };
+  assert.equal(openingBearing(ch), 210);
 });

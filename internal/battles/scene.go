@@ -602,8 +602,9 @@ type GroupName struct {
 	Pieces []string `json:"pieces,omitempty"`
 	// Guns holds the ids of the batteries the name stands for.
 	Guns []string `json:"guns,omitempty"`
-	// Named holds the windows when the name shows.
-	Named [][2]int `json:"named"`
+	// Named holds the windows when the name shows, each a start and an end, or those and the two
+	// fades in ms.
+	Named [][]int `json:"named"`
 }
 
 // MarchRoute is a column's march, drawn as a headed ribbon along the towns it reached. Each town is

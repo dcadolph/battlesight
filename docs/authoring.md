@@ -190,7 +190,8 @@ ground for the rest of the chapter.
 A chapter's `groups` give one name to several bodies: `{ "id": "longstreet", "name": "Longstreet's men",
 "pieces": ["mclaws", "hood"], "named": [[109400, 115864]] }`. The name stands beside the box around
 them at full strength, however faint the bodies are drawn, so a pair drawn at 45 percent keeps a
-name that reads. Its pieces show no names of their own while it shows.
+name that reads. Its pieces show no names of their own while it shows. A window may set its own
+fades, as a unit's does.
 
 A gun may be `taken`: `{ "t": 51300, "side": "c", "row": "rt-benning-report" }` turns the
 battery to the taking side's color over 600 ms at `t`. The taking cites its own row or ruling,

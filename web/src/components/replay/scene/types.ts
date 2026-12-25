@@ -119,8 +119,8 @@ export interface GroupName {
   pieces?: string[];
   /** The ids of the batteries the name stands for. */
   guns?: string[];
-  /** Windows as [from, to] when the name shows. */
-  named: [number, number][];
+  /** Windows when the name shows: [from, to], or [from, to, in, out] with its own fades in ms. */
+  named: ([number, number] | [number, number, number, number])[];
 }
 
 /** A column's march, drawn as a headed ribbon along the towns it reached. Each town is placed and

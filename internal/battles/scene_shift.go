@@ -111,6 +111,9 @@ func ShiftScene(sc Scene, sh Shift) (Scene, error) {
 	}
 	for i := range ch.Groups {
 		for k := range ch.Groups[i].Named {
+			if len(ch.Groups[i].Named[k]) < 2 {
+				continue
+			}
 			mv(&ch.Groups[i].Named[k][0])
 			mv(&ch.Groups[i].Named[k][1])
 		}

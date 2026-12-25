@@ -225,6 +225,23 @@ func checkTimes(ch Chapter, add adder) {
 			add("S1", fmt.Sprintf("%s/sentence %d", ch.ID, i), "sentences do not rise in time")
 		}
 	}
+	// A name's window holds a start and an end, or those and both of its fades.
+	named := func(id string, ws [][]int) {
+		for _, n := range ws {
+			if len(n) != 2 && len(n) != 4 {
+				add("S1", ch.ID+"/"+id, "named window %v needs a start and an end, and both fades or neither", n)
+				continue
+			}
+			in(id+" named", n[0])
+			in(id+" named", n[1])
+			if n[1] < n[0] {
+				add("S1", ch.ID+"/"+id, "named window %d to %d runs backward", n[0], n[1])
+			}
+			if len(n) == 4 && (n[2] <= 0 || n[3] <= 0 || n[2]+n[3] > n[1]-n[0]) {
+				add("S1", ch.ID+"/"+id, "named window %d to %d does not fit fades of %d and %d ms", n[0], n[1], n[2], n[3])
+			}
+		}
+	}
 	for _, p := range ch.Pieces {
 		for i, k := range p.Keys {
 			in(p.ID, k.T)
@@ -242,20 +259,7 @@ func checkTimes(ch Chapter, add adder) {
 				add("S1", ch.ID+"/"+p.ID, "state %s ends before it starts", s.Kind)
 			}
 		}
-		for _, n := range p.Named {
-			if len(n) != 2 && len(n) != 4 {
-				add("S1", ch.ID+"/"+p.ID, "named window %v needs a start and an end, and both fades or neither", n)
-				continue
-			}
-			in(p.ID+" named", n[0])
-			in(p.ID+" named", n[1])
-			if n[1] < n[0] {
-				add("S1", ch.ID+"/"+p.ID, "named window %d to %d runs backward", n[0], n[1])
-			}
-			if len(n) == 4 && (n[2] <= 0 || n[3] <= 0 || n[2]+n[3] > n[1]-n[0]) {
-				add("S1", ch.ID+"/"+p.ID, "named window %d to %d does not fit fades of %d and %d ms", n[0], n[1], n[2], n[3])
-			}
-		}
+		named(p.ID, p.Named)
 	}
 	for _, e := range ch.Effects {
 		in("effect "+e.Kind, e.T)
@@ -281,7 +285,7 @@ func checkTimes(ch Chapter, add adder) {
 		windows("mark "+m.ID+" labels", m.Labels)
 	}
 	for _, g := range ch.Groups {
-		windows("group "+g.ID+" named", g.Named)
+		named(g.ID, g.Named)
 	}
 	for _, g := range ch.Guns {
 		if g.Taken != nil {
@@ -966,7 +970,7 @@ func checkGroup(ch Chapter, g GroupName, add adder) {
 		}
 		for _, n := range p.Named {
 			for _, w := range g.Named {
-				if len(n) > 1 && n[0] < w[1] && w[0] < n[1] {
+				if len(n) > 1 && len(w) > 1 && n[0] < w[1] && w[0] < n[1] {
 					add("S11", where, "piece %q shows its own name from %d to %d, inside the group's window", id, n[0], n[1])
 				}
 			}
@@ -984,7 +988,7 @@ func checkGroup(ch Chapter, g GroupName, add adder) {
 		}
 		side = q.Side
 		for _, w := range g.Named {
-			if q.Come != nil && w[0] < q.Come[1] || q.Gone != nil && w[1] > q.Gone[0] {
+			if len(w) > 1 && (q.Come != nil && w[0] < q.Come[1] || q.Gone != nil && w[1] > q.Gone[0]) {
 				add("S11", where, "the name shows from %d to %d, while battery %q is not in place", w[0], w[1], id)
 			}
 		}

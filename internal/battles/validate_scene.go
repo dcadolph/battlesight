@@ -1005,13 +1005,16 @@ func checkLabels(ch Chapter, add adder) {
 }
 
 // renames reports whether a group gives one piece another name for a while: the piece has a name of
-// its own that shows at some other time.
+// its own that shows at some other time, or another group gives it a different one.
 func renames(ch Chapter, g GroupName) bool {
 	if len(g.Pieces) != 1 || len(g.Guns) > 0 {
 		return false
 	}
+	id := g.Pieces[0]
 	return slices.ContainsFunc(ch.Pieces, func(p Piece) bool {
-		return p.ID == g.Pieces[0] && p.Name != "" && len(p.Named) > 0
+		return p.ID == id && p.Name != "" && len(p.Named) > 0
+	}) || slices.ContainsFunc(ch.Groups, func(o GroupName) bool {
+		return o.Name != g.Name && len(o.Pieces) == 1 && len(o.Guns) == 0 && o.Pieces[0] == id
 	})
 }
 

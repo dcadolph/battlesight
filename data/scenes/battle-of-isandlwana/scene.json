@@ -5100,8 +5100,7 @@
      "name": "24th Regiment",
      "pieces": [
       "co-north",
-      "co-south",
-      "pope"
+      "co-south"
      ],
      "wideLabel": true,
      "named": [
@@ -5124,7 +5123,8 @@
        84500,
        93228
       ]
-     ]
+     ],
+     "phoneLabel": true
     },
     {
      "id": "right-horn",

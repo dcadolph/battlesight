@@ -187,6 +187,8 @@ interface Shown extends NameSpot {
   slide?: number;
   /** faint marks a name that was too faint to see last frame. */
   faint?: boolean;
+  /** last is when the name was last laid out, so one that was away since is told from one that stayed. */
+  last?: number;
 }
 
 /** LONG_NAME_RANK is the rank of a name set along a ridge, road, or stream in a chapter with held
@@ -286,7 +288,7 @@ export class LabelLayer {
   /** flush lays out the queue against the chrome, the bodies, and the long thin marks in bands,
    * then draws what is not ground. A label keeps off a band, but a leader line may cross one. */
   flush(d: Drawer, chrome: Box[], bodies: Pt[][], bands: Pt[][] = []): void {
-    const now = performance.now(), step = this.clock ? Math.min(1, (now - this.clock) / 180) : 1;
+    const now = performance.now(), prev = this.clock, step = prev ? Math.min(1, (now - prev) / 180) : 1;
     this.clock = now;
     // A name with a planned spot goes before others of its rank, so none takes its place.
     const plans = new Map(this.queue.map((q) => [q, this.guide && planned(q) ? this.guide(q.key) : undefined]));
@@ -527,11 +529,13 @@ export class LabelLayer {
     const whole = wholeNames(found.map((l) => ({ ok: l.ok, group: l.q.o.group })));
     for (const [i, { q, dy, dx, lead, slid }] of found.entries()) {
       const ok = whole[i];
-      // A name too faint to see is not laid out and stands on its own point. It takes its first spot at once,
-      // so it is never seen to slide out from there.
-      const s: Shown = this.seen.get(q.key) ?? { v: ok ? 1 : 0, dy, dx, at: -Infinity, gx: 0, gy: 0 }, showing = !this.snap && s.v > 0.01 && !s.faint;
+      // A name too faint to see is not laid out and stands on its own point, and one that was away keeps its
+      // spot from before. Either takes its first spot at once, so it is never seen to slide out from there,
+      // and does not show there while it has none.
+      const s: Shown = this.seen.get(q.key) ?? { v: ok ? 1 : 0, dy, dx, at: -Infinity, gx: 0, gy: 0 }, fresh = !!s.faint || s.last !== prev, showing = !this.snap && s.v > 0.01 && !fresh;
       s.faint = (q.o.alpha ?? 1) <= FAINT;
-      s.v = this.snap ? (ok ? 1 : 0) : s.v + Math.max(-step, Math.min(step, (ok ? 1 : 0) - s.v));
+      s.last = now;
+      s.v = this.snap || (fresh && !ok) ? (ok ? 1 : 0) : s.v + Math.max(-step, Math.min(step, (ok ? 1 : 0) - s.v));
       if (ok) {
         takeSpot(s, dx, dy, now, showing);
         if (this.snap) s.gx = s.gy = 0;

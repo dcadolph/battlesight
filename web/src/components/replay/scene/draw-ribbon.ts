@@ -62,10 +62,8 @@ export interface RibbonLook {
 /** OPEN_PPM is where, in pixels per meter, a body's companies start to draw apart and where they stand
  * at their full room. */
 const OPEN_PPM: Pt = [0.72, 0.92];
-/** FILE_ROOM, COMPANY_ROOM and PART_ROOM are the ground between a body's companies side by side, as a
- * share of a company and its room, and RANK_ROOM the ground between one line and the next. */
-const FILE_ROOM = 0.3;
-const COMPANY_ROOM = 0.13;
+/** PART_ROOM is the ground between a solid body's parts, as a share of a part and its room, and RANK_ROOM
+ * the ground between one line of companies and the next. */
 const PART_ROOM = 0.035;
 const RANK_ROOM = 0.13;
 
@@ -129,10 +127,11 @@ export function ringOf(at: Grid, c: Cell): Pt[] {
   return [...acrossOf(at, c, c[2]), ...sideOf(at, c, c[1]).slice(1), ...acrossOf(at, c, c[3]).reverse().slice(1), ...sideOf(at, c, c[0]).reverse().slice(1)];
 }
 
-/** cellsOf returns the companies a ribbon stands in once open of their room is there, 0 to 1. */
-function cellsOf(p: Piece, open: number): Cell[] {
+/** cellsOf returns the companies a ribbon stands in once open of their room is there, 0 to 1. The room
+ * side by side is gap. */
+function cellsOf(p: Piece, open: number, gap: number): Cell[] {
   if (open <= 0) return [WHOLE];
-  const n = companiesOf(p), side = open * (p.grain === 'companies' ? COMPANY_ROOM : p.grain === 'parts' ? 0 : FILE_ROOM), rows = p.grain === 'companies' ? 1 : RANKS;
+  const n = companiesOf(p), side = open * gap, rows = p.grain === 'companies' ? 1 : RANKS;
   const back = open * (p.grain === 'parts' ? PART_ROOM * RANKS : RANK_ROOM), out: Cell[] = [];
   // The room lies between the companies, so the body keeps its whole length and depth.
   const cut = (i: number, of: number, room: number): Pt => [(i * (1 + room / of)) / of, (i * (1 + room / of) + 1 - (room * (of - 1)) / of) / of];
@@ -155,7 +154,7 @@ export function drawRibbon(d: Drawer, p: Piece, r: RibbonAt, body: Outline, look
     return;
   }
   const at = gridOf(d, body, p, r, look.seed, t), open = look.closed ? 0 : seg(d.ppm, ...OPEN_PPM), b = p.breaks?.some((q) => t > q.from) ? { p, at, ink, t, seed: look.seed, round: 0 } : undefined;
-  const { whole: cells, blocks } = b && open > 0 ? splitCells(b, cellsOf(p, open), open) : { whole: cellsOf(p, open), blocks: [] };
+  const { whole: cells, blocks } = b && open > 0 ? splitCells(b, cellsOf(p, open, r.gap), open) : { whole: cellsOf(p, open, r.gap), blocks: [] };
   const rings = b && open <= 0 ? [roughRing(d, b)] : [...cells.map((c) => ringOf(at, c)), ...blocks];
   d.trace(rings, true); g.fill(); g.shadowColor = 'transparent';
   if (p.grain === 'companies') drawTones(d, p, at, cells, tint(ink.second));

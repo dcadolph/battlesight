@@ -21,6 +21,10 @@ const (
 	ribbonTurnMs = 1500
 	// ribbonStepMs is how often S23 looks at two enemy bodies.
 	ribbonStepMs = 250
+	// ribbonLeastGap and ribbonMostGap bound a key's gap: the ground open between a ribbon's
+	// companies, as a share of a company and its room.
+	ribbonLeastGap = 0.1
+	ribbonMostGap  = 0.8
 	// ribbonTouchM2 is the ground two enemy bodies may share before one stands in the other.
 	ribbonTouchM2 = 1.0
 )
@@ -38,14 +42,15 @@ var (
 // checkRibbon applies S23 to one ribbon: it has a grain, and each key gives seven points that run
 // along its front and seven depths, which its len and depth agree with. A key that changes the side
 // it faces changes nothing else and leaves the light line time to come up, so the body turns before
-// it steps off. It only fights, breaks, or surrenders. No other piece has any of these fields.
+// it steps off. A gap stands between companies, so a solid body has none. It only fights, breaks, or
+// surrenders. No other piece has any of these fields.
 func checkRibbon(where string, p Piece, add adder) {
 	if p.Kind != ribbonKind {
 		if p.Grain != "" || slices.ContainsFunc(p.Keys, func(k Key) bool {
-			return k.Front != nil || k.Depths != nil || k.Faces != ""
+			return k.Front != nil || k.Depths != nil || k.Faces != "" || k.Gap != 0
 		}) {
-			add("S23", where, "a %s has a grain, a front, depths, or a side it faces; only a ribbon does",
-				p.Kind)
+			add("S23", where,
+				"a %s has a grain, a front, depths, a gap, or a side it faces; only a ribbon does", p.Kind)
 		}
 		return
 	}
@@ -55,6 +60,10 @@ func checkRibbon(where string, p Piece, add adder) {
 	for i, k := range p.Keys {
 		if !slices.Contains(ribbonFaces, k.Faces) {
 			add("S23", where, "key %d faces %q, which is not front, left, or right", i, k.Faces)
+		}
+		if k.Gap != 0 && (p.Grain == "parts" || k.Gap < ribbonLeastGap || k.Gap > ribbonMostGap) {
+			add("S23", where, "key %d has a gap of %g; a body of files or companies takes %g to %g", i,
+				k.Gap, ribbonLeastGap, ribbonMostGap)
 		}
 		if len(k.Front) != ribbonPoints || len(k.Depths) != ribbonPoints {
 			add("S23", where, "key %d has %d points and %d depths; a ribbon has %d of each", i,

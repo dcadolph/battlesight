@@ -138,6 +138,14 @@ func TestValidateRibbon(t *testing.T) { //nolint:funlen // Test function.
 			gray.Lit = [][2]int{{1000, 4000}}
 			gray.States = append(gray.States, PieceState{Kind: "broken", From: 15500, To: 18000})
 		},
+	}, { // Test 23: A body of files that closes up from an open gap passes.
+		Change: func(blue, _ *Piece) { blue.Grain, blue.Keys[0].Gap = "files", 0.5 },
+	}, { // Test 24: S23 a gap with no company left between.
+		WantRules: []string{"S23"}, Change: func(blue, _ *Piece) { blue.Keys[0].Gap = 0.9 },
+	}, { // Test 25: S23 a gap in a solid body.
+		WantRules: []string{"S23"}, Change: func(blue, _ *Piece) {
+			blue.Grain, blue.Keys[0].Gap = "parts", 0.5
+		},
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {

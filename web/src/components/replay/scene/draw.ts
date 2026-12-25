@@ -7,9 +7,11 @@
 import { cutLine, inView } from './behind';
 import { bodyPoints, firesBack, firingAt, firingGap, frontPoint } from './body';
 import type { Outline } from './body';
+import { CAMP_KIND } from './camps';
 import { cardAlpha, cardEnd, cardFrames, cardShift } from './card';
 import { EDGE_COVER_MS, edgesFor, edgeToward, edgeWordAlpha, nextEdgeSpot, shareEdges } from './compass';
 import type { Edge, EdgeName, EdgeSpot } from './compass';
+import { drawCamps, drawCities, drawRuins, nameCamps } from './draw-camps';
 import { drawHeldLines } from './draw-held';
 import { heldInk, type HeldRun, heldView } from './held';
 import { HIDDEN, isSaid, SAID_PLACE_RANK, SAID_RANK, SAID_TOWN_RANK, UNIT_RANK, WORKS_RANK } from './lookahead';
@@ -1270,7 +1272,7 @@ export function drawGround(d: Drawer, L: LabelLayer, ch: Chapter, t: number, f: 
         const [x, y] = d.P(c[0] + 70, c[1] + 10);
         L.add(d, fx.label, x + 34, y, { serif: true, caps: true, size: 10.5, alpha: la }, 1);
       }
-    } else if (!isPlot(fx) && fx.at && fx.label && la > 0) {
+    } else if (!isPlot(fx) && fx.kind !== CAMP_KIND && fx.at && fx.label && la > 0) {
       const lines = placeNameLines(d, fx);
       const o: LabelOpts = { ...PLACE_NAME, alpha: la, group: lines.length > 1 ? fx.id : undefined };
       const spoken = fx.kind === 'label' && lines.length === 1 && !!said?.has(fx.label);
@@ -1850,6 +1852,10 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   const dust = dustOver(d, ch, f, t);
   if (dust) layDust(d, dust);
   drawHeldLines(d, L, ch, t, f, states, (side) => sideInk(scene, side));
+  const inkOf = (side: string) => ribbonInk(scene.sides[side], sideInk(scene, side), false);
+  drawCamps(d, ch, t, f, inkOf);
+  drawRuins(d, ch);
+  drawCities(d, ch, t, inkOf);
   drawGround(d, L, ch, t, f);
   // Edge light: dim the ground a little away from the middle, under every piece and
   // label, so a unit near the edge keeps its contrast.
@@ -1884,8 +1890,10 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
     const st = states.get(p.id)!, k0 = p.keys[0], s = toXY(f, [k0.lat, k0.lon]);
     const a = (st.face * Math.PI) / 180, ca = Math.cos(a), sa = Math.sin(a);
     const hx = st.x - (st.depth / 2) * ca, hy = st.y - (st.depth / 2) * sa;
-    if (Math.hypot(hx - s[0], hy - s[1]) < 40) continue;
-    const br = brokenAt(p), wa = br !== undefined && t > br ? lerp(0.34, 0.13, seg(t, br, br + 1500)) : 0.34;
+    // A deep body's rear lies far behind its place before it has stepped off, and its trail fades with it.
+    const deep = shapes.has(p.id);
+    if (Math.hypot(hx - s[0], hy - s[1]) < 40 || (deep && Math.hypot(st.x - s[0], st.y - s[1]) < st.depth / 2 + 40)) continue;
+    const br = brokenAt(p), wa = (br !== undefined && t > br ? lerp(0.34, 0.13, seg(t, br, br + 1500)) : 0.34) * (deep ? st.alpha : 1);
     const [walked] = d.cut([s, [hx, hy]]);
     if (!walked) continue;
     const [a0, a1] = walked, gr = g.createLinearGradient(a0[0], a0[1], a1[0], a1[1]), rgb = p.kind === 'mass' || shapes.has(p.id) ? sideInk(scene, p.side).join(',') : routColors(p.side).wake;
@@ -2207,6 +2215,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   }
 
   nameGroups(d, L, ch, t, said, panels);
+  nameCamps(d, L, ch, t, f, said, panels);
 
   // While the title shows, the labels under it give way, so no place or unit name prints through
   // it.

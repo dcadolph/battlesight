@@ -350,6 +350,9 @@ type Key struct {
 	Depths []float64 `json:"depths,omitempty"`
 	// Faces is the side a ribbon meets the enemy with: front, left, or right. It is front when empty.
 	Faces string `json:"faces,omitempty"`
+	// Gap is the ground open between a ribbon's companies side by side, as a share of a company and
+	// its room, or 0 where they stand as close as its grain does.
+	Gap float64 `json:"gap,omitempty"`
 	// Row is the source row the key is read from.
 	Row string `json:"row,omitempty"`
 	// Ruling is the owner ruling that set the key when no row does.
@@ -398,7 +401,8 @@ type Fixture struct {
 	// ID is the fixture id, unique within the chapter.
 	ID string `json:"id"`
 	// Kind is the fixture kind, such as trench, wall, copse, house, or a side's fire-trench,
-	// antitank-wall, or wire, or a track cut into the ground, or the tents of a camp.
+	// antitank-wall, or wire, or a track cut into the ground, or the tents of a camp, or a camp's
+	// outline, or a town in ruins.
 	Kind string `json:"kind"`
 	// Line holds the fixture's points when it is a line or an area.
 	Line []LatLon `json:"line,omitempty"`
@@ -418,9 +422,13 @@ type Fixture struct {
 	Row string `json:"row,omitempty"`
 	// Ruling is the owner ruling that set the fixture when no row does.
 	Ruling string `json:"ruling,omitempty"`
-	// Side is the side whose work a fire trench, antitank wall, or wire is, or whose held line
-	// it is, which sets its color.
+	// Side is the side whose work a fire trench, antitank wall, or wire is, or whose held line or
+	// camp it is, which sets its color.
 	Side string `json:"side,omitempty"`
+	// Size is how wide a camp is along its front and how deep behind it, in meters.
+	Size *[2]float64 `json:"size,omitempty"`
+	// Facing is the way a camp's front faces, in degrees with 0 east and 90 north.
+	Facing float64 `json:"facing,omitempty"`
 	// Role is held when the line is the position a side holds, drawn in its side color, or empty
 	// for works. A held line has no kind.
 	Role string `json:"role,omitempty"`
@@ -430,14 +438,16 @@ type Fixture struct {
 	Wedge *PlotWedge `json:"wedge,omitempty"`
 	// Graves is how many a burial plot holds when it is full: one headstone each.
 	Graves int `json:"graves,omitempty"`
-	// Laid is the window in which a burial plot's outline draws on, a track is cut, or a camp's tents
-	// go up. Absent, it is there from the chapter's start.
+	// Laid is the window in which a burial plot's or a camp's outline draws on, a track is cut, or a
+	// camp's tents go up. Absent, it is there from the chapter's start.
 	Laid *[2]int `json:"laid,omitempty"`
-	// Gone is the window in which a camp's tents come down, after which the ground is bare.
+	// Gone is the window in which a camp's tents come down, or a trail or a camp's outline fades,
+	// after which the ground is bare.
 	Gone *[2]int `json:"gone,omitempty"`
 	// Fills holds a burial plot's rises in rising time. Between them the plot holds its share.
 	Fills []PlotFill `json:"fills,omitempty"`
-	// Lit holds the windows when a trench draws brighter, while a sentence speaks of it.
+	// Lit holds the windows when a trench draws brighter, or a ring runs out from a city, while a
+	// sentence speaks of it.
 	Lit [][2]int `json:"lit,omitempty"`
 }
 

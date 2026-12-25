@@ -1,7 +1,7 @@
 {
  "note": "Meters about the point where the battle line meets the right bank of the river. x runs along the line away from the river, and y up behind the Romans. Times are ms of the chapter at the planned voice speed, hung again on the sentences once the voice is recorded. Shapes and places are ours unless a basis says otherwise. The placing is one slide along the bank and one turn, from scripts/fit_plan.py, and every body takes it.",
  "placing": {"start": [41.31382, 16.17221], "startUp": 25, "slideM": 140, "turnDeg": 12.5, "bankM": 90, "origin": [41.31359, 16.174126], "up": 37.5, "steepest": {"foot": 2.96, "river horse": 9.62, "open horse": 2.9}},
- "camps": {"roman-main": [-900, 2400], "roman-small": [600, 1500], "hannibal": [-1000, 100]},
+ "camps": {"roman-main": [-900, 2400], "roman-small": [760, 1640], "hannibal": [-1060, -40]},
  "crossings": {"roman": [[-115, 1840]], "hannibal": [[-248, -342], [-365, -499]]},
  "units": {
   "legions": {
@@ -12,7 +12,11 @@
    "basis": "57,000 heavy foot a little over 30 deep, about a mile wide (Samuels 1990, p. 21 to 22). Depth 220 m counts three lines with gaps: ours. Its rear corners give way as the horse reach them: ours",
    "keys": {
     "1": [
-     {"t": 87700, "front": [[420, 300], [695, 300], [970, 300], [1245, 300], [1520, 300], [1795, 300], [2070, 300]], "depths": [220, 220, 220, 220, 220, 220, 220]}
+     {"t": 79300, "front": [[90, 800], [475, 800], [860, 800], [1245, 800], [1630, 800], [2015, 800], [2400, 800]], "depths": [220, 220, 220, 220, 220, 220, 220]},
+     {"t": 89500, "front": [[90, 800], [475, 800], [860, 800], [1245, 800], [1630, 800], [2015, 800], [2400, 800]], "depths": [220, 220, 220, 220, 220, 220, 220]},
+     {"t": 91600, "front": [[420, 800], [695, 800], [970, 800], [1245, 800], [1520, 800], [1795, 800], [2070, 800]], "depths": [220, 220, 220, 220, 220, 220, 220]},
+     {"t": 91800, "front": [[420, 800], [695, 800], [970, 800], [1245, 800], [1520, 800], [1795, 800], [2070, 800]], "depths": [220, 220, 220, 220, 220, 220, 220]},
+     {"t": 94500, "front": [[420, 300], [695, 300], [970, 300], [1245, 300], [1520, 300], [1795, 300], [2070, 300]], "depths": [220, 220, 220, 220, 220, 220, 220]}
     ],
     "2": [
      {"t": 0, "front": [[420, 300], [695, 300], [970, 300], [1245, 300], [1520, 300], [1795, 300], [2070, 300]], "depths": [220, 220, 220, 220, 220, 220, 220]},
@@ -40,7 +44,10 @@
    "basis": "360 m for 2,400 horse (Goldsworthy, as given by Daly)",
    "keys": {
     "1": [
-     {"t": 80200, "at": [225, 330], "wide": 340, "deep": 60}
+     {"t": 79300, "at": [700, 480], "wide": 120, "deep": 170, "turn": -72.5},
+     {"t": 80600, "at": [700, 480], "wide": 120, "deep": 170, "turn": -72.5},
+     {"t": 82700, "at": [300, 356], "wide": 120, "deep": 170, "turn": -72.5},
+     {"t": 83500, "at": [225, 330], "wide": 340, "deep": 60}
     ],
     "2": [
      {"t": 0, "at": [225, 330], "wide": 340, "deep": 60},
@@ -60,7 +67,10 @@
    "basis": "3,600 horse, spread to 850 m so there is room to skirmish: ours. Which way they turn, and which way they run, is ours too",
    "keys": {
     "1": [
-     {"t": 80200, "at": [2620, 330], "wide": 850, "deep": 60}
+     {"t": 79300, "at": [1800, 480], "wide": 150, "deep": 340, "turn": 79.6},
+     {"t": 83600, "at": [1800, 480], "wide": 150, "deep": 340, "turn": 79.6},
+     {"t": 86000, "at": [2400, 370], "wide": 150, "deep": 340, "turn": 79.6},
+     {"t": 87000, "at": [2620, 330], "wide": 850, "deep": 60}
     ],
     "2": [
      {"t": 0, "at": [2620, 330], "wide": 850, "deep": 60},
@@ -89,7 +99,9 @@
    "basis": "ours",
    "keys": {
     "1": [
-     {"t": 87700, "at": [1245, 190], "wide": 1500, "deep": 50}
+     {"t": 79300, "at": [1245, 690], "wide": 1500, "deep": 50},
+     {"t": 91800, "at": [1245, 690], "wide": 1500, "deep": 50},
+     {"t": 94500, "at": [1245, 190], "wide": 1500, "deep": 50}
     ],
     "2": [
      {"t": 0, "at": [1245, 190], "wide": 1500, "deep": 50},
@@ -107,6 +119,12 @@
    "behind": "down",
    "basis": "no strength in the sources; drawn as wide as the infantry facing it and thin (Polybius 3.115, Livy 22.47): ours. Thickest in the middle, thinner toward the ends (Polybius 3.113): source",
    "keys": {
+    "1": [
+     {"t": 97000, "at": [-820, -190], "wide": 650, "deep": 130, "turn": -14.9},
+     {"t": 99077, "at": [-248, -342], "wide": 650, "deep": 130, "turn": -15},
+     {"t": 101745, "at": [486.3, -539.3], "wide": 650, "deep": 130, "turn": -15},
+     {"t": 103850, "at": [805, -625], "wide": 650, "deep": 130}
+    ],
     "2": [
      {"t": 0, "front": [[480, -560], [588, -560], [697, -560], [805, -560], [913, -560], [1022, -560], [1130, -560]], "depths": [130, 130, 130, 130, 130, 130, 130]},
      {"t": 6000, "front": [[480, -500], [735, -500], [990, -500], [1245, -500], [1500, -500], [1755, -500], [2010, -500]], "depths": [36, 46, 60, 70, 60, 46, 36]},
@@ -132,6 +150,12 @@
    "behind": "down",
    "basis": "no strength in the sources; 12,000 reached Italy two years before (Polybius 3.56). Column on each wing after Samuels p. 23. 110 by 420 m with gaps between companies: ours",
    "keys": {
+    "1": [
+     {"t": 97400, "at": [-860, -330], "wide": 110, "deep": 420, "turn": -108.9},
+     {"t": 99374, "at": [-365, -499], "wide": 110, "deep": 420, "turn": -118.6},
+     {"t": 102909, "at": [370, -1080], "wide": 110, "deep": 420, "turn": -64.2},
+     {"t": 105036, "at": [370, -770], "wide": 110, "deep": 420}
+    ],
     "2": [
      {"t": 0, "at": [370, -770], "wide": 110, "deep": 420},
      {"t": 6000, "at": [400, -730], "wide": 110, "deep": 420}
@@ -151,6 +175,13 @@
    "behind": "down",
    "basis": "as afrW",
    "keys": {
+    "1": [
+     {"t": 95700, "at": [-860, -330], "wide": 110, "deep": 420, "turn": -108.9},
+     {"t": 97535, "at": [-365, -499], "wide": 110, "deep": 420, "turn": -117.2},
+     {"t": 99110, "at": [0, -760], "wide": 110, "deep": 420, "turn": -108},
+     {"t": 102303, "at": [910, -767.3], "wide": 110, "deep": 420, "turn": -90.5},
+     {"t": 104408, "at": [1240, -770], "wide": 110, "deep": 420}
+    ],
     "2": [
      {"t": 0, "at": [1240, -770], "wide": 110, "deep": 420},
      {"t": 6000, "at": [2090, -730], "wide": 110, "deep": 420}
@@ -170,6 +201,12 @@
    "behind": "down",
    "basis": "10,000 horse in all (Polybius 3.114). The split is ours, and so are the way he rides behind the Romans and how wide he spreads",
    "keys": {
+    "1": [
+     {"t": 98900, "at": [-860, -330], "wide": 120, "deep": 220, "turn": -108.9},
+     {"t": 100735, "at": [-365, -499], "wide": 120, "deep": 220, "turn": -107.1},
+     {"t": 101451, "at": [-168.3, -552.9], "wide": 120, "deep": 220, "turn": -105.3},
+     {"t": 103556, "at": [150, -640], "wide": 220, "deep": 120}
+    ],
     "2": [
      {"t": 0, "at": [150, -640], "wide": 220, "deep": 120},
      {"t": 6000, "at": [180, -500], "wide": 280, "deep": 95},
@@ -213,6 +250,13 @@
    "behind": "down",
    "basis": "as hcav. When they strike and pull away, and the way they chase, are ours",
    "keys": {
+    "1": [
+     {"t": 93600, "at": [-860, -330], "wide": 200, "deep": 560, "turn": -108.9},
+     {"t": 95435, "at": [-365, -499], "wide": 200, "deep": 560, "turn": -117.2},
+     {"t": 97010, "at": [0, -760], "wide": 200, "deep": 560, "turn": -105.9},
+     {"t": 102322, "at": [1510.7, -661.5], "wide": 200, "deep": 560, "turn": -86.3},
+     {"t": 104427, "at": [1840, -640], "wide": 560, "deep": 200}
+    ],
     "2": [
      {"t": 0, "at": [1840, -640], "wide": 560, "deep": 200},
      {"t": 6000, "at": [2650, -470], "wide": 900, "deep": 150},
@@ -240,6 +284,12 @@
    "behind": "down",
    "basis": "ours",
    "keys": {
+    "1": [
+     {"t": 94400, "at": [-820, -190], "wide": 620, "deep": 50, "turn": -14.9},
+     {"t": 96477, "at": [-248, -342], "wide": 620, "deep": 50, "turn": -9.5},
+     {"t": 99216, "at": [530.8, -396.8], "wide": 620, "deep": 50, "turn": -4},
+     {"t": 101321, "at": [860, -420], "wide": 620, "deep": 50}
+    ],
     "2": [
      {"t": 0, "at": [860, -420], "wide": 620, "deep": 50},
      {"t": 6000, "at": [1245, -130], "wide": 1300, "deep": 50},
@@ -275,6 +325,12 @@
    "behind": "down",
    "basis": "In the center (Polybius 3.114, Livy 22.46). How far behind the line is ours, and he keeps that distance",
    "keys": {
+    "1": [
+     {"t": 98400, "at": [-820, -190], "wide": 12, "deep": 10, "turn": -104.9},
+     {"t": 100477, "at": [-248, -342], "wide": 12, "deep": 10, "turn": -108.9},
+     {"t": 103350, "at": [506.1, -661.3], "wide": 12, "deep": 10, "turn": -112.9},
+     {"t": 105455, "at": [810, -790], "wide": 12, "deep": 10}
+    ],
     "2": [
      {"t": 0, "at": [810, -790], "wide": 12, "deep": 10},
      {"t": 6000, "at": [1245, -640], "wide": 12, "deep": 10},
@@ -289,6 +345,209 @@
      {"t": 0, "at": [1245, -1135], "wide": 12, "deep": 10},
      {"t": 9500, "at": [1245, -1135], "wide": 12, "deep": 10},
      {"t": 13500, "at": [1245, -1160], "wide": 12, "deep": 10}
+    ]
+   }
+  },
+  "hill-foot": {
+   "name": "Carthage at the hill, foot",
+   "side": "c",
+   "kind": "close-order",
+   "behind": "down",
+   "basis": "40,000 foot (Polybius 3.114). 8 m2 a person, the same for every body in the comparison: ours",
+   "keys": {
+    "1": [
+     {"t": 19300, "at": [-100, -1850], "wide": 1000, "deep": 320}
+    ]
+   }
+  },
+  "hill-horse": {
+   "name": "Carthage at the hill, horse",
+   "side": "c",
+   "kind": "horse",
+   "behind": "down",
+   "basis": "10,000 horse (Polybius 3.114). 8 m2 a person, the same for every body in the comparison: ours",
+   "keys": {
+    "1": [
+     {"t": 19300, "at": [900, -1930], "wide": 500, "deep": 160},
+     {"t": 42500, "at": [900, -1930], "wide": 500, "deep": 160},
+     {"t": 44100, "at": [900, -1770], "wide": 500, "deep": 160}
+    ]
+   }
+  },
+  "march-1": {
+   "name": "Roman army on the road",
+   "side": "r",
+   "kind": "close-order",
+   "behind": "up",
+   "basis": "Half of 80,000 foot (Polybius 3.113). 8 m2 a person, the same for every body in the comparison: ours. The line of approach is ours",
+   "keys": {
+    "1": [
+     {"t": 22300, "at": [-1838.5, -950], "wide": 160, "deep": 2000, "turn": 90},
+     {"t": 29100, "at": [109, -950], "wide": 160, "deep": 2000, "turn": 90},
+     {"t": 30600, "at": [400, -950], "wide": 160, "deep": 2000, "turn": 90},
+     {"t": 31400, "at": [400, -950], "wide": 160, "deep": 2000, "turn": 90},
+     {"t": 32900, "at": [400, -1010], "wide": 160, "deep": 2000, "turn": 90}
+    ]
+   }
+  },
+  "march-2": {
+   "name": "Roman army on the road",
+   "side": "r",
+   "kind": "close-order",
+   "behind": "up",
+   "basis": "Half of 80,000 foot (Polybius 3.113). 8 m2 a person, the same for every body in the comparison: ours. The line of approach is ours",
+   "keys": {
+    "1": [
+     {"t": 22300, "at": [-1838.5, -1230], "wide": 160, "deep": 2000, "turn": 90},
+     {"t": 29100, "at": [109, -1230], "wide": 160, "deep": 2000, "turn": 90},
+     {"t": 30600, "at": [400, -1230], "wide": 160, "deep": 2000, "turn": 90},
+     {"t": 31400, "at": [400, -1230], "wide": 160, "deep": 2000, "turn": 90},
+     {"t": 32900, "at": [400, -1170], "wide": 160, "deep": 2000, "turn": 90}
+    ]
+   }
+  },
+  "rome-foot": {
+   "name": "Rome with its allies, foot",
+   "side": "r",
+   "kind": "close-order",
+   "behind": "up",
+   "basis": "80,000 foot (Polybius 3.113). 8 m2 a person, the same for every body in the comparison: ours",
+   "keys": {
+    "1": [
+     {"t": 32800, "at": [400, -1090], "wide": 2000, "deep": 320}
+    ]
+   }
+  },
+  "rome-horse": {
+   "name": "Rome with its allies, horse",
+   "side": "r",
+   "kind": "horse",
+   "behind": "up",
+   "basis": "6,000 horse, a little under the number given (Polybius 3.113). 8 m2 a person, the same for every body in the comparison: ours",
+   "keys": {
+    "1": [
+     {"t": 22300, "at": [-568.5, -1170], "wide": 160, "deep": 300, "turn": 90},
+     {"t": 29100, "at": [1379, -1170], "wide": 160, "deep": 300, "turn": 90},
+     {"t": 30600, "at": [1670, -1170], "wide": 160, "deep": 300, "turn": 90},
+     {"t": 33400, "at": [1670, -1170], "wide": 160, "deep": 300, "turn": 90},
+     {"t": 34400, "at": [1670, -1170], "wide": 300, "deep": 160}
+    ]
+   }
+  },
+  "cross-a1": {
+   "name": "Romans on the road to the line",
+   "side": "r",
+   "kind": "close-order",
+   "behind": "up",
+   "basis": "One part of the army on the road. The two crossings are ours, near the plan's Roman crossing, and so are the size and the number of parts",
+   "keys": {
+    "1": [
+     {"t": 70500, "at": [-678.7, 2492.6], "wide": 110, "deep": 330, "turn": 46},
+     {"t": 79100, "at": [867.8, 999], "wide": 110, "deep": 330, "turn": 46}
+    ]
+   }
+  },
+  "cross-a2": {
+   "name": "Romans on the road to the line",
+   "side": "r",
+   "kind": "close-order",
+   "behind": "up",
+   "basis": "One part of the army on the road. The two crossings are ours, near the plan's Roman crossing, and so are the size and the number of parts",
+   "keys": {
+    "1": [
+     {"t": 72220, "at": [-678.7, 2492.6], "wide": 110, "deep": 330, "turn": 46},
+     {"t": 79100, "at": [558.5, 1297.7], "wide": 110, "deep": 330, "turn": 46}
+    ]
+   }
+  },
+  "cross-a3": {
+   "name": "Romans on the road to the line",
+   "side": "r",
+   "kind": "close-order",
+   "behind": "up",
+   "basis": "One part of the army on the road. The two crossings are ours, near the plan's Roman crossing, and so are the size and the number of parts",
+   "keys": {
+    "1": [
+     {"t": 73940, "at": [-678.7, 2492.6], "wide": 110, "deep": 330, "turn": 46},
+     {"t": 79100, "at": [249.2, 1596.5], "wide": 110, "deep": 330, "turn": 46}
+    ]
+   }
+  },
+  "cross-a4": {
+   "name": "Romans on the road to the line",
+   "side": "r",
+   "kind": "close-order",
+   "behind": "up",
+   "basis": "One part of the army on the road. The two crossings are ours, near the plan's Roman crossing, and so are the size and the number of parts",
+   "keys": {
+    "1": [
+     {"t": 75660, "at": [-678.7, 2492.6], "wide": 110, "deep": 330, "turn": 46},
+     {"t": 79100, "at": [-60.1, 1895.2], "wide": 110, "deep": 330, "turn": 46}
+    ]
+   }
+  },
+  "cross-b1": {
+   "name": "Romans on the road to the line",
+   "side": "r",
+   "kind": "close-order",
+   "behind": "up",
+   "basis": "One part of the army on the road. The two crossings are ours, near the plan's Roman crossing, and so are the size and the number of parts",
+   "keys": {
+    "1": [
+     {"t": 71000, "at": [-678.7, 2275.6], "wide": 110, "deep": 330, "turn": 46},
+     {"t": 79120, "at": [781.5, 865.4], "wide": 110, "deep": 330, "turn": 46}
+    ]
+   }
+  },
+  "cross-b2": {
+   "name": "Romans on the road to the line",
+   "side": "r",
+   "kind": "close-order",
+   "behind": "up",
+   "basis": "One part of the army on the road. The two crossings are ours, near the plan's Roman crossing, and so are the size and the number of parts",
+   "keys": {
+    "1": [
+     {"t": 72720, "at": [-678.7, 2275.6], "wide": 110, "deep": 330, "turn": 46},
+     {"t": 79120, "at": [472.2, 1164.1], "wide": 110, "deep": 330, "turn": 46}
+    ]
+   }
+  },
+  "cross-b3": {
+   "name": "Romans on the road to the line",
+   "side": "r",
+   "kind": "close-order",
+   "behind": "up",
+   "basis": "One part of the army on the road. The two crossings are ours, near the plan's Roman crossing, and so are the size and the number of parts",
+   "keys": {
+    "1": [
+     {"t": 74440, "at": [-678.7, 2275.6], "wide": 110, "deep": 330, "turn": 46},
+     {"t": 79120, "at": [162.9, 1462.8], "wide": 110, "deep": 330, "turn": 46}
+    ]
+   }
+  },
+  "cross-b4": {
+   "name": "Romans on the road to the line",
+   "side": "r",
+   "kind": "close-order",
+   "behind": "up",
+   "basis": "One part of the army on the road. The two crossings are ours, near the plan's Roman crossing, and so are the size and the number of parts",
+   "keys": {
+    "1": [
+     {"t": 76160, "at": [-678.7, 2275.6], "wide": 110, "deep": 330, "turn": 46},
+     {"t": 79120, "at": [-146.4, 1761.5], "wide": 110, "deep": 330, "turn": 46}
+    ]
+   }
+  },
+  "cross-small": {
+   "name": "Men of the small camp",
+   "side": "r",
+   "kind": "close-order",
+   "behind": "up",
+   "basis": "The third of the army in the small camp comes out to join the line (Polybius 3.113). Its size here and its way are ours",
+   "keys": {
+    "1": [
+     {"t": 76300, "at": [790, 1560], "wide": 110, "deep": 330, "turn": 46},
+     {"t": 78900, "at": [1221.6, 1143.2], "wide": 110, "deep": 330, "turn": 46}
     ]
    }
   }

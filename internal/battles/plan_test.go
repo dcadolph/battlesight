@@ -184,7 +184,8 @@ func TestPlanMovesAsOne(t *testing.T) {
 		for j, b := range all[:i] {
 			plan := math.Hypot(a.At[0]-b.At[0], a.At[1]-b.At[1])
 			land := distanceM(LatLon{a.Land.Lat, a.Land.Lon}, LatLon{b.Land.Lat, b.Land.Lon})
-			if math.Abs(plan-land) > planNearM {
+			// A map's meters stretch a little from one latitude to the next, by 1 m in over 4 km here.
+			if math.Abs(plan-land) > max(planNearM, plan/4000) {
 				t.Errorf("keys %d and %d stand %.1f m apart on the ground and %.1f on the plan", i, j, land, plan)
 			}
 		}
@@ -238,10 +239,14 @@ func TestValidatePlan(t *testing.T) { //nolint:funlen // Test function.
 		},
 		WantRules: []string{"P2"},
 	}, { // Test 8: A side the scene does not have.
-		Break: func(_ *Plan, sc *Scene) {
+		Break: func(p *Plan, sc *Scene) {
+			p.Units = map[string]PlanUnit{"legions": p.Units["legions"]}
+			for i := range sc.Chapters {
+				sc.Chapters[i].Pieces, sc.Chapters[i].Ring = nil, nil
+			}
 			sc.Sides = map[string]SceneSide{"c": {Name: "Carthage"}}
 		},
-		WantRules: []string{"P2", "P2", "P2", "P2"},
+		WantRules: []string{"P2"},
 	}, { // Test 9: A ring drawn 10 m wider than the plan's.
 		Break: func(_ *Plan, sc *Scene) {
 			sc.Chapters[2].Ring.Keys[0].Len += 10

@@ -1235,7 +1235,8 @@ function sideInk(scene: Scene, side: string): [number, number, number] {
 const MUSKET_PX: [number, number] = [2.1, 1.7];
 
 /** drawMusket draws each musket fire's dots in flight: small dots crossing both ways between the
- * two engaged bodies, each body's in its side's color on a dark casing, only while both show. */
+ * two engaged bodies, or only from the piece when the fire is one way, each body's in its side's
+ * color on a dark casing, only while both show. */
 function drawMusket(d: Drawer, scene: Scene, ch: Chapter, states: Map<string, PieceAt>, t: number): void {
   const g = d.g, r = MUSKET_PX[d.phone ? 1 : 0];
   (ch.effects ?? []).forEach((e, n) => {
@@ -1245,7 +1246,7 @@ function drawMusket(d: Drawer, scene: Scene, ch: Chapter, states: Map<string, Pi
     if (!p || !q || !sp || !sq) return;
     const al = Math.min(sp.alpha, sq.alpha);
     if (al < 0.05) return;
-    for (const dot of musketDots(e.from, e.ms, n, t)) {
+    for (const dot of musketDots(e.from, e.ms, n, e.oneWay === true, t)) {
       const [from, to, side] = dot.back ? [sq, sp, q.side] : [sp, sq, p.side];
       const a = frontPoint(from, dot.out, 2), b = frontPoint(to, dot.land, 0);
       const [x, y] = d.P(lerp(a[0], b[0], dot.u), lerp(a[1], b[1], dot.u));

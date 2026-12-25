@@ -1240,8 +1240,8 @@ func checkSides(sc Scene, add adder) {
 // Fire names its weapon and falls on a piece that exists, or within a spread of up to 400 m about
 // a point of open ground, for some time; machine-gun and gun fire come from a piece or a point,
 // and indirect fire from neither. Only gun and indirect fire fall on open ground. Musket fire
-// passes between a piece and its target, both ways, and sets no interval: the engine fixes its
-// rate. Every other fire sets one.
+// passes between a piece and its target and sets no interval: the engine fixes its rate. Every
+// other fire sets one. Only musket fire is marked one way, since every other fire already is.
 func checkEffects(sc Scene, ch Chapter, add adder) {
 	guns, pieces := map[string]bool{}, map[string]Piece{}
 	come, taken, gone := map[string]int{}, map[string]int{}, map[string]int{}
@@ -1283,6 +1283,9 @@ func checkEffects(sc Scene, ch Chapter, add adder) {
 		where := fmt.Sprintf("%s/effect %d", ch.ID, i)
 		if e.Kind != "fire" && (e.Land != nil || e.Spread != 0) {
 			add("S13", where, "%s falls on open ground, which only fire does", e.Kind)
+		}
+		if e.OneWay && (e.Kind != "fire" || e.Weapon != "musket") {
+			add("S13", where, "%s is marked one way, which only musket fire is", e.Kind)
 		}
 		switch e.Kind {
 		case "gunfire", "salvo":
@@ -1415,8 +1418,9 @@ func checkFire(where string, e Effect, pieces map[string]Piece, add adder) {
 // checkMusket applies S19: musket fire is an engagement a source places, so touching bodies
 // never fire without one. Each musket fire passes between two enemy bodies that fight with small
 // arms and cites a row, never a ruling alone, whose role is fire and whose time gives a day and an
-// hour or a minute. At every moment of its window both bodies show, lie within the fight reach
-// of each other, and at least one of them fights.
+// hour or a minute. The row of one-way fire names the side that fires. At every moment of its
+// window both bodies show, lie within the fight reach of each other, and at least one of them
+// fights, and in one-way fire the one fired on does not.
 func checkMusket(frame LatLon, rows map[string]SourceRow, ch Chapter, add adder) {
 	pieces := map[string]Piece{}
 	for _, p := range ch.Pieces {
@@ -1440,10 +1444,11 @@ func checkMusket(frame LatLon, rows map[string]SourceRow, ch Chapter, add adder)
 				a.Kind, b.Kind)
 		}
 		checkMusketRow(where, rows, e, add)
+		checkOneWay(where, rows, e, a, add)
 		if len(a.Keys) == 0 || len(b.Keys) == 0 || e.Ms <= 0 {
 			continue
 		}
-		if t, why := musketBreak(frame, a, b, e.From, e.From+e.Ms); why != "" {
+		if t, why := musketBreak(frame, a, b, e); why != "" {
 			add("S19", where, "musket fire between %s and %s at %d ms: %s", a.ID, b.ID, t, why)
 		}
 	}
@@ -1467,11 +1472,21 @@ func checkMusketRow(where string, rows map[string]SourceRow, e Effect, add adder
 	}
 }
 
-// musketBreak returns the first moment from from to to at which two bodies cannot be trading
-// fire, and why: one does not show, they lie beyond the fight reach, or neither fights. It
-// returns an empty reason when every sample holds.
-func musketBreak(frame LatLon, a, b Piece, from, to int) (int, string) {
-	for t := from; t <= to; t += sceneSampleMs {
+// checkOneWay applies S19 to the row one-way musket fire cites: it names the side that fires, and
+// the fire comes from a piece of that side.
+func checkOneWay(where string, rows map[string]SourceRow, e Effect, from Piece, add adder) {
+	r, ok := rows[e.Row]
+	if ok && e.OneWay && r.Side != from.Side {
+		add("S19", where, "one-way musket fire comes from %s of side %q, but row %q has side %q firing",
+			from.ID, from.Side, r.ID, r.Side)
+	}
+}
+
+// musketBreak returns the first moment of musket fire e at which a cannot be firing on b, and why:
+// one does not show, they lie beyond the fight reach, neither fights, or b fights though the
+// fire is one way and b silent. It returns an empty reason when every sample holds.
+func musketBreak(frame LatLon, a, b Piece, e Effect) (int, string) {
+	for t := e.From; t <= e.From+e.Ms; t += sceneSampleMs {
 		switch {
 		case alphaAt(a, t) < scenePresentAlpha || alphaAt(b, t) < scenePresentAlpha:
 			return t, "one of them does not show"
@@ -1479,6 +1494,8 @@ func musketBreak(frame LatLon, a, b Piece, from, to int) (int, string) {
 			return t, fmt.Sprintf("they lie over %.0f m apart", sceneFightReachM)
 		case !inState(a, "fight", t) && !inState(b, "fight", t):
 			return t, "neither fights"
+		case e.OneWay && inState(b, "fight", t):
+			return t, fmt.Sprintf("the fire is one way, but %s fights", b.ID)
 		}
 	}
 	return 0, ""

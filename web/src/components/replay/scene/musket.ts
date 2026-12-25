@@ -1,11 +1,12 @@
-// Musket fire between two engaged bodies: small dots crossing both ways, each body's in its
-// side's color, at one fixed light rate. A dot leaves a point along its body's front and lands
-// on a point along the other's. Pure, so the stage and the checks share it.
+// Musket fire between two engaged bodies: small dots crossing both ways, or one way when only one
+// body fires, each body's in its side's color, at one fixed light rate. A dot leaves a point along
+// its body's front and lands on a point along the other's. Pure, so the stage and the checks share
+// it.
 
 import { noise } from './kit.ts';
 
 /** MUSKET_EVERY_MS is how often each body of an engagement sends a dot at the other: about one a
- * second each way, never scaled by strength, since no source gives a rate. */
+ * second each way it fires, never scaled by strength, since no source gives a rate. */
 export const MUSKET_EVERY_MS = 1000;
 
 /** MUSKET_FLIGHT_MS is how long a dot takes to cross from one front to the other. */
@@ -40,12 +41,13 @@ export function musketStart(i: number, back: boolean, seed: number): number {
 }
 
 /** musketDots returns the dots in flight at t of musket fire from from for ms, numbered by seed.
- * A dot starts only inside the window, and only one that lands by its end is sent. */
-export function musketDots(from: number, ms: number, seed: number, t: number): MusketDot[] {
+ * With oneWay no dot comes back from the target. A dot starts only inside the window, and only one
+ * that lands by its end is sent. */
+export function musketDots(from: number, ms: number, seed: number, oneWay: boolean, t: number): MusketDot[] {
   const out: MusketDot[] = [];
   if (ms <= 0 || t < from || t > from + ms) return out;
   const at = t - from, lo = Math.floor((at - MUSKET_FLIGHT_MS - MUSKET_JITTER_MS - MUSKET_EVERY_MS) / MUSKET_EVERY_MS);
-  for (const back of [false, true]) {
+  for (const back of oneWay ? [false] : [false, true]) {
     for (let i = Math.max(0, lo); i * MUSKET_EVERY_MS <= at + MUSKET_JITTER_MS; i++) {
       const s = musketStart(i, back, seed);
       if (s < 0 || s + MUSKET_FLIGHT_MS > ms) continue;

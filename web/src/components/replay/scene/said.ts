@@ -127,12 +127,12 @@ export function saidIn(ch: Chapter): Set<string>[] {
   return said;
 }
 
-/** placesIn returns the place, labeled ground, and route town names each of a chapter's sentences
- * says, worked out once. */
+/** placesIn returns the place, ridge, road, stream, labeled ground, and route town names each of a
+ * chapter's sentences says, worked out once. */
 export function placesIn(ch: Chapter): Set<string>[] {
   let said = grounds.get(ch);
   if (!said) {
-    const texts = [...(ch.places ?? []).map((p) => p.text), ...(ch.fixtures ?? []).flatMap((fx) => (fx.kind === 'label' && fx.label ? [fx.label] : [])), ...(ch.routes ?? []).flatMap((r) => r.towns.map((w) => w.name))];
+    const texts = [...(ch.places ?? []).map((p) => p.text), ...(ch.names ?? []).map((n) => n.text), ...(ch.fixtures ?? []).flatMap((fx) => (fx.kind === 'label' && fx.label ? [fx.label] : [])), ...(ch.routes ?? []).flatMap((r) => r.towns.map((w) => w.name))];
     const names = [...new Set(texts)].map((text) => ({ text, run: wordsOf(text).map((x) => x.w) }));
     grounds.set(ch, (said = ch.sentences.map((s) => {
       const ws = wordsOf(s.text);

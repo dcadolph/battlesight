@@ -32,7 +32,7 @@ import { inWindows, nameSide, ownsName, routeAt, routeTowns, sideOrder } from '.
 import type { NameSide } from './route';
 import { placesIn, saidIn } from './said';
 import { linePart, trackRing } from './track';
-import type { Chapter, Fixture, LatLon, Mark, Piece, Rig, Scene } from './types';
+import type { Chapter, Fixture, GroundName, LatLon, Mark, Piece, Rig, Scene } from './types';
 
 /** A tappable spot on the overlay: a person link on a mark or in the caption. */
 export interface Hotspot {
@@ -106,6 +106,9 @@ interface LabelOpts {
   keep?: number;
   /** gone fades the label out where it last stood and gives its room to others. */
   gone?: boolean;
+  /** slides holds the spots a name set along a line may take, best first, as shifts from x and y.
+   * A name with them keeps off the units too, and holds the one it has while that stays clear. */
+  slides?: Pt[];
   /** id names what the label belongs to, so a label with no room is listed in unplaced. */
   id?: string;
   /** group ties the lines of one name together: each keeps its own place, and they show or fade
@@ -150,11 +153,20 @@ interface Shown extends NameSpot {
   view?: number;
   /** lost is since when a planned name has not had its planned spot. */
   lost?: number;
+  /** slide is which of its slides a name set along a line holds. */
+  slide?: number;
 }
 
 /** LONG_NAME_RANK is the rank of a name set along a ridge, road, or stream in a chapter with held
  * lines, under the lines' own names, since the lines are what the words are about. */
 const LONG_NAME_RANK = 0.8;
+/** LEAD_LONG_NAME_RANK is the rank of such a name while a sentence says it or the chapter is called by
+ * it: over every place name no sentence says, and under the units. */
+const LEAD_LONG_NAME_RANK = 1.9;
+/** SLIDE_SHARES are how far along its line a leading long name may stand, 0 to 1, and SLIDE_OFFS_PX how
+ * far to either side of it. */
+const SLIDE_SHARES = [0.5, 0.35, 0.65, 0.2, 0.8, 0.08, 0.92];
+const SLIDE_OFFS_PX = [0, 15, -15, 28, -28];
 /** EVENT_RANK is the rank of what a mark says, over every name. */
 const EVENT_RANK = 3;
 /** FALLEN_ROOM_PX is the room round the words for an officer killed or wounded, which ordinary names
@@ -231,7 +243,7 @@ export class LabelLayer {
       // A label faded out keeps its last offset, so it is not drawn at all, as in flush.
       const s = this.seen.get(key), a = (o.alpha ?? 1) * (s ? s.v : 1);
       const [sx, sy] = s ? shownShift(s, performance.now()) : [0, 0];
-      const lx = x + (o.spots ? sx : 0);
+      const lx = x + (o.spots || o.slides ? sx : 0);
       if (a > 0.01 && o.tie) drawTie(d, o.tie, d.labelBox(text, lx, y + sy, o), a);
       if (a > 0.01) d.drawLabel(text, lx, y + sy, { ...o, alpha: a });
     }
@@ -251,7 +263,7 @@ export class LabelLayer {
     const found: Laid[] = [];
     const hit = (b: Box) => placed.some((c) => Math.min(b[2], c[2]) - Math.max(b[0], c[0]) > 0 && Math.min(b[3], c[3]) - Math.max(b[1], c[1]) > 0);
     for (const q of items) {
-      let dy = 0, dx = 0, ok = true, lead = false;
+      let dy = 0, dx = 0, ok = true, lead = false, slid: number | undefined;
       const before = placed.length;
       if (q.o.gone) {
         ok = false;
@@ -260,10 +272,25 @@ export class LabelLayer {
       } else if (q.o.rot !== undefined && (q.o.alpha ?? 1) > 0.02) {
         const r = d.labelBox(q.text, q.x, q.y, q.o), hw = (r[2] - r[0]) / 2, hh = (r[3] - r[1]) / 2;
         const cs = Math.cos(q.o.rot), sn = Math.sin(q.o.rot);
-        const poly = [[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]].map(([u, v]) => [q.x + u * cs - v * sn, q.y + u * sn + v * cs] as Pt);
-        ok = poly.every(([x]) => x >= 0 && x <= d.W) && !placed.some((c) => rectHitsPoly(c, poly));
+        const polyAt = (mx: number, my: number) => [[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]].map(([u, v]) => [q.x + mx + u * cs - v * sn, q.y + my + u * sn + v * cs] as Pt);
+        const fits = (p: Pt[]) => p.every(([x]) => x >= 0 && x <= d.W) && !placed.some((c) => rectHitsPoly(c, p));
+        const slides = q.o.slides, had = this.seen.get(q.key);
+        if (slides) {
+          // Seen from along the name, its own room is an upright box and the units are what turns.
+          const onUnit = ([mx, my]: Pt) => [...bodies, ...bands].some((p) => rectHitsPoly([-hw, -hh, hw, hh], p.map(([x, y]) => {
+            const u = x - q.x - mx, v = y - q.y - my;
+            return [u * cs + v * sn, v * cs - u * sn] as Pt;
+          })));
+          const free = (i: number) => { const p = polyAt(...slides[i]); return p.every(([, y]) => y >= 0 && y <= d.H) && fits(p) && !onUnit(slides[i]); };
+          const held = !this.snap && had && had.v > 0.01 ? had.slide : undefined;
+          const at = held !== undefined && held < slides.length && free(held) ? held : slides.findIndex((_, i) => free(i));
+          ok = at >= 0;
+          if (ok) [dx, dy] = slides[slid = at];
+        } else {
+          ok = fits(polyAt(0, 0));
+        }
         // Its upright bounds hold the room, so nothing laid after it lands on it.
-        if (ok) placed.push([Math.min(...poly.map((p) => p[0])), Math.min(...poly.map((p) => p[1])), Math.max(...poly.map((p) => p[0])), Math.max(...poly.map((p) => p[1]))]);
+        if (ok) placed.push(ptsBox(polyAt(dx, dy)));
       } else if ((q.o.alpha ?? 1) > 0.02) {
         const raw = d.labelBox(q.text, q.x, q.y, q.o), lh = raw[3] - raw[1] + 3;
         if (!q.o.serif) dx = raw[0] < 4 ? 4 - raw[0] : raw[2] > d.W - 4 ? d.W - 4 - raw[2] : 0;
@@ -455,10 +482,10 @@ export class LabelLayer {
           else s.out = false;
         }
       } else if (s) s.out = false;
-      found.push({ q, ok, dy, dx, lead, box: q.o.clear && placed.length > before ? placed[placed.length - 1] : undefined });
+      found.push({ q, ok, dy, dx, lead, slid, box: q.o.clear && placed.length > before ? placed[placed.length - 1] : undefined });
     }
     const whole = wholeNames(found.map((l) => ({ ok: l.ok, group: l.q.o.group })));
-    for (const [i, { q, dy, dx, lead }] of found.entries()) {
+    for (const [i, { q, dy, dx, lead, slid }] of found.entries()) {
       const ok = whole[i];
       const s: Shown = this.seen.get(q.key) ?? { v: ok ? 1 : 0, dy, dx, at: -Infinity, gx: 0, gy: 0 }, showing = !this.snap && s.v > 0.01;
       s.v = this.snap ? (ok ? 1 : 0) : s.v + Math.max(-step, Math.min(step, (ok ? 1 : 0) - s.v));
@@ -466,6 +493,7 @@ export class LabelLayer {
         takeSpot(s, dx, dy, now, showing);
         if (this.snap) s.gx = s.gy = 0;
         s.lead = lead;
+        s.slide = slid;
         if (this.view && !this.view.moving) s.view = this.view.i;
       }
       this.seen.set(q.key, s);
@@ -513,6 +541,8 @@ interface Laid {
   dy: number;
   dx: number;
   lead?: boolean;
+  /** slid is which of its slides a name set along a line took. */
+  slid?: number;
   box?: Box;
 }
 
@@ -1059,8 +1089,9 @@ export function drawGround(d: Drawer, L: LabelLayer, ch: Chapter, t: number, f: 
     const alpha = windowAlpha(n.labels, t, PLACE_FADE_MS, ch.endMs);
     if (alpha <= 0) continue;
     const a = d.PG(n.a), b = d.PG(n.b), [x, y] = d.PG(n.at ?? [(n.a[0] + n.b[0]) / 2, (n.a[1] + n.b[1]) / 2]);
+    const lead = n.text === ch.title || !!said?.has(n.text), rot = upright(Math.atan2(b[1] - a[1], b[0] - a[0]));
     const road = n.kind !== 'ridge', fill = n.kind === 'river' ? 'rgba(178,210,228,0.9)' : road ? 'rgba(232,214,170,0.82)' : undefined;
-    L.add(d, n.text, x, y, { serif: true, italic: true, size: road ? 12 : 15, alpha, rot: upright(Math.atan2(b[1] - a[1], b[0] - a[0])), fill }, L.view ? LONG_NAME_RANK : PLACE_RANK);
+    L.add(d, n.text, x, y, { serif: true, italic: true, size: road ? 12 : 15, alpha, rot, fill, slides: lead ? slidesOf(d, n, [x, y], rot) : undefined }, lead ? LEAD_LONG_NAME_RANK : L.view ? LONG_NAME_RANK : PLACE_RANK);
   }
   const contact = ch.holds?.[0]?.t;
   for (const fx of ch.fixtures ?? []) {
@@ -1126,6 +1157,16 @@ export function drawGround(d: Drawer, L: LabelLayer, ch: Chapter, t: number, f: 
     }
   }
   L.ground = false;
+}
+
+/** slidesOf returns the shifts from its own place a name set along a ridge, road, or stream may take:
+ * its own place first, then places on and beside the line, best first. */
+function slidesOf(d: Drawer, n: GroundName, [x, y]: Pt, rot: number): Pt[] {
+  const nx = -Math.sin(rot), ny = Math.cos(rot), beside = (px: number, py: number) => SLIDE_OFFS_PX.map((o): Pt => [px + nx * o, py + ny * o]);
+  return [...beside(0, 0), ...SLIDE_SHARES.flatMap((u) => {
+    const [px, py] = d.PG([lerp(n.a[0], n.b[0], u), lerp(n.a[1], n.b[1], u)]);
+    return beside(px - x, py - y);
+  })];
 }
 
 /** placeRoom returns the spots a place name may take. One the sentence says takes any of them. Any

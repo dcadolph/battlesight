@@ -76,3 +76,8 @@ test('a renamed route is said by both its names', () => {
   const ch = { pieces: [], routes: [{ name: "Hooker's army", renamed: { t: 5, name: "Meade's army", row: 'r' } }], sentences: [{ at: 0, text: "Now Hooker's army left." }, { at: 9, text: "Meade's army came up." }] };
   assert.deepEqual(saidIn(ch as unknown as Chapter).map((s) => [...s]), [["Hooker's army"], ["Meade's army"]]);
 });
+
+test('a sentence says the ridges, roads, and streams it names', () => {
+  const ch = { sentences: [{ at: 0, text: "Cavalry holds McPherson's Ridge." }, { at: 9000, text: 'The brigade wades the run.' }], pieces: [], names: [{ text: "McPherson's Ridge" }, { text: 'Willoughby Run' }] } as unknown as Chapter;
+  assert.deepEqual(placesIn(ch).map((s) => [...s]), [["McPherson's Ridge"], []]);
+});

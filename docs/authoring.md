@@ -429,7 +429,8 @@ their credit share the map.
 
 A region ground is modern physical data, credited as such: relief from the terrain tiles and
 rivers from Natural Earth, which is public domain and has no roads or modern towns in its
-physical theme. Towns of the day go on it as names only, in the chapter's `places`. It has no
+physical theme. Where Natural Earth lacks the rivers a story needs, take them from OpenStreetMap and
+credit its contributors. Towns of the day go on it as names only, in the chapter's `places`. It has no
 roads until a sourced period map of them exists. Name the rivers the story needs in `names`
 with `"kind": "river"`, laid along the river, so the narration may name them.
 
@@ -452,6 +453,9 @@ head moves evenly in scene time along a straight leg from one town to the next, 
 town's name lies on the ground from the start, beside its dot on the side away from its legs.
 
 ```json
+It also reads a saved Overpass answer, asked for with `out geom`. A river mapped as a relation draws as
+a main stem and one mapped as a single way as a branch, and points under 15 m off the line are dropped.
+
 "routes": [{
   "id": "ewell", "name": "Ewell's corps", "side": "c",
   "towns": [

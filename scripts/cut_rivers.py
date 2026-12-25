@@ -10,13 +10,25 @@ ne_10m_rivers_lake_centerlines.geojson and ne_10m_rivers_north_america.geojson. 
 
     python3 scripts/cut_rivers.py WEST SOUTH EAST NORTH OUT.geojson SOURCE.geojson...
 
+A saved OpenStreetMap answer from the Overpass API, asked for with "out geom", works as a source file
+too, for a country whose rivers Natural Earth leaves out. Credit OpenStreetMap contributors where it
+is used. A river mapped as a relation is a main stem and one mapped as a single way a branch, and its
+points are thinned to those that lie more than 15 m off the line without them.
+
 Only rivers are kept. Lake centerlines, which run through modern reservoirs, are dropped. Each
 line is cut to the box, points are rounded to four decimals (about 10 m), and every feature
 keeps only its name and how heavy a river it is: main for the rivers Natural Earth draws at
 1:10m on its own, branch for the supplement's.
 """
 import json
+import math
 import sys
+
+NATURAL_EARTH = 'Natural Earth 1:10m rivers and its North America supplement, public domain'
+OPEN_STREET_MAP = 'OpenStreetMap contributors, Open Database License'
+
+# THIN_M is how far off the line a dropped point of an OpenStreetMap river may lie, in meters.
+THIN_M = 15
 
 
 def inside(box, p):
@@ -52,34 +64,97 @@ def lines_of(geometry):
     return []
 
 
+def thin(line):
+    """Drops the points of a line that lie within THIN_M of the line without them."""
+    keep, stack = {0, len(line) - 1}, [(0, len(line) - 1)]
+    wide = 111320 * math.cos(math.radians(line[0][1]))
+    while stack:
+        a, b = stack.pop()
+        if b - a < 2:
+            continue
+        dx, dy = (line[b][0] - line[a][0]) * wide, (line[b][1] - line[a][1]) * 111320
+        far, best, at = math.hypot(dx, dy), -1, a
+        for i in range(a + 1, b):
+            px, py = (line[i][0] - line[a][0]) * wide, (line[i][1] - line[a][1]) * 111320
+            off = abs(dx * py - dy * px) / far if far else math.hypot(px, py)
+            if off > best:
+                best, at = off, i
+        if best > THIN_M:
+            keep.add(at)
+            stack += [(a, at), (at, b)]
+    return [line[i] for i in sorted(keep)]
+
+
+def joined(lines):
+    """Joins lines that share an end into the fewest lines."""
+    left, out = [list(p) for p in lines if len(p) > 1], []
+    while left:
+        run, grew = left.pop(), True
+        while grew:
+            grew = False
+            for i, p in enumerate(left):
+                if p[0] == run[-1]:
+                    run += p[1:]
+                elif p[-1] == run[-1]:
+                    run += p[-2::-1]
+                elif p[-1] == run[0]:
+                    run = p[:-1] + run
+                elif p[0] == run[0]:
+                    run = p[:0:-1] + run
+                else:
+                    continue
+                del left[i]
+                grew = True
+                break
+        out.append(run)
+    return out
+
+
+def rivers_of(data, weight):
+    """Yields each river in a source file as its name, its weight, and its lines."""
+    for ft in data.get('features', []):
+        props = ft['properties'] or {}
+        if props.get('featurecla') == 'River':
+            yield props.get('name') or '', weight, lines_of(ft['geometry'])
+    for el in data.get('elements', []):
+        tags = el.get('tags', {})
+        if tags.get('waterway') != 'river':
+            continue
+        parts = el.get('members', []) if el['type'] == 'relation' else [el]
+        lines = [[(p['lon'], p['lat']) for p in m['geometry']] for m in parts
+                 if m.get('geometry') and m.get('role', '') in ('', 'main_stream')]
+        name = tags.get('name:en') or tags.get('name') or ''
+        yield name, 'main' if el['type'] == 'relation' else 'branch', [thin(p) for p in joined(lines)]
+
+
 def main(argv):
     """Cuts the rivers in the box from each source file and writes them as one file."""
     if len(argv) < 7:
         sys.exit(__doc__)
     box = [float(v) for v in argv[1:5]]
     out, sources = argv[5], argv[6:]
-    features = []
+    features, credits = [], []
     for path in sources:
         weight = 'branch' if 'north_america' in path else 'main'
         with open(path) as f:
             data = json.load(f)
-        for ft in data['features']:
-            props = ft['properties'] or {}
-            if props.get('featurecla') != 'River':
-                continue
-            runs = [r for line in lines_of(ft['geometry']) for r in cut(box, line)]
+        credit = OPEN_STREET_MAP if 'elements' in data else NATURAL_EARTH
+        if credit not in credits:
+            credits.append(credit)
+        for name, weight, lines in rivers_of(data, weight):
+            runs = [r for line in lines for r in cut(box, line)]
             if not runs:
                 continue
             coords = [[[round(x, 4), round(y, 4)] for x, y, *_ in r] for r in runs]
             features.append({
                 'type': 'Feature',
-                'properties': {'name': props.get('name') or '', 'weight': weight},
+                'properties': {'name': name, 'weight': weight},
                 'geometry': {'type': 'MultiLineString', 'coordinates': coords},
             })
     with open(out, 'w') as f:
         json.dump({
             'type': 'FeatureCollection',
-            'source': 'Natural Earth 1:10m rivers and its North America supplement, public domain',
+            'source': '; '.join(credits),
             'features': features,
         }, f, separators=(',', ':'))
         f.write('\n')

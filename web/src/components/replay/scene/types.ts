@@ -558,6 +558,8 @@ export interface Hold {
 /** A place name on the wider field. */
 export interface Place {
   at: LatLon;
+  /** Where the name stands on a screen wider than a phone, when a phone has no room for it there. */
+  wideAt?: LatLon;
   /** Where the name's words stand when units cover the place itself, tied back to it by a short
    * line that ends in a dot. */
   words?: LatLon;

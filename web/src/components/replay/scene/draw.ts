@@ -22,7 +22,7 @@ import { alphaAt, clamp, frameOf, groundOf, gunNow, hash, io, keepsName, lerp, l
 import type { Frame, PieceAt } from './engine';
 import { NAME_HALO, nameHalo } from './ground';
 import { isKit, kitSize } from './kit';
-import { bandSpots, besideShift, boxSpots, cornerSpots, coveredShare, handedFrom, inFrame, inPoly, labelTries, LEAD_HOLD_MS, leadLine, leadSpots, lineGap, markSpots, type NameSpot, nearestOn, OWN_SHARE, OWN_SHARE_LIVE, pathHitsBox, PLACE_SPOTS, placeSpots, ptsBox, readsOwn, RETURN_MS, sameSpot, segHitsBox, segHitsPoly, segsCross, shownShift, type Stand, STAND_PX, standOf, struck, takeSpot, trimLine, type UnitMark, wholeNames } from './leads';
+import { bandSpots, besideShift, boxSpots, cornerSpots, coveredShare, handedFrom, inFrame, inPoly, labelTries, LEAD_HOLD_MS, leadLine, leadSpots, lineGap, markSpots, type NameSpot, nearestOn, OWN_SHARE, OWN_SHARE_LIVE, pathHitsBox, PLACE_SPOTS, placeSpots, ptsBox, readsOwn, RETURN_MS, sameSpot, segHitsBox, segHitsPoly, segsCross, shownShift, type Stand, STAND_PX, standOf, struck, takeSpot, trimLine, type UnitMark, wholeNames, wideOr } from './leads';
 import { FRAYED, looseAt } from './loose';
 import { massAt, massPoints } from './mass';
 import { musketDots } from './musket';
@@ -1180,7 +1180,7 @@ export function drawGround(d: Drawer, L: LabelLayer, ch: Chapter, t: number, f: 
   drawTents(d, ch, t, f);
   for (const p of ch.places ?? []) {
     if (p.wideLabel && d.phone) continue;
-    const at = d.PG(p.at), [x, y] = p.words ? d.PG(p.words) : at;
+    const at = d.PG(wideOr(p, d.phone)), [x, y] = p.words ? d.PG(p.words) : at;
     const alpha = windowAlpha(p.labels, t, PLACE_FADE_MS, ch.endMs);
     if (alpha <= 0 || !(x > -80 && x < d.W + 80 && y > -20 && y < d.H + 20)) continue;
     // Out of view, a place that asks for an edge word has only that, never its name on the map too.

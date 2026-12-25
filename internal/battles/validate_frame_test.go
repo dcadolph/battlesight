@@ -273,6 +273,8 @@ func TestValidateChapterFrame(t *testing.T) { //nolint:funlen // Test function.
 			ch.Routes[0].Bare = true
 			ch.Places = append(ch.Places, Place{At: ch.Routes[0].Towns[1].At, Text: ch.Routes[0].Towns[1].Name})
 		},
+	}, { // Test 40: S2 a place whose wide point is far off the field.
+		WantRules: []string{"S2"}, Change: func(in *SceneCheck) { field(in).Places[0].WideAt = &LatLon{40.2015, -77.1889} },
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {

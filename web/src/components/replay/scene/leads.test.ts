@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { bandSpots, besideShift, boxSpots, cornerSpots, coveredShare, GLIDE_MS, handedFrom, inFrame, inPoly, labelTries, LEAD_GAP, LEAD_RINGS, leadLine, leadSpots, lineGap, nearestOn, markGap, markSpots, pathHitsBox, PLACE_SPOTS, placeSpots, ptsBox, readsOwn, segHitsBox, segHitsPoly, segsCross, shownShift, standOf, struck, takeSpot, wholeNames } from './leads.ts';
+import { bandSpots, besideShift, boxSpots, cornerSpots, coveredShare, GLIDE_MS, handedFrom, inFrame, inPoly, labelTries, LEAD_GAP, LEAD_RINGS, leadLine, leadSpots, lineGap, nearestOn, markGap, markSpots, pathHitsBox, PLACE_SPOTS, placeSpots, ptsBox, readsOwn, segHitsBox, segHitsPoly, segsCross, shownShift, standOf, struck, takeSpot, wholeNames, wideOr } from './leads.ts';
 import type { Box, LabelTry, NameSpot, Pt, UnitMark } from './leads.ts';
 import type { GroupName } from './types.ts';
 
@@ -84,6 +84,13 @@ test('besideShift stands a name just right of its point, however long it is', ()
     assert.equal(besideShift([-w / 2, -10, w / 2, 2], true) - w / 2, 18);
     assert.equal(besideShift([-w / 2, -10, w / 2, 2], false) - w / 2, 22);
   }
+});
+
+test('wideOr moves a name to its wide point on every screen but a phone', () => {
+  const at: [number, number] = [-28.3658, 30.666], wideAt: [number, number] = [-28.3617, 30.669];
+  assert.deepEqual(wideOr({ at, wideAt }, true), at);
+  assert.deepEqual(wideOr({ at, wideAt }, false), wideAt);
+  assert.deepEqual(wideOr({ at }, false), at);
 });
 
 test('placeSpots tries a place name where labelTries does first, and around its point last', () => {

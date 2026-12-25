@@ -240,7 +240,9 @@ not on a phone. A group's window may set its own fades, as a unit's does.
 A phone has room for about five names at once and a desk for nine. A place or a group with
 `"wideLabel": true` shows its name only on a screen wider than a phone, as a held line's does. A
 place with `"beside": true` has its name just right of its point at every screen size, such as where
-a route leaves to the left.
+a route leaves to the left. A place's `wideAt` is the point of it where the name stands on a screen
+wider than a phone, when a phone has no room there. "The donga" stands beside the men who hold it on
+a desk, and farther down the gully on a phone.
 
 A gun may be `taken`: `{ "t": 51300, "side": "c", "row": "rt-benning-report" }` turns the
 battery to the taking side's color over 600 ms at `t`. The taking cites its own row or ruling,

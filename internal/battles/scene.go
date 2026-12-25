@@ -650,6 +650,9 @@ type Hold struct {
 type Place struct {
 	// At is the place's point.
 	At LatLon `json:"at"`
+	// WideAt is where the name stands on a screen wider than a phone, when a phone has no room for it
+	// there. It is a point of the same place.
+	WideAt *LatLon `json:"wideAt,omitempty"`
 	// Words is where the name's words stand when units cover the place itself, tied back to it by
 	// a short line that ends in a dot.
 	Words *LatLon `json:"words,omitempty"`

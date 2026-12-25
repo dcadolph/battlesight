@@ -466,6 +466,9 @@ func checkPlaces(frame LatLon, boxKm float64, own bool, catalog *LatLon, ch Chap
 	}
 	for _, p := range ch.Places {
 		at(p.Text, p.At)
+		if p.WideAt != nil {
+			at(p.Text+" wide", *p.WideAt)
+		}
 		if p.Words != nil {
 			at(p.Text+" words", *p.Words)
 		}

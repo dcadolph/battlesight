@@ -2,7 +2,7 @@
 // with a thin line back to the piece. The order a label tries its spots in lives here too. The
 // geometry here is pure so the checks can test it.
 
-import type { GroupName } from './types.ts';
+import type { GroupName, LatLon } from './types.ts';
 
 export type Pt = [number, number];
 export type Box = [number, number, number, number];
@@ -131,6 +131,10 @@ const BESIDE_PX = { phone: 18, desk: 22 };
 /** besideShift returns how far right of its point a name's middle moves to stand beside it, for its
  * box. */
 export const besideShift = (b: Box, phone: boolean): number => (b[2] - b[0]) / 2 + BESIDE_PX[phone ? 'phone' : 'desk'];
+
+/** wideOr returns the point a name stands at: its own on a phone, and its wide one, when it has one,
+ * on a wider screen. */
+export const wideOr = (p: { at: LatLon; wideAt?: LatLon }, phone: boolean): LatLon => (phone ? p.at : p.wideAt ?? p.at);
 
 /** placeSpots returns the spots of a place name the sentence says: its own, whose middle is mid under
  * its point, one line up and one down, then beside the point, right before left, near before far, then

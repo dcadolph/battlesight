@@ -24,6 +24,15 @@ export function leadSpots(reach: number): [number, number, number][] {
   return out;
 }
 
+/** markSpots returns where the words of a mark at x may stand about it, the first choice first:
+ * right while the words fit inside the width, left, above by up, and below. With over they try
+ * above first. */
+export function markSpots(x: number, wide: number, width: number, up: number, over: boolean): [number, number, number][] {
+  const out: [number, number, number][] = [[-12, 0, -1], [0, -up, 0], [0, 26, 0]];
+  if (x + 26 + wide <= width - 4) out.unshift([26, 0, 1]);
+  return over ? out.sort((a, b) => a[1] - b[1]) : out;
+}
+
 /** leadLine returns the line from a piece at p, starting from px out, to the nearest edge of the
  * label box b, with LEAD_GAP left at both ends. It is null when the box is too close for a line. */
 export function leadLine(p: Pt, b: Box, from: number): [Pt, Pt] | null {

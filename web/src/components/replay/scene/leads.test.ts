@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { bandSpots, boxSpots, coveredShare, GLIDE_MS, inFrame, inPoly, labelTries, LEAD_GAP, LEAD_RINGS, leadLine, leadSpots, lineGap, nearestOn, markGap, PLACE_SPOTS, placeSpots, ptsBox, readsOwn, segHitsBox, segHitsPoly, segsCross, shownShift, standOf, struck, takeSpot, wholeNames } from './leads.ts';
+import { bandSpots, boxSpots, coveredShare, GLIDE_MS, inFrame, inPoly, labelTries, LEAD_GAP, LEAD_RINGS, leadLine, leadSpots, lineGap, nearestOn, markGap, markSpots, PLACE_SPOTS, placeSpots, ptsBox, readsOwn, segHitsBox, segHitsPoly, segsCross, shownShift, standOf, struck, takeSpot, wholeNames } from './leads.ts';
 import type { Box, LabelTry, NameSpot, Pt, UnitMark } from './leads.ts';
 
 test('leadSpots tries the near ring first, below before above, aligned away from the piece', () => {
@@ -16,6 +16,12 @@ test('leadSpots tries the near ring first, below before above, aligned away from
   assert.deepEqual(s[2], [10 + LEAD_RINGS[0], 0, 1]);
   assert.deepEqual(s[3], [-(10 + LEAD_RINGS[0]), 0, -1]);
   assert.ok(s.slice(8).every(([x, y]) => Math.round(Math.hypot(x, y)) === 10 + LEAD_RINGS[1]));
+});
+
+test('markSpots tries right while the words fit, and above first when over is set', () => {
+  assert.deepEqual(markSpots(100, 80, 390, 34, false), [[26, 0, 1], [-12, 0, -1], [0, -34, 0], [0, 26, 0]]);
+  assert.deepEqual(markSpots(300, 80, 390, 34, false)[0], [-12, 0, -1]);
+  assert.deepEqual(markSpots(100, 80, 390, 30, true), [[0, -30, 0], [26, 0, 1], [-12, 0, -1], [0, 26, 0]]);
 });
 
 test('leadLine runs from the piece edge to the label edge, leaving a gap at each end', () => {

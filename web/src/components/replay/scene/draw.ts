@@ -19,7 +19,7 @@ import type { JoinedMarks, KitFrame } from './draw-kit';
 import { alphaAt, clamp, frameOf, gunNow, hash, io, keepsName, lerp, pieceAt, seg, sentenceAt, spring, toLatLon, toXY, windowAlpha } from './engine';
 import type { Frame, PieceAt } from './engine';
 import { isKit, kitSize } from './kit';
-import { bandSpots, boxSpots, coveredShare, inFrame, inPoly, labelTries, LEAD_HOLD_MS, leadLine, leadSpots, lineGap, type NameSpot, nearestOn, OWN_SHARE, OWN_SHARE_LIVE, PLACE_SPOTS, placeSpots, ptsBox, readsOwn, RETURN_MS, sameSpot, segHitsBox, segHitsPoly, segsCross, shownShift, type Stand, STAND_PX, standOf, struck, takeSpot, trimLine, type UnitMark, wholeNames } from './leads';
+import { bandSpots, boxSpots, coveredShare, inFrame, inPoly, labelTries, LEAD_HOLD_MS, leadLine, leadSpots, lineGap, markSpots, type NameSpot, nearestOn, OWN_SHARE, OWN_SHARE_LIVE, PLACE_SPOTS, placeSpots, ptsBox, readsOwn, RETURN_MS, sameSpot, segHitsBox, segHitsPoly, segsCross, shownShift, type Stand, STAND_PX, standOf, struck, takeSpot, trimLine, type UnitMark, wholeNames } from './leads';
 import { musketDots } from './musket';
 import type { TitleLines } from './acts';
 import { nameParts, personInView } from './people';
@@ -1912,6 +1912,9 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   const panels: Box[] = [...(input.chrome ?? []), ...(fs.captionBox ? [fs.captionBox] : [])];
   // A person's name shows only while they are in the frame.
   const unseen = (m: Mark, at: Pt) => !!m.person && !personInView(at, W, H, panels);
+  // What a mark says goes beside its spot and off every unit, on a line back to it if need be.
+  const besideMark = (m: Mark, x: number, up: number, over: boolean): LabelOpts =>
+    ({ avoid: true, soft: true, spots: markSpots(x, 2 * d.labelBox(m.label!, 0, 0, {})[2], W, up, over), id: m.id, lead: { spots: leadSpots(14), from: 12 } });
   for (const m of ch.marks ?? []) {
     const rider = m.piece ? ch.pieces.find((p) => p.id === m.piece) : undefined;
     const [mx, my] = d.PG(m.at);
@@ -1923,7 +1926,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
         const red = m.kind === 'surrendered';
         drawFlag(d, sx, sy, seg(t, at, at + 600), st.alpha, red ? '#c8473a' : '#f4f1e8', red ? '#f4f1e8' : '#15171c');
       }
-      if (m.label && la > 0) L.add(d, m.label, sx, sy - (m.kind === 'fell' ? 30 : 34), { alpha: la * (m.kind === 'captured' || (m.kind === 'fell' && t >= m.t) ? 1 : st.alpha), gone: unseen(m, [sx, sy]), keep }, EVENT_RANK);
+      if (m.label && la > 0) L.add(d, m.label, sx, sy, { alpha: la * (m.kind === 'captured' || (m.kind === 'fell' && t >= m.t) ? 1 : st.alpha), gone: unseen(m, [sx, sy]), ...besideMark(m, sx, m.kind === 'fell' ? 30 : 34, true), keep }, EVENT_RANK);
     } else if (t >= m.t && (m.kind === 'fell' || m.kind === 'highwater')) {
       drawMarkSymbol(d, mx, my, t - m.t, m.kind === 'fell');
       d.signs.push(boxAround(mx, my, m.kind === 'fell' ? FELL_RING_PX : BADGE_PX[d.phone ? 1 : 0]));
@@ -1939,11 +1942,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
         L.add(d, m.label, aside ? beside : lx, aside ? my : ly, o, EVENT_RANK);
       }
     } else if (m.label && la > 0) {
-      // What a mark says goes beside its spot and off every unit, on a line back to it if need be.
-      const wide = 2 * d.labelBox(m.label, 0, 0, {})[2], spots: [number, number, number][] = [[-12, 0, -1], [0, -34, 0], [0, 26, 0]];
-      if (mx + 26 + wide <= W - 4) spots.unshift([26, 0, 1]);
-      if (m.labelOver) spots.sort((a, b) => a[1] - b[1]);
-      L.add(d, m.label, mx, my, { alpha: la, gone: unseen(m, [mx, my]), avoid: true, soft: true, spots, id: m.id, lead: { spots: leadSpots(14), from: 12 }, keep }, EVENT_RANK);
+      L.add(d, m.label, mx, my, { alpha: la, gone: unseen(m, [mx, my]), ...besideMark(m, mx, 34, !!m.labelOver), keep }, EVENT_RANK);
     }
     // A badge that ends with its label fades out over the last 400 ms of the last window.
     const last = m.badgeEnds && m.labels?.length ? Math.max(...m.labels.map((w) => w[1])) : Infinity;

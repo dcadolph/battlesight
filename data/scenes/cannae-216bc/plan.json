@@ -371,9 +371,7 @@
    "basis": "10,000 horse (Polybius 3.114). 8 m2 a person, the same for every body in the comparison: ours",
    "keys": {
     "1": [
-     {"t": 19300, "at": [900, -1930], "wide": 500, "deep": 160},
-     {"t": 43500, "at": [900, -1930], "wide": 500, "deep": 160},
-     {"t": 45100, "at": [900, -1770], "wide": 500, "deep": 160}
+     {"t": 19300, "at": [900, -1930], "wide": 500, "deep": 160}
     ]
    }
   },
@@ -382,14 +380,11 @@
    "side": "r",
    "kind": "close-order",
    "behind": "up",
-   "basis": "Half of 80,000 foot (Polybius 3.113). 8 m2 a person, the same for every body in the comparison: ours. The line of approach is ours",
+   "basis": "Half of 80,000 foot (Polybius 3.113). 8 m2 a person, the same for every body in the comparison: ours. The road down the far bank and the place they stop at are ours",
    "keys": {
     "1": [
-     {"t": 22300, "at": [-1838.5, -950], "wide": 160, "deep": 2000, "turn": 90},
-     {"t": 29100, "at": [109, -950], "wide": 160, "deep": 2000, "turn": 90},
-     {"t": 30600, "at": [400, -950], "wide": 160, "deep": 2000, "turn": 90},
-     {"t": 31400, "at": [400, -950], "wide": 160, "deep": 2000, "turn": 90},
-     {"t": 32900, "at": [400, -1010], "wide": 160, "deep": 2000, "turn": 90}
+     {"t": 22300, "at": [-4035.5, 3033.3], "wide": 160, "deep": 2000, "turn": 78},
+     {"t": 30300, "at": [-2128.1, 2627.9], "wide": 160, "deep": 2000, "turn": 78}
     ]
    }
   },
@@ -398,26 +393,11 @@
    "side": "r",
    "kind": "close-order",
    "behind": "up",
-   "basis": "Half of 80,000 foot (Polybius 3.113). 8 m2 a person, the same for every body in the comparison: ours. The line of approach is ours",
+   "basis": "Half of 80,000 foot (Polybius 3.113). 8 m2 a person, the same for every body in the comparison: ours. The road down the far bank and the place they stop at are ours",
    "keys": {
     "1": [
-     {"t": 22300, "at": [-1838.5, -1230], "wide": 160, "deep": 2000, "turn": 90},
-     {"t": 29100, "at": [109, -1230], "wide": 160, "deep": 2000, "turn": 90},
-     {"t": 30600, "at": [400, -1230], "wide": 160, "deep": 2000, "turn": 90},
-     {"t": 31400, "at": [400, -1230], "wide": 160, "deep": 2000, "turn": 90},
-     {"t": 32900, "at": [400, -1170], "wide": 160, "deep": 2000, "turn": 90}
-    ]
-   }
-  },
-  "rome-foot": {
-   "name": "Rome with its allies, foot",
-   "side": "r",
-   "kind": "close-order",
-   "behind": "up",
-   "basis": "80,000 foot (Polybius 3.113). 8 m2 a person, the same for every body in the comparison: ours",
-   "keys": {
-    "1": [
-     {"t": 32800, "at": [400, -1090], "wide": 2000, "deep": 320}
+     {"t": 22300, "at": [-4091.5, 2769.3], "wide": 160, "deep": 2000, "turn": 78},
+     {"t": 30300, "at": [-2184.1, 2363.9], "wide": 160, "deep": 2000, "turn": 78}
     ]
    }
   },
@@ -429,11 +409,8 @@
    "basis": "6,000 horse, a little under the number given (Polybius 3.113). 8 m2 a person, the same for every body in the comparison: ours",
    "keys": {
     "1": [
-     {"t": 22300, "at": [-568.5, -1170], "wide": 160, "deep": 300, "turn": 90},
-     {"t": 29100, "at": [1379, -1170], "wide": 160, "deep": 300, "turn": 90},
-     {"t": 30600, "at": [1670, -1170], "wide": 160, "deep": 300, "turn": 90},
-     {"t": 33400, "at": [1670, -1170], "wide": 160, "deep": 300, "turn": 90},
-     {"t": 34400, "at": [1670, -1170], "wide": 300, "deep": 160}
+     {"t": 22300, "at": [-3316.1, 2328.6], "wide": 160, "deep": 300, "turn": 78},
+     {"t": 30300, "at": [-1408.7, 1923.2], "wide": 160, "deep": 300, "turn": 78}
     ]
    }
   },

@@ -184,12 +184,6 @@
      "kind": "ribbon",
      "sized": "class",
      "grain": "files",
-     "lit": [
-      [
-       40300,
-       43000
-      ]
-     ],
      "alpha": [
       [
        19300,
@@ -200,11 +194,11 @@
        1
       ],
       [
-       46800,
+       31300,
        1
       ],
       [
-       47800,
+       32000,
        0
       ]
      ],
@@ -267,12 +261,6 @@
      "kind": "horse",
      "sized": "class",
      "look": "troops",
-     "lit": [
-      [
-       43500,
-       46400
-      ]
-     ],
      "alpha": [
       [
        19300,
@@ -283,11 +271,11 @@
        1
       ],
       [
-       46800,
+       31300,
        1
       ],
       [
-       47800,
+       32000,
        0
       ]
      ],
@@ -296,26 +284,6 @@
        "t": 19300,
        "lat": 41.294882,
        "lon": 16.1686138,
-       "face": 52.5,
-       "len": 500,
-       "depth": 160,
-       "row": "c1-06-carthage-number",
-       "ruling": "The number is in the row. Every body here covers 8 m2 a person, so the four can be compared by eye. The place and the shape are ours, from the plan."
-      },
-      {
-       "t": 43500,
-       "lat": 41.294882,
-       "lon": 16.1686138,
-       "face": 52.5,
-       "len": 500,
-       "depth": 160,
-       "row": "c1-06-carthage-number",
-       "ruling": "The number is in the row. Every body here covers 8 m2 a person, so the four can be compared by eye. The place and the shape are ours, from the plan."
-      },
-      {
-       "t": 45100,
-       "lat": 41.2960242,
-       "lon": 16.1697787,
        "face": 52.5,
        "len": 500,
        "depth": 160,
@@ -341,20 +309,20 @@
        1
       ],
       [
-       33300,
+       31300,
        1
       ],
       [
-       33900,
+       32000,
        0
       ]
      ],
      "keys": [
       {
        "t": 22300,
-       "lat": 41.3168791,
-       "lon": 16.149765,
-       "face": 322.5,
+       "lat": 41.3573502,
+       "lon": 16.1579202,
+       "face": 310.5,
        "len": 160,
        "depth": 2000,
        "front": [
@@ -397,13 +365,13 @@
         2000
        ],
        "row": "c1-04-eight-legions",
-       "ruling": "The army is in the row. The line it comes by is ours, and so are its shape and its size, from the plan."
+       "ruling": "The army is in the row. The road it comes down by the far bank and the place it stops at, near its camp to be, are ours, and so are its shape and its size, from the plan."
       },
       {
-       "t": 29100,
-       "lat": 41.306211,
-       "lon": 16.1682436,
-       "face": 322.5,
+       "t": 30300,
+       "lat": 41.3440076,
+       "lon": 16.1730667,
+       "face": 310.5,
        "len": 160,
        "depth": 2000,
        "front": [
@@ -445,157 +413,9 @@
         2000,
         2000
        ],
-       "ease": "march",
+       "ease": "inout",
        "row": "c1-04-eight-legions",
-       "ruling": "The army is in the row. The line it comes by is ours, and so are its shape and its size, from the plan."
-      },
-      {
-       "t": 30600,
-       "lat": 41.304617,
-       "lon": 16.1710047,
-       "face": 322.5,
-       "len": 160,
-       "depth": 2000,
-       "front": [
-        [
-         -80.0,
-         1000.0
-        ],
-        [
-         -53.3,
-         1000.0
-        ],
-        [
-         -26.7,
-         1000.0
-        ],
-        [
-         0.0,
-         1000.0
-        ],
-        [
-         26.7,
-         1000.0
-        ],
-        [
-         53.3,
-         1000.0
-        ],
-        [
-         80.0,
-         1000.0
-        ]
-       ],
-       "depths": [
-        2000,
-        2000,
-        2000,
-        2000,
-        2000,
-        2000,
-        2000
-       ],
-       "ease": "linear",
-       "row": "c1-04-eight-legions",
-       "ruling": "The army is in the row. The line it comes by is ours, and so are its shape and its size, from the plan."
-      },
-      {
-       "t": 31400,
-       "lat": 41.304617,
-       "lon": 16.1710047,
-       "face": 322.5,
-       "len": 160,
-       "depth": 2000,
-       "front": [
-        [
-         -80.0,
-         1000.0
-        ],
-        [
-         -53.3,
-         1000.0
-        ],
-        [
-         -26.7,
-         1000.0
-        ],
-        [
-         0.0,
-         1000.0
-        ],
-        [
-         26.7,
-         1000.0
-        ],
-        [
-         53.3,
-         1000.0
-        ],
-        [
-         80.0,
-         1000.0
-        ]
-       ],
-       "depths": [
-        2000,
-        2000,
-        2000,
-        2000,
-        2000,
-        2000,
-        2000
-       ],
-       "row": "c1-04-eight-legions",
-       "ruling": "The army is in the row. The line it comes by is ours, and so are its shape and its size, from the plan."
-      },
-      {
-       "t": 32900,
-       "lat": 41.3041886,
-       "lon": 16.1705679,
-       "face": 322.5,
-       "len": 160,
-       "depth": 2000,
-       "front": [
-        [
-         -80.0,
-         1000.0
-        ],
-        [
-         -53.3,
-         1000.0
-        ],
-        [
-         -26.7,
-         1000.0
-        ],
-        [
-         0.0,
-         1000.0
-        ],
-        [
-         26.7,
-         1000.0
-        ],
-        [
-         53.3,
-         1000.0
-        ],
-        [
-         80.0,
-         1000.0
-        ]
-       ],
-       "depths": [
-        2000,
-        2000,
-        2000,
-        2000,
-        2000,
-        2000,
-        2000
-       ],
-       "row": "c1-04-eight-legions",
-       "ruling": "The army is in the row. The line it comes by is ours, and so are its shape and its size, from the plan."
+       "ruling": "The army is in the row. The road it comes down by the far bank and the place it stops at, near its camp to be, are ours, and so are its shape and its size, from the plan."
       }
      ]
     },
@@ -616,20 +436,20 @@
        1
       ],
       [
-       33300,
+       31300,
        1
       ],
       [
-       33900,
+       32000,
        0
       ]
      ],
      "keys": [
       {
        "t": 22300,
-       "lat": 41.3148802,
-       "lon": 16.1477264,
-       "face": 322.5,
+       "lat": 41.3557723,
+       "lon": 16.1554667,
+       "face": 310.5,
        "len": 160,
        "depth": 2000,
        "front": [
@@ -672,13 +492,13 @@
         2000
        ],
        "row": "c1-04-eight-legions",
-       "ruling": "The army is in the row. The line it comes by is ours, and so are its shape and its size, from the plan."
+       "ruling": "The army is in the row. The road it comes down by the far bank and the place it stops at, near its camp to be, are ours, and so are its shape and its size, from the plan."
       },
       {
-       "t": 29100,
-       "lat": 41.3042121,
-       "lon": 16.166205,
-       "face": 322.5,
+       "t": 30300,
+       "lat": 41.3424297,
+       "lon": 16.1706133,
+       "face": 310.5,
        "len": 160,
        "depth": 2000,
        "front": [
@@ -720,240 +540,9 @@
         2000,
         2000
        ],
-       "ease": "march",
+       "ease": "inout",
        "row": "c1-04-eight-legions",
-       "ruling": "The army is in the row. The line it comes by is ours, and so are its shape and its size, from the plan."
-      },
-      {
-       "t": 30600,
-       "lat": 41.3026181,
-       "lon": 16.1689661,
-       "face": 322.5,
-       "len": 160,
-       "depth": 2000,
-       "front": [
-        [
-         -80.0,
-         1000.0
-        ],
-        [
-         -53.3,
-         1000.0
-        ],
-        [
-         -26.7,
-         1000.0
-        ],
-        [
-         0.0,
-         1000.0
-        ],
-        [
-         26.7,
-         1000.0
-        ],
-        [
-         53.3,
-         1000.0
-        ],
-        [
-         80.0,
-         1000.0
-        ]
-       ],
-       "depths": [
-        2000,
-        2000,
-        2000,
-        2000,
-        2000,
-        2000,
-        2000
-       ],
-       "ease": "linear",
-       "row": "c1-04-eight-legions",
-       "ruling": "The army is in the row. The line it comes by is ours, and so are its shape and its size, from the plan."
-      },
-      {
-       "t": 31400,
-       "lat": 41.3026181,
-       "lon": 16.1689661,
-       "face": 322.5,
-       "len": 160,
-       "depth": 2000,
-       "front": [
-        [
-         -80.0,
-         1000.0
-        ],
-        [
-         -53.3,
-         1000.0
-        ],
-        [
-         -26.7,
-         1000.0
-        ],
-        [
-         0.0,
-         1000.0
-        ],
-        [
-         26.7,
-         1000.0
-        ],
-        [
-         53.3,
-         1000.0
-        ],
-        [
-         80.0,
-         1000.0
-        ]
-       ],
-       "depths": [
-        2000,
-        2000,
-        2000,
-        2000,
-        2000,
-        2000,
-        2000
-       ],
-       "row": "c1-04-eight-legions",
-       "ruling": "The army is in the row. The line it comes by is ours, and so are its shape and its size, from the plan."
-      },
-      {
-       "t": 32900,
-       "lat": 41.3030464,
-       "lon": 16.169403,
-       "face": 322.5,
-       "len": 160,
-       "depth": 2000,
-       "front": [
-        [
-         -80.0,
-         1000.0
-        ],
-        [
-         -53.3,
-         1000.0
-        ],
-        [
-         -26.7,
-         1000.0
-        ],
-        [
-         0.0,
-         1000.0
-        ],
-        [
-         26.7,
-         1000.0
-        ],
-        [
-         53.3,
-         1000.0
-        ],
-        [
-         80.0,
-         1000.0
-        ]
-       ],
-       "depths": [
-        2000,
-        2000,
-        2000,
-        2000,
-        2000,
-        2000,
-        2000
-       ],
-       "row": "c1-04-eight-legions",
-       "ruling": "The army is in the row. The line it comes by is ours, and so are its shape and its size, from the plan."
-      }
-     ]
-    },
-    {
-     "id": "rome-foot",
-     "name": "",
-     "side": "r",
-     "kind": "ribbon",
-     "sized": "class",
-     "grain": "files",
-     "lit": [
-      [
-       34000,
-       36900
-      ]
-     ],
-     "alpha": [
-      [
-       32800,
-       0
-      ],
-      [
-       33500,
-       1
-      ],
-      [
-       46800,
-       1
-      ],
-      [
-       47800,
-       0
-      ]
-     ],
-     "keys": [
-      {
-       "t": 32800,
-       "lat": 41.3036175,
-       "lon": 16.1699854,
-       "face": 232.5,
-       "len": 2000,
-       "depth": 320,
-       "front": [
-        [
-         -1000.0,
-         160.0
-        ],
-        [
-         -666.7,
-         160.0
-        ],
-        [
-         -333.3,
-         160.0
-        ],
-        [
-         0.0,
-         160.0
-        ],
-        [
-         333.3,
-         160.0
-        ],
-        [
-         666.7,
-         160.0
-        ],
-        [
-         1000.0,
-         160.0
-        ]
-       ],
-       "depths": [
-        320,
-        320,
-        320,
-        320,
-        320,
-        320,
-        320
-       ],
-       "row": "c1-05-roman-number",
-       "ruling": "The number is in the row. Every body here covers 8 m2 a person, so the four can be compared by eye. The place and the shape are ours, from the plan."
+       "ruling": "The army is in the row. The road it comes down by the far bank and the place it stops at, near its camp to be, are ours, and so are its shape and its size, from the plan."
       }
      ]
     },
@@ -964,12 +553,6 @@
      "kind": "horse",
      "sized": "class",
      "look": "troops",
-     "lit": [
-      [
-       37000,
-       39900
-      ]
-     ],
      "alpha": [
       [
        23000,
@@ -980,66 +563,35 @@
        1
       ],
       [
-       46800,
+       31300,
        1
       ],
       [
-       47800,
+       32000,
        0
       ]
      ],
      "keys": [
       {
        "t": 22300,
-       "lat": 41.3083517,
-       "lon": 16.1602135,
-       "face": 322.5,
+       "lat": 41.3483786,
+       "lon": 16.1596154,
+       "face": 310.5,
        "len": 160,
        "depth": 300,
        "row": "c1-05-roman-number",
-       "ruling": "The number is in the row. Every body here covers 8 m2 a person, so the four can be compared by eye. The place and the shape are ours, from the plan."
+       "ruling": "The army is in the row. The road it comes down by the far bank and the place it stops at, near its camp to be, are ours, and so are its shape and its size, from the plan."
       },
       {
-       "t": 29100,
-       "lat": 41.2976836,
-       "lon": 16.1786921,
-       "face": 322.5,
+       "t": 30300,
+       "lat": 41.3350361,
+       "lon": 16.1747619,
+       "face": 310.5,
        "len": 160,
        "depth": 300,
-       "ease": "march",
+       "ease": "inout",
        "row": "c1-05-roman-number",
-       "ruling": "The number is in the row. Every body here covers 8 m2 a person, so the four can be compared by eye. The place and the shape are ours, from the plan."
-      },
-      {
-       "t": 30600,
-       "lat": 41.2960896,
-       "lon": 16.1814532,
-       "face": 322.5,
-       "len": 160,
-       "depth": 300,
-       "ease": "linear",
-       "row": "c1-05-roman-number",
-       "ruling": "The number is in the row. Every body here covers 8 m2 a person, so the four can be compared by eye. The place and the shape are ours, from the plan."
-      },
-      {
-       "t": 33400,
-       "lat": 41.2960896,
-       "lon": 16.1814532,
-       "face": 322.5,
-       "len": 160,
-       "depth": 300,
-       "row": "c1-05-roman-number",
-       "ruling": "The number is in the row. Every body here covers 8 m2 a person, so the four can be compared by eye. The place and the shape are ours, from the plan."
-      },
-      {
-       "t": 34400,
-       "lat": 41.2960896,
-       "lon": 16.1814532,
-       "face": 232.5,
-       "len": 300,
-       "depth": 160,
-       "row": "c1-05-roman-number",
-       "ruling": "The number is in the row. Every body here covers 8 m2 a person, so the four can be compared by eye. The place and the shape are ours, from the plan."
+       "ruling": "The army is in the row. The road it comes down by the far bank and the place it stops at, near its camp to be, are ours, and so are its shape and its size, from the plan."
       }
      ]
     },
@@ -3644,10 +3196,6 @@
       [
        20300,
        23600
-      ],
-      [
-       40600,
-       46400
       ]
      ]
     },
@@ -3655,13 +3203,14 @@
      "id": "army-r",
      "name": "Roman army",
      "pieces": [
-      "rome-foot",
+      "march-1",
+      "march-2",
       "rome-horse"
      ],
      "named": [
       [
-       33900,
-       39800
+       26900,
+       31200
       ]
      ]
     }
@@ -3917,6 +3466,10 @@
      "labels": [
       [
        18900,
+       31300
+      ],
+      [
+       47600,
        67000
       ]
      ],
@@ -3961,7 +3514,7 @@
      ]
     }
    ],
-   "note": "Where was this fought? Most follow Polybius to the south bank, below the hill, where Johannes Kromayer placed it in 1912. Peter Connolly and Adrian Goldsworthy think the river ran farther north then, and put the fight closer under the hill. Earlier writers chose the other bank. Nobody has found the field. The river on this map is today's Ofanto. The pale band is the flat ground it could have run on, drawn by us from the heights. How many Romans? Livy found that the writers before him disagreed so much that he would not swear to any figure. The highest was 87,200. Ten thousand of the Roman foot were left in camp. Where the camps and crossings lay is ours, by the words of Polybius and Livy. In the count, every body covers eight square meters a person, so the four can be compared by eye. That size is ours. So are the line the Romans come in by, the pace of each march, and the order in which Hannibal's men cross. The day comes from Quadrigarius and Rome's own calendar, which had drifted from the sun's year. The open side is our name for the wing away from the river. Was it Varro's fault? Polybius and Livy both blame him. Yozan Mosig argues that Paullus may have held command, and that Polybius had reason to protect the family. Polybius has both consuls of the year before die in the center. Livy says that one of them had already gone home to Rome, for his age.",
+   "note": "Where was this fought? Most follow Polybius to the south bank, below the hill, where Johannes Kromayer placed it in 1912. Peter Connolly and Adrian Goldsworthy think the river ran farther north then, and put the fight closer under the hill. Earlier writers chose the other bank. Nobody has found the field. The river on this map is today's Ofanto. The pale band is the flat ground it could have run on, drawn by us from the heights. How many Romans? Livy found that the writers before him disagreed so much that he would not swear to any figure. The highest was 87,200. Ten thousand of the Roman foot were left in camp. Where the camps and crossings lay is ours, by the words of Polybius and Livy. In the chart of the two armies, every body covers eight square meters a person, so the four can be compared by eye. That size is ours. So are the line the Romans come in by, the pace of each march, and the order in which Hannibal's men cross. The day comes from Quadrigarius and Rome's own calendar, which had drifted from the sun's year. The open side is our name for the wing away from the river. Was it Varro's fault? Polybius and Livy both blame him. Yozan Mosig argues that Paullus may have held command, and that Polybius had reason to protect the family. Polybius has both consuls of the year before die in the center. Livy says that one of them had already gone home to Rome, for his age.",
    "camera": {
     "views": {
      "far": {
@@ -4038,36 +3591,6 @@
        "nc": [
         16.168522,
         41.306617
-       ],
-       "n": 0.65
-      }
-     },
-     "hill-near": {
-      "top": {
-       "c": [
-        16.164628,
-        41.30206
-       ],
-       "z": 13.86,
-       "p": 0,
-       "b": 37.5,
-       "nc": [
-        16.174769,
-        41.303578
-       ],
-       "n": 0.65
-      },
-      "tilt": {
-       "c": [
-        16.164628,
-        41.30206
-       ],
-       "z": 13.86,
-       "p": 45,
-       "b": 37.5,
-       "nc": [
-        16.174769,
-        41.303578
        ],
        "n": 0.65
       }
@@ -4472,64 +3995,28 @@
        "m": 1.0
       }
      },
-     "hill-near-1": {
+     "far-bank": {
       "top": {
        "c": [
-        16.164628,
-        41.30206
+        16.172672,
+        41.310686
        ],
-       "z": 13.747,
-       "p": 0.0,
+       "z": 12.76,
+       "p": 0,
        "b": 37.5,
-       "nc": [
-        16.170606,
-        41.305604
-       ],
-       "n": 0.65
+       "n": 0.36,
+       "m": 0.5
       },
       "tilt": {
        "c": [
-        16.164628,
-        41.30206
+        16.172672,
+        41.310686
        ],
-       "z": 13.747,
-       "p": 45.0,
+       "z": 12.76,
+       "p": 0,
        "b": 37.5,
-       "nc": [
-        16.170606,
-        41.305604
-       ],
-       "n": 0.65
-      }
-     },
-     "hill-near-2": {
-      "top": {
-       "c": [
-        16.164628,
-        41.30206
-       ],
-       "z": 13.815,
-       "p": 0.0,
-       "b": 37.5,
-       "nc": [
-        16.173198,
-        41.304334
-       ],
-       "n": 0.65
-      },
-      "tilt": {
-       "c": [
-        16.164628,
-        41.30206
-       ],
-       "z": 13.815,
-       "p": 45.0,
-       "b": 37.5,
-       "nc": [
-        16.173198,
-        41.304334
-       ],
-       "n": 0.65
+       "n": 0.36,
+       "m": 0.5
       }
      }
     },
@@ -4579,19 +4066,9 @@
       "to": 19400
      },
      {
-      "view": "hill-near-1",
+      "view": "far-bank",
       "from": 23900,
-      "to": 31300
-     },
-     {
-      "view": "hill-near-2",
-      "from": 31300,
-      "to": 40100
-     },
-     {
-      "view": "hill-near",
-      "from": 40100,
-      "to": 46000
+      "to": 26900
      },
      {
       "view": "plain",
@@ -4685,6 +4162,53 @@
      "high": 2000
     },
     "quietFar": true
+   },
+   "chart": {
+    "from": 31300,
+    "to": 46800,
+    "personM2": 8,
+    "bodies": [
+     {
+      "name": "Roman foot",
+      "side": "r",
+      "kind": "foot",
+      "people": 80000,
+      "deep": 320,
+      "at": 33400,
+      "row": "c1-05-roman-number",
+      "ruling": "The number is in the row. In the chart every body covers 8 m2 a person, so the four can be compared by eye. That size is ours."
+     },
+     {
+      "name": "Roman horsemen",
+      "side": "r",
+      "kind": "horse",
+      "people": 6000,
+      "deep": 160,
+      "at": 36300,
+      "row": "c1-05-roman-number",
+      "ruling": "The number is in the row. In the chart every body covers 8 m2 a person, so the four can be compared by eye. That size is ours."
+     },
+     {
+      "name": "Hannibal's foot",
+      "side": "c",
+      "kind": "foot",
+      "people": 40000,
+      "deep": 320,
+      "at": 40400,
+      "row": "c1-06-carthage-number",
+      "ruling": "The number is in the row. In the chart every body covers 8 m2 a person, so the four can be compared by eye. That size is ours."
+     },
+     {
+      "name": "Hannibal's horsemen",
+      "side": "c",
+      "kind": "horse",
+      "people": 10000,
+      "deep": 160,
+      "at": 43900,
+      "row": "c1-06-carthage-number",
+      "ruling": "The number is in the row. In the chart every body covers 8 m2 a person, so the four can be compared by eye. That size is ours."
+     }
+    ]
    }
   },
   {

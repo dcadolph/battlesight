@@ -4544,12 +4544,7 @@
        "ruling": "Moved 46 meters from the row's place, into the gully where the accounts put him. The move is ours."
       }
      ],
-     "named": [
-      [
-       56424,
-       75320
-      ]
-     ],
+     "named": [],
      "states": [
       {
        "kind": "fight",
@@ -4795,8 +4790,8 @@
    "places": [
     {
      "at": [
-      -28.356115,
-      30.64969
+      -28.3538,
+      30.648
      ],
      "text": "Isandlwana",
      "size": 15,
@@ -4813,8 +4808,8 @@
     },
     {
      "at": [
-      -28.356115,
-      30.64969
+      -28.3538,
+      30.648
      ],
      "text": "Isandlwana",
      "size": 15,
@@ -4873,10 +4868,6 @@
      "wideLabel": true,
      "labels": [
       [
-       1500,
-       19728
-      ],
-      [
        77104,
        104400
       ]
@@ -4912,15 +4903,15 @@
     },
     {
      "at": [
-      -28.364168,
-      30.670055
+      -28.3658,
+      30.6708
      ],
      "text": "The donga",
      "size": 12.5,
      "labels": [
       [
-       54408,
-       75320
+       53900,
+       58200
       ]
      ]
     }
@@ -5001,8 +4992,8 @@
      ],
      "named": [
       [
-       80340,
-       82115
+       78500,
+       84500
       ]
      ]
     },
@@ -5010,7 +5001,8 @@
      "id": "durnford-line",
      "name": "Durnford",
      "pieces": [
-      "donga-men"
+      "donga-men",
+      "durnford"
      ],
      "named": [
       [
@@ -5188,12 +5180,13 @@
      "name": "Natal Native Horse",
      "pieces": [
       "troop-a",
-      "troop-b"
+      "troop-b",
+      "donga-men"
      ],
      "named": [
       [
        48933,
-       55338
+       75320
       ]
      ]
     },

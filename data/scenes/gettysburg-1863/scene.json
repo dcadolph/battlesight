@@ -3532,13 +3532,6 @@
               0,
               0.85
             ]
-          ],
-          "states": [
-            {
-              "kind": "fight",
-              "from": 5200,
-              "to": 14000
-            }
           ]
         },
         {
@@ -4844,6 +4837,40 @@
           "ms": 9451,
           "every": 1050,
           "row": "fire-calef-guns"
+        },
+        {
+          "kind": "fire",
+          "weapon": "gun",
+          "at": [
+            39.8378,
+            -77.25
+          ],
+          "land": [
+            39.8378,
+            -77.2617
+          ],
+          "spread": 120,
+          "from": 4200,
+          "ms": 9451,
+          "every": 1050,
+          "row": "fire-calef-north-column"
+        },
+        {
+          "kind": "fire",
+          "weapon": "gun",
+          "at": [
+            39.8378,
+            -77.25
+          ],
+          "land": [
+            39.8378,
+            -77.2617
+          ],
+          "spread": 300,
+          "from": 23000,
+          "ms": 12351,
+          "every": 650,
+          "row": "fire-calef-north-pegram"
         }
       ],
       "intents": [
@@ -5468,11 +5495,6 @@
               "kind": "fight",
               "from": 19800,
               "to": 23800
-            },
-            {
-              "kind": "fight",
-              "from": 49500,
-              "to": 53500
             },
             {
               "kind": "waver",
@@ -7629,6 +7651,15 @@
           "ms": 9601,
           "every": 800,
           "row": "fire-jones-barlow"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "ramseur",
+          "target": "paul",
+          "from": 49500,
+          "ms": 4000,
+          "row": "fire-ramseur-paul"
         }
       ],
       "intents": [
@@ -11671,6 +11702,45 @@
           "from": 77600,
           "ms": 23400,
           "row": "fire-vincent-law"
+        },
+        {
+          "kind": "fire",
+          "weapon": "gun",
+          "at": [
+            39.785361,
+            -77.254139
+          ],
+          "land": [
+            39.7922,
+            -77.2432
+          ],
+          "spread": 120,
+          "from": 41350,
+          "ms": 11701,
+          "every": 900,
+          "row": "fire-reilly-guns"
+        },
+        {
+          "kind": "fire",
+          "weapon": "gun",
+          "at": [
+            39.792007,
+            -77.24251
+          ],
+          "target": "robertson",
+          "from": 42600,
+          "ms": 7701,
+          "every": 1100,
+          "row": "fire-smith-infantry"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "weed",
+          "target": "law",
+          "from": 86300,
+          "ms": 14800,
+          "row": "fire-weed-48al"
         }
       ],
       "places": [
@@ -14418,6 +14488,33 @@
           "from": 95800,
           "ms": 9300,
           "row": "fire-wilcox-minnesota"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "tilton",
+          "target": "kershaw",
+          "from": 19600,
+          "ms": 2000,
+          "row": "fire-tilton-kershaw"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "humphreys",
+          "target": "barksdale",
+          "from": 69300,
+          "ms": 5200,
+          "row": "fire-humphreys-barksdale"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "humphreys",
+          "target": "wilcox",
+          "from": 78500,
+          "ms": 8400,
+          "row": "fire-humphreys-wilcox"
         }
       ],
       "places": [
@@ -15747,7 +15844,7 @@
             {
               "kind": "fight",
               "from": 81500,
-              "to": 83800,
+              "to": 86400,
               "row": "dk-carroll-tablet"
             }
           ],
@@ -16195,6 +16292,24 @@
           "from": 52100,
           "ms": 36300,
           "row": "fire-ireland-steuart"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "carroll",
+          "target": "hays",
+          "from": 81500,
+          "ms": 4900,
+          "row": "fire-carroll-hays"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "carroll",
+          "target": "hoke",
+          "from": 81500,
+          "ms": 4900,
+          "row": "fire-carroll-hoke"
         }
       ],
       "places": [
@@ -17938,6 +18053,24 @@
           "ms": 58520,
           "every": 3400,
           "row": "cul-art-tablet"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "oneal",
+          "target": "greene",
+          "from": 55200,
+          "ms": 41400,
+          "row": "fire-oneal-greene"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "kane",
+          "target": "steuart",
+          "from": 30500,
+          "ms": 66400,
+          "row": "fire-kane-steuart-morning"
         }
       ],
       "places": [

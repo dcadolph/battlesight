@@ -7,9 +7,11 @@
 import { cutLine, inView } from './behind';
 import { bodyPoints, firesBack, firingAt, firingGap, frontPoint } from './body';
 import type { Outline } from './body';
+import { CAMP_KIND } from './camps';
 import { cardAlpha, cardEnd, cardFrames, cardShift } from './card';
 import { EDGE_COVER_MS, edgesFor, edgeToward, edgeWordAlpha, nextEdgeSpot, shareEdges } from './compass';
 import type { Edge, EdgeName, EdgeSpot } from './compass';
+import { drawCamps, drawRuins, nameCamps } from './draw-camps';
 import { drawHeldLines } from './draw-held';
 import { heldInk, type HeldRun, heldView } from './held';
 import { HIDDEN, isSaid, SAID_PLACE_RANK, SAID_RANK, SAID_TOWN_RANK, UNIT_RANK, WORKS_RANK } from './lookahead';
@@ -1265,7 +1267,7 @@ export function drawGround(d: Drawer, L: LabelLayer, ch: Chapter, t: number, f: 
         const [x, y] = d.P(c[0] + 70, c[1] + 10);
         L.add(d, fx.label, x + 34, y, { serif: true, caps: true, size: 10.5, alpha: la }, 1);
       }
-    } else if (!isPlot(fx) && fx.at && fx.label && la > 0) {
+    } else if (!isPlot(fx) && fx.kind !== CAMP_KIND && fx.at && fx.label && la > 0) {
       const lines = placeNameLines(d, fx);
       const o: LabelOpts = { ...PLACE_NAME, alpha: la, group: lines.length > 1 ? fx.id : undefined };
       const spoken = fx.kind === 'label' && lines.length === 1 && !!said?.has(fx.label);
@@ -1839,6 +1841,8 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   const dust = dustOver(d, ch, f, t);
   if (dust) layDust(d, dust);
   drawHeldLines(d, L, ch, t, f, states, (side) => sideInk(scene, side));
+  drawCamps(d, ch, t, f, (side) => ribbonInk(scene.sides[side], sideInk(scene, side), false));
+  drawRuins(d, ch);
   drawGround(d, L, ch, t, f);
   // Edge light: dim the ground a little away from the middle, under every piece and
   // label, so a unit near the edge keeps its contrast.
@@ -2187,6 +2191,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   }
 
   nameGroups(d, L, ch, t, said, panels);
+  nameCamps(d, L, ch, t, f, said, panels);
 
   // While the title shows, the labels under it give way, so no place or unit name prints through
   // it.

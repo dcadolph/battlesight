@@ -4486,6 +4486,21 @@
               70500
             ]
           ]
+        },
+        {
+          "id": "ny-charge",
+          "name": "New York regiments",
+          "pieces": [
+            "ny"
+          ],
+          "named": [
+            [
+              52600,
+              54250,
+              400,
+              250
+            ]
+          ]
         }
       ],
       "fixtures": [
@@ -4507,7 +4522,13 @@
             ]
           ],
           "label": "Railroad cut",
-          "row": "f-railroad-cut"
+          "row": "f-railroad-cut",
+          "labels": [
+            [
+              0,
+              51500
+            ]
+          ]
         },
         {
           "id": "seminary",
@@ -4527,17 +4548,77 @@
             -77.2513364
           ],
           "label": "McPherson barn",
-          "row": "f-mcpherson-barn"
+          "row": "f-mcpherson-barn",
+          "labels": [
+            [
+              0,
+              50700
+            ],
+            [
+              58500,
+              74500
+            ]
+          ]
         },
         {
           "id": "herbst",
           "kind": "label",
           "at": [
+            39.831708,
+            -77.252162
+          ],
+          "label": "Herbst Woods",
+          "row": "f-herbst-woods",
+          "wideAt": [
+            39.8350701,
+            -77.2520515
+          ],
+          "labels": [
+            [
+              0,
+              45500
+            ]
+          ]
+        },
+        {
+          "id": "cut-name",
+          "kind": "label",
+          "at": [
+            39.837657,
+            -77.245729
+          ],
+          "wideAt": [
+            39.838241,
+            -77.247798
+          ],
+          "label": "Railroad cut",
+          "row": "f-railroad-cut",
+          "labels": [
+            [
+              52900,
+              62600
+            ]
+          ]
+        },
+        {
+          "id": "herbst-low",
+          "kind": "label",
+          "at": [
+            39.833477,
+            -77.251789
+          ],
+          "wideAt": [
             39.8350701,
             -77.2520515
           ],
           "label": "Herbst Woods",
-          "row": "f-herbst-woods"
+          "row": "f-herbst-woods",
+          "labels": [
+            [
+              45500,
+              74500
+            ]
+          ]
         }
       ],
       "names": [
@@ -4600,8 +4681,8 @@
             -77.249
           ],
           "at": [
-            39.8336,
-            -77.2499
+            39.8316,
+            -77.2501
           ],
           "text": "McPherson's Ridge",
           "labels": [
@@ -4708,8 +4789,8 @@
             -77.258
           ],
           "at": [
-            39.8318,
-            -77.2569
+            39.8311,
+            -77.2574
           ],
           "text": "Willoughby Run"
         },
@@ -7585,10 +7666,6 @@
             [
               0,
               47000
-            ],
-            [
-              53000,
-              98000
             ]
           ]
         },
@@ -7601,6 +7678,26 @@
           ],
           "label": "Iverson's Pits",
           "row": "f-iverson-pits"
+        },
+        {
+          "id": "seminary-name",
+          "kind": "label",
+          "at": [
+            39.832611,
+            -77.240931
+          ],
+          "wideAt": [
+            39.831548,
+            -77.243846
+          ],
+          "label": "Lutheran Seminary",
+          "row": "f-seminary",
+          "labels": [
+            [
+              53000,
+              57300
+            ]
+          ]
         }
       ],
       "names": [
@@ -9807,7 +9904,45 @@
             -77.216
           ],
           "text": "Culp's Hill",
-          "size": 12.5
+          "size": 12.5,
+          "labels": [
+            [
+              0,
+              57000
+            ],
+            [
+              77000,
+              115864
+            ]
+          ]
+        },
+        {
+          "at": [
+            39.821318,
+            -77.217024
+          ],
+          "text": "Culp's Hill",
+          "size": 11,
+          "labels": [
+            [
+              57000,
+              63100
+            ]
+          ]
+        },
+        {
+          "at": [
+            39.8198,
+            -77.2169
+          ],
+          "text": "Culp's Hill",
+          "size": 11,
+          "labels": [
+            [
+              63600,
+              74700
+            ]
+          ]
         },
         {
           "at": [
@@ -21461,15 +21596,33 @@
             -77.24
           ],
           "at": [
-            39.8066,
-            -77.2452
+            39.8075,
+            -77.2441
           ],
           "text": "Emmitsburg Road",
           "labels": [
             [
               0,
               17000
-            ],
+            ]
+          ]
+        },
+        {
+          "kind": "road",
+          "a": [
+            39.8011,
+            -77.252
+          ],
+          "b": [
+            39.8106,
+            -77.24
+          ],
+          "at": [
+            39.8066,
+            -77.2452
+          ],
+          "text": "Emmitsburg Road",
+          "labels": [
             [
               26600,
               66500
@@ -21702,10 +21855,6 @@
           "labels": [
             [
               54700,
-              57500
-            ],
-            [
-              59200,
               66500
             ]
           ],

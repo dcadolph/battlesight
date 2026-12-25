@@ -410,6 +410,9 @@ export function boxSpots(b: Box, out = 0): [number, number, number][] {
   return [[0, h, 0], [0, -h, 0], [side, 0, 1], [-side, 0, -1], [w, h, 0], [-w, h, 0], [w, -h, 0], [-w, -h, 0]];
 }
 
+/** namedOn reports whether a group's name shows at this screen size. */
+export const namedOn = (gr: GroupName, phone: boolean): boolean => (phone ? !gr.wideLabel : !gr.phoneLabel);
+
 /** GROUP_FAR_PX is how much farther out a group's name stands on a line than beside its pieces. */
 const GROUP_FAR_PX = 34;
 

@@ -516,6 +516,11 @@ func TestValidateScene(t *testing.T) { //nolint:funlen // Test function.
 			ch := &in.Scene.Chapters[0]
 			ch.Groups = append(ch.Groups, GroupName{ID: "again", Name: g.Name, Pieces: g.Pieces, Named: [][]int{{9000, 12000}}})
 		},
+	}, { // Test 90: S11 a group's name for a phone only and a wide screen only.
+		WantRules: []string{"S11"}, Change: func(in *SceneCheck) {
+			g := testGroup(in)
+			g.WideLabel, g.PhoneLabel = true, true
+		},
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {

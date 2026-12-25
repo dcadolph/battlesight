@@ -238,6 +238,8 @@ later. Two groups may take turns to name one piece, so its name changes in place
 not on a phone. With `"near": true` a group's name shows only right beside its pieces, never at the
 end of a lead line, for a body whose line would set the name against another unit. A group's window
 may set its own fades, as a unit's does.
+With `"phoneLabel": true` a group's name shows only on a phone, where a second group with
+`"wideLabel": true` names the same men on a wider screen.
 
 A phone has room for about five names at once and a desk for nine. A place or a group with
 `"wideLabel": true` shows its name only on a screen wider than a phone, as a held line's does. A

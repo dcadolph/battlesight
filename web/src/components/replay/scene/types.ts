@@ -154,6 +154,9 @@ export interface GroupName {
   named: ([number, number] | [number, number, number, number])[];
   /** True when the name shows only on a screen wider than a phone. */
   wideLabel?: boolean;
+  /** True when the name shows only on a phone, where another group names the same men on a wider
+   * screen. */
+  phoneLabel?: boolean;
   /** True when the name shows only right beside its pieces, never at the end of a lead line, such
    * as where the line would set it against another unit. */
   near?: boolean;

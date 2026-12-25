@@ -22,7 +22,7 @@ import { alphaAt, clamp, frameOf, groundOf, gunNow, hash, io, keepsName, lerp, l
 import type { Frame, PieceAt } from './engine';
 import { NAME_HALO, nameHalo } from './ground';
 import { isKit, kitSize } from './kit';
-import { bandSpots, besideShift, boxSpots, cornerSpots, coveredShare, groupLead, handedFrom, inFrame, inPoly, labelTries, LEAD_HOLD_MS, leadLine, leadSpots, lineGap, markSpots, type NameSpot, nearestOn, OWN_SHARE, OWN_SHARE_LIVE, pathHitsBox, PLACE_SPOTS, placeSpots, ptsBox, readsOwn, RETURN_MS, sameSpot, segHitsBox, segHitsPoly, segsCross, shownShift, type Stand, STAND_PX, standOf, struck, takeSpot, trimLine, type UnitMark, wholeNames, wideOr } from './leads';
+import { bandSpots, besideShift, boxSpots, cornerSpots, coveredShare, groupLead, handedFrom, inFrame, inPoly, labelTries, LEAD_HOLD_MS, leadLine, leadSpots, lineGap, markSpots, type NameSpot, namedOn, nearestOn, OWN_SHARE, OWN_SHARE_LIVE, pathHitsBox, PLACE_SPOTS, placeSpots, ptsBox, readsOwn, RETURN_MS, sameSpot, segHitsBox, segHitsPoly, segsCross, shownShift, type Stand, STAND_PX, standOf, struck, takeSpot, trimLine, type UnitMark, wholeNames, wideOr } from './leads';
 import { FRAYED, looseAt } from './loose';
 import { massAt, massPoints } from './mass';
 import { musketDots } from './musket';
@@ -1760,7 +1760,7 @@ function nameIntent(d: Drawer, L: LabelLayer, text: string, [a, z]: [Pt, Pt], al
  * full strength while any of them shows. Their marks take the group's name, so it stands nearest them. */
 function nameGroups(d: Drawer, L: LabelLayer, ch: Chapter, t: number, said: Set<string> | undefined, panels: Box[]): void {
   for (const gr of ch.groups ?? []) {
-    if (gr.wideLabel && d.phone) continue;
+    if (!namedOn(gr, d.phone)) continue;
     const alpha = windowAlpha(gr.named, t, 500, ch.endMs), id = 'group-' + gr.id, was = handedFrom(ch.groups ?? [], gr, t);
     const ids = new Set([...(gr.pieces ?? []), ...(gr.guns ?? []).map((x) => GUN_MARK + x)]);
     const own = alpha > 0.02 ? d.marks.filter((m) => ids.has(m.id)) : [];

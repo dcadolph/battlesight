@@ -142,6 +142,8 @@ export interface GroupName {
   guns?: string[];
   /** Windows as [from, to] when the name shows. */
   named: [number, number][];
+  /** True when the name shows only on a screen wider than a phone. */
+  wideLabel?: boolean;
 }
 
 /** A column's march, drawn as a headed ribbon along the towns it reached. Each town is placed and
@@ -534,6 +536,8 @@ export interface Place {
   /** True when the name stands at the screen edge nearest the place, with an arrow, while a
    * sentence says it and the place is out of view. */
   edge?: boolean;
+  /** True when the name shows only on a screen wider than a phone, which has no room for it. */
+  wideLabel?: boolean;
 }
 
 /** A camera position. */

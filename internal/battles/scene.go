@@ -621,6 +621,9 @@ type Place struct {
 	// Edge reports that the name stands at the screen edge nearest the place, with an arrow, while a
 	// sentence says it and the place is out of view.
 	Edge bool `json:"edge,omitempty"`
+	// WideLabel is true when the name shows only on a screen wider than a phone, which has no room
+	// for it.
+	WideLabel bool `json:"wideLabel,omitempty"`
 }
 
 // GroupName is one name for several pieces of one side. It shows beside them at full strength while
@@ -630,12 +633,15 @@ type GroupName struct {
 	ID string `json:"id"`
 	// Name is the name as the map shows it.
 	Name string `json:"name"`
-	// Pieces holds the ids of the pieces the name stands for. With Guns, it is two or more.
+	// Pieces holds the ids of the pieces the name stands for. With Guns, it is two or more, or one
+	// battery alone.
 	Pieces []string `json:"pieces,omitempty"`
 	// Guns holds the ids of the batteries the name stands for.
 	Guns []string `json:"guns,omitempty"`
 	// Named holds the windows when the name shows.
 	Named [][2]int `json:"named"`
+	// WideLabel is true when the name shows only on a screen wider than a phone.
+	WideLabel bool `json:"wideLabel,omitempty"`
 }
 
 // MarchRoute is a column's march, drawn as a headed ribbon along the towns it reached. Each town is

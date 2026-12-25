@@ -1088,6 +1088,7 @@ export function drawGround(d: Drawer, L: LabelLayer, ch: Chapter, t: number, f: 
   drawRoads(d, ch, t, f);
   drawTents(d, ch, t, f);
   for (const p of ch.places ?? []) {
+    if (p.wideLabel && d.phone) continue;
     const at = d.PG(p.at), [x, y] = p.words ? d.PG(p.words) : at;
     const alpha = windowAlpha(p.labels, t, PLACE_FADE_MS, ch.endMs);
     if (alpha <= 0 || !(x > -80 && x < d.W + 80 && y > -20 && y < d.H + 20)) continue;
@@ -1608,6 +1609,7 @@ function nameIntent(d: Drawer, L: LabelLayer, text: string, [a, z]: [Pt, Pt], al
  * full strength while any of them shows. Their marks take the group's name, so it stands nearest them. */
 function nameGroups(d: Drawer, L: LabelLayer, ch: Chapter, t: number, said: Set<string> | undefined, panels: Box[]): void {
   for (const gr of ch.groups ?? []) {
+    if (gr.wideLabel && d.phone) continue;
     const alpha = windowAlpha(gr.named, t, 500, ch.endMs), id = 'group-' + gr.id;
     const ids = new Set([...(gr.pieces ?? []), ...(gr.guns ?? []).map((x) => GUN_MARK + x)]);
     const own = alpha > 0.02 ? d.marks.filter((m) => ids.has(m.id)) : [];

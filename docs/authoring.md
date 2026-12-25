@@ -207,8 +207,12 @@ A chapter's `groups` give one name to several bodies: `{ "id": "longstreet", "na
 "pieces": ["mclaws", "hood"], "named": [[109400, 115864]] }`. The name stands beside the box around
 them at full strength, however faint the bodies are drawn, so a pair drawn at 45 percent keeps a
 name that reads. Its pieces show no names of their own while it shows. A group may hold a single
-piece that has a name of its own, which gives that body another name for a while, as a wing of the
-army goes by its place first and by its regiment later.
+battery, which has no name of its own. It may hold a single piece that has one, which gives that
+body another name for a while, as a wing of the army goes by its place first and by its regiment
+later.
+
+A phone has room for about five names at once and a desk for nine. A place or a group with
+`"wideLabel": true` shows its name only on a screen wider than a phone, as a held line's does.
 
 A gun may be `taken`: `{ "t": 51300, "side": "c", "row": "rt-benning-report" }` turns the
 battery to the taking side's color over 600 ms at `t`. The taking cites its own row or ruling,

@@ -269,8 +269,8 @@ func TestValidateRolledGuns(t *testing.T) {
 		WantRules: []string{"S11"}, Change: func(ch *Chapter) { ch.Guns[1].Gone = &[2]int{8000, 9500} },
 	}, { // Test 5: S11 a name for a battery that does not exist fails.
 		WantRules: []string{"S11"}, Change: func(ch *Chapter) { ch.Groups[0].Guns = []string{"first", "none"} },
-	}, { // Test 6: S11 a name for one battery fails.
-		WantRules: []string{"S11"}, Change: func(ch *Chapter) { ch.Groups[0].Guns = []string{"first"} },
+	}, { // Test 6: A name for one battery, which has no name of its own, passes.
+		Change: func(ch *Chapter) { ch.Groups[0].Guns = []string{"first"} },
 	}, { // Test 7: S11 a name for batteries of two sides fails.
 		WantRules: []string{"S11"}, Change: func(ch *Chapter) { ch.Guns[1].Side = "c" },
 	}, { // Test 8: A battery that rolls out across its gone window passes.

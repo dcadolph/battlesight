@@ -2044,7 +2044,7 @@ const EDGE_ARROWS: Record<Edge, string> = { left: '\u2190', right: '\u2192', top
 /** drawEdgeWords writes a faint WEST and EAST at the screen edges they lie toward while a sentence
  * names either, and the name of a place that asks for it while a sentence says it and it is out of
  * view, in the caption's type at low emphasis. Each tries spots along its edge and stands at the
- * first clear of the chrome, every label, and every unit and work in bodies. West and east share a
+ * first clear of the chrome, every label, each other, and every unit and work in bodies. West and east share a
  * row wherever one is clear for both. The whole word goes while anything covers part of it. */
 function drawEdgeWords(d: Drawer, ch: Chapter, t: number, bearing: number, keep: Box[], bodies: Pt[][], fs: FrameState): void {
   const now = performance.now(), sides = edgesFor(bearing), said = placesIn(ch), dirs = edgeWordAlpha(ch.sentences, t);
@@ -2073,20 +2073,24 @@ function drawEdgeWords(d: Drawer, ch: Chapter, t: number, bearing: number, keep:
     const spots: Pt[] = edge === 'left' || edge === 'right'
       ? steps.map((s) => [edge === 'left' ? pad + w / 2 : d.W - pad - w / 2, d.H * 0.42 + s])
       : steps.map((s) => [d.W / 2 + s * 2.5, edge === 'top' ? d.H * 0.2 : d.H * 0.66]);
-    const clear = spots.map(([x, y]) => {
-      const b: Box = [x - w / 2 - 4, y - h / 2, x + w / 2 + 4, y + h / 2], e = EDGE_CLEAR_PX, r: Box = [b[0] - e, b[1] - e, b[2] + e, b[3] + e];
-      return b[0] >= 0 && b[2] <= d.W && b[1] >= 0 && b[3] <= d.H && !keep.some((c) => Math.min(b[2], c[2]) > Math.max(b[0], c[0]) && Math.min(b[3], c[3]) > Math.max(b[1], c[1])) &&
+    const boxes = spots.map(([x, y]): Box => [x - w / 2 - 4, y - h / 2, x + w / 2 + 4, y + h / 2]);
+    const clear = boxes.map((b) => {
+      const e = EDGE_CLEAR_PX, r: Box = [b[0] - e, b[1] - e, b[2] + e, b[3] + e];
+      return b[0] >= 0 && b[2] <= d.W && b[1] >= 0 && b[3] <= d.H && !keep.some((c) => boxesMeet(b, c)) &&
         !bodies.some((p) => rectHitsPoly(r, p)) && !d.strokes.some((p) => p.some((q, i) => i > 0 && segHitsBox(p[i - 1], q, r)));
     });
-    return { word, a, key: `${word}|${edge}`, spots, clear };
+    return { word, a, key: `${word}|${edge}`, spots, boxes, clear };
   });
   const both = dirs > 0.01 ? words[0].clear.map((c, i) => c && words[1].clear[i]) : [];
   // A jump lays the words out afresh.
   if (fs.labels.snap) fs.edgeSpots.clear();
-  for (const [i, { word, a, key, spots, clear }] of words.entries()) {
-    const at = nextEdgeSpot(fs.edgeSpots.get(key) ?? { spot: -1, show: 0 }, i < 2 && both.includes(true) ? both : clear, step);
+  const taken: Box[] = [];
+  for (const [i, { word, a, key, spots, boxes, clear }] of words.entries()) {
+    const free = (i < 2 && both.includes(true) ? both : clear).map((c, k) => c && !taken.some((b) => boxesMeet(b, boxes[k])));
+    const at = nextEdgeSpot(fs.edgeSpots.get(key) ?? { spot: -1, show: 0 }, free, step);
     fs.edgeSpots.set(key, at);
     if (at.spot < 0 || at.show <= 0) continue;
+    taken.push(boxes[at.spot]);
     g.globalAlpha = a * at.show * EDGE_WORD_A;
     g.shadowColor = 'rgba(0,0,0,0.85)';
     g.shadowBlur = 4;

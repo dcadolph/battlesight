@@ -3420,12 +3420,6 @@
             [
               44800,
               52800
-            ],
-            [
-              62300,
-              74500,
-              1000,
-              1000
             ]
           ]
         },
@@ -3517,13 +3511,7 @@
             ],
             [
               52000,
-              61800
-            ],
-            [
-              62300,
-              74500,
-              1000,
-              1000
+              57900
             ]
           ]
         },
@@ -3596,6 +3584,27 @@
               "len": 440,
               "depth": 46,
               "row": "u-meredith-tablet"
+            },
+            {
+              "t": 62000,
+              "lat": 39.83525,
+              "lon": -77.25439,
+              "face": 180,
+              "len": 440,
+              "depth": 46,
+              "row": "u-meredith-tablet",
+              "ease": "stop"
+            },
+            {
+              "t": 66500,
+              "lat": 39.835,
+              "lon": -77.2528,
+              "face": 180,
+              "len": 440,
+              "depth": 46,
+              "row": "u-meredith-tablet",
+              "ease": "march",
+              "ruling": "The brigade retires and forms line in the woods, where the next chapter finds it."
             }
           ],
           "alpha": [
@@ -3703,6 +3712,27 @@
               "len": 170,
               "depth": 40,
               "row": "u-6wis-monument"
+            },
+            {
+              "t": 62800,
+              "lat": 39.83724,
+              "lon": -77.24828,
+              "face": 54,
+              "len": 170,
+              "depth": 40,
+              "row": "u-6wis-monument",
+              "ease": "stop"
+            },
+            {
+              "t": 68500,
+              "lat": 39.8354,
+              "lon": -77.2496,
+              "face": 54,
+              "len": 170,
+              "depth": 40,
+              "row": "u-meredith-tablet",
+              "ease": "march",
+              "ruling": "The regiment comes to the support of its brigade in the woods. No row gives the spot, so it stands just behind the line."
             }
           ],
           "alpha": [
@@ -3731,13 +3761,7 @@
             ],
             [
               52000,
-              61800
-            ],
-            [
-              62300,
-              74500,
-              1000,
-              1000
+              57900
             ]
           ]
         },
@@ -4210,8 +4234,8 @@
           ],
           "named": [
             [
-              65400,
-              74500
+              64300,
+              70500
             ]
           ]
         }
@@ -4283,7 +4307,17 @@
             39.8306,
             -77.2502
           ],
-          "text": "McPherson's Ridge"
+          "text": "McPherson's Ridge",
+          "labels": [
+            [
+              0,
+              7000
+            ],
+            [
+              21000,
+              74500
+            ]
+          ]
         },
         {
           "kind": "ridge",
@@ -4315,7 +4349,17 @@
             39.8345,
             -77.2627
           ],
-          "text": "Herr Ridge"
+          "text": "Herr Ridge",
+          "labels": [
+            [
+              0,
+              9000
+            ],
+            [
+              24000,
+              74500
+            ]
+          ]
         },
         {
           "kind": "run",
@@ -4347,7 +4391,79 @@
             39.841,
             -77.2583
           ],
-          "text": "Chambersburg Pike"
+          "text": "Chambersburg Pike",
+          "labels": [
+            [
+              23000,
+              74500
+            ]
+          ]
+        },
+        {
+          "kind": "ridge",
+          "a": [
+            39.833,
+            -77.2628
+          ],
+          "b": [
+            39.844,
+            -77.2618
+          ],
+          "at": [
+            39.8392,
+            -77.2622
+          ],
+          "text": "Herr Ridge",
+          "labels": [
+            [
+              9000,
+              24000
+            ]
+          ]
+        },
+        {
+          "kind": "road",
+          "a": [
+            39.83967,
+            -77.2555
+          ],
+          "b": [
+            39.84112,
+            -77.25865
+          ],
+          "at": [
+            39.8393,
+            -77.2547
+          ],
+          "text": "Chambersburg Pike",
+          "labels": [
+            [
+              0,
+              23000
+            ]
+          ]
+        },
+        {
+          "kind": "ridge",
+          "a": [
+            39.8295,
+            -77.2503
+          ],
+          "b": [
+            39.843,
+            -77.249
+          ],
+          "at": [
+            39.8404,
+            -77.2493
+          ],
+          "text": "McPherson's Ridge",
+          "labels": [
+            [
+              7000,
+              21000
+            ]
+          ]
         }
       ],
       "guns": [
@@ -4984,6 +5100,10 @@
                 "name": "Adolph von Steinwehr",
                 "link": "https://en.wikipedia.org/wiki/Adolph_von_Steinwehr"
               }
+            },
+            {
+              "text": "Hancock",
+              "mark": "hancock"
             }
           ]
         },
@@ -5157,12 +5277,6 @@
           ],
           "named": [
             [
-              2600,
-              12000,
-              600,
-              1000
-            ],
-            [
               19500,
               25300
             ],
@@ -5324,7 +5438,7 @@
               "row": "u-stone-tablet"
             },
             {
-              "t": 46800,
+              "t": 50300,
               "lat": 39.8375,
               "lon": -77.2515,
               "face": 180,
@@ -5333,7 +5447,7 @@
               "row": "u-stone-tablet"
             },
             {
-              "t": 49800,
+              "t": 53300,
               "lat": 39.8343,
               "lon": -77.2453,
               "face": 180,
@@ -5343,7 +5457,7 @@
               "ease": "march"
             },
             {
-              "t": 55500,
+              "t": 57200,
               "lat": 39.8343,
               "lon": -77.2453,
               "face": 180,
@@ -5352,7 +5466,7 @@
               "row": "u-seminary-last-stand"
             },
             {
-              "t": 58000,
+              "t": 59200,
               "lat": 39.8325,
               "lon": -77.24,
               "face": 0,
@@ -5362,7 +5476,7 @@
               "ease": "linear"
             },
             {
-              "t": 60000,
+              "t": 60800,
               "lat": 39.8309,
               "lon": -77.2367,
               "face": 0,
@@ -5416,16 +5530,16 @@
             {
               "kind": "fight",
               "from": 34000,
-              "to": 46500
+              "to": 51200
             },
             {
               "kind": "fight",
-              "from": 51500,
-              "to": 55500
+              "from": 54200,
+              "to": 57200
             },
             {
               "kind": "waver",
-              "from": 55500,
+              "from": 57200,
               "to": 71500,
               "ramp": 1500
             }
@@ -5460,7 +5574,7 @@
               "row": "u-meredith-tablet"
             },
             {
-              "t": 46800,
+              "t": 50300,
               "lat": 39.835,
               "lon": -77.2528,
               "face": 180,
@@ -5469,7 +5583,7 @@
               "row": "u-meredith-tablet"
             },
             {
-              "t": 50000,
+              "t": 53300,
               "lat": 39.8316,
               "lon": -77.2455,
               "face": 180,
@@ -5479,7 +5593,7 @@
               "ease": "march"
             },
             {
-              "t": 55500,
+              "t": 57200,
               "lat": 39.8316,
               "lon": -77.2455,
               "face": 180,
@@ -5488,7 +5602,7 @@
               "row": "u-seminary-last-stand"
             },
             {
-              "t": 58200,
+              "t": 59200,
               "lat": 39.832,
               "lon": -77.24,
               "face": 0,
@@ -5498,7 +5612,7 @@
               "ease": "linear"
             },
             {
-              "t": 60300,
+              "t": 61100,
               "lat": 39.8308,
               "lon": -77.2367,
               "face": 0,
@@ -5552,16 +5666,16 @@
             {
               "kind": "fight",
               "from": 34000,
-              "to": 46500
+              "to": 51200
             },
             {
               "kind": "fight",
-              "from": 51500,
-              "to": 55500
+              "from": 54200,
+              "to": 57200
             },
             {
               "kind": "waver",
-              "from": 55500,
+              "from": 57200,
               "to": 72000,
               "ramp": 1500
             }
@@ -5689,10 +5803,6 @@
             [
               17000,
               26000
-            ],
-            [
-              59600,
-              66500
             ]
           ]
         },
@@ -5796,10 +5906,6 @@
             [
               17000,
               26000
-            ],
-            [
-              59600,
-              66500
             ]
           ]
         },
@@ -5927,10 +6033,6 @@
             [
               37800,
               44000
-            ],
-            [
-              59600,
-              66500
             ]
           ]
         },
@@ -5990,7 +6092,7 @@
               "ease": "stop"
             },
             {
-              "t": 66000,
+              "t": 70600,
               "lat": 39.8352,
               "lon": -77.2282,
               "face": 60,
@@ -5999,7 +6101,7 @@
               "row": "u-coster-tablet"
             },
             {
-              "t": 68000,
+              "t": 72600,
               "lat": 39.833,
               "lon": -77.2311,
               "face": -90,
@@ -6009,7 +6111,7 @@
               "ease": "linear"
             },
             {
-              "t": 71500,
+              "t": 76000,
               "lat": 39.825,
               "lon": -77.231,
               "face": -90,
@@ -6019,7 +6121,7 @@
               "ease": "linear"
             },
             {
-              "t": 74000,
+              "t": 78500,
               "lat": 39.8222,
               "lon": -77.229,
               "face": 90,
@@ -6043,17 +6145,17 @@
             {
               "kind": "fight",
               "from": 57000,
-              "to": 66000
+              "to": 70600
             },
             {
               "kind": "broken",
-              "from": 66000,
-              "to": 68000
+              "from": 70600,
+              "to": 72600
             },
             {
               "kind": "waver",
-              "from": 68000,
-              "to": 74000,
+              "from": 72600,
+              "to": 78500,
               "ramp": 600,
               "sway": 0.5,
               "stragglers": true
@@ -6062,7 +6164,7 @@
           "named": [
             [
               57000,
-              71200
+              70600
             ]
           ]
         },
@@ -6532,8 +6634,8 @@
             },
             {
               "t": 41500,
-              "lat": 39.8471,
-              "lon": -77.2256,
+              "lat": 39.8478,
+              "lon": -77.2253,
               "face": -110,
               "len": 420,
               "depth": 40,
@@ -6541,9 +6643,9 @@
               "ease": "march"
             },
             {
-              "t": 44500,
-              "lat": 39.8471,
-              "lon": -77.2256,
+              "t": 47000,
+              "lat": 39.8478,
+              "lon": -77.2253,
               "face": -110,
               "len": 420,
               "depth": 40,
@@ -6629,7 +6731,7 @@
               "ease": "march"
             },
             {
-              "t": 66000,
+              "t": 70600,
               "lat": 39.8382,
               "lon": -77.2252,
               "face": -130,
@@ -6638,7 +6740,7 @@
               "row": "u-coster-tablet"
             },
             {
-              "t": 72000,
+              "t": 76000,
               "lat": 39.834,
               "lon": -77.229,
               "face": -120,
@@ -6679,7 +6781,7 @@
             {
               "kind": "fight",
               "from": 57000,
-              "to": 66000
+              "to": 70600
             }
           ],
           "named": [
@@ -6743,7 +6845,7 @@
               "ease": "march"
             },
             {
-              "t": 66000,
+              "t": 70600,
               "lat": 39.8372,
               "lon": -77.2215,
               "face": -150,
@@ -6752,7 +6854,7 @@
               "row": "u-coster-tablet"
             },
             {
-              "t": 71500,
+              "t": 76000,
               "lat": 39.829,
               "lon": -77.2225,
               "face": -124,
@@ -6775,7 +6877,7 @@
             {
               "kind": "fight",
               "from": 57000,
-              "to": 66000
+              "to": 70600
             }
           ],
           "named": [
@@ -6831,11 +6933,11 @@
               1
             ],
             [
-              47000,
+              51500,
               1
             ],
             [
-              50000,
+              54000,
               0
             ]
           ],
@@ -6843,7 +6945,7 @@
             {
               "kind": "fight",
               "from": 34500,
-              "to": 46500
+              "to": 51200
             }
           ],
           "named": [
@@ -6872,7 +6974,7 @@
               "row": "c-perrin-tablet"
             },
             {
-              "t": 52000,
+              "t": 55000,
               "lat": 39.8318,
               "lon": -77.2485,
               "face": 0,
@@ -6882,7 +6984,7 @@
               "ease": "march"
             },
             {
-              "t": 55500,
+              "t": 57200,
               "lat": 39.8318,
               "lon": -77.2485,
               "face": 0,
@@ -6913,8 +7015,8 @@
           "states": [
             {
               "kind": "fight",
-              "from": 51500,
-              "to": 55500
+              "from": 54200,
+              "to": 57200
             }
           ],
           "named": [
@@ -6941,7 +7043,7 @@
               "row": "c-scales-tablet"
             },
             {
-              "t": 52200,
+              "t": 55000,
               "lat": 39.835,
               "lon": -77.2485,
               "face": 0,
@@ -6964,8 +7066,8 @@
           "states": [
             {
               "kind": "fight",
-              "from": 51700,
-              "to": 55500
+              "from": 54200,
+              "to": 57200
             }
           ],
           "named": [
@@ -6985,7 +7087,17 @@
             -77.2443793
           ],
           "label": "Lutheran Seminary",
-          "row": "f-seminary"
+          "row": "f-seminary",
+          "labels": [
+            [
+              0,
+              47000
+            ],
+            [
+              53000,
+              98000
+            ]
+          ]
         },
         {
           "id": "pits",
@@ -7142,7 +7254,31 @@
           "person": {
             "name": "Francis C. Barlow",
             "link": "https://en.wikipedia.org/wiki/Francis_C._Barlow"
-          }
+          },
+          "badgeEnds": true
+        },
+        {
+          "id": "hancock",
+          "kind": "post",
+          "at": [
+            39.8217,
+            -77.2293
+          ],
+          "t": 73300,
+          "label": "Hancock",
+          "labels": [
+            [
+              73300,
+              82000
+            ]
+          ],
+          "row": "u-hancock-arrival",
+          "ruling": "On Cemetery Hill, where the columns rally and he meets Howard (row t-hancock-howard-report). No row gives the spot.",
+          "person": {
+            "name": "Winfield Scott Hancock",
+            "link": "https://en.wikipedia.org/wiki/Winfield_Scott_Hancock"
+          },
+          "badgeEnds": true
         }
       ],
       "effects": [
@@ -7191,7 +7327,7 @@
           "piece": "iron",
           "target": "pettigrew",
           "from": 34500,
-          "ms": 12000,
+          "ms": 16700,
           "row": "fire-pettigrew-iron"
         },
         {
@@ -7218,7 +7354,7 @@
           "piece": "coster",
           "target": "hays",
           "from": 57000,
-          "ms": 9000,
+          "ms": 13600,
           "row": "fire-coster-early"
         },
         {
@@ -7227,7 +7363,7 @@
           "piece": "coster",
           "target": "avery",
           "from": 57000,
-          "ms": 9000,
+          "ms": 13600,
           "row": "fire-coster-early"
         },
         {
@@ -7235,8 +7371,8 @@
           "weapon": "musket",
           "piece": "iron",
           "target": "perrin",
-          "from": 51500,
-          "ms": 4000,
+          "from": 54200,
+          "ms": 3000,
           "row": "fire-perrin-seminary"
         },
         {
@@ -7244,8 +7380,8 @@
           "weapon": "musket",
           "piece": "stone",
           "target": "scales",
-          "from": 51700,
-          "ms": 3800,
+          "from": 54200,
+          "ms": 3000,
           "row": "fire-perrin-seminary"
         },
         {
@@ -7631,7 +7767,53 @@
           }
         ],
         "narrow": 0.8
-      }
+      },
+      "groups": [
+        {
+          "id": "rodes-line",
+          "name": "Rodes's division",
+          "pieces": [
+            "oneal",
+            "iverson",
+            "ramseur"
+          ],
+          "named": [
+            [
+              4200,
+              12000
+            ]
+          ]
+        },
+        {
+          "id": "first",
+          "name": "First Corps",
+          "pieces": [
+            "stone",
+            "iron"
+          ],
+          "named": [
+            [
+              59600,
+              65500
+            ]
+          ]
+        },
+        {
+          "id": "eleventh",
+          "name": "Eleventh Corps",
+          "pieces": [
+            "amsberg",
+            "krzyz",
+            "barlow"
+          ],
+          "named": [
+            [
+              59600,
+              65500
+            ]
+          ]
+        }
+      ]
     },
     {
       "id": "fishhook",
@@ -21939,6 +22121,22 @@
           "labels": [
             [
               36400,
+              62100
+            ]
+          ],
+          "row": "f-soldiers-monument"
+        },
+        {
+          "id": "national-cemetery-wide",
+          "kind": "label",
+          "at": [
+            39.81845,
+            -77.2313
+          ],
+          "label": "Soldiers' National Cemetery",
+          "labels": [
+            [
+              63500,
               98700
             ]
           ],
@@ -21955,7 +22153,7 @@
           "labels": [
             [
               36400,
-              98700
+              48000
             ]
           ],
           "row": "f-gatehouse"
@@ -23283,7 +23481,8 @@
               ],
               "z": 15.9,
               "p": 0,
-              "b": 0
+              "b": 0,
+              "n": 0.3
             },
             "tilt": {
               "c": [
@@ -23292,7 +23491,8 @@
               ],
               "z": 16.0,
               "p": 50,
-              "b": 20
+              "b": 20,
+              "n": 0.3
             }
           },
           "plots": {
@@ -23323,7 +23523,8 @@
               ],
               "z": 15.4,
               "p": 0,
-              "b": 0
+              "b": 0,
+              "n": 0.3
             },
             "tilt": {
               "c": [
@@ -23332,7 +23533,8 @@
               ],
               "z": 15.5,
               "p": 50,
-              "b": 185
+              "b": 185,
+              "n": 0.3
             }
           },
           "rise": {
@@ -23343,7 +23545,8 @@
               ],
               "z": 15.5,
               "p": 0,
-              "b": 0
+              "b": 0,
+              "n": 0.3
             },
             "tilt": {
               "c": [
@@ -23352,7 +23555,8 @@
               ],
               "z": 15.6,
               "p": 46,
-              "b": 25
+              "b": 25,
+              "n": 0.3
             }
           },
           "rise2": {
@@ -23363,7 +23567,8 @@
               ],
               "z": 15.1,
               "p": 0,
-              "b": 0
+              "b": 0,
+              "n": 0.3
             },
             "tilt": {
               "c": [
@@ -23372,7 +23577,8 @@
               ],
               "z": 15.1,
               "p": 42,
-              "b": 30
+              "b": 30,
+              "n": 0.3
             }
           },
           "lots": {

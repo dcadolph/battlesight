@@ -21730,5 +21730,65 @@
     },
     "derive": "named-ground",
     "at": "wf-1mass-monument"
+  },
+  {
+    "id": "c-daniel-cut-line",
+    "battle": "gettysburg-1863",
+    "chapter": 4,
+    "piece": "Daniel's 45th North Carolina and 2nd North Carolina Battalion on the crest north of the railroad cut",
+    "kind": "Formation",
+    "lat": 39.8388,
+    "lon": -77.2493,
+    "latlon_derivation": "Ours. The center of a line laid along the railroad cut on its north side, about 35 m from the track, from 39.8382, -77.2482 (east end) to 39.8394, -77.2504 (west end), facing 216. It lies 125 m northwest of row f-railroad-cut and 270 m northeast of row f-mcpherson-barn. The 230 m length is ours too: no source gives one.",
+    "time": "July 1, about 1.30 p. m. (approximate) to about 4 p. m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Brig. Gen. Junius Daniel, commanding brigade",
+      "page": "p. 567",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/567/mode/1up"
+    },
+    "read": "I ordered the Forty-fifth Regiment and Second Battalion to fall back some 40 paces, to the crest of a hill, which afforded some shelter. From this position I kept up a heavy fire on the columns of the enemy that came down to the relief of the lines that had been broken",
+    "grade": 2,
+    "note": "Point ours, from the reports, good to about 100 m. The crest is north of the cut: the two units had charged to the cut and were stopped there. Hopkins, 45th North Carolina (p. 574), says the same with a different count: 'The remainder fell back some 50 paces', and 'The line was then formed on the crest of a hill, where we retained our position'. No report gives the hour of the move to the crest. Before it they fired from a fence nearer the cut (row fire-daniel-stone), which lies inside the error of this point, so one place serves for both. Brown (p. 578) puts the battalion with 'the Forty-fifth Regiment immediately on its right'. Near 4 they left the crest: Hopkins has the 45th 'marched by the left flank' for a last charge on the wood. The brigade's tablet (row c-daniel-tablet) stands about 1,200 m away and is not this place. This row is not the whole brigade: the 43rd, 53rd and 32nd are not in it. The rise in our ground at this point was not checked here.",
+    "role": "position",
+    "pieceId": "daniel-brigade",
+    "side": "c",
+    "echelon": "regiment",
+    "when": {
+      "day": "1863-07-01",
+      "from": "13:30",
+      "to": "16:00",
+      "precision": "hour"
+    },
+    "derive": "named-ground",
+    "at": "f-railroad-cut"
+  },
+  {
+    "id": "fire-daniel-stone",
+    "battle": "gettysburg-1863",
+    "chapter": 4,
+    "piece": "Daniel's 45th North Carolina and 2nd North Carolina Battalion and Stone's Pennsylvania brigade at the railroad cut",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 1, about 1.30 p. m. (approximate) to 4 p. m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Brig. Gen. Junius Daniel, commanding brigade",
+      "page": "p. 566-567",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/566/mode/1up"
+    },
+    "read": "I immediately moved the Second Battalion and the Forty-fifth Regiment forward, and engaged the enemy, very strongly posted along a railroad cut ... to a fence, under cover of a slight eminence, and engaged the enemy at short range ... From this position I kept up a heavy fire",
+    "grade": 2,
+    "note": "The same fight as row fire-stone-daniel, told from the other side. End stated, start picked. Daniel (p. 569): 'Entering the fight on the first day at about 1 p. m., and hotly engaged until 4 p. m.' Stone (part 1, p. 329-330) has the advance begin at about 1.30, and that hour is used so the two rows agree. The order: long range first, then the fence, then a charge that stopped at the cut, then the crest (row c-daniel-cut-line). Only the first and last hours are given. Dwight, 149th Pennsylvania, tells both parts: fire over his skirmishers 'at the enemy, about one-third of a mile distant on the brow of a hill' (part 1, p. 341), and then, from inside the cut, at men who had reached 'a rail fence, 22 paces in my front' (p. 342). Opponent matched: Daniel names no Union unit, and his tablet (row c-daniel-tablet) says the two units fought the 2nd Brigade, 3rd Division, First Corps, which is Stone's.",
+    "role": "fire",
+    "side": "c",
+    "when": {
+      "day": "1863-07-01",
+      "from": "13:30",
+      "to": "16:00",
+      "precision": "hour"
+    }
   }
 ]

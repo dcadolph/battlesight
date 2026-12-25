@@ -5758,8 +5758,9 @@
           "states": [
             {
               "kind": "fight",
-              "from": 34000,
-              "to": 51200
+              "from": 16700,
+              "to": 51200,
+              "row": "fire-stone-daniel"
             },
             {
               "kind": "fight",
@@ -6648,6 +6649,69 @@
             [
               12400,
               23500
+            ]
+          ]
+        },
+        {
+          "id": "daniel",
+          "name": "Daniel",
+          "side": "c",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 15200,
+              "lat": 39.8388,
+              "lon": -77.2493,
+              "face": -126,
+              "len": 230,
+              "depth": 40,
+              "row": "c-daniel-cut-line"
+            },
+            {
+              "t": 54000,
+              "lat": 39.8388,
+              "lon": -77.2493,
+              "face": -126,
+              "len": 230,
+              "depth": 40,
+              "row": "c-daniel-cut-line"
+            }
+          ],
+          "alpha": [
+            [
+              15200,
+              0
+            ],
+            [
+              16700,
+              1
+            ],
+            [
+              51500,
+              1
+            ],
+            [
+              54000,
+              0
+            ]
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 16700,
+              "to": 50300,
+              "row": "fire-daniel-stone"
+            }
+          ],
+          "named": [
+            [
+              16700,
+              24800
+            ],
+            [
+              48000,
+              51500
             ]
           ]
         },
@@ -7660,6 +7724,15 @@
           "from": 49500,
           "ms": 4000,
           "row": "fire-ramseur-paul"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "stone",
+          "target": "daniel",
+          "from": 16700,
+          "ms": 33600,
+          "row": "fire-stone-daniel"
         }
       ],
       "intents": [
@@ -8051,7 +8124,8 @@
             ]
           ]
         }
-      ]
+      ],
+      "note": "Daniel's piece is two of his units, the 45th North Carolina and the 2nd Battalion. Its place north of the railroad cut is ours, from the reports, and good to about 100 meters."
     },
     {
       "id": "fishhook",

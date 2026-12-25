@@ -502,6 +502,20 @@ func TestValidateScene(t *testing.T) { //nolint:funlen // Test function.
 		WantRules: nil, Change: func(in *SceneCheck) { testGroup(in).Named[0] = []int{3000, 9000, 400, 300} },
 	}, { // Test 87: S1 a group's window with one fade.
 		WantRules: []string{"S1"}, Change: func(in *SceneCheck) { testGroup(in).Named[0] = []int{3000, 9000, 400} },
+	}, { // Test 88: Two groups of one give an unnamed piece two names in turn.
+		WantRules: nil, Change: func(in *SceneCheck) {
+			g := testGroup(in)
+			g.Pieces = g.Pieces[1:]
+			ch := &in.Scene.Chapters[0]
+			ch.Groups = append(ch.Groups, GroupName{ID: "turn", Name: "Second Corps", Pieces: g.Pieces, Named: [][]int{{9000, 12000}}})
+		},
+	}, { // Test 89: S11 two groups of one that give an unnamed piece the same name.
+		WantRules: []string{"S11"}, Change: func(in *SceneCheck) {
+			g := testGroup(in)
+			g.Pieces = g.Pieces[1:]
+			ch := &in.Scene.Chapters[0]
+			ch.Groups = append(ch.Groups, GroupName{ID: "again", Name: g.Name, Pieces: g.Pieces, Named: [][]int{{9000, 12000}}})
+		},
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {

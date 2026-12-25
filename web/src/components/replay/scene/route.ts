@@ -20,15 +20,14 @@ export interface RouteAt {
   head: LatLon | null;
   /** path holds the reached towns in order, then the head when it is between two towns. */
   path: LatLon[];
-  /** from is the point the head last left, which sets the way it points, or null when it has
-   * not left a town. A column holding at a town keeps pointing the way it came. */
-  from: LatLon | null;
 }
 
-/** awayFrom returns the last point of path that is not head, or null when there is none. */
-function awayFrom(path: LatLon[], head: LatLon): LatLon | null {
+/** cameFrom returns the point of path that sets the way its head points: the last one the head is
+ * more than clear from, or null when there is none. A column holding at a town, or only just off
+ * it, keeps pointing the way it came. */
+export function cameFrom(path: [number, number][], head: [number, number], clear: number): [number, number] | null {
   for (let i = path.length - 1; i >= 0; i--) {
-    if (path[i][0] !== head[0] || path[i][1] !== head[1]) return path[i];
+    if (Math.hypot(path[i][0] - head[0], path[i][1] - head[1]) > clear) return path[i];
   }
   return null;
 }
@@ -38,16 +37,16 @@ export function routeAt(r: MarchRoute, t: number): RouteAt {
   const towns = r.towns;
   let reached = 0;
   while (reached < towns.length && towns[reached].t <= t) reached++;
-  if (reached === 0) return { reached, head: null, path: [], from: null };
+  if (reached === 0) return { reached, head: null, path: [] };
   const path = towns.slice(0, reached).map((w) => w.at);
   if (reached === towns.length) {
     const head = towns[reached - 1].at;
-    return { reached, head, path, from: awayFrom(path, head) };
+    return { reached, head, path };
   }
   const a = towns[reached - 1], b = towns[reached];
   const u = (t - a.t) / (b.t - a.t);
   const head: LatLon = [a.at[0] + (b.at[0] - a.at[0]) * u, a.at[1] + (b.at[1] - a.at[1]) * u];
-  return { reached, head, path: u > 0 ? [...path, head] : path, from: awayFrom(path, head) };
+  return { reached, head, path: u > 0 ? [...path, head] : path };
 }
 
 /** townVisits groups a route's towns by name and point, in the order first reached, each group

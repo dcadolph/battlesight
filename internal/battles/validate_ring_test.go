@@ -99,6 +99,48 @@ func TestValidateRing(t *testing.T) { //nolint:funlen // Test function.
 	}
 }
 
+// TestValidateLeaks checks that men may get out through a ring's seams, and that each way a leak can go
+// wrong fails by its rule.
+func TestValidateLeaks(t *testing.T) {
+	t.Parallel()
+	good := RingLeak{Seam: 1, From: 17500, Ms: 2000, Reach: 100, Row: "r-blue"}
+	tests := []struct {
+		WantRules []string
+		Change    func(l *RingLeak)
+	}{{ // Test 0: A leak through a free seam passes.
+		Change: func(*RingLeak) {},
+	}, { // Test 1: S24 a seam the ring does not have.
+		WantRules: []string{"S24"}, Change: func(l *RingLeak) { l.Seam = 2 },
+	}, { // Test 2: S24 a seam that already leaks.
+		WantRules: []string{"S24"}, Change: func(l *RingLeak) { l.Seam = 0 },
+	}, { // Test 3: S24 a leak before the ring has formed.
+		WantRules: []string{"S24"}, Change: func(l *RingLeak) { l.From = 16000 },
+	}, { // Test 4: S24 a leak that stays inside.
+		WantRules: []string{"S24"}, Change: func(l *RingLeak) { l.Reach = 0 },
+	}, { // Test 5: S1 a leak too short to see.
+		WantRules: []string{"S1"}, Change: func(l *RingLeak) { l.Ms = 900 },
+	}, { // Test 6: S1 a leak past the chapter's end.
+		WantRules: []string{"S1"}, Change: func(l *RingLeak) { l.Ms = 60000 },
+	}, { // Test 7: S3 a leak with no source.
+		WantRules: []string{"S3"}, Change: func(l *RingLeak) { l.Row = "" },
+	}, { // Test 8: S4 men who run too fast.
+		WantRules: []string{"S4"}, Change: func(l *RingLeak) { l.Reach = 400 },
+	}}
+	for testNum, test := range tests {
+		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
+			t.Parallel()
+			in, leak := ringScene(), good
+			test.Change(&leak)
+			in.Scene.Chapters[0].Ring.Leaks = []RingLeak{
+				{Seam: 0, From: 17200, Ms: 2000, Reach: 100, Row: "r-blue"}, leak,
+			}
+			if diff := cmp.Diff(test.WantRules, rulesOf(in), cmpopts.EquateEmpty()); diff != "" {
+				t.Errorf("rules mismatch (-want +got):\n%s\nproblems: %v", diff, ValidateScene(in))
+			}
+		})
+	}
+}
+
 // TestValidateBreaks checks that part of a close body's lines may break, and that each way a break can
 // go wrong fails by its rule.
 func TestValidateBreaks(t *testing.T) {
@@ -143,14 +185,15 @@ func TestShiftRing(t *testing.T) {
 	t.Parallel()
 	in := ringScene().Scene
 	in.Chapters[0].Pieces[0].Breaks = []RibbonBreak{{From: 8000, To: 12000, Part: [2]float64{0, 1}}}
+	in.Chapters[0].Ring.Leaks = []RingLeak{{From: 18000, Ms: 1500}}
 	out, err := ShiftScene(in, Shift{Chapter: "c1", Sentence: 1, Ms: 500})
 	if err != nil {
 		t.Fatalf("shift: %v", err)
 	}
 	r, b, was := out.Chapters[0].Ring, out.Chapters[0].Pieces[0].Breaks[0], in.Chapters[0].Ring
 	got := []int{r.Come[0], r.Come[1], r.Keys[0].T, r.Keys[1].T, r.Middle.Thins[0], r.Middle.Thins[1],
-		b.From, b.To, was.Come[0], was.Middle.Thins[0]}
-	want := []int{16000, 17500, 17500, 19500, 19500, 20500, 8000, 12500, 15500, 19000}
+		b.From, b.To, r.Leaks[0].From, was.Come[0], was.Middle.Thins[0]}
+	want := []int{16000, 17500, 17500, 19500, 19500, 20500, 8000, 12500, 18500, 15500, 19000}
 	if diff := cmp.Diff(want, got); diff != "" {
 		t.Errorf("times mismatch (-want +got):\n%s", diff)
 	}

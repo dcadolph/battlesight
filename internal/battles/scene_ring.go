@@ -16,6 +16,8 @@ type Ring struct {
 	Middle RingMiddle `json:"middle"`
 	// Arcs holds the bodies round the middle, counterclockwise. Each reaches to where the next starts.
 	Arcs []RingArc `json:"arcs"`
+	// Leaks holds the seams between arcs that some of the men in the middle get out through.
+	Leaks []RingLeak `json:"leaks,omitempty"`
 }
 
 // RingMiddle is the body a ring has closed round.
@@ -34,6 +36,22 @@ type RingArc struct {
 	// From is where the arc starts, in degrees counterclockwise round the oval from its right end when
 	// its height points up.
 	From float64 `json:"from"`
+}
+
+// RingLeak is a few men who run out of a ring through one of its seams, thinly, and fade as they go.
+type RingLeak struct {
+	// Seam is the arc whose start the seam lies at, counted from 0.
+	Seam int `json:"seam"`
+	// From is when the first of them starts to run.
+	From int `json:"from"`
+	// Ms is how long the leak lasts, from the first of them to the last.
+	Ms int `json:"ms"`
+	// Reach is how far past the ring's outer edge they show, in meters.
+	Reach float64 `json:"reach"`
+	// Row is the research row that says men got out.
+	Row string `json:"row,omitempty"`
+	// Ruling says why a leak is where it is when no row does.
+	Ruling string `json:"ruling,omitempty"`
 }
 
 // RibbonBreak is a window in which part of a close body's straight lines break into small blocks that

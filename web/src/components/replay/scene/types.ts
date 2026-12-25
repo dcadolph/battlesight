@@ -182,6 +182,20 @@ export interface Ring {
   /** arcs holds the bodies round the middle, counterclockwise. from is where each starts, in degrees from
    * the ring's right end, and each reaches to where the next starts. */
   arcs: { piece: string; from: number }[];
+  /** leaks holds the seams that some of the men in the middle get out through. */
+  leaks?: RingLeak[];
+}
+
+/** A few men who run out of a ring through one of its seams, thinly, and fade as they go. */
+export interface RingLeak {
+  /** seam is the arc whose start the seam lies at, counted from 0. */
+  seam: number;
+  from: number;
+  ms: number;
+  /** reach is how far past the ring's outer edge they show, in meters. */
+  reach: number;
+  row?: string;
+  ruling?: string;
 }
 
 /** One name for several pieces of one side. It shows beside them at full strength while any of them

@@ -17,6 +17,10 @@ type Pt = [number, number];
 export const SEAM_PX = 3;
 export const GAP_PX = 2;
 const EDGE_ROOM_PX = 2;
+/** OPEN_PX is how much wider a seam stands while men run through it, and OPEN_MS how long it takes to open
+ * and to close. */
+export const OPEN_PX = 5;
+const OPEN_MS = 700;
 /** LEAST_PX is how thin an arc may draw, on a desk and on a phone. */
 const LEAST_PX: Pt = [9, 7];
 
@@ -90,17 +94,18 @@ const ARC_STEPS = 144;
 
 /** arcOutline returns the front and far edge of a body that stands on a ring from one angle to another, in
  * degrees counterclockwise from the ring's right end. It faces the middle, so its front is the inner edge
- * and its right end lies at the larger angle. seam, gap and deep are in meters. */
-export function arcOutline(r: RingAt, from: number, to: number, seam: number, gap: number, deep: number): Outline {
+ * and its right end lies at the larger angle. seams are how wide the seams at its right and its left end
+ * stand, and they, gap and deep are in meters. */
+export function arcOutline(r: RingAt, from: number, to: number, seams: Pt, gap: number, deep: number): Outline {
   const spots = Array.from({ length: ARC_STEPS + 1 }, (_, i) => {
     const a = (lerp(to, from, i / ARC_STEPS) * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a), nx = c / r.rx, ny = s / r.ry, n = Math.hypot(nx, ny);
     return { x: r.rx * c + (gap * nx) / n, y: r.ry * s + (gap * ny) / n, nx: nx / n, ny: ny / n };
   });
   const run = [0];
   for (let i = 1; i <= ARC_STEPS; i++) run.push(run[i - 1] + Math.hypot(spots[i].x - spots[i - 1].x, spots[i].y - spots[i - 1].y));
-  const long = run[ARC_STEPS], cut = Math.min(seam / 2, long / 3), front: Pt[] = [], rear: Pt[] = [];
+  const long = run[ARC_STEPS], [right, left] = seams.map((s) => Math.min(s / 2, long / 3)), front: Pt[] = [], rear: Pt[] = [];
   for (let k = 0, i = 0; k <= SLICES; k++) {
-    const m = lerp(cut, long - cut, k / SLICES);
+    const m = lerp(right, long - left, k / SLICES);
     while (i < ARC_STEPS - 1 && run[i + 1] < m) i++;
     const u = clamp((m - run[i]) / (run[i + 1] - run[i]), 0, 1), a = spots[i], b = spots[i + 1], g = (j: 'x' | 'y' | 'nx' | 'ny') => lerp(a[j], b[j], u);
     front.push(onRing(r, g('x'), g('y')));
@@ -136,11 +141,17 @@ export function deepOf(ring: Ring, pieces: Piece[]): number {
   return deep.reduce((a, b) => a + b, 0) / Math.max(1, deep.length);
 }
 
-/** seated returns the outline of a body of a ring at one time: its own, bent into its arc. */
-function seated(p: Piece, own: Outline, ring: Ring, r: RingAt, v: View): Outline {
-  const i = ring.arcs.findIndex((a) => a.piece === p.id), from = ring.arcs[i].from, to = i + 1 < ring.arcs.length ? ring.arcs[i + 1].from : ring.arcs[0].from + 360;
-  const m = (px: number) => px / v.ppm, deep = Math.max(r.deep, m(LEAST_PX[v.phone ? 1 : 0]));
-  return blend(turnedOutline(p, own), arcOutline(r, from, to, m(SEAM_PX + EDGE_ROOM_PX), m(GAP_PX + EDGE_ROOM_PX), deep), r.come);
+/** openAt returns how far seam i of a ring stands open for its leak at t, 0 to 1. */
+export function openAt(ring: Ring, i: number, t: number): number {
+  const l = ring.leaks?.find((q) => q.seam === i);
+  return l ? Math.min(seg(t, l.from - OPEN_MS, l.from), 1 - seg(t, l.from + l.ms, l.from + l.ms + OPEN_MS)) : 0;
+}
+
+/** seated returns the outline of a body of a ring at t: its own, bent into its arc. */
+function seated(p: Piece, own: Outline, ring: Ring, r: RingAt, v: View, t: number): Outline {
+  const i = ring.arcs.findIndex((a) => a.piece === p.id), next = (i + 1) % ring.arcs.length, from = ring.arcs[i].from, to = ring.arcs[next].from + (next ? 0 : 360);
+  const m = (px: number) => px / v.ppm, seam = (k: number) => m(SEAM_PX + EDGE_ROOM_PX + OPEN_PX * openAt(ring, k, t)), deep = Math.max(r.deep, m(LEAST_PX[v.phone ? 1 : 0]));
+  return blend(turnedOutline(p, own), arcOutline(r, from, to, [seam(next), seam(i)], m(GAP_PX + EDGE_ROOM_PX), deep), r.come);
 }
 
 /** Seat is a body's place in a ring. */
@@ -152,10 +163,10 @@ export interface Seat {
   turned: boolean;
 }
 
-/** seatOf returns the place of a body in a ring at one time, or undefined when the ring does not hold it. */
-export function seatOf(p: Piece, own: Outline, ring: Ring, r: RingAt, v: View): Seat | undefined {
+/** seatOf returns the place of a body in a ring at t, or undefined when the ring does not hold it. */
+export function seatOf(p: Piece, own: Outline, ring: Ring, r: RingAt, v: View, t: number): Seat | undefined {
   if (ring.middle.piece === p.id) return { body: middleOutline(own, r), middle: true, turned: false };
-  return ring.arcs.some((a) => a.piece === p.id) ? { body: seated(p, own, ring, r, v), middle: false, turned: isTurned(p) } : undefined;
+  return ring.arcs.some((a) => a.piece === p.id) ? { body: seated(p, own, ring, r, v, t), middle: false, turned: isTurned(p) } : undefined;
 }
 
 /** faceOf returns the way a body faces, in degrees, from the middle of its far edge to the middle of its

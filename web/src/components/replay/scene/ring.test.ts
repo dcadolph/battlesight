@@ -73,7 +73,7 @@ test('the middle bends from its own outline into the oval', () => {
 test('the arcs stand outside the oval with a gap, and with a seam between each and the next', () => {
   for (const [ppm, phone, t] of [[0.7, false, 5000], [0.8, false, 8000], [0.25, true, 5000], [0.3, true, 8000]] as [number, boolean, number][]) {
     const r = ringAt(f, ring, pieces, t)!, v = view(ppm, phone);
-    const seats = ring.arcs.map((a) => seatOf(named(a.piece), box(0, 0, 100, 100), ring, r, v)!);
+    const seats = ring.arcs.map((a) => seatOf(named(a.piece), box(0, 0, 100, 100), ring, r, v, t)!);
     seats.forEach((s, i) => {
       for (const [x, y] of s.body.front) assert.ok((x / r.rx) ** 2 + (y / r.ry) ** 2 > 1, `${ring.arcs[i].piece} stands clear of the middle`);
       assert.ok(far(s.body.front[8], s.body.rear[8]) * ppm >= (phone ? 7 : 9) - 1e-6);
@@ -89,15 +89,15 @@ test('the arcs stand outside the oval with a gap, and with a seam between each a
 test('every arc faces the middle', () => {
   const r = ringAt(f, ring, pieces, 5000)!, want: Record<string, number> = { top: -90, left: 0, low: 90, right: 180 };
   for (const a of ring.arcs) {
-    const got = faceOf(seatOf(named(a.piece), box(0, 0, 100, 100), ring, r, view(0.7))!.body);
+    const got = faceOf(seatOf(named(a.piece), box(0, 0, 100, 100), ring, r, view(0.7), 5000)!.body);
     assert.ok(Math.abs(Math.sin(((got - want[a.piece]) * Math.PI) / 360)) < 0.03, `${a.piece} ${got}`);
   }
 });
 
 test('a body outside the ring has no seat', () => {
   const r = ringAt(f, ring, pieces, 5000)!;
-  assert.equal(seatOf({ id: 'other', keys: [key(0, 1, 1)] } as unknown as Piece, box(0, 0, 1, 1), ring, r, view(1)), undefined);
-  assert.ok(seatOf(named('in'), box(0, 0, 1200, 250), ring, r, view(1))!.middle);
+  assert.equal(seatOf({ id: 'other', keys: [key(0, 1, 1)] } as unknown as Piece, box(0, 0, 1, 1), ring, r, view(1), 5000), undefined);
+  assert.ok(seatOf(named('in'), box(0, 0, 1200, 250), ring, r, view(1), 5000)!.middle);
 });
 
 test('a turned body is read from the side it faces', () => {

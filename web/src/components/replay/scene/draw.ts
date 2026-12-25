@@ -18,6 +18,7 @@ import { drawFigure } from './draw-loose';
 import { drawLook } from './draw-looks';
 import { drawFigures, drawMass, figuresAt, holdsName, MASS_EDGE, MASS_NAME_INK, nameBehind } from './draw-mass';
 import { drawRibbon, nameUnder, ribbonInk, type RibbonLook } from './draw-ribbon';
+import { drawLeaks } from './draw-leak';
 import { drawMiddle } from './draw-ring';
 import { dustOver, layDust, veilDust } from './draw-dust';
 import { clipLine, drawKitEffects, drawKitMovers, drawKitWorks } from './draw-kit';
@@ -1835,7 +1836,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   for (const p of ch.pieces) {
     const at = p.kind === 'ribbon' ? ribbonAt(f, p, t) : undefined, body = at ? outlineOf(p, at, d) : lookOutline(p, states.get(p.id)!, d);
     if (!body) continue;
-    const seat = ring && seatOf(p, body, ch.ring!, ring, d);
+    const seat = ring && seatOf(p, body, ch.ring!, ring, d, t);
     if (seat) {
       shapes.set(p.id, { at: at && { ...at, faces: { front: 1, left: 0, right: 0 } }, body: seat.body, seat });
       states.set(p.id, middleOf(f, seat.body, { ...states.get(p.id)!, face: faceOf(seat.body) }));
@@ -2061,6 +2062,9 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
     }
   }
   d.owner = undefined;
+  const held = ring && ch.pieces.find((q) => q.id === ch.ring!.middle.piece);
+  if (held) drawLeaks(d, ch.ring!, ring, ribbonInk(scene.sides[held.side], sideInk(scene, held.side), false), t);
+
   // A battery stands on top of any body it overlaps, so no bar hides it.
   drawGuns(d, ch, f, t, card ? { box: card.box, alpha: ta } : null);
   drawKitMovers(kit);

@@ -15,6 +15,10 @@ const (
 	ringArcDeg = 15.0
 	// ringSizeM is how far a ring's key may be from its plan's size, in meters.
 	ringSizeM = 1.0
+	// leakMs is the least time a leak lasts, so its men run and do not flash.
+	leakMs = 1500
+	// leakRunShare is the least share of a leak that one of its men may take to get out.
+	leakRunShare = 0.5
 )
 
 // checkRing applies S24 to a chapter's ring, with the parts of S1 to S4 that its keys and windows
@@ -32,6 +36,7 @@ func checkRing(ch Chapter, limit float64, add adder) {
 	}
 	checkRingTimes(ch, *r, add)
 	checkRingKeys(where, *r, limit, add)
+	checkLeaks(ch, *r, limit, add)
 	middle := checkRingPiece(ch, where, *r, r.Middle.Piece, add)
 	if middle != nil && (middle.Kind != ribbonKind || middle.Grain != "files") {
 		add("S24", where, "the middle %q is not a ribbon of files", r.Middle.Piece)
@@ -111,6 +116,33 @@ func checkRingKeys(where string, r Ring, limit float64, add adder) {
 	}
 }
 
+// checkLeaks applies S24, S1, and S4 to a ring's leaks: each goes through its own seam once the ring has
+// formed, lasts long enough to be seen, and reaches past the bodies round it at no more than the limit,
+// in meters a second.
+func checkLeaks(ch Chapter, r Ring, limit float64, add adder) {
+	where, seen := ch.ID+"/"+r.ID, map[int]bool{}
+	for i, l := range r.Leaks {
+		if l.Seam < 0 || l.Seam >= len(r.Arcs) || seen[l.Seam] {
+			add("S24", where, "leak %d goes through seam %d, which is not one of %d or already leaks", i, l.Seam,
+				len(r.Arcs))
+		}
+		seen[l.Seam] = true
+		if l.From < r.Come[1] {
+			add("S24", where, "leak %d starts at %d, before the ring has formed at %d", i, l.From, r.Come[1])
+		}
+		if l.Ms < leakMs || l.From+l.Ms > ch.EndMs {
+			add("S1", where, "leak %d from %d for %d ms leaves the chapter or lasts under %d ms", i, l.From, l.Ms,
+				leakMs)
+		}
+		if l.Reach <= 0 {
+			add("S24", where, "leak %d reaches %.0f m past the ring; it goes out", i, l.Reach)
+		}
+		if run := float64(l.Ms) / 1000 * leakRunShare; l.Ms >= leakMs && l.Reach/run > limit {
+			add("S4", where, "leak %d runs %.0f m in %.1f s", i, l.Reach, run)
+		}
+	}
+}
+
 // checkRingPiece returns the piece a ring names, or nil with a problem when the chapter has none. A
 // piece in a ring has no key after the ring has formed, since only the ring moves it then.
 func checkRingPiece(ch Chapter, where string, r Ring, id string, add adder) *Piece {
@@ -151,6 +183,9 @@ func ringRows(ch Chapter) [][3]string {
 		for i, k := range ch.Ring.Keys {
 			out = append(out, [3]string{fmt.Sprintf("%s key %d", ch.Ring.ID, i), k.Row, k.Ruling})
 		}
+		for i, l := range ch.Ring.Leaks {
+			out = append(out, [3]string{fmt.Sprintf("%s leak %d", ch.Ring.ID, i), l.Row, l.Ruling})
+		}
 	}
 	for _, p := range ch.Pieces {
 		for i, b := range p.Breaks {
@@ -181,6 +216,9 @@ func ringStarts(ch Chapter) []int {
 	if r.Middle.Thins != nil {
 		out = append(out, r.Middle.Thins[0])
 	}
+	for _, l := range r.Leaks {
+		out = append(out, l.From)
+	}
 	return out
 }
 
@@ -204,5 +242,8 @@ func shiftRing(ch *Chapter, mv func(*int)) {
 	if th := r.Middle.Thins; th != nil {
 		mv(&th[0])
 		mv(&th[1])
+	}
+	for i := range r.Leaks {
+		mv(&r.Leaks[i].From)
 	}
 }

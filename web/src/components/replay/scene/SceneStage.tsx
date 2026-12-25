@@ -42,9 +42,9 @@ import { namedPeople, scrollToShow, spokenAt } from './people';
 import type { Named } from './people';
 import { reachStop, seek } from './seek';
 import FarCard from './FarCard';
-import { addPeriodLayers, applyTerrain, groundKey, groundStyle, redrawGround, TERRAIN_EXAGGERATION, WARM_WASH } from './ground';
+import { addPeriodLayers, applyTerrain, CRAG_SOURCE, groundKey, groundStyle, redrawGround, TERRAIN_EXAGGERATION, WARM_WASH } from './ground';
 import type { PeriodBundle } from './ground';
-import { registerMender, mendedURL } from './heights';
+import { cragURL, registerMender, mendedURL } from './heights';
 import { makeProjector } from './project';
 import { Rehearsal } from './rehearse';
 import type { Project } from './project';
@@ -202,8 +202,8 @@ function groundURL(battleId: string, file: string | undefined): string | undefin
  * height tiles load through the mender, so a height outside the ground's range counts as missing. */
 function styleFor(battleId: string, g: SceneGround, turn: number): maplibregl.StyleSpecification {
   const style = groundStyle(g, g.heights ? `${groundURL(battleId, g.heights)}/{z}/{x}/{y}.png` : undefined, groundURL(battleId, g.rivers), turn);
-  for (const src of Object.values(style.sources)) {
-    if (src.type === 'raster-dem' && src.tiles) src.tiles = src.tiles.map((t) => mendedURL(t, g));
+  for (const [id, src] of Object.entries(style.sources)) {
+    if (src.type === 'raster-dem' && src.tiles) src.tiles = src.tiles.map((t) => (g.crag && id === CRAG_SOURCE ? cragURL(t, g, g.crag) : mendedURL(t, g)));
   }
   return style;
 }

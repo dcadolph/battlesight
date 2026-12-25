@@ -105,6 +105,32 @@ test("a region ground stretches its tint over its own range, not the field's", (
   assert.deepEqual(stops({ low: 90, high: 650, scale: 'region' } as Parameters<typeof groundStyle>[0]), [90, 650]);
 });
 
+test('a wide ramp tints the far view over the field tint and is gone by the zoom of a field', () => {
+  const g = { low: 1130, high: 1330, wide: { low: 125, high: 1455 } } as Parameters<typeof groundStyle>[0];
+  const layers = groundStyle(g).layers as unknown as { id: string; maxzoom?: number; paint: Record<string, unknown[]> }[];
+  assert.deepEqual(layers.map((l) => l.id), ['bg', 'tint', 'tint-wide', 'shade']);
+  const wide = layers[2], color = wide.paint['color-relief-color'];
+  assert.deepEqual([color[3], color[color.length - 2]], [125, 1455]);
+  assert.deepEqual(wide.paint['color-relief-opacity'], ['interpolate', ['linear'], ['zoom'], 10, 1, 12, 0]);
+  assert.equal(wide.maxzoom, 12);
+  assert.ok(!groundStyle({ ...g, wide: undefined }).layers.some((l) => l.id === 'tint-wide'));
+  assert.notEqual(groundKey(g), groundKey({ ...g, wide: undefined }));
+  assert.notEqual(groundKey(g), groundKey({ ...g, wide: { low: 125, high: 1500 } }));
+});
+
+test('a crag is shaded a second time from its own heights and takes a line around its foot', () => {
+  const crag = { foot: 1235, line: [[-28.35, 30.65], [-28.35, 30.654], [-28.354, 30.652], [-28.35, 30.65]] as [number, number][] };
+  const g = { low: 1130, high: 1330, exaggeration: 1.8, credit: '', crag };
+  const style = groundStyle(g);
+  assert.deepEqual(style.layers.map((l) => l.id), ['bg', 'tint', 'shade', 'crag-shade', 'crag-case', 'crag-line']);
+  const [shade, again] = [style.layers[2], style.layers[3]] as unknown as { paint: object; source: string }[];
+  assert.deepEqual(again.paint, shade.paint);
+  assert.equal(again.source, 'crag');
+  assert.deepEqual((style.sources.crag as { bounds?: number[] }).bounds, [30.65, -28.354, 30.654, -28.35]);
+  assert.ok(!groundStyle({ ...g, crag: undefined }).sources.crag);
+  assert.notEqual(groundKey(g), groundKey({ ...g, crag: undefined }));
+});
+
 test('two chapters on one ground share a key, and a change of ground or rivers changes it', () => {
   const field = { low: 140, high: 185, exaggeration: 1.8, credit: 'a' };
   assert.equal(groundKey(field), groundKey({ ...field, credit: 'another credit' }));

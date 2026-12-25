@@ -196,6 +196,7 @@ func ValidateScene(in SceneCheck) []SceneProblem {
 		checkLabels(ch, add)
 		checkShape(ch, add)
 		checkMassScale(ch, add)
+		checkSymbols(ch, sc.ChapterGround(ch).Scale, add)
 		checkWorkLines(sc, ch, add)
 		checkHeldLines(frame, sc, ch, add)
 		checkEffects(sc, ch, add)
@@ -203,7 +204,7 @@ func ValidateScene(in SceneCheck) []SceneProblem {
 		checkLanes(frame, ch, add)
 		checkAim(ch, add)
 		if ch.Ground != nil {
-			checkGround(ch.ID+"/ground", *ch.Ground, true, add)
+			checkGround(in.Rows, ch.ID+"/ground", *ch.Ground, true, add)
 		}
 		checkRoutes(in.Rows, sc, ch, add)
 		checkFar(frame, boxKm, ch, add)
@@ -212,7 +213,7 @@ func ValidateScene(in SceneCheck) []SceneProblem {
 		checkTrenches(ch, add)
 		checkDocument(in.Audio, ch, add)
 	}
-	checkGround("scene ground", sc.Ground, false, add)
+	checkGround(in.Rows, "scene ground", sc.Ground, false, add)
 	checkSides(sc, add)
 	checkActs(in.Rows, sc, add)
 	if sc.Decisive != "" && !chapterIDs[sc.Decisive] {
@@ -1110,11 +1111,12 @@ func checkShape(ch Chapter, add adder) {
 
 // checkMass applies S12 to a mass: it says how many people it holds, each key covers the ground they
 // take waiting or in the open, and it has no line to rock or to split. Only a mass has a strength,
-// a soft edge, or a pinned state.
+// a soft edge, or a pinned state, or stands as a symbol: a sign on a far view's map, which has no
+// strength to size it by.
 func checkMass(where string, p Piece, add adder) {
 	if p.Kind != "mass" {
-		if p.Strength != 0 || p.Soft {
-			add("S12", where, "a %s has a strength or a soft edge; only a mass does", p.Kind)
+		if p.Strength != 0 || p.Soft || p.Symbol {
+			add("S12", where, "a %s has a strength or a soft edge, or is a symbol; only a mass is", p.Kind)
 		}
 		for _, st := range p.States {
 			if st.Kind == "pinned" {
@@ -1123,7 +1125,11 @@ func checkMass(where string, p Piece, add adder) {
 		}
 		return
 	}
-	if p.Strength <= 0 {
+	if p.Symbol && p.Strength != 0 {
+		add("S12", where, "a symbol has strength %d; its size is ours and counts no one", p.Strength)
+		return
+	}
+	if p.Strength <= 0 && !p.Symbol {
 		add("S12", where, "a mass has strength %d; it needs how many people it holds", p.Strength)
 		return
 	}
@@ -1139,6 +1145,9 @@ func checkMass(where string, p Piece, add adder) {
 		if st.Sway != 0 || st.Shards != 0 || st.Firing != nil {
 			add("S12", where, "state %s of a mass has sway, shards, or a firing part, which a line has",
 				st.Kind)
+		if p.Symbol {
+			break
+		}
 		}
 	}
 }
@@ -1187,6 +1196,30 @@ func checkCraftCourse(where string, i int, a, b Key, add adder) {
 	track := math.Atan2(dy, dx) * 180 / math.Pi
 	for _, face := range []float64{a.Face, b.Face} {
 		if off := math.Abs(math.Remainder(face-track, 360)); off > sceneCraftYawDeg {
+// checkSymbols applies S12 to a chapter's symbols: they stand only on a region's ground, and never
+// beside a mass sized by its people, whose size a viewer would then compare with theirs.
+func checkSymbols(ch Chapter, scale string, add adder) {
+	for _, p := range ch.Pieces {
+		if !p.Symbol {
+			continue
+		}
+		where := ch.ID + "/" + p.ID
+		if scale != "region" {
+			add("S12", where, "a symbol is for a far view, and this ground is not a region")
+		}
+		for t := 0; t <= ch.EndMs; t += sceneSampleMs {
+			i := slices.IndexFunc(ch.Pieces, func(q Piece) bool {
+				return q.Kind == "mass" && !q.Symbol && alphaAt(q, t) >= scenePresentAlpha
+			})
+			if i >= 0 && alphaAt(p, t) >= scenePresentAlpha {
+				add("S12", where, "at %d ms the symbol shows beside %q, which is sized by its people",
+					t, ch.Pieces[i].ID)
+				break
+			}
+		}
+	}
+}
+
 			add("S12", where, "key %d runs on a track of %.0f degrees facing %.0f, %.0f off", i, track, face, off)
 		}
 	}

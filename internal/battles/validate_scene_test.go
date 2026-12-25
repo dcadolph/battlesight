@@ -671,6 +671,12 @@ func TestValidateMass(t *testing.T) {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
 			t.Parallel()
 			in := testCheck()
+	}, { // Test 17: S12 a symbol with a strength.
+		WantRules: []string{"S12"}, Change: func(p *Piece) { p.Symbol = true },
+	}, { // Test 18: S12 a line that is a symbol.
+		WantRules: []string{"S12"}, Change: func(p *Piece) { p.Kind, p.Strength, p.Symbol = "foot", 0, true },
+	}, { // Test 19: S12 a symbol on a field's ground.
+		WantRules: []string{"S12"}, Change: func(p *Piece) { p.Strength, p.Symbol = 0, true },
 			p := &in.Scene.Chapters[0].Pieces[1]
 			makeMass(p)
 			test.Change(p)
@@ -726,6 +732,42 @@ func TestValidateRows(t *testing.T) { //nolint:funlen // Test function.
 	t.Parallel()
 	north := func(r *SourceRow, m float64) { r.Lat = floatPtr(39.820 + m/metersPerDegLat) }
 	tests := []struct {
+// TestValidateSymbols checks that a symbol stands on a region's ground and alone, never while a mass
+// sized by its people shows.
+func TestValidateSymbols(t *testing.T) {
+	t.Parallel()
+	with := func(alpha [][2]float64) Chapter {
+		return Chapter{ID: "c", EndMs: 1000, Pieces: []Piece{
+			{ID: "sign", Kind: "mass", Symbol: true, Alpha: [][2]float64{{0, 1}, {400, 1}, {450, 0}}},
+			{ID: "body", Kind: "mass", Strength: 2000, Alpha: alpha},
+			{ID: "line", Kind: "foot"},
+		}}
+	}
+	tests := []struct {
+		Want    []string
+		Scale   string
+		Chapter Chapter
+	}{{ // Test 0: A symbol gone before the body comes passes.
+		Scale: "region", Chapter: with([][2]float64{{500, 0}, {600, 1}}),
+	}, { // Test 1: A symbol beside a sized body fails, once.
+		Want: []string{"c/sign"}, Scale: "region", Chapter: with(nil),
+	}, { // Test 2: A symbol on a field's ground fails.
+		Want: []string{"c/sign"}, Scale: "", Chapter: with([][2]float64{{500, 0}, {600, 1}}),
+	}}
+	for testNum, test := range tests {
+		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
+			t.Parallel()
+			var got []string
+			checkSymbols(test.Chapter, test.Scale, func(_, where, _ string, _ ...any) {
+				got = append(got, where)
+			})
+			if diff := cmp.Diff(test.Want, got); diff != "" {
+				t.Errorf("problems mismatch (-want +got):\n%s", diff)
+			}
+		})
+	}
+}
+
 		WantRules []string
 		Row       string
 		Change    func(r *SourceRow)

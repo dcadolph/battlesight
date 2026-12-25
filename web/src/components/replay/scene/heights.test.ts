@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { HEIGHT_SLACK_M, heightRange, mendedURL, mendHeights, MENDED_TILES, ownTile, parseMendedURL } from './heights.ts';
+import { cragBox, cragURL, HEIGHT_SLACK_M, heightRange, mendedURL, mendHeights, MENDED_TILES, ownTile, parseCragURL, parseMendedURL, standAlone } from './heights.ts';
 
 /** tile returns Terrarium RGBA bytes for rows of heights. */
 function tile(rows: number[][]): Uint8ClampedArray {
@@ -40,6 +40,9 @@ test('a mended address carries the tile template and the ground, and reads back'
     url: 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1161/1555.png', low: -20, high: 620.5,
   });
   assert.equal(parseMendedURL(url), null);
+  // A ground with a far view's ramp counts the heights of both.
+  assert.ok(mendedURL(url, { low: 1130, high: 1330, wide: { low: 125, high: 1455 } }).startsWith('mended://125/1455/'));
+  assert.ok(mendedURL(url, { low: 1130, high: 1330, wide: { low: 1200, high: 1300 } }).startsWith('mended://1130/1330/'));
 });
 
 test('a tile whose heights all count comes back untouched', () => {
@@ -84,4 +87,22 @@ test('every mended tile listed is on the site, and every one on the site is list
   const dir = new URL('../../../../public/heights/', import.meta.url);
   const files = readdirSync(dir, { recursive: true }).map(String).filter((f) => f.endsWith('.png')).map((f) => f.slice(0, -4));
   assert.deepEqual(files.sort(), [...MENDED_TILES].sort());
+});
+
+test('a crag stands alone on flat ground at its foot', () => {
+  // A tile four pixels wide and one tall at zoom 0, so each pixel is 90 degrees of longitude.
+  const px = new Uint8ClampedArray(16), set = (i: number, m: number) => { px[i * 4] = (m + 32768) >> 8; px[i * 4 + 1] = (m + 32768) & 255; px[i * 4 + 3] = 255; };
+  [1300, 1200, 1290, 1260].forEach((m, i) => set(i, m));
+  standAlone(px, 4, 1, [0, 0, 0], 1235, [-100, -10, 100, 10]);
+  const at = (i: number) => px[i * 4] * 256 + px[i * 4 + 1] + px[i * 4 + 2] / 256 - 32768;
+  // The first and last lie outside the box, and the second below the foot.
+  assert.deepEqual([0, 1, 2, 3].map(at), [1235, 1235, 1290, 1235]);
+});
+
+test('a crag address carries its foot, its box, and the mended address under it', () => {
+  const g = { low: 1130, high: 1330 }, crag = { foot: 1235, line: [[-28.35, 30.65], [-28.354, 30.654], [-28.35, 30.65]] as [number, number][] };
+  const url = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9586/9538.png';
+  assert.deepEqual(cragBox(crag), [30.65, -28.354, 30.654, -28.35]);
+  assert.deepEqual(parseCragURL(cragURL(url, g, crag)), { foot: 1235, box: [30.65, -28.354, 30.654, -28.35], url: mendedURL(url, g) });
+  assert.equal(parseCragURL(mendedURL(url, g)), null);
 });

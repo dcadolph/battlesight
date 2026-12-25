@@ -88,6 +88,30 @@ type SceneGround struct {
 	// Rivers names a GeoJSON file of river lines in the battle's public folder, cut from a modern
 	// physical dataset that the credit names.
 	Rivers string `json:"rivers,omitempty"`
+	// Wide is the height ramp the tint takes in a far view, for a chapter that opens on a whole
+	// country and then falls to one field. Absent, Low and High hold at every zoom.
+	Wide *HeightRamp `json:"wide,omitempty"`
+	// Crag is the steep hill the battle turns on, drawn so it reads as a shape.
+	Crag *Crag `json:"crag,omitempty"`
+}
+
+// Crag is a steep hill set apart from the ground around it by one form line around its foot and
+// slopes shaded twice as strongly. Its height is not raised.
+type Crag struct {
+	// Foot is the height of the foot in meters.
+	Foot float64 `json:"foot"`
+	// Line is the closed line the heights draw at the foot.
+	Line []LatLon `json:"line"`
+	// Row is the source row that names and places the hill.
+	Row string `json:"row"`
+}
+
+// HeightRamp is the height range a tint is stretched over.
+type HeightRamp struct {
+	// Low is the bottom of the range in meters.
+	Low float64 `json:"low"`
+	// High is the top of the range in meters.
+	High float64 `json:"high"`
 }
 
 // SceneSide is one side's display data.
@@ -221,6 +245,9 @@ type Piece struct {
 	Strength int `json:"strength,omitempty"`
 	// Soft reports that a mass's place comes from words alone, so its edge draws soft.
 	Soft bool `json:"soft,omitempty"`
+	// Symbol reports that a mass is a sign on a far view's map: its size is ours and covers no
+	// measured ground, so it has no strength.
+	Symbol bool `json:"symbol,omitempty"`
 }
 
 // Key is a piece's place at one time.

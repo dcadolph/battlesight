@@ -65,6 +65,27 @@ export interface SceneGround {
   /** A GeoJSON file of river lines in the battle's public folder, cut from a modern physical
    * dataset that the credit names. */
   rivers?: string;
+  /** The height ramp the tint takes in a far view, for a chapter that opens on a whole country and
+   * then falls to one field. It fades out from zoom 10 to 12, where low and high take over. Absent,
+   * the field's own ramp holds at every zoom. */
+  wide?: HeightRamp;
+  /** The crag the battle turns on, drawn so it reads as a shape: one form line around its foot, and
+   * its slopes shaded twice as strongly as the ground around them. */
+  crag?: Crag;
+}
+
+/** A steep hill set apart from the ground around it. Its height is not raised. */
+export interface Crag extends Cited {
+  /** The height of the foot in meters. */
+  foot: number;
+  /** The closed line the heights draw at the foot. */
+  line: LatLon[];
+}
+
+/** The bottom and top of a tint's height range, in meters. */
+export interface HeightRamp {
+  low: number;
+  high: number;
 }
 
 /** The scales a ground is drawn at. */
@@ -225,6 +246,9 @@ export interface Piece {
   strength?: number;
   /** soft is true when a mass's place comes from words alone, so its edge draws soft. */
   soft?: boolean;
+  /** symbol is true for a mass that is a sign on a far view's map: its size is ours and covers no
+   * measured ground, so it has no strength. */
+  symbol?: boolean;
 }
 
 /** A window in which a piece fights, wavers, breaks, surrenders, burns, or is pinned. States overlap: fight

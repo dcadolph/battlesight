@@ -10,13 +10,55 @@ import (
 
 // checkGround applies S12 to a ground: its scale comes from the vocabulary, and a chapter's own
 // ground carries its own credit line, since the stage shows the credit of the ground on screen.
-func checkGround(where string, g SceneGround, chapter bool, add adder) {
+func checkGround(rows map[string]SourceRow, where string, g SceneGround, chapter bool, add adder) {
 	if g.Scale != "" && !slices.Contains(sceneScales, g.Scale) {
 		add("S12", where, "scale %q is not one of %s", g.Scale, strings.Join(sceneScales, ", "))
 	}
 	if chapter && strings.TrimSpace(g.Credit) == "" {
 		add("S12", where, "the chapter's ground has no credit line")
 	}
+	if w := g.Wide; w != nil && w.High <= w.Low {
+		add("S12", where, "the wide ramp runs from %.0f to %.0f m; it must rise", w.Low, w.High)
+	}
+	if g.Wide != nil && g.Scale != "region" && g.Scale != "county" {
+		add("S12", where, "a wide ramp is for a far view, and this ground is a field")
+	}
+	if g.Crag != nil {
+		checkCrag(rows, where+"/crag", g, add)
+	}
+}
+
+// checkCrag applies S12 to a ground's crag: its line closes, its foot lies on the ground's ramp, and
+// its row resolves to a point inside the line.
+func checkCrag(rows map[string]SourceRow, where string, g SceneGround, add adder) {
+	c := g.Crag
+	if n := len(c.Line); n < 4 || c.Line[0] != c.Line[n-1] {
+		add("S12", where, "a crag's line of %d points does not close", n)
+		return
+	}
+	if c.Foot <= g.Low || c.Foot >= g.High {
+		add("S12", where, "the foot at %.0f m is outside the ground's %.0f to %.0f", c.Foot, g.Low, g.High)
+	}
+	r, ok := rows[c.Row]
+	if !ok || r.Lat == nil || r.Lon == nil {
+		add("S12", where, "the crag's row %q does not resolve to a point", c.Row)
+		return
+	}
+	if !insideRing(LatLon{*r.Lat, *r.Lon}, c.Line) {
+		add("S12", where, "row %q's point lies outside the crag's line", c.Row)
+	}
+}
+
+// insideRing reports whether a point lies inside a closed line.
+func insideRing(p LatLon, ring []LatLon) bool {
+	in := false
+	for i := 1; i < len(ring); i++ {
+		a, b := ring[i-1], ring[i]
+		if a[0] > p[0] != (b[0] > p[0]) && p[1] < a[1]+(p[0]-a[0])*(b[1]-a[1])/(b[0]-a[0]) {
+			in = !in
+		}
+	}
+	return in
 }
 
 // checkRoutes applies S16 to march routes. A route has an id unique in the chapter, a name for

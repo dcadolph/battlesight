@@ -160,6 +160,10 @@ does not. It takes no `sway`, `shards`, or `firing`. Only a mass takes a `pinned
 it under fire over `ramp` ms, 1,200 if it gives none: the front third breaks into lobes that lift and
 sink in turn, and the rest stays as it was. It never forms a line.
 
+A mass with `symbol` set is a sign on a far view's map, where an army at its true size would be a few
+pixels. Its size is ours, so it has no `strength`. It stands only on a region's ground, and never while
+a mass sized by its people shows.
+
 A `burning` state sets a kit vehicle, ship, or work afire: flames flicker on it, sized to its
 picture, with a glow about them, catching over 700 ms and dying down over 700 ms before a window
 that ends inside the chapter. It draws over any smoke, so a smoke effect laid from the piece
@@ -412,6 +416,8 @@ A battle's prologue and its retreat happen far from the field. A chapter there t
 
 | Scale    | Box around the frame | Speed limit for a piece | Sized for                                   |
 |----------|----------------------|-------------------------|---------------------------------------------|
+| Ground `wide`                 | A second height ramp, `low` and `high`, for a county or region ground whose chapter opens on the whole country and then falls to one field. The far views take it, and it fades out from zoom 10 to 12, where the ground's own `low` and `high` take over. |
+| Ground `crag`                 | A steep hill the battle turns on, drawn so it reads as a shape. `foot` is the height of its foot in meters, `line` the closed contour the heights draw there, from `scripts/trace_crag.py`, and `row` the row that places the hill. The slopes inside are shaded twice, and the height is not raised. |
 | `field`  | 15 km                | 300 m a scene second    | The battlefield itself                      |
 | `county` | 60 km                | 1,200 m a scene second  | Chambersburg to York, Carlisle to Taneytown |
 | `region` | 300 km               | 6,000 m a scene second  | Fredericksburg to Harrisburg                |

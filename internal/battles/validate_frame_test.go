@@ -59,6 +59,43 @@ func rulesOf(in SceneCheck) []string {
 	return rules
 }
 
+// TestValidateCrag checks a crag closes, stands on its ground's ramp, and cites a point inside it.
+func TestValidateCrag(t *testing.T) {
+	t.Parallel()
+	lat, lon := 0.5, 0.5
+	rows := map[string]SourceRow{
+		"hill": {ID: "hill", Lat: &lat, Lon: &lon}, "words": {ID: "words"},
+	}
+	ring := []LatLon{{0, 0}, {0, 1}, {1, 1}, {1, 0}, {0, 0}}
+	tests := []struct {
+		Want int
+		Crag Crag
+	}{{ // Test 0: A closed line about its row's point passes.
+		Crag: Crag{Foot: 1200, Line: ring, Row: "hill"},
+	}, { // Test 1: A line that does not close fails.
+		Want: 1, Crag: Crag{Foot: 1200, Line: ring[:4], Row: "hill"},
+	}, { // Test 2: A foot off the ground's ramp fails.
+		Want: 1, Crag: Crag{Foot: 1000, Line: ring, Row: "hill"},
+	}, { // Test 3: A row with no point fails.
+		Want: 1, Crag: Crag{Foot: 1200, Line: ring, Row: "words"},
+	}, { // Test 4: A row whose point lies outside the line fails.
+		Want: 1, Crag: Crag{
+			Foot: 1200, Line: []LatLon{{2, 2}, {2, 3}, {3, 3}, {3, 2}, {2, 2}}, Row: "hill",
+		},
+	}}
+	for testNum, test := range tests {
+		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
+			t.Parallel()
+			got := 0
+			g := SceneGround{Low: 1130, High: 1330, Crag: &test.Crag}
+			checkCrag(rows, "g", g, func(string, string, string, ...any) { got++ })
+			if diff := cmp.Diff(test.Want, got); diff != "" {
+				t.Errorf("problems mismatch (-want +got):\n%s", diff)
+			}
+		})
+	}
+}
+
 // TestValidateChapterFrame checks the frame drill passes, and that each broken input fails by the
 // rule meant to catch it.
 func TestValidateChapterFrame(t *testing.T) { //nolint:funlen // Test function.
@@ -105,89 +142,101 @@ func TestValidateChapterFrame(t *testing.T) { //nolint:funlen // Test function.
 		WantRules: []string{"S12", "S2"}, Change: func(in *SceneCheck) { region(in).Ground.Scale = "continent" },
 	}, { // Test 9: S12 a chapter ground with no credit fails.
 		WantRules: []string{"S12"}, Change: func(in *SceneCheck) { region(in).Ground.Credit = "" },
-	}, { // Test 10: S16 a town with no row fails.
+	}, { // Test 10: S12 a wide ramp that does not rise fails, and one that rises passes on a region.
+		WantRules: []string{"S12"}, Change: func(in *SceneCheck) {
+			region(in).Ground.Wide = &HeightRamp{Low: 700, High: 700}
+		},
+	}, { // Test 11: A region with a wide ramp that rises passes.
+		Change: func(in *SceneCheck) { region(in).Ground.Wide = &HeightRamp{Low: 20, High: 1400} },
+	}, { // Test 12: S12 a field with a wide ramp fails.
+		WantRules: []string{"S12"}, Change: func(in *SceneCheck) {
+			g := in.Scene.Ground
+			g.Wide = &HeightRamp{Low: 20, High: 1400}
+			field(in).Ground = &g
+		},
+	}, { // Test 13: S16 a town with no row fails.
 		WantRules: []string{"S16"}, Change: func(in *SceneCheck) { region(in).Routes[0].Towns[1].Row = "" },
-	}, { // Test 11: S16 a town whose row does not resolve fails.
+	}, { // Test 14: S16 a town whose row does not resolve fails.
 		WantRules: []string{"S16"}, Change: func(in *SceneCheck) { region(in).Routes[0].Towns[1].Row = "d-nowhere" },
-	}, { // Test 12: S16 a town whose row is a grade 3 gap fails, and S15 for the chip that reads it.
+	}, { // Test 15: S16 a town whose row is a grade 3 gap fails, and S15 for the chip that reads it.
 		WantRules: []string{"S15", "S16"}, Change: func(in *SceneCheck) {
 			r := in.Rows["d-chambersburg"]
 			r.Grade, r.Note = "3", "Gap."
 			in.Rows["d-chambersburg"] = r
 		},
-	}, { // Test 13: S16 a town whose row gives no day fails.
+	}, { // Test 16: S16 a town whose row gives no day fails.
 		WantRules: []string{"S16"}, Change: func(in *SceneCheck) {
 			r := in.Rows["d-chambersburg"]
 			r.When = &RowWhen{Part: "morning", Precision: "part"}
 			in.Rows["d-chambersburg"] = r
 		},
-	}, { // Test 14: S16 a town drawn 5 km from its row's point fails.
+	}, { // Test 17: S16 a town drawn 5 km from its row's point fails.
 		WantRules: []string{"S16"}, Change: func(in *SceneCheck) { region(in).Routes[0].Towns[1].At[0] += 0.045 },
-	}, { // Test 15: S16 a leg that runs back in time fails.
+	}, { // Test 18: S16 a leg that runs back in time fails.
 		WantRules: []string{"S16"}, Change: func(in *SceneCheck) {
 			r := in.Rows["d-carlisle"]
 			r.When = &RowWhen{Day: "1863-06-20", Precision: "day"}
 			in.Rows["d-carlisle"] = r
 		},
-	}, { // Test 16: S16 a chip that reads a different day from the town the head reaches fails.
+	}, { // Test 19: S16 a chip that reads a different day from the town the head reaches fails.
 		WantRules: []string{"S16"}, Change: func(in *SceneCheck) { region(in).Clock[1].At = 15000 },
-	}, { // Test 17: S16 a route with one town fails, and S7 for the sentences its towns started.
+	}, { // Test 20: S16 a route with one town fails, and S7 for the sentences its towns started.
 		WantRules: []string{"S16", "S7"}, Change: func(in *SceneCheck) {
 			region(in).Routes[0].Towns = region(in).Routes[0].Towns[:1]
 		},
-	}, { // Test 18: S16 towns out of time order fail, each where the chip reads another day.
+	}, { // Test 21: S16 towns out of time order fail, each where the chip reads another day.
 		WantRules: []string{"S16"}, Change: func(in *SceneCheck) {
 			tw := region(in).Routes[0].Towns
 			tw[0].T, tw[1].T = tw[1].T, tw[0].T
 		},
-	}, { // Test 19: S16 a route for a side the scene lacks fails.
+	}, { // Test 22: S16 a route for a side the scene lacks fails.
 		WantRules: []string{"S16"}, Change: func(in *SceneCheck) { region(in).Routes[0].Side = "x" },
-	}, { // Test 20: S16 a town whose row is about the other side fails.
+	}, { // Test 23: S16 a town whose row is about the other side fails.
 		WantRules: []string{"S16"}, Change: func(in *SceneCheck) {
 			r := in.Rows["d-carlisle"]
 			r.Side = "u"
 			in.Rows["d-carlisle"] = r
 		},
-	}, { // Test 21: S16 a route with no name fails.
+	}, { // Test 24: S16 a route with no name fails.
 		WantRules: []string{"S16"}, Change: func(in *SceneCheck) { region(in).Routes[0].Name = "" },
-	}, { // Test 22: S1 a town reached after the chapter ends fails. Its sentence still has the camera's arrival.
+	}, { // Test 25: S1 a town reached after the chapter ends fails. Its sentence still has the camera's arrival.
 		WantRules: []string{"S1"}, Change: func(in *SceneCheck) { region(in).Routes[0].Towns[2].T = 40000 },
-	}, { // Test 23: S17 a far place inside the chapter's box fails.
+	}, { // Test 26: S17 a far place inside the chapter's box fails.
 		WantRules: []string{"S17"}, Change: func(in *SceneCheck) { region(in).Far.At = LatLon{39.0, -77.0} },
-	}, { // Test 24: S17 a far place with no date fails.
+	}, { // Test 27: S17 a far place with no date fails.
 		WantRules: []string{"S17"}, Change: func(in *SceneCheck) { region(in).Far.Date = "" },
-	}, { // Test 25: S17 a far place whose window runs backward fails.
+	}, { // Test 28: S17 a far place whose window runs backward fails.
 		WantRules: []string{"S17"}, Change: func(in *SceneCheck) { region(in).Far.Until = region(in).Far.From },
-	}, { // Test 26: S3 a far place with no row and no ruling fails.
+	}, { // Test 29: S3 a far place with no row and no ruling fails.
 		WantRules: []string{"S3"}, Change: func(in *SceneCheck) { region(in).Far.Ruling = "" },
-	}, { // Test 27: S1 a far place shown past the chapter's end fails.
+	}, { // Test 30: S1 a far place shown past the chapter's end fails.
 		WantRules: []string{"S1"}, Change: func(in *SceneCheck) { region(in).Far.Until = 40000 },
-	}, { // Test 28: A route that takes a new name with a row passes.
+	}, { // Test 31: A route that takes a new name with a row passes.
 		WantRules: nil, Change: func(in *SceneCheck) {
 			r := &region(in).Routes[0]
 			r.Renamed = &RouteName{T: r.Towns[1].T, Name: "Another army", Row: r.Towns[1].Row}
 		},
-	}, { // Test 29: S16 a new name that is the old one fails.
+	}, { // Test 32: S16 a new name that is the old one fails.
 		WantRules: []string{"S16"}, Change: func(in *SceneCheck) {
 			r := &region(in).Routes[0]
 			r.Renamed = &RouteName{T: r.Towns[1].T, Name: r.Name, Row: r.Towns[1].Row}
 		},
-	}, { // Test 30: S16 a new name whose row does not resolve fails.
+	}, { // Test 33: S16 a new name whose row does not resolve fails.
 		WantRules: []string{"S16"}, Change: func(in *SceneCheck) {
 			r := &region(in).Routes[0]
 			r.Renamed = &RouteName{T: r.Towns[1].T, Name: "Another army", Row: "d-nowhere"}
 		},
-	}, { // Test 31: A route that fades to a faint ribbon passes.
+	}, { // Test 34: A route that fades to a faint ribbon passes.
 		WantRules: nil, Change: func(in *SceneCheck) {
 			r := &region(in).Routes[0]
 			r.Alpha = [][2]float64{{float64(r.Towns[0].T), 1}, {float64(r.Towns[1].T), 0.35}}
 		},
-	}, { // Test 32: S16 a route's opacity over 1 fails.
+	}, { // Test 35: S16 a route's opacity over 1 fails.
 		WantRules: []string{"S16"}, Change: func(in *SceneCheck) {
 			r := &region(in).Routes[0]
 			r.Alpha = [][2]float64{{float64(r.Towns[1].T), 1.5}}
 		},
-	}, { // Test 33: S1 a route's opacity keys out of order fail.
+	}, { // Test 36: S1 a route's opacity keys out of order fail.
 		WantRules: []string{"S1"}, Change: func(in *SceneCheck) {
 			r := &region(in).Routes[0]
 			r.Alpha = [][2]float64{{float64(r.Towns[1].T), 1}, {float64(r.Towns[0].T), 0.35}}

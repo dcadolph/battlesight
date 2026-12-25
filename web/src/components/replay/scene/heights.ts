@@ -7,7 +7,7 @@
 
 import type maplibregl from 'maplibre-gl';
 
-import type { SceneGround } from './types';
+import type { Crag, SceneGround } from './types';
 
 /** HEIGHT_SLACK_M is how far past the ground's low and high a height may lie and still count, in
  * meters. A ground's low and high are its tint's ramp, and real ground runs past them: Big Round
@@ -42,9 +42,54 @@ export function heightRange(g: Pick<SceneGround, 'low' | 'high'>): [number, numb
 }
 
 /** mendedURL returns the address that loads a height tile template through the mender for a
- * ground. */
-export function mendedURL(url: string, g: Pick<SceneGround, 'low' | 'high'>): string {
-  return `${MEND_PROTOCOL}://${g.low}/${g.high}/${url}`;
+ * ground. A ground with a far view's ramp counts the heights of both, or its far lowlands would read
+ * as missing. */
+export function mendedURL(url: string, g: Pick<SceneGround, 'low' | 'high' | 'wide'>): string {
+  const low = Math.min(g.low, g.wide?.low ?? g.low), high = Math.max(g.high, g.wide?.high ?? g.high);
+  return `${MEND_PROTOCOL}://${low}/${high}/${url}`;
+}
+
+/** CRAG_PROTOCOL is the address scheme a crag's own height tiles load through. */
+export const CRAG_PROTOCOL = 'crag';
+
+/** cragBox returns the box a crag's line fills, as west, south, east, north in degrees. */
+export function cragBox(c: Pick<Crag, 'line'>): [number, number, number, number] {
+  const lat = c.line.map((p) => p[0]), lon = c.line.map((p) => p[1]);
+  return [Math.min(...lon), Math.min(...lat), Math.max(...lon), Math.max(...lat)];
+}
+
+/** cragURL returns the address that loads a height tile template with a crag standing alone: mended
+ * as the ground's tiles are, then flat at the crag's foot everywhere else. */
+export function cragURL(url: string, g: Pick<SceneGround, 'low' | 'high' | 'wide'>, c: Crag): string {
+  return `${CRAG_PROTOCOL}://${c.foot}/${cragBox(c).join('/')}/${mendedURL(url, g)}`;
+}
+
+/** parseCragURL returns the crag's foot and box and the mended address under it, or null when the
+ * address is not a crag's. */
+export function parseCragURL(url: string): { foot: number; box: [number, number, number, number]; url: string } | null {
+  const m = /^crag:\/\/(-?[\d.]+)\/(-?[\d.]+)\/(-?[\d.]+)\/(-?[\d.]+)\/(-?[\d.]+)\/(.+)$/.exec(url);
+  if (!m) return null;
+  return { foot: Number(m[1]), box: [Number(m[2]), Number(m[3]), Number(m[4]), Number(m[5])], url: m[6] };
+}
+
+/** tileAt returns the zoom, column, and row at the end of a height tile's address. */
+function tileAt(url: string): [number, number, number] | null {
+  const m = /\/(\d+)\/(\d+)\/(\d+)\.png$/.exec(url);
+  return m && [Number(m[1]), Number(m[2]), Number(m[3])];
+}
+
+/** standAlone lays a tile's heights flat at foot, all but those that rise above it inside box. The
+ * foot is one height, so the ground meets the crag with no step. */
+export function standAlone(px: Uint8ClampedArray, w: number, h: number, tile: [number, number, number], foot: number, box: [number, number, number, number]): void {
+  const [z, tx, ty] = tile, n = 2 ** z;
+  for (let y = 0; y < h; y++) {
+    const lat = (Math.atan(Math.sinh(Math.PI * (1 - (2 * (ty + (y + 0.5) / h)) / n))) * 180) / Math.PI;
+    for (let x = 0; x < w; x++) {
+      const i = y * w + x, lon = ((tx + (x + 0.5) / w) / n) * 360 - 180;
+      if (heightOf(px, i) > foot && lon >= box[0] && lon <= box[2] && lat >= box[1] && lat <= box[3]) continue;
+      setHeight(px, i, foot);
+    }
+  }
 }
 
 /** parseMendedURL returns the tile address and the ground's low and high a mended address carries,
@@ -58,6 +103,15 @@ export function parseMendedURL(url: string): { url: string; low: number; high: n
 /** heightOf decodes the Terrarium height of pixel i in RGBA bytes. */
 function heightOf(px: Uint8ClampedArray, i: number): number {
   return px[i * 4] * 256 + px[i * 4 + 1] + px[i * 4 + 2] / 256 - 32768;
+}
+
+/** setHeight writes a height into pixel i in Terrarium RGBA bytes. */
+function setHeight(px: Uint8ClampedArray, i: number, m: number): void {
+  const v = Math.max(0, Math.min(65535.99, m + 32768)), whole = Math.floor(v);
+  px[i * 4] = whole >> 8;
+  px[i * 4 + 1] = whole & 255;
+  px[i * 4 + 2] = Math.floor((v - whole) * 256);
+  px[i * 4 + 3] = 255;
 }
 
 /** mendHeights replaces every height in a w by h tile of Terrarium RGBA bytes that lies outside lo
@@ -95,39 +149,45 @@ export function mendHeights(px: Uint8ClampedArray, w: number, h: number, lo: num
     }
     left = next;
   }
-  for (const i of bad) {
-    const v = Math.max(0, Math.min(65535.99, hs[i] + 32768)), whole = Math.floor(v);
-    px[i * 4] = whole >> 8;
-    px[i * 4 + 1] = whole & 255;
-    px[i * 4 + 2] = Math.floor((v - whole) * 256);
-    px[i * 4 + 3] = 255;
-  }
+  for (const i of bad) setHeight(px, i, hs[i]);
   return bad.length;
 }
 
 /** registered is true once the mender's protocol is added to the map library. */
 let registered = false;
 
-/** registerMender adds the mender's protocol to the map library through add, once. A tile comes
- * back as it was when every height counts, and mended otherwise, a patch with no good height
- * beside it at the ground's low. */
+/** loadTile loads a height tile through the mender. It comes back as it was when every height counts,
+ * and mended otherwise, a patch with no good height beside it at the ground's low. With after, the
+ * pixels pass through that too, which reports whether it changed them. */
+async function loadTile(address: string, signal: AbortSignal, after?: (px: Uint8ClampedArray, w: number, h: number) => boolean): Promise<{ data: ImageBitmap }> {
+  const at = parseMendedURL(address);
+  if (!at) throw new Error(`not a mended tile address: ${address}`);
+  const url = ownTile(at.url) ?? at.url;
+  const r = await fetch(url, { signal });
+  if (!r.ok) throw new Error(`height tile ${r.status}: ${url}`);
+  const img = await createImageBitmap(await r.blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
+  const c = new OffscreenCanvas(img.width, img.height), g = c.getContext('2d', { willReadFrequently: true });
+  if (!g) return { data: img };
+  g.drawImage(img, 0, 0);
+  const d = g.getImageData(0, 0, img.width, img.height);
+  const [lo, hi] = heightRange(at);
+  const mended = mendHeights(d.data, img.width, img.height, lo, hi, at.low) > 0;
+  if (!after?.(d.data, img.width, img.height) && !mended) return { data: img };
+  img.close();
+  return { data: await createImageBitmap(d, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }) };
+}
+
+/** registerMender adds the mender's protocol and the crag's to the map library through add, once. */
 export function registerMender(add: typeof maplibregl.addProtocol): void {
   if (registered) return;
   registered = true;
-  add(MEND_PROTOCOL, async (params, abort) => {
-    const at = parseMendedURL(params.url);
-    if (!at) throw new Error(`not a mended tile address: ${params.url}`);
-    const url = ownTile(at.url) ?? at.url;
-    const r = await fetch(url, { signal: abort.signal });
-    if (!r.ok) throw new Error(`height tile ${r.status}: ${url}`);
-    const img = await createImageBitmap(await r.blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
-    const c = new OffscreenCanvas(img.width, img.height), g = c.getContext('2d', { willReadFrequently: true });
-    if (!g) return { data: img };
-    g.drawImage(img, 0, 0);
-    const d = g.getImageData(0, 0, img.width, img.height);
-    const [lo, hi] = heightRange(at);
-    if (!mendHeights(d.data, img.width, img.height, lo, hi, at.low)) return { data: img };
-    img.close();
-    return { data: await createImageBitmap(d, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }) };
+  add(MEND_PROTOCOL, (params, abort) => loadTile(params.url, abort.signal));
+  add(CRAG_PROTOCOL, (params, abort) => {
+    const at = parseCragURL(params.url), tile = at && tileAt(at.url);
+    if (!at || !tile) throw new Error(`not a crag tile address: ${params.url}`);
+    return loadTile(at.url, abort.signal, (px, w, h) => {
+      standAlone(px, w, h, tile, at.foot, at.box);
+      return true;
+    });
   });
 }

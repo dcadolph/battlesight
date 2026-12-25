@@ -2221,7 +2221,15 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
     }
     const hx = (Math.sin(a) * st.len) / 2, hy = (-Math.cos(a) * st.len) / 2;
     const spots = bandSpots(d.P(st.x - hx, st.y - hy), d.P(st.x + hx, st.y + hy), [x, y], (st.depth * d.ppm) / 2, [x, y]), tips = bend && [bend.body.front, bend.body.rear].map((side) => d.P(...side[SLICES / 2]));
-    if (tips && tag) spots.unshift(...behindSpots(tips[0], tips[1], tag[2] - tag[0], W, [x, y]));
+    if (tips && tag) {
+      const wide = tag[2] - tag[0], behind = behindSpots(tips[0], tips[1], wide, W, [x, y]);
+      // With no room beside a ring, the body on its side is named under its lower end, clear of the others.
+      if (bend?.seat?.turned) {
+        const low = bend.body.rear.map((q) => d.P(...q)).reduce((m, q) => (q[1] > m[1] ? q : m));
+        behind.push(...behindSpots([low[0], low[1] - 1], low, wide, W, [x, y])); tips.push(low);
+      }
+      spots.unshift(...behind);
+    }
     L.add(d, p.name, x, y, { alpha: al, owner: p.id, gone: !inFrame(mid, W, H, panels), lead: { spots, from: 0, body: true, tips } }, said?.has(p.name) ? SAID_RANK : UNIT_RANK);
   }
 

@@ -208,13 +208,14 @@ a ribbon or a bar of `troops`, with `from`, the angle in degrees counterclockwis
 where it starts. It runs to where the next one starts. Every body stays the piece it was, with its name, its
 pattern, and its states, and a seam of 3 px stays open between one and the next. From the end of `come` only
 the ring's keys move them, so give none of them a later key. As the ring draws in, the blocks inside a
-broken middle pack closer. Give the middle `thins`, a window, and what is left of it goes from its edge
+broken middle pack closer. With no room beside the ring, as on a phone, a body on its side is named under its
+lower end. Give the middle `thins`, a window, and what is left of it goes from its edge
 inward while the arcs stand where they are.
 
 A ring may leak. Each of its `leaks` names a `seam` by the arc that starts at it, counted from 0, with
 `from`, `ms`, and `reach`, how far in meters past the bodies round it the men show. A thin file of small
-marks in the middle's color runs out there and fades as it goes, and the seam stands a little wider while it
-does. Each needs a `row` that says men got out. How many show, and through which seams, is ours, so say so
+marks in the middle's color runs out there, stays bright until it is well clear, and then fades. The seam
+stands wider while it does. Give `ms` six seconds or more, since a viewer misses a short one. Each needs a `row` that says men got out. How many show, and through which seams, is ours, so say so
 in the chapter's `note`.
 
 A piece of kind `horse` with a `look` of `troops` is a body of horse that fights hand to hand. It draws as a

@@ -95,6 +95,19 @@ test('facesAt goes from one side to the other over the time before the key that 
   assert.ok(at(12000 - TURN_MS / 2, 'front') < 0.2 && at(12000 - TURN_MS / 2, 'left') < 0.2, 'the two never light together');
 });
 
+test('a body closes up from its gap to the room its grain keeps', () => {
+  const p = body('files', [key(0, FLAT, 60, { gap: 0.6 }), key(1000, FLAT)]);
+  assert.equal(ribbonAt(f, p, 0).gap, 0.6);
+  assert.ok(Math.abs(ribbonAt(f, p, 500).gap - 0.45) < 1e-9);
+  assert.equal(ribbonAt(f, p, 1000).gap, 0.3);
+  assert.equal(ribbonAt(f, body('parts', [key(0, FLAT)]), 0).gap, 0);
+});
+
+test('companiesOf counts the companies of an open body and not the room between them', () => {
+  const close = body('files', [key(0, FLAT, 220, { len: 1650 })]), open = body('files', [key(0, FLAT, 220, { len: 2310, gap: 0.5 }), key(1000, FLAT, 220, { len: 1650 })]);
+  assert.equal(companiesOf(open), companiesOf(close));
+});
+
 test('companiesOf holds while a body bends and narrows', () => {
   assert.equal(companiesOf(body('companies', [key(0, BOW, 50), key(1000, FLAT, 50, { len: 400 })])), companiesOf(body('companies', [key(0, FLAT, 50)])));
   assert.equal(companiesOf(body('companies', [key(0, BOW, 50)])) % 2, 0);

@@ -333,6 +333,9 @@ type Key struct {
 	Depths []float64 `json:"depths,omitempty"`
 	// Faces is the side a ribbon meets the enemy with: front, left, or right. It is front when empty.
 	Faces string `json:"faces,omitempty"`
+	// Gap is the ground open between a ribbon's companies side by side, as a share of a company and
+	// its room, or 0 where they stand as close as its grain does.
+	Gap float64 `json:"gap,omitempty"`
 	// Row is the source row the key is read from.
 	Row string `json:"row,omitempty"`
 	// Ruling is the owner ruling that set the key when no row does.

@@ -38,7 +38,16 @@ export interface RibbonAt {
   deep: number[];
   /** faces is how strongly the light line shows on each side, 0 to 1. */
   faces: Record<RibbonFace, number>;
+  /** gap is the ground open between its companies side by side, as a share of a company and its room. */
+  gap: number;
 }
+
+/** ROOM is the ground between a body's companies side by side for each grain, as a share of a company and
+ * its room, where a key gives no gap. */
+const ROOM: Record<RibbonGrain, number> = { files: 0.3, companies: 0.13, parts: 0 };
+
+/** gapOf returns how open a ribbon's companies stand at a key. */
+const gapOf = (p: Pick<Piece, 'grain'>, k: Key): number => k.gap ?? ROOM[p.grain ?? 'files'];
 
 /** slopesOf returns the curve's slope at each point: the slope there of the parabola through it and
  * its neighbors, and at an end the slope that leaves the end straight. */
@@ -81,7 +90,7 @@ export function facesAt(keys: Key[], t: number): Record<RibbonFace, number> {
 }
 
 /** ribbonAt returns a ribbon at t. Its points and depths ease between keys as its place does. */
-export function ribbonAt(f: Frame, p: Pick<Piece, 'keys'>, t: number): RibbonAt {
+export function ribbonAt(f: Frame, p: Pick<Piece, 'keys' | 'grain'>, t: number): RibbonAt {
   const at = placeAt(f, p.keys, t), r = (at.face * Math.PI) / 180, { a, b, u } = legAt(p.keys, t);
   const mix = (g: (k: Key) => number[]): number[] => g(a).map((v, i) => lerp(v, g(b)[i], u));
   const xs = mix((k) => k.front!.map((q) => q[0])), ys = mix((k) => k.front!.map((q) => q[1])), zs = mix((k) => k.depths!);
@@ -91,7 +100,7 @@ export function ribbonAt(f: Frame, p: Pick<Piece, 'keys'>, t: number): RibbonAt 
       const i = Math.min(xs.length - 2, Math.floor(k / SPAN_STEPS));
       return lerp(xs[i], xs[i + 1], k / SPAN_STEPS - i);
     }),
-    ahead: curveOf(xs, ys), deep: curveOf(xs, zs), faces: facesAt(p.keys, t),
+    ahead: curveOf(xs, ys), deep: curveOf(xs, zs), faces: facesAt(p.keys, t), gap: lerp(gapOf(p, a), gapOf(p, b), u),
   };
 }
 
@@ -161,10 +170,11 @@ const FILE_WIDE = 0.0885;
 const FILES: Pt = [8, 160];
 
 /** companiesOf returns how many companies stand along a ribbon's front. It is read from the first key,
- * so it never changes while the body bends or narrows. A close body's is a multiple of eight, so its
- * grain can thin by halves. */
+ * so it never changes while the body bends or narrows. A body that stands open there counts the companies
+ * themselves and not the room between them, so it keeps its number as it closes up. A close body's is a
+ * multiple of eight, so its grain can thin by halves. */
 export function companiesOf(p: Pick<Piece, 'keys' | 'grain'>): number {
-  const { len, depth } = p.keys[0];
+  const k = p.keys[0], { depth } = k, len = (k.len * (1 - gapOf(p, k))) / (1 - ROOM[p.grain ?? 'files']);
   if (p.grain === 'companies') return clamp(2 * Math.round(len / (COMPANY_WIDE * depth) / 2), ...COMPANIES);
   if (p.grain === 'parts') return 1;
   return clamp(8 * Math.round(len / (FILE_WIDE * depth) / 8), ...FILES);

@@ -377,6 +377,10 @@ export interface Key extends Cited {
   /** Ribbon only: the side it faces the enemy with. It defaults to front. A new side's light line comes
    * up over the 1.5 s before the key. */
   faces?: RibbonFace;
+  /** Ribbon of files or companies only: the ground open between its companies side by side, as a share of
+   * a company and its room, from 0.1 to 0.8. It eases from key to key, so a body closes up or opens out.
+   * Absent, they stand as close as the grain does. */
+  gap?: number;
 }
 
 /** A fixed work on the ground. */

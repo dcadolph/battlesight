@@ -5040,6 +5040,20 @@
        66600
       ]
      ]
+    },
+    {
+     "id": "nnc-rear-name",
+     "name": "Natal Native Contingent",
+     "pieces": [
+      "nnc-rear"
+     ],
+     "wideLabel": true,
+     "named": [
+      [
+       55100,
+       121600
+      ]
+     ]
     }
    ],
    "effects": [

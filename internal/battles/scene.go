@@ -642,8 +642,8 @@ type GroupName struct {
 	ID string `json:"id"`
 	// Name is the name as the map shows it.
 	Name string `json:"name"`
-	// Pieces holds the ids of the pieces the name stands for. With Guns, it is two or more, or one
-	// battery alone.
+	// Pieces holds the ids of the pieces the name stands for. With Guns, it is two or more, one
+	// battery alone, one piece that has another name, or one piece named on a wide screen only.
 	Pieces []string `json:"pieces,omitempty"`
 	// Guns holds the ids of the batteries the name stands for.
 	Guns []string `json:"guns,omitempty"`

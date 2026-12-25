@@ -483,6 +483,21 @@ func TestValidateScene(t *testing.T) { //nolint:funlen // Test function.
 		WantRules: []string{"S11"}, Change: func(in *SceneCheck) {
 			in.Scene.Chapters[0].Sentences[0].Credit = strings.Repeat("a", sceneCreditRunes+1)
 		},
+	}, { // Test 83: A group of one names an unnamed piece on a wide screen only.
+		WantRules: nil, Change: func(in *SceneCheck) {
+			g := testGroup(in)
+			g.Pieces, g.WideLabel = g.Pieces[1:], true
+		},
+	}, { // Test 84: S11 a group of one unnamed piece on every screen.
+		WantRules: []string{"S11"}, Change: func(in *SceneCheck) {
+			g := testGroup(in)
+			g.Pieces = g.Pieces[1:]
+		},
+	}, { // Test 85: S11 a wide group of nothing.
+		WantRules: []string{"S11"}, Change: func(in *SceneCheck) {
+			g := testGroup(in)
+			g.Pieces, g.WideLabel = nil, true
+		},
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {

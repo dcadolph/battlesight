@@ -495,6 +495,8 @@ export interface Gun extends Cited {
 export interface Mark extends Cited {
   id: string;
   kind: string;
+  /** The side whose color a dot is drawn in. */
+  side?: string;
   /** The cited place of the event, where the symbol rests. */
   at: LatLon;
   /** The piece the label rides above while it shows. */

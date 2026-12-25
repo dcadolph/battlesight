@@ -537,8 +537,10 @@ type GunTaken struct {
 type Mark struct {
 	// ID is the mark id, unique within the chapter.
 	ID string `json:"id"`
-	// Kind is the mark kind, such as fell, captured, or surrendered.
+	// Kind is the mark kind, such as fell, captured, surrendered, or dot.
 	Kind string `json:"kind"`
+	// Side is the side key whose color a dot is drawn in.
+	Side string `json:"side,omitempty"`
 	// At is the cited place of the event, where the mark's symbol rests.
 	At LatLon `json:"at"`
 	// Piece is the piece the mark's label rides above while it shows, if any.

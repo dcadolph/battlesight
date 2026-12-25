@@ -265,6 +265,14 @@ with the label's last window instead, so a fall told early does not leave a lone
 for the rest of the chapter. A `fell` or `highwater` symbol stands to the chapter's end too. One with
 `labels` windows and no `label` goes out with the last window.
 
+A `dot` marks a town or a person's place on a view too wide for a body. It is a plain dot in the color of
+its `side`, the size of a reached town's on a march route. It comes in once at `t` and holds still. It
+stands as a `fell` symbol does, and no name covers it. S13 holds the side in the checker.
+
+```json
+{ "id": "canusium", "kind": "dot", "side": "r", "at": [41.2196, 16.0675], "t": 119600, "row": "g-canusium" }
+```
+
 A foot or horse body takes `lit`, the windows when its whole edge draws bright, `[[62800, 66600]]`:
 it brightens over a second and settles back over the last. Light the bodies the words pick out from
 others on the same side, for as long as they speak of them, and leave the others as they are. A body

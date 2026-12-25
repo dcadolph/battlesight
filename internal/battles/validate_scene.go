@@ -1505,10 +1505,13 @@ func checkSides(sc Scene, add adder) {
 // and indirect fire from neither. Only gun and indirect fire fall on open ground. Musket fire
 // passes between a piece and its target and sets no interval: the engine fixes its rate. Every
 // other fire sets one. Only musket fire is marked one way, since every other fire already is.
-// Dust and a wash have checks of their own.
+// Dust, a wash, and a dot mark have checks of their own.
 func checkEffects(sc Scene, ch Chapter, add adder) {
 	guns, pieces := map[string]bool{}, map[string]Piece{}
 	come, taken, gone := map[string]int{}, map[string]int{}, map[string]int{}
+	for _, m := range ch.Marks {
+		checkDot(ch.ID+"/"+m.ID, sc, m, add)
+	}
 	for _, g := range ch.Guns {
 		guns[g.ID] = true
 		if g.From != nil && (g.Come == nil || g.Come[1]-g.Come[0] < sceneRollMs) {

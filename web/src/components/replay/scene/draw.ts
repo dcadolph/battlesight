@@ -18,6 +18,7 @@ import { drawFigure } from './draw-loose';
 import { drawLook } from './draw-looks';
 import { drawFigures, drawMass, figuresAt, holdsName, MASS_EDGE, MASS_NAME_INK, nameBehind } from './draw-mass';
 import { drawRibbon, nameUnder, ribbonInk } from './draw-ribbon';
+import { drawDot } from './draw-dot';
 import { dustOver, layDust, veilDust } from './draw-dust';
 import { layWashes } from './draw-wash';
 import { clipLine, drawKitEffects, drawKitMovers, drawKitWorks } from './draw-kit';
@@ -2128,6 +2129,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   for (const m of ch.marks ?? []) {
     const rider = m.piece ? ch.pieces.find((p) => p.id === m.piece) : undefined;
     const [mx, my] = d.PG(m.at);
+    if (m.kind === 'dot') drawDot(d, m, [mx, my], sideInk(scene, m.side ?? ''), t);
     const la = windowAlpha(m.labels, t, 300, ch.endMs), keep = m.person && (m.kind === 'fell' || m.kind === 'wounded') ? FALLEN_ROOM_PX : undefined;
     const badge = m.person && t >= m.t ? badgeAt(m, [mx, my], [d.phone ? 14 : 12, -12], rider && states.get(rider.id), (x, y) => d.P(x, y)) : undefined;
     if (rider) {

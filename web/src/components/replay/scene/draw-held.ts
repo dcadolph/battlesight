@@ -139,8 +139,8 @@ function length(s: Pt[]): number {
 }
 
 /** nameSpots returns the shifts from the line's middle at which its name, whose box about its own
- * point is box, stands clear of the line by gap: either side, stepping out, then along the line, and
- * last past its two ends, under the lower one before over the upper. */
+ * point is box, stands clear of the line by gap: either side, stepping out, then along the line, then
+ * past its two ends, under the lower one before over the upper, and last off to the sides of those. */
 function nameSpots(d: Drawer, line: Pt[], box: readonly number[], gap: number): [number, number, number][] {
   const [x0, y0] = spotOn(d, line, 0.5), hw = (box[2] - box[0]) / 2, hh = (box[3] - box[1]) / 2, mid = (box[1] + box[3]) / 2;
   const ends = [spotOn(d, line, 0), spotOn(d, line, 1)].sort((a, b) => b[1] - a[1]);
@@ -148,7 +148,8 @@ function nameSpots(d: Drawer, line: Pt[], box: readonly number[], gap: number): 
     const [x, y, nx, ny] = spotOn(d, line, share), clear = gap + Math.abs(nx) * hw + Math.abs(ny) * hh;
     return NAME_STEPS_PX.flatMap((step) => [1, -1].map((side): [number, number, number] =>
       [x - x0 + side * nx * (clear + step), y - y0 + side * ny * (clear + step) - mid, 0]));
-  }), ...ends.map(([x, y], i): [number, number, number] => [x - x0, y - y0 + (i ? -1 : 1) * (gap + hh) - mid, 0])];
+  }), ...ends.map(([x, y], i): [number, number, number] => [x - x0, y - y0 + (i ? -1 : 1) * (gap + hh) - mid, 0]),
+  ...ends.flatMap(([x, y], i) => [-1, 1].map((side): [number, number, number] => [x - x0 + side * gap, y - y0 + (i ? -1 : 1) * (gap + hh) - mid, side]))];
 }
 
 /** spotOn returns the screen point a share of the way along a line and the line's normal there. */

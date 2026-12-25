@@ -5876,7 +5876,7 @@
       {
        "kind": "fight",
        "from": 47380,
-       "to": 79510,
+       "to": 80600,
        "row": "c-wings-meet-mitford"
       }
      ]
@@ -6041,7 +6041,7 @@
       {
        "kind": "fight",
        "from": 57701,
-       "to": 79510,
+       "to": 80600,
        "row": "c-wings-meet-mitford"
       }
      ]
@@ -6239,7 +6239,7 @@
       {
        "kind": "fight",
        "from": 33447,
-       "to": 79510,
+       "to": 80600,
        "row": "c-tents-uguku"
       }
      ],
@@ -6426,7 +6426,7 @@
       {
        "kind": "fight",
        "from": 34240,
-       "to": 79510,
+       "to": 80600,
        "row": "c-intermixed-mehlokazulu"
       }
      ],
@@ -6625,7 +6625,7 @@
       {
        "kind": "fight",
        "from": 37720,
-       "to": 79510,
+       "to": 80600,
        "row": "c-wings-meet-mitford"
       }
      ],
@@ -7880,13 +7880,13 @@
       {
        "kind": "fight",
        "from": 38560,
-       "to": 77886,
+       "to": 79350,
        "both": true,
        "row": "u-durnford-end-official"
       },
       {
        "kind": "broken",
-       "from": 77886,
+       "from": 79350,
        "to": 111700,
        "row": "t-two-pm"
       }
@@ -7901,11 +7901,11 @@
        1
       ],
       [
-       78048,
+       79600,
        1
       ],
       [
-       79250,
+       80800,
        0
       ]
      ]
@@ -7953,13 +7953,13 @@
       {
        "kind": "fight",
        "from": 38560,
-       "to": 76911,
+       "to": 78200,
        "both": true,
        "row": "c-carbineers-stand"
       },
       {
        "kind": "broken",
-       "from": 76911,
+       "from": 78200,
        "to": 111700,
        "row": "t-two-pm"
       }
@@ -7974,11 +7974,11 @@
        1
       ],
       [
-       77074,
+       78700,
        1
       ],
       [
-       78129,
+       79800,
        0
       ]
      ]
@@ -8049,11 +8049,11 @@
        1
       ],
       [
-       77886,
+       79500,
        1
       ],
       [
-       78990,
+       80600,
        0
       ]
      ]
@@ -11116,7 +11116,7 @@
       ],
       [
        63899,
-       78394
+       80300
       ]
      ],
      "badgeEnds": true,

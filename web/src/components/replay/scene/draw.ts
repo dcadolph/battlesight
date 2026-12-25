@@ -33,7 +33,7 @@ import { rallyAt, routColors } from './rout';
 import { inWindows, nameSide, routeAt, routeTowns, sideOrder } from './route';
 import type { NameSide } from './route';
 import { placesIn, saidIn } from './said';
-import { TENT, TENT_PX, tentsAlpha, TENTS_KIND, tentSpots } from './tents';
+import { TENT, TENT_PX, tentsAlpha, TENTS_KIND, tentSpots, tentsUp } from './tents';
 import { linePart, trackRing } from './track';
 import type { Chapter, Fixture, LatLon, Mark, Piece, Rig, Scene, Sentence } from './types';
 
@@ -1068,7 +1068,7 @@ function drawTents(d: Drawer, ch: Chapter, t: number, f: Frame): void {
   for (const fx of ch.fixtures ?? []) {
     if (fx.kind !== TENTS_KIND || !fx.at) continue;
     const c = toXY(f, fx.at), all = tentSpots(d.ppm, px);
-    const up = Math.ceil(all.length * (fx.laid ? seg(t, fx.laid[0], fx.laid[1]) : 1));
+    const up = tentsUp(fx, t, all.length);
     for (const [e, n] of all.slice(0, up)) {
       const [x, y] = d.P(c[0] + e, c[1] + n);
       g.beginPath(); g.moveTo(x, y - px / 2); g.lineTo(x + px / 2, y + px / 2); g.lineTo(x - px / 2, y + px / 2); g.closePath(); g.fill();

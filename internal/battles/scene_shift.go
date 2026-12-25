@@ -144,6 +144,10 @@ func ShiftScene(sc Scene, sh Shift) (Scene, error) {
 			mv(&l[0])
 			mv(&l[1])
 		}
+		if l := ch.Fixtures[i].Gone; l != nil {
+			mv(&l[0])
+			mv(&l[1])
+		}
 		for k := range ch.Fixtures[i].Fills {
 			mv(&ch.Fixtures[i].Fills[k].From)
 			mv(&ch.Fixtures[i].Fills[k].To)

@@ -1,6 +1,8 @@
 // A camp's tents: small pale marks in strict rows at a place its source names. One mark is not one
 // tent. The marks keep their size on the screen, so a wide view draws fewer of them.
 
+import type { Fixture } from './types';
+
 /** TENT is the pale gray a tent is drawn in, cooler and darker than any body's ivory. */
 export const TENT = '#B9C0C4';
 
@@ -27,6 +29,14 @@ const NEAR_PPM = 0.12;
 /** tentsAlpha returns how strongly tents show at a scale in px a meter. */
 export function tentsAlpha(ppm: number): number {
   return Math.max(0, Math.min(1, (ppm - FAR_PPM) / (NEAR_PPM - FAR_PPM)));
+}
+
+/** tentsUp returns how many of a camp's tents stand at t, out of all: the first share while they go
+ * up or come down. */
+export function tentsUp(fx: Pick<Fixture, 'laid' | 'gone'>, t: number, all: number): number {
+  const part = (w: [number, number]) => Math.max(0, Math.min(1, (t - w[0]) / (w[1] - w[0])));
+  const up = fx.laid ? part(fx.laid) : 1, down = fx.gone ? part(fx.gone) : 0;
+  return Math.ceil(all * Math.min(up, 1 - down));
 }
 
 /** tentSpots returns where a camp's tents stand, in meters east and north of its middle, row by row

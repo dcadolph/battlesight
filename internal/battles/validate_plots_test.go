@@ -185,6 +185,19 @@ func TestValidateTents(t *testing.T) {
 		WantRules: []string{"S12"}, Change: func(f *Fixture) { f.Laid = &[2]int{3000, 1000} },
 	}, { // Test 5: S12 tents along a line fail.
 		WantRules: []string{"S12"}, Change: func(f *Fixture) { f.Line = []LatLon{*f.At} },
+	}, { // Test 6: Tents that come down after they went up pass.
+		Change: func(f *Fixture) { f.Gone = &[2]int{4000, 5000} },
+	}, { // Test 7: S12 tents that come down backward fail.
+		WantRules: []string{"S12"}, Change: func(f *Fixture) { f.Gone = &[2]int{5000, 4000} },
+	}, { // Test 8: S12 tents that come down before they are up fail.
+		WantRules: []string{"S12"}, Change: func(f *Fixture) { f.Gone = &[2]int{2000, 5000} },
+	}, { // Test 9: S12 a road that is gone fails.
+		WantRules: []string{"S12"}, Change: func(f *Fixture) {
+			*f = Fixture{ID: "road", Kind: roadKind, Line: []LatLon{*f.At, {39.84, -77.24}},
+				Gone: &[2]int{4000, 5000}, Ruling: "test"}
+		},
+	}, { // Test 10: S1 tents that come down after the chapter fail.
+		WantRules: []string{"S1"}, Change: func(f *Fixture) { f.Gone = &[2]int{4000, 90000} },
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {

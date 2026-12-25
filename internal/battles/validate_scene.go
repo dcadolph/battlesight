@@ -325,6 +325,10 @@ func checkTimes(ch Chapter, add adder) {
 			in(f.ID+" laid", f.Laid[0])
 			in(f.ID+" laid", f.Laid[1])
 		}
+		if f.Gone != nil {
+			in(f.ID+" gone", f.Gone[0])
+			in(f.ID+" gone", f.Gone[1])
+		}
 		for _, fl := range f.Fills {
 			in(f.ID+" fill", fl.From)
 			in(f.ID+" fill", fl.To)
@@ -698,6 +702,9 @@ func checkDeadSentences(ch Chapter, add adder) {
 	for _, f := range ch.Fixtures {
 		for _, s := range f.States {
 			starts = append(starts, s.From)
+		}
+		if f.Gone != nil {
+			starts = append(starts, f.Gone[0])
 		}
 		if f.Laid != nil {
 			starts = append(starts, f.Laid[0])

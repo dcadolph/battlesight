@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { TENT_PX, tentSpots, tentsAlpha } from './tents.ts';
+import { TENT_PX, tentSpots, tentsAlpha, tentsUp } from './tents.ts';
 
 test('a camp close up holds every tent in strict rows around its middle', () => {
   const spots = tentSpots(0.63, TENT_PX[0]);
@@ -22,4 +22,10 @@ test('no two tents touch at any scale, and a camp never goes below one', () => {
 test('tents leave a far view and show whole at a field', () => {
   assert.equal(tentsAlpha(0.012), 0);
   assert.equal(tentsAlpha(0.15), 1);
+});
+
+test('tents go up row by row, stand, and come down the same way', () => {
+  const fx = { laid: [1000, 2000], gone: [5000, 6000] } as { laid: [number, number]; gone: [number, number] };
+  assert.deepEqual([500, 1000, 1500, 2000, 4000, 5500, 6000, 9000].map((t) => tentsUp(fx, t, 12)), [0, 0, 6, 12, 12, 6, 0, 0]);
+  assert.equal(tentsUp({}, 0, 12), 12);
 });

@@ -526,7 +526,7 @@ sentence says they met.
 A fixture of kind `tents` is one camp: small pale marks in strict rows, `at` the place its `row` gives.
 The marks keep their size on the screen, 6 px on a desk and 4 on a phone, so a wide view draws fewer
 of them and a far view none. One mark is not one tent, and the chapter's `note` must say so. A `laid`
-window puts them up row by row. They never move and carry no name: a name for the camp is a place, set
+window puts them up row by row, and a `gone` window takes them down the same way. They never move and carry no name: a name for the camp is a place, set
 off the marks.
 
 #### Earthworks

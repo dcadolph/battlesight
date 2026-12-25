@@ -353,6 +353,8 @@ type Fixture struct {
 	// Laid is the window in which a burial plot's outline draws on, a track is cut, or a camp's tents
 	// go up. Absent, it is there from the chapter's start.
 	Laid *[2]int `json:"laid,omitempty"`
+	// Gone is the window in which a camp's tents come down, after which the ground is bare.
+	Gone *[2]int `json:"gone,omitempty"`
 	// Fills holds a burial plot's rises in rising time. Between them the plot holds its share.
 	Fills []PlotFill `json:"fills,omitempty"`
 	// Lit holds the windows when a trench draws brighter, while a sentence speaks of it.

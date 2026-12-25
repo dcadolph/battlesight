@@ -98,13 +98,17 @@ func checkTracks(ch Chapter, add adder) {
 }
 
 // checkTents applies S12 to a camp's tents: they stand at a place a source gives, with no name, line,
-// or side of their own, and a window in which they go up runs forward.
+// or side of their own, and the windows in which they go up and come down run forward, in that order.
+// Nothing else comes down.
 func checkTents(ch Chapter, add adder) {
 	for _, f := range ch.Fixtures {
+		where := ch.ID + "/" + f.ID
 		if f.Kind != tentsKind {
+			if f.Gone != nil {
+				add("S12", where, "a %s is gone, which only tents are", f.Kind)
+			}
 			continue
 		}
-		where := ch.ID + "/" + f.ID
 		if f.At == nil || f.Row == "" {
 			add("S12", where, "tents stand at a place a row gives")
 		}
@@ -113,6 +117,15 @@ func checkTents(ch Chapter, add adder) {
 		}
 		if f.Laid != nil && f.Laid[1] <= f.Laid[0] {
 			add("S12", where, "laid from %d to %d does not run forward", f.Laid[0], f.Laid[1])
+		}
+		if f.Gone == nil {
+			continue
+		}
+		if f.Gone[1] <= f.Gone[0] {
+			add("S12", where, "gone from %d to %d does not run forward", f.Gone[0], f.Gone[1])
+		}
+		if f.Laid != nil && f.Gone[0] < f.Laid[1] {
+			add("S12", where, "gone from %d, before the tents are up at %d", f.Gone[0], f.Laid[1])
 		}
 	}
 }

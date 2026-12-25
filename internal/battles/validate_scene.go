@@ -77,7 +77,7 @@ var (
 	sceneSized = []string{"class", "row", figureSize}
 	// sceneFigureKinds lists the piece kinds that may draw as one figure for one person.
 	sceneFigureKinds = []string{"foot", "horse", "staff"}
-	sceneEffectKinds = []string{"gunfire", "salvo", "naval", "sortie", "smoke", "fire", "surf"}
+	sceneEffectKinds = []string{"gunfire", "salvo", "naval", "sortie", "smoke", "dust", "fire", "surf"}
 	// sceneFireWeapons lists how fire may reach its target.
 	sceneFireWeapons = []string{"mg", "gun", "indirect", "musket"}
 	// sceneLitKinds lists the bodies with an edge to light.
@@ -296,7 +296,7 @@ func checkTimes(ch Chapter, add adder) {
 		switch e.Kind {
 		case "naval":
 			in("effect naval last shot", e.From+max(0, e.Count-1)*e.Every)
-		case "sortie", "smoke", "fire", "surf":
+		case "sortie", "smoke", "dust", "fire", "surf":
 			in("effect "+e.Kind+" end", e.From+e.Ms)
 		}
 	}
@@ -566,7 +566,8 @@ func checkRows(rows map[string]SourceRow, ch Chapter, add adder) {
 		cite("far place", ch.Far.Row, ch.Far.Ruling)
 	}
 	for i, e := range ch.Effects {
-		if e.Kind == "naval" || e.Kind == "sortie" || e.Kind == "smoke" || e.Kind == "fire" || e.Kind == "surf" {
+		switch e.Kind {
+		case "naval", "sortie", "smoke", "dust", "fire", "surf":
 			cite(fmt.Sprintf("effect %d %s", i, e.Kind), e.Row, e.Ruling)
 		}
 	}
@@ -1574,6 +1575,9 @@ func checkEffects(sc Scene, ch Chapter, add adder) {
 			}
 		case "fire":
 			checkFire(where, e, pieces, add)
+		case "dust":
+			checkDust(where, e, add)
+			checkRise(where, e, add)
 		case "smoke", "surf":
 			if len(e.Route) < 2 {
 				add("S13", where, "%s lies along %d points, under 2", e.Kind, len(e.Route))

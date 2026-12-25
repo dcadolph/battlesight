@@ -18,6 +18,7 @@ import { drawFigure } from './draw-loose';
 import { drawLook } from './draw-looks';
 import { drawFigures, drawMass, figuresAt, holdsName, MASS_EDGE, MASS_NAME_INK, nameBehind } from './draw-mass';
 import { drawRibbon, nameUnder, ribbonInk } from './draw-ribbon';
+import { dustOver, layDust, veilDust } from './draw-dust';
 import { clipLine, drawKitEffects, drawKitMovers, drawKitWorks } from './draw-kit';
 import type { JoinedMarks, KitFrame } from './draw-kit';
 import { alphaAt, clamp, frameOf, groundOf, gunNow, hash, io, keepsName, lerp, litAt, pieceAt, seg, sentenceAt, spring, toLatLon, toXY, windowAlpha } from './engine';
@@ -1837,6 +1838,8 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
     shapes.set(p.id, { at, body });
     states.set(p.id, middleOf(f, body, states.get(p.id)!));
   }
+  const dust = dustOver(d, ch, f, t);
+  if (dust) layDust(d, dust);
   drawHeldLines(d, L, ch, t, f, states, (side) => sideInk(scene, side));
   drawGround(d, L, ch, t, f);
   // Edge light: dim the ground a little away from the middle, under every piece and
@@ -2108,6 +2111,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
     }
   }
 
+  if (dust) veilDust(d, dust, ch.pieces, states);
   drawMusket(d, scene, ch, states, t);
   drawKitEffects(kit);
 

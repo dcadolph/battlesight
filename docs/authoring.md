@@ -365,6 +365,28 @@ fire is one way: `"oneWay": true` sends dots from `piece` to `target` and none b
 Its window runs while both bodies show, lie within 1,000 m of each other, the fight reach of S5,
 and at least one of them fights. S19 holds all of this in the checker.
 
+#### Dust
+
+Dust is pale patches that rise along a line and drift on the wind. `route` is the line it rises along,
+behind the side the wind comes from, and `at` is the point the middle of that line's dust drifts to, 100 m
+or more away. It blows from `from` for `ms`, and cites the `row` that says there was dust or wind.
+
+```json
+{ "kind": "dust", "route": [[41.2931, 16.1302], [41.2952, 16.1461]], "at": [41.3032, 16.1367],
+  "from": 49000, "ms": 57000, "row": "c-livy-dust" }
+```
+
+It comes up along the line first and opens the ground ahead of it at 100 m a second, while each patch goes
+on at 13 m a second, so the first dust crosses a field in some ten seconds and then drifts slowly. It
+settles over its last 3.5 s. Dust with a `from` of 0 lies over its whole way from the first frame, and dust
+that lasts to the chapter's `endMs` does not settle, so two chapters in a row can share it. Its color,
+speeds, and the size of its patches are ours.
+
+It lies on the ground under every body, line, and name, and covers at most 25 percent of it. A veil of the
+same dust goes over the bodies that hide the ground, at most 10 percent of them. Riders and light troops
+are marks on open ground, so it stays under theirs. No name ever has dust over it. S13 holds the line, the
+point, and the time in the checker.
+
 ### The held line
 
 A held line is the position a side holds: a line in the side's color on a dark casing. It is a

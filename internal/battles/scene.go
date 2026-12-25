@@ -165,6 +165,8 @@ type Chapter struct {
 	Intents []Intent `json:"intents,omitempty"`
 	// Holds holds freezes of scene time.
 	Holds []Hold `json:"holds,omitempty"`
+	// Shade is a stretch when part of the sun is covered, which dims the ground a little.
+	Shade *Shade `json:"shade,omitempty"`
 	// Places holds the wider field's place names.
 	Places []Place `json:"places,omitempty"`
 	// Routes holds the columns that march along dated towns.
@@ -604,6 +606,19 @@ type Intent struct {
 	// Row is the source row the goal is read from.
 	Row string `json:"row,omitempty"`
 	// Ruling is the owner ruling that set the goal when no row does.
+	Ruling string `json:"ruling,omitempty"`
+}
+
+// Shade is a stretch when part of the sun is covered, as in an eclipse. The ground eases a little
+// darker from its start and eases back from its end.
+type Shade struct {
+	// From is when the ground starts to darken.
+	From int `json:"from"`
+	// To is when it starts to ease back.
+	To int `json:"to"`
+	// Row is the source row that says the sun was covered.
+	Row string `json:"row"`
+	// Ruling says what the row does not give, such as how dark the ground went.
 	Ruling string `json:"ruling,omitempty"`
 }
 

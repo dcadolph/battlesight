@@ -167,6 +167,10 @@ func ShiftScene(sc Scene, sh Shift) (Scene, error) {
 	for i := range ch.Holds {
 		mv(&ch.Holds[i].T)
 	}
+	if s := ch.Shade; s != nil {
+		mv(&s.From)
+		mv(&s.To)
+	}
 	for i := range ch.Clock {
 		mv(&ch.Clock[i].At)
 	}

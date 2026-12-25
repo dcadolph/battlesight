@@ -427,6 +427,10 @@ darker. Every change of depth eases over 2.5 s of scene time from where the ligh
 scrubbed frame and a played one dim alike and none snaps. A label at a chapter's start holds from
 its first frame, behind the title card. `?off=night` shows a chapter without the night look.
 
+A chapter's `shade` is a stretch when part of the sun is covered, as in an eclipse: `from`, `to`, and
+the `row` that says so. The ground goes 12 percent darker over 2.5 s from `from`, and eases back over
+2.5 s from `to`. It never adds to the night look: the darker of the two holds.
+
 ### Chapters on their own ground
 
 A battle's prologue and its retreat happen far from the field. A chapter there takes its own

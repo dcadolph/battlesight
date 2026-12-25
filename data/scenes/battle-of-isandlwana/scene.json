@@ -11208,6 +11208,12 @@
      }
     ],
     "narrow": 0.8
+   },
+   "shade": {
+    "from": 52400,
+    "to": 64000,
+    "row": "c-sun-nokenke",
+    "ruling": "How dark the ground goes is ours, and so is when it comes back."
    }
   }
  ]

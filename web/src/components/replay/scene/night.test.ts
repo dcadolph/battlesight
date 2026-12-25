@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { DARK, FLOOR_BRIGHTNESS, FLOOR_SATURATE, NIGHT_FADE_MS, NIGHT_SHORT_MS, darkAt, dayOfYear, hourOf, lightOf, lightOfSun, lightSteps, nightFilter, sunHeight } from './night.ts';
+import { DARK, FLOOR_BRIGHTNESS, FLOOR_SATURATE, NIGHT_FADE_MS, NIGHT_SHORT_MS, SHADE, darkAt, dayOfYear, hourOf, lightOf, lightOfSun, lightSteps, nightFilter, shadeAt, sunHeight } from './night.ts';
 import type { Light } from './night.ts';
 import type { Chapter, Scene } from './types';
 
@@ -169,6 +169,22 @@ test('the filter dims to the floor and no further', () => {
   assert.equal(nightFilter(1), `brightness(${FLOOR_BRIGHTNESS.toFixed(3)}) saturate(${FLOOR_SATURATE.toFixed(3)})`);
   assert.equal(nightFilter(3), nightFilter(1));
   assert.equal(nightFilter(0.5), `brightness(${(1 - (1 - FLOOR_BRIGHTNESS) / 2).toFixed(3)}) saturate(${(1 - (1 - FLOOR_SATURATE) / 2).toFixed(3)})`);
+});
+
+test('a covered sun dims the ground 12 percent and eases both ways', () => {
+  const ch = { shade: { from: 10000, to: 20000, row: 'x' } }, half = NIGHT_FADE_MS / 2;
+  const cases: [string, number, number][] = [
+    ['before it', 9999, 0],
+    ['half way in', 10000 + half, SHADE / 2],
+    ['held', 15000, SHADE],
+    ['at its end', 20000, SHADE],
+    ['half way out', 20000 + half, SHADE / 2],
+    ['after it', 20000 + NIGHT_FADE_MS, 0],
+  ];
+  for (const [name, t, want] of cases) assert.ok(Math.abs(shadeAt(ch, t) - want) < 1e-9, `${name}: ${shadeAt(ch, t)}, want ${want}`);
+  assert.equal(shadeAt({}, 15000), 0);
+  assert.equal(shadeAt(ch, 10000, 0), SHADE);
+  assert.match(nightFilter(SHADE), /^brightness\(0\.880\)/);
 });
 
 /** gettysburg reads the Gettysburg scene. */

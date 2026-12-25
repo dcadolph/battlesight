@@ -352,6 +352,13 @@ func checkTimes(ch Chapter, add adder) {
 	for _, h := range ch.Holds {
 		in("hold", h.T)
 	}
+	if s := ch.Shade; s != nil {
+		in("shade", s.From)
+		in("shade", s.To)
+		if s.To <= s.From {
+			add("S1", ch.ID+"/shade", "from %d to %d does not run forward", s.From, s.To)
+		}
+	}
 	for _, r := range ch.Routes {
 		windows("route "+r.ID+" named", r.Named)
 		if r.Renamed != nil {
@@ -536,6 +543,9 @@ func checkRows(rows map[string]SourceRow, ch Chapter, add adder) {
 	}
 	for _, it := range ch.Intents {
 		cite("intent "+it.Piece, it.Row, it.Ruling)
+	}
+	if ch.Shade != nil {
+		cite("shade", ch.Shade.Row, ch.Shade.Ruling)
 	}
 	if ch.Far != nil {
 		cite("far place", ch.Far.Row, ch.Far.Ruling)

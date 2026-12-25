@@ -118,6 +118,9 @@ export interface Chapter {
   effects?: Effect[];
   intents?: Intent[];
   holds?: Hold[];
+  /** A stretch when part of the sun is covered, which dims the ground a little from `from` and eases
+   * back from `to`. */
+  shade?: { from: number; to: number; row: string; ruling?: string };
   places?: Place[];
   /** Columns that march along dated towns, each drawn as a headed ribbon. */
   routes?: MarchRoute[];

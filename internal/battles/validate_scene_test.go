@@ -789,6 +789,33 @@ func TestValidateFigures(t *testing.T) {
 	}
 }
 
+// TestValidateShade checks that a stretch of covered sun passes, and that each broken one fails.
+func TestValidateShade(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		Shade     Shade
+		WantRules []string
+	}{{ // Test 0: A stretch with a row passes.
+		Shade: Shade{From: 2000, To: 6000, Row: "d-carlisle"},
+	}, { // Test 1: S1 a stretch that runs backward fails.
+		Shade: Shade{From: 6000, To: 2000, Row: "d-carlisle"}, WantRules: []string{"S1"},
+	}, { // Test 2: S1 a stretch past the chapter's end fails.
+		Shade: Shade{From: 2000, To: 90000, Row: "d-carlisle"}, WantRules: []string{"S1"},
+	}, { // Test 3: S3 a stretch no row explains fails.
+		Shade: Shade{From: 2000, To: 6000}, WantRules: []string{"S3"},
+	}}
+	for testNum, test := range tests {
+		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
+			t.Parallel()
+			in := plotDrill(t)
+			field(&in).Shade = &test.Shade
+			if diff := cmp.Diff(test.WantRules, rulesOf(in), cmpopts.EquateEmpty()); diff != "" {
+				t.Errorf("rules mismatch (-want +got):\n%s\nproblems: %v", diff, ValidateScene(in))
+			}
+		})
+	}
+}
+
 // TestValidateMassScale checks that masses that show together give a person the same ground, and
 // that one that does not show is not compared.
 func TestValidateMassScale(t *testing.T) {
@@ -1240,6 +1267,7 @@ func TestShiftScene(t *testing.T) {
 	// Test 1: A shift from sentence 1 moves later times, keeps earlier ones, and leaves the
 	// input alone.
 	in := testScene()
+	in.Chapters[0].Shade = &Shade{From: 9000, To: 12000}
 	out, err := ShiftScene(in, Shift{Chapter: "c1", Sentence: 1, Ms: 500})
 	if err != nil {
 		t.Fatalf("shift: %v", err)
@@ -1248,8 +1276,9 @@ func TestShiftScene(t *testing.T) {
 	got := []int{ch.EndMs, ch.Sentences[0].At, ch.Sentences[1].At, ch.Pieces[1].Keys[1].T,
 		ch.Pieces[1].Keys[2].T, ch.Pieces[1].States[0].From, ch.Marks[0].T, ch.Marks[0].Labels[0][1],
 		ch.Effects[0].From, ch.Effects[1].T, *ch.Camera.Beats[0].T, ch.Camera.Tilt[0].Out[0],
-		ch.Pieces[0].Named[0][0], was.Sentences[1].At}
-	want := []int{20500, 1000, 10500, 9000, 11500, 10500, 12500, 16500, 2000, 12500, 0, 15500, 10500, 10000}
+		ch.Pieces[0].Named[0][0], was.Sentences[1].At, ch.Shade.From, ch.Shade.To, was.Shade.To}
+	want := []int{20500, 1000, 10500, 9000, 11500, 10500, 12500, 16500, 2000, 12500, 0, 15500, 10500, 10000,
+		9000, 12500, 12000}
 	if diff := cmp.Diff(want, got); diff != "" {
 		t.Errorf("times mismatch (-want +got):\n%s", diff)
 	}

@@ -49,7 +49,7 @@ import { makeProjector } from './project';
 import { Rehearsal } from './rehearse';
 import type { Project } from './project';
 import { actOf, chipText, nextLabel, railLabels, shownWidth, titleLines } from './acts';
-import { darkAt, NIGHT_FADE_MS, nightFilter } from './night';
+import { darkAt, NIGHT_FADE_MS, nightFilter, shadeAt } from './night';
 import type { TitleLines } from './acts';
 import { CreditLine, PauseGlyph, PlayGlyph, SpeakerGlyph } from './chrome';
 import { escapeCloses } from './keys';
@@ -969,8 +969,10 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
       setNamed(everyoneRef.current.filter((n) => L.t >= n.t).length);
       setSpoken(spokenAt(ch, L.t).join('|'));
       setChip(chipText(ch, L.t));
-      // The night look: the ground dims by the chip's hour, read at the chapter's place.
-      const dark = off.has('night') ? 0 : darkAt(ch, L.t, (ch.frame ?? scene.frame)[0], off.has('nightease') ? 0 : NIGHT_FADE_MS);
+      // The night look: the ground dims by the chip's hour, read at the chapter's place, or by a
+      // partly covered sun, whichever is darker.
+      const fade = off.has('nightease') ? 0 : NIGHT_FADE_MS;
+      const dark = off.has('night') ? 0 : Math.max(darkAt(ch, L.t, (ch.frame ?? scene.frame)[0], fade), shadeAt(ch, L.t, fade));
       if (dark !== L.dark) {
         L.dark = dark;
         dimGround(map, cvEl.current, dark, off.has('nightfloor'));

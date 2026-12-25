@@ -156,6 +156,18 @@ export function darkAt(ch: Pick<Chapter, 'clock' | 'day' | 'endMs'>, t: number, 
   return now(t);
 }
 
+/** SHADE is how far a partly covered sun dims the ground, a brightness 12 percent lower. */
+export const SHADE = 0.12 / (1 - FLOOR_BRIGHTNESS);
+
+/** shadeAt returns how far the chapter's covered sun dims the ground at scene time t. It eases in
+ * from the start of its stretch and out from the end, each over fade ms. */
+export function shadeAt(ch: Pick<Chapter, 'shade'>, t: number, fade = NIGHT_FADE_MS): number {
+  const s = ch.shade;
+  if (!s) return 0;
+  const past = (at: number) => (fade <= 0 ? Number(t >= at) : Math.min(1, Math.max(0, (t - at) / fade)));
+  return SHADE * Math.max(0, past(s.from) - past(s.to));
+}
+
 /** nightFilter returns the CSS filter that dims the map's canvas by dark, or 'none' by day. */
 export function nightFilter(dark: number): string {
   if (dark <= 0) return 'none';

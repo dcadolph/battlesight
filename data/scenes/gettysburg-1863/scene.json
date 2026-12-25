@@ -22774,7 +22774,7 @@
           ],
           "named": [
             [
-              74600,
+              92000,
               110800
             ]
           ]
@@ -23527,6 +23527,21 @@
             "link": "https://en.wikipedia.org/wiki/J._Johnston_Pettigrew"
           },
           "badgeEnds": true
+        }
+      ],
+      "groups": [
+        {
+          "id": "meade-line-front",
+          "name": "Meade's line",
+          "pieces": [
+            "meade-line"
+          ],
+          "named": [
+            [
+              74600,
+              92000
+            ]
+          ]
         }
       ]
     },

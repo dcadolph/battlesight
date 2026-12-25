@@ -191,6 +191,8 @@ type Chapter struct {
 	Groups []GroupName `json:"groups,omitempty"`
 	// Ring is the shape some of the pieces take once one side has closed round the other.
 	Ring *Ring `json:"ring,omitempty"`
+	// Chart sets the armies' sizes side by side over the dimmed map.
+	Chart *SizeChart `json:"chart,omitempty"`
 	// Effects holds smoke and fire.
 	Effects []Effect `json:"effects,omitempty"`
 	// Intents holds the dashed lines that show where a piece means to go.

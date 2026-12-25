@@ -11,6 +11,7 @@ import { CAMP_KIND } from './camps';
 import { cardAlpha, cardEnd, cardFrames, cardShift } from './card';
 import { EDGE_COVER_MS, edgesFor, edgeToward, edgeWordAlpha, nextEdgeSpot, shareEdges } from './compass';
 import type { Edge, EdgeName, EdgeSpot } from './compass';
+import { drawChart } from './draw-chart';
 import { drawCamps, drawCities, drawRuins, nameCamps } from './draw-camps';
 import { drawHeldLines } from './draw-held';
 import { heldInk, type HeldRun, heldView } from './held';
@@ -910,6 +911,14 @@ export class Drawer {
   P(x: number, y: number): Pt {
     const [lat, lon] = toLatLon(this.f, x, y);
     return this.project(lon, lat);
+  }
+
+  /** onto returns a drawer on the same canvas for things that do not stand on the ground, placed by project
+   * at ppm pixels a meter. */
+  onto(project: Project, ppm: number): Drawer {
+    const d = new Drawer(this.g, this.W, this.H, project, this.f);
+    d.ppm = ppm;
+    return d;
   }
 
   /** PG projects a point to the screen. */
@@ -2251,6 +2260,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
 
   if (card) drawTitleCard(d, card, ta);
   if (input.bearing !== undefined) drawEdgeWords(d, ch, t, input.bearing, [...chrome, ...L.shown], [...bodies, ...bands], fs);
+  for (const n of drawChart(d, ch, t, inkOf)) L.visible.push({ ...n, rank: SAID_RANK, line: false });
   const cap = drawCaption(d, ch, t, marks);
   fs.captionBox = cap.box;
   return [...hot, ...cap.hot];

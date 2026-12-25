@@ -183,6 +183,13 @@ func ShiftScene(sc Scene, sh Shift) (Scene, error) {
 		mv(&s.From)
 		mv(&s.To)
 	}
+	if c := ch.Chart; c != nil {
+		mv(&c.From)
+		mv(&c.To)
+		for i := range c.Bodies {
+			mv(&c.Bodies[i].At)
+		}
+	}
 	for i := range ch.Clock {
 		mv(&ch.Clock[i].At)
 	}

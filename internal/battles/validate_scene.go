@@ -248,6 +248,7 @@ func ValidateScene(in SceneCheck) []SceneProblem {
 		checkTracks(ch, add)
 		checkTents(ch, add)
 		checkCamps(sc, ch, add)
+		checkChart(sc, ch, add)
 		checkRuins(ch, add)
 		checkCities(sc, ch, add)
 		checkGone(ch, add)
@@ -597,6 +598,11 @@ func checkRows(rows map[string]SourceRow, ch Chapter, add adder) {
 	for _, it := range ch.Intents {
 		cite("intent "+it.Piece, it.Row, it.Ruling)
 	}
+	if ch.Chart != nil {
+		for _, b := range ch.Chart.Bodies {
+			cite("chart "+b.Name, b.Row, b.Ruling)
+		}
+	}
 	if ch.Shade != nil {
 		cite("shade", ch.Shade.Row, ch.Shade.Ruling)
 	}
@@ -769,6 +775,7 @@ func checkDeadSentences(ch Chapter, add adder) {
 		}
 	}
 	starts = append(starts, ringStarts(ch)...)
+	starts = append(starts, chartStarts(ch)...)
 	for _, e := range ch.Effects {
 		starts = append(starts, e.T, e.From)
 	}

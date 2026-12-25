@@ -146,6 +146,8 @@ export interface Chapter {
   groups?: GroupName[];
   /** The shape some of the pieces take once one side has closed round the other. */
   ring?: Ring;
+  /** A chart that sets the armies' sizes side by side over the dimmed map. */
+  chart?: SizeChart;
   effects?: Effect[];
   intents?: Intent[];
   holds?: Hold[];
@@ -184,6 +186,30 @@ export interface Ring {
   arcs: { piece: string; from: number }[];
   /** leaks holds the seams that some of the men in the middle get out through. */
   leaks?: RingLeak[];
+}
+
+/** Bodies of two armies set side by side, apart from the ground: the map dims under them, and they stand
+ * in two rows, foot above and horse below, all facing up the screen. The first side named stands on the
+ * left. */
+export interface SizeChart {
+  /** from is when the map starts to dim, and to when the chart starts to go. */
+  from: number;
+  to: number;
+  /** personM2 is the ground each person takes in every body, in square meters, so sizes compare by eye. */
+  personM2: number;
+  bodies: SizeBody[];
+}
+
+/** One body of a size chart. It is as wide as its people and its depth make it. */
+export interface SizeBody extends Cited {
+  name: string;
+  side: string;
+  kind: 'foot' | 'horse';
+  people: number;
+  /** deep is its depth in meters, the same for both bodies of a kind. */
+  deep: number;
+  /** at is when it comes in. */
+  at: number;
 }
 
 /** A few men who run out of a ring through one of its seams, thinly, and fade as they go. */

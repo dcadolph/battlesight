@@ -835,6 +835,9 @@ type Rig struct {
 	// NC is the center a narrow screen frames instead of C, as longitude then latitude, for a
 	// view too wide to show whole on a phone. Absent, a narrow screen frames C.
 	NC *LonLat `json:"nc,omitempty"`
+	// M is how hard a middle screen, wider than a phone and narrower than a desk's stage, pulls
+	// this rig's zoom out. At 1 it shows the whole width the desk shows. Absent, it is not pulled.
+	M float64 `json:"m,omitempty"`
 }
 
 // Beat is one camera move. A beat with T sets the view at that time. A beat with From and To

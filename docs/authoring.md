@@ -357,8 +357,9 @@ are drawn as in the field shot, at full strength, at every shot. The shot is rea
 from the stage's pixels per meter: 0.35 or fewer is the field shot, 0.6 or more the close shot,
 eased between. At Gettysburg's latitude that is about map zoom 14.4 and 15.2. A phone pulls a
 view's zoom out by its narrow pull, so a close view meant to stay close on a phone sets a small
-`n` of its own. A line era bar of the line's own side replaces the line over its own length, at
-any shot. S18 holds all of this in the checker.
+`n` of its own. A tablet crops a view at the sides, so one that must show its whole width there
+sets the middle pull `m`, where 1 shows all that a desk shows. A line era bar of the line's own
+side replaces the line over its own length, at any shot. S18 holds all of this in the checker.
 
 A line forms once and first, and fades last. A change starts after the one before it ends. Only a bend gives a
 `line`, with as many points as the held line's own, and it moves at least one of them. Only a

@@ -44,6 +44,27 @@ test("a narrow screen frames a rig's narrow center, and a wide screen its center
   assert.deepEqual(camAt(ch, 1500, 'top', 390).c, [0, 0]);
 });
 
+test("a middle screen is pulled out by its rig's middle pull, and a phone and a desk are not", () => {
+  const ch = chapter(0.4);
+  ch.camera.views.close.top = { ...rig(14, 0.4, [-1, 2]), m: 1 };
+  const tests = [
+    { name: 'tablet', width: 768, t: 1500, z: 14 + Math.log2(768 / 1120) },
+    { name: 'tablet on a rig with no middle pull', width: 768, t: 0, z: 13 },
+    { name: 'desk', width: 1120, t: 1500, z: 14 },
+    { name: 'wide desk', width: 1440, t: 1500, z: 14 },
+    { name: 'phone', width: 390, t: 1500, z: 14 + PULL * 0.4 },
+  ];
+  for (const { name, width, t, z } of tests) assert.ok(Math.abs(camAt(ch, t, 'top', width).z - z) < 1e-9, name);
+  assert.deepEqual(camAt(ch, 1500, 'top', 768).c, [0, 0]);
+});
+
+test('a move blends the middle pull', () => {
+  const ch = chapter();
+  ch.camera.views.close.top = { ...rig(14), m: 1 };
+  ch.camera.beats = [{ view: 'wide', t: 0 }, { view: 'close', from: 0, to: 1000 }];
+  assert.ok(Math.abs(camAt(ch, 500, 'top', 768).z - (13.5 + Math.log2(768 / 1120) * 0.5)) < 1e-9);
+});
+
 test('a tilt whose moves take no time holds from the first frame to the last, and others ease', () => {
   const ch = chapter();
   const tests = [

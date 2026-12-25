@@ -584,6 +584,9 @@ export interface Rig {
   n?: number;
   /** nc is the center a narrow screen frames instead of c, for a view too wide for a phone. */
   nc?: LonLat;
+  /** m is how hard a middle screen, wider than a phone and narrower than a desk's stage, pulls this
+   * rig's zoom out. At 1 it shows the whole width the desk shows. */
+  m?: number;
 }
 
 /** A set beat takes effect at t. An eased beat moves across from to to. */

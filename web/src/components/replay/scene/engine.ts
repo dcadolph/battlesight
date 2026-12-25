@@ -28,6 +28,9 @@ const SWAY_RATE = (3 * Math.PI) / 1000;
  * rig's narrow center where it has one. */
 const NARROW_BELOW_PX = 520;
 const NARROW_REF_PX = 900;
+/** From there up to this width, a desk's stage, the camera pulls out by its rig's middle pull, which
+ * is 0 where the rig has none. */
+const MIDDLE_REF_PX = 1120;
 
 export const clamp = (x: number, a = 0, b = 1): number => Math.max(a, Math.min(b, x));
 export const lerp = (a: number, b: number, u: number): number => a + (b - a) * u;
@@ -255,12 +258,12 @@ export function tiltWeight(ch: Chapter, t: number, mode: CamMode): number {
   return w;
 }
 
-/** mixRig blends rig a toward rig b by u, the narrow pull and center with the rest. */
+/** mixRig blends rig a toward rig b by u, the narrow and middle pulls and the narrow center with the rest. */
 function mixRig(a: Rig, b: Rig, u: number): Rig {
   const anc = a.nc ?? a.c, bnc = b.nc ?? b.c;
   return {
     c: [lerp(a.c[0], b.c[0], u), lerp(a.c[1], b.c[1], u)], z: lerp(a.z, b.z, u), p: lerp(a.p, b.p, u), b: lerp(a.b, b.b, u),
-    n: lerp(a.n ?? 0, b.n ?? 0, u), nc: [lerp(anc[0], bnc[0], u), lerp(anc[1], bnc[1], u)],
+    n: lerp(a.n ?? 0, b.n ?? 0, u), nc: [lerp(anc[0], bnc[0], u), lerp(anc[1], bnc[1], u)], m: lerp(a.m ?? 0, b.m ?? 0, u),
   };
 }
 
@@ -289,7 +292,7 @@ function glideRig(ts: number[], rigs: Rig[], t: number): Rig {
   const g = (f: (r: Rig) => number) => glide(ts, rigs.map(f), t);
   return {
     c: [g((r) => r.c[0]), g((r) => r.c[1])], z: g((r) => r.z), p: g((r) => r.p), b: g((r) => r.b),
-    n: g((r) => r.n ?? 0), nc: [g((r) => (r.nc ?? r.c)[0]), g((r) => (r.nc ?? r.c)[1])],
+    n: g((r) => r.n ?? 0), nc: [g((r) => (r.nc ?? r.c)[0]), g((r) => (r.nc ?? r.c)[1])], m: g((r) => r.m ?? 0),
   };
 }
 
@@ -334,7 +337,7 @@ export function camAt(ch: Chapter, t: number, mode: CamMode, widthPx: number): R
   if (widthPx < NARROW_BELOW_PX) {
     if (rig.n) rig.z += Math.log2(widthPx / NARROW_REF_PX) * rig.n;
     if (rig.nc) rig.c = [...rig.nc];
-  }
+  } else if (rig.m && widthPx < MIDDLE_REF_PX) rig.z += Math.log2(widthPx / MIDDLE_REF_PX) * rig.m;
   return rig;
 }
 

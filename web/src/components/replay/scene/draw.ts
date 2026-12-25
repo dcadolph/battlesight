@@ -28,7 +28,7 @@ import { gravesPerStone, isPlot, plotAt, plotScaleAlpha, raisedStones, stoneRows
 import { placePlotNames, turnAlpha } from './plotnames';
 import type { PlotNames } from './plotnames';
 import { rallyAt, routColors } from './rout';
-import { inWindows, nameSide, routeAt, routeTowns, sideOrder } from './route';
+import { inWindows, nameSide, ownsName, routeAt, routeTowns, sideOrder } from './route';
 import type { NameSide } from './route';
 import { placesIn, saidIn } from './said';
 import { linePart, trackRing } from './track';
@@ -83,6 +83,8 @@ interface LabelOpts {
   avoid?: boolean;
   /** owner names the piece a unit's name belongs to: the name keeps off every other unit's body. */
   owner?: string;
+  /** fits says which boxes the label may take at all, so a town's name never stands by another. */
+  fits?: (b: Box) => boolean;
   /** spots, when given, are the only places tried, each as a shift from x and y and an
    * alignment: -1 sets the label's right edge on the spot, 1 its left edge, 0 its center. */
   spots?: [number, number, number][];
@@ -286,7 +288,7 @@ export class LabelLayer {
         const mineOwn = owner === undefined ? [] : bodies.filter((p) => d.ownerOf.get(p) === owner);
         const hides = (b: Box) => mineOwn.length > 0 && coveredShare(b, mineOwn) > OWN_SHARE_LIVE;
         const ordinary = q.rank < EVENT_RANK && !isSaid(q.rank);
-        const open = (b: Box) => !edgeCut(b) && !hit(b) && !(ordinary && rooms.some((c) => boxesMeet(b, c))) && !lines.some(([a, c]) => segHitsBox(a, c, b));
+        const open = (b: Box) => !edgeCut(b) && (q.o.fits?.(b) ?? true) && !hit(b) && !(ordinary && rooms.some((c) => boxesMeet(b, c))) && !lines.some(([a, c]) => segHitsBox(a, c, b));
         // A name with no line stands nearest its own unit, off the other side's marks, and with no
         // other name between. On a line it need only keep off the other side's marks.
         const unit = unitOf(q), names = placed.length > chrome.length;
@@ -699,6 +701,7 @@ export class PlanLayer extends LabelLayer {
           if (!c) continue;
           const b = c.box, r: Box = [b[0] - e, b[1] - e, b[2] + e, b[3] + e];
           if (q.o.serif && (b[0] < 0 || b[2] > d.W)) continue;
+          if (q.o.fits && !q.o.fits(b)) continue;
           if (chrome.some((k) => hits(b, k))) continue;
           if (mineOwn.length && coveredShare(b, mineOwn) > OWN_SHARE) continue;
           const onAny = (x: Box) => (owner !== undefined && bodies.some((p) => { const o = d.ownerOf.get(p); return o !== undefined && o !== owner && rectHitsPoly(x, p); })) ||
@@ -1262,6 +1265,10 @@ function drawMusket(d: Drawer, scene: Scene, ch: Chapter, states: Map<string, Pi
 const TOWN_RANK = 1.5;
 const TOWN_FIRST_RANK = 2.7;
 
+/** TOWN_ROOM_PX is the room from a town's point to the near edge of its name's box, just past the
+ * dot and its ring. */
+const TOWN_ROOM_PX = 7;
+
 /** ROUTE_LINE_PX is how far a route's name moves for a line of room. */
 const ROUTE_LINE_PX = 24;
 /** ROUTE_NEAR are the short lines a route's name tries last: how far past the head's own spots the name
@@ -1282,20 +1289,25 @@ function drawRoutes(d: Drawer, L: LabelLayer, scene: Scene, ch: Chapter, t: numb
   const ats = routes.map((r) => routeAt(r, t));
   // The town each head rests on, if any: the last one reached, while the head has not left it.
   const rests = ats.map((at) => (at.head && at.path.length === at.reached ? at.reached - 1 : -1));
-  for (const w of routeTowns(routes)) {
-    const [x, y] = d.PG(w.at), o = { serif: true, caps: true };
+  const towns = routeTowns(routes), dots = towns.map((w) => d.PG(w.at));
+  for (const [ti, w] of towns.entries()) {
+    const [x, y] = dots[ti], o = { serif: true, caps: true };
     const side = nameSide([x, y], w.legs.map((p) => d.PG(p)), w.stops.some(([ri, i]) => rests[ri] === i));
     const box = d.labelBox(w.name, x, y, o), half = (box[2] - box[0]) / 2;
-    const anchor = (s: NameSide): Pt => (s === 'above' ? [x, y - 13] : s === 'below' ? [x, y + 15] : [x + (s === 'right' ? 1 : -1) * (half + 5), 2 * y - (box[1] + box[3]) / 2]);
+    const anchor = (s: NameSide): Pt => (s === 'above' ? [x, y - TOWN_ROOM_PX - (box[3] - y)] : s === 'below' ? [x, y + TOWN_ROOM_PX + (y - box[1])] : [x + (s === 'right' ? 1 : -1) * (half + TOWN_ROOM_PX), 2 * y - (box[1] + box[3]) / 2]);
     // The preferred side first, one line up and one line down as any label tries, then the other
     // sides in sideOrder's order. Each spot moves the name from the preferred side's place to its
-    // own, and the layout takes the first that the edge does not cut and nothing else takes.
+    // own, and the layout takes the first that the edge does not cut and nothing else takes. Last it
+    // tries each corner. A spot on its own dot, or as near another town's, is never taken.
     const [lx, ly] = anchor(side), b0 = d.labelBox(w.name, lx, ly, o), cx0 = (b0[0] + b0[2]) / 2, cy0 = (b0[1] + b0[3]) / 2;
     const lh = b0[3] - b0[1] + 3;
     const spot = ([px, py]: Pt): [number, number, number] => [px - lx + cx0 - lx, py - ly + cy0 - ly, 0];
-    const spots = [spot([lx, ly]), spot([lx, ly - lh]), spot([lx, ly + lh]), ...sideOrder(side).slice(1).map((s) => spot(anchor(s)))];
+    const spots = [spot([lx, ly]), spot([lx, ly - lh]), spot([lx, ly + lh]), ...sideOrder(side).slice(1).map((s) => spot(anchor(s)))], usual = spots.length;
+    for (const v of ['above', 'below'] as const) for (const h of [1, -1]) spots.push(spot([x + h * half, anchor(v)[1]]));
+    const others = [...dots.filter((_, i) => i !== ti), ...(ch.places ?? []).filter((p) => p.text !== w.name).map((p) => d.PG(p.at))], first = inWindows(w.priority, t), spoken = !!saidTowns?.has(w.name);
+    const fits = (b: Box) => ownsName(b, [x, y], others);
     L.ground = true;
-    L.add(d, w.name, lx, ly, { ...o, spots }, inWindows(w.priority, t) ? TOWN_FIRST_RANK : saidTowns?.has(w.name) ? SAID_TOWN_RANK : TOWN_RANK);
+    L.add(d, w.name, lx, ly, { ...o, spots, usual, fits, avoid: true, soft: first || spoken }, first ? TOWN_FIRST_RANK : spoken ? SAID_TOWN_RANK : TOWN_RANK);
     L.ground = false;
   }
   routes.forEach((r, ri) => {
@@ -1342,9 +1354,10 @@ function drawRoutes(d: Drawer, L: LabelLayer, scene: Scene, ch: Chapter, t: numb
       const spots: [number, number, number][] = [[0, low, 0], [0, -gap, 0], [side, 0, 1], [-side, 0, -1], [0, low + ROUTE_LINE_PX, 0], [0, -gap - ROUTE_LINE_PX, 0]];
       // Towns can box a head in, so last a short line runs a little above level between their names.
       const near = ROUTE_NEAR.flatMap(([out, up]) => [1, -1].map((h): [number, number, number] => [h * (gap + out), -up, h]));
-      // A route that changes its name is one label from the start, so the change never moves it.
+      // The name keeps off every town's dot and arrowhead, its own too, so it never hides the column
+      // it names or seems to name another. A route that changes its name is one label from the start, so the change never moves it.
       const to = r.renamed, was = to && { text: r.name, u: io(seg(t, to.t, to.t + RENAME_MS)) }, spoken = [r.name, to?.name].some((n) => n && said?.has(n));
-      L.add(d, to?.name ?? r.name, bx, by, { id: 'route-' + r.id, alpha: na, spots, lead: { spots: [...leadSpots(gap), ...near], from: s }, was }, spoken ? SAID_RANK : UNIT_RANK);
+      L.add(d, to?.name ?? r.name, bx, by, { id: 'route-' + r.id, alpha: na, spots, lead: { spots: [...leadSpots(gap), ...near], from: s }, was, avoid: true, soft: spoken }, spoken ? SAID_RANK : UNIT_RANK);
     }
   });
 }

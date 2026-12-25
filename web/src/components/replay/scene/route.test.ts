@@ -7,7 +7,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { inWindows, NOTE_DRAWN_BY_US, nameSide, routeAt, routeNote, routeTowns, sideOrder, townVisits } from './route.ts';
+import { inWindows, NOTE_DRAWN_BY_US, nameSide, ownsName, routeAt, routeNote, routeTowns, sideOrder, townVisits } from './route.ts';
 import type { MarchRoute } from './types';
 
 const route: MarchRoute = {
@@ -160,4 +160,15 @@ test('a town name tries the opposite side, then above, then below, then any side
   assert.deepEqual(sideOrder('left'), ['left', 'right', 'above', 'below']);
   assert.deepEqual(sideOrder('above'), ['above', 'below', 'right', 'left']);
   assert.deepEqual(sideOrder('below'), ['below', 'above', 'right', 'left']);
+});
+
+test('a town name keeps off its own dot and never stands nearer another town', () => {
+  const own: [number, number] = [100, 100];
+  assert.equal(ownsName([60, 78, 140, 93], own, []), true);
+  // One line down from above lands the name on its own dot.
+  assert.equal(ownsName([60, 93, 140, 108], own, []), false);
+  // Right of its dot, but over the next town's, or as near to it.
+  assert.equal(ownsName([107, 92, 187, 108], own, [[150, 104]]), false);
+  assert.equal(ownsName([107, 92, 187, 108], own, [[194, 100]]), false);
+  assert.equal(ownsName([107, 92, 187, 108], own, [[198, 100]]), true);
 });

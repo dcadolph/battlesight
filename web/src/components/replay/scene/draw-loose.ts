@@ -4,6 +4,7 @@
 
 import type { Drawer } from './draw';
 import { clamp } from './engine';
+import type { PieceAt } from './engine';
 import type { Figure } from './loose';
 
 type Pt = [number, number];
@@ -47,6 +48,26 @@ export function drawLoose(d: Drawer, figures: Figure[], look: LooseLook): void {
   g.fillStyle = `rgba(${look.ink.join(',')},${LOOSE_WASH})`; washes.forEach((w) => g.fill(w));
   g.fillStyle = `rgba(${look.edge},0.85)`; g.fill(cased);
   g.fillStyle = `rgb(${look.ink.join(',')})`; g.fill(plain);
+  g.restore();
+}
+
+/** FIGURE_BIG is how many times the size of a person in a loose mass one figure of its own draws at, so
+ * the eye finds it among them. */
+const FIGURE_BIG = 2;
+
+/** drawFigure draws a piece that is one person as one figure going the way it faces, in its side's
+ * color with a dark edge, and notes the room it takes so no name covers it. */
+export function drawFigure(d: Drawer, st: PieceAt, side: string, look: Pick<LooseLook, 'ink' | 'edge' | 'alpha'>): void {
+  const g = d.g, i = d.phone ? 1 : 0, [long, half] = LOOSE_FIG_PX[i].map((v) => v * FIGURE_BIG), edge = LOOSE_CASE_PX[i] * 1.3;
+  const [x, y] = d.P(st.x, st.y), step = 20 / Math.max(d.ppm, 1e-9), a = (st.face * Math.PI) / 180, r = (long / 2 / 20) * step;
+  d.note([[st.x - r, st.y - r], [st.x + r, st.y - r], [st.x + r, st.y + r], [st.x - r, st.y + r]], side, look.alpha);
+  if (!Number.isFinite(x) || !Number.isFinite(y)) return;
+  const [ax, ay] = d.P(st.x + Math.cos(a) * step, st.y + Math.sin(a) * step), n = Math.hypot(ax - x, ay - y) || 1, to: Pt = [(ax - x) / n, (ay - y) / n];
+  g.save();
+  g.globalAlpha = look.alpha;
+  for (const [more, fill] of [[edge, `rgba(${look.edge},0.9)`], [0, `rgb(${look.ink.join(',')})`]] as [number, string][]) {
+    g.beginPath(); person(g, x, y, to, long + 2 * more, half + more); g.fillStyle = fill; g.fill();
+  }
   g.restore();
 }
 

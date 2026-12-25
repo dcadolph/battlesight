@@ -168,6 +168,12 @@ move about, go round whoever of the other side still stands among them, and turn
 close in as those go. A loose mass thins out rather than fades. Give the fray from 0 to 0.6 at least
 2.5 seconds, or it reads as a switch.
 
+A `sized` of `class` says no row gives a piece's frontage, and `row` that one does. `figure` is one
+person: the piece draws as one figure, twice the size of a person in a loose mass, going the way it
+faces. The figure keeps its size on the screen, so it can be seen and followed on a wide view. Only a
+piece of kind `foot`, `horse`, or `staff` takes it. Use it for a person the voice follows, or for a few
+who stand for many, and say in the chapter's `note` that one figure is not one person.
+
 A mass with `symbol` set is a sign on a far view's map, where an army at its true size would be a few
 pixels. Its size is ours, so it has no `strength`. It stands only on a region's ground, and never while
 a mass sized by its people shows.

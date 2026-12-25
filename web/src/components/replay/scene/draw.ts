@@ -14,7 +14,8 @@ import { drawHeldLines } from './draw-held';
 import { heldInk, type HeldRun, heldView } from './held';
 import { HIDDEN, isSaid, SAID_PLACE_RANK, SAID_RANK, SAID_TOWN_RANK, UNIT_RANK, WORKS_RANK } from './lookahead';
 import type { Cand, PlanItem } from './lookahead';
-import { drawMass, holdsName, MASS_NAME_INK, nameBehind } from './draw-mass';
+import { drawFigure } from './draw-loose';
+import { drawMass, holdsName, MASS_EDGE, MASS_NAME_INK, nameBehind } from './draw-mass';
 import { clipLine, drawKitEffects, drawKitMovers, drawKitWorks } from './draw-kit';
 import type { KitFrame } from './draw-kit';
 import { alphaAt, clamp, frameOf, gunNow, hash, io, keepsName, lerp, pieceAt, seg, sentenceAt, spring, toLatLon, toXY, windowAlpha } from './engine';
@@ -1801,6 +1802,10 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
     d.owner = p.id;
     if (al <= 0.01) continue;
     const fight = p.states?.find((s) => s.kind === 'fight' && t >= s.from && t < s.to);
+    if (p.sized === 'figure') {
+      drawFigure(d, st, p.side, { ink: sideInk(scene, p.side), edge: MASS_EDGE, alpha: al });
+      continue;
+    }
     // A body that has re-formed after breaking flashes its front once: the rally.
     const rally = rallyAt(p, ch.endMs, t);
     if (p.kind === 'mass') {

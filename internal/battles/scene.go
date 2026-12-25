@@ -220,7 +220,8 @@ type Piece struct {
 	// loose body with no ranks, or company, armor, craft, warship, strongpoint, or obstacles for
 	// the 1914 kit.
 	Kind string `json:"kind"`
-	// Sized is class when no row gives a frontage, or row when one does.
+	// Sized is class when no row gives a frontage, row when one does, or figure for one person drawn
+	// as one figure at a fixed size on the screen.
 	Sized string `json:"sized"`
 	// Keys holds the piece's places over time, in rising time.
 	Keys []Key `json:"keys"`

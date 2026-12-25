@@ -17,9 +17,9 @@ type Pt = [number, number];
 type Box = [number, number, number, number];
 type Ink = [number, number, number];
 
-/** MASS_EDGE is the dark warm edge every mass has, whatever its side's color, as r, g, b. Its grain
- * and its name share it. */
-const MASS_EDGE = '38,28,18';
+/** MASS_EDGE is the dark warm edge every mass has, whatever its side's color, as r, g, b. Its grain,
+ * its name, and a single figure share it. */
+export const MASS_EDGE = '38,28,18';
 
 /** MASS_NAME_INK is the color of a name set inside a mass. */
 export const MASS_NAME_INK = `rgb(${MASS_EDGE})`;

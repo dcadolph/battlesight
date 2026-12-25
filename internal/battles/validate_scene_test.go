@@ -749,6 +749,46 @@ func TestValidateMass(t *testing.T) {
 	}
 }
 
+// TestValidateFigures checks that a piece of one person may draw as one figure, and a body may not.
+func TestValidateFigures(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		Kind      string
+		Sized     string
+		WantRules []string
+	}{{ // Test 0: A person on foot passes.
+		Kind: "foot", Sized: figureSize,
+	}, { // Test 1: A rider passes.
+		Kind: "horse", Sized: figureSize,
+	}, { // Test 2: A person of a staff passes.
+		Kind: "staff", Sized: figureSize,
+	}, { // Test 3: S12 a mass as one figure fails.
+		Kind: "mass", Sized: figureSize, WantRules: []string{"S12"},
+	}, { // Test 4: S12 a sizing outside the vocabulary fails.
+		Kind: "foot", Sized: "person", WantRules: []string{"S12"},
+	}}
+	for testNum, test := range tests {
+		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
+			t.Parallel()
+			in := testCheck()
+			p := &in.Scene.Chapters[0].Pieces[1]
+			if test.Kind == "mass" {
+				makeMass(p)
+			}
+			p.Kind, p.Sized = test.Kind, test.Sized
+			var got []string
+			for _, p := range ValidateScene(in) {
+				if !slices.Contains(got, p.Rule) {
+					got = append(got, p.Rule)
+				}
+			}
+			if diff := cmp.Diff(test.WantRules, got, cmpopts.EquateEmpty()); diff != "" {
+				t.Errorf("rules mismatch (-want +got):\n%s\nproblems: %v", diff, ValidateScene(in))
+			}
+		})
+	}
+}
+
 // TestValidateMassScale checks that masses that show together give a person the same ground, and
 // that one that does not show is not compared.
 func TestValidateMassScale(t *testing.T) {

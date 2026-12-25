@@ -226,7 +226,9 @@ export interface Piece {
   name: string;
   side: string;
   kind: PieceKind;
-  sized: 'class' | 'row';
+  /** class when no row gives a frontage, row when one does, and figure for one person drawn as one
+   * figure at a fixed size on the screen, so they can be told from a body and followed. */
+  sized: 'class' | 'row' | 'figure';
   keys: Key[];
   /** Opacity keys as [time, opacity], linear between. */
   alpha?: [number, number][];

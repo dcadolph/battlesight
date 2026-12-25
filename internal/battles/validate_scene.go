@@ -62,6 +62,10 @@ func scaleBoxKm(scale string) float64 {
 	return sceneScaleKm[""]
 }
 
+// figureSize is the sizing of a piece that is one person, drawn as one figure at a fixed size on the
+// screen.
+const figureSize = "figure"
+
 // Scene vocabularies. A value outside them is a typo, not a new kind.
 var (
 	sceneEases      = []string{"", "inout", "march", "stop", "linear"}
@@ -70,7 +74,9 @@ var (
 	sceneBurnKinds  = []string{"armor", "craft", "warship", "strongpoint"}
 	scenePieceKinds = []string{"foot", "horse", "guns", "staff", "mass", "company", "armor", "craft",
 		"warship", "strongpoint", "obstacles"}
-	sceneSized       = []string{"class", "row"}
+	sceneSized = []string{"class", "row", figureSize}
+	// sceneFigureKinds lists the piece kinds that may draw as one figure for one person.
+	sceneFigureKinds = []string{"foot", "horse", "staff"}
 	sceneEffectKinds = []string{"gunfire", "salvo", "naval", "sortie", "smoke", "fire", "surf"}
 	// sceneFireWeapons lists how fire may reach its target.
 	sceneFireWeapons = []string{"mg", "gun", "indirect", "musket"}
@@ -1058,7 +1064,10 @@ func checkShape(ch Chapter, add adder) {
 		}
 		checkMass(where, p, add)
 		if !slices.Contains(sceneSized, p.Sized) {
-			add("S12", where, "sized %q is not class or row", p.Sized)
+			add("S12", where, "sized %q is not class, row, or figure", p.Sized)
+		}
+		if p.Sized == figureSize && !slices.Contains(sceneFigureKinds, p.Kind) {
+			add("S12", where, "a %s is sized as a figure; only one person on foot, on a horse, or of a staff is", p.Kind)
 		}
 		for i, k := range p.Keys {
 			if !slices.Contains(sceneEases, k.Ease) {

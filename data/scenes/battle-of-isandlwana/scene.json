@@ -6547,26 +6547,26 @@
     },
     {
      "id": "chief",
-     "name": "",
+     "name": "Their chief",
      "side": "z",
      "kind": "staff",
-     "sized": "class",
+     "sized": "figure",
      "keys": [
       {
-       "t": 24200,
-       "lat": -28.337623,
-       "lon": 30.6649,
-       "face": 262,
+       "t": 26300,
+       "lat": -28.339963,
+       "lon": 30.663369,
+       "face": 243,
        "len": 64,
        "depth": 46,
        "row": "u-biyela",
        "ruling": "The row has him run down from the hill to his men. The way is ours."
       },
       {
-       "t": 29200,
+       "t": 29600,
        "lat": -28.344012,
        "lon": 30.660919,
-       "face": 262,
+       "face": 243,
        "len": 64,
        "depth": 46,
        "row": "u-biyela",
@@ -6576,39 +6576,54 @@
        "t": 31200,
        "lat": -28.344012,
        "lon": 30.660919,
-       "face": 262,
+       "face": 243,
        "len": 64,
        "depth": 46,
        "row": "u-biyela",
        "ruling": "The row has him run down from the hill to his men. The way is ours."
       },
       {
-       "t": 33000,
-       "lat": -28.345362,
-       "lon": 30.660715,
-       "face": 262,
+       "t": 32800,
+       "lat": -28.345542,
+       "lon": 30.660633,
+       "face": 243,
+       "len": 64,
+       "depth": 46,
+       "row": "u-biyela",
+       "ruling": "The row has him run down from the hill to his men. The way is ours."
+      },
+      {
+       "t": 33900,
+       "lat": -28.345542,
+       "lon": 30.660633,
+       "face": 243,
        "len": 64,
        "depth": 46,
        "row": "u-biyela",
        "ruling": "The row has him run down from the hill to his men. The way is ours."
       }
      ],
-     "named": [],
+     "named": [
+      [
+       26500,
+       32900
+      ]
+     ],
      "alpha": [
       [
-       24200,
+       26300,
        0
       ],
       [
-       24800,
+       26700,
        1
       ],
       [
-       32800,
+       32700,
        1
       ],
       [
-       34000,
+       33900,
        0
       ]
      ]
@@ -9654,7 +9669,7 @@
      "ruling": "The row has smoke over the camp. Where it lies is ours."
     }
    ],
-   "note": "Sources disagree. The official account has the Native Contingent run and leave a gap. A later study has the whole line overrun as it was ordered back, and the chapter follows the witness who heard the order. That they stepped back toward the tents is ours, and so are the gaps. The sun was partly covered from 1:13 to 3:54 p.m., and most of all, a little over half, at 2:39 p.m., after the camp had fallen by the official times. That it was Captain Younghusband's men who shouted and charged is Bertram Mitford's reading of the warrior's words. The counts of the dead are estimates. The British took the king captive in August. How each regiment moved through the camp is drawn by us from the accounts. Where each knot of men stood, the way down to the river after the ravine, and the marks on the far view are ours. The official account has the reserve go to Rorke's Drift by the west of the hill. The sizes show which regiments were bigger, by one Zulu deserter's list. They do not add up to a count. The ground was surveyed in November 1879. The places of the units were presumably put in from reports. Streams and track as sketched on the 1879 survey. Some streams on the survey do not fit the ground as measured today and are left out. One tent mark is not one tent. ",
+   "note": "Sources disagree. The official account has the Native Contingent run and leave a gap. A later study has the whole line overrun as it was ordered back, and the chapter follows the witness who heard the order. That they stepped back toward the tents is ours, and so are the gaps. The sun was partly covered from 1:13 to 3:54 p.m., and most of all, a little over half, at 2:39 p.m., after the camp had fallen by the official times. Ian Knight names the chief who was shot as Mkhosana Biyela. That it was Captain Younghusband's men who shouted and charged is Bertram Mitford's reading of the warrior's words. The counts of the dead are estimates. The British took the king captive in August. How each regiment moved through the camp is drawn by us from the accounts. Where each knot of men stood, the way down to the river after the ravine, and the marks on the far view are ours. The official account has the reserve go to Rorke's Drift by the west of the hill. The sizes show which regiments were bigger, by one Zulu deserter's list. They do not add up to a count. The ground was surveyed in November 1879. The places of the units were presumably put in from reports. Streams and track as sketched on the 1879 survey. Some streams on the survey do not fit the ground as measured today and are left out. One tent mark is not one tent. ",
    "camera": {
     "views": {
      "open": {
@@ -9717,6 +9732,66 @@
        "n": 1.28
       }
      },
+     "slope": {
+      "top": {
+       "c": [
+        30.660612,
+        -28.35319
+       ],
+       "z": 14.36,
+       "p": 0,
+       "b": 0,
+       "nc": [
+        30.661735,
+        -28.345812
+       ],
+       "n": -0.091
+      },
+      "tilt": {
+       "c": [
+        30.660612,
+        -28.35319
+       ],
+       "z": 14.36,
+       "p": 40,
+       "b": 0,
+       "nc": [
+        30.661735,
+        -28.345812
+       ],
+       "n": -0.091
+      }
+     },
+     "line": {
+      "top": {
+       "c": [
+        30.660204,
+        -28.357914
+       ],
+       "z": 14.36,
+       "p": 0,
+       "b": 0,
+       "nc": [
+        30.657877,
+        -28.350941
+       ],
+       "n": -0.373
+      },
+      "tilt": {
+       "c": [
+        30.660204,
+        -28.357914
+       ],
+       "z": 14.36,
+       "p": 40,
+       "b": 0,
+       "nc": [
+        30.657877,
+        -28.350941
+       ],
+       "n": -0.373
+      }
+     },
      "stand": {
       "top": {
        "c": [
@@ -9727,10 +9802,10 @@
        "p": 0,
        "b": 0,
        "nc": [
-        30.652957,
-        -28.359759
+        30.654028,
+        -28.35607
        ],
-       "n": 0.8
+       "n": 0.041
       },
       "tilt": {
        "c": [
@@ -9741,40 +9816,10 @@
        "p": 40,
        "b": 0,
        "nc": [
-        30.652957,
-        -28.359759
+        30.654028,
+        -28.35607
        ],
-       "n": 0.8
-      }
-     },
-     "camp-stand": {
-      "top": {
-       "c": [
-        30.651426,
-        -28.357779
-       ],
-       "z": 15.23,
-       "p": 0,
-       "b": 0,
-       "nc": [
-        30.653467,
-        -28.359579
-       ],
-       "n": 0.8
-      },
-      "tilt": {
-       "c": [
-        30.651426,
-        -28.357779
-       ],
-       "z": 15.23,
-       "p": 40,
-       "b": 0,
-       "nc": [
-        30.653467,
-        -28.359579
-       ],
-       "n": 0.8
+       "n": 0.041
       }
      },
      "river": {
@@ -9805,6 +9850,66 @@
         -28.386394
        ],
        "n": 0.48
+      }
+     },
+     "camp-stand": {
+      "top": {
+       "c": [
+        30.651426,
+        -28.357779
+       ],
+       "z": 15.23,
+       "p": 0,
+       "b": 0,
+       "nc": [
+        30.654028,
+        -28.35607
+       ],
+       "n": 0.066
+      },
+      "tilt": {
+       "c": [
+        30.651426,
+        -28.357779
+       ],
+       "z": 15.23,
+       "p": 40,
+       "b": 0,
+       "nc": [
+        30.654028,
+        -28.35607
+       ],
+       "n": 0.066
+      }
+     },
+     "fallen": {
+      "top": {
+       "c": [
+        30.653202,
+        -28.3558
+       ],
+       "z": 15.2,
+       "p": 0,
+       "b": 0,
+       "nc": [
+        30.654028,
+        -28.35607
+       ],
+       "n": 0.041
+      },
+      "tilt": {
+       "c": [
+        30.653202,
+        -28.3558
+       ],
+       "z": 15.2,
+       "p": 40,
+       "b": 0,
+       "nc": [
+        30.654028,
+        -28.35607
+       ],
+       "n": 0.041
       }
      },
      "quiet": {
@@ -9879,6 +9984,16 @@
       "to": 5000
      },
      {
+      "view": "slope",
+      "from": 20400,
+      "to": 21700
+     },
+     {
+      "view": "line",
+      "from": 35100,
+      "to": 36500
+     },
+     {
       "view": "stand",
       "from": 44300,
       "to": 45700
@@ -9894,9 +10009,14 @@
       "to": 77500
      },
      {
-      "view": "quiet",
+      "view": "fallen",
       "from": 94300,
       "to": 95800
+     },
+     {
+      "view": "quiet",
+      "from": 101500,
+      "to": 104000
      },
      {
       "view": "far",

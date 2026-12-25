@@ -710,7 +710,7 @@
      "named": [
       [
        93506,
-       97600
+       98200
       ]
      ],
      "alpha": [
@@ -2849,6 +2849,23 @@
       [
        79784,
        93426
+      ]
+     ]
+    },
+    {
+     "id": "army-up",
+     "name": "Zulu army",
+     "pieces": [
+      "nodwengu",
+      "nokhenke",
+      "khandempemvu",
+      "mbonambi",
+      "ngobamakhosi"
+     ],
+     "named": [
+      [
+       98200,
+       103900
       ]
      ]
     }

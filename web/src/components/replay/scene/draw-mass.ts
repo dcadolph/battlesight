@@ -9,9 +9,10 @@ import { noPaint } from './draw-kit';
 import { drawLoose, person } from './draw-loose';
 import { clamp, hash, lerp, seg } from './engine';
 import type { PieceAt } from './engine';
-import { inPoly, ptsBox } from './leads';
+import { inPoly } from './leads';
 import { crowdOf, type Foe, FRAYED, frayAt } from './loose';
 import { figuresGrow, figuresOf, FLECKS_MOST, flecksOf, heldAt, liftAt, type MassAt, ROUND, runnersOf, stepAt } from './mass';
+import { cutSeam, type LaidMass } from './seam';
 
 type Pt = [number, number];
 type Box = [number, number, number, number];
@@ -23,13 +24,6 @@ export const MASS_EDGE = '38,28,18';
 
 /** MASS_NAME_INK is the color of a name set inside a mass. */
 export const MASS_NAME_INK = `rgb(${MASS_EDGE})`;
-
-/** SEAM_PX is the least and the most ground left showing between two masses that touch. */
-const SEAM_PX: [number, number] = [3.4, 6];
-/** SEAM_EDGE_PX is the dark edge drawn along that ground on the earlier mass. */
-const SEAM_EDGE_PX = 1.7;
-/** SEAM_NEAR_PX is how near a mass must come to another for the ground between them to be cleared. */
-const SEAM_NEAR_PX = 8;
 
 /** FLECK_AREA_PX is how many square px of a mass each fleck stands for, on a desk and on a phone. At
  * these the grain covers about a fifth of the body, so its color reads. */
@@ -53,43 +47,6 @@ function areaOf(o: Pt[]): number {
   return Math.abs(a) / 2;
 }
 
-/** boxesTouch reports whether two boxes come within r px of each other. */
-const boxesTouch = (a: Box, b: Box, r: number): boolean => a[0] - r < b[2] && b[0] - r < a[2] && a[1] - r < b[3] && b[1] - r < a[3];
-
-/** nearRing reports whether a point lies inside an outline or within r px of it. */
-function nearRing(p: Pt, ring: Pt[], r: number): boolean {
-  return inPoly(p, ring) || ring.some((a, i) => {
-    const b = ring[(i + 1) % ring.length], dx = b[0] - a[0], dy = b[1] - a[1];
-    const u = clamp(((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy || 1));
-    return Math.hypot(p[0] - a[0] - u * dx, p[1] - a[1] - u * dy) < r;
-  });
-}
-
-/** cutSeam clears an uneven channel where a mass meets ones already drawn, and gives the earlier one
- * its dark edge along it, so ground shows between them and they read as two. */
-function cutSeam(g: CanvasRenderingContext2D, d: Drawer, ring: Pt[], look: MassLook): void {
-  const box = ptsBox(ring);
-  for (const o of look.over) {
-    if (!boxesTouch(box, ptsBox(o), SEAM_NEAR_PX)) continue;
-    const near = ring.map((p) => nearRing(p, o, SEAM_NEAR_PX));
-    if (!near.some(Boolean)) continue;
-    // One stroke for each step of the outline that is near, each its own width.
-    const channel = (more: number) => ring.forEach((a, i) => {
-      const j = (i + 1) % ring.length;
-      if (!near[i] && !near[j]) return;
-      g.lineWidth = 2 * (lerp(SEAM_PX[0], SEAM_PX[1], hash(Math.floor(i / 3) + look.seed * 7)) + more);
-      g.beginPath(); g.moveTo(...a); g.lineTo(...ring[j]); g.stroke();
-    });
-    g.save();
-    g.lineCap = 'round'; g.globalAlpha = look.alpha;
-    g.save(); d.trace([o], true); g.clip(); g.strokeStyle = `rgb(${MASS_EDGE})`; channel(SEAM_EDGE_PX); g.restore();
-    g.globalCompositeOperation = 'destination-out';
-    channel(0);
-    d.trace([o], true); g.clip(); d.trace([ring], true); g.fill();
-    g.restore();
-  }
-}
-
 /** MassLook is what a mass is drawn with: its color, its strength on screen, whether its place comes
  * from words alone, its seed, the masses already drawn, which its own outline joins, how far it has
  * come apart, and the bodies of the other side its people go round. */
@@ -98,7 +55,7 @@ export interface MassLook {
   alpha: number;
   soft: boolean;
   seed: number;
-  over: Pt[][];
+  over: LaidMass[];
   loose: number;
   foes: Foe[];
 }
@@ -154,8 +111,8 @@ function drawClose(d: Drawer, body: Outline, st: PieceAt, m: MassAt, look: MassL
     g.fillStyle = fill; g.fill(); g.shadowColor = 'transparent';
   }
   // The soft edge and the shadow go down first, so the seam is cut through them as well.
-  cutSeam(g, d, ring, look);
-  look.over.push(ring);
+  cutSeam(g, d, ring, look, `rgb(${MASS_EDGE})`);
+  look.over.push({ ring, soft: look.soft });
   d.trace([ring], true); g.fillStyle = fill; g.fill();
   if (whole) {
     const way = wayOf(d, st, m);

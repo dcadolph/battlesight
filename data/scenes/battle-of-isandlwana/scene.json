@@ -362,22 +362,22 @@
      "row": "p-british-helpmekaar"
     },
     {
-     "at": 2000,
+     "at": 2400,
      "text": "January 11, 1879",
      "row": "t-crossing"
     },
     {
-     "at": 10300,
+     "at": 10700,
      "text": "January 17",
      "row": "p-zulu-ulundi"
     },
     {
-     "at": 14800,
+     "at": 13867,
      "text": "January 20",
      "row": "p-zulu-siphezi"
     },
     {
-     "at": 18300,
+     "at": 18010,
      "text": "January 20",
      "row": "t-camp-laid"
     },
@@ -387,40 +387,42 @@
      "row": "t-chelmsford-leaves"
     },
     {
-     "at": 39800,
+     "at": 38300,
      "text": "January 22 · 8 a.m.",
      "row": "t-eight-report"
     },
     {
-     "at": 44200,
+     "at": 41847,
      "text": "January 22 · 9 a.m.",
      "row": "t-nine-crest"
     },
     {
-     "at": 50400,
+     "at": 46400,
      "text": "January 22 · 10 a.m.",
      "row": "u-durnford-arrives"
     },
     {
-     "at": 72500,
+     "at": 66600,
      "text": "January 22 · 11 a.m.",
      "row": "t-durnford-leaves"
     },
     {
-     "at": 82800,
+     "at": 74600,
      "text": "January 22 · about noon",
      "row": "t-army-found"
     }
    ],
-   "endMs": 117200,
+   "endMs": 103900,
    "sentences": [
     {
-     "at": 2000,
-     "text": "On January eleventh, eighteen seventy-nine, a British army crosses the Buffalo River and invades the Zulu Kingdom."
+     "at": 2400,
+     "text": "On January eleventh, eighteen seventy-nine, a British army crosses the Buffalo River and invades the Zulu Kingdom.",
+     "clip": "the-camp-n0.m4a"
     },
     {
-     "at": 10300,
+     "at": 10700,
      "text": "The Zulu king, Cetshwayo, sends his army to drive it back across.",
+     "clip": "the-camp-n1.m4a",
      "refs": [
       {
        "text": "Cetshwayo",
@@ -432,16 +434,19 @@
      ]
     },
     {
-     "at": 18300,
-     "text": "Nine days after crossing, the British pitch camp below a steep hill called Isandlwana."
+     "at": 18010,
+     "text": "Nine days after crossing, the British pitch camp below a steep hill called Isandlwana.",
+     "clip": "the-camp-n2.m4a"
     },
     {
-     "at": 24800,
-     "text": "They dig no trenches around it."
+     "at": 24500,
+     "text": "They dig no trenches around it.",
+     "clip": "the-camp-n3.m4a"
     },
     {
      "at": 28900,
      "text": "Before dawn on the twenty-second the general, Lord Chelmsford, marches out with about half his men, after Zulus seen to the southeast.",
+     "clip": "the-camp-n4.m4a",
      "refs": [
       {
        "text": "Lord Chelmsford",
@@ -453,12 +458,14 @@
      ]
     },
     {
-     "at": 39800,
-     "text": "At eight, riders report more Zulus, to the northeast. At nine a few show on the hills, and then are gone."
+     "at": 38300,
+     "text": "At eight, riders report more Zulus, to the northeast. At nine a few show on the hills, and then are gone.",
+     "clip": "the-camp-n5.m4a"
     },
     {
-     "at": 50400,
+     "at": 46400,
      "text": "At ten, Colonel Durnford arrives with about five hundred more men, nearly all of them Africans from Natal, fighting on the British side.",
+     "clip": "the-camp-n6.m4a",
      "refs": [
       {
        "text": "Durnford",
@@ -467,33 +474,40 @@
      ]
     },
     {
-     "at": 60700,
-     "text": "There are now about seventeen hundred men here, and about half are African."
+     "at": 55300,
+     "text": "There are now about seventeen hundred men here, and about half are African.",
+     "clip": "the-camp-n7.m4a"
     },
     {
-     "at": 67800,
-     "text": "Durnford sends some of his horsemen up into the hills."
+     "at": 62200,
+     "text": "Durnford sends some of his horsemen up into the hills.",
+     "clip": "the-camp-n8.m4a"
     },
     {
-     "at": 72500,
-     "text": "He hears that the Zulus are moving off toward the general, and about eleven he rides out to stop them."
+     "at": 66600,
+     "text": "He hears that the Zulus are moving off toward the general, and about eleven he rides out to stop them.",
+     "clip": "the-camp-n9.m4a"
     },
     {
-     "at": 82800,
-     "text": "In the hills his horsemen follow some cattle over a rise. Beyond it, about a mile off, is the Zulu army."
+     "at": 74600,
+     "text": "In the hills his horsemen follow some cattle over a rise. Beyond it, about a mile off, is the Zulu army.",
+     "clip": "the-camp-n10.m4a"
     },
     {
-     "at": 92500,
-     "text": "Accounts from the time count it anywhere from about fourteen thousand men to twenty-five thousand."
+     "at": 82200,
+     "text": "Accounts from the time count it anywhere from about fourteen thousand men to twenty-five thousand.",
+     "clip": "the-camp-n11.m4a"
     },
     {
-     "at": 100000,
+     "at": 89100,
      "text": "It had not meant to fight that day. The moon was wrong, said a warrior of the uMbonambi, one of its regiments.",
+     "clip": "the-camp-n12.m4a",
      "credit": "A warrior of the uMbonambi, told to Bertram Mitford"
     },
     {
-     "at": 110400,
-     "text": "The horsemen fire, and the whole army springs up."
+     "at": 97000,
+     "text": "The horsemen fire, and the whole army springs up.",
+     "clip": "the-camp-n13.m4a"
     }
    ],
    "pieces": [
@@ -507,7 +521,7 @@
      "soft": true,
      "keys": [
       {
-       "t": 87600,
+       "t": 77869,
        "lat": -28.293875,
        "lon": 30.6783,
        "face": 255,
@@ -517,7 +531,7 @@
        "ruling": "The order from the right is in the row. The point is ours, by the valley."
       },
       {
-       "t": 111400,
+       "t": 97635,
        "lat": -28.293875,
        "lon": 30.6783,
        "face": 255,
@@ -527,7 +541,7 @@
        "ruling": "The order from the right is in the row. The point is ours, by the valley."
       },
       {
-       "t": 117200,
+       "t": 103900,
        "lat": -28.301156,
        "lon": 30.674278,
        "face": 244,
@@ -540,11 +554,11 @@
      "named": [],
      "alpha": [
       [
-       87600,
+       77869,
        0
       ],
       [
-       90600,
+       79913,
        1
       ]
      ]
@@ -559,7 +573,7 @@
      "soft": true,
      "keys": [
       {
-       "t": 87600,
+       "t": 77869,
        "lat": -28.29567,
        "lon": 30.685893,
        "face": 255,
@@ -569,7 +583,7 @@
        "ruling": "The order from the right is in the row. The point is ours, by the valley."
       },
       {
-       "t": 111400,
+       "t": 97635,
        "lat": -28.29567,
        "lon": 30.685893,
        "face": 255,
@@ -579,7 +593,7 @@
        "ruling": "The order from the right is in the row. The point is ours, by the valley."
       },
       {
-       "t": 117200,
+       "t": 103900,
        "lat": -28.302581,
        "lon": 30.681105,
        "face": 239,
@@ -592,11 +606,11 @@
      "named": [],
      "alpha": [
       [
-       87600,
+       77869,
        0
       ],
       [
-       90600,
+       79913,
        1
       ]
      ]
@@ -611,7 +625,7 @@
      "soft": true,
      "keys": [
       {
-       "t": 87600,
+       "t": 77869,
        "lat": -28.297837,
        "lon": 30.695064,
        "face": 255,
@@ -621,7 +635,7 @@
        "ruling": "The order from the right is in the row. The point is ours, by the valley."
       },
       {
-       "t": 111400,
+       "t": 97635,
        "lat": -28.297837,
        "lon": 30.695064,
        "face": 255,
@@ -631,7 +645,7 @@
        "ruling": "The order from the right is in the row. The point is ours, by the valley."
       },
       {
-       "t": 117200,
+       "t": 103900,
        "lat": -28.305358,
        "lon": 30.691656,
        "face": 248,
@@ -644,11 +658,11 @@
      "named": [],
      "alpha": [
       [
-       87600,
+       77869,
        0
       ],
       [
-       90600,
+       79913,
        1
       ]
      ]
@@ -663,7 +677,7 @@
      "soft": true,
      "keys": [
       {
-       "t": 87600,
+       "t": 77869,
        "lat": -28.300447,
        "lon": 30.706108,
        "face": 255,
@@ -673,7 +687,7 @@
        "ruling": "The order from the right is in the row. The point is ours, by the valley."
       },
       {
-       "t": 111400,
+       "t": 97635,
        "lat": -28.300447,
        "lon": 30.706108,
        "face": 255,
@@ -683,7 +697,7 @@
        "ruling": "The order from the right is in the row. The point is ours, by the valley."
       },
       {
-       "t": 117200,
+       "t": 103900,
        "lat": -28.307872,
        "lon": 30.702439,
        "face": 246,
@@ -695,17 +709,17 @@
      ],
      "named": [
       [
-       107100,
-       117200
+       93506,
+       103900
       ]
      ],
      "alpha": [
       [
-       87600,
+       77869,
        0
       ],
       [
-       90600,
+       79913,
        1
       ]
      ]
@@ -720,7 +734,7 @@
      "soft": true,
      "keys": [
       {
-       "t": 87600,
+       "t": 77869,
        "lat": -28.303314,
        "lon": 30.718236,
        "face": 255,
@@ -730,7 +744,7 @@
        "ruling": "The order from the right is in the row. The point is ours, by the valley."
       },
       {
-       "t": 111400,
+       "t": 97635,
        "lat": -28.303314,
        "lon": 30.718236,
        "face": 255,
@@ -740,7 +754,7 @@
        "ruling": "The order from the right is in the row. The point is ours, by the valley."
       },
       {
-       "t": 117200,
+       "t": 103900,
        "lat": -28.310604,
        "lon": 30.714234,
        "face": 244,
@@ -753,11 +767,11 @@
      "named": [],
      "alpha": [
       [
-       87600,
+       77869,
        0
       ],
       [
-       90600,
+       79913,
        1
       ]
      ]
@@ -770,7 +784,7 @@
      "sized": "class",
      "keys": [
       {
-       "t": 17600,
+       "t": 17310,
        "lat": -28.35175,
        "lon": 30.657448,
        "face": 0,
@@ -782,11 +796,11 @@
      "named": [],
      "alpha": [
       [
-       17700,
+       17410,
        0
       ],
       [
-       18900,
+       18430,
        1
       ]
      ]
@@ -799,7 +813,7 @@
      "sized": "class",
      "keys": [
       {
-       "t": 17600,
+       "t": 17310,
        "lat": -28.35355,
        "lon": 30.657448,
        "face": 0,
@@ -811,11 +825,11 @@
      "named": [],
      "alpha": [
       [
-       17700,
+       17410,
        0
       ],
       [
-       18900,
+       18430,
        1
       ]
      ]
@@ -828,7 +842,7 @@
      "sized": "class",
      "keys": [
       {
-       "t": 17600,
+       "t": 17310,
        "lat": -28.349951,
        "lon": 30.657448,
        "face": 0,
@@ -840,11 +854,11 @@
      "named": [],
      "alpha": [
       [
-       17700,
+       17410,
        0
       ],
       [
-       18900,
+       18430,
        1
       ]
      ]
@@ -857,7 +871,7 @@
      "sized": "class",
      "keys": [
       {
-       "t": 17600,
+       "t": 17310,
        "lat": -28.35535,
        "lon": 30.657448,
        "face": 0,
@@ -869,11 +883,11 @@
      "named": [],
      "alpha": [
       [
-       17700,
+       17410,
        0
       ],
       [
-       18900,
+       18430,
        1
       ]
      ]
@@ -886,7 +900,7 @@
      "sized": "class",
      "keys": [
       {
-       "t": 17600,
+       "t": 17310,
        "lat": -28.357149,
        "lon": 30.657448,
        "face": 0,
@@ -898,11 +912,11 @@
      "named": [],
      "alpha": [
       [
-       17700,
+       17410,
        0
       ],
       [
-       18900,
+       18430,
        1
       ]
      ]
@@ -915,7 +929,7 @@
      "sized": "class",
      "keys": [
       {
-       "t": 17600,
+       "t": 17310,
        "lat": -28.358949,
        "lon": 30.657448,
        "face": 0,
@@ -927,11 +941,11 @@
      "named": [],
      "alpha": [
       [
-       17700,
+       17410,
        0
       ],
       [
-       18900,
+       18430,
        1
       ]
      ]
@@ -944,7 +958,7 @@
      "sized": "class",
      "keys": [
       {
-       "t": 17600,
+       "t": 17310,
        "lat": -28.35625,
        "lon": 30.658418,
        "face": 0,
@@ -957,17 +971,17 @@
      "named": [],
      "lit": [
       [
-       63400,
-       67000
+       57169,
+       61097
       ]
      ],
      "alpha": [
       [
-       17700,
+       17410,
        0
       ],
       [
-       18900,
+       18430,
        1
       ]
      ]
@@ -980,7 +994,7 @@
      "sized": "class",
      "keys": [
       {
-       "t": 17600,
+       "t": 17310,
        "lat": -28.35265,
        "lon": 30.658418,
        "face": 0,
@@ -993,17 +1007,17 @@
      "named": [],
      "lit": [
       [
-       63400,
-       67000
+       57169,
+       61097
       ]
      ],
      "alpha": [
       [
-       17700,
+       17410,
        0
       ],
       [
-       18900,
+       18430,
        1
       ]
      ]
@@ -1016,7 +1030,7 @@
      "sized": "class",
      "keys": [
       {
-       "t": 17600,
+       "t": 17310,
        "lat": -28.349951,
        "lon": 30.659388,
        "face": 0,
@@ -1025,7 +1039,7 @@
        "ruling": "Ours. In front of the camp, where the companies were drawn up. The spot is ours."
       },
       {
-       "t": 29400,
+       "t": 29137,
        "lat": -28.349951,
        "lon": 30.659388,
        "face": 0,
@@ -1035,7 +1049,7 @@
        "ruling": "The hour and the men are in the row. The way is ours, southeast by the reports he marched on."
       },
       {
-       "t": 37200,
+       "t": 35318,
        "lat": -28.362098,
        "lon": 30.666533,
        "face": -45,
@@ -1049,19 +1063,19 @@
      "named": [],
      "alpha": [
       [
-       17700,
+       17410,
        0
       ],
       [
-       18900,
+       18430,
        1
       ],
       [
-       36400,
+       34875,
        1
       ],
       [
-       38000,
+       35984,
        0
       ]
      ]
@@ -1074,7 +1088,7 @@
      "sized": "class",
      "keys": [
       {
-       "t": 17600,
+       "t": 17310,
        "lat": -28.35175,
        "lon": 30.659388,
        "face": 0,
@@ -1083,7 +1097,7 @@
        "ruling": "Ours. In front of the camp, where the companies were drawn up. The spot is ours."
       },
       {
-       "t": 30100,
+       "t": 29469,
        "lat": -28.35175,
        "lon": 30.659388,
        "face": 0,
@@ -1093,7 +1107,7 @@
        "ruling": "The hour and the men are in the row. The way is ours, southeast by the reports he marched on."
       },
       {
-       "t": 37200,
+       "t": 35318,
        "lat": -28.361154,
        "lon": 30.665461,
        "face": -45,
@@ -1107,19 +1121,19 @@
      "named": [],
      "alpha": [
       [
-       17700,
+       17410,
        0
       ],
       [
-       18900,
+       18430,
        1
       ],
       [
-       36400,
+       34875,
        1
       ],
       [
-       38000,
+       35984,
        0
       ]
      ]
@@ -1132,7 +1146,7 @@
      "sized": "class",
      "keys": [
       {
-       "t": 17600,
+       "t": 17310,
        "lat": -28.35355,
        "lon": 30.659388,
        "face": 0,
@@ -1141,7 +1155,7 @@
        "ruling": "Ours. In front of the camp, where the companies were drawn up. The spot is ours."
       },
       {
-       "t": 30800,
+       "t": 29958,
        "lat": -28.35355,
        "lon": 30.659388,
        "face": 0,
@@ -1151,7 +1165,7 @@
        "ruling": "The hour and the men are in the row. The way is ours, southeast by the reports he marched on."
       },
       {
-       "t": 37200,
+       "t": 35318,
        "lat": -28.360209,
        "lon": 30.664389,
        "face": -45,
@@ -1165,19 +1179,19 @@
      "named": [],
      "alpha": [
       [
-       17700,
+       17410,
        0
       ],
       [
-       18900,
+       18430,
        1
       ],
       [
-       36400,
+       34875,
        1
       ],
       [
-       38000,
+       35984,
        0
       ]
      ]
@@ -1190,7 +1204,7 @@
      "sized": "class",
      "keys": [
       {
-       "t": 17600,
+       "t": 17310,
        "lat": -28.35535,
        "lon": 30.659388,
        "face": 0,
@@ -1199,7 +1213,7 @@
        "ruling": "Ours. In front of the camp, where the companies were drawn up. The spot is ours."
       },
       {
-       "t": 31500,
+       "t": 30763,
        "lat": -28.35535,
        "lon": 30.659388,
        "face": 0,
@@ -1209,7 +1223,7 @@
        "ruling": "The hour and the men are in the row. The way is ours, southeast by the reports he marched on."
       },
       {
-       "t": 37200,
+       "t": 35318,
        "lat": -28.359264,
        "lon": 30.663318,
        "face": -45,
@@ -1223,19 +1237,19 @@
      "named": [],
      "alpha": [
       [
-       17700,
+       17410,
        0
       ],
       [
-       18900,
+       18430,
        1
       ],
       [
-       36400,
+       34875,
        1
       ],
       [
-       38000,
+       35984,
        0
       ]
      ]
@@ -1248,7 +1262,7 @@
      "sized": "class",
      "keys": [
       {
-       "t": 17600,
+       "t": 17310,
        "lat": -28.357149,
        "lon": 30.659388,
        "face": 0,
@@ -1257,7 +1271,7 @@
        "ruling": "Ours. In front of the camp, where the companies were drawn up. The spot is ours."
       },
       {
-       "t": 32200,
+       "t": 31568,
        "lat": -28.357149,
        "lon": 30.659388,
        "face": 0,
@@ -1267,7 +1281,7 @@
        "ruling": "The hour and the men are in the row. The way is ours, southeast by the reports he marched on."
       },
       {
-       "t": 37200,
+       "t": 35318,
        "lat": -28.358319,
        "lon": 30.662246,
        "face": -45,
@@ -1281,19 +1295,19 @@
      "named": [],
      "alpha": [
       [
-       17700,
+       17410,
        0
       ],
       [
-       18900,
+       18430,
        1
       ],
       [
-       36400,
+       34875,
        1
       ],
       [
-       38000,
+       35984,
        0
       ]
      ]
@@ -1306,7 +1320,7 @@
      "sized": "class",
      "keys": [
       {
-       "t": 17600,
+       "t": 17310,
        "lat": -28.358949,
        "lon": 30.659388,
        "face": 0,
@@ -1315,7 +1329,7 @@
        "ruling": "Ours. In front of the camp, where the companies were drawn up. The spot is ours."
       },
       {
-       "t": 32900,
+       "t": 32093,
        "lat": -28.358949,
        "lon": 30.659388,
        "face": 0,
@@ -1325,7 +1339,7 @@
        "ruling": "The hour and the men are in the row. The way is ours, southeast by the reports he marched on."
       },
       {
-       "t": 37200,
+       "t": 35318,
        "lat": -28.357374,
        "lon": 30.661174,
        "face": -45,
@@ -1339,19 +1353,19 @@
      "named": [],
      "alpha": [
       [
-       17700,
+       17410,
        0
       ],
       [
-       18900,
+       18430,
        1
       ],
       [
-       36400,
+       34875,
        1
       ],
       [
-       38000,
+       35984,
        0
       ]
      ]
@@ -1364,7 +1378,7 @@
      "sized": "class",
      "keys": [
       {
-       "t": 40000,
+       "t": 38436,
        "lat": -28.334654,
        "lon": 30.67327,
        "face": 215,
@@ -1374,7 +1388,7 @@
        "ruling": "The report and the hour are in the row. The way in is ours."
       },
       {
-       "t": 44400,
+       "t": 41994,
        "lat": -28.351031,
        "lon": 30.658775,
        "face": 215,
@@ -1387,19 +1401,19 @@
      "named": [],
      "alpha": [
       [
-       39800,
+       38300,
        0
       ],
       [
-       40400,
+       38708,
        1
       ],
       [
-       44200,
+       41864,
        1
       ],
       [
-       45000,
+       42262,
        0
       ]
      ]
@@ -1413,7 +1427,7 @@
      "sized": "class",
      "keys": [
       {
-       "t": 45400,
+       "t": 42461,
        "lat": -28.337551,
        "lon": 30.667503,
        "face": 235,
@@ -1423,7 +1437,7 @@
        "ruling": "The row puts them on the crest and has them gone again almost at once. The spot is ours."
       },
       {
-       "t": 47200,
+       "t": 43358,
        "lat": -28.337551,
        "lon": 30.667503,
        "face": 235,
@@ -1433,7 +1447,7 @@
        "ruling": "The row puts them on the crest and has them gone again almost at once. The spot is ours."
       },
       {
-       "t": 48600,
+       "t": 44408,
        "lat": -28.336111,
        "lon": 30.668303,
        "face": 235,
@@ -1445,25 +1459,25 @@
      ],
      "named": [
       [
-       45400,
-       48400
+       42468,
+       43872
       ]
      ],
      "alpha": [
       [
-       45400,
+       42461,
        0
       ],
       [
-       46000,
+       42760,
        1
       ],
       [
-       47400,
+       43457,
        1
       ],
       [
-       48500,
+       44005,
        0
       ]
      ]
@@ -1476,7 +1490,7 @@
      "sized": "class",
      "keys": [
       {
-       "t": 50800,
+       "t": 46616,
        "lat": -28.35373,
        "lon": 30.642647,
        "face": -8,
@@ -1486,7 +1500,7 @@
        "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
       },
       {
-       "t": 51960,
+       "t": 47486,
        "lat": -28.354153,
        "lon": 30.646271,
        "face": -37,
@@ -1497,7 +1511,7 @@
        "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
       },
       {
-       "t": 52780,
+       "t": 48101,
        "lat": -28.355548,
        "lon": 30.648353,
        "face": -13,
@@ -1508,7 +1522,7 @@
        "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
       },
       {
-       "t": 53800,
+       "t": 48866,
        "lat": -28.356178,
        "lon": 30.651497,
        "face": -3,
@@ -1519,7 +1533,7 @@
        "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
       },
       {
-       "t": 55070,
+       "t": 49818,
        "lat": -28.356358,
        "lon": 30.655509,
        "face": 51,
@@ -1530,7 +1544,7 @@
        "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
       },
       {
-       "t": 57140,
+       "t": 51371,
        "lat": -28.35184,
        "lon": 30.659592,
        "face": 0,
@@ -1541,7 +1555,7 @@
        "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
       },
       {
-       "t": 68000,
+       "t": 62321,
        "lat": -28.35184,
        "lon": 30.659592,
        "face": 0,
@@ -1551,7 +1565,7 @@
        "ruling": "The row sends two troops to the hills. The way up is ours."
       },
       {
-       "t": 74200,
+       "t": 67714,
        "lat": -28.338253,
        "lon": 30.662042,
        "face": 75,
@@ -1561,7 +1575,7 @@
        "ruling": "The row sends two troops to the hills. The way up is ours."
       },
       {
-       "t": 81400,
+       "t": 72792,
        "lat": -28.318457,
        "lon": 30.681947,
        "face": 60,
@@ -1572,7 +1586,7 @@
        "ruling": "The row has them three or four miles out, over a rise, about a mile from the army. The spot is ours, by the valley point."
       },
       {
-       "t": 83200,
+       "t": 74683,
        "lat": -28.318457,
        "lon": 30.681947,
        "face": 60,
@@ -1582,7 +1596,7 @@
        "ruling": "The row has them three or four miles out, over a rise, about a mile from the army. The spot is ours, by the valley point."
       },
       {
-       "t": 87400,
+       "t": 77833,
        "lat": -28.310502,
        "lon": 30.691644,
        "face": 75,
@@ -1592,7 +1606,7 @@
        "ruling": "The row has them three or four miles out, over a rise, about a mile from the army. The spot is ours, by the valley point."
       },
       {
-       "t": 105200,
+       "t": 92197,
        "lat": -28.310502,
        "lon": 30.691644,
        "face": 75,
@@ -1602,7 +1616,7 @@
        "ruling": "The row has the horsemen come up to the army and fire. The spots are ours."
       },
       {
-       "t": 109600,
+       "t": 95949,
        "lat": -28.305409,
        "lon": 30.693277,
        "face": 80,
@@ -1612,7 +1626,7 @@
        "ruling": "The row has the horsemen come up to the army and fire. The spots are ours."
       },
       {
-       "t": 111800,
+       "t": 97889,
        "lat": -28.305409,
        "lon": 30.693277,
        "face": 80,
@@ -1622,7 +1636,7 @@
        "ruling": "The row has the horsemen come up to the army and fire. The spots are ours."
       },
       {
-       "t": 116800,
+       "t": 103407,
        "lat": -28.315037,
        "lon": 30.688582,
        "face": 235,
@@ -1635,25 +1649,25 @@
      "named": [],
      "lit": [
       [
-       63400,
-       67000
+       57169,
+       61097
       ]
      ],
      "states": [
       {
        "kind": "fight",
-       "from": 110500,
-       "to": 113600,
+       "from": 97063,
+       "to": 99457,
        "row": "c-horsemen-mitford"
       }
      ],
      "alpha": [
       [
-       50200,
+       46144,
        0
       ],
       [
-       50600,
+       46552,
        1
       ]
      ]
@@ -1666,7 +1680,7 @@
      "sized": "class",
      "keys": [
       {
-       "t": 51800,
+       "t": 47427,
        "lat": -28.35373,
        "lon": 30.642647,
        "face": -8,
@@ -1676,7 +1690,7 @@
        "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
       },
       {
-       "t": 52960,
+       "t": 48297,
        "lat": -28.354153,
        "lon": 30.646271,
        "face": -37,
@@ -1687,7 +1701,7 @@
        "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
       },
       {
-       "t": 53780,
+       "t": 48912,
        "lat": -28.355548,
        "lon": 30.648353,
        "face": -13,
@@ -1698,7 +1712,7 @@
        "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
       },
       {
-       "t": 54800,
+       "t": 49677,
        "lat": -28.356178,
        "lon": 30.651497,
        "face": -3,
@@ -1709,7 +1723,7 @@
        "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
       },
       {
-       "t": 56070,
+       "t": 50630,
        "lat": -28.356358,
        "lon": 30.655509,
        "face": 35,
@@ -1720,7 +1734,7 @@
        "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
       },
       {
-       "t": 57650,
+       "t": 51815,
        "lat": -28.35382,
        "lon": 30.659592,
        "face": 0,
@@ -1731,7 +1745,7 @@
        "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
       },
       {
-       "t": 68600,
+       "t": 62683,
        "lat": -28.35382,
        "lon": 30.659592,
        "face": 0,
@@ -1741,7 +1755,7 @@
        "ruling": "The row sends two troops to the hills. The way up is ours."
       },
       {
-       "t": 74800,
+       "t": 68107,
        "lat": -28.338253,
        "lon": 30.66,
        "face": 75,
@@ -1751,7 +1765,7 @@
        "ruling": "The row sends two troops to the hills. The way up is ours."
       },
       {
-       "t": 81400,
+       "t": 72792,
        "lat": -28.318457,
        "lon": 30.678578,
        "face": 60,
@@ -1762,7 +1776,7 @@
        "ruling": "The row has them three or four miles out, over a rise, about a mile from the army. The spot is ours, by the valley point."
       },
       {
-       "t": 83200,
+       "t": 74683,
        "lat": -28.318457,
        "lon": 30.678578,
        "face": 60,
@@ -1772,7 +1786,7 @@
        "ruling": "The row has them three or four miles out, over a rise, about a mile from the army. The spot is ours, by the valley point."
       },
       {
-       "t": 87400,
+       "t": 77833,
        "lat": -28.311222,
        "lon": 30.688275,
        "face": 75,
@@ -1782,7 +1796,7 @@
        "ruling": "The row has them three or four miles out, over a rise, about a mile from the army. The spot is ours, by the valley point."
       },
       {
-       "t": 105200,
+       "t": 92197,
        "lat": -28.311222,
        "lon": 30.688275,
        "face": 75,
@@ -1792,7 +1806,7 @@
        "ruling": "The row has the horsemen come up to the army and fire. The spots are ours."
       },
       {
-       "t": 109600,
+       "t": 95949,
        "lat": -28.305409,
        "lon": 30.689909,
        "face": 80,
@@ -1802,7 +1816,7 @@
        "ruling": "The row has the horsemen come up to the army and fire. The spots are ours."
       },
       {
-       "t": 111800,
+       "t": 97889,
        "lat": -28.305409,
        "lon": 30.689909,
        "face": 80,
@@ -1812,7 +1826,7 @@
        "ruling": "The row has the horsemen come up to the army and fire. The spots are ours."
       },
       {
-       "t": 116800,
+       "t": 103407,
        "lat": -28.315037,
        "lon": 30.685213,
        "face": 235,
@@ -1825,25 +1839,25 @@
      "named": [],
      "lit": [
       [
-       63400,
-       67000
+       57169,
+       61097
       ]
      ],
      "states": [
       {
        "kind": "fight",
-       "from": 110500,
-       "to": 113600,
+       "from": 97063,
+       "to": 99457,
        "row": "c-horsemen-mitford"
       }
      ],
      "alpha": [
       [
-       50200,
+       46144,
        0
       ],
       [
-       50600,
+       46552,
        1
       ]
      ]
@@ -1856,7 +1870,7 @@
      "sized": "class",
      "keys": [
       {
-       "t": 52800,
+       "t": 48221,
        "lat": -28.35373,
        "lon": 30.642647,
        "face": -8,
@@ -1866,7 +1880,7 @@
        "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
       },
       {
-       "t": 53960,
+       "t": 49149,
        "lat": -28.354153,
        "lon": 30.646271,
        "face": -37,
@@ -1877,7 +1891,7 @@
        "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
       },
       {
-       "t": 54780,
+       "t": 49805,
        "lat": -28.355548,
        "lon": 30.648353,
        "face": -13,
@@ -1888,7 +1902,7 @@
        "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
       },
       {
-       "t": 55800,
+       "t": 50621,
        "lat": -28.356178,
        "lon": 30.651497,
        "face": -3,
@@ -1899,7 +1913,7 @@
        "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
       },
       {
-       "t": 57070,
+       "t": 51637,
        "lat": -28.356358,
        "lon": 30.655509,
        "face": -22,
@@ -1910,7 +1924,7 @@
        "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
       },
       {
-       "t": 58460,
+       "t": 52749,
        "lat": -28.357779,
        "lon": 30.659592,
        "face": 0,
@@ -1921,7 +1935,7 @@
        "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
       },
       {
-       "t": 72800,
+       "t": 66751,
        "lat": -28.357779,
        "lon": 30.659592,
        "face": 0,
@@ -1931,7 +1945,7 @@
        "ruling": "The row sends him out along the plain to the east. How far, and the line, are ours."
       },
       {
-       "t": 81600,
+       "t": 73050,
        "lat": -28.359759,
        "lon": 30.679905,
        "face": 0,
@@ -1941,7 +1955,7 @@
        "ruling": "The row sends him out along the plain to the east. How far, and the line, are ours."
       },
       {
-       "t": 84600,
+       "t": 75601,
        "lat": -28.359759,
        "lon": 30.686132,
        "face": 0,
@@ -1954,17 +1968,17 @@
      "named": [],
      "lit": [
       [
-       63400,
-       67000
+       57169,
+       61097
       ]
      ],
      "alpha": [
       [
-       50200,
+       46144,
        0
       ],
       [
-       50600,
+       46552,
        1
       ]
      ]
@@ -1977,7 +1991,7 @@
      "sized": "class",
      "keys": [
       {
-       "t": 53800,
+       "t": 48979,
        "lat": -28.35373,
        "lon": 30.642647,
        "face": -8,
@@ -1987,7 +2001,7 @@
        "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
       },
       {
-       "t": 54960,
+       "t": 49855,
        "lat": -28.354153,
        "lon": 30.646271,
        "face": -37,
@@ -1998,7 +2012,7 @@
        "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
       },
       {
-       "t": 55780,
+       "t": 50475,
        "lat": -28.355548,
        "lon": 30.648353,
        "face": -13,
@@ -2009,7 +2023,7 @@
        "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
       },
       {
-       "t": 56800,
+       "t": 51245,
        "lat": -28.356178,
        "lon": 30.651497,
        "face": -3,
@@ -2020,7 +2034,7 @@
        "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
       },
       {
-       "t": 58070,
+       "t": 52204,
        "lat": -28.356358,
        "lon": 30.655509,
        "face": -43,
@@ -2031,7 +2045,7 @@
        "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
       },
       {
-       "t": 59850,
+       "t": 53549,
        "lat": -28.359759,
        "lon": 30.659592,
        "face": 0,
@@ -2042,7 +2056,7 @@
        "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
       },
       {
-       "t": 72800,
+       "t": 66751,
        "lat": -28.359759,
        "lon": 30.659592,
        "face": 0,
@@ -2052,7 +2066,7 @@
        "ruling": "The row sends him out along the plain to the east. How far, and the line, are ours."
       },
       {
-       "t": 81600,
+       "t": 73050,
        "lat": -28.361919,
        "lon": 30.679905,
        "face": 0,
@@ -2062,7 +2076,7 @@
        "ruling": "The row sends him out along the plain to the east. How far, and the line, are ours."
       },
       {
-       "t": 84600,
+       "t": 75601,
        "lat": -28.361919,
        "lon": 30.686132,
        "face": 0,
@@ -2075,17 +2089,17 @@
      "named": [],
      "lit": [
       [
-       63400,
-       67000
+       57169,
+       61097
       ]
      ],
      "alpha": [
       [
-       50200,
+       46144,
        0
       ],
       [
-       50600,
+       46552,
        1
       ]
      ]
@@ -2098,7 +2112,7 @@
      "sized": "class",
      "keys": [
       {
-       "t": 54800,
+       "t": 49738,
        "lat": -28.35373,
        "lon": 30.642647,
        "face": -8,
@@ -2108,7 +2122,7 @@
        "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
       },
       {
-       "t": 55960,
+       "t": 50763,
        "lat": -28.354153,
        "lon": 30.646271,
        "face": -37,
@@ -2119,7 +2133,7 @@
        "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
       },
       {
-       "t": 56780,
+       "t": 51487,
        "lat": -28.355548,
        "lon": 30.648353,
        "face": -13,
@@ -2130,7 +2144,7 @@
        "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
       },
       {
-       "t": 57800,
+       "t": 52388,
        "lat": -28.356178,
        "lon": 30.651497,
        "face": -3,
@@ -2141,7 +2155,7 @@
        "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
       },
       {
-       "t": 59070,
+       "t": 53510,
        "lat": -28.356358,
        "lon": 30.655509,
        "face": 39,
@@ -2152,7 +2166,7 @@
        "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
       },
       {
-       "t": 61350,
+       "t": 55524,
        "lat": -28.35238,
        "lon": 30.661123,
        "face": 0,
@@ -2166,17 +2180,17 @@
      "named": [],
      "lit": [
       [
-       63400,
-       67000
+       57169,
+       61097
       ]
      ],
      "alpha": [
       [
-       50200,
+       46144,
        0
       ],
       [
-       50600,
+       46552,
        1
       ]
      ]
@@ -2189,7 +2203,7 @@
      "sized": "class",
      "keys": [
       {
-       "t": 55600,
+       "t": 50345,
        "lat": -28.35373,
        "lon": 30.642647,
        "face": -8,
@@ -2199,7 +2213,7 @@
        "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
       },
       {
-       "t": 56760,
+       "t": 51366,
        "lat": -28.354153,
        "lon": 30.646271,
        "face": -37,
@@ -2210,7 +2224,7 @@
        "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
       },
       {
-       "t": 57580,
+       "t": 52089,
        "lat": -28.355548,
        "lon": 30.648353,
        "face": -13,
@@ -2221,7 +2235,7 @@
        "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
       },
       {
-       "t": 58600,
+       "t": 52987,
        "lat": -28.356178,
        "lon": 30.651497,
        "face": -3,
@@ -2232,7 +2246,7 @@
        "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
       },
       {
-       "t": 59870,
+       "t": 54105,
        "lat": -28.356358,
        "lon": 30.655509,
        "face": 22,
@@ -2243,7 +2257,7 @@
        "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
       },
       {
-       "t": 61780,
+       "t": 55787,
        "lat": -28.35436,
        "lon": 30.661123,
        "face": 0,
@@ -2257,17 +2271,17 @@
      "named": [],
      "lit": [
       [
-       63400,
-       67000
+       57169,
+       61097
       ]
      ],
      "alpha": [
       [
-       50200,
+       46144,
        0
       ],
       [
-       50600,
+       46552,
        1
       ]
      ]
@@ -2280,7 +2294,7 @@
      "sized": "class",
      "keys": [
       {
-       "t": 50400,
+       "t": 46400,
        "lat": -28.35373,
        "lon": 30.642647,
        "face": -8,
@@ -2290,7 +2304,7 @@
        "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
       },
       {
-       "t": 51560,
+       "t": 47281,
        "lat": -28.354153,
        "lon": 30.646271,
        "face": -37,
@@ -2301,7 +2315,7 @@
        "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
       },
       {
-       "t": 52380,
+       "t": 47904,
        "lat": -28.355548,
        "lon": 30.648353,
        "face": -13,
@@ -2312,7 +2326,7 @@
        "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
       },
       {
-       "t": 53400,
+       "t": 48679,
        "lat": -28.356178,
        "lon": 30.651497,
        "face": -3,
@@ -2323,7 +2337,7 @@
        "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
       },
       {
-       "t": 54670,
+       "t": 49644,
        "lat": -28.356358,
        "lon": 30.655509,
        "face": -43,
@@ -2334,7 +2348,7 @@
        "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
       },
       {
-       "t": 55940,
+       "t": 50609,
        "lat": -28.358769,
        "lon": 30.658469,
        "face": 0,
@@ -2345,7 +2359,7 @@
        "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
       },
       {
-       "t": 72600,
+       "t": 66601,
        "lat": -28.358769,
        "lon": 30.658469,
        "face": 0,
@@ -2355,7 +2369,7 @@
        "ruling": "The row sends him out along the plain to the east. How far, and the line, are ours."
       },
       {
-       "t": 81600,
+       "t": 73050,
        "lat": -28.360839,
        "lon": 30.677353,
        "face": 0,
@@ -2365,7 +2379,7 @@
        "ruling": "The row sends him out along the plain to the east. How far, and the line, are ours."
       },
       {
-       "t": 84600,
+       "t": 75601,
        "lat": -28.360839,
        "lon": 30.683478,
        "face": 0,
@@ -2378,11 +2392,11 @@
      "named": [],
      "alpha": [
       [
-       50200,
+       46144,
        0
       ],
       [
-       50600,
+       46552,
        1
       ]
      ]
@@ -2398,8 +2412,8 @@
      ],
      "row": "p4-camp-nnc2",
      "laid": [
-      18600,
-      20100
+      18220,
+      19269
      ]
     },
     {
@@ -2411,8 +2425,8 @@
      ],
      "row": "p4-camp-nnc1",
      "laid": [
-      19100,
-      20600
+      18570,
+      19619
      ]
     },
     {
@@ -2424,8 +2438,8 @@
      ],
      "row": "p4-camp-24-2",
      "laid": [
-      19600,
-      21100
+      18920,
+      19969
      ]
     },
     {
@@ -2437,8 +2451,8 @@
      ],
      "row": "p4-camp-ra",
      "laid": [
-      20100,
-      21600
+      19269,
+      20319
      ]
     },
     {
@@ -2450,8 +2464,8 @@
      ],
      "row": "p4-camp-mounted",
      "laid": [
-      20600,
-      22100
+      19619,
+      20669
      ]
     },
     {
@@ -2463,8 +2477,8 @@
      ],
      "row": "p4-camp-24-1",
      "laid": [
-      21100,
-      22600
+      19969,
+      21018
      ]
     }
    ],
@@ -2478,8 +2492,8 @@
      "size": 17,
      "labels": [
       [
-       8700,
-       15700
+       8617,
+       15410
       ]
      ]
     },
@@ -2492,8 +2506,8 @@
      "size": 12,
      "labels": [
       [
-       6600,
-       15700
+       6999,
+       15410
       ]
      ]
     },
@@ -2506,8 +2520,8 @@
      "size": 14,
      "labels": [
       [
-       1000,
-       15700
+       1200,
+       15410
       ]
      ]
     },
@@ -2520,24 +2534,24 @@
      "size": 15,
      "labels": [
       [
-       23700,
-       38400
+       21786,
+       36466
       ],
       [
-       39800,
-       48900
+       38300,
+       44478
       ],
       [
-       49800,
-       66500
+       45631,
+       60408
       ],
       [
-       67800,
-       81200
+       62200,
+       72534
       ],
       [
-       82800,
-       117200
+       74600,
+       103900
       ]
      ]
     },
@@ -2550,20 +2564,20 @@
      "size": 13,
      "labels": [
       [
-       21200,
-       28000
+       20130,
+       27747
       ],
       [
-       39800,
-       48900
+       38300,
+       44478
       ],
       [
-       49800,
-       66500
+       45631,
+       60408
       ],
       [
-       67800,
-       81200
+       62200,
+       72534
       ]
      ]
     },
@@ -2576,8 +2590,8 @@
      "size": 13,
      "labels": [
       [
-       28400,
-       38400
+       28259,
+       36466
       ]
      ],
      "wideLabel": true
@@ -2591,12 +2605,12 @@
      "size": 13,
      "labels": [
       [
-       24800,
-       27900
+       24500,
+       27619
       ],
       [
-       49800,
-       66500
+       45631,
+       60408
       ]
      ]
     },
@@ -2609,12 +2623,12 @@
      "size": 12,
      "labels": [
       [
-       39800,
-       48900
+       38300,
+       44478
       ],
       [
-       67800,
-       81200
+       62200,
+       72534
       ]
      ],
      "wideLabel": true
@@ -2629,20 +2643,20 @@
       30.658469
      ],
      "piece": "durnford",
-     "t": 50800,
+     "t": 46616,
      "label": "Durnford",
      "labels": [
       [
-       51600,
-       60600
+       47224,
+       55073
       ],
       [
-       67800,
-       81200
+       62200,
+       72534
       ],
       [
-       82800,
-       117200
+       74600,
+       103900
       ]
      ],
      "row": "u-durnford-arrives",
@@ -2667,8 +2681,8 @@
      ],
      "named": [
       [
-       32300,
-       38200
+       31427,
+       36204
       ]
      ]
     },
@@ -2685,8 +2699,8 @@
      ],
      "named": [
       [
-       60700,
-       66500
+       55300,
+       60408
       ]
      ],
      "wideLabel": true
@@ -2702,8 +2716,8 @@
      ],
      "named": [
       [
-       63600,
-       66500
+       57377,
+       60408
       ]
      ]
     },
@@ -2718,8 +2732,8 @@
      ],
      "named": [
       [
-       63600,
-       66500
+       57377,
+       60408
       ]
      ]
     },
@@ -2732,12 +2746,12 @@
      ],
      "named": [
       [
-       69800,
-       78000
+       63412,
+       70172
       ],
       [
-       84400,
-       117200
+       75266,
+       103900
       ]
      ]
     },
@@ -2753,8 +2767,8 @@
      ],
      "named": [
       [
-       90700,
-       106900
+       79784,
+       93426
       ]
      ]
     }
@@ -3010,48 +3024,48 @@
      },
      {
       "view": "far",
-      "from": 1600,
-      "to": 5000
+      "from": 2195,
+      "to": 5595
      },
      {
       "view": "camp",
-      "from": 15400,
-      "to": 18200
+      "from": 15110,
+      "to": 17910
      },
      {
       "view": "camp-near",
-      "from": 24900,
-      "to": 27600
+      "from": 24640,
+      "to": 27340
      },
      {
       "view": "march",
-      "from": 29200,
-      "to": 31400
+      "from": 28340,
+      "to": 30540
      },
      {
       "view": "general",
-      "from": 38200,
-      "to": 39700
+      "from": 36200,
+      "to": 38200
      },
      {
       "view": "camp",
-      "from": 48700,
-      "to": 50200
+      "from": 44200,
+      "to": 46200
      },
      {
       "view": "general",
-      "from": 66300,
-      "to": 67700
+      "from": 60100,
+      "to": 62100
      },
      {
       "view": "army",
-      "from": 81000,
-      "to": 82600
+      "from": 72400,
+      "to": 74400
      },
      {
       "view": "army-near",
-      "from": 92600,
-      "to": 96600
+      "from": 81089,
+      "to": 85089
      }
     ],
     "tilt": [
@@ -3061,8 +3075,8 @@
        1
       ],
       "out": [
-       117199,
-       117200
+       103899,
+       103900
       ]
      }
     ],
@@ -3076,17 +3090,17 @@
      "bare": true,
      "named": [
       [
-       4300,
-       10200
+       5142,
+       10557
       ]
      ],
      "alpha": [
       [
-       15200,
+       14747,
        1
       ],
       [
-       16200,
+       15910,
        0
       ]
      ],
@@ -3106,7 +3120,7 @@
         -28.3579293,
         30.536453
        ],
-       "t": 5600,
+       "t": 6169,
        "row": "p-british-rorkes-drift"
       },
       {
@@ -3115,7 +3129,7 @@
         -28.3516815,
         30.6516588
        ],
-       "t": 14800,
+       "t": 13867,
        "row": "p-british-isandlwana"
       }
      ]
@@ -3127,17 +3141,17 @@
      "bare": true,
      "named": [
       [
-       13000,
-       15700
+       12895,
+       15410
       ]
      ],
      "alpha": [
       [
-       15200,
+       14747,
        1
       ],
       [
-       16200,
+       15910,
        0
       ]
      ],
@@ -3148,7 +3162,7 @@
         -28.3252778,
         31.4602778
        ],
-       "t": 12000,
+       "t": 12355,
        "row": "p-zulu-ulundi"
       },
       {
@@ -3157,7 +3171,7 @@
         -28.3917,
         30.8567
        ],
-       "t": 14800,
+       "t": 13867,
        "row": "p-zulu-siphezi"
       }
      ]
@@ -3176,61 +3190,69 @@
      "row": "t-noon-firing"
     },
     {
-     "at": 46200,
+     "at": 39400,
      "text": "January 22 · 12:20 p.m.",
      "row": "t-retire-heights"
     },
     {
-     "at": 53000,
+     "at": 43800,
      "text": "January 22 · about 12:45 p.m.",
      "row": "t-new-line-1245"
     },
     {
-     "at": 55100,
+     "at": 46200,
      "text": "January 22 · after 12:45 p.m.",
      "row": "t-new-line-1245"
     },
     {
-     "at": 97900,
+     "at": 84500,
      "text": "January 22 · about 1 p.m.",
      "row": "s-plate-iv-line"
     }
    ],
-   "endMs": 121600,
+   "endMs": 104400,
    "sentences": [
     {
-     "at": 2000,
-     "text": "At noon there is firing in the hills, and the camp turns out."
+     "at": 3000,
+     "text": "At noon there is firing in the hills, and the camp turns out.",
+     "clip": "the-horns-n0.m4a"
     },
     {
-     "at": 8200,
-     "text": "The Zulu come on in a wide curve, an arm reaching out on each side. Their own accounts call these arms horns."
+     "at": 7800,
+     "text": "The Zulu come on in a wide curve, an arm reaching out on each side. Their own accounts call these arms horns.",
+     "clip": "the-horns-n1.m4a"
     },
     {
-     "at": 18300,
-     "text": "By the official British count, about ten thousand made the attack."
+     "at": 15400,
+     "text": "By the official British count, about ten thousand made the attack.",
+     "clip": "the-horns-n2.m4a"
     },
     {
-     "at": 24700,
-     "text": "The right horn runs past the first soldiers in the hills, and does not stop to fight them."
+     "at": 21300,
+     "text": "The right horn runs past the first soldiers in the hills, and does not stop to fight them.",
+     "clip": "the-horns-n3.m4a"
     },
     {
-     "at": 33000,
+     "at": 27800,
      "text": "\"We worked round behind Isandlwana, under cover of the long grass,\" said a warrior of the uNokhenke.",
+     "clip": "the-horns-n4.m4a",
      "credit": "A warrior of the uNokhenke, told to Bertram Mitford"
     },
     {
-     "at": 40800,
+     "at": 35300,
      "text": "They mean to come out on the Neck, behind the camp.",
+     "clip": "the-horns-n5.m4a",
      "credit": "A warrior of the uNokhenke, told to Bertram Mitford"
+    },
+    {
+     "at": 39400,
+     "text": "At twenty past twelve the soldiers in the hills are ordered down, to form a line below.",
+     "clip": "the-horns-n6.m4a"
     },
     {
      "at": 46200,
-     "text": "At twenty past twelve the soldiers in the hills are ordered down, to form a line below."
-    },
-    {
-     "at": 55100,
      "text": "Out on the plain, Durnford has met the left horn. His horsemen ride back, stop, fire, and ride again.",
+     "clip": "the-horns-n7.m4a",
      "refs": [
       {
        "text": "Durnford",
@@ -3242,34 +3264,41 @@
      ]
     },
     {
-     "at": 63700,
-     "text": "They drop into a donga, a deep gully cut by the rains, and hold."
+     "at": 53600,
+     "text": "They drop into a donga, a deep gully cut by the rains, and hold.",
+     "clip": "the-horns-n8.m4a"
     },
     {
-     "at": 70500,
+     "at": 59000,
      "text": "\"The colonel rode up and down our line,\" said Jabez Molife, one of his African soldiers, \"encouraging us all.\"",
+     "clip": "the-horns-n9.m4a",
      "credit": "Jabez Molife, quoted by Ian Knight"
     },
     {
-     "at": 79400,
+     "at": 67600,
      "text": "The left horn stops. \"We kept lying down and rising again,\" said Mehlokazulu, who fought there with the iNgobamakhosi.",
+     "clip": "the-horns-n10.m4a",
      "credit": "Mehlokazulu, as a captive after the war"
     },
     {
-     "at": 89900,
-     "text": "The line's rifles and two guns fire on the middle of the army, and the Zulu waver and lie down."
+     "at": 77500,
+     "text": "The line's rifles and two guns fire on the middle of the army, and the Zulu waver and lie down.",
+     "clip": "the-horns-n11.m4a"
     },
     {
-     "at": 97900,
-     "text": "By one o'clock the British stand in one long, thin line, more than two thousand yards of it."
+     "at": 84500,
+     "text": "By one o'clock the British stand in one long, thin line, more than two thousand yards of it.",
+     "clip": "the-horns-n12.m4a"
     },
     {
-     "at": 106100,
-     "text": "At its right end, on the road, is Lieutenant Pope's company."
+     "at": 91100,
+     "text": "At its right end, on the road, is Lieutenant Pope's company.",
+     "clip": "the-horns-n13.m4a"
     },
     {
-     "at": 111400,
-     "text": "This is the line as the army's survey map draws it. It is still holding."
+     "at": 95900,
+     "text": "This is the line as the army's survey map draws it. It is still holding.",
+     "clip": "the-horns-n14.m4a"
     }
    ],
    "pieces": [
@@ -3293,7 +3322,7 @@
        "ruling": "The row gives the way and the order. The point is ours."
       },
       {
-       "t": 22500,
+       "t": 18364,
        "lat": -28.329525,
        "lon": 30.658469,
        "face": 190,
@@ -3303,7 +3332,7 @@
        "ruling": "The row gives the way and the order. The point is ours."
       },
       {
-       "t": 26000,
+       "t": 22144,
        "lat": -28.329705,
        "lon": 30.654284,
        "face": 180,
@@ -3314,7 +3343,7 @@
        "ease": "linear"
       },
       {
-       "t": 29000,
+       "t": 24095,
        "lat": -28.330244,
        "lon": 30.648465,
        "face": 190,
@@ -3325,7 +3354,7 @@
        "ease": "linear"
       },
       {
-       "t": 32000,
+       "t": 26200,
        "lat": -28.332404,
        "lon": 30.642647,
        "face": 225,
@@ -3336,7 +3365,7 @@
        "ease": "linear"
       },
       {
-       "t": 35000,
+       "t": 29424,
        "lat": -28.336903,
        "lon": 30.63938,
        "face": 262,
@@ -3347,7 +3376,7 @@
        "ease": "linear"
       },
       {
-       "t": 38500,
+       "t": 32265,
        "lat": -28.343202,
        "lon": 30.639278,
        "face": 275,
@@ -3358,7 +3387,7 @@
        "ease": "linear"
       },
       {
-       "t": 42000,
+       "t": 35716,
        "lat": -28.349681,
        "lon": 30.64132,
        "face": 295,
@@ -3369,7 +3398,7 @@
        "ease": "linear"
       },
       {
-       "t": 45300,
+       "t": 38061,
        "lat": -28.35328,
        "lon": 30.64428,
        "face": 318,
@@ -3379,7 +3408,7 @@
        "ruling": "The row gives the way and the order. The point is ours."
       },
       {
-       "t": 60000,
+       "t": 49257,
        "lat": -28.35517,
        "lon": 30.647444,
        "face": 340,
@@ -3391,8 +3420,8 @@
      ],
      "named": [
       [
-       39600,
-       53700
+       32846,
+       44613
       ]
      ]
     },
@@ -3416,7 +3445,7 @@
        "ruling": "The row gives the way and the order. The point is ours."
       },
       {
-       "t": 23000,
+       "t": 19391,
        "lat": -28.330064,
        "lon": 30.665104,
        "face": 235,
@@ -3426,7 +3455,7 @@
        "ruling": "The row gives the way and the order. The point is ours."
       },
       {
-       "t": 45000,
+       "t": 37341,
        "lat": -28.330424,
        "lon": 30.662552,
        "face": 240,
@@ -3436,7 +3465,7 @@
        "ruling": "The row gives the way and the order. The point is ours."
       },
       {
-       "t": 60000,
+       "t": 49257,
        "lat": -28.332584,
        "lon": 30.66,
        "face": 240,
@@ -3446,7 +3475,7 @@
        "ruling": "The row gives the way and the order. The point is ours."
       },
       {
-       "t": 88000,
+       "t": 75617,
        "lat": -28.341402,
        "lon": 30.654284,
        "face": 264,
@@ -3456,7 +3485,7 @@
        "ruling": "The row gives the way and the order. The point is ours."
       },
       {
-       "t": 94000,
+       "t": 80070,
        "lat": -28.344372,
        "lon": 30.653059,
        "face": 276,
@@ -3488,7 +3517,7 @@
        "ruling": "The row gives the way and the order. The point is ours."
       },
       {
-       "t": 23000,
+       "t": 19391,
        "lat": -28.336903,
        "lon": 30.67327,
        "face": 235,
@@ -3498,7 +3527,7 @@
        "ruling": "The row gives the way and the order. The point is ours."
       },
       {
-       "t": 54000,
+       "t": 44953,
        "lat": -28.338523,
        "lon": 30.669187,
        "face": 238,
@@ -3508,7 +3537,7 @@
        "ruling": "The row gives the way and the order. The point is ours."
       },
       {
-       "t": 88000,
+       "t": 75617,
        "lat": -28.341402,
        "lon": 30.663062,
        "face": 252,
@@ -3518,7 +3547,7 @@
        "ruling": "The row gives the way and the order. The point is ours."
       },
       {
-       "t": 94000,
+       "t": 80070,
        "lat": -28.342932,
        "lon": 30.661735,
        "face": 262,
@@ -3530,15 +3559,15 @@
      ],
      "named": [
       [
-       89900,
-       121600
+       77500,
+       104400
       ]
      ],
      "states": [
       {
        "kind": "pinned",
-       "from": 93000,
-       "to": 121600,
+       "from": 79770,
+       "to": 104400,
        "ramp": 1500,
        "row": "u-zulus-lie-down"
       }
@@ -3564,7 +3593,7 @@
        "ruling": "The row gives the way and the order. The point is ours."
       },
       {
-       "t": 23000,
+       "t": 19391,
        "lat": -28.343652,
        "lon": 30.681947,
        "face": 215,
@@ -3574,7 +3603,7 @@
        "ruling": "The row gives the way and the order. The point is ours."
       },
       {
-       "t": 54000,
+       "t": 44953,
        "lat": -28.345452,
        "lon": 30.677864,
        "face": 212,
@@ -3584,7 +3613,7 @@
        "ruling": "The row gives the way and the order. The point is ours."
       },
       {
-       "t": 88000,
+       "t": 75617,
        "lat": -28.348601,
        "lon": 30.671024,
        "face": 208,
@@ -3594,7 +3623,7 @@
        "ruling": "The row gives the way and the order. The point is ours."
       },
       {
-       "t": 94000,
+       "t": 80070,
        "lat": -28.349681,
        "lon": 30.668166,
        "face": 208,
@@ -3606,15 +3635,15 @@
      ],
      "named": [
       [
-       89900,
-       121600
+       77500,
+       104400
       ]
      ],
      "states": [
       {
        "kind": "pinned",
-       "from": 93000,
-       "to": 121600,
+       "from": 79770,
+       "to": 104400,
        "ramp": 1500,
        "row": "u-zulus-lie-down"
       }
@@ -3640,7 +3669,7 @@
        "ruling": "The row gives the way and the order. The point is ours."
       },
       {
-       "t": 23000,
+       "t": 19391,
        "lat": -28.350851,
        "lon": 30.689092,
        "face": 190,
@@ -3650,7 +3679,7 @@
        "ruling": "The row gives the way and the order. The point is ours."
       },
       {
-       "t": 54000,
+       "t": 44953,
        "lat": -28.356969,
        "lon": 30.686948,
        "face": 180,
@@ -3660,7 +3689,7 @@
        "ruling": "The row gives the way and the order. The point is ours."
       },
       {
-       "t": 63700,
+       "t": 53600,
        "lat": -28.358859,
        "lon": 30.681742,
        "face": 180,
@@ -3671,7 +3700,7 @@
        "ease": "linear"
       },
       {
-       "t": 69600,
+       "t": 57892,
        "lat": -28.359039,
        "lon": 30.677864,
        "face": 179,
@@ -3682,7 +3711,7 @@
        "ease": "linear"
       },
       {
-       "t": 79400,
+       "t": 67600,
        "lat": -28.359039,
        "lon": 30.674291,
        "face": 177,
@@ -3694,15 +3723,15 @@
      ],
      "named": [
       [
-       86900,
-       88400
+       73815,
+       76013
       ]
      ],
      "states": [
       {
        "kind": "pinned",
-       "from": 79400,
-       "to": 121600,
+       "from": 67600,
+       "to": 104400,
        "ramp": 1500,
        "row": "c-donga-fire-mehlokazulu"
       }
@@ -3725,7 +3754,7 @@
        "row": "p4-cavaye-1215"
       },
       {
-       "t": 46400,
+       "t": 39534,
        "lat": -28.33747,
        "lon": 30.65289,
        "face": 100,
@@ -3734,7 +3763,7 @@
        "row": "p4-cavaye-1215"
       },
       {
-       "t": 53300,
+       "t": 44781,
        "lat": -28.34785,
        "lon": 30.65942,
        "face": 90,
@@ -3747,14 +3776,14 @@
      "states": [
       {
        "kind": "fight",
-       "from": 2400,
-       "to": 45000,
+       "from": 3200,
+       "to": 37341,
        "row": "u-cavaye-fire"
       },
       {
        "kind": "fight",
-       "from": 89500,
-       "to": 121600,
+       "from": 77104,
+       "to": 104400,
        "row": "u-line-engaged"
       }
      ]
@@ -3776,7 +3805,7 @@
        "row": "p4-dyson-1215"
       },
       {
-       "t": 46400,
+       "t": 39534,
        "lat": -28.33889,
        "lon": 30.64741,
        "face": 120,
@@ -3785,7 +3814,7 @@
        "row": "p4-dyson-1215"
       },
       {
-       "t": 53300,
+       "t": 44781,
        "lat": -28.34785,
        "lon": 30.65942,
        "face": 90,
@@ -3798,18 +3827,18 @@
      "states": [
       {
        "kind": "fight",
-       "from": 26000,
-       "to": 45000,
+       "from": 22144,
+       "to": 37341,
        "row": "u-cavaye-fire"
       }
      ],
      "alpha": [
       [
-       51500,
+       42947,
        1
       ],
       [
-       53300,
+       44781,
        0
       ]
      ]
@@ -3822,7 +3851,7 @@
      "sized": "class",
      "keys": [
       {
-       "t": 2000,
+       "t": 3000,
        "lat": -28.35355,
        "lon": 30.655509,
        "face": 0,
@@ -3831,7 +3860,7 @@
        "ruling": "Ours. Out of the camp where the companies paraded. The spot is ours."
       },
       {
-       "t": 6500,
+       "t": 5607,
        "lat": -28.35355,
        "lon": 30.657448,
        "face": 0,
@@ -3840,7 +3869,7 @@
        "ruling": "Ours. In front of the camp where the companies paraded. The spot is ours."
       },
       {
-       "t": 8200,
+       "t": 7800,
        "lat": -28.35355,
        "lon": 30.657448,
        "face": 60,
@@ -3849,7 +3878,7 @@
        "ruling": "Ours. In front of the camp where the companies paraded. The spot is ours."
       },
       {
-       "t": 24000,
+       "t": 20514,
        "lat": -28.33826,
        "lon": 30.64973,
        "face": 95,
@@ -3858,7 +3887,7 @@
        "row": "p4-mostyn-1215"
       },
       {
-       "t": 46600,
+       "t": 39668,
        "lat": -28.33826,
        "lon": 30.64973,
        "face": 95,
@@ -3867,7 +3896,7 @@
        "row": "p4-mostyn-1215"
       },
       {
-       "t": 53300,
+       "t": 44781,
        "lat": -28.34829,
        "lon": 30.65724,
        "face": 95,
@@ -3880,24 +3909,24 @@
      "states": [
       {
        "kind": "fight",
-       "from": 26000,
-       "to": 45000,
+       "from": 22144,
+       "to": 37341,
        "row": "u-cavaye-fire"
       },
       {
        "kind": "fight",
-       "from": 89500,
-       "to": 121600,
+       "from": 77104,
+       "to": 104400,
        "row": "u-line-engaged"
       }
      ],
      "alpha": [
       [
-       1800,
+       2700,
        0
       ],
       [
-       2600,
+       3301,
        1
       ]
      ]
@@ -3910,7 +3939,7 @@
      "sized": "class",
      "keys": [
       {
-       "t": 2000,
+       "t": 3000,
        "lat": -28.35175,
        "lon": 30.655509,
        "face": 0,
@@ -3919,7 +3948,7 @@
        "ruling": "Ours. Out of the camp where the companies paraded. The spot is ours."
       },
       {
-       "t": 6500,
+       "t": 5607,
        "lat": -28.35175,
        "lon": 30.657448,
        "face": 0,
@@ -3928,7 +3957,7 @@
        "ruling": "Ours. In front of the camp where the companies paraded. The spot is ours."
       },
       {
-       "t": 46200,
+       "t": 39400,
        "lat": -28.35175,
        "lon": 30.657448,
        "face": 0,
@@ -3937,7 +3966,7 @@
        "ruling": "Ours. In front of the camp where the companies paraded. The spot is ours."
       },
       {
-       "t": 53300,
+       "t": 44781,
        "lat": -28.34872,
        "lon": 30.65511,
        "face": 100,
@@ -3950,18 +3979,18 @@
      "states": [
       {
        "kind": "fight",
-       "from": 97000,
-       "to": 121600,
+       "from": 82121,
+       "to": 104400,
        "row": "u-line-engaged"
       }
      ],
      "alpha": [
       [
-       1800,
+       2700,
        0
       ],
       [
-       2600,
+       3301,
        1
       ]
      ]
@@ -3983,7 +4012,7 @@
        "row": "p4-nnc-1215"
       },
       {
-       "t": 46400,
+       "t": 39534,
        "lat": -28.33579,
        "lon": 30.65745,
        "face": 70,
@@ -3992,7 +4021,7 @@
        "row": "p4-nnc-1215"
       },
       {
-       "t": 53300,
+       "t": 44781,
        "lat": -28.34726,
        "lon": 30.66156,
        "face": 45,
@@ -4005,8 +4034,8 @@
      "states": [
       {
        "kind": "fight",
-       "from": 89500,
-       "to": 121600,
+       "from": 77104,
+       "to": 104400,
        "row": "u-line-engaged"
       }
      ]
@@ -4028,7 +4057,7 @@
        "ruling": "Ours. Beside the camp where the companies paraded. The spot is ours."
       },
       {
-       "t": 46200,
+       "t": 39400,
        "lat": -28.35625,
        "lon": 30.658367,
        "face": 0,
@@ -4037,7 +4066,7 @@
        "ruling": "Ours. Beside the camp where the companies paraded. The spot is ours."
       },
       {
-       "t": 53300,
+       "t": 44781,
        "lat": -28.35485,
        "lon": 30.66034,
        "face": 20,
@@ -4056,7 +4085,7 @@
      "sized": "class",
      "keys": [
       {
-       "t": 2000,
+       "t": 3000,
        "lat": -28.35535,
        "lon": 30.655509,
        "face": 0,
@@ -4065,7 +4094,7 @@
        "ruling": "Ours. Out of the camp where the companies paraded. The spot is ours."
       },
       {
-       "t": 6500,
+       "t": 5607,
        "lat": -28.35535,
        "lon": 30.657448,
        "face": 0,
@@ -4074,7 +4103,7 @@
        "ruling": "Ours. In front of the camp where the companies paraded. The spot is ours."
       },
       {
-       "t": 46200,
+       "t": 39400,
        "lat": -28.35535,
        "lon": 30.657448,
        "face": 0,
@@ -4083,7 +4112,7 @@
        "ruling": "Ours. In front of the camp where the companies paraded. The spot is ours."
       },
       {
-       "t": 53300,
+       "t": 44781,
        "lat": -28.3505,
        "lon": 30.66173,
        "face": 20,
@@ -4096,18 +4125,18 @@
      "states": [
       {
        "kind": "fight",
-       "from": 89500,
-       "to": 121600,
+       "from": 77104,
+       "to": 104400,
        "row": "u-line-engaged"
       }
      ],
      "alpha": [
       [
-       1800,
+       2700,
        0
       ],
       [
-       2600,
+       3301,
        1
       ]
      ]
@@ -4120,7 +4149,7 @@
      "sized": "class",
      "keys": [
       {
-       "t": 2000,
+       "t": 3000,
        "lat": -28.357149,
        "lon": 30.655509,
        "face": 0,
@@ -4129,7 +4158,7 @@
        "ruling": "Ours. Out of the camp where the companies paraded. The spot is ours."
       },
       {
-       "t": 6500,
+       "t": 5607,
        "lat": -28.357149,
        "lon": 30.657448,
        "face": 0,
@@ -4138,7 +4167,7 @@
        "ruling": "Ours. In front of the camp where the companies paraded. The spot is ours."
       },
       {
-       "t": 46200,
+       "t": 39400,
        "lat": -28.357149,
        "lon": 30.657448,
        "face": 0,
@@ -4147,7 +4176,7 @@
        "ruling": "Ours. In front of the camp where the companies paraded. The spot is ours."
       },
       {
-       "t": 53300,
+       "t": 44781,
        "lat": -28.35445,
        "lon": 30.66326,
        "face": 5,
@@ -4160,18 +4189,18 @@
      "states": [
       {
        "kind": "fight",
-       "from": 89500,
-       "to": 121600,
+       "from": 77104,
+       "to": 104400,
        "row": "u-line-engaged"
       }
      ],
      "alpha": [
       [
-       1800,
+       2700,
        0
       ],
       [
-       2600,
+       3301,
        1
       ]
      ]
@@ -4184,7 +4213,7 @@
      "sized": "class",
      "keys": [
       {
-       "t": 2000,
+       "t": 3000,
        "lat": -28.358949,
        "lon": 30.655509,
        "face": 0,
@@ -4193,7 +4222,7 @@
        "ruling": "Ours. Out of the camp where the companies paraded. The spot is ours."
       },
       {
-       "t": 6500,
+       "t": 5607,
        "lat": -28.358949,
        "lon": 30.657448,
        "face": 0,
@@ -4202,7 +4231,7 @@
        "ruling": "Ours. In front of the camp where the companies paraded. The spot is ours."
       },
       {
-       "t": 8200,
+       "t": 7800,
        "lat": -28.358949,
        "lon": 30.657448,
        "face": 0,
@@ -4211,7 +4240,7 @@
        "ruling": "Ours. In front of the camp where the companies paraded. The spot is ours."
       },
       {
-       "t": 21000,
+       "t": 17400,
        "lat": -28.35743,
        "lon": 30.6639,
        "face": 0,
@@ -4222,25 +4251,25 @@
      ],
      "named": [
       [
-       109800,
-       121600
+       93228,
+       104400
       ]
      ],
      "states": [
       {
        "kind": "fight",
-       "from": 106100,
-       "to": 121600,
+       "from": 91100,
+       "to": 104400,
        "row": "u-line-engaged"
       }
      ],
      "alpha": [
       [
-       1800,
+       2700,
        0
       ],
       [
-       2600,
+       3301,
        1
       ]
      ]
@@ -4263,7 +4292,7 @@
        "ruling": "The row has alternate troops firing as they go. The stops are ours."
       },
       {
-       "t": 54700,
+       "t": 45252,
        "lat": -28.359759,
        "lon": 30.681028,
        "face": 0,
@@ -4273,7 +4302,7 @@
        "ruling": "The row has alternate troops firing as they go. The stops are ours."
       },
       {
-       "t": 56600,
+       "t": 46648,
        "lat": -28.359759,
        "lon": 30.681028,
        "face": 0,
@@ -4283,7 +4312,7 @@
        "ruling": "The row has alternate troops firing as they go. The stops are ours."
       },
       {
-       "t": 58400,
+       "t": 48077,
        "lat": -28.359759,
        "lon": 30.676741,
        "face": 0,
@@ -4293,7 +4322,7 @@
        "ruling": "The row has alternate troops firing as they go. The stops are ours."
       },
       {
-       "t": 60400,
+       "t": 49599,
        "lat": -28.359759,
        "lon": 30.676741,
        "face": 0,
@@ -4303,7 +4332,7 @@
        "ruling": "The row has alternate troops firing as they go. The stops are ours."
       },
       {
-       "t": 62400,
+       "t": 51358,
        "lat": -28.359759,
        "lon": 30.672453,
        "face": 0,
@@ -4313,7 +4342,7 @@
        "ruling": "The row has alternate troops firing as they go. The stops are ours."
       },
       {
-       "t": 63600,
+       "t": 53058,
        "lat": -28.359759,
        "lon": 30.672453,
        "face": 0,
@@ -4323,7 +4352,7 @@
        "ruling": "The row has alternate troops firing as they go. The stops are ours."
       },
       {
-       "t": 65400,
+       "t": 54408,
        "lat": -28.359759,
        "lon": 30.668893,
        "face": 0,
@@ -4337,38 +4366,38 @@
      "states": [
       {
        "kind": "fight",
-       "from": 55100,
-       "to": 56600,
+       "from": 46200,
+       "to": 46648,
        "row": "u-donga-fire-official"
       },
       {
        "kind": "fight",
-       "from": 58500,
-       "to": 60400,
+       "from": 48078,
+       "to": 49599,
        "row": "u-donga-fire-official"
       },
       {
        "kind": "fight",
-       "from": 62400,
-       "to": 63600,
+       "from": 51358,
+       "to": 53058,
        "row": "u-donga-fire-official"
       }
      ],
      "alpha": [
       [
-       53400,
+       44782,
        0
       ],
       [
-       54600,
+       45251,
        1
       ],
       [
-       66600,
+       55190,
        1
       ],
       [
-       67800,
+       55847,
        0
       ]
      ]
@@ -4391,7 +4420,7 @@
        "ruling": "The row has alternate troops firing as they go. The stops are ours."
       },
       {
-       "t": 54000,
+       "t": 44953,
        "lat": -28.361919,
        "lon": 30.683069,
        "face": 0,
@@ -4401,7 +4430,7 @@
        "ruling": "The row has alternate troops firing as they go. The stops are ours."
       },
       {
-       "t": 54900,
+       "t": 45253,
        "lat": -28.361919,
        "lon": 30.683069,
        "face": 0,
@@ -4411,7 +4440,7 @@
        "ruling": "The row has alternate troops firing as they go. The stops are ours."
       },
       {
-       "t": 56600,
+       "t": 46648,
        "lat": -28.361919,
        "lon": 30.678884,
        "face": 0,
@@ -4421,7 +4450,7 @@
        "ruling": "The row has alternate troops firing as they go. The stops are ours."
       },
       {
-       "t": 58500,
+       "t": 48078,
        "lat": -28.361919,
        "lon": 30.678884,
        "face": 0,
@@ -4431,7 +4460,7 @@
        "ruling": "The row has alternate troops firing as they go. The stops are ours."
       },
       {
-       "t": 60400,
+       "t": 49599,
        "lat": -28.361919,
        "lon": 30.674597,
        "face": 0,
@@ -4441,7 +4470,7 @@
        "ruling": "The row has alternate troops firing as they go. The stops are ours."
       },
       {
-       "t": 62400,
+       "t": 51358,
        "lat": -28.361919,
        "lon": 30.674597,
        "face": 0,
@@ -4451,7 +4480,7 @@
        "ruling": "The row has alternate troops firing as they go. The stops are ours."
       },
       {
-       "t": 65600,
+       "t": 54684,
        "lat": -28.361919,
        "lon": 30.668893,
        "face": 0,
@@ -4465,32 +4494,32 @@
      "states": [
       {
        "kind": "fight",
-       "from": 56700,
-       "to": 58500,
+       "from": 47006,
+       "to": 48078,
        "row": "u-donga-fire-official"
       },
       {
        "kind": "fight",
-       "from": 60400,
-       "to": 62400,
+       "from": 49599,
+       "to": 51358,
        "row": "u-donga-fire-official"
       }
      ],
      "alpha": [
       [
-       53400,
+       44782,
        0
       ],
       [
-       54600,
+       45251,
        1
       ],
       [
-       66600,
+       55190,
        1
       ],
       [
-       67800,
+       55847,
        0
       ]
      ]
@@ -4515,25 +4544,25 @@
      ],
      "named": [
       [
-       68500,
-       87700
+       56424,
+       75320
       ]
      ],
      "states": [
       {
        "kind": "fight",
-       "from": 67800,
-       "to": 121600,
+       "from": 55847,
+       "to": 104400,
        "row": "u-donga-fire-official"
       }
      ],
      "alpha": [
       [
-       66400,
+       55080,
        0
       ],
       [
-       67600,
+       55738,
        1
       ]
      ]
@@ -4556,7 +4585,7 @@
        "ruling": "Behind his line, up and down it. The spots are ours."
       },
       {
-       "t": 54700,
+       "t": 45252,
        "lat": -28.360839,
        "lon": 30.680518,
        "face": 0,
@@ -4566,7 +4595,7 @@
        "ruling": "Behind his line, up and down it. The spots are ours."
       },
       {
-       "t": 65000,
+       "t": 54274,
        "lat": -28.3608,
        "lon": 30.667566,
        "face": 0,
@@ -4576,7 +4605,7 @@
        "ruling": "Behind his line, up and down it. The spots are ours."
       },
       {
-       "t": 70500,
+       "t": 59000,
        "lat": -28.3608,
        "lon": 30.667566,
        "face": 0,
@@ -4586,7 +4615,7 @@
        "ruling": "Behind his line, up and down it. The spots are ours."
       },
       {
-       "t": 73200,
+       "t": 60356,
        "lat": -28.35891,
        "lon": 30.667566,
        "face": 0,
@@ -4596,7 +4625,7 @@
        "ruling": "Behind his line, up and down it. The spots are ours."
       },
       {
-       "t": 77600,
+       "t": 64753,
        "lat": -28.36269,
        "lon": 30.667566,
        "face": 0,
@@ -4606,7 +4635,7 @@
        "ruling": "Behind his line, up and down it. The spots are ours."
       },
       {
-       "t": 79400,
+       "t": 67600,
        "lat": -28.3608,
        "lon": 30.667566,
        "face": 0,
@@ -4618,11 +4647,11 @@
      ],
      "alpha": [
       [
-       53400,
+       44782,
        0
       ],
       [
-       54600,
+       45251,
        1
       ]
      ],
@@ -4668,8 +4697,8 @@
      "states": [
       {
        "kind": "forming",
-       "from": 97900,
-       "to": 99900,
+       "from": 84500,
+       "to": 85929,
        "row": "s-plate-iv-line"
       }
      ]
@@ -4739,12 +4768,12 @@
      "size": 15,
      "labels": [
       [
-       1000,
-       23300
+       1500,
+       19728
       ],
       [
-       24300,
-       39600
+       20851,
+       32846
       ]
      ]
     },
@@ -4758,8 +4787,8 @@
      "wideLabel": true,
      "labels": [
       [
-       40600,
-       53700
+       34812,
+       44613
       ]
      ]
     },
@@ -4772,8 +4801,8 @@
      "size": 15,
      "labels": [
       [
-       89500,
-       121600
+       77104,
+       104400
       ]
      ]
     },
@@ -4787,16 +4816,16 @@
      "size": 13,
      "labels": [
       [
-       1000,
-       23300
+       1500,
+       19728
       ],
       [
-       24300,
-       53700
+       20851,
+       44613
       ],
       [
-       89500,
-       121600
+       77104,
+       104400
       ]
      ]
     },
@@ -4810,12 +4839,12 @@
      "wideLabel": true,
      "labels": [
       [
-       1000,
-       23300
+       1500,
+       19728
       ],
       [
-       89500,
-       121600
+       77104,
+       104400
       ]
      ]
     },
@@ -4828,8 +4857,8 @@
      "size": 13,
      "labels": [
       [
-       40600,
-       53700
+       34812,
+       44613
       ]
      ]
     },
@@ -4842,8 +4871,8 @@
      "size": 12,
      "labels": [
       [
-       54700,
-       87700
+       45747,
+       75320
       ]
      ]
     },
@@ -4856,8 +4885,8 @@
      "size": 12.5,
      "labels": [
       [
-       65400,
-       87700
+       54408,
+       75320
       ]
      ]
     }
@@ -4874,12 +4903,12 @@
      "row": "u-guns-noon",
      "ruling": "400 yards from the camp by the row. The spot is ours.",
      "come": [
-      2400,
-      7000
+      3200,
+      6102
      ],
      "gone": [
-      84000,
-      87000
+      71673,
+      74085
      ],
      "from": [
       -28.35364,
@@ -4900,8 +4929,8 @@
      "face": 50,
      "row": "p4-guns-1pm",
      "come": [
-      84000,
-      87000
+      71673,
+      74085
      ]
     }
    ],
@@ -4914,12 +4943,12 @@
       30.668893
      ],
      "piece": "durnford",
-     "t": 54600,
+     "t": 45251,
      "label": "Durnford",
      "labels": [
       [
-       54700,
-       87700
+       45747,
+       75320
       ]
      ],
      "row": "u-durnford-out",
@@ -4938,8 +4967,8 @@
      ],
      "named": [
       [
-       94900,
-       97400
+       80340,
+       82115
       ]
      ]
     },
@@ -4951,8 +4980,8 @@
      ],
      "named": [
       [
-       89500,
-       121600
+       77104,
+       104400
       ]
      ]
     },
@@ -4968,8 +4997,8 @@
      ],
      "named": [
       [
-       2000,
-       8200
+       3000,
+       7800
       ]
      ]
     },
@@ -4983,8 +5012,8 @@
      ],
      "named": [
       [
-       27200,
-       53700
+       22790,
+       44613
       ]
      ]
     },
@@ -4997,8 +5026,8 @@
      "wideLabel": true,
      "named": [
       [
-       89900,
-       121600
+       77500,
+       104400
       ]
      ]
     },
@@ -5010,8 +5039,8 @@
      ],
      "named": [
       [
-       89900,
-       106100
+       77500,
+       91100
       ]
      ]
     },
@@ -5025,8 +5054,8 @@
      "wideLabel": true,
      "named": [
       [
-       89900,
-       121600
+       77500,
+       104400
       ]
      ]
     },
@@ -5039,8 +5068,8 @@
      ],
      "named": [
       [
-       97900,
-       121600
+       84500,
+       104400
       ]
      ]
     },
@@ -5052,12 +5081,12 @@
      ],
      "named": [
       [
-       17000,
-       23300
+       13332,
+       19728
       ],
       [
-       24700,
-       32200
+       21300,
+       26170
       ]
      ]
     },
@@ -5069,12 +5098,12 @@
      ],
      "named": [
       [
-       17000,
-       23300
+       13332,
+       19728
       ],
       [
-       58500,
-       81600
+       47880,
+       69357
       ]
      ]
     },
@@ -5087,8 +5116,8 @@
      ],
      "named": [
       [
-       59700,
-       66600
+       48933,
+       55338
       ]
      ]
     },
@@ -5101,8 +5130,8 @@
      "wideLabel": true,
      "named": [
       [
-       55100,
-       121600
+       46200,
+       104400
       ]
      ]
     }
@@ -5111,24 +5140,24 @@
     {
      "kind": "gunfire",
      "gun": "guns-noon",
-     "from": 12000,
+     "from": 9829,
      "every": 2600,
-     "count": 4
+     "count": 3
     },
     {
      "kind": "gunfire",
      "gun": "guns-one",
-     "from": 89900,
+     "from": 77500,
      "every": 1700,
-     "count": 19
+     "count": 16
     },
     {
      "kind": "fire",
      "weapon": "musket",
      "piece": "donga-men",
      "target": "ngobamakhosi",
-     "from": 70500,
-     "ms": 50000,
+     "from": 59000,
+     "ms": 44294,
      "row": "u-donga-fire-official"
     },
     {
@@ -5136,8 +5165,8 @@
      "weapon": "musket",
      "piece": "nnc",
      "target": "khandempemvu",
-     "from": 98000,
-     "ms": 23000,
+     "from": 84571,
+     "ms": 19226,
      "row": "u-line-engaged"
     },
     {
@@ -5145,8 +5174,8 @@
      "weapon": "musket",
      "piece": "co-north",
      "target": "mbonambi",
-     "from": 90000,
-     "ms": 31000,
+     "from": 77576,
+     "ms": 26221,
      "row": "u-line-engaged"
     },
     {
@@ -5169,8 +5198,8 @@
        30.66156
       ]
      ],
-     "from": 111400,
-     "ms": 10200,
+     "from": 95900,
+     "ms": 8500,
      "row": "u-line-engaged"
     }
    ],
@@ -5335,23 +5364,23 @@
      },
      {
       "view": "curve",
-      "from": 1800,
-      "to": 5000
+      "from": 1287,
+      "to": 4487
      },
      {
       "view": "west",
-      "from": 22900,
-      "to": 24700
+      "from": 19300,
+      "to": 21300
      },
      {
       "view": "donga",
-      "from": 53300,
-      "to": 55100
+      "from": 44200,
+      "to": 46200
      },
      {
       "view": "whole",
-      "from": 87300,
-      "to": 89900
+      "from": 74900,
+      "to": 77500
      }
     ],
     "tilt": [
@@ -5361,8 +5390,8 @@
        1
       ],
       "out": [
-       121599,
-       121600
+       104399,
+       104400
       ]
      }
     ],
@@ -5552,50 +5581,52 @@
      "row": "s-plate-iv-line"
     },
     {
-     "at": 11800,
+     "at": 10900,
      "text": "January 22 · after 1 p.m.",
      "row": "s-plate-iv-line"
     },
     {
-     "at": 31000,
+     "at": 26500,
      "text": "January 22 · 1:10 p.m.",
      "row": "t-line-breaks"
     },
     {
-     "at": 66500,
+     "at": 55800,
      "text": "January 22 · about 1:30 p.m.",
      "row": "t-essex-leaves"
     },
     {
-     "at": 95900,
+     "at": 81200,
      "text": "January 22 · 2 p.m.",
      "row": "t-two-pm"
     },
     {
-     "at": 114500,
+     "at": 95600,
      "text": "January 22",
      "row": "u-reserve-road"
     },
     {
-     "at": 120700,
+     "at": 101000,
      "text": "June 1879",
      "row": "p-british-fort-evelyn"
     },
     {
-     "at": 122200,
+     "at": 101950,
      "text": "July 1879",
      "row": "u-ulundi"
     }
    ],
-   "endMs": 134000,
+   "endMs": 111700,
    "sentences": [
     {
-     "at": 2000,
-     "text": "The Neck is the low ground between Isandlwana and the next hill. The only wagon road out goes over it."
+     "at": 3000,
+     "text": "The Neck is the low ground between Isandlwana and the next hill. The only wagon road out goes over it.",
+     "clip": "the-neck-n0.m4a"
     },
     {
-     "at": 11800,
+     "at": 10900,
      "text": "The left horn reaches around the donga. Durnford takes his men back, and the end of the line is open.",
+     "clip": "the-neck-n1.m4a",
      "refs": [
       {
        "text": "Durnford",
@@ -5607,45 +5638,55 @@
      ]
     },
     {
-     "at": 21800,
-     "text": "On the northern slope the uKhandempemvu are falling back. One of their chiefs runs down to them, shouting to go on."
+     "at": 18600,
+     "text": "On the northern slope the uKhandempemvu are falling back. One of their chiefs runs down to them, shouting to go on.",
+     "clip": "the-neck-n2.m4a"
     },
     {
-     "at": 31000,
-     "text": "They charge. He is shot dead, and they go on past him."
+     "at": 26500,
+     "text": "They charge. He is shot dead, and they go on past him.",
+     "clip": "the-neck-n3.m4a"
     },
     {
-     "at": 36600,
-     "text": "The soldiers are ordered back, and the line comes apart, the Zulu in among them."
+     "at": 31200,
+     "text": "The soldiers are ordered back, and the line comes apart, the Zulu in among them.",
+     "clip": "the-neck-n4.m4a"
     },
     {
-     "at": 45800,
-     "text": "Behind the hill the right horn reaches the Neck, and the road is shut."
+     "at": 38330,
+     "text": "Behind the hill the right horn reaches the Neck, and the road is shut.",
+     "clip": "the-neck-n5.m4a"
     },
     {
-     "at": 52400,
+     "at": 43500,
      "text": "The sun turned black in the middle of the battle, said the uNokhenke warrior.",
+     "clip": "the-neck-n6.m4a",
      "credit": "A warrior of the uNokhenke, told to Bertram Mitford"
     },
     {
-     "at": 59000,
-     "text": "Part of the sun was covered that afternoon, and smoke lay over the camp."
+     "at": 49400,
+     "text": "Part of the sun was covered that afternoon, and smoke lay over the camp.",
+     "clip": "the-neck-n7.m4a"
     },
     {
-     "at": 66500,
-     "text": "The only way left is over broken ground to the Buffalo River, more than four miles off. Some get through. Many do not."
+     "at": 55800,
+     "text": "The only way left is over broken ground to the Buffalo River, more than four miles off. Some get through. Many do not.",
+     "clip": "the-neck-n8.m4a"
     },
     {
-     "at": 77600,
-     "text": "In the camp men stand back to back."
+     "at": 64500,
+     "text": "In the camp men stand back to back.",
+     "clip": "the-neck-n9.m4a"
     },
     {
-     "at": 81500,
-     "text": "Captain Younghusband's company holds a ledge under the cliff, then gives a shout and charges down."
+     "at": 68100,
+     "text": "Captain Younghusband's company holds a ledge under the cliff, then gives a shout and charges down.",
+     "clip": "the-neck-n10.m4a"
     },
     {
-     "at": 89100,
+     "at": 74800,
      "text": "Durnford dies near the Neck, with horsemen and infantry rallied around him.",
+     "clip": "the-neck-n11.m4a",
      "refs": [
       {
        "text": "Durnford",
@@ -5657,20 +5698,24 @@
      ]
     },
     {
-     "at": 95900,
-     "text": "By two o'clock the camp has fallen."
+     "at": 81200,
+     "text": "By two o'clock the camp has fallen.",
+     "clip": "the-neck-n12.m4a"
     },
     {
-     "at": 100800,
-     "text": "More than thirteen hundred are dead on the British side, hundreds of them African, and among the Zulu, by estimates, from about one thousand to three thousand."
+     "at": 84900,
+     "text": "More than thirteen hundred are dead on the British side, hundreds of them African, and among the Zulu, by estimates, from about one thousand to three thousand.",
+     "clip": "the-neck-n13.m4a"
     },
     {
-     "at": 114500,
-     "text": "The Zulu reserve goes on to attack the British post at Rorke's Drift."
+     "at": 95600,
+     "text": "The Zulu reserve goes on to attack the British post at Rorke's Drift.",
+     "clip": "the-neck-n14.m4a"
     },
     {
-     "at": 120700,
-     "text": "The war goes on. In July the British defeat the Zulu army at Ulundi, and the kingdom is broken up."
+     "at": 101000,
+     "text": "The war goes on. In July the British defeat the Zulu army at Ulundi, and the kingdom is broken up.",
+     "clip": "the-neck-n15.m4a"
     }
    ],
    "pieces": [
@@ -5694,7 +5739,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 45600,
+       "t": 38127,
        "lat": -28.35535,
        "lon": 30.647751,
        "face": 345,
@@ -5704,7 +5749,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 51200,
+       "t": 41432,
        "lat": -28.35652,
        "lon": 30.651477,
        "face": 364,
@@ -5714,7 +5759,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 59000,
+       "t": 49400,
        "lat": -28.356502,
        "lon": 30.651732,
        "face": 366,
@@ -5725,7 +5770,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 65400,
+       "t": 54309,
        "lat": -28.356376,
        "lon": 30.651936,
        "face": 369,
@@ -5736,7 +5781,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 77400,
+       "t": 64199,
        "lat": -28.35553,
        "lon": 30.652957,
        "face": 385,
@@ -5748,7 +5793,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 89000,
+       "t": 74630,
        "lat": -28.35535,
        "lon": 30.653212,
        "face": 385,
@@ -5760,7 +5805,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 97500,
+       "t": 82242,
        "lat": -28.35517,
        "lon": 30.654284,
        "face": 349,
@@ -5771,7 +5816,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 108000,
+       "t": 89692,
        "lat": -28.355188,
        "lon": 30.654325,
        "face": 349,
@@ -5784,8 +5829,8 @@
      ],
      "named": [
       [
-       57400,
-       65200
+       46425,
+       54038
       ]
      ],
      "alpha": [
@@ -5794,19 +5839,19 @@
        1
       ],
       [
-       101000,
+       85001,
        1
       ],
       [
-       108000,
+       89692,
        0
       ]
      ],
      "states": [
       {
        "kind": "fight",
-       "from": 58000,
-       "to": 94600,
+       "from": 47380,
+       "to": 79510,
        "row": "c-wings-meet-mitford"
       }
      ]
@@ -5831,7 +5876,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 39000,
+       "t": 32851,
        "lat": -28.344372,
        "lon": 30.653059,
        "face": 276,
@@ -5841,7 +5886,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 40000,
+       "t": 33447,
        "lat": -28.344556,
        "lon": 30.652263,
        "face": 274,
@@ -5852,7 +5897,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 43000,
+       "t": 35483,
        "lat": -28.345902,
        "lon": 30.646424,
        "face": 262,
@@ -5863,7 +5908,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 46400,
+       "t": 38675,
        "lat": -28.349681,
        "lon": 30.645403,
        "face": 300,
@@ -5874,7 +5919,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 51800,
+       "t": 42569,
        "lat": -28.35229,
        "lon": 30.647853,
        "face": 330,
@@ -5884,7 +5929,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 59000,
+       "t": 49400,
        "lat": -28.35346,
        "lon": 30.648567,
        "face": 335,
@@ -5895,7 +5940,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 65400,
+       "t": 54309,
        "lat": -28.35463,
        "lon": 30.649282,
        "face": 344,
@@ -5906,7 +5951,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 77400,
+       "t": 64199,
        "lat": -28.356969,
        "lon": 30.651017,
        "face": 365,
@@ -5918,7 +5963,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 89000,
+       "t": 74630,
        "lat": -28.356969,
        "lon": 30.651323,
        "face": 365,
@@ -5930,7 +5975,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 97500,
+       "t": 82242,
        "lat": -28.3558,
        "lon": 30.654284,
        "face": 349,
@@ -5941,7 +5986,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 108000,
+       "t": 89692,
        "lat": -28.355818,
        "lon": 30.654325,
        "face": 349,
@@ -5959,19 +6004,19 @@
        1
       ],
       [
-       101000,
+       85001,
        1
       ],
       [
-       108000,
+       89692,
        0
       ]
      ],
      "states": [
       {
        "kind": "fight",
-       "from": 70000,
-       "to": 94600,
+       "from": 57701,
+       "to": 79510,
        "row": "c-wings-meet-mitford"
       }
      ]
@@ -5996,7 +6041,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 21800,
+       "t": 18600,
        "lat": -28.342932,
        "lon": 30.661735,
        "face": 262,
@@ -6006,7 +6051,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 26000,
+       "t": 21975,
        "lat": -28.341942,
        "lon": 30.661939,
        "face": 262,
@@ -6016,7 +6061,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 31200,
+       "t": 26501,
        "lat": -28.341942,
        "lon": 30.661939,
        "face": 262,
@@ -6026,7 +6071,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 36200,
+       "t": 30453,
        "lat": -28.345272,
        "lon": 30.662399,
        "face": 255,
@@ -6036,7 +6081,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 39000,
+       "t": 32851,
        "lat": -28.346801,
        "lon": 30.661939,
        "face": 247,
@@ -6046,7 +6091,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 41200,
+       "t": 34240,
        "lat": -28.348241,
        "lon": 30.660612,
        "face": 238,
@@ -6058,7 +6103,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 43200,
+       "t": 35686,
        "lat": -28.351301,
        "lon": 30.659132,
        "face": 228,
@@ -6070,7 +6115,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 46200,
+       "t": 38560,
        "lat": -28.35256,
        "lon": 30.657448,
        "face": 228,
@@ -6082,7 +6127,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 52400,
+       "t": 43500,
        "lat": -28.35265,
        "lon": 30.656938,
        "face": 236,
@@ -6094,7 +6139,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 66500,
+       "t": 55800,
        "lat": -28.352875,
        "lon": 30.656121,
        "face": 245,
@@ -6106,7 +6151,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 77400,
+       "t": 64199,
        "lat": -28.35319,
        "lon": 30.655713,
        "face": 250,
@@ -6118,7 +6163,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 89000,
+       "t": 74630,
        "lat": -28.35319,
        "lon": 30.655611,
        "face": 250,
@@ -6130,7 +6175,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 97500,
+       "t": 82242,
        "lat": -28.35346,
        "lon": 30.654917,
        "face": 259,
@@ -6141,7 +6186,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 108000,
+       "t": 89692,
        "lat": -28.353532,
        "lon": 30.654876,
        "face": 259,
@@ -6154,22 +6199,22 @@
      ],
      "named": [
       [
-       23800,
-       36400
+       19720,
+       30827
       ]
      ],
      "states": [
       {
        "kind": "pinned",
        "from": 0,
-       "to": 30600,
+       "to": 25042,
        "ramp": 1500,
        "row": "u-zulus-lie-down"
       },
       {
        "kind": "fight",
-       "from": 40000,
-       "to": 94600,
+       "from": 33447,
+       "to": 79510,
        "row": "c-tents-uguku"
       }
      ],
@@ -6179,11 +6224,11 @@
        1
       ],
       [
-       101000,
+       85001,
        1
       ],
       [
-       108000,
+       89692,
        0
       ]
      ]
@@ -6208,7 +6253,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 31400,
+       "t": 26729,
        "lat": -28.349681,
        "lon": 30.668166,
        "face": 208,
@@ -6218,7 +6263,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 36400,
+       "t": 30827,
        "lat": -28.35175,
        "lon": 30.666839,
        "face": 208,
@@ -6228,7 +6273,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 39000,
+       "t": 32851,
        "lat": -28.35256,
        "lon": 30.665308,
        "face": 200,
@@ -6238,7 +6283,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 41200,
+       "t": 34240,
        "lat": -28.35337,
        "lon": 30.663777,
        "face": 193,
@@ -6250,7 +6295,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 43200,
+       "t": 35686,
        "lat": -28.355035,
        "lon": 30.660051,
        "face": 188,
@@ -6262,7 +6307,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 46200,
+       "t": 38560,
        "lat": -28.355665,
        "lon": 30.657907,
        "face": 188,
@@ -6274,7 +6319,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 52400,
+       "t": 43500,
        "lat": -28.3558,
        "lon": 30.657499,
        "face": 186,
@@ -6286,7 +6331,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 66500,
+       "t": 55800,
        "lat": -28.356115,
        "lon": 30.656631,
        "face": 184,
@@ -6298,7 +6343,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 77400,
+       "t": 64199,
        "lat": -28.35634,
        "lon": 30.65607,
        "face": 182,
@@ -6310,7 +6355,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 89000,
+       "t": 74630,
        "lat": -28.356205,
        "lon": 30.655968,
        "face": 180,
@@ -6322,7 +6367,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 97500,
+       "t": 82242,
        "lat": -28.35382,
        "lon": 30.654845,
        "face": 169,
@@ -6333,7 +6378,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 108000,
+       "t": 89692,
        "lat": -28.353874,
        "lon": 30.654794,
        "face": 169,
@@ -6349,14 +6394,14 @@
       {
        "kind": "pinned",
        "from": 0,
-       "to": 30600,
+       "to": 25042,
        "ramp": 1500,
        "row": "u-zulus-lie-down"
       },
       {
        "kind": "fight",
-       "from": 41200,
-       "to": 94600,
+       "from": 34240,
+       "to": 79510,
        "row": "c-intermixed-mehlokazulu"
       }
      ],
@@ -6366,11 +6411,11 @@
        1
       ],
       [
-       101000,
+       85001,
        1
       ],
       [
-       108000,
+       89692,
        0
       ]
      ]
@@ -6395,7 +6440,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 11400,
+       "t": 10297,
        "lat": -28.359039,
        "lon": 30.674291,
        "face": 177,
@@ -6405,7 +6450,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 16400,
+       "t": 14364,
        "lat": -28.364078,
        "lon": 30.672556,
        "face": 150,
@@ -6416,7 +6461,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 23500,
+       "t": 19530,
        "lat": -28.364168,
        "lon": 30.666941,
        "face": 125,
@@ -6426,7 +6471,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 37000,
+       "t": 31464,
        "lat": -28.363988,
        "lon": 30.666533,
        "face": 122,
@@ -6436,7 +6481,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 41200,
+       "t": 34240,
        "lat": -28.363088,
        "lon": 30.663369,
        "face": 112,
@@ -6446,7 +6491,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 46200,
+       "t": 38560,
        "lat": -28.361919,
        "lon": 30.659898,
        "face": 102,
@@ -6457,7 +6502,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 49000,
+       "t": 40168,
        "lat": -28.361469,
        "lon": 30.658795,
        "face": 99,
@@ -6468,7 +6513,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 54600,
+       "t": 44565,
        "lat": -28.360767,
        "lon": 30.657091,
        "face": 95,
@@ -6480,7 +6525,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 66500,
+       "t": 55800,
        "lat": -28.359759,
        "lon": 30.655509,
        "face": 90,
@@ -6492,7 +6537,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 77400,
+       "t": 64199,
        "lat": -28.359129,
        "lon": 30.654692,
        "face": 86,
@@ -6504,7 +6549,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 89000,
+       "t": 74630,
        "lat": -28.358904,
        "lon": 30.65459,
        "face": 86,
@@ -6516,7 +6561,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 97500,
+       "t": 82242,
        "lat": -28.354405,
        "lon": 30.654692,
        "face": 79,
@@ -6527,7 +6572,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 108000,
+       "t": 89692,
        "lat": -28.354342,
        "lon": 30.654712,
        "face": 79,
@@ -6540,22 +6585,22 @@
      ],
      "named": [
       [
-       12200,
-       20600
+       11010,
+       16894
       ]
      ],
      "states": [
       {
        "kind": "pinned",
        "from": 0,
-       "to": 11000,
+       "to": 9695,
        "ramp": 1500,
        "row": "c-donga-fire-mehlokazulu"
       },
       {
        "kind": "fight",
-       "from": 45200,
-       "to": 94600,
+       "from": 37720,
+       "to": 79510,
        "row": "c-wings-meet-mitford"
       }
      ],
@@ -6565,11 +6610,11 @@
        1
       ],
       [
-       101000,
+       85001,
        1
       ],
       [
-       108000,
+       89692,
        0
       ]
      ]
@@ -6582,7 +6627,7 @@
      "sized": "figure",
      "keys": [
       {
-       "t": 26300,
+       "t": 21976,
        "lat": -28.339963,
        "lon": 30.663369,
        "face": 243,
@@ -6592,7 +6637,7 @@
        "ruling": "The row has him run down from the hill to his men. The way is ours."
       },
       {
-       "t": 29600,
+       "t": 24451,
        "lat": -28.344012,
        "lon": 30.660919,
        "face": 243,
@@ -6602,7 +6647,7 @@
        "ruling": "The row has him run down from the hill to his men. The way is ours."
       },
       {
-       "t": 31200,
+       "t": 26501,
        "lat": -28.344012,
        "lon": 30.660919,
        "face": 243,
@@ -6612,7 +6657,7 @@
        "ruling": "The row has him run down from the hill to his men. The way is ours."
       },
       {
-       "t": 32800,
+       "t": 27701,
        "lat": -28.345542,
        "lon": 30.660633,
        "face": 243,
@@ -6622,7 +6667,7 @@
        "ruling": "The row has him run down from the hill to his men. The way is ours."
       },
       {
-       "t": 33900,
+       "t": 28161,
        "lat": -28.345542,
        "lon": 30.660633,
        "face": 243,
@@ -6634,25 +6679,25 @@
      ],
      "named": [
       [
-       26500,
-       32900
+       22125,
+       27665
       ]
      ],
      "alpha": [
       [
-       26300,
+       21976,
        0
       ],
       [
-       26700,
+       22535,
        1
       ],
       [
-       32700,
+       27474,
        1
       ],
       [
-       33900,
+       28161,
        0
       ]
      ]
@@ -6674,7 +6719,7 @@
        "row": "p4-younghusband-1pm"
       },
       {
-       "t": 36800,
+       "t": 31201,
        "lat": -28.34872,
        "lon": 30.65511,
        "face": 100,
@@ -6683,7 +6728,7 @@
        "row": "p4-younghusband-1pm"
       },
       {
-       "t": 39600,
+       "t": 33182,
        "lat": -28.350041,
        "lon": 30.654284,
        "face": 60,
@@ -6693,7 +6738,7 @@
        "ruling": "The row has them gain a ledge on the south side of the hill. The spot is ours."
       },
       {
-       "t": 44600,
+       "t": 37110,
        "lat": -28.35364,
        "lon": 30.652426,
        "face": -20,
@@ -6703,7 +6748,7 @@
        "ruling": "The row has them gain a ledge on the south side of the hill. The spot is ours."
       },
       {
-       "t": 86200,
+       "t": 71702,
        "lat": -28.35364,
        "lon": 30.652426,
        "face": -20,
@@ -6713,7 +6758,7 @@
        "ruling": "The row has them gain a ledge on the south side of the hill. The spot is ours."
       },
       {
-       "t": 88400,
+       "t": 73607,
        "lat": -28.35481,
        "lon": 30.653467,
        "face": -35,
@@ -6725,27 +6770,27 @@
      ],
      "named": [
       [
-       82000,
-       88600
+       68570,
+       73948
       ]
      ],
      "states": [
       {
        "kind": "fight",
        "from": 0,
-       "to": 36800,
+       "to": 31201,
        "row": "u-line-engaged"
       },
       {
        "kind": "fight",
-       "from": 46000,
-       "to": 88600,
+       "from": 38504,
+       "to": 73948,
        "row": "u-younghusband-ledge"
       },
       {
        "kind": "broken",
-       "from": 88600,
-       "to": 134000,
+       "from": 73948,
+       "to": 111700,
        "row": "c-younghusband-nokenke"
       }
      ],
@@ -6755,11 +6800,11 @@
        1
       ],
       [
-       89000,
+       74630,
        1
       ],
       [
-       90600,
+       76018,
        0
       ]
      ]
@@ -6781,7 +6826,7 @@
        "row": "p4-mostyn-1pm"
       },
       {
-       "t": 36800,
+       "t": 31201,
        "lat": -28.34829,
        "lon": 30.65724,
        "face": 95,
@@ -6791,7 +6836,7 @@
        "ruling": "The row has them ordered back. That it was toward the tents is ours."
       },
       {
-       "t": 39000,
+       "t": 32851,
        "lat": -28.349578,
        "lon": 30.656783,
        "face": 95,
@@ -6801,7 +6846,7 @@
        "ruling": "The row has them ordered back. That it was toward the tents is ours."
       },
       {
-       "t": 45400,
+       "t": 37923,
        "lat": -28.350118,
        "lon": 30.65566,
        "face": 95,
@@ -6816,13 +6861,13 @@
       {
        "kind": "fight",
        "from": 0,
-       "to": 36800,
+       "to": 31201,
        "row": "u-line-engaged"
       },
       {
        "kind": "broken",
-       "from": 39400,
-       "to": 134000,
+       "from": 33050,
+       "to": 111700,
        "row": "u-mostyn-end"
       }
      ],
@@ -6832,11 +6877,11 @@
        1
       ],
       [
-       43600,
+       36093,
        1
       ],
       [
-       45800,
+       38330,
        0
       ]
      ]
@@ -6858,7 +6903,7 @@
        "row": "p4-cavaye-1pm"
       },
       {
-       "t": 36800,
+       "t": 31201,
        "lat": -28.34785,
        "lon": 30.65942,
        "face": 90,
@@ -6868,7 +6913,7 @@
        "ruling": "The row has them ordered back. That it was toward the tents is ours."
       },
       {
-       "t": 39000,
+       "t": 32851,
        "lat": -28.349025,
        "lon": 30.658666,
        "face": 90,
@@ -6878,7 +6923,7 @@
        "ruling": "The row has them ordered back. That it was toward the tents is ours."
       },
       {
-       "t": 45400,
+       "t": 37923,
        "lat": -28.349565,
        "lon": 30.657543,
        "face": 90,
@@ -6893,13 +6938,13 @@
       {
        "kind": "fight",
        "from": 0,
-       "to": 36800,
+       "to": 31201,
        "row": "u-line-engaged"
       },
       {
        "kind": "broken",
-       "from": 39400,
-       "to": 134000,
+       "from": 33050,
+       "to": 111700,
        "row": "u-mostyn-end"
       }
      ],
@@ -6909,11 +6954,11 @@
        1
       ],
       [
-       43000,
+       35483,
        1
       ],
       [
-       45200,
+       37720,
        0
       ]
      ]
@@ -6935,7 +6980,7 @@
        "row": "p4-nnc-corner-1pm"
       },
       {
-       "t": 36800,
+       "t": 31201,
        "lat": -28.34726,
        "lon": 30.66156,
        "face": 45,
@@ -6945,7 +6990,7 @@
        "ruling": "The row has them ordered back. That it was toward the tents is ours."
       },
       {
-       "t": 39000,
+       "t": 32851,
        "lat": -28.34833,
        "lon": 30.660627,
        "face": 45,
@@ -6955,7 +7000,7 @@
        "ruling": "The row has them ordered back. That it was toward the tents is ours."
       },
       {
-       "t": 45400,
+       "t": 37923,
        "lat": -28.34887,
        "lon": 30.659504,
        "face": 45,
@@ -6970,13 +7015,13 @@
       {
        "kind": "fight",
        "from": 0,
-       "to": 36800,
+       "to": 31201,
        "row": "u-line-engaged"
       },
       {
        "kind": "broken",
-       "from": 39400,
-       "to": 134000,
+       "from": 33050,
+       "to": 111700,
        "row": "t-line-breaks"
       }
      ],
@@ -6986,11 +7031,11 @@
        1
       ],
       [
-       42400,
+       35033,
        1
       ],
       [
-       44600,
+       37110,
        0
       ]
      ]
@@ -7012,7 +7057,7 @@
        "row": "p4-nnc-rear-1pm"
       },
       {
-       "t": 36800,
+       "t": 31201,
        "lat": -28.35485,
        "lon": 30.66034,
        "face": 20,
@@ -7022,7 +7067,7 @@
        "ruling": "The row has them ordered back. That it was toward the tents is ours."
       },
       {
-       "t": 39000,
+       "t": 32851,
        "lat": -28.354864,
        "lon": 30.658809,
        "face": 20,
@@ -7032,7 +7077,7 @@
        "ruling": "The row has them ordered back. That it was toward the tents is ours."
       },
       {
-       "t": 45400,
+       "t": 37923,
        "lat": -28.355404,
        "lon": 30.657686,
        "face": 20,
@@ -7046,8 +7091,8 @@
      "states": [
       {
        "kind": "broken",
-       "from": 39400,
-       "to": 134000,
+       "from": 33050,
+       "to": 111700,
        "row": "c-intermixed-mehlokazulu"
       }
      ],
@@ -7057,11 +7102,11 @@
        1
       ],
       [
-       43200,
+       35686,
        1
       ],
       [
-       45400,
+       37923,
        0
       ]
      ]
@@ -7083,7 +7128,7 @@
        "row": "p4-24th-north-1pm"
       },
       {
-       "t": 36800,
+       "t": 31201,
        "lat": -28.3505,
        "lon": 30.66173,
        "face": 20,
@@ -7093,7 +7138,7 @@
        "ruling": "The row has them ordered back. That it was toward the tents is ours."
       },
       {
-       "t": 39000,
+       "t": 32851,
        "lat": -28.351296,
        "lon": 30.660494,
        "face": 20,
@@ -7103,7 +7148,7 @@
        "ruling": "The row has them ordered back. That it was toward the tents is ours."
       },
       {
-       "t": 40400,
+       "t": 33711,
        "lat": -28.351296,
        "lon": 30.660494,
        "face": 20,
@@ -7113,7 +7158,7 @@
        "ruling": "The row has them ordered back. That it was toward the tents is ours."
       },
       {
-       "t": 46000,
+       "t": 38504,
        "lat": -28.35364,
        "lon": 30.656631,
        "face": 20,
@@ -7124,7 +7169,7 @@
        "ease": "linear"
       },
       {
-       "t": 77800,
+       "t": 64610,
        "lat": -28.35364,
        "lon": 30.656631,
        "face": 20,
@@ -7134,7 +7179,7 @@
        "ruling": "The row has men hold together in the camp. The spot is ours."
       },
       {
-       "t": 79800,
+       "t": 65713,
        "lat": -28.35364,
        "lon": 30.656631,
        "face": 20,
@@ -7149,20 +7194,20 @@
       {
        "kind": "fight",
        "from": 0,
-       "to": 36800,
+       "to": 31201,
        "row": "u-line-engaged"
       },
       {
        "kind": "fight",
-       "from": 44600,
-       "to": 82600,
+       "from": 37110,
+       "to": 68943,
        "both": true,
        "row": "c-last-square-uguku"
       },
       {
        "kind": "broken",
-       "from": 82600,
-       "to": 134000,
+       "from": 68943,
+       "to": 111700,
        "row": "t-two-pm"
       }
      ],
@@ -7172,11 +7217,11 @@
        1
       ],
       [
-       82800,
+       69096,
        1
       ],
       [
-       84100,
+       70093,
        0
       ]
      ]
@@ -7199,7 +7244,7 @@
        "ruling": "Half of the bar the survey draws."
       },
       {
-       "t": 36800,
+       "t": 31201,
        "lat": -28.353775,
        "lon": 30.663189,
        "face": 5,
@@ -7209,7 +7254,7 @@
        "ruling": "The row has them ordered back. That it was toward the tents is ours."
       },
       {
-       "t": 39000,
+       "t": 32851,
        "lat": -28.353857,
        "lon": 30.66166,
        "face": 5,
@@ -7219,7 +7264,7 @@
        "ruling": "The row has them ordered back. That it was toward the tents is ours."
       },
       {
-       "t": 40400,
+       "t": 33711,
        "lat": -28.353857,
        "lon": 30.66166,
        "face": 5,
@@ -7229,7 +7274,7 @@
        "ruling": "The row has them ordered back. That it was toward the tents is ours."
       },
       {
-       "t": 46000,
+       "t": 38504,
        "lat": -28.35571,
        "lon": 30.656631,
        "face": 10,
@@ -7240,7 +7285,7 @@
        "ease": "linear"
       },
       {
-       "t": 77800,
+       "t": 64610,
        "lat": -28.35571,
        "lon": 30.656631,
        "face": 10,
@@ -7250,7 +7295,7 @@
        "ruling": "The row has men hold together in the camp. The spot is ours."
       },
       {
-       "t": 79800,
+       "t": 65713,
        "lat": -28.35571,
        "lon": 30.656631,
        "face": 10,
@@ -7265,20 +7310,20 @@
       {
        "kind": "fight",
        "from": 0,
-       "to": 36800,
+       "to": 31201,
        "row": "u-line-engaged"
       },
       {
        "kind": "fight",
-       "from": 44600,
-       "to": 84400,
+       "from": 37110,
+       "to": 70323,
        "both": true,
        "row": "u-stands-official"
       },
       {
        "kind": "broken",
-       "from": 84400,
-       "to": 134000,
+       "from": 70323,
+       "to": 111700,
        "row": "t-two-pm"
       }
      ],
@@ -7288,11 +7333,11 @@
        1
       ],
       [
-       84600,
+       70476,
        1
       ],
       [
-       85900,
+       71472,
        0
       ]
      ]
@@ -7315,7 +7360,7 @@
        "ruling": "Half of the bar the survey draws."
       },
       {
-       "t": 36800,
+       "t": 31201,
        "lat": -28.355125,
        "lon": 30.663331,
        "face": 5,
@@ -7325,7 +7370,7 @@
        "ruling": "The row has them ordered back. That it was toward the tents is ours."
       },
       {
-       "t": 39000,
+       "t": 32851,
        "lat": -28.355207,
        "lon": 30.661803,
        "face": 5,
@@ -7335,7 +7380,7 @@
        "ruling": "The row has them ordered back. That it was toward the tents is ours."
       },
       {
-       "t": 40400,
+       "t": 33711,
        "lat": -28.355207,
        "lon": 30.661803,
        "face": 5,
@@ -7345,7 +7390,7 @@
        "ruling": "The row has them ordered back. That it was toward the tents is ours."
       },
       {
-       "t": 46000,
+       "t": 38504,
        "lat": -28.357599,
        "lon": 30.656223,
        "face": -10,
@@ -7356,7 +7401,7 @@
        "ease": "linear"
       },
       {
-       "t": 77800,
+       "t": 64610,
        "lat": -28.357599,
        "lon": 30.656223,
        "face": -10,
@@ -7366,7 +7411,7 @@
        "ruling": "The row has men hold together in the camp. The spot is ours."
       },
       {
-       "t": 79800,
+       "t": 65713,
        "lat": -28.357599,
        "lon": 30.656223,
        "face": -10,
@@ -7381,20 +7426,20 @@
       {
        "kind": "fight",
        "from": 0,
-       "to": 36800,
+       "to": 31201,
        "row": "u-line-engaged"
       },
       {
        "kind": "fight",
-       "from": 44600,
-       "to": 86000,
+       "from": 37110,
+       "to": 71549,
        "both": true,
        "row": "u-stands-official"
       },
       {
        "kind": "broken",
-       "from": 86000,
-       "to": 134000,
+       "from": 71549,
+       "to": 111700,
        "row": "t-two-pm"
       }
      ],
@@ -7404,11 +7449,11 @@
        1
       ],
       [
-       86200,
+       71702,
        1
       ],
       [
-       87500,
+       72699,
        0
       ]
      ]
@@ -7430,7 +7475,7 @@
        "row": "p4-pope-1pm"
       },
       {
-       "t": 36800,
+       "t": 31201,
        "lat": -28.35743,
        "lon": 30.6639,
        "face": 0,
@@ -7440,7 +7485,7 @@
        "ruling": "The row has them ordered back. That it was toward the tents is ours."
       },
       {
-       "t": 39000,
+       "t": 32851,
        "lat": -28.35702,
        "lon": 30.662441,
        "face": 0,
@@ -7450,7 +7495,7 @@
        "ruling": "The row has them ordered back. That it was toward the tents is ours."
       },
       {
-       "t": 40400,
+       "t": 33711,
        "lat": -28.35702,
        "lon": 30.662441,
        "face": 0,
@@ -7460,7 +7505,7 @@
        "ruling": "The row has them ordered back. That it was toward the tents is ours."
       },
       {
-       "t": 46000,
+       "t": 38504,
        "lat": -28.358859,
        "lon": 30.654692,
        "face": -40,
@@ -7471,7 +7516,7 @@
        "ease": "linear"
       },
       {
-       "t": 77800,
+       "t": 64610,
        "lat": -28.358859,
        "lon": 30.654692,
        "face": -40,
@@ -7481,7 +7526,7 @@
        "ruling": "The row has men hold together in the camp. The spot is ours."
       },
       {
-       "t": 79800,
+       "t": 65713,
        "lat": -28.358859,
        "lon": 30.654692,
        "face": -40,
@@ -7493,28 +7538,28 @@
      ],
      "named": [
       [
-       17700,
-       20600
+       14935,
+       16894
       ]
      ],
      "states": [
       {
        "kind": "fight",
        "from": 0,
-       "to": 36800,
+       "to": 31201,
        "row": "u-line-engaged"
       },
       {
        "kind": "fight",
-       "from": 44600,
-       "to": 90400,
+       "from": 37110,
+       "to": 75856,
        "both": true,
        "row": "u-stands-official"
       },
       {
        "kind": "broken",
-       "from": 90400,
-       "to": 134000,
+       "from": 75856,
+       "to": 111700,
        "row": "t-two-pm"
       }
      ],
@@ -7524,11 +7569,11 @@
        1
       ],
       [
-       90600,
+       76018,
        1
       ],
       [
-       91900,
+       77074,
        0
       ]
      ]
@@ -7551,7 +7596,7 @@
        "ruling": "Moved 46 meters from the row's place, into the gully where the accounts put him. The move is ours."
       },
       {
-       "t": 15200,
+       "t": 13460,
        "lat": -28.36078,
        "lon": 30.668893,
        "face": 0,
@@ -7566,7 +7611,7 @@
       {
        "kind": "fight",
        "from": 0,
-       "to": 13600,
+       "to": 12255,
        "row": "u-donga-fire-official"
       }
      ],
@@ -7576,11 +7621,11 @@
        1
       ],
       [
-       14000,
+       12557,
        1
       ],
       [
-       15000,
+       13310,
        0
       ]
      ]
@@ -7593,7 +7638,7 @@
      "sized": "class",
      "keys": [
       {
-       "t": 14000,
+       "t": 12557,
        "lat": -28.35963,
        "lon": 30.668281,
        "face": 0,
@@ -7603,7 +7648,7 @@
        "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
       },
       {
-       "t": 14800,
+       "t": 13159,
        "lat": -28.35963,
        "lon": 30.668281,
        "face": 180,
@@ -7613,7 +7658,7 @@
        "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
       },
       {
-       "t": 17600,
+       "t": 15041,
        "lat": -28.359219,
        "lon": 30.661531,
        "face": 170,
@@ -7624,7 +7669,7 @@
        "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
       },
       {
-       "t": 20200,
+       "t": 17209,
        "lat": -28.355935,
        "lon": 30.653875,
        "face": 150,
@@ -7634,7 +7679,7 @@
        "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
       },
       {
-       "t": 45000,
+       "t": 37516,
        "lat": -28.355935,
        "lon": 30.653875,
        "face": 150,
@@ -7644,7 +7689,7 @@
        "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
       },
       {
-       "t": 46000,
+       "t": 38504,
        "lat": -28.355935,
        "lon": 30.653875,
        "face": 150,
@@ -7657,19 +7702,19 @@
      "named": [],
      "alpha": [
       [
-       14000,
+       12557,
        0
       ],
       [
-       15000,
+       13310,
        1
       ],
       [
-       45000,
+       37516,
        1
       ],
       [
-       46200,
+       38560,
        0
       ]
      ]
@@ -7682,7 +7727,7 @@
      "sized": "class",
      "keys": [
       {
-       "t": 14000,
+       "t": 12557,
        "lat": -28.36197,
        "lon": 30.668281,
        "face": 0,
@@ -7692,7 +7737,7 @@
        "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
       },
       {
-       "t": 14800,
+       "t": 13159,
        "lat": -28.36197,
        "lon": 30.668281,
        "face": 180,
@@ -7702,7 +7747,7 @@
        "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
       },
       {
-       "t": 17600,
+       "t": 15041,
        "lat": -28.360299,
        "lon": 30.661531,
        "face": 170,
@@ -7713,7 +7758,7 @@
        "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
       },
       {
-       "t": 20200,
+       "t": 17209,
        "lat": -28.356969,
        "lon": 30.654284,
        "face": 150,
@@ -7723,7 +7768,7 @@
        "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
       },
       {
-       "t": 45000,
+       "t": 37516,
        "lat": -28.356969,
        "lon": 30.654284,
        "face": 150,
@@ -7733,7 +7778,7 @@
        "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
       },
       {
-       "t": 46000,
+       "t": 38504,
        "lat": -28.356969,
        "lon": 30.654284,
        "face": 150,
@@ -7746,19 +7791,19 @@
      "named": [],
      "alpha": [
       [
-       14000,
+       12557,
        0
       ],
       [
-       15000,
+       13310,
        1
       ],
       [
-       45000,
+       37516,
        1
       ],
       [
-       46200,
+       38560,
        0
       ]
      ]
@@ -7771,7 +7816,7 @@
      "sized": "class",
      "keys": [
       {
-       "t": 45000,
+       "t": 37516,
        "lat": -28.35643,
        "lon": 30.653467,
        "face": 150,
@@ -7781,7 +7826,7 @@
        "ruling": "The row has men hold together in the camp. The spot is ours."
       },
       {
-       "t": 77800,
+       "t": 64610,
        "lat": -28.35643,
        "lon": 30.653467,
        "face": 150,
@@ -7791,7 +7836,7 @@
        "ruling": "The row has men hold together in the camp. The spot is ours."
       },
       {
-       "t": 79800,
+       "t": 65713,
        "lat": -28.35643,
        "lon": 30.653467,
        "face": 150,
@@ -7805,33 +7850,33 @@
      "states": [
       {
        "kind": "fight",
-       "from": 46200,
-       "to": 92900,
+       "from": 38560,
+       "to": 77886,
        "both": true,
        "row": "u-durnford-end-official"
       },
       {
        "kind": "broken",
-       "from": 92900,
-       "to": 134000,
+       "from": 77886,
+       "to": 111700,
        "row": "t-two-pm"
       }
      ],
      "alpha": [
       [
-       45000,
+       37516,
        0
       ],
       [
-       46200,
+       38560,
        1
       ],
       [
-       93100,
+       78048,
        1
       ],
       [
-       94400,
+       79250,
        0
       ]
      ]
@@ -7844,7 +7889,7 @@
      "sized": "class",
      "keys": [
       {
-       "t": 45000,
+       "t": 37516,
        "lat": -28.35508,
        "lon": 30.654692,
        "face": 60,
@@ -7854,7 +7899,7 @@
        "ruling": "The row has men hold together in the camp. The spot is ours."
       },
       {
-       "t": 77800,
+       "t": 64610,
        "lat": -28.35508,
        "lon": 30.654692,
        "face": 60,
@@ -7864,7 +7909,7 @@
        "ruling": "The row has men hold together in the camp. The spot is ours."
       },
       {
-       "t": 79800,
+       "t": 65713,
        "lat": -28.35508,
        "lon": 30.654692,
        "face": 60,
@@ -7878,33 +7923,33 @@
      "states": [
       {
        "kind": "fight",
-       "from": 46200,
-       "to": 91700,
+       "from": 38560,
+       "to": 76911,
        "both": true,
        "row": "c-carbineers-stand"
       },
       {
        "kind": "broken",
-       "from": 91700,
-       "to": 134000,
+       "from": 76911,
+       "to": 111700,
        "row": "t-two-pm"
       }
      ],
      "alpha": [
       [
-       45000,
+       37516,
        0
       ],
       [
-       46200,
+       38560,
        1
       ],
       [
-       91900,
+       77074,
        1
       ],
       [
-       93200,
+       78129,
        0
       ]
      ]
@@ -7927,7 +7972,7 @@
        "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
       },
       {
-       "t": 14800,
+       "t": 13159,
        "lat": -28.3608,
        "lon": 30.667566,
        "face": 0,
@@ -7937,7 +7982,7 @@
        "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
       },
       {
-       "t": 17600,
+       "t": 15041,
        "lat": -28.359399,
        "lon": 30.660612,
        "face": 0,
@@ -7948,7 +7993,7 @@
        "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
       },
       {
-       "t": 20400,
+       "t": 17359,
        "lat": -28.35607,
        "lon": 30.652957,
        "face": 0,
@@ -7958,7 +8003,7 @@
        "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
       },
       {
-       "t": 91500,
+       "t": 76749,
        "lat": -28.35607,
        "lon": 30.652957,
        "face": 0,
@@ -7975,11 +8020,11 @@
        1
       ],
       [
-       92900,
+       77886,
        1
       ],
       [
-       94200,
+       78990,
        0
       ]
      ]
@@ -7992,7 +8037,7 @@
      "sized": "figure",
      "keys": [
       {
-       "t": 66400,
+       "t": 54797,
        "lat": -28.361268,
        "lon": 30.649697,
        "face": 221,
@@ -8002,7 +8047,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 67076,
+       "t": 55391,
        "lat": -28.362493,
        "lon": 30.647978,
        "face": 174,
@@ -8013,7 +8058,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 67747,
+       "t": 55982,
        "lat": -28.361075,
        "lon": 30.646677,
        "face": 154,
@@ -8024,7 +8069,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 68230,
+       "t": 56406,
        "lat": -28.361125,
        "lon": 30.645406,
        "face": 187,
@@ -8035,7 +8080,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 69165,
+       "t": 57229,
        "lat": -28.361628,
        "lon": 30.642754,
        "face": 198,
@@ -8046,7 +8091,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 69700,
+       "t": 57699,
        "lat": -28.362171,
        "lon": 30.641325,
        "face": 203,
@@ -8060,19 +8105,19 @@
      "named": [],
      "alpha": [
       [
-       66400,
+       54797,
        0
       ],
       [
-       66800,
+       55802,
        1
       ],
       [
-       69100,
+       57166,
        1
       ],
       [
-       69700,
+       57699,
        0
       ]
      ]
@@ -8085,7 +8130,7 @@
      "sized": "figure",
      "keys": [
       {
-       "t": 66400,
+       "t": 54797,
        "lat": -28.361595,
        "lon": 30.642737,
        "face": 192,
@@ -8095,7 +8140,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 67803,
+       "t": 55909,
        "lat": -28.363034,
        "lon": 30.638943,
        "face": 197,
@@ -8106,7 +8151,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 69184,
+       "t": 57004,
        "lat": -28.363706,
        "lon": 30.634999,
        "face": 215,
@@ -8117,7 +8162,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 71061,
+       "t": 58491,
        "lat": -28.367834,
        "lon": 30.6322,
        "face": 239,
@@ -8128,7 +8173,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 71400,
+       "t": 58760,
        "lat": -28.368593,
        "lon": 30.631683,
        "face": 239,
@@ -8142,19 +8187,19 @@
      "named": [],
      "alpha": [
       [
-       66400,
+       54797,
        0
       ],
       [
-       66800,
+       55802,
        1
       ],
       [
-       70800,
+       58094,
        1
       ],
       [
-       71400,
+       58760,
        0
       ]
      ]
@@ -8167,7 +8212,7 @@
      "sized": "figure",
      "keys": [
       {
-       "t": 67200,
+       "t": 55803,
        "lat": -28.357954,
        "lon": 30.653198,
        "face": 232,
@@ -8177,7 +8222,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 68158,
+       "t": 56484,
        "lat": -28.359944,
        "lon": 30.651434,
        "face": 227,
@@ -8188,7 +8233,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 69600,
+       "t": 57510,
        "lat": -28.362511,
        "lon": 30.647975,
        "face": 174,
@@ -8199,7 +8244,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 70271,
+       "t": 57987,
        "lat": -28.361091,
        "lon": 30.646668,
        "face": 154,
@@ -8210,7 +8255,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 70754,
+       "t": 58330,
        "lat": -28.361143,
        "lon": 30.645408,
        "face": 187,
@@ -8221,7 +8266,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 71689,
+       "t": 58995,
        "lat": -28.361645,
        "lon": 30.64276,
        "face": 198,
@@ -8232,7 +8277,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 72600,
+       "t": 59643,
        "lat": -28.362575,
        "lon": 30.640311,
        "face": 203,
@@ -8246,19 +8291,19 @@
      "named": [],
      "alpha": [
       [
-       67200,
+       55803,
        0
       ],
       [
-       67600,
+       56378,
        1
       ],
       [
-       72000,
+       59031,
        1
       ],
       [
-       72600,
+       59643,
        0
       ]
      ]
@@ -8271,7 +8316,7 @@
      "sized": "figure",
      "keys": [
       {
-       "t": 66400,
+       "t": 54797,
        "lat": -28.363448,
        "lon": 30.636999,
        "face": 191,
@@ -8281,7 +8326,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 67115,
+       "t": 55379,
        "lat": -28.363765,
        "lon": 30.635046,
        "face": 215,
@@ -8292,7 +8337,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 68992,
+       "t": 56908,
        "lat": -28.367871,
        "lon": 30.63227,
        "face": 239,
@@ -8303,7 +8348,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 70200,
+       "t": 57892,
        "lat": -28.370574,
        "lon": 30.630428,
        "face": 239,
@@ -8317,19 +8362,19 @@
      "named": [],
      "alpha": [
       [
-       66400,
+       54797,
        0
       ],
       [
-       66800,
+       55802,
        1
       ],
       [
-       69600,
+       57429,
        1
       ],
       [
-       70200,
+       57892,
        0
       ]
      ]
@@ -8342,7 +8387,7 @@
      "sized": "figure",
      "keys": [
       {
-       "t": 69400,
+       "t": 57170,
        "lat": -28.357932,
        "lon": 30.653166,
        "face": 232,
@@ -8352,7 +8397,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 70358,
+       "t": 57888,
        "lat": -28.359919,
        "lon": 30.651404,
        "face": 227,
@@ -8363,7 +8408,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 71800,
+       "t": 58970,
        "lat": -28.362475,
        "lon": 30.64798,
        "face": 174,
@@ -8374,7 +8419,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 72471,
+       "t": 59473,
        "lat": -28.361058,
        "lon": 30.646686,
        "face": 154,
@@ -8385,7 +8430,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 72954,
+       "t": 59836,
        "lat": -28.361107,
        "lon": 30.645403,
        "face": 187,
@@ -8396,7 +8441,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 73889,
+       "t": 60537,
        "lat": -28.36161,
        "lon": 30.642748,
        "face": 198,
@@ -8407,7 +8452,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 75285,
+       "t": 61584,
        "lat": -28.363051,
        "lon": 30.638949,
        "face": 197,
@@ -8418,7 +8463,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 75500,
+       "t": 61745,
        "lat": -28.363166,
        "lon": 30.638298,
        "face": 191,
@@ -8432,19 +8477,19 @@
      "named": [],
      "alpha": [
       [
-       69400,
+       57170,
        0
       ],
       [
-       69800,
+       57700,
        1
       ],
       [
-       74900,
+       61296,
        1
       ],
       [
-       75500,
+       61745,
        0
       ]
      ]
@@ -8457,7 +8502,7 @@
      "sized": "figure",
      "keys": [
       {
-       "t": 70800,
+       "t": 58094,
        "lat": -28.357954,
        "lon": 30.653198,
        "face": 232,
@@ -8467,7 +8512,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 71758,
+       "t": 58972,
        "lat": -28.359944,
        "lon": 30.651434,
        "face": 227,
@@ -8478,7 +8523,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 73200,
+       "t": 60293,
        "lat": -28.362511,
        "lon": 30.647975,
        "face": 174,
@@ -8489,7 +8534,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 73871,
+       "t": 60908,
        "lat": -28.361091,
        "lon": 30.646668,
        "face": 154,
@@ -8500,7 +8545,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 74354,
+       "t": 61350,
        "lat": -28.361143,
        "lon": 30.645408,
        "face": 187,
@@ -8511,7 +8556,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 75289,
+       "t": 62207,
        "lat": -28.361645,
        "lon": 30.64276,
        "face": 198,
@@ -8522,7 +8567,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 76685,
+       "t": 63486,
        "lat": -28.363085,
        "lon": 30.638961,
        "face": 197,
@@ -8533,7 +8578,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 77300,
+       "t": 64049,
        "lat": -28.363404,
        "lon": 30.637145,
        "face": 191,
@@ -8547,19 +8592,19 @@
      "named": [],
      "alpha": [
       [
-       70800,
+       58094,
        0
       ],
       [
-       71200,
+       58406,
        1
       ],
       [
-       76700,
+       63147,
        1
       ],
       [
-       77300,
+       64049,
        0
       ]
      ]
@@ -8572,7 +8617,7 @@
      "sized": "figure",
      "keys": [
       {
-       "t": 66400,
+       "t": 54797,
        "lat": -28.38322,
        "lon": 30.622731,
        "face": 243,
@@ -8582,7 +8627,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 67677,
+       "t": 55755,
        "lat": -28.387383,
        "lon": 30.620373,
        "face": 244,
@@ -8593,7 +8638,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 68409,
+       "t": 56304,
        "lat": -28.389776,
        "lon": 30.619036,
        "face": 244,
@@ -8604,7 +8649,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 71573,
+       "t": 58677,
        "lat": -28.400162,
        "lon": 30.61324,
        "face": 229,
@@ -8615,7 +8660,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 72400,
+       "t": 59297,
        "lat": -28.401907,
        "lon": 30.610388,
        "face": 215,
@@ -8629,19 +8674,19 @@
      "named": [],
      "alpha": [
       [
-       66400,
+       54797,
        0
       ],
       [
-       66800,
+       55802,
        1
       ],
       [
-       71800,
+       58875,
        1
       ],
       [
-       72400,
+       59297,
        0
       ]
      ]
@@ -8654,7 +8699,7 @@
      "sized": "figure",
      "keys": [
       {
-       "t": 66400,
+       "t": 54797,
        "lat": -28.371302,
        "lon": 30.629861,
        "face": 239,
@@ -8664,7 +8709,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 67240,
+       "t": 55439,
        "lat": -28.373918,
        "lon": 30.628078,
        "face": 241,
@@ -8675,7 +8720,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 69297,
+       "t": 57013,
        "lat": -28.380614,
        "lon": 30.624276,
        "face": 243,
@@ -8686,7 +8731,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 71381,
+       "t": 58606,
        "lat": -28.387407,
        "lon": 30.620428,
        "face": 244,
@@ -8697,7 +8742,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 72113,
+       "t": 59166,
        "lat": -28.3898,
        "lon": 30.619091,
        "face": 244,
@@ -8708,7 +8753,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 75277,
+       "t": 61586,
        "lat": -28.400197,
        "lon": 30.613286,
        "face": 229,
@@ -8719,7 +8764,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 76000,
+       "t": 62139,
        "lat": -28.401736,
        "lon": 30.610776,
        "face": 215,
@@ -8733,19 +8778,19 @@
      "named": [],
      "alpha": [
       [
-       66400,
+       54797,
        0
       ],
       [
-       66800,
+       55802,
        1
       ],
       [
-       75400,
+       61687,
        1
       ],
       [
-       76000,
+       62139,
        0
       ]
      ]
@@ -8758,7 +8803,7 @@
      "sized": "figure",
      "keys": [
       {
-       "t": 66400,
+       "t": 54797,
        "lat": -28.36785,
        "lon": 30.632261,
        "face": 239,
@@ -8768,7 +8813,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 68351,
+       "t": 56274,
        "lat": -28.373935,
        "lon": 30.628114,
        "face": 241,
@@ -8779,7 +8824,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 70408,
+       "t": 57831,
        "lat": -28.38063,
        "lon": 30.624312,
        "face": 243,
@@ -8790,7 +8835,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 72200,
+       "t": 59187,
        "lat": -28.386472,
        "lon": 30.621003,
        "face": 243,
@@ -8801,7 +8846,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 72857,
+       "t": 59738,
        "lat": -28.387423,
        "lon": 30.620464,
        "face": 244,
@@ -8812,7 +8857,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 74600,
+       "t": 61199,
        "lat": -28.389955,
        "lon": 30.61905,
        "face": 244,
@@ -8826,19 +8871,19 @@
      "named": [],
      "alpha": [
       [
-       66400,
+       54797,
        0
       ],
       [
-       66800,
+       55802,
        1
       ],
       [
-       74000,
+       60593,
        1
       ],
       [
-       74600,
+       61199,
        0
       ]
      ]
@@ -8851,7 +8896,7 @@
      "sized": "figure",
      "keys": [
       {
-       "t": 66400,
+       "t": 54797,
        "lat": -28.363035,
        "lon": 30.639046,
        "face": 203,
@@ -8861,7 +8906,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 67406,
+       "t": 55551,
        "lat": -28.363735,
        "lon": 30.635023,
        "face": 215,
@@ -8872,7 +8917,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 68750,
+       "t": 56558,
        "lat": -28.367852,
        "lon": 30.632235,
        "face": 239,
@@ -8883,7 +8928,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 70697,
+       "t": 58017,
        "lat": -28.373927,
        "lon": 30.628096,
        "face": 241,
@@ -8894,7 +8939,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 70800,
+       "t": 58094,
        "lat": -28.374255,
        "lon": 30.62791,
        "face": 243,
@@ -8905,7 +8950,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 73300,
+       "t": 60039,
        "lat": -28.379284,
        "lon": 30.625054,
        "face": 243,
@@ -8919,19 +8964,19 @@
      "named": [],
      "alpha": [
       [
-       66400,
+       54797,
        0
       ],
       [
-       66800,
+       55802,
        1
       ],
       [
-       72700,
+       59644,
        1
       ],
       [
-       73300,
+       60039,
        0
       ]
      ]
@@ -8944,7 +8989,7 @@
      "sized": "figure",
      "keys": [
       {
-       "t": 69000,
+       "t": 57114,
        "lat": -28.35791,
        "lon": 30.653134,
        "face": 232,
@@ -8954,7 +8999,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 69686,
+       "t": 57687,
        "lat": -28.359895,
        "lon": 30.651374,
        "face": 227,
@@ -8965,7 +9010,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 70718,
+       "t": 58549,
        "lat": -28.362439,
        "lon": 30.647984,
        "face": 174,
@@ -8976,7 +9021,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 71199,
+       "t": 58951,
        "lat": -28.361026,
        "lon": 30.646704,
        "face": 154,
@@ -8987,7 +9032,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 71545,
+       "t": 59240,
        "lat": -28.361071,
        "lon": 30.645398,
        "face": 187,
@@ -8998,7 +9043,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 72214,
+       "t": 59799,
        "lat": -28.361576,
        "lon": 30.642736,
        "face": 198,
@@ -9009,7 +9054,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 73214,
+       "t": 60635,
        "lat": -28.363016,
        "lon": 30.638937,
        "face": 197,
@@ -9020,7 +9065,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 74204,
+       "t": 61462,
        "lat": -28.363691,
        "lon": 30.634987,
        "face": 215,
@@ -9031,7 +9076,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 75547,
+       "t": 62584,
        "lat": -28.367824,
        "lon": 30.632182,
        "face": 239,
@@ -9042,7 +9087,7 @@
        "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
       },
       {
-       "t": 77300,
+       "t": 64049,
        "lat": -28.373301,
        "lon": 30.628451,
        "face": 239,
@@ -9056,19 +9101,19 @@
      "named": [],
      "alpha": [
       [
-       69000,
+       57114,
        0
       ],
       [
-       69400,
+       57170,
        1
       ],
       [
-       76700,
+       63147,
        1
       ],
       [
-       77300,
+       64049,
        0
       ]
      ]
@@ -9081,7 +9126,7 @@
      "sized": "figure",
      "keys": [
       {
-       "t": 66400,
+       "t": 54797,
        "lat": -28.358278,
        "lon": 30.651927,
        "face": 232,
@@ -9091,7 +9136,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 66838,
+       "t": 55169,
        "lat": -28.359475,
        "lon": 30.65087,
        "face": 227,
@@ -9102,7 +9147,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 67896,
+       "t": 56067,
        "lat": -28.361831,
        "lon": 30.648053,
        "face": 174,
@@ -9113,7 +9158,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 68389,
+       "t": 56485,
        "lat": -28.360475,
        "lon": 30.647005,
        "face": 154,
@@ -9124,7 +9169,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 68744,
+       "t": 56787,
        "lat": -28.360464,
        "lon": 30.645318,
        "face": 187,
@@ -9135,7 +9180,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 69430,
+       "t": 57369,
        "lat": -28.360993,
        "lon": 30.642524,
        "face": 198,
@@ -9146,7 +9191,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 70455,
+       "t": 58239,
        "lat": -28.362432,
        "lon": 30.638731,
        "face": 197,
@@ -9157,7 +9202,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 71469,
+       "t": 59100,
        "lat": -28.36319,
        "lon": 30.634589,
        "face": 215,
@@ -9168,7 +9213,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 72847,
+       "t": 60269,
        "lat": -28.367509,
        "lon": 30.631588,
        "face": 239,
@@ -9179,7 +9224,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 74843,
+       "t": 61963,
        "lat": -28.373606,
        "lon": 30.627434,
        "face": 241,
@@ -9190,7 +9235,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 76953,
+       "t": 63754,
        "lat": -28.380324,
        "lon": 30.623618,
        "face": 243,
@@ -9201,7 +9246,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 77300,
+       "t": 64049,
        "lat": -28.381429,
        "lon": 30.622992,
        "face": 243,
@@ -9215,19 +9260,19 @@
      "named": [],
      "alpha": [
       [
-       66400,
+       54797,
        0
       ],
       [
-       66800,
+       55802,
        1
       ],
       [
-       76700,
+       63147,
        1
       ],
       [
-       77300,
+       64049,
        0
       ]
      ]
@@ -9240,7 +9285,7 @@
      "sized": "figure",
      "keys": [
       {
-       "t": 66400,
+       "t": 54797,
        "lat": -28.361806,
        "lon": 30.648014,
        "face": 127,
@@ -9250,7 +9295,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 66797,
+       "t": 55134,
        "lat": -28.360605,
        "lon": 30.646934,
        "face": 154,
@@ -9261,7 +9306,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 67151,
+       "t": 55434,
        "lat": -28.360607,
        "lon": 30.645337,
        "face": 187,
@@ -9272,7 +9317,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 67837,
+       "t": 56017,
        "lat": -28.36113,
        "lon": 30.642574,
        "face": 198,
@@ -9283,7 +9328,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 68863,
+       "t": 56888,
        "lat": -28.36257,
        "lon": 30.638779,
        "face": 197,
@@ -9294,7 +9339,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 69877,
+       "t": 57748,
        "lat": -28.363308,
        "lon": 30.634682,
        "face": 215,
@@ -9305,7 +9350,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 71255,
+       "t": 58918,
        "lat": -28.367583,
        "lon": 30.631728,
        "face": 239,
@@ -9316,7 +9361,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 73251,
+       "t": 60612,
        "lat": -28.373675,
        "lon": 30.627577,
        "face": 241,
@@ -9327,7 +9372,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 75360,
+       "t": 62402,
        "lat": -28.380388,
        "lon": 30.623764,
        "face": 243,
@@ -9338,7 +9383,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 77300,
+       "t": 64049,
        "lat": -28.386557,
        "lon": 30.62027,
        "face": 243,
@@ -9352,19 +9397,19 @@
      "named": [],
      "alpha": [
       [
-       66400,
+       54797,
        0
       ],
       [
-       66800,
+       55802,
        1
       ],
       [
-       76700,
+       63147,
        1
       ],
       [
-       77300,
+       64049,
        0
       ]
      ]
@@ -9377,7 +9422,7 @@
      "sized": "figure",
      "keys": [
       {
-       "t": 68750,
+       "t": 56983,
        "lat": -28.357567,
        "lon": 30.652635,
        "face": 232,
@@ -9387,7 +9432,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 69453,
+       "t": 57564,
        "lat": -28.359512,
        "lon": 30.650914,
        "face": 227,
@@ -9398,7 +9443,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 70512,
+       "t": 58439,
        "lat": -28.361884,
        "lon": 30.648046,
        "face": 174,
@@ -9409,7 +9454,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 71005,
+       "t": 58847,
        "lat": -28.360524,
        "lon": 30.646979,
        "face": 154,
@@ -9420,7 +9465,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 71359,
+       "t": 59139,
        "lat": -28.360517,
        "lon": 30.645325,
        "face": 187,
@@ -9431,7 +9476,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 72046,
+       "t": 59707,
        "lat": -28.361045,
        "lon": 30.642543,
        "face": 198,
@@ -9442,7 +9487,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 73071,
+       "t": 60554,
        "lat": -28.362484,
        "lon": 30.638749,
        "face": 197,
@@ -9453,7 +9498,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 74085,
+       "t": 61392,
        "lat": -28.363235,
        "lon": 30.634624,
        "face": 215,
@@ -9464,7 +9509,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 75463,
+       "t": 62531,
        "lat": -28.367537,
        "lon": 30.63164,
        "face": 239,
@@ -9475,7 +9520,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 77300,
+       "t": 64049,
        "lat": -28.373135,
        "lon": 30.627826,
        "face": 239,
@@ -9489,19 +9534,19 @@
      "named": [],
      "alpha": [
       [
-       68750,
+       56983,
        0
       ],
       [
-       69150,
+       57169,
        1
       ],
       [
-       76700,
+       63147,
        1
       ],
       [
-       77300,
+       64049,
        0
       ]
      ]
@@ -9514,7 +9559,7 @@
      "sized": "figure",
      "keys": [
       {
-       "t": 66400,
+       "t": 54797,
        "lat": -28.361579,
        "lon": 30.641025,
        "face": 203,
@@ -9524,7 +9569,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 67030,
+       "t": 55332,
        "lat": -28.362449,
        "lon": 30.638737,
        "face": 197,
@@ -9535,7 +9580,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 68044,
+       "t": 56192,
        "lat": -28.363205,
        "lon": 30.6346,
        "face": 215,
@@ -9546,7 +9591,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 69422,
+       "t": 57362,
        "lat": -28.367518,
        "lon": 30.631605,
        "face": 239,
@@ -9557,7 +9602,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 71418,
+       "t": 59056,
        "lat": -28.373615,
        "lon": 30.627452,
        "face": 241,
@@ -9568,7 +9613,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 73527,
+       "t": 60846,
        "lat": -28.380332,
        "lon": 30.623636,
        "face": 243,
@@ -9579,7 +9624,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 75664,
+       "t": 62660,
        "lat": -28.387127,
        "lon": 30.619787,
        "face": 244,
@@ -9590,7 +9635,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 76414,
+       "t": 63297,
        "lat": -28.389522,
        "lon": 30.61845,
        "face": 244,
@@ -9601,7 +9646,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 77300,
+       "t": 64049,
        "lat": -28.392347,
        "lon": 30.616875,
        "face": 244,
@@ -9615,19 +9660,19 @@
      "named": [],
      "alpha": [
       [
-       66400,
+       54797,
        0
       ],
       [
-       66800,
+       55802,
        1
       ],
       [
-       76700,
+       63147,
        1
       ],
       [
-       77300,
+       64049,
        0
       ]
      ]
@@ -9640,7 +9685,7 @@
      "sized": "figure",
      "keys": [
       {
-       "t": 71120,
+       "t": 58344,
        "lat": -28.357589,
        "lon": 30.652667,
        "face": 232,
@@ -9650,7 +9695,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 71823,
+       "t": 58993,
        "lat": -28.359537,
        "lon": 30.650944,
        "face": 227,
@@ -9661,7 +9706,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 72882,
+       "t": 59971,
        "lat": -28.36192,
        "lon": 30.648042,
        "face": 174,
@@ -9672,7 +9717,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 73375,
+       "t": 60426,
        "lat": -28.360556,
        "lon": 30.646961,
        "face": 154,
@@ -9683,7 +9728,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 73729,
+       "t": 60752,
        "lat": -28.360553,
        "lon": 30.64533,
        "face": 187,
@@ -9694,7 +9739,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 74416,
+       "t": 61387,
        "lat": -28.361079,
        "lon": 30.642556,
        "face": 198,
@@ -9705,7 +9750,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 75441,
+       "t": 62333,
        "lat": -28.362518,
        "lon": 30.638761,
        "face": 197,
@@ -9716,7 +9761,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 76455,
+       "t": 63269,
        "lat": -28.363264,
        "lon": 30.634647,
        "face": 215,
@@ -9727,7 +9772,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 77300,
+       "t": 64049,
        "lat": -28.365933,
        "lon": 30.632785,
        "face": 239,
@@ -9741,19 +9786,19 @@
      "named": [],
      "alpha": [
       [
-       71120,
+       58344,
        0
       ],
       [
-       71520,
+       58761,
        1
       ],
       [
-       76700,
+       63147,
        1
       ],
       [
-       77300,
+       64049,
        0
       ]
      ]
@@ -9766,7 +9811,7 @@
      "sized": "figure",
      "keys": [
       {
-       "t": 72300,
+       "t": 59265,
        "lat": -28.357556,
        "lon": 30.652619,
        "face": 232,
@@ -9776,7 +9821,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 73003,
+       "t": 59938,
        "lat": -28.3595,
        "lon": 30.650899,
        "face": 227,
@@ -9787,7 +9832,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 74062,
+       "t": 60951,
        "lat": -28.361866,
        "lon": 30.648049,
        "face": 174,
@@ -9798,7 +9843,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 74555,
+       "t": 61423,
        "lat": -28.360507,
        "lon": 30.646988,
        "face": 154,
@@ -9809,7 +9854,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 74909,
+       "t": 61761,
        "lat": -28.360499,
        "lon": 30.645322,
        "face": 187,
@@ -9820,7 +9865,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 75596,
+       "t": 62419,
        "lat": -28.361028,
        "lon": 30.642537,
        "face": 198,
@@ -9831,7 +9876,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 76621,
+       "t": 63399,
        "lat": -28.362466,
        "lon": 30.638743,
        "face": 197,
@@ -9842,7 +9887,7 @@
        "ruling": "The row has them chase and kill the men who ran. How many figures, where and when are ours."
       },
       {
-       "t": 77300,
+       "t": 64049,
        "lat": -28.362927,
        "lon": 30.636101,
        "face": 191,
@@ -9856,19 +9901,19 @@
      "named": [],
      "alpha": [
       [
-       72300,
+       59265,
        0
       ],
       [
-       72700,
+       59644,
        1
       ],
       [
-       76700,
+       63147,
        1
       ],
       [
-       77300,
+       64049,
        0
       ]
      ]
@@ -9881,7 +9926,7 @@
      "sized": "figure",
      "keys": [
       {
-       "t": 66400,
+       "t": 54797,
        "lat": -28.364778,
        "lon": 30.633599,
        "face": 239,
@@ -9891,7 +9936,7 @@
        "ruling": "The row has many slain on the banks. How many figures, where and when are ours."
       },
       {
-       "t": 67315,
+       "t": 55495,
        "lat": -28.367565,
        "lon": 30.631693,
        "face": 239,
@@ -9902,7 +9947,7 @@
        "ruling": "The row has many slain on the banks. How many figures, where and when are ours."
       },
       {
-       "t": 69312,
+       "t": 57018,
        "lat": -28.373658,
        "lon": 30.627541,
        "face": 241,
@@ -9913,7 +9958,7 @@
        "ruling": "The row has many slain on the banks. How many figures, where and when are ours."
       },
       {
-       "t": 71421,
+       "t": 58627,
        "lat": -28.380372,
        "lon": 30.623728,
        "face": 243,
@@ -9924,7 +9969,7 @@
        "ruling": "The row has many slain on the banks. How many figures, where and when are ours."
       },
       {
-       "t": 73557,
+       "t": 60257,
        "lat": -28.387167,
        "lon": 30.619879,
        "face": 244,
@@ -9935,7 +9980,7 @@
        "ruling": "The row has many slain on the banks. How many figures, where and when are ours."
       },
       {
-       "t": 74100,
+       "t": 60671,
        "lat": -28.388898,
        "lon": 30.618912,
        "face": 244,
@@ -9946,7 +9991,7 @@
        "ruling": "The row has many slain on the banks. How many figures, where and when are ours."
       },
       {
-       "t": 77300,
+       "t": 64049,
        "lat": -28.389466,
        "lon": 30.618594,
        "face": 244,
@@ -9960,19 +10005,19 @@
      "named": [],
      "alpha": [
       [
-       66400,
+       54797,
        0
       ],
       [
-       66800,
+       55802,
        1
       ],
       [
-       76700,
+       63147,
        1
       ],
       [
-       77300,
+       64049,
        0
       ]
      ]
@@ -10017,8 +10062,8 @@
      "states": [
       {
        "kind": "bent",
-       "from": 36800,
-       "to": 39000,
+       "from": 31201,
+       "to": 32851,
        "line": [
         [
          -28.350069,
@@ -10054,8 +10099,8 @@
       },
       {
        "kind": "broken",
-       "from": 39200,
-       "to": 39500,
+       "from": 32918,
+       "to": 33116,
        "gap": [
         0.13,
         0.24
@@ -10065,8 +10110,8 @@
       },
       {
        "kind": "broken",
-       "from": 39500,
-       "to": 39800,
+       "from": 33116,
+       "to": 33315,
        "gap": [
         0.36,
         0.52
@@ -10076,8 +10121,8 @@
       },
       {
        "kind": "broken",
-       "from": 39800,
-       "to": 40100,
+       "from": 33315,
+       "to": 33513,
        "gap": [
         0.62,
         0.7
@@ -10087,8 +10132,8 @@
       },
       {
        "kind": "broken",
-       "from": 40100,
-       "to": 40400,
+       "from": 33513,
+       "to": 33711,
        "gap": [
         0.82,
         0.92
@@ -10098,8 +10143,8 @@
       },
       {
        "kind": "fading",
-       "from": 40400,
-       "to": 41000,
+       "from": 33711,
+       "to": 34108,
        "row": "t-line-breaks"
       }
      ]
@@ -10174,8 +10219,8 @@
       ]
      ],
      "laid": [
-      2200,
-      7600
+      3081,
+      6927
      ],
      "ruling": "Traced from the wagon track on the army's 1879 survey map."
     },
@@ -10188,8 +10233,8 @@
      ],
      "row": "p4-camp-nnc2",
      "gone": [
-      115000,
-      117000
+      95918,
+      97188
      ],
      "ruling": "Ours. The army pillaged the camp and left it by the evening. The marks come down while the map is far off."
     },
@@ -10202,8 +10247,8 @@
      ],
      "row": "p4-camp-nnc1",
      "gone": [
-      115000,
-      117000
+      95918,
+      97188
      ],
      "ruling": "Ours. The army pillaged the camp and left it by the evening. The marks come down while the map is far off."
     },
@@ -10216,8 +10261,8 @@
      ],
      "row": "p4-camp-24-2",
      "gone": [
-      115000,
-      117000
+      95918,
+      97188
      ],
      "ruling": "Ours. The army pillaged the camp and left it by the evening. The marks come down while the map is far off."
     },
@@ -10230,8 +10275,8 @@
      ],
      "row": "p4-camp-ra",
      "gone": [
-      115000,
-      117000
+      95918,
+      97188
      ],
      "ruling": "Ours. The army pillaged the camp and left it by the evening. The marks come down while the map is far off."
     },
@@ -10244,8 +10289,8 @@
      ],
      "row": "p4-camp-mounted",
      "gone": [
-      115000,
-      117000
+      95918,
+      97188
      ],
      "ruling": "Ours. The army pillaged the camp and left it by the evening. The marks come down while the map is far off."
     },
@@ -10258,8 +10303,8 @@
      ],
      "row": "p4-camp-24-1",
      "gone": [
-      115000,
-      117000
+      95918,
+      97188
      ],
      "ruling": "Ours. The army pillaged the camp and left it by the evening. The marks come down while the map is far off."
     },
@@ -10321,12 +10366,12 @@
       ]
      ],
      "laid": [
-      66600,
-      70200
+      55801,
+      57892
      ],
      "gone": [
-      76300,
-      77500
+      62546,
+      64350
      ],
      "row": "u-fugitives",
      "ruling": "The ravine is traced from the survey. The way on to the river and the place where it meets it are ours."
@@ -10342,8 +10387,8 @@
      "size": 15,
      "labels": [
       [
-       1000,
-       20600
+       1500,
+       16894
       ]
      ]
     },
@@ -10356,16 +10401,16 @@
      "size": 15,
      "labels": [
       [
-       45400,
-       65200
+       37923,
+       54038
       ],
       [
-       66100,
-       76200
+       55258,
+       62396
       ],
       [
-       105600,
-       112400
+       88042,
+       93320
       ]
      ]
     },
@@ -10378,8 +10423,8 @@
      "size": 15,
      "labels": [
       [
-       21400,
-       39000
+       18031,
+       32738
       ]
      ],
      "wideLabel": true
@@ -10393,8 +10438,8 @@
      "size": 14,
      "labels": [
       [
-       114200,
-       120700
+       95274,
+       101000
       ]
      ],
      "beside": true
@@ -10408,8 +10453,8 @@
      "size": 14,
      "labels": [
       [
-       121300,
-       129200
+       101225,
+       106887
       ]
      ]
     },
@@ -10422,8 +10467,8 @@
      "size": 14,
      "labels": [
       [
-       131600,
-       134000
+       109294,
+       111700
       ]
      ]
     },
@@ -10436,12 +10481,12 @@
      "size": 13,
      "labels": [
       [
-       1000,
-       10700
+       1500,
+       9243
       ],
       [
-       49100,
-       65200
+       40282,
+       54038
       ]
      ]
     },
@@ -10458,8 +10503,8 @@
      "size": 13,
      "labels": [
       [
-       90800,
-       94200
+       76026,
+       78990
       ]
      ]
     },
@@ -10472,8 +10517,8 @@
      "size": 13,
      "labels": [
       [
-       11400,
-       20600
+       10297,
+       16894
       ]
      ],
      "wideLabel": true
@@ -10487,8 +10532,8 @@
      "size": 13,
      "labels": [
       [
-       21400,
-       44500
+       18031,
+       37008
       ]
      ]
     },
@@ -10501,8 +10546,8 @@
      "size": 13,
      "labels": [
       [
-       1000,
-       10700
+       1500,
+       9243
       ]
      ],
      "wideLabel": true
@@ -10516,8 +10561,8 @@
      "size": 13,
      "labels": [
       [
-       105600,
-       112400
+       88042,
+       93320
       ]
      ]
     },
@@ -10530,8 +10575,8 @@
      "size": 12,
      "labels": [
       [
-       6200,
-       10700
+       5689,
+       9243
       ]
      ]
     },
@@ -10544,8 +10589,8 @@
      "size": 12.5,
      "labels": [
       [
-       14300,
-       20600
+       12390,
+       16894
       ]
      ],
      "wideLabel": true
@@ -10559,8 +10604,8 @@
      "size": 13,
      "labels": [
       [
-       70700,
-       76500
+       58025,
+       62847
       ]
      ]
     },
@@ -10573,8 +10618,8 @@
      "size": 13,
      "labels": [
       [
-       117400,
-       120700
+       97447,
+       101000
       ]
      ]
     },
@@ -10587,8 +10632,8 @@
      "size": 13,
      "labels": [
       [
-       126300,
-       129200
+       104881,
+       106887
       ]
      ]
     },
@@ -10601,8 +10646,8 @@
      "size": 17,
      "labels": [
       [
-       126900,
-       129200
+       105403,
+       106887
       ]
      ],
      "wideLabel": true
@@ -10619,8 +10664,8 @@
      "face": 50,
      "row": "p4-guns-1pm",
      "gone": [
-      40400,
-      43000
+      33711,
+      35483
      ]
     }
    ],
@@ -10637,16 +10682,16 @@
      "label": "Durnford",
      "labels": [
       [
-       14800,
-       20600
+       13225,
+       16894
       ],
       [
-       45400,
-       65200
+       37923,
+       54038
       ],
       [
-       77200,
-       93500
+       63899,
+       78394
       ]
      ],
      "badgeEnds": true,
@@ -10669,8 +10714,8 @@
      ],
      "named": [
       [
-       21400,
-       43000
+       18031,
+       35483
       ]
      ]
     },
@@ -10682,8 +10727,8 @@
      ],
      "named": [
       [
-       47500,
-       52000
+       39191,
+       42879
       ]
      ]
     }
@@ -10692,17 +10737,17 @@
     {
      "kind": "gunfire",
      "gun": "guns-one",
-     "from": 1500,
+     "from": 2250,
      "every": 1900,
-     "count": 18
+     "count": 14
     },
     {
      "kind": "fire",
      "weapon": "musket",
      "piece": "co-north",
      "target": "mbonambi",
-     "from": 500,
-     "ms": 35500,
+     "from": 750,
+     "ms": 29330,
      "row": "u-line-engaged"
     },
     {
@@ -10721,8 +10766,8 @@
        30.658469
       ]
      ],
-     "from": 52600,
-     "ms": 44400,
+     "from": 43597,
+     "ms": 38279,
      "row": "c-sun-nokenke",
      "ruling": "The row has smoke over the camp. Where it lies is ours."
     },
@@ -10746,8 +10791,8 @@
        30.654692
       ]
      ],
-     "from": 59400,
-     "ms": 38600,
+     "from": 49591,
+     "ms": 32900,
      "row": "c-wings-meet-mitford",
      "ruling": "The row has smoke over the camp. Where it lies is ours."
     }
@@ -11093,58 +11138,58 @@
      },
      {
       "view": "field",
-      "from": 1800,
-      "to": 5000
+      "from": 1525,
+      "to": 4725
      },
      {
       "view": "horn",
-      "from": 10400,
-      "to": 11700
+      "from": 8800,
+      "to": 10800
      },
      {
       "view": "slope",
-      "from": 20400,
-      "to": 21700
+      "from": 16500,
+      "to": 18500
      },
      {
       "view": "line",
-      "from": 35100,
-      "to": 36500
+      "from": 29100,
+      "to": 31100
      },
      {
       "view": "stand",
-      "from": 44300,
-      "to": 45700
+      "from": 36230,
+      "to": 38230
      },
      {
       "view": "river",
-      "from": 64900,
-      "to": 66400
+      "from": 53700,
+      "to": 55700
      },
      {
       "view": "camp-stand",
-      "from": 76200,
-      "to": 77500
+      "from": 62400,
+      "to": 64400
      },
      {
       "view": "fallen",
-      "from": 94300,
-      "to": 95800
+      "from": 79100,
+      "to": 81100
      },
      {
       "view": "quiet",
-      "from": 101500,
-      "to": 104000
+      "from": 84058,
+      "to": 86558
      },
      {
       "view": "far",
-      "from": 112400,
-      "to": 114200
+      "from": 93300,
+      "to": 95300
      },
      {
       "view": "quiet",
-      "from": 129200,
-      "to": 131500
+      "from": 106900,
+      "to": 109200
      }
     ],
     "tilt": [
@@ -11154,16 +11199,16 @@
        1
       ],
       "out": [
-       133999,
-       134000
+       111699,
+       111700
       ]
      }
     ],
     "narrow": 0.8
    },
    "shade": {
-    "from": 52400,
-    "to": 64000,
+    "from": 43500,
+    "to": 52754,
     "row": "c-sun-nokenke",
     "ruling": "How dark the ground goes is ours, and so is when it comes back."
    },
@@ -11175,17 +11220,17 @@
      "bare": true,
      "named": [
       [
-       115000,
-       120700
+       95812,
+       101000
       ]
      ],
      "alpha": [
       [
-       120700,
+       101000,
        1
       ],
       [
-       121700,
+       101686,
        0
       ]
      ],
@@ -11196,7 +11241,7 @@
         -28.3516815,
         30.6516588
        ],
-       "t": 114800,
+       "t": 95699,
        "row": "p-reserve-isandlwana"
       },
       {
@@ -11205,7 +11250,7 @@
         -28.3579293,
         30.536453
        ],
-       "t": 119200,
+       "t": 98617,
        "row": "p-reserve-rorkes-drift"
       }
      ]
@@ -11217,17 +11262,17 @@
      "bare": true,
      "named": [
       [
-       122000,
-       129000
+       101722,
+       106692
       ]
      ],
      "alpha": [
       [
-       129000,
+       106697,
        1
       ],
       [
-       130000,
+       107690,
        0
       ]
      ],
@@ -11238,7 +11283,7 @@
         -28.378048,
         31.075462
        ],
-       "t": 121000,
+       "t": 101083,
        "row": "p-british-fort-evelyn"
       },
       {
@@ -11247,7 +11292,7 @@
         -28.3252778,
         31.4602778
        ],
-       "t": 126100,
+       "t": 104534,
        "row": "p-british-ulundi"
       }
      ]

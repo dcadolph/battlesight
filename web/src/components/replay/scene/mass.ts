@@ -147,11 +147,12 @@ const HELD_BACK = 0.27;
 
 /** massPoints returns a mass's outline in frame meters. Its front is uneven and runs in tongues that
  * ripple slowly. Held by fire, it breaks into lobes that lift and sink in turn, and the rest stays as
- * it was. Its rear trails out on the move and as it wavers. k is the piece's order in the chapter, which gives it its own shape. */
-export function massPoints(ch: Chapter, p: Piece, st: PieceAt, m: MassAt, t: number, k: number): Outline {
+ * it was. Its rear trails out on the move and as it wavers. k is the piece's order in the chapter, which
+ * gives it its own shape. With lifts off no lobe rises, which is where the front lies between its lifts. */
+export function massPoints(ch: Chapter, p: Piece, st: PieceAt, m: MassAt, t: number, k: number, lifts = true): Outline {
   const r = (st.face * Math.PI) / 180, ca = Math.cos(r), sa = Math.sin(r), hd = (st.depth / 2) * FULL, hl = st.len * FULL;
   const front: Pt[] = [], rear: Pt[] = [], loose = Math.max(st.waver, st.broken ? 1 : 0);
-  const rough = Math.min(st.depth, st.len / 2), all = lobesOf(k), lift = liftAt(k, t);
+  const rough = Math.min(st.depth, st.len / 2), all = lobesOf(k), now = liftAt(k, t), lift = lifts ? now : { ...now, up: 0 };
   for (let i = 0; i <= SIDES; i++) {
     const u = shareAt(i), x = u * hl, thick = thickAt(u), body = hd * thick, ends = 1 - Math.pow(Math.abs(2 * u), 4);
     const still = wave(u, k * 2 + 1), run = wave(u, k * 2 + 9, t);

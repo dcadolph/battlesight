@@ -119,6 +119,18 @@ test('one lobe lifts and sinks every two to three seconds, and not always the sa
   assert.ok(tops.length > 15 && which.size > 1);
 });
 
+test('with lifts off a held front stands still, never ahead of the one that lifts', () => {
+  const p = { ...body(), keys: [body().keys[0]], states: [{ kind: 'pinned', from: 0, to: 60000 }] } as Piece;
+  const front = (t: number, lifts: boolean) => { const st = pieceAt(f, ch, p, t); return leads(st, massPoints(ch, p, st, massAt(f, p, st, t), t, 2, lifts).front); };
+  const still = front(2000, false);
+  let most = 0;
+  for (let t = 2000; t < 14000; t += 100) {
+    assert.deepEqual(front(t, false), still);
+    front(t, true).forEach((v, i) => { assert.ok(v >= still[i] - 1e-9); most = Math.max(most, v - still[i]); });
+  }
+  assert.ok(most > 5, `a lobe lifts ${most.toFixed(1)} m`);
+});
+
 test('fire takes hold over its ramp and lets go the same way', () => {
   const p = { ...body(), states: [{ kind: 'pinned', from: 1000, to: 5000 }] } as Piece;
   assert.equal(pinnedAt(p, 1000), 0);

@@ -920,10 +920,11 @@ export class Drawer {
     }
   }
 
-  /** note keeps a body's outline on screen, for the labels to stand by and keep off. */
-  note(ring: Pt[], side: string, alpha: number): void {
+  /** note keeps a body's outline on screen, for the labels to stand by and keep off. by is the outline
+   * they stand by, where it is not the one drawn. */
+  note(ring: Pt[], side: string, alpha: number, by?: Pt[]): void {
     const o = alpha > 0.02 ? this.ring(ring) : [];
-    if (this.owner !== undefined) this.mark(this.owner, side, o, alpha);
+    if (this.owner !== undefined) this.mark(this.owner, side, by && o.length ? this.ring(by) : o, alpha);
     if (alpha > 0.3) {
       if (o.length) this.outlines.push(o);
       if (this.owner !== undefined) this.ownerOf.set(o, this.owner);
@@ -1929,7 +1930,9 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
     if (p.kind === 'mass') {
       const m = massAt(f, p, st, t), pts = massPoints(ch, p, st, m, t, k), loose = looseAt(p, t);
       // People spread over the ground leave room for a name among them, so they do not keep it off.
-      if (loose < FRAYED) d.note([...pts.front, ...pts.rear.slice().reverse()], p.side, al);
+      // Names stand by the front with no lobe up, so one that lifts for a second never moves a name.
+      const ringOf = (o: Outline): Pt[] => [...o.front, ...o.rear.slice().reverse()];
+      if (loose < FRAYED) d.note(ringOf(pts), p.side, al, m.pin > 0 ? ringOf(massPoints(ch, p, st, m, t, k, false)) : undefined);
       const foes = loose > 0 ? line.filter((q) => q.side !== p.side && q.kind !== 'mass').map((q) => { const s = states.get(q.id)!; return { ...s, hold: s.alpha }; }) : [];
       drawMass(d, pts, st, m, { ink: st.surrendered ? [196, 190, 182] : sideInk(scene, p.side), alpha: st.broken ? al * 0.85 : al, soft: !!p.soft, seed: k, over: masses, loose, foes }, t);
       if (rally > 0) d.edge(pts.front, `rgba(255,255,255,${al * rally})`, 3);

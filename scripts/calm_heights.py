@@ -14,7 +14,7 @@ the stage reads: the field at zoom 14, and a wider and wider ground above it.
 
 A field by the sea takes the place of open water too. The sea stays level, and every low place behind
 the shore, a marsh or a modern salt pan, stands just over it, so the shore draws as one clean line. The
-zooms wide enough to show a whole country keep the shared heights.
+zooms wide enough to show a whole country keep the shared heights on land, and take the same level sea.
 
 It needs numpy and Pillow, and prints how far the ground moved:
 
@@ -46,8 +46,16 @@ STEP, LIFT, GRAIN = 8 / 255, 0.3, 0.45
 
 # SHORE_M is the lowest a place behind the shore stands, over the height the stage's water fades out at.
 # EDGE_M is how far the step at the shore is evened. PIER_M is the width under which a strip in the sea is
-# a modern pier and goes. WIDEST is the widest zoom whose sea is found.
+# a modern pier and goes. WIDEST is the widest zoom whose flat ground is evened.
 SHORE_M, EDGE_M, PIER_M, WIDEST = 1.7, 25, 120, 10
+
+# DEEP_M is the depth that tells the sea from a salt basin inland, which never reaches it. Land that stands
+# straight out of water LOST_M deep is a fault in the survey.
+DEEP_M, LOST_M = 50, 2500
+
+# GAP_M is the width of the narrowest opening that lets the sea in behind the shore. The mouth of a modern
+# harbor or a salt pan is narrower.
+GAP_M = 500
 
 # FINE is the part of a meter the field's heights are kept to, and COARSE the wide zooms' part. The grain
 # hides a step that small, and the pictures come out far smaller.
@@ -55,7 +63,7 @@ FINE, COARSE = 16, 2
 
 # GROW is how many tiles past the field each zoom reaches, so a wide or a tilted view stays on the
 # folder's own ground.
-GROW = {14: 1, 13: 2, 12: 2}
+GROW = {14: 1, 13: 2, 12: 2, 7: 3, 6: 2}
 
 
 def spread(grid, pixels):
@@ -85,6 +93,20 @@ def calm(grid, pixel, zoom, land):
     return evened if land is None else land * np.maximum(evened, SHORE_M)
 
 
+def dry_land(grid, pixel, start=None):
+    """Returns where the ground is land. pixel is the meters in one. The sea is the water at start, a row
+    and a column, and any other water that reaches DEEP_M, as far as openings of GAP_M carry it."""
+    lost = level((grid < -LOST_M).astype(float), 3) > 0.5
+    water, reach = (grid <= 0) | lost, round(GAP_M / 2 / pixel)
+    broad = Image.fromarray((level(water.astype(float), reach) > 0.999).astype(np.uint8)).copy()
+    deep = zip(*(v.tolist() for v in np.nonzero(grid < -DEEP_M)))
+    for row, col in [*([start] if start else []), *deep]:
+        if broad.getpixel((col, row)) == 1:
+            ImageDraw.floodfill(broad, (col, row), 2)
+    sea = level((np.asarray(broad) == 2).astype(float), reach) > 0.001
+    return ~(water & sea)
+
+
 def shore(ground, sea):
     """Returns the share of land at each pixel of the ground, given a place on the open sea."""
     row, col = (int(v) for v in ground.pixels(*sea))
@@ -93,9 +115,7 @@ def shore(ground, sea):
         return np.ones(ground.grid.shape)
     if ground.grid[row, col] > 0:
         sys.exit(f'the place on the sea stands {ground.grid[row, col]:.1f} m over it at zoom {ground.zoom}')
-    water = Image.fromarray((ground.grid <= 0).astype(np.uint8)).copy()
-    ImageDraw.floodfill(water, (col, row), 2)
-    land, reach = np.asarray(water) != 2, round(PIER_M / 2 / ground.pixel)
+    land, reach = dry_land(ground.grid, ground.pixel, (row, col)), round(PIER_M / 2 / ground.pixel)
     if reach:
         core = level(land.astype(float), reach) > 0.999
         land = land & (level(core.astype(float), reach + 1) > 0.001)
@@ -123,6 +143,8 @@ def main(argv):
         evened = ground.grid
         if zoom >= WIDEST:
             evened = calm(ground.grid, ground.pixel, zoom, shore(ground, sea) if sea else None)
+        elif sea:
+            evened = dry_land(ground.grid, ground.pixel) * np.maximum(ground.grid, SHORE_M)
         part = FINE if zoom >= WIDEST else COARSE
         kept = np.round(evened * part) / part
         for x in range(left, right + 1):

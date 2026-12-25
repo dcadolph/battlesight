@@ -10726,7 +10726,7 @@
             {
               "kind": "fight",
               "from": 74600,
-              "to": 101100,
+              "to": 102400,
               "row": "rt-rice-vincent"
             }
           ],
@@ -10811,7 +10811,7 @@
               "row": "rt-chamberlain-refuse"
             },
             {
-              "t": 102000,
+              "t": 100900,
               "lat": 39.789472,
               "lon": -77.236139,
               "face": -150,
@@ -10820,7 +10820,7 @@
               "row": "rt-chamberlain-refuse"
             },
             {
-              "t": 105000,
+              "t": 103900,
               "lat": 39.78905,
               "lon": -77.23625,
               "face": -120,
@@ -10867,7 +10867,7 @@
             {
               "kind": "fight",
               "from": 77600,
-              "to": 102000,
+              "to": 102400,
               "row": "rt-chamberlain-bayonet"
             }
           ],
@@ -10936,7 +10936,7 @@
             {
               "kind": "fight",
               "from": 86300,
-              "to": 101100,
+              "to": 102400,
               "row": "rt-weed-tablet"
             }
           ],
@@ -11249,7 +11249,7 @@
               "row": "rt-rice-vincent"
             },
             {
-              "t": 101100,
+              "t": 102400,
               "lat": 39.7907,
               "lon": -77.2386,
               "face": 40,
@@ -11258,7 +11258,7 @@
               "row": "rt-rice-vincent"
             },
             {
-              "t": 105700,
+              "t": 107000,
               "lat": 39.788,
               "lon": -77.2432,
               "face": 200,
@@ -11268,7 +11268,7 @@
               "ease": "linear"
             },
             {
-              "t": 106700,
+              "t": 108000,
               "lat": 39.788,
               "lon": -77.2432,
               "face": 200,
@@ -11296,13 +11296,13 @@
             {
               "kind": "fight",
               "from": 74600,
-              "to": 101100,
+              "to": 102400,
               "row": "rt-rice-vincent"
             },
             {
               "kind": "waver",
-              "from": 101100,
-              "to": 106700,
+              "from": 102400,
+              "to": 108000,
               "ramp": 800,
               "row": "rt-vincent-tablet"
             }
@@ -11379,7 +11379,7 @@
               "ease": "march"
             },
             {
-              "t": 101000,
+              "t": 102400,
               "lat": 39.78855,
               "lon": -77.23585,
               "face": 60,
@@ -11388,7 +11388,7 @@
               "row": "rt-chamberlain-bayonet"
             },
             {
-              "t": 103000,
+              "t": 104400,
               "lat": 39.7873,
               "lon": -77.2388,
               "face": 230,
@@ -11398,7 +11398,7 @@
               "ease": "linear"
             },
             {
-              "t": 107000,
+              "t": 108400,
               "lat": 39.7862,
               "lon": -77.244,
               "face": 200,
@@ -11408,7 +11408,7 @@
               "ease": "linear"
             },
             {
-              "t": 107700,
+              "t": 109100,
               "lat": 39.7862,
               "lon": -77.244,
               "face": 200,
@@ -11436,13 +11436,13 @@
             {
               "kind": "fight",
               "from": 77600,
-              "to": 101000,
+              "to": 102400,
               "row": "rt-chamberlain-bayonet"
             },
             {
               "kind": "broken",
-              "from": 101000,
-              "to": 107700,
+              "from": 102400,
+              "to": 109100,
               "row": "rt-oates-report",
               "named": true
             }
@@ -11454,7 +11454,7 @@
             ],
             [
               100900,
-              107900
+              109300
             ]
           ]
         }
@@ -11653,8 +11653,8 @@
             },
             {
               "kind": "bent",
-              "from": 102000,
-              "to": 105000,
+              "from": 100900,
+              "to": 103900,
               "line": [
                 [
                   39.791,
@@ -12073,7 +12073,7 @@
           "piece": "vincent",
           "target": "law",
           "from": 74600,
-          "ms": 26500,
+          "ms": 27800,
           "row": "fire-vincent-law"
         },
         {
@@ -12082,7 +12082,7 @@
           "piece": "twentieth-maine",
           "target": "fifteenth-alabama",
           "from": 77600,
-          "ms": 23400,
+          "ms": 24800,
           "row": "fire-vincent-law"
         },
         {
@@ -12121,7 +12121,7 @@
           "piece": "weed",
           "target": "law",
           "from": 86300,
-          "ms": 14800,
+          "ms": 16100,
           "row": "fire-weed-48al"
         }
       ],

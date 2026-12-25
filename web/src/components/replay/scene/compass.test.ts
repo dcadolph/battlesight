@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { EDGE_IN_MS, EDGE_OUT_MS, edgesFor, edgeToward, edgeWordAlpha, eastOf, namesDirection, nextEdgeSpot } from './compass.ts';
+import { eastOf, EDGE_IN_MS, EDGE_OUT_MS, edgesFor, edgeToward, edgeWordAlpha, namesDirection, nextEdgeSpot, shareEdges } from './compass.ts';
 
 test('east and west lie on the edges a camera at each bearing puts them', () => {
   const cases: [string, number, string, string][] = [
@@ -64,4 +64,12 @@ test('an edge word follows the sentences it is asked for', () => {
   const ss = [{ at: 1000, text: 'Guns on the hill fire.' }, { at: 5000, text: 'They go east.' }];
   assert.equal(edgeWordAlpha(ss, 3000, (i) => i === 0), 1);
   assert.equal(edgeWordAlpha(ss, 9000, (i) => i === 0), 0);
+});
+
+test('places past one edge share a word, and places past others keep their own', () => {
+  const texas = { name: 'TEXAS', edge: 'top' as const, a: 0.4 }, mccook = { name: 'MCCOOK', edge: 'top' as const, a: 1 };
+  const inland = { name: 'COLLEVILLE', edge: 'left' as const, a: 1 };
+  assert.deepEqual(shareEdges([texas, inland, mccook]), [{ name: 'TEXAS, MCCOOK', edge: 'top', a: 1 }, inland]);
+  assert.deepEqual(texas, { name: 'TEXAS', edge: 'top', a: 0.4 }, 'the list given is left alone');
+  assert.deepEqual(shareEdges([]), []);
 });

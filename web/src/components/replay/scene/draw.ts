@@ -8,8 +8,8 @@ import { cutLine, inView } from './behind';
 import { bodyPoints, firingAt, firingGap, frontPoint } from './body';
 import type { Outline } from './body';
 import { cardAlpha, cardEnd, cardFrames, cardShift } from './card';
-import { EDGE_COVER_MS, edgesFor, edgeToward, edgeWordAlpha, nextEdgeSpot } from './compass';
-import type { Edge, EdgeSpot } from './compass';
+import { EDGE_COVER_MS, edgesFor, edgeToward, edgeWordAlpha, nextEdgeSpot, shareEdges } from './compass';
+import type { Edge, EdgeName, EdgeSpot } from './compass';
 import { drawHeldLines } from './draw-held';
 import { heldInk, type HeldRun, heldView } from './held';
 import { HIDDEN, isSaid, SAID_PLACE_RANK, SAID_RANK, SAID_TOWN_RANK, UNIT_RANK, WORKS_RANK } from './lookahead';
@@ -2119,16 +2119,18 @@ const EDGE_ARROWS: Record<Edge, string> = { left: '\u2190', right: '\u2192', top
 
 /** drawEdgeWords writes a faint WEST and EAST at the screen edges they lie toward while a sentence
  * names either, and the name of a place that asks for it while a sentence says it and it is out of
- * view, in the caption's type at low emphasis. Each tries spots along its edge and stands at the
- * first clear of the chrome, every label, each other, and every unit and work in bodies. West and east share a
- * row wherever one is clear for both. The whole word goes while anything covers part of it. */
+ * view, in the caption's type at low emphasis. On a phone, places past one edge share one word. Each
+ * tries spots along its edge, at the bottom in three rows down toward it, and stands at the first
+ * clear of the chrome, every label, each other, and every unit and work in bodies. West and east
+ * share a row wherever one is clear for both. The whole word goes while anything covers part of it. */
 function drawEdgeWords(d: Drawer, ch: Chapter, t: number, bearing: number, keep: Box[], bodies: Pt[][], fs: FrameState): void {
   const now = performance.now(), sides = edgesFor(bearing), said = placesIn(ch), dirs = edgeWordAlpha(ch.sentences, t);
   const list: { word: string; edge: Edge; a: number }[] = dirs > 0.01 ? [{ word: 'WEST', edge: sides.west, a: dirs }, { word: 'EAST', edge: sides.east, a: dirs }] : [];
-  for (const p of ch.places ?? []) {
+  const out = (ch.places ?? []).flatMap((p): EdgeName[] => {
     const a = p.edge ? edgeWordAlpha(ch.sentences, t, (i) => said[i].has(p.text)) : 0, edge = a > 0.01 ? edgeToward(d.PG(p.at), d.W, d.H) : null;
-    if (!edge) continue;
-    const name = p.text.toUpperCase();
+    return edge ? [{ name: p.text.toUpperCase(), edge, a }] : [];
+  });
+  for (const { name, edge, a } of d.phone ? shareEdges(out) : out) {
     list.push({ word: edge === 'left' ? `${EDGE_ARROWS.left} ${name}` : `${name} ${EDGE_ARROWS[edge]}`, edge, a });
   }
   const step = fs.labels.snap || !fs.edgeClock ? 1 : Math.min(1, (now - fs.edgeClock) / EDGE_COVER_MS);
@@ -2148,7 +2150,7 @@ function drawEdgeWords(d: Drawer, ch: Chapter, t: number, bearing: number, keep:
     const steps = [0, -1, 1, -2, 2, -3, 3].map((k) => k * (h + 10));
     const spots: Pt[] = edge === 'left' || edge === 'right'
       ? steps.map((s) => [edge === 'left' ? pad + w / 2 : d.W - pad - w / 2, d.H * 0.42 + s])
-      : steps.map((s) => [d.W / 2 + s * 2.5, edge === 'top' ? d.H * 0.2 : d.H * 0.66]);
+      : (edge === 'top' ? [0] : [0, 1, 2]).flatMap((row) => steps.map((s): Pt => [d.W / 2 + s * 2.5, edge === 'top' ? d.H * 0.2 : d.H * 0.66 + row * (h + 10)]));
     const boxes = spots.map(([x, y]): Box => [x - w / 2 - 4, y - h / 2, x + w / 2 + 4, y + h / 2]);
     const clear = boxes.map((b) => {
       const e = EDGE_CLEAR_PX, r: Box = [b[0] - e, b[1] - e, b[2] + e, b[3] + e];

@@ -47,6 +47,25 @@ export function edgeToward([x, y]: Pt, w: number, h: number): Edge | null {
   return edgeOf([(x - w / 2) / w, (y - h / 2) / h]);
 }
 
+/** EdgeName is a place an edge word names, the edge it lies past, and how strongly the word shows. */
+export interface EdgeName {
+  name: string;
+  edge: Edge;
+  a: number;
+}
+
+/** shareEdges joins places past the same edge into one word, in the order given, so two that lie
+ * close together do not stand one over the other. */
+export function shareEdges(names: EdgeName[]): EdgeName[] {
+  const out: EdgeName[] = [];
+  for (const n of names) {
+    const held = out.find((o) => o.edge === n.edge);
+    if (held) Object.assign(held, { name: `${held.name}, ${n.name}`, a: Math.max(held.a, n.a) });
+    else out.push({ ...n });
+  }
+  return out;
+}
+
 /** edgeWordAlpha returns how strongly an edge word shows at scene time t: in over EDGE_IN_MS as a
  * sentence that says it starts, and out over EDGE_OUT_MS once the next one starts. says picks those
  * sentences, by default the ones that name east or west. */

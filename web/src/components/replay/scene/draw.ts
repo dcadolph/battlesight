@@ -1049,6 +1049,8 @@ export function drawGround(d: Drawer, L: LabelLayer, ch: Chapter, t: number, f: 
     const at = d.PG(p.at), [x, y] = p.words ? d.PG(p.words) : at;
     const alpha = windowAlpha(p.labels, t, PLACE_FADE_MS, ch.endMs);
     if (alpha <= 0 || !(x > -80 && x < d.W + 80 && y > -20 && y < d.H + 20)) continue;
+    // Out of view, a place that asks for an edge word has only that, never its name on the map too.
+    if (p.edge && edgeToward(at, d.W, d.H)) continue;
     const o: LabelOpts = { serif: true, caps: true, size: p.size, alpha, tie: p.words && at }, spoken = !!said?.has(p.text);
     if (spoken || (!p.words && L.view)) Object.assign(o, placeRoom(d, p.text, o, spoken));
     L.add(d, p.text, x, y, o, spoken ? SAID_PLACE_RANK : PLACE_RANK);

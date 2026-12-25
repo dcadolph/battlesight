@@ -77,12 +77,17 @@ var (
 	// sceneMusketKinds lists the bodies that trade small-arms fire on the musket engine: the line
 	// era's foot and horse, a mass, and the kit's rifle companies and the works they fight.
 	sceneMusketKinds = []string{"foot", "horse", "mass", "company", "strongpoint"}
-	// sceneMassPersonM2 is the ground each person in a mass covers, in square meters: open order,
-	// about 5 m from the next. Every mass is drawn at this one scale, so two can be compared.
-	sceneMassPersonM2 = 25.0
+	// sceneMassPersonM2 is the ground each person in a mass may cover, in square meters: 15 where
+	// it sits and waits, and 50, about 7 m from the next, where it comes on or is held by fire.
+	// Both are the engine's, since no source gives a spacing.
+	sceneMassPersonM2 = []float64{15, 50}
 	// sceneMassSlack is how far a mass's key may be from the ground its strength covers, as a share
 	// of that ground, so a key may be written in round meters.
 	sceneMassSlack = 0.05
+	// sceneMassApart is how far apart the ground a person covers in two masses may be at one
+	// moment, as a share of the larger. It leaves room for both to be written in round meters and
+	// to open out at once in two shapes.
+	sceneMassApart = 0.15
 	// sceneMusketPrecisions lists how finely a musket fire's row must give its time: a report
 	// that places two bodies in contact at an hour.
 	sceneMusketPrecisions = []string{"minute", "hour"}
@@ -190,6 +195,7 @@ func ValidateScene(in SceneCheck) []SceneProblem {
 		checkPersons(ch, add)
 		checkLabels(ch, add)
 		checkShape(ch, add)
+		checkMassScale(ch, add)
 		checkWorkLines(sc, ch, add)
 		checkHeldLines(frame, sc, ch, add)
 		checkEffects(sc, ch, add)
@@ -1092,8 +1098,8 @@ func checkShape(ch Chapter, add adder) {
 }
 
 // checkMass applies S12 to a mass: it says how many people it holds, each key covers the ground they
-// take at the one scale, and it has no line to rock or to split. Only a mass has a strength, a soft
-// edge, or a pinned state.
+// take waiting or in the open, and it has no line to rock or to split. Only a mass has a strength,
+// a soft edge, or a pinned state.
 func checkMass(where string, p Piece, add adder) {
 	if p.Kind != "mass" {
 		if p.Strength != 0 || p.Soft {
@@ -1110,16 +1116,51 @@ func checkMass(where string, p Piece, add adder) {
 		add("S12", where, "a mass has strength %d; it needs how many people it holds", p.Strength)
 		return
 	}
-	want := float64(p.Strength) * sceneMassPersonM2
 	for i, k := range p.Keys {
-		if got := k.Len * k.Depth; math.Abs(got-want) > sceneMassSlack*want {
-			add("S12", where, "key %d covers %.0f m2; %d people cover %.0f", i, got, p.Strength, want)
+		got := k.Len * k.Depth / float64(p.Strength)
+		if !slices.ContainsFunc(sceneMassPersonM2, func(want float64) bool {
+			return math.Abs(got-want) <= sceneMassSlack*want
+		}) {
+			add("S12", where, "key %d gives each person %.1f m2; a mass gives 15 or 50", i, got)
 		}
 	}
 	for _, st := range p.States {
 		if st.Sway != 0 || st.Shards != 0 || st.Firing != nil {
 			add("S12", where, "state %s of a mass has sway, shards, or a firing part, which a line has",
 				st.Kind)
+		}
+	}
+}
+
+// checkMassScale applies S12 to a chapter's masses together: at every moment each person covers the
+// same ground in all that show, so their sizes can be compared by eye.
+func checkMassScale(ch Chapter, add adder) {
+	var masses []Piece
+	for _, p := range ch.Pieces {
+		if p.Kind == "mass" && p.Strength > 0 && len(p.Keys) > 0 {
+			masses = append(masses, p)
+		}
+	}
+	told := map[string]bool{}
+	for t := 0; t <= ch.EndMs; t += sceneSampleMs {
+		least, most, low, high := math.Inf(1), 0.0, "", ""
+		for _, p := range masses {
+			if alphaAt(p, t) < scenePresentAlpha {
+				continue
+			}
+			k := keyAt(p, t)
+			each := k.Len * k.Depth / float64(p.Strength)
+			if each < least {
+				least, low = each, p.ID
+			}
+			if each > most {
+				most, high = each, p.ID
+			}
+		}
+		where := ch.ID + "/" + low + "+" + high
+		if most-least > sceneMassApart*most && !told[where] {
+			told[where] = true
+			add("S12", where, "at %d ms a person covers %.1f m2 in one mass and %.1f in the other", t, least, most)
 		}
 	}
 }

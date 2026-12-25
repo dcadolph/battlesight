@@ -593,7 +593,7 @@ func TestValidateMusket(t *testing.T) { //nolint:funlen // Test function.
 func makeMass(p *Piece) {
 	p.Kind, p.Strength = "mass", 2000
 	for i := range p.Keys {
-		p.Keys[i].Len, p.Keys[i].Depth = 400, 125
+		p.Keys[i].Len, p.Keys[i].Depth = 500, 200
 	}
 }
 
@@ -612,15 +612,15 @@ func TestValidateMass(t *testing.T) {
 			p.States = append(p.States, PieceState{Kind: "pinned", From: 11000, To: 14000, Ramp: 900})
 		},
 	}, { // Test 2: A key within a twentieth of its ground passes.
-		Change: func(p *Piece) { p.Keys[0].Depth = 130 },
+		Change: func(p *Piece) { p.Keys[0].Depth = 208 },
 	}, { // Test 3: S12 a mass with no strength.
 		WantRules: []string{"S12"}, Change: func(p *Piece) { p.Strength = 0 },
 	}, { // Test 4: S12 a mass with a strength under zero.
 		WantRules: []string{"S12"}, Change: func(p *Piece) { p.Strength = -2000 },
 	}, { // Test 5: S12 a key that covers too much ground.
-		WantRules: []string{"S12"}, Change: func(p *Piece) { p.Keys[1].Depth = 140 },
+		WantRules: []string{"S12"}, Change: func(p *Piece) { p.Keys[1].Depth = 225 },
 	}, { // Test 6: S12 a key that covers too little ground.
-		WantRules: []string{"S12"}, Change: func(p *Piece) { p.Keys[2].Len = 300 },
+		WantRules: []string{"S12"}, Change: func(p *Piece) { p.Keys[2].Len = 375 },
 	}, { // Test 7: S12 a fighting mass that fires from part of a line.
 		WantRules: []string{"S12"}, Change: func(p *Piece) { p.States[0].Firing = []float64{-0.5, 0} },
 	}, { // Test 8: S12 a wavering mass that rocks as a line does.
@@ -650,6 +650,8 @@ func TestValidateMass(t *testing.T) {
 			p.Kind, p.Strength = "foot", 0
 			p.States = append(p.States, PieceState{Kind: "pinned", From: 11000, To: 14000})
 		},
+	}, { // Test 16: A mass that waits close together and then opens out passes.
+		Change: func(p *Piece) { p.Keys[0].Len, p.Keys[0].Depth = 200, 150 },
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
@@ -666,6 +668,40 @@ func TestValidateMass(t *testing.T) {
 			}
 			if diff := cmp.Diff(test.WantRules, got, cmpopts.EquateEmpty()); diff != "" {
 				t.Errorf("rules mismatch (-want +got):\n%s\nproblems: %v", diff, ValidateScene(in))
+			}
+		})
+	}
+}
+
+// TestValidateMassScale checks that masses that show together give a person the same ground, and
+// that one that does not show is not compared.
+func TestValidateMassScale(t *testing.T) {
+	t.Parallel()
+	two := func(len2, depth2 float64, alpha [][2]float64) Chapter {
+		key := func(l, d float64) []Key { return []Key{{Len: l, Depth: d}} }
+		return Chapter{ID: "c", EndMs: 1000, Pieces: []Piece{
+			{ID: "a", Kind: "mass", Strength: 2000, Keys: key(500, 200)},
+			{ID: "b", Kind: "mass", Strength: 1000, Keys: key(len2, depth2), Alpha: alpha},
+			{ID: "line", Kind: "foot", Keys: key(100, 20)},
+		}}
+	}
+	tests := []struct {
+		Want    []string
+		Chapter Chapter
+	}{{ // Test 0: Half the people on half the ground passes.
+		Chapter: two(250, 200, nil),
+	}, { // Test 1: One that waits beside one in the open fails, once.
+		Want: []string{"c/b+a"}, Chapter: two(150, 100, nil),
+	}, { // Test 2: One that waits and does not show passes.
+		Chapter: two(150, 100, [][2]float64{{0, 0}}),
+	}}
+	for testNum, test := range tests {
+		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
+			t.Parallel()
+			var got []string
+			checkMassScale(test.Chapter, func(_, where, _ string, _ ...any) { got = append(got, where) })
+			if diff := cmp.Diff(test.Want, got); diff != "" {
+				t.Errorf("problems mismatch (-want +got):\n%s", diff)
 			}
 		})
 	}

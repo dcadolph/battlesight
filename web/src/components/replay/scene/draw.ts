@@ -956,8 +956,10 @@ export class Drawer {
       g.lineJoin = 'round'; g.strokeText(s, 0, 0); g.fillText(s, 0, 0);
     } else if (o.inside) {
       g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
-      g.lineWidth = 5; g.strokeStyle = o.inside; g.fillStyle = MASS_NAME_INK;
-      g.strokeText(s, 0, 0.5); g.fillText(s, 0, 0.5);
+      // The body's own color, laid wide and faint and then close and full, clears its grain softly.
+      g.strokeStyle = o.inside;
+      for (const [w, a] of INSIDE_CLEAR) { g.globalAlpha = (o.alpha ?? 1) * a; g.lineWidth = w; g.strokeText(s, 0, 0.5); }
+      g.globalAlpha = o.alpha ?? 1; g.fillStyle = MASS_NAME_INK; g.fillText(s, 0, 0.5);
     } else {
       const u = o.was?.u ?? 1, w = lerp(o.was ? g.measureText(o.was.text).width : 0, g.measureText(s).width, u) + 12, h = fs + 8;
       g.fillStyle = 'rgba(10,14,26,0.8)'; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, 4); g.fill();
@@ -969,6 +971,10 @@ export class Drawer {
     g.restore();
   }
 }
+
+/** INSIDE_CLEAR is the width in px and the strength of each stroke that clears the grain behind a name
+ * set inside a body, from the faint outer one to the full inner one. */
+const INSIDE_CLEAR: [number, number][] = [[17, 0.25], [13, 0.4], [9, 0.6], [5, 0.9]];
 
 /** TIE_DOT_PX is the size of the dot a tied name's line ends in. */
 const TIE_DOT_PX = 2.6;
@@ -1727,9 +1733,9 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
     // A body that has re-formed after breaking flashes its front once: the rally.
     const rally = rallyAt(p, ch.endMs, t);
     if (p.kind === 'mass') {
-      const m = massAt(f, ch, p, st, t), pts = massPoints(ch, p, st, m, t, k);
+      const m = massAt(f, p, st, t), pts = massPoints(ch, p, st, m, t, k);
       d.note([...pts.front, ...pts.rear.slice().reverse()], p.side, al);
-      drawMass(d, pts, st, m, { ink: st.surrendered ? [196, 190, 182] : sideInk(scene, p.side), alpha: st.broken ? al * 0.85 : al, soft: !!p.soft, seed: k, over: masses });
+      drawMass(d, pts, st, m, { ink: st.surrendered ? [196, 190, 182] : sideInk(scene, p.side), alpha: st.broken ? al * 0.85 : al, soft: !!p.soft, seed: k, over: masses }, t);
       if (rally > 0) d.edge(pts.front, `rgba(255,255,255,${al * rally})`, 3);
       continue;
     }
@@ -1905,7 +1911,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
     const mid = d.P(st.x, st.y);
     // A mass big enough on screen holds its name in its middle. A smaller one is named as a line is.
     if (p.kind === 'mass' && holdsName(d, st, d.labelBox(p.name, mid[0], mid[1], {}))) {
-      const ink = `rgba(${(st.surrendered ? [196, 190, 182] : sideInk(scene, p.side)).join(',')},0.86)`;
+      const ink = `rgba(${(st.surrendered ? [196, 190, 182] : sideInk(scene, p.side)).join(',')},1)`;
       L.add(d, p.name, mid[0], mid[1], { alpha: al, owner: p.id, id: `${p.id}-inside`, gone: !inFrame(mid, W, H, panels), inside: ink }, said?.has(p.name) ? SAID_RANK : UNIT_RANK);
       continue;
     }

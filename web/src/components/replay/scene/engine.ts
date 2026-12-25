@@ -127,7 +127,7 @@ interface Placed {
 }
 
 /** placeAt eases the piece between the keys around t. */
-function placeAt(f: Frame, keys: Key[], t: number): Placed {
+export function placeAt(f: Frame, keys: Key[], t: number): Placed {
   const flat = (k: Key): Placed => {
     const [x, y] = toXY(f, [k.lat, k.lon]);
     return { x, y, face: k.face, len: k.len, depth: k.depth };

@@ -6,10 +6,10 @@ import { inView } from './behind';
 import type { Outline } from './body';
 import type { Drawer } from './draw';
 import { noPaint } from './draw-kit';
-import { clamp, lerp } from './engine';
+import { clamp, hash, lerp } from './engine';
 import type { PieceAt } from './engine';
 import { inPoly, ptsBox } from './leads';
-import { FLECKS_MOST, flecksOf, type MassAt, ROUND, runnersOf, stepAt, thinned } from './mass';
+import { FLECKS_MOST, flecksOf, heldAt, liftAt, type MassAt, ROUND, runnersOf, stepAt } from './mass';
 
 type Pt = [number, number];
 type Box = [number, number, number, number];
@@ -22,16 +22,21 @@ const MASS_EDGE = '38,28,18';
 /** MASS_NAME_INK is the color of a name set inside a mass. */
 export const MASS_NAME_INK = `rgb(${MASS_EDGE})`;
 
-/** SEAM_PX is the ground left showing between two masses that touch. */
-const SEAM_PX = 3;
+/** SEAM_PX is the least and the most ground left showing between two masses that touch. */
+const SEAM_PX: [number, number] = [3.4, 6];
+/** SEAM_EDGE_PX is the dark edge drawn along that ground on the earlier mass. */
+const SEAM_EDGE_PX = 1.7;
+/** SEAM_NEAR_PX is how near a mass must come to another for the ground between them to be cleared. */
+const SEAM_NEAR_PX = 8;
 
-/** FLECK_AREA_PX is how many square px of a mass each fleck stands for, on a desk and on a phone. */
-const FLECK_AREA_PX: [number, number] = [30, 20];
+/** FLECK_AREA_PX is how many square px of a mass each fleck stands for, on a desk and on a phone. At
+ * these the grain covers about a fifth of the body, so its color reads. */
+const FLECK_AREA_PX: [number, number] = [53, 29];
 /** FLECKS_LEAST is the fewest flecks a mass draws. */
 const FLECKS_LEAST = 16;
 /** FLECK_PX and FLECK_HALF_PX are a fleck's length on the move and half its width. */
-const FLECK_PX: [number, number] = [8, 5.6];
-const FLECK_HALF_PX: [number, number] = [1.6, 1.15];
+const FLECK_PX: [number, number] = [7, 5];
+const FLECK_HALF_PX: [number, number] = [1.25, 0.95];
 
 /** RUN_OUT_PX is how far ahead the first people of a mass run, and TRAIL_PX how far back the last
  * ones trail. RUNNER_EVERY_PX is how much of its front each one stands for. */
@@ -59,18 +64,36 @@ function areaOf(o: Pt[]): number {
 /** boxesTouch reports whether two boxes come within r px of each other. */
 const boxesTouch = (a: Box, b: Box, r: number): boolean => a[0] - r < b[2] && b[0] - r < a[2] && a[1] - r < b[3] && b[1] - r < a[3];
 
-/** cutSeam clears a thin channel where a mass laps over ones already drawn, so ground shows between
- * them and they read as two. */
-function cutSeam(g: CanvasRenderingContext2D, d: Drawer, ring: Pt[], over: Pt[][], alpha: number): void {
+/** nearRing reports whether a point lies inside an outline or within r px of it. */
+function nearRing(p: Pt, ring: Pt[], r: number): boolean {
+  return inPoly(p, ring) || ring.some((a, i) => {
+    const b = ring[(i + 1) % ring.length], dx = b[0] - a[0], dy = b[1] - a[1];
+    const u = clamp(((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy || 1));
+    return Math.hypot(p[0] - a[0] - u * dx, p[1] - a[1] - u * dy) < r;
+  });
+}
+
+/** cutSeam clears an uneven channel where a mass meets ones already drawn, and gives the earlier one
+ * its dark edge along it, so ground shows between them and they read as two. */
+function cutSeam(g: CanvasRenderingContext2D, d: Drawer, ring: Pt[], look: MassLook): void {
   const box = ptsBox(ring);
-  for (const o of over) {
-    if (!boxesTouch(box, ptsBox(o), SEAM_PX)) continue;
+  for (const o of look.over) {
+    if (!boxesTouch(box, ptsBox(o), SEAM_NEAR_PX)) continue;
+    const near = ring.map((p) => nearRing(p, o, SEAM_NEAR_PX));
+    if (!near.some(Boolean)) continue;
+    // One stroke for each step of the outline that is near, each its own width.
+    const channel = (more: number) => ring.forEach((a, i) => {
+      const j = (i + 1) % ring.length;
+      if (!near[i] && !near[j]) return;
+      g.lineWidth = 2 * (lerp(SEAM_PX[0], SEAM_PX[1], hash(Math.floor(i / 3) + look.seed * 7)) + more);
+      g.beginPath(); g.moveTo(...a); g.lineTo(...ring[j]); g.stroke();
+    });
     g.save();
+    g.lineCap = 'round'; g.globalAlpha = look.alpha;
+    g.save(); d.trace([o], true); g.clip(); g.strokeStyle = `rgb(${MASS_EDGE})`; channel(SEAM_EDGE_PX); g.restore();
     g.globalCompositeOperation = 'destination-out';
-    // The earlier edge is drawn half outside its outline, so the cut takes in that half too.
-    d.trace([o], true); g.clip();
-    d.trace([ring], true);
-    g.globalAlpha = alpha; g.lineJoin = 'round'; g.lineWidth = 2 * (SEAM_PX + 1.2); g.stroke(); g.fill();
+    channel(0);
+    d.trace([o], true); g.clip(); d.trace([ring], true); g.fill();
     g.restore();
   }
 }
@@ -85,26 +108,24 @@ export interface MassLook {
   over: Pt[][];
 }
 
-/** drawMass draws one mass. The caller notes its outline for the labels first. */
-export function drawMass(d: Drawer, body: Outline, st: PieceAt, m: MassAt, look: MassLook): void {
+/** drawMass draws one mass at scene time t. The caller notes its outline for the labels first. */
+export function drawMass(d: Drawer, body: Outline, st: PieceAt, m: MassAt, look: MassLook, t: number): void {
   const g = d.g, { ink, alpha, seed } = look, desk = d.phone ? 1 : 0;
   if (noPaint.has(g)) return;
   const front = body.front.map(([x, y]) => d.P(x, y)), rear = body.rear.map(([x, y]) => d.P(x, y));
   const whole = [...front, ...rear].every((p) => inView(p, d.H));
   const ring = whole ? [...front, ...rear.slice().reverse()] : d.ring([...body.front, ...body.rear.slice().reverse()]);
   if (ring.length < 3) return;
-  cutSeam(g, d, ring, look.over, alpha);
-  look.over.push(ring);
-
+  
   const tint = (k: number, a: number) => `rgba(${ink.map((c) => Math.round(c * k)).join(',')},${a})`;
   const mid = front.length >> 1, [fx, fy] = front[mid], [rx, ry] = rear[mid];
-  let fill: string | CanvasGradient = tint(0.97, 0.92);
+  let fill: string | CanvasGradient = tint(0.98, 0.95);
   if (whole) {
-    // Thick at the front and thin behind. Fire thins the front.
+    // Thick at the front and thin behind.
     fill = g.createLinearGradient(rx, ry, fx, fy);
-    fill.addColorStop(0, tint(0.84, lerp(0.86, 0.5, m.go)));
-    fill.addColorStop(0.45, tint(0.95, 0.95 - 0.1 * m.pin));
-    fill.addColorStop(1, tint(1, 1 - 0.62 * m.pin));
+    fill.addColorStop(0, tint(0.88, lerp(0.92, 0.6, m.go)));
+    fill.addColorStop(0.45, tint(0.98, 0.97));
+    fill.addColorStop(1, tint(1, 1));
   }
   g.save();
   g.globalAlpha = alpha; g.lineJoin = 'round'; g.lineCap = 'round';
@@ -112,21 +133,25 @@ export function drawMass(d: Drawer, body: Outline, st: PieceAt, m: MassAt, look:
     // A place known from words alone has no hard edge: the body fades out over a few px.
     d.trace([ring], true);
     for (const [w, a] of [[15, 0.13], [10, 0.17], [5, 0.24]]) { g.lineWidth = w * (d.phone ? 0.65 : 1); g.strokeStyle = tint(0.94, a); g.stroke(); }
-    g.fillStyle = fill; g.fill();
   } else {
     d.trace([ring], true);
     g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 7; g.shadowOffsetX = 3; g.shadowOffsetY = 3.5;
     g.fillStyle = fill; g.fill(); g.shadowColor = 'transparent';
   }
+  // The soft edge and the shadow go down first, so the seam is cut through them as well.
+  cutSeam(g, d, ring, look);
+  look.over.push(ring);
+  d.trace([ring], true); g.fillStyle = fill; g.fill();
   if (whole) {
-    drawGrain(d, front, rear, areaOf(ring), st, m, seed);
+    const way = wayOf(d, st, m);
+    drawGrain(d, front, rear, areaOf(ring), way, m, seed, t);
     if (!look.soft) {
       d.trace([rear]); g.lineWidth = 1.3; g.strokeStyle = `rgba(${MASS_EDGE},${lerp(0.85, 0.5, m.go)})`; g.stroke();
-      d.trace([front]); g.lineWidth = lerp(2, 1.4, m.pin); g.strokeStyle = `rgba(${MASS_EDGE},${0.95 - 0.35 * m.pin})`; g.stroke();
+      d.trace([front]); g.lineWidth = 2; g.strokeStyle = `rgba(${MASS_EDGE},0.95)`; g.stroke();
     } else {
       d.trace([front]); g.setLineDash([2.5, 5]); g.lineWidth = 1.5; g.strokeStyle = `rgba(${MASS_EDGE},0.6)`; g.stroke(); g.setLineDash([]);
     }
-    drawRunners(d, front, rear, st, m, look, desk);
+    drawRunners(d, front, rear, st, way, m, look, desk);
   } else if (!look.soft) {
     d.trace([ring], true); g.lineWidth = 2.2; g.strokeStyle = `rgb(${MASS_EDGE})`; g.stroke();
   }
@@ -140,34 +165,38 @@ function wayOf(d: Drawer, st: PieceAt, m: MassAt): Pt {
   return [dx / n, dy / n];
 }
 
+/** within returns the screen point at share u across a mass and v from its rear, 0, to its front, 1. */
+function within(front: Pt[], rear: Pt[], u: number, v: number): Pt {
+  const s = Math.min(front.length - 1 - 1e-6, stepAt(u)), j = Math.floor(s), q = s - j;
+  return [0, 1].map((c) => lerp(lerp(rear[j][c], rear[j + 1][c], q), lerp(front[j][c], front[j + 1][c], q), v)) as Pt;
+}
+
 /** drawGrain fills a mass with its people, in one dark path and one pale. Each stands at a fixed
- * share of the body, so they move as it does, and each draws longer the faster it goes. */
-function drawGrain(d: Drawer, front: Pt[], rear: Pt[], area: number, st: PieceAt, m: MassAt, seed: number): void {
-  const g = d.g, i = d.phone ? 1 : 0, n = clamp(area / FLECK_AREA_PX[i], FLECKS_LEAST, FLECKS_MOST), way = wayOf(d, st, m);
-  const flecks = flecksOf(seed), long = FLECK_PX[i] * lerp(0.5, 1, m.go), last = front.length - 1;
+ * share of the body, so they move as it does, and each draws longer the faster it goes. At a held front
+ * half of them go down out of sight and the rest lie every way. */
+function drawGrain(d: Drawer, front: Pt[], rear: Pt[], area: number, way: Pt, m: MassAt, seed: number, t: number): void {
+  const g = d.g, i = d.phone ? 1 : 0, n = clamp(area / FLECK_AREA_PX[i], FLECKS_LEAST, FLECKS_MOST);
+  const lift = liftAt(seed, t), flecks = flecksOf(seed), long = FLECK_PX[i] * lerp(0.5, 1, m.go);
   const turn = lerp(0.6, 0.22, m.go), dark = new Path2D(), pale = new Path2D();
   for (let k = 0; k < Math.min(Math.ceil(n), flecks.length); k++) {
     // The last one grows in, so none pops as the camera nears.
-    const f = flecks[k], show = Math.min(1, n - k) * thinned(f, m.pin);
+    const f = flecks[k], held = heldAt(f, m.pin, lift), show = Math.min(1, n - k) * (f.gap < 0.5 ? 1 - held : 1);
     if (show < 0.05) continue;
-    const s = Math.min(last - 1e-6, stepAt(f.u)), j = Math.floor(s), q = s - j;
-    const v = f.v + 0.025 * m.go * Math.sin(m.gone / 11 + k * 2.4);
-    const ax = lerp(rear[j][0], rear[j + 1][0], q), ay = lerp(rear[j][1], rear[j + 1][1], q);
-    const bx = lerp(front[j][0], front[j + 1][0], q), by = lerp(front[j][1], front[j + 1][1], q);
-    const c = Math.cos(f.turn * turn), z = Math.sin(f.turn * turn), to: Pt = [way[0] * c - way[1] * z, way[0] * z + way[1] * c];
-    tear(k % 3 ? dark : pale, lerp(ax, bx, v), lerp(ay, by, v), to, long * f.size * show, FLECK_HALF_PX[i] * f.size * show);
+    const [x, y] = within(front, rear, f.u, f.v), off = f.turn * lerp(turn, Math.PI, held);
+    const c = Math.cos(off), z = Math.sin(off), to: Pt = [way[0] * c - way[1] * z, way[0] * z + way[1] * c];
+    tear(k % 3 ? dark : pale, x, y, to, long * f.size * show, FLECK_HALF_PX[i] * f.size * show);
   }
   g.fillStyle = `rgba(${MASS_EDGE},0.36)`; g.fill(pale);
   g.fillStyle = `rgba(${MASS_EDGE},0.7)`; g.fill(dark);
 }
 
 /** drawRunners draws the few people out ahead of a mass on the move and the few who trail it, in its
- * color on a dark casing. None shows while it stands. */
-function drawRunners(d: Drawer, front: Pt[], rear: Pt[], st: PieceAt, m: MassAt, look: MassLook, i: number): void {
-  const out = m.go * (1 - m.pin), trail = Math.max(m.go, st.broken ? 1 : st.waver);
+ * color on a dark casing. None shows while it stands, and held by fire the ones in front stay there. */
+function drawRunners(d: Drawer, front: Pt[], rear: Pt[], st: PieceAt, way: Pt, m: MassAt, look: MassLook, i: number): void {
+  const out = Math.max(m.go, m.pin), trail = Math.max(m.go, st.broken ? 1 : st.waver);
   if (Math.max(out, trail) < 0.05) return;
   const g = d.g, last = front.length - 1, wide = Math.hypot(front[last][0] - front[0][0], front[last][1] - front[0][1]);
-  const n = Math.round(clamp(wide / RUNNER_EVERY_PX[i], 3, 16)), way = wayOf(d, st, m), at: [Pt, number][] = [];
+  const n = Math.round(clamp(wide / RUNNER_EVERY_PX[i], 3, 16)), at: [Pt, number][] = [];
   for (const [line, from, far, show, seed] of [[front, rear, RUN_OUT_PX[i], out, 5], [rear, front, TRAIL_PX[i], trail, 8]] as const) {
     if (show < 0.05) continue;
     for (const r of runnersOf(n, look.seed * 4 + seed)) {

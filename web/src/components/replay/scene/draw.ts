@@ -33,7 +33,7 @@ import { gravesPerStone, isPlot, plotAt, plotFarAlpha, plotGrowth, plotScaleAlph
 import { placePlotNames, turnAlpha } from './plotnames';
 import type { PlotNames } from './plotnames';
 import { rallyAt, routColors } from './rout';
-import { inWindows, nameSide, ownsName, routeAt, routeShown, routeTowns, sideOrder } from './route';
+import { cameFrom, inWindows, nameSide, ownsName, routeAt, routeShown, routeTowns, sideOrder } from './route';
 import type { NameSide } from './route';
 import { placesIn, saidIn } from './said';
 import type { LaidMass } from './seam';
@@ -1507,8 +1507,8 @@ function drawRoutes(d: Drawer, L: LabelLayer, scene: Scene, ch: Chapter, t: numb
     g.stroke();
     g.restore();
     const [hx, hy] = d.PG(at.head);
-    const from = at.from ? d.PG(at.from) : null;
-    const a = from && Math.hypot(hx - from[0], hy - from[1]) > 0.5 ? Math.atan2(hy - from[1], hx - from[0]) : -Math.PI / 2;
+    const from = cameFrom(at.path.map((p) => d.PG(p)), [hx, hy], 0.5);
+    const a = from ? Math.atan2(hy - from[1], hx - from[0]) : -Math.PI / 2;
     const s = d.phone ? 12 : 15;
     g.save(); g.globalAlpha = ra; g.translate(hx, hy); g.rotate(a);
     g.beginPath(); g.moveTo(0, 0); g.lineTo(-s * 1.1, s * 0.55); g.lineTo(-s * 0.85, 0); g.lineTo(-s * 1.1, -s * 0.55); g.closePath();

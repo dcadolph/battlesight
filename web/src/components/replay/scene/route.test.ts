@@ -7,7 +7,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { inWindows, NOTE_BARE, NOTE_DRAWN_BY_US, nameSide, ownsName, routeAt, routeNote, routeShown, routeTowns, sideOrder, townVisits } from './route.ts';
+import { cameFrom, inWindows, NOTE_BARE, NOTE_DRAWN_BY_US, nameSide, ownsName, routeAt, routeNote, routeShown, routeTowns, sideOrder, townVisits } from './route.ts';
 import type { MarchRoute } from './types';
 
 const route: MarchRoute = {
@@ -19,12 +19,18 @@ const route: MarchRoute = {
   ],
 };
 
+/** way returns the point a route's head points away from at t. */
+function way(r: MarchRoute, t: number) {
+  const at = routeAt(r, t);
+  return at.head && cameFrom(at.path, at.head, 0);
+}
+
 test('before its first town a route draws nothing', () => {
-  assert.deepEqual(routeAt(route, 500), { reached: 0, head: null, path: [], from: null });
+  assert.deepEqual(routeAt(route, 500), { reached: 0, head: null, path: [] });
 });
 
 test('at its first town the head stands there with no way to point yet', () => {
-  assert.deepEqual(routeAt(route, 1000), { reached: 1, head: [39.6, -77.8], path: [[39.6, -77.8]], from: null });
+  assert.deepEqual(routeAt(route, 1000), { reached: 1, head: [39.6, -77.8], path: [[39.6, -77.8]] });
 });
 
 test('between two towns the head moves evenly in time along the straight leg', () => {
@@ -33,18 +39,19 @@ test('between two towns the head moves evenly in time along the straight leg', (
   assert.ok(at.head);
   assert.ok(Math.abs(at.head[0] - 39.75) < 1e-9 && Math.abs(at.head[1] + 77.7) < 1e-9);
   assert.deepEqual(at.path, [[39.6, -77.8], at.head]);
-  assert.deepEqual(at.from, [39.6, -77.8]);
+  assert.deepEqual(way(route, 3000), [39.6, -77.8]);
 });
 
 test('a reached town stays a corner of the path, and the head points from the last town', () => {
   const at = routeAt(route, 7000);
   assert.equal(at.reached, 2);
   assert.deepEqual(at.path.slice(0, 2), [[39.6, -77.8], [39.9, -77.6]]);
-  assert.deepEqual(at.from, [39.9, -77.6]);
+  assert.deepEqual(way(route, 7000), [39.9, -77.6]);
 });
 
 test('after its last town the head holds there, pointing along the last leg', () => {
-  assert.deepEqual(routeAt(route, 20000), { reached: 3, head: [40.2, -77.2], path: route.towns.map((w) => w.at), from: [39.9, -77.6] });
+  assert.deepEqual(routeAt(route, 20000), { reached: 3, head: [40.2, -77.2], path: route.towns.map((w) => w.at) });
+  assert.deepEqual(way(route, 20000), [39.9, -77.6]);
 });
 
 test('a chapter with a route says its path between towns is drawn by us, and one without says nothing', () => {
@@ -94,11 +101,17 @@ const held: MarchRoute = {
 test('a column holding at a town keeps pointing the way it came', () => {
   // Resting on the first visit, holding between the two, and resting on the second, the head
   // stays at B and points from A.
-  for (const t of [5000, 6000, 7000]) assert.deepEqual(routeAt(held, t).from, [39.6, -77.8]);
+  for (const t of [5000, 6000, 7000]) assert.deepEqual(way(held, t), [39.6, -77.8]);
   assert.deepEqual(routeAt(held, 6000).head, [39.9, -77.6]);
   // On the last leg it points from B again, and at the end from B.
-  assert.deepEqual(routeAt(held, 8000).from, [39.9, -77.6]);
-  assert.deepEqual(routeAt(held, 9000).from, [39.9, -77.6]);
+  assert.deepEqual(way(held, 8000), [39.9, -77.6]);
+  assert.deepEqual(way(held, 9000), [39.9, -77.6]);
+});
+
+test('a head only just off a town still points the way it came', () => {
+  assert.deepEqual(cameFrom([[0, 0], [10, 0], [10.3, 0.3]], [10.3, 0.3], 0.5), [0, 0]);
+  assert.deepEqual(cameFrom([[0, 0], [10, 0], [11, 1]], [11, 1], 0.5), [10, 0]);
+  assert.equal(cameFrom([[0, 0], [0.2, 0]], [0.2, 0], 0.5), null);
 });
 
 test('a town listed twice is one visit group, so the stage names it once', () => {
@@ -160,8 +173,8 @@ test('a town one column comes back to and another passes through is one name, an
   assert.deepEqual(b.legs, [[39.6, -77.8], [40.2, -77.2], [39.5, -78.0]]);
   // The head resting on the second visit of held, and on the return to B, points from the last
   // town that is not B.
-  assert.deepEqual(routeAt(held, 7000).from, [39.6, -77.8]);
-  assert.deepEqual(routeAt(back, 5000).from, [39.5, -78.0]);
+  assert.deepEqual(way(held, 7000), [39.6, -77.8]);
+  assert.deepEqual(way(back, 5000), [39.5, -78.0]);
   assert.equal(routeAt(back, 5000).reached, 3);
 });
 

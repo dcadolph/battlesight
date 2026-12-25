@@ -11168,7 +11168,13 @@
      ],
      "t": 27460,
      "row": "c-kandampemvu-rally",
-     "ruling": "The row has him shot dead and his men go over his body. The point is ours."
+     "ruling": "The row has him shot dead and his men go over his body. The point is ours.",
+     "labels": [
+      [
+       27460,
+       37200
+      ]
+     ]
     }
    ],
    "groups": [

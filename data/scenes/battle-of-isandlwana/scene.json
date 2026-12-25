@@ -3320,7 +3320,7 @@
    "pieces": [
     {
      "id": "nokhenke",
-     "name": "uNokhenke",
+     "name": "Right horn",
      "side": "z",
      "kind": "mass",
      "sized": "class",
@@ -3427,8 +3427,8 @@
      ],
      "named": [
       [
-       32846,
-       44613
+       13332,
+       19728
       ]
      ]
     },
@@ -5088,12 +5088,54 @@
      ],
      "named": [
       [
-       13332,
-       19728
-      ],
-      [
        21300,
-       26170
+       27801,
+       500,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "right-horn-said",
+     "name": "uNokhenke, right horn",
+     "pieces": [
+      "nokhenke"
+     ],
+     "named": [
+      [
+       27800,
+       35301,
+       1,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "right-horn-after",
+     "name": "Right horn",
+     "pieces": [
+      "nokhenke"
+     ],
+     "named": [
+      [
+       35300,
+       44613,
+       1,
+       500
+      ]
+     ]
+    },
+    {
+     "id": "right-horn-wide",
+     "name": "Right horn",
+     "pieces": [
+      "nokhenke"
+     ],
+     "wideLabel": true,
+     "named": [
+      [
+       77500,
+       104400
       ]
      ]
     },

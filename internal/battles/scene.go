@@ -96,8 +96,21 @@ type SceneGround struct {
 	QuietFar bool `json:"quietFar,omitempty"`
 	// Grass lays a fine, even grass grain over close ground, on softer relief.
 	Grass bool `json:"grass,omitempty"`
+	// Valley is the soft band over a river's flat valley floor, for a river whose old course is not
+	// known.
+	Valley *ValleyBand `json:"valley,omitempty"`
+	// Dry draws the ground in dry summer colors, stubble and straw, in place of green.
+	Dry bool `json:"dry,omitempty"`
 	// Crag is the steep hill the battle turns on, drawn so it reads as a shape.
 	Crag *Crag `json:"crag,omitempty"`
+}
+
+// ValleyBand is a pale band over the ground a river could have run on, faint and with no edge line.
+type ValleyBand struct {
+	// URL names the band's picture in the battle's public folder, cut by scripts/cut_valley.py.
+	URL string `json:"url"`
+	// Corners are the picture's corners: top left, top right, bottom right, and bottom left.
+	Corners [4]LonLat `json:"corners"`
 }
 
 // Crag is a steep hill set apart from the ground around it by a lit side and a shaded side that meet

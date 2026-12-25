@@ -102,6 +102,44 @@ func TestValidateCrag(t *testing.T) {
 	}
 }
 
+// TestValidateValley checks a valley band has a picture, a river to lie along, and the corners of an
+// upright box in the map's own order.
+func TestValidateValley(t *testing.T) {
+	t.Parallel()
+	box := [4]LonLat{{16, 42}, {17, 42}, {17, 41}, {16, 41}}
+	tests := []struct {
+		Rivers string
+		Band   ValleyBand
+		Want   int
+	}{{ // Test 0: A picture over a box, on a ground with a river.
+		Rivers: "rivers.geojson", Band: ValleyBand{URL: "valley.png", Corners: box},
+	}, { // Test 1: No picture.
+		Rivers: "rivers.geojson", Band: ValleyBand{Corners: box}, Want: 1,
+	}, { // Test 2: No river.
+		Band: ValleyBand{URL: "valley.png", Corners: box}, Want: 1,
+	}, { // Test 3: Corners that start at the bottom.
+		Rivers: "rivers.geojson", Want: 1,
+		Band: ValleyBand{URL: "valley.png", Corners: [4]LonLat{box[3], box[2], box[1], box[0]}},
+	}, { // Test 4: Corners given as latitude then longitude.
+		Rivers: "rivers.geojson", Want: 1,
+		Band: ValleyBand{URL: "valley.png", Corners: [4]LonLat{{42, 16}, {42, 17}, {41, 17}, {41, 16}}},
+	}, { // Test 5: A box that leans.
+		Rivers: "rivers.geojson", Want: 1,
+		Band: ValleyBand{URL: "valley.png", Corners: [4]LonLat{{16, 42}, {17, 42.1}, {17, 41}, {16, 41}}},
+	}}
+	for testNum, test := range tests {
+		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
+			t.Parallel()
+			got := 0
+			g := SceneGround{Low: 1, High: 60, Rivers: test.Rivers, Valley: &test.Band}
+			checkGround(nil, "g", g, false, func(string, string, string, ...any) { got++ })
+			if diff := cmp.Diff(test.Want, got); diff != "" {
+				t.Errorf("problems mismatch (-want +got):\n%s", diff)
+			}
+		})
+	}
+}
+
 // sayTown names the chapter's second route town after a bridge and has the first sentence say it.
 func sayTown(ch *Chapter) {
 	ch.Routes[0].Towns[1].Name = "Old Mill Bridge"

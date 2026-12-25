@@ -26,8 +26,27 @@ func checkGround(rows map[string]SourceRow, where string, g SceneGround, chapter
 	if g.QuietFar && g.Wide == nil {
 		add("S12", where, "a quiet far view needs a wide ramp, and this ground has none")
 	}
+	if g.Valley != nil {
+		checkValley(where, g, add)
+	}
 	if g.Crag != nil {
 		checkCrag(rows, where+"/crag", g, add)
+	}
+}
+
+// checkValley applies S12 to a valley band: it has a picture and a river, and its corners are those of
+// an upright box, in the order the map lays a picture.
+func checkValley(where string, g SceneGround, add adder) {
+	if strings.TrimSpace(g.Valley.URL) == "" {
+		add("S12", where, "the valley band has no picture")
+	}
+	if g.Rivers == "" {
+		add("S12", where, "a valley band lies along a river, and this ground draws none")
+	}
+	topLeft, topRight, low, lowLeft := g.Valley.Corners[0], g.Valley.Corners[1], g.Valley.Corners[2], g.Valley.Corners[3]
+	upright := topLeft[1] == topRight[1] && low[1] == lowLeft[1] && topLeft[0] == lowLeft[0] && topRight[0] == low[0]
+	if !upright || topLeft[0] >= topRight[0] || low[1] >= topLeft[1] {
+		add("S12", where, "the valley band's corners are not a box from its top left round by its top right")
 	}
 }
 

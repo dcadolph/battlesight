@@ -205,7 +205,7 @@ function groundURL(battleId: string, file: string | undefined): string | undefin
 /** styleFor returns the map style a ground is drawn with, its lights turned by turn degrees. Its
  * height tiles load through the mender, so a height outside the ground's range counts as missing. */
 function styleFor(battleId: string, g: SceneGround, turn: number): maplibregl.StyleSpecification {
-  const style = groundStyle(g, g.heights ? `${groundURL(battleId, g.heights)}/{z}/{x}/{y}.png` : undefined, groundURL(battleId, g.rivers), turn);
+  const style = groundStyle(g, g.heights ? `${groundURL(battleId, g.heights)}/{z}/{x}/{y}.png` : undefined, groundURL(battleId, g.rivers), turn, groundURL(battleId, g.valley?.url));
   for (const [id, src] of Object.entries(style.sources)) {
     if (src.type === 'raster-dem' && src.tiles) src.tiles = src.tiles.map((t) => (g.crag && id === CRAG_SOURCE ? cragURL(t, g, g.crag) : mendedURL(t, g)));
   }

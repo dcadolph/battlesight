@@ -17,6 +17,11 @@ const RAMP: [number, string][] = [
   [0, '#1c2e24'], [0.22, '#2f4229'], [0.45, '#4a5631'], [0.68, '#6f6a3a'], [0.86, '#8a7a44'], [1, '#a08e56'],
 ];
 
+/** DRY_RAMP is the ramp of dry summer ground: cut stubble on the low ground, straw above it. */
+const DRY_RAMP: [number, string][] = [
+  [0, '#6a662f'], [0.22, '#716a30'], [0.45, '#7a6e31'], [0.68, '#857537'], [0.86, '#937f44'], [1, '#a38f58'],
+];
+
 /** Terrain exaggeration in the story and tilted cameras. */
 export const TERRAIN_EXAGGERATION = 1.8;
 
@@ -118,39 +123,52 @@ export function nameHalo(quietFar: boolean, ppm: number): [number, number] {
   return [lerp(FAR_HALO[0], NAME_HALO[0], near), lerp(FAR_HALO[1], NAME_HALO[1], near)];
 }
 
+/** FIELD_RIVER is the width in px of the water, and of the casing round it, of a river that runs through
+ * its own valley band, by zoom. The river is a wing of the field there, so it widens as the view comes
+ * down, about as wide as its water. */
+const FIELD_RIVER: [number, number, number][] = [[12, 4, 2], [13.5, 7, 4], [15, 13, 5], [17, 40, 6]];
+
 /** riverWidth returns a river line's width by zoom, the main stems wider than their branches, and
  * the casing wider again by case px. A quiet far view thins them all. */
-function riverWidth(caseless: boolean, quiet: boolean): ExpressionSpecification {
+function riverWidth(caseless: boolean, quiet: boolean, field: boolean): ExpressionSpecification {
   const add = caseless ? 0 : 1.6, share = quiet ? QUIET_RIVER : 1;
   const wide = (main: number, branch: number, k: number) => ['match', ['get', 'weight'], 'main', (main + add) * k, (branch + add) * k];
-  return ['interpolate', ['linear'], ['zoom'], 6, wide(1.4, 0.8, share), WIDE_FADE_Z[0], wide(3, 1.8, share), ...(quiet ? [WIDE_FADE_Z[1], wide(3, 1.8, 1)] : [])] as unknown as ExpressionSpecification;
+  return ['interpolate', ['linear'], ['zoom'], 6, wide(1.4, 0.8, share), WIDE_FADE_Z[0], wide(3, 1.8, share), ...(quiet && !field ? [WIDE_FADE_Z[1], wide(3, 1.8, 1)] : []), ...(field ? FIELD_RIVER.flatMap(([z, water, edge]) => [z, water + (caseless ? 0 : edge)]) : [])] as unknown as ExpressionSpecification;
 }
 
 /** riverLayers draws a region ground's rivers over the hillshade: a dark casing, then the water.
- * They carry no names. The chapter names the rivers its story needs. */
-function riverLayers(quiet: boolean): LayerSpecification[] {
+ * They carry no names. The chapter names the rivers its story needs. field widens them near the ground. */
+function riverLayers(quiet: boolean, field: boolean): LayerSpecification[] {
   const line = { type: 'line', source: 'rivers', layout: { 'line-cap': 'round', 'line-join': 'round' } } as const;
   return [
-    { ...line, id: 'river-case', paint: { 'line-color': RIVER_CASE, 'line-width': riverWidth(false, quiet) } },
-    { ...line, id: 'river', paint: { 'line-color': RIVER, 'line-width': riverWidth(true, quiet) } },
+    { ...line, id: 'river-case', paint: { 'line-color': RIVER_CASE, 'line-width': riverWidth(false, quiet, field) } },
+    { ...line, id: 'river', paint: { 'line-color': RIVER, 'line-width': riverWidth(true, quiet, field) } },
   ] as LayerSpecification[];
 }
 
-/** tintOf returns the color ramp stretched over a height range. */
-function tintOf(r: HeightRamp): ExpressionSpecification {
+/** VALLEY_OPACITY is the strength of the valley band where it is whole. */
+const VALLEY_OPACITY = 0.12;
+
+/** valleyLayer lays the soft band of a river's flat valley floor over the ground, under the river. */
+function valleyLayer(): LayerSpecification {
+  return { id: 'valley', type: 'raster', source: 'valley', paint: { 'raster-opacity': VALLEY_OPACITY, 'raster-fade-duration': 0 } };
+}
+
+/** tintOf returns a color ramp stretched over a height range, the green field's unless given. */
+function tintOf(r: HeightRamp, ramp = RAMP): ExpressionSpecification {
   return [
     'interpolate', ['linear'], ['elevation'],
-    ...RAMP.flatMap(([u, c]) => [r.low + u * (r.high - r.low), c]),
+    ...ramp.flatMap(([u, c]) => [r.low + u * (r.high - r.low), c]),
   ] as unknown as ExpressionSpecification;
 }
 
 /** wideLayer lays a ground's far tint over the field's: whole in a far view, and gone by the zoom a
  * field is shown at. */
-function wideLayer(r: HeightRamp): LayerSpecification {
+function wideLayer(r: HeightRamp, ramp: [number, string][]): LayerSpecification {
   const [far, near] = WIDE_FADE_Z;
   return {
     id: 'tint-wide', type: 'color-relief', source: 'dem', maxzoom: near, paint: {
-      'color-relief-color': tintOf(r),
+      'color-relief-color': tintOf(r, ramp),
       'color-relief-opacity': ['interpolate', ['linear'], ['zoom'], far, 1, near, 0],
     },
   } as LayerSpecification;
@@ -244,15 +262,16 @@ export function levelAltitude(dir: number, lat: number): number {
 }
 
 /** rampColor returns the ground color at a height as red, green, and blue. */
-function rampColor(r: HeightRamp, h: number): number[] {
-  const u = (h - r.low) / (r.high - r.low), i = Math.max(1, Math.min(RAMP.length - 1, RAMP.findIndex(([v]) => v >= u))), [a, from] = RAMP[i - 1], [b, to] = RAMP[i];
+function rampColor(r: SceneGround, h: number): number[] {
+  const ramp = r.dry ? DRY_RAMP : RAMP;
+  const u = (h - r.low) / (r.high - r.low), i = Math.max(1, Math.min(ramp.length - 1, ramp.findIndex(([v]) => v >= u))), [a, from] = ramp[i - 1], [b, to] = ramp[i];
   const part = (hex: string, k: number) => parseInt(hex.slice(1 + 2 * k, 3 + 2 * k), 16), t = Math.max(0, Math.min(1, (u - a) / (b - a)));
   return [0, 1, 2].map((k) => Math.round(part(from, k) + t * (part(to, k) - part(from, k))));
 }
 
 /** cragCover lays the grass at the crag's foot over its hillshade, and bare rock over that near the
  * crest. */
-function cragCover(c: Crag, ground: HeightRamp): LayerSpecification[] {
+function cragCover(c: Crag, ground: SceneGround): LayerSpecification[] {
   const grass = rampColor(ground, c.foot).join(','), cover = (id: string, stops: [number, string][]) => ({
     id, type: 'color-relief', source: CRAG_SOURCE, minzoom: CRAG_FADE_Z[0],
     paint: { 'color-relief-color': ['interpolate', ['linear'], ['elevation'], ...stops.flatMap(([m, color]) => [c.foot + m, color])] },
@@ -277,7 +296,7 @@ function cragShade(c: Crag, turn: number, grass: boolean): LayerSpecification {
 
 /** cragLayers draws the crag by light and shade on its own ground color, with a soft lit edge along the
  * crest. The ground's grass, over, lies between the two. */
-function cragLayers(c: Crag, ground: HeightRamp, turn: number, over: LayerSpecification[]): LayerSpecification[] {
+function cragLayers(c: Crag, ground: SceneGround, turn: number, over: LayerSpecification[]): LayerSpecification[] {
   const [far, near] = CRAG_FADE_Z;
   return [
     ...cragCover(c, ground),
@@ -296,7 +315,7 @@ function cragLayers(c: Crag, ground: HeightRamp, turn: number, over: LayerSpecif
  * share a map and a change of key swaps the style. turn is how far its lights are turned. The credit
  * is not part of it. */
 export function groundKey(g: SceneGround, turn = 0): string {
-  return JSON.stringify([turn, g.low, g.high, g.exaggeration, g.period ?? '', !!g.modern, g.heights ?? '', g.scale ?? 'field', g.rivers ?? '', g.wide ? [g.wide.low, g.wide.high] : 0, g.crag ? [g.crag.foot, ...g.crag.line.flat(), ...g.crag.crest.flat()] : 0, !!g.quietFar, !!g.grass]);
+  return JSON.stringify([turn, g.low, g.high, g.exaggeration, g.period ?? '', !!g.modern, g.heights ?? '', g.scale ?? 'field', g.rivers ?? '', g.wide ? [g.wide.low, g.wide.high] : 0, g.crag ? [g.crag.foot, ...g.crag.line.flat(), ...g.crag.crest.flat()] : 0, !!g.quietFar, !!g.grass, g.valley ? [g.valley.url, ...g.valley.corners.flat()] : 0, !!g.dry]);
 }
 
 /** groundStyle returns the map style: background, height tint, and hillshade. A coastal ground,
@@ -307,9 +326,11 @@ export function groundKey(g: SceneGround, turn = 0): string {
  * ground's own low to its high, so a region ground sets one for its mountains and a field for its
  * ridges. A ground with a wide ramp takes that one in its far views and its own up close. A
  * ground with a crag draws it as a hill of its own. One with a quiet far view takes fainter relief and thinner rivers
- * there, and one with grass takes its grain up close. turn turns the hillshade's lights, in degrees. */
-export function groundStyle(ground: SceneGround, heights?: string, rivers?: string, turn = 0): StyleSpecification {
-  const coast = ground.low <= 0, grass = ground.grass ? [grassLayer()] : [];
+ * there, one with grass takes its grain up close, and a dry one takes straw for green. One with a valley
+ * band lays its picture, read from the address valley, under the rivers. turn turns the hillshade's
+ * lights, in degrees. */
+export function groundStyle(ground: SceneGround, heights?: string, rivers?: string, turn = 0, valley?: string): StyleSpecification {
+  const coast = ground.low <= 0, grass = ground.grass ? [grassLayer()] : [], ramp = ground.dry ? DRY_RAMP : RAMP;
   return {
     version: 8,
     sources: {
@@ -317,17 +338,19 @@ export function groundStyle(ground: SceneGround, heights?: string, rivers?: stri
         ? { dem: dem(HEIGHTS_MAXZOOM, heights), dem2: dem(HEIGHTS_MAXZOOM, heights), [TERRAIN_SOURCE]: dem(HEIGHTS_MAXZOOM, heights) }
         : { dem: dem(), dem2: dem(coast ? COAST_MAXZOOM : 15), [TERRAIN_SOURCE]: dem() }),
       ...(rivers ? { rivers: { type: 'geojson', data: rivers } as const } : {}),
+      ...(ground.valley && valley ? { valley: { type: 'image', url: valley, coordinates: ground.valley.corners } as const } : {}),
       ...(ground.crag ? cragSources(ground.crag, heights ? HEIGHTS_MAXZOOM : 15, heights) : {}),
       ...(ground.grass ? { [EVEN_SOURCE]: dem(heights ? HEIGHTS_MAXZOOM : coast ? COAST_MAXZOOM : 15, heights), grass: { type: 'raster', tiles: [`${GRASS_PROTOCOL}://{z}/{x}/{y}`], tileSize: 256, minzoom: GRASS_TILE_Z, maxzoom: GRASS_TILE_Z } as const } : {}),
     },
     layers: [
       { id: 'bg', type: 'background', paint: { 'background-color': '#33452a' } },
-      { id: 'tint', type: 'color-relief', source: coast ? 'dem2' : 'dem', paint: { 'color-relief-color': tintOf(ground), 'color-relief-opacity': 1 } },
-      ...(ground.wide ? [wideLayer(ground.wide)] : []),
+      { id: 'tint', type: 'color-relief', source: coast ? 'dem2' : 'dem', paint: { 'color-relief-color': tintOf(ground, ramp), 'color-relief-opacity': 1 } },
+      ...(ground.wide ? [wideLayer(ground.wide, ramp)] : []),
       groundShade(ground, turn),
       ...(ground.crag ? cragLayers(ground.crag, ground, turn, grass) : grass),
       ...(coast ? [shoreLayer()] : []),
-      ...(rivers ? riverLayers(!!ground.quietFar) : []),
+      ...(ground.valley && valley ? [valleyLayer()] : []),
+      ...(rivers ? riverLayers(!!ground.quietFar, !!valley) : []),
     ] as LayerSpecification[],
   };
 }

@@ -74,9 +74,23 @@ export interface SceneGround {
   quietFar?: boolean;
   /** Whether close ground takes a fine, even grass grain over softer relief, from zoom 14.4 to 15. */
   grass?: boolean;
+  /** The soft band over a river's flat valley floor, for a river whose old course is not known. */
+  valley?: ValleyBand;
+  /** Whether the ground is drawn in dry summer colors, stubble and straw, in place of green. */
+  dry?: boolean;
   /** The crag the battle turns on, drawn so it reads as a hill: a lit side and a shaded side that meet
    * at its crest. */
   crag?: Crag;
+}
+
+/** A pale band over the ground a river could have run on, faint and with no edge line. */
+export interface ValleyBand {
+  /** A picture in the battle's public folder, cut by scripts/cut_valley.py, whose strength is the
+   * band's. */
+  url: string;
+  /** The picture's corners as longitude then latitude: top left, top right, bottom right, bottom
+   * left. */
+  corners: [LonLat, LonLat, LonLat, LonLat];
 }
 
 /** A steep hill set apart from the ground around it. Its height is not raised. */

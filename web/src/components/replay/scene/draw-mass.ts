@@ -10,7 +10,7 @@ import { drawLoose, person } from './draw-loose';
 import { clamp, hash, lerp, seg } from './engine';
 import type { PieceAt } from './engine';
 import { inPoly } from './leads';
-import { crowdOf, type Foe, FRAYED, frayAt } from './loose';
+import { crowdOf, type Foe, FRAYED, frayAt, leftOf } from './loose';
 import { figuresGrow, figuresOf, FLECKS_MOST, flecksOf, heldAt, liftAt, type MassAt, ROUND, runnersOf, stepAt } from './mass';
 import { cutSeam, type LaidMass } from './seam';
 
@@ -76,7 +76,7 @@ export function drawMass(d: Drawer, body: Outline, st: PieceAt, m: MassAt, look:
 }
 
 /** THIN is how much of a fraying body is left, 0 to 1, when the last of it starts to fade. */
-const THIN = 0.3;
+const THIN = 0.5;
 
 /** drawClose draws a mass as one close body, or what is left of it as it frays. */
 function drawClose(d: Drawer, body: Outline, st: PieceAt, m: MassAt, look: MassLook, t: number): void {
@@ -84,11 +84,13 @@ function drawClose(d: Drawer, body: Outline, st: PieceAt, m: MassAt, look: MassL
   const alpha = look.alpha * (1 - seg(look.loose / FRAYED, 1 - THIN, 1));
   // The front as it was, and where it has frayed back to.
   const back = (s: number) => (look.loose > 0 ? frayAt(look.loose, s, seed) : 0);
-  const frayed = body.front.map((p, i): Pt => { const u = back(i / last), q = body.rear[i]; return [lerp(p[0], q[0], u), lerp(p[1], q[1], u)]; });
-  const first = body.front.map(([x, y]) => d.P(x, y)), front = frayed.map(([x, y]) => d.P(x, y)), rear = body.rear.map(([x, y]) => d.P(x, y));
-  const whole = [...first, ...rear].every((p) => inView(p, d.H));
-  const ring = whole ? [...front, ...rear.slice().reverse()] : d.ring([...frayed, ...body.rear.slice().reverse()]);
-  if (ring.length < 3) return;
+  const onScreen = (pts: Pt[]) => pts.map(([x, y]) => d.P(x, y)), around = (o: Outline) => [...o.front, ...o.rear.slice().reverse()];
+  const first = onScreen(body.front), rear = onScreen(body.rear);
+  const front = onScreen(body.front.map((p, i): Pt => { const u = back(i / last), q = body.rear[i]; return [lerp(p[0], q[0], u), lerp(p[1], q[1], u)]; }));
+  const whole = [...first, ...rear].every((p) => inView(p, d.H)), left = leftOf(body, look.loose, seed);
+  const parts = left.map((o) => ({ front: onScreen(o.front), rear: onScreen(o.rear) }));
+  const rings = (whole ? parts.map(around) : left.map((o) => d.ring(around(o)))).filter((r) => r.length > 2);
+  if (!rings.length) return;
   const tint = (k: number, a: number) => `rgba(${ink.map((c) => Math.round(c * k)).join(',')},${a})`;
   const mid = first.length >> 1, [fx, fy] = first[mid], [rx, ry] = rear[mid];
   let fill: string | CanvasGradient = tint(0.98, 0.95);
@@ -103,29 +105,29 @@ function drawClose(d: Drawer, body: Outline, st: PieceAt, m: MassAt, look: MassL
   g.globalAlpha = alpha; g.lineJoin = 'round'; g.lineCap = 'round';
   if (look.soft) {
     // A place known from words alone has no hard edge: the body fades out over a few px.
-    d.trace([ring], true);
+    d.trace(rings, true);
     for (const [w, a] of [[15, 0.13], [10, 0.17], [5, 0.24]]) { g.lineWidth = w * (d.phone ? 0.65 : 1); g.strokeStyle = tint(0.94, a); g.stroke(); }
   } else {
-    d.trace([ring], true);
+    d.trace(rings, true);
     g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 7; g.shadowOffsetX = 3; g.shadowOffsetY = 3.5;
     g.fillStyle = fill; g.fill(); g.shadowColor = 'transparent';
   }
   // The soft edge and the shadow go down first, so the seam is cut through them as well.
-  cutSeam(g, d, ring, look, `rgb(${MASS_EDGE})`);
-  look.over.push({ ring, soft: look.soft });
-  d.trace([ring], true); g.fillStyle = fill; g.fill();
+  for (const ring of rings) cutSeam(g, d, ring, look, `rgb(${MASS_EDGE})`);
+  look.over.push(...rings.map((ring) => ({ ring, soft: look.soft })));
+  d.trace(rings, true); g.fillStyle = fill; g.fill();
   if (whole) {
-    const way = wayOf(d, st, m);
+    const way = wayOf(d, st, m), fronts = parts.map((o) => o.front), rears = parts.map((o) => o.rear);
     drawGrain(d, first, rear, back, way, m, seed, t);
     if (!look.soft) {
-      d.trace([rear]); g.lineWidth = 1.3; g.strokeStyle = `rgba(${MASS_EDGE},${lerp(0.85, 0.5, m.go)})`; g.stroke();
-      d.trace([front]); g.lineWidth = 2; g.strokeStyle = `rgba(${MASS_EDGE},0.95)`; g.stroke();
+      d.trace(rears); g.lineWidth = 1.3; g.strokeStyle = `rgba(${MASS_EDGE},${lerp(0.85, 0.5, m.go)})`; g.stroke();
+      d.trace(fronts); g.lineWidth = 2; g.strokeStyle = `rgba(${MASS_EDGE},0.95)`; g.stroke();
     } else {
-      d.trace([front]); g.setLineDash([2.5, 5]); g.lineWidth = 1.5; g.strokeStyle = `rgba(${MASS_EDGE},0.6)`; g.stroke(); g.setLineDash([]);
+      d.trace(fronts); g.setLineDash([2.5, 5]); g.lineWidth = 1.5; g.strokeStyle = `rgba(${MASS_EDGE},0.6)`; g.stroke(); g.setLineDash([]);
     }
     drawRunners(d, front, rear, st, way, m, look, desk);
   } else if (!look.soft) {
-    d.trace([ring], true); g.lineWidth = 2.2; g.strokeStyle = `rgb(${MASS_EDGE})`; g.stroke();
+    d.trace(rings, true); g.lineWidth = 2.2; g.strokeStyle = `rgb(${MASS_EDGE})`; g.stroke();
   }
   g.restore();
 }

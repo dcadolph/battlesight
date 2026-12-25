@@ -163,10 +163,10 @@ sink in turn, and the rest stays as it was. It never forms a line.
 
 A mass's key may give `loose`, from 0 to 1, for how far it has come apart, and it eases from key to
 key. At 0 it is one close body. By 0.6 the body has frayed away from the side it faces, in uneven
-tongues, and at 1 its people are spread over the ground in a loose crowd, thickest in the middle. They
-move about, go round whoever of the other side still stands among them, and turn on them, and they
-close in as those go. A loose mass thins out rather than fades. Give the fray from 0 to 0.6 at least
-2.5 seconds, or it reads as a switch.
+tongues and in from its ends, and at 1 its people are spread over the ground in a loose crowd,
+thickest in the middle. They move about, go round whoever of the other side still stands among them,
+and turn on them, and they close in as those go. A loose mass thins out rather than fades. Give the
+fray from 0 to 0.6 at least 2.5 seconds, or it reads as a switch.
 
 A `sized` of `class` says no row gives a piece's frontage, and `row` that one does. `figure` is one
 person: the piece draws as one figure, twice the size of a person in a loose mass, going the way it

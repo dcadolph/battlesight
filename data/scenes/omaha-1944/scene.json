@@ -17528,13 +17528,13 @@
      "keys": [
       {
        "t": 0,
-       "lat": 49.3721976,
-       "lon": -0.8879558,
+       "lat": 49.3718276,
+       "lon": -0.8868558,
        "face": 151.8,
        "len": 5,
        "depth": 5,
        "row": "f3-rn5d-mg",
-       "ruling": "Sited just below the crest on the battalion's left and firing along the beach, the row's words: drawn on the slope east of the Rangers' climb, its slit along the shore; no row gives the point."
+       "ruling": "Sited just below the crest on the battalion's left and firing along the beach, the row's words: drawn on the slope east of the Rangers' climb and clear of Company C's, its slit along the shore; no row gives the point."
       }
      ],
      "alpha": [
@@ -18380,7 +18380,7 @@
       {
        "kind": "burning",
        "from": 44231,
-       "to": 54325,
+       "to": 56600,
        "row": "f3-l16-f1",
        "ruling": "A destroyer's fire, helpful in the first stages, the row's words: drawn as fire on the work until it lifts, since no salvo is placed."
       },
@@ -19555,7 +19555,7 @@
       49.3613167,
       -0.8509852
      ],
-     "t": 12094,
+     "t": 9969,
      "label": "Dawson",
      "labels": [
       [
@@ -19589,16 +19589,16 @@
       49.3615471,
       -0.8618145
      ],
-     "t": 81429,
+     "t": 87000,
      "label": "Spalding",
      "labels": [
       [
-       81429,
+       87000,
        92774
       ]
      ],
      "row": "s3-spalding-e1",
-     "ruling": "Drawn at the rear of the strongpoint, where his section comes on it.",
+     "ruling": "Drawn at the rear of the strongpoint, where his section comes on it, from the moment it gets there.",
      "person": {
       "name": "John M. Spalding",
       "link": "https://en.wikipedia.org/wiki/John_M._Spalding"
@@ -19651,16 +19651,24 @@
      "kind": "smoke",
      "route": [
       [
-       49.3724659,
-       -0.889068
+       49.3709804,
+       -0.8846995
       ],
       [
        49.3717342,
        -0.886896
       ],
       [
-       49.3709804,
-       -0.8846995
+       49.3724659,
+       -0.889068
+      ],
+      [
+       49.37309,
+       -0.89091
+      ],
+      [
+       49.3725,
+       -0.88925
       ],
       [
        49.3718403,
@@ -19674,7 +19682,7 @@
      "from": 0,
      "ms": 41018,
      "row": "s2-c116-smoke",
-     "ruling": "The grass-fire smoke chapter 2 draws on the bluff slopes still covers the slope as Company C climbs; the chapter notes call the bluff smoke-covered, and no row gives the hour it cleared, so it is drawn to 0830."
+     "ruling": "The grass-fire smoke chapter 2 draws on the bluff slopes still covers the slope as Company C climbs; the chapter notes call the bluff smoke-covered, and no row gives the hour it cleared, so it is drawn to 0830. The belt's west end is drawn 150 m past the company's climb, since the row puts the company near the western end of the belt and not outside it."
     },
     {
      "kind": "fire",
@@ -19720,7 +19728,7 @@
      "piece": "f1-tank0",
      "target": "f1-sp",
      "from": 27190,
-     "ms": 27135,
+     "ms": 29410,
      "every": 3400,
      "row": "s3-l16-f1",
      "ruling": "Each tank fires on the strongpoint it was called on against. The interval is a reading rate; no row gives one."
@@ -19731,7 +19739,7 @@
      "piece": "f1-tank1",
      "target": "f1-sp",
      "from": 27890,
-     "ms": 27135,
+     "ms": 28710,
      "every": 3400,
      "row": "s3-l16-f1",
      "ruling": "Each tank fires on the strongpoint it was called on against. The interval is a reading rate; no row gives one."
@@ -19762,7 +19770,7 @@
      "weapon": "indirect",
      "target": "f1-sp",
      "from": 44231,
-     "ms": 10094,
+     "ms": 12369,
      "every": 1300,
      "row": "f3-l16-f1",
      "ruling": "A destroyer's fire in the first stages of the assault. No row places the ship, so it falls with no line. The interval is a reading rate."
@@ -20010,21 +20018,31 @@
      "d1": {
       "top": {
        "c": [
+        -0.8986683,
+        49.3778831
+       ],
+       "z": 14.38,
+       "p": 0,
+       "b": 210,
+       "nc": [
         -0.9013683,
         49.3748831
        ],
-       "z": 14.53,
-       "p": 0,
-       "b": 210
+       "n": 0.676
       },
       "tilt": {
        "c": [
+        -0.8993581,
+        49.3771002
+       ],
+       "z": 14.48,
+       "p": 50,
+       "b": 210,
+       "nc": [
         -0.9020581,
         49.3741002
        ],
-       "z": 14.63,
-       "p": 50,
-       "b": 210
+       "n": 0.676
       }
      },
      "moulins": {

@@ -8087,11 +8087,11 @@
        1
       ],
       [
-       79500,
+       80800,
        1
       ],
       [
-       80600,
+       81200,
        0
       ]
      ]
@@ -11293,6 +11293,23 @@
    ],
    "marks": [
     {
+     "id": "durnford-fell",
+     "kind": "fell",
+     "at": [
+      -28.35607,
+      30.652957
+     ],
+     "t": 79300,
+     "row": "u-durnford-end-official",
+     "ruling": "The row has his last stand on the slope of the Neck, and gives no point. The point is ours, and so is the moment.",
+     "labels": [
+      [
+       79300,
+       84000
+      ]
+     ]
+    },
+    {
      "id": "durnford-mark",
      "kind": "post",
      "at": [
@@ -11312,8 +11329,8 @@
        54038
       ],
       [
-       63899,
-       80300
+       65000,
+       81200
       ]
      ],
      "badgeEnds": true,

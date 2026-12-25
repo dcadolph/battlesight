@@ -236,9 +236,10 @@ export type LineKind = 'foot' | 'horse' | 'guns' | 'staff' | 'mass' | 'ribbon';
 export type RibbonGrain = 'files' | 'companies' | 'parts';
 /** The side of a ribbon that its light line shows on, as it faces. */
 export type RibbonFace = 'front' | 'left' | 'right';
-/** How a body draws when its piece asks for more than its kind's plain bar: a body of horse as a bar with
- * a zigzag along it, whose points become a wedge for each troop up close. */
-export type PieceLook = 'troops';
+/** How a body draws when its piece asks for more than its kind's plain bar: a body of horse as troops, a
+ * bar with a zigzag along it whose points become a wedge for each troop up close, or as riders, loose ones
+ * that keep no order. */
+export type PieceLook = 'troops' | 'riders';
 /** The 1914 kit's kinds: companies as small bars, armor and trucks, landing craft, warships, strongpoints
  * as their casemates, pillboxes, and pits, and obstacle belts as rows of obstacles. */
 export type KitKind = 'company' | 'armor' | 'craft' | 'warship' | 'strongpoint' | 'obstacles';

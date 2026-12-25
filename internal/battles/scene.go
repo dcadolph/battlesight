@@ -279,7 +279,8 @@ type Piece struct {
 	// in two tones, or parts for a solid body in three.
 	Grain string `json:"grain,omitempty"`
 	// Look is how a body draws in place of its kind's plain bar: troops for a body of horse as a bar
-	// with a zigzag along it, whose points become a wedge for each troop up close. Empty is the bar.
+	// with a zigzag along it, whose points become a wedge for each troop up close, or riders for
+	// loose ones that keep no order. Empty is the bar.
 	Look string `json:"look,omitempty"`
 }
 

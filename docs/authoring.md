@@ -200,6 +200,12 @@ there are is ours. It takes its side's `edge` and `light`, is lit and leaves a w
 front trembles back from its line. It gives no smoke and no musket fire, and it only fights, breaks, or
 surrenders. Without a `look`, a body of horse draws as it always has.
 
+A `look` of `riders` is a body of horse that keeps no order. It draws as 30 to 40 loose riders on a soft pale
+patch, each drifting about its own place and changing places with a neighbor now and then. The nearer the
+camera, the wider apart they stand. In a `fight` the front ones ride out ahead, up to 60 m, and come back, so
+leave it at least that much room from the body it fights. Far off, its ground is kept deep enough for them.
+How many show is ours. The rest is as for `troops`.
+
 A `sized` of `class` says no row gives a piece's frontage, and `row` that one does. `figure` is one
 person: the piece draws as one figure, twice the size of a person in a loose mass, going the way it
 faces. The figure keeps its size on the screen, so it can be seen and followed on a wide view. Only a

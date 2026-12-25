@@ -15,9 +15,9 @@ import { heldInk, type HeldRun, heldView } from './held';
 import { HIDDEN, isSaid, SAID_PLACE_RANK, SAID_RANK, SAID_TOWN_RANK, UNIT_RANK, WORKS_RANK } from './lookahead';
 import type { Cand, PlanItem } from './lookahead';
 import { drawFigure } from './draw-loose';
+import { drawLook } from './draw-looks';
 import { drawFigures, drawMass, figuresAt, holdsName, MASS_EDGE, MASS_NAME_INK, nameBehind } from './draw-mass';
 import { drawRibbon, nameUnder, ribbonInk } from './draw-ribbon';
-import { drawTroops } from './draw-troops';
 import { clipLine, drawKitEffects, drawKitMovers, drawKitWorks } from './draw-kit';
 import type { JoinedMarks, KitFrame } from './draw-kit';
 import { alphaAt, clamp, frameOf, groundOf, gunNow, hash, io, keepsName, lerp, litAt, pieceAt, seg, sentenceAt, spring, toLatLon, toXY, windowAlpha } from './engine';
@@ -968,10 +968,15 @@ export class Drawer {
 
   /** light strokes a body's whole edge bright, with a glow about it, at a strength from 0 to 1. */
   light(pts: Outline, a: number): void {
+    if (a > 0.01) this.glow(this.cut([...pts.front, ...pts.rear.slice().reverse()], true), a);
+  }
+
+  /** glow strokes screen outlines the same way. */
+  glow(rings: Pt[][], a: number): void {
     if (a <= 0.01) return;
     const g = this.g;
     g.save(); g.globalAlpha = a; g.lineJoin = 'round';
-    this.poly([...pts.front, ...pts.rear.slice().reverse()]);
+    this.trace(rings, true);
     g.shadowColor = `rgba(${LIT_EDGE},0.9)`; g.shadowBlur = 9; g.strokeStyle = `rgb(${LIT_EDGE})`; g.lineWidth = LIT_EDGE_PX[this.phone ? 1 : 0];
     g.stroke();
     g.restore();
@@ -1981,10 +1986,8 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
     if (shape) {
       const look = { ink: ribbonInk(scene.sides[p.side], sideInk(scene, p.side), !!st.surrendered), alpha: st.broken ? al * 0.85 : al, seed: k };
       d.note([...shape.body.front, ...shape.body.rear.slice().reverse()], p.side, al);
-      if (shape.at) drawRibbon(d, p, shape.at, shape.body, look, t);
-      else drawTroops(d, p, shape.body, look, t);
-      d.light(shape.body, al * lit);
-      if (rally > 0) d.edge(shape.body.front, `rgba(255,255,255,${al * rally})`, 3);
+      if (shape.at) { drawRibbon(d, p, shape.at, shape.body, look, t); d.light(shape.body, al * lit); } else drawLook(d, p, shape.body, look, t, lit);
+      if (rally > 0 && p.look !== 'riders') d.edge(shape.body.front, `rgba(255,255,255,${al * rally})`, 3);
       continue;
     }
     if (p.side === 'u' && !st.broken && !st.surrendered) {

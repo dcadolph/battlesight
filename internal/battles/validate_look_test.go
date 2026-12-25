@@ -22,19 +22,21 @@ func TestValidateLook(t *testing.T) {
 			gray.Lit = [][2]int{{1000, 4000}}
 			gray.States = append(gray.States, PieceState{Kind: "broken", From: 15500, To: 18000})
 		},
-	}, { // Test 2: S12 a look the engine does not have.
+	}, { // Test 2: Loose riders that fight pass.
+		Change: func(blue, _ *Piece) { blue.Look = "riders" },
+	}, { // Test 3: S12 a look the engine does not have.
 		WantRules: []string{"S12"}, Change: func(blue, _ *Piece) { blue.Look = "knights" },
-	}, { // Test 3: S12 a foot body with a look for horse.
+	}, { // Test 4: S12 a foot body with a look for horse.
 		WantRules: []string{"S12"}, Change: func(blue, _ *Piece) { blue.Kind = "foot" },
-	}, { // Test 4: S12 one rider with the look of a body.
+	}, { // Test 5: S12 one rider with the look of a body.
 		WantRules: []string{"S12"}, Change: func(blue, _ *Piece) { blue.Sized = figureSize },
-	}, { // Test 5: S12 a body with a look that rocks as a line does.
+	}, { // Test 6: S12 a body with a look that rocks as a line does.
 		WantRules: []string{"S12"}, Change: func(_, gray *Piece) {
 			gray.States = append(gray.States, PieceState{Kind: "waver", From: 11000, To: 14000, Sway: 3})
 		},
-	}, { // Test 6: S12 a body with a look that fires from part of its front.
+	}, { // Test 7: S12 a body with a look that fires from part of its front.
 		WantRules: []string{"S12"}, Change: func(_, gray *Piece) { gray.States[0].Firing = []float64{-0.5, 0} },
-	}, { // Test 7: S12 a body with a look that splits as it breaks.
+	}, { // Test 8: S12 a body with a look that splits as it breaks.
 		WantRules: []string{"S12"}, Change: func(_, gray *Piece) {
 			gray.States = append(gray.States, PieceState{Kind: "broken", From: 15500, To: 18000, Shards: 3})
 		},

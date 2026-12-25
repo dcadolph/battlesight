@@ -292,6 +292,13 @@ export type LineKind = 'foot' | 'horse' | 'guns' | 'staff' | 'mass' | 'ribbon';
 /** What a ribbon shows inside its edge: the files of a close body, companies in two tones, or a solid
  * body in three parts. */
 export type RibbonGrain = 'files' | 'companies' | 'parts';
+/** The way a body walks from from to to, drawn as a band behind it. Each place along it fades over ms once the
+ * body has passed, and what is left goes 4 s after to. */
+export interface Trail {
+  from: number;
+  to: number;
+  ms: number;
+}
 /** A window in which part of a close body's straight lines break into small blocks that turn to face
  * outward. They stay broken after it. */
 export interface RibbonBreak extends Cited {
@@ -333,6 +340,8 @@ export interface Piece {
   lit?: [number, number][];
   /** The piece trails a wake from its first key to its body. */
   wake?: boolean;
+  /** trail is the way the body walks for a while, drawn as a band behind it that fades. */
+  trail?: Trail;
   /** The picture a kit piece draws, from its kind's set in kit.ts: sherman or sherman-dd for
    * armor, lcvp, lct, or lci for craft, destroyer or battleship for a warship, casemate, h677,
    * pillbox, mg-pit, tobruk, gun-pit, mortar-pit, or shelter for a strongpoint's part, and hedgehog, belgian-gate, or log-ramp for an obstacle belt

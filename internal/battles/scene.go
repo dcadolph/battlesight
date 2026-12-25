@@ -271,6 +271,8 @@ type Piece struct {
 	Lit [][2]int `json:"lit,omitempty"`
 	// Wake reports that the piece trails a wake from its first key to its body.
 	Wake bool `json:"wake,omitempty"`
+	// Trail is the way the piece walks for a while, drawn as a band behind it that fades.
+	Trail *Trail `json:"trail,omitempty"`
 	// Art is the picture a kit piece draws, from its kind's set: sherman, sherman-dd, or truck for
 	// armor, lcvp, lct, or lci for craft, and destroyer or battleship for a warship. A company,
 	// a strongpoint, and an obstacle belt have none. For a vehicle or ship the key's Depth is its
@@ -305,6 +307,16 @@ type Piece struct {
 	// ones that keep no order, or skirmishers for a body of foot as a thin row of dots that throws
 	// as it fights. Empty is the bar.
 	Look string `json:"look,omitempty"`
+}
+
+// Trail is a stretch of a piece's way that shows behind it as a band. It follows every turn the piece takes.
+type Trail struct {
+	// From is when the piece starts to leave it.
+	From int `json:"from"`
+	// To is when the piece stops leaving it. What is left goes over 4 s from then.
+	To int `json:"to"`
+	// Ms is how long each place along it takes to fade once the piece has passed.
+	Ms int `json:"ms"`
 }
 
 // Key is a piece's place at one time.

@@ -1141,6 +1141,7 @@ func checkShape(ch Chapter, add adder) {
 		checkRibbon(where, p, add)
 		checkBreaks(ch, p, add)
 		checkLook(where, p, add)
+		checkTrail(ch, p, add)
 		if p.Post != "" && p.Kind != "strongpoint" {
 			add("S12", where, "a %s is a part of strongpoint %q; only a work is", p.Kind, p.Post)
 		}

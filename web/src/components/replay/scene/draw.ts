@@ -20,6 +20,7 @@ import { drawFigures, drawMass, figuresAt, holdsName, MASS_EDGE, MASS_NAME_INK, 
 import { drawRibbon, nameUnder, ribbonInk, type RibbonLook } from './draw-ribbon';
 import { drawLeaks } from './draw-leak';
 import { drawMiddle } from './draw-ring';
+import { drawTrail } from './draw-trail';
 import { dustOver, layDust, veilDust } from './draw-dust';
 import { clipLine, drawKitEffects, drawKitMovers, drawKitWorks } from './draw-kit';
 import type { JoinedMarks, KitFrame } from './draw-kit';
@@ -45,6 +46,7 @@ import { cameFrom, inWindows, nameSide, ownsName, routeAt, routeShown, routeTown
 import type { NameSide } from './route';
 import { placesIn, saidIn } from './said';
 import type { LaidMass } from './seam';
+import { trailAt } from './trail';
 import { TENT, TENT_PX, tentsAlpha, TENTS_KIND, tentSpots, tentsUp } from './tents';
 import { linePart, trackRing } from './track';
 import type { Chapter, Fixture, GroundName, LatLon, Mark, Piece, Rig, Scene, Sentence } from './types';
@@ -1903,6 +1905,11 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
       }
       g.restore();
     }
+  }
+
+  // Trails: the way a body has just walked, with every turn it took.
+  for (const p of ch.pieces) {
+    if (p.trail) drawTrail(d, trailAt(f, p.keys, p.trail, t), ribbonInk(scene.sides[p.side], sideInk(scene, p.side), false).second);
   }
 
   // The title over the wide shot, until the first camera move ends its fade.

@@ -1911,7 +1911,7 @@
        "len": 3,
        "depth": 6,
        "row": "s1-b743",
-       "ruling": "Each tank mark comes off the bow of its craft, which grounds 115 m seaward of the edge, and crawls in to the shallows over 4 s, facing its way; the row says the tanks landed and gives no distance."
+       "ruling": "Each tank mark comes off the bow of its craft, which grounds 115 m seaward of the edge, and crawls in to the shallows over 4 s, facing its way; the row says the tanks landed and gives no distance. Four marks stand for the row's eight tanks, two to a mark, so they do not cover the company that lands among them."
       },
       {
        "t": 29181,
@@ -1970,7 +1970,7 @@
        "len": 3,
        "depth": 6,
        "row": "s1-b743",
-       "ruling": "Each tank mark comes off the bow of its craft, which grounds 115 m seaward of the edge, and crawls in to the shallows over 4 s, facing its way; the row says the tanks landed and gives no distance."
+       "ruling": "Each tank mark comes off the bow of its craft, which grounds 115 m seaward of the edge, and crawls in to the shallows over 4 s, facing its way; the row says the tanks landed and gives no distance. Four marks stand for the row's eight tanks, two to a mark, so they do not cover the company that lands among them."
       },
       {
        "t": 29181,
@@ -2037,7 +2037,7 @@
        "len": 3,
        "depth": 6,
        "row": "s1-b743",
-       "ruling": "Each tank mark comes off the bow of its craft, which grounds 115 m seaward of the edge, and crawls in to the shallows over 4 s, facing its way; the row says the tanks landed and gives no distance."
+       "ruling": "Each tank mark comes off the bow of its craft, which grounds 115 m seaward of the edge, and crawls in to the shallows over 4 s, facing its way; the row says the tanks landed and gives no distance. Four marks stand for the row's eight tanks, two to a mark, so they do not cover the company that lands among them."
       },
       {
        "t": 29181,
@@ -2096,7 +2096,7 @@
        "len": 3,
        "depth": 6,
        "row": "s1-b743",
-       "ruling": "Each tank mark comes off the bow of its craft, which grounds 115 m seaward of the edge, and crawls in to the shallows over 4 s, facing its way; the row says the tanks landed and gives no distance."
+       "ruling": "Each tank mark comes off the bow of its craft, which grounds 115 m seaward of the edge, and crawls in to the shallows over 4 s, facing its way; the row says the tanks landed and gives no distance. Four marks stand for the row's eight tanks, two to a mark, so they do not cover the company that lands among them."
       },
       {
        "t": 29181,
@@ -2868,7 +2868,7 @@
     },
     {
      "id": "f16-lcvp-0",
-     "name": "Company F, 16th",
+     "name": "",
      "side": "us",
      "kind": "craft",
      "sized": "class",
@@ -2877,8 +2877,8 @@
      "keys": [
       {
        "t": 2400,
-       "lat": 49.3662591,
-       "lon": -0.8378495,
+       "lat": 49.3670991,
+       "lon": -0.8417695,
        "face": -95.7,
        "len": 3,
        "depth": 11,
@@ -2886,14 +2886,14 @@
       },
       {
        "t": 67064,
-       "lat": 49.3621856,
-       "lon": -0.8384728,
+       "lat": 49.3630256,
+       "lon": -0.8423928,
        "face": -95.7,
        "len": 3,
        "depth": 11,
        "ease": "linear",
        "row": "s1-f16-text",
-       "ruling": "A craft starts its run 700 m seaward of its landing, on the wave's heading, as the chapter opens at H Hour, and runs in a straight line; no row places a craft before it grounds, and 700 m keeps the run-in in the opening frame beside the bluffs. Two craft stand for a company's boat sections, 200 m apart, so their pictures keep clear water between them at the phone's opening zoom; Company A rode British LCAs, drawn with the kit's LCVP picture, which has no LCA. The kit has no picture of a lowered ramp, so a craft that grounds shows surf at its bow and the company's block forms ahead of it. A craft draws with the kit's picture from above, turned so its bow leads along its run; in frames of the run-in and the Dog Green beat its side picture turned on end read as a sliver, so the side picture is not drawn. Its long side is its true length, or the kit's mark where that is longer, and its beam follows the picture. A strong current ran east along the shore and most boats landed east of their sectors (sentence 4, row s1-g116-text). Every craft of the wave runs in on one rule, its landing's line square to the shore turned 12 degrees east for the set, starting on that line 700 m out, so the wave comes in together, each craft in its own lane in the order it lands, and no two craft cross. No row gives the set's angle or a craft's lane. The rows time only Company A's touch-down (H+6, 0636) in the first wave, due at H Hour. Each other first-wave company is drawn touching down as its sentence begins, a few minutes either side; no row gives those minutes."
+       "ruling": "A craft starts its run 700 m seaward of its landing, on the wave's heading, as the chapter opens at H Hour, and runs in a straight line; no row places a craft before it grounds, and 700 m keeps the run-in in the opening frame beside the bluffs. Two craft stand for a company's boat sections, 200 m apart, so their pictures keep clear water between them at the phone's opening zoom; Company A rode British LCAs, drawn with the kit's LCVP picture, which has no LCA. The kit has no picture of a lowered ramp, so a craft that grounds shows surf at its bow and the company's block forms ahead of it. A craft draws with the kit's picture from above, turned so its bow leads along its run; in frames of the run-in and the Dog Green beat its side picture turned on end read as a sliver, so the side picture is not drawn. Its long side is its true length, or the kit's mark where that is longer, and its beam follows the picture. A strong current ran east along the shore and most boats landed east of their sectors (sentence 4, row s1-g116-text). Every craft of the wave runs in on one rule, its landing's line square to the shore turned 12 degrees east for the set, starting on that line 700 m out, so the wave comes in together, each craft in its own lane in the order it lands, and no two craft cross. No row gives the set's angle or a craft's lane. The rows time only Company A's touch-down (H+6, 0636) in the first wave, due at H Hour. Each other first-wave company is drawn touching down as its sentence begins, a few minutes either side; no row gives those minutes. This company's two craft land 800 m apart, 400 m either side of the block, since the row scatters its sections from the E-3 draw to a thousand yards farther east."
       }
      ],
      "alpha": [
@@ -2904,14 +2904,6 @@
       [
        70564,
        0
-      ]
-     ],
-     "named": [
-      [
-       65864,
-       67564,
-       400,
-       300
       ]
      ]
     },
@@ -2926,8 +2918,8 @@
      "keys": [
       {
        "t": 2400,
-       "lat": 49.3657049,
-       "lon": -0.835316,
+       "lat": 49.3648649,
+       "lon": -0.831396,
        "face": -95.2,
        "len": 3,
        "depth": 11,
@@ -2935,14 +2927,14 @@
       },
       {
        "t": 67064,
-       "lat": 49.3616281,
-       "lon": -0.8358848,
+       "lat": 49.3607881,
+       "lon": -0.8319648,
        "face": -95.2,
        "len": 3,
        "depth": 11,
        "ease": "linear",
        "row": "s1-f16-text",
-       "ruling": "A craft starts its run 700 m seaward of its landing, on the wave's heading, as the chapter opens at H Hour, and runs in a straight line; no row places a craft before it grounds, and 700 m keeps the run-in in the opening frame beside the bluffs. Two craft stand for a company's boat sections, 200 m apart, so their pictures keep clear water between them at the phone's opening zoom; Company A rode British LCAs, drawn with the kit's LCVP picture, which has no LCA. The kit has no picture of a lowered ramp, so a craft that grounds shows surf at its bow and the company's block forms ahead of it. A craft draws with the kit's picture from above, turned so its bow leads along its run; in frames of the run-in and the Dog Green beat its side picture turned on end read as a sliver, so the side picture is not drawn. Its long side is its true length, or the kit's mark where that is longer, and its beam follows the picture. A strong current ran east along the shore and most boats landed east of their sectors (sentence 4, row s1-g116-text). Every craft of the wave runs in on one rule, its landing's line square to the shore turned 12 degrees east for the set, starting on that line 700 m out, so the wave comes in together, each craft in its own lane in the order it lands, and no two craft cross. No row gives the set's angle or a craft's lane. The rows time only Company A's touch-down (H+6, 0636) in the first wave, due at H Hour. Each other first-wave company is drawn touching down as its sentence begins, a few minutes either side; no row gives those minutes."
+       "ruling": "A craft starts its run 700 m seaward of its landing, on the wave's heading, as the chapter opens at H Hour, and runs in a straight line; no row places a craft before it grounds, and 700 m keeps the run-in in the opening frame beside the bluffs. Two craft stand for a company's boat sections, 200 m apart, so their pictures keep clear water between them at the phone's opening zoom; Company A rode British LCAs, drawn with the kit's LCVP picture, which has no LCA. The kit has no picture of a lowered ramp, so a craft that grounds shows surf at its bow and the company's block forms ahead of it. A craft draws with the kit's picture from above, turned so its bow leads along its run; in frames of the run-in and the Dog Green beat its side picture turned on end read as a sliver, so the side picture is not drawn. Its long side is its true length, or the kit's mark where that is longer, and its beam follows the picture. A strong current ran east along the shore and most boats landed east of their sectors (sentence 4, row s1-g116-text). Every craft of the wave runs in on one rule, its landing's line square to the shore turned 12 degrees east for the set, starting on that line 700 m out, so the wave comes in together, each craft in its own lane in the order it lands, and no two craft cross. No row gives the set's angle or a craft's lane. The rows time only Company A's touch-down (H+6, 0636) in the first wave, due at H Hour. Each other first-wave company is drawn touching down as its sentence begins, a few minutes either side; no row gives those minutes. This company's two craft land 800 m apart, 400 m either side of the block, since the row scatters its sections from the E-3 draw to a thousand yards farther east."
       }
      ],
      "alpha": [
@@ -3341,8 +3333,8 @@
      "id": "lbl-dog-green",
      "kind": "label",
      "at": [
-      49.379757,
-      -0.8950324
+      49.3811,
+      -0.8975
      ],
      "label": "Dog Green",
      "labels": [
@@ -3352,7 +3344,7 @@
       ]
      ],
      "row": "s1-a116-text",
-     "ruling": "The label sits on the sector's middle, 330 m seaward of today's high-water line, clear of the beach."
+     "ruling": "The label sits in the sector's western half, toward the draw the words put the company in front of, 330 m seaward of today's high-water line, clear of the beach."
     },
     {
      "id": "lbl-dog-white",
@@ -4760,8 +4752,8 @@
        "p": 0,
        "b": 210,
        "nc": [
-        -0.8817857,
-        49.3731856
+        -0.8806357,
+        49.3726856
        ]
       },
       "tilt": {
@@ -4773,8 +4765,8 @@
        "p": 50,
        "b": 210,
        "nc": [
-        -0.8831295,
-        49.3715115
+        -0.8819795,
+        49.3710115
        ]
       }
      },
@@ -4993,6 +4985,22 @@
       [
        53223,
        65864
+      ]
+     ]
+    },
+    {
+     "id": "f16-boats",
+     "name": "Company F, 16th",
+     "pieces": [
+      "f16-lcvp-0",
+      "f16-lcvp-1"
+     ],
+     "named": [
+      [
+       65864,
+       67564,
+       400,
+       300
       ]
      ]
     }
@@ -6642,8 +6650,8 @@
      "keys": [
       {
        "t": 993,
-       "lat": 49.3854251,
-       "lon": -0.8987895,
+       "lat": 49.3868195,
+       "lon": -0.9020095,
        "face": -112.8,
        "len": 3,
        "depth": 11,
@@ -6651,14 +6659,14 @@
       },
       {
        "t": 9993,
-       "lat": 49.3814777,
-       "lon": -0.9013334,
+       "lat": 49.3828721,
+       "lon": -0.9045534,
        "face": -112.8,
        "len": 3,
        "depth": 11,
        "ease": "linear",
        "row": "s2-b116",
-       "ruling": "A craft runs in a straight line on the wave's heading, its landing's line square to the shore turned 12 degrees east for the set (row s1-g116-text), over the 9 s before it grounds 10 m off the water's edge; no row places a craft before it grounds. It draws with the kit's picture from above, its bow along its run. Company sections ride LCVPs; the Rangers rode British LCAs, drawn with the LCVP picture, which has no LCA. Two or three craft stand for a unit's boat sections, since no row places each craft. The chapter's clock runs with its sentences: 0700 as the first begins, 0710 at the fourth, 0725 at the fifth, 0731 at the sixth, 0740 at the seventh, 0800 at the eighth, and 0815 near the end, evenly between; a unit that lands at 0700 comes in as its own sentence begins, a few minutes on, since no row gives those minutes."
+       "ruling": "A craft runs in a straight line on the wave's heading, its landing's line square to the shore turned 12 degrees east for the set (row s1-g116-text), over the 9 s before it grounds 10 m off the water's edge; no row places a craft before it grounds. It draws with the kit's picture from above, its bow along its run. Company sections ride LCVPs; the Rangers rode British LCAs, drawn with the LCVP picture, which has no LCA. Two or three craft stand for a unit's boat sections, since no row places each craft. The chapter's clock runs with its sentences: 0700 as the first begins, 0710 at the fourth, 0725 at the fifth, 0731 at the sixth, 0740 at the seventh, 0800 at the eighth, and 0815 near the end, evenly between; a unit that lands at 0700 comes in as its own sentence begins, a few minutes on, since no row gives those minutes. The company's three craft ground along 1,250 m of shore, to both sides of the draw's mouth, inside the row's near mile."
       }
      ],
      "alpha": [
@@ -6740,8 +6748,8 @@
      "keys": [
       {
        "t": 993,
-       "lat": 49.3826438,
-       "lon": -0.8925223,
+       "lat": 49.3806538,
+       "lon": -0.8879223,
        "face": -109.2,
        "len": 3,
        "depth": 11,
@@ -6749,14 +6757,14 @@
       },
       {
        "t": 9993,
-       "lat": 49.3786,
-       "lon": -0.8946813,
+       "lat": 49.37661,
+       "lon": -0.8900813,
        "face": -109.2,
        "len": 3,
        "depth": 11,
        "ease": "linear",
        "row": "s2-b116",
-       "ruling": "A craft runs in a straight line on the wave's heading, its landing's line square to the shore turned 12 degrees east for the set (row s1-g116-text), over the 9 s before it grounds 10 m off the water's edge; no row places a craft before it grounds. It draws with the kit's picture from above, its bow along its run. Company sections ride LCVPs; the Rangers rode British LCAs, drawn with the LCVP picture, which has no LCA. Two or three craft stand for a unit's boat sections, since no row places each craft. The chapter's clock runs with its sentences: 0700 as the first begins, 0710 at the fourth, 0725 at the fifth, 0731 at the sixth, 0740 at the seventh, 0800 at the eighth, and 0815 near the end, evenly between; a unit that lands at 0700 comes in as its own sentence begins, a few minutes on, since no row gives those minutes."
+       "ruling": "A craft runs in a straight line on the wave's heading, its landing's line square to the shore turned 12 degrees east for the set (row s1-g116-text), over the 9 s before it grounds 10 m off the water's edge; no row places a craft before it grounds. It draws with the kit's picture from above, its bow along its run. Company sections ride LCVPs; the Rangers rode British LCAs, drawn with the LCVP picture, which has no LCA. Two or three craft stand for a unit's boat sections, since no row places each craft. The chapter's clock runs with its sentences: 0700 as the first begins, 0710 at the fourth, 0725 at the fifth, 0731 at the sixth, 0740 at the seventh, 0800 at the eighth, and 0815 near the end, evenly between; a unit that lands at 0700 comes in as its own sentence begins, a few minutes on, since no row gives those minutes. The company's three craft ground along 1,250 m of shore, to both sides of the draw's mouth, inside the row's near mile."
       }
      ],
      "alpha": [
@@ -6954,8 +6962,8 @@
      "keys": [
       {
        "t": 0,
-       "lat": 49.3653,
-       "lon": -0.8548,
+       "lat": 49.36564,
+       "lon": -0.85608,
        "face": -131.7,
        "len": 3,
        "depth": 6,
@@ -6988,8 +6996,8 @@
      "keys": [
       {
        "t": 0,
-       "lat": 49.3656,
-       "lon": -0.8561,
+       "lat": 49.36594,
+       "lon": -0.85738,
        "face": -101.7,
        "len": 3,
        "depth": 6,
@@ -7016,8 +7024,8 @@
      "keys": [
       {
        "t": 0,
-       "lat": 49.3643,
-       "lon": -0.8508,
+       "lat": 49.36403,
+       "lon": -0.84977,
        "face": -76.7,
        "len": 3,
        "depth": 6,
@@ -8110,8 +8118,8 @@
      ],
      "named": [
       [
-       65083,
-       74200,
+       70100,
+       81818,
        600,
        600
       ]
@@ -8119,7 +8127,7 @@
     },
     {
      "id": "lci92",
-     "name": "",
+     "name": "LCI 92",
      "side": "us",
      "kind": "craft",
      "sized": "class",
@@ -8172,6 +8180,14 @@
        "row": "c-lci91-hit",
        "ruling": "The two craft burned for hours, the row's words, so it burns from the blast to the chapter's end under the smoke that rises from it."
       }
+     ],
+     "named": [
+      [
+       73600,
+       81818,
+       600,
+       800
+      ]
      ]
     },
     {
@@ -8227,7 +8243,7 @@
      "states": [],
      "named": [
       [
-       74600,
+       73600,
        81818,
        600,
        800
@@ -9016,8 +9032,8 @@
      "id": "lbl-dog-white",
      "kind": "label",
      "at": [
-      49.3765123,
-      -0.8860414
+      49.3779068,
+      -0.8849174
      ],
      "label": "Dog White",
      "labels": [
@@ -9031,14 +9047,18 @@
        ]
      ],
      "row": "s2-c116",
-     "ruling": "The label sits on the sector's middle, 330 m seaward of today's high-water line, clear of the beach."
+     "ruling": "The label sits on the sector's middle, 330 m seaward of today's high-water line, clear of the beach, and 505 m seaward on a phone, clear of the LCIs' names.",
+     "wideAt": [
+      49.3765123,
+      -0.8860414
+     ]
     },
     {
      "id": "lbl-shingle",
      "kind": "label",
      "at": [
-      49.3673233,
-      -0.8695092
+      49.3676733,
+      -0.8691992
      ],
      "label": "Shingle",
      "labels": [
@@ -9048,7 +9068,7 @@
       ]
      ],
      "row": "n-shingle-line",
-     "ruling": "The label sits on the land just above today's high-water line, where the shingle bank lay; no row gives the bank as a line."
+     "ruling": "The label sits on the upper beach by today's high-water line, among the men the words put behind the shingle; no row gives the bank as a line."
     }
    ],
    "guns": [],
@@ -16452,12 +16472,12 @@
      },
      {
       "view": "to-easyred",
-      "from": 17600,
-      "to": 19500
+      "from": 18900,
+      "to": 20150
      },
      {
       "view": "easyred",
-      "from": 19500,
+      "from": 20150,
       "to": 21390
      },
      {
@@ -16553,8 +16573,8 @@
      "id": "taylor",
      "kind": "post",
      "at": [
-      49.3654,
-      -0.8607
+      49.3664,
+      -0.8601
      ],
      "t": 87800,
      "label": "Taylor",
@@ -16565,7 +16585,7 @@
       ]
      ],
      "row": "p-taylor",
-     "ruling": "On the beach where his craft is drawn landing. No row gives the spot.",
+     "ruling": "On his craft as it is drawn landing. No row gives the spot.",
      "person": {
       "name": "George A. Taylor",
       "link": "https://en.wikipedia.org/wiki/George_A._Taylor"
@@ -17528,13 +17548,13 @@
      "keys": [
       {
        "t": 0,
-       "lat": 49.3721976,
-       "lon": -0.8879558,
+       "lat": 49.3718276,
+       "lon": -0.8868558,
        "face": 151.8,
        "len": 5,
        "depth": 5,
        "row": "f3-rn5d-mg",
-       "ruling": "Sited just below the crest on the battalion's left and firing along the beach, the row's words: drawn on the slope east of the Rangers' climb, its slit along the shore; no row gives the point."
+       "ruling": "Sited just below the crest on the battalion's left and firing along the beach, the row's words: drawn on the slope east of the Rangers' climb and clear of Company C's, its slit along the shore; no row gives the point."
       }
      ],
      "alpha": [
@@ -18380,7 +18400,7 @@
       {
        "kind": "burning",
        "from": 44231,
-       "to": 54325,
+       "to": 56600,
        "row": "f3-l16-f1",
        "ruling": "A destroyer's fire, helpful in the first stages, the row's words: drawn as fire on the work until it lifts, since no salvo is placed."
       },
@@ -19555,7 +19575,7 @@
       49.3613167,
       -0.8509852
      ],
-     "t": 12094,
+     "t": 9969,
      "label": "Dawson",
      "labels": [
       [
@@ -19589,16 +19609,16 @@
       49.3615471,
       -0.8618145
      ],
-     "t": 81429,
+     "t": 87000,
      "label": "Spalding",
      "labels": [
       [
-       81429,
+       87000,
        92774
       ]
      ],
      "row": "s3-spalding-e1",
-     "ruling": "Drawn at the rear of the strongpoint, where his section comes on it.",
+     "ruling": "Drawn at the rear of the strongpoint, where his section comes on it, from the moment it gets there.",
      "person": {
       "name": "John M. Spalding",
       "link": "https://en.wikipedia.org/wiki/John_M._Spalding"
@@ -19651,16 +19671,24 @@
      "kind": "smoke",
      "route": [
       [
-       49.3724659,
-       -0.889068
+       49.3709804,
+       -0.8846995
       ],
       [
        49.3717342,
        -0.886896
       ],
       [
-       49.3709804,
-       -0.8846995
+       49.3724659,
+       -0.889068
+      ],
+      [
+       49.37309,
+       -0.89091
+      ],
+      [
+       49.3725,
+       -0.88925
       ],
       [
        49.3718403,
@@ -19674,7 +19702,7 @@
      "from": 0,
      "ms": 41018,
      "row": "s2-c116-smoke",
-     "ruling": "The grass-fire smoke chapter 2 draws on the bluff slopes still covers the slope as Company C climbs; the chapter notes call the bluff smoke-covered, and no row gives the hour it cleared, so it is drawn to 0830."
+     "ruling": "The grass-fire smoke chapter 2 draws on the bluff slopes still covers the slope as Company C climbs; the chapter notes call the bluff smoke-covered, and no row gives the hour it cleared, so it is drawn to 0830. The belt's west end is drawn 150 m past the company's climb, since the row puts the company near the western end of the belt and not outside it."
     },
     {
      "kind": "fire",
@@ -19720,7 +19748,7 @@
      "piece": "f1-tank0",
      "target": "f1-sp",
      "from": 27190,
-     "ms": 27135,
+     "ms": 29410,
      "every": 3400,
      "row": "s3-l16-f1",
      "ruling": "Each tank fires on the strongpoint it was called on against. The interval is a reading rate; no row gives one."
@@ -19731,7 +19759,7 @@
      "piece": "f1-tank1",
      "target": "f1-sp",
      "from": 27890,
-     "ms": 27135,
+     "ms": 28710,
      "every": 3400,
      "row": "s3-l16-f1",
      "ruling": "Each tank fires on the strongpoint it was called on against. The interval is a reading rate; no row gives one."
@@ -19762,7 +19790,7 @@
      "weapon": "indirect",
      "target": "f1-sp",
      "from": 44231,
-     "ms": 10094,
+     "ms": 12369,
      "every": 1300,
      "row": "f3-l16-f1",
      "ruling": "A destroyer's fire in the first stages of the assault. No row places the ship, so it falls with no line. The interval is a reading rate."
@@ -20010,21 +20038,31 @@
      "d1": {
       "top": {
        "c": [
+        -0.8986683,
+        49.3778831
+       ],
+       "z": 14.38,
+       "p": 0,
+       "b": 210,
+       "nc": [
         -0.9013683,
         49.3748831
        ],
-       "z": 14.53,
-       "p": 0,
-       "b": 210
+       "n": 0.676
       },
       "tilt": {
        "c": [
+        -0.8993581,
+        49.3771002
+       ],
+       "z": 14.48,
+       "p": 50,
+       "b": 210,
+       "nc": [
         -0.9020581,
         49.3741002
        ],
-       "z": 14.63,
-       "p": 50,
-       "b": 210
+       "n": 0.676
       }
      },
      "moulins": {

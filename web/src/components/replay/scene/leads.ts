@@ -24,6 +24,15 @@ export function leadSpots(reach: number): [number, number, number][] {
   return out;
 }
 
+/** markSpots returns where the words of a mark at x may stand about it, the first choice first:
+ * right while the words fit inside the width, left, above by up, and below. With over they try
+ * above first. */
+export function markSpots(x: number, wide: number, width: number, up: number, over: boolean): [number, number, number][] {
+  const out: [number, number, number][] = [[-12, 0, -1], [0, -up, 0], [0, 26, 0]];
+  if (x + 26 + wide <= width - 4) out.unshift([26, 0, 1]);
+  return over ? out.sort((a, b) => a[1] - b[1]) : out;
+}
+
 /** leadLine returns the line from a piece at p, starting from px out, to the nearest edge of the
  * label box b, with LEAD_GAP left at both ends. It is null when the box is too close for a line. */
 export function leadLine(p: Pt, b: Box, from: number): [Pt, Pt] | null {
@@ -79,6 +88,11 @@ export function segHitsBox(a: Pt, b: Pt, x: Box): boolean {
   if (inside(a) || inside(b)) return true;
   const c: Pt[] = [[x[0], x[1]], [x[2], x[1]], [x[2], x[3]], [x[0], x[3]]];
   return c.some((p, i) => segsCross(a, b, p, c[(i + 1) % 4]));
+}
+
+/** pathHitsBox reports whether a line drawn in runs touches a box. */
+export function pathHitsBox(runs: Pt[][], x: Box): boolean {
+  return runs.some((run) => run.some((p, i) => i > 0 && segHitsBox(run[i - 1], p, x)));
 }
 
 /** segHitsPoly reports whether a line segment touches an outline. */

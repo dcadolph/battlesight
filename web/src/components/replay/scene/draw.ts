@@ -281,7 +281,8 @@ export class LabelLayer {
         const reads = (b: Box, s: Stand | null) => readsOwn(s, LIVE_STAND_PX) &&
           !(q.rank >= UNIT_RANK && gaps.some(([a, c]) => segHitsBox(a, c, b))) &&
           !(s && names && s.own > 0 && placed.slice(chrome.length).some((c) => segHitsBox(s.gap[0], s.gap[1], c)));
-        const free = (b: Box) => open(b) && !onOther(b) && !((isPlace(q.rank) || q.o.avoid) && (bodies.some((p) => rectHitsPoly(b, p)) || bands.some((p) => rectHitsPoly(b, p))));
+        let signs = q.ground ? d.signs : [];
+        const free = (b: Box) => open(b) && !onOther(b) && !signs.some((c) => boxesMeet(b, c)) && !((isPlace(q.rank) || q.o.avoid) && (bodies.some((p) => rectHitsPoly(b, p)) || bands.some((p) => rectHitsPoly(b, p))));
         // The spot the label holds is tried first, so it moves only when that spot is taken. One on a
         // leader line goes back beside its piece once the line has stood a while.
         const was = this.snap ? undefined : this.seen.get(q.key), held = was && was.v > 0.01 && !was.out ? was : undefined;
@@ -401,6 +402,14 @@ export class LabelLayer {
         tryShifts(true);
         // A name the sentence says takes the nearest line it can get, even over the other side's.
         if (!ok && q.rank === SAID_RANK) tryLeads(any, true);
+        // A ground name with no room off the rings and badges may lie under one, as one with no room
+        // off a held line may.
+        if (!ok && !wait && signs.length) {
+          signs = [];
+          trySpots(free, holds);
+          if (!ok) trySpots(free, any, plain);
+          tryShifts(true);
+        }
         if (!ok && q.o.soft && held) trySpots(open, holds);
         if (!ok && !wait && q.o.soft) trySpots(open, any);
         if (ok && q.o.arms) {
@@ -583,6 +592,20 @@ const STRUCK_MORE = 0.2;
 /** struckCost returns what a spot costs for how much of it a held line runs through. */
 const struckCost = (share: number): number => (share > 0 ? STRUCK_COST + STRUCK_MORE * share : 0);
 
+/** SIGN_COST is what a second under a ring or a badge costs a name in the look ahead: over a move
+ * within a few seconds, and under hiding it. */
+const SIGN_COST = 0.5;
+
+/** boxesMeet reports whether two boxes overlap. */
+function boxesMeet(b: Box, c: Box): boolean {
+  return Math.min(b[2], c[2]) > Math.max(b[0], c[0]) && Math.min(b[3], c[3]) > Math.max(b[1], c[1]);
+}
+
+/** boxAround returns the box r px around a point. */
+function boxAround(x: number, y: number, r: number): Box {
+  return [x - r, y - r, x + r, y + r];
+}
+
 /** ownBox returns the box a label has at its own point. */
 function ownBox(d: Drawer, q: Queued): Box {
   return d.labelBox(q.text, q.x, q.y, q.o);
@@ -621,7 +644,7 @@ export class PlanLayer extends LabelLayer {
           const shaky = c.line ? !!s?.onEnemy : !readsOwn(s, STAND_PX - PLAN_ROOM_PX) && s!.other < Infinity;
           const own = owner !== undefined && bodies.some((p) => d.ownerOf.get(p) === owner && rectHitsPoly(b, p));
           const gun = owner !== undefined && bodies.some((p) => d.guns.has(p) && rectHitsPoly(b, p));
-          cands.push({ ...c, cost: order * 0.002 + (q.o.usual !== undefined && order >= q.o.usual ? LAST_COST : 0) + (gun ? GUN_COST : 0) + (q.o.clear ? struckCost(struck(ownBox(d, q), b, d.held, d.heldGap)) : 0) + (over || (c.line && shaky) ? 0.5 : tight || shaky ? TIGHT_COST : 0) + (own ? 0.15 : 0) + (c.line ? 0.12 : 0) + (slid ? 0.05 : 0) });
+          cands.push({ ...c, cost: order * 0.002 + (q.o.usual !== undefined && order >= q.o.usual ? LAST_COST : 0) + (gun ? GUN_COST : 0) + (q.o.clear ? struckCost(struck(ownBox(d, q), b, d.held, d.heldGap)) : 0) + (q.ground && d.signs.some((k) => boxesMeet(b, k)) ? SIGN_COST : 0) + (over || (c.line && shaky) ? 0.5 : tight || shaky ? TIGHT_COST : 0) + (own ? 0.15 : 0) + (c.line ? 0.12 : 0) + (slid ? 0.05 : 0) });
         }
       });
       this.open.set(q.key, { rank: q.rank, i: q.i, cands });
@@ -697,6 +720,9 @@ export class Drawer {
    * px a place name keeps from the middle of one. */
   held: Pt[][] = [];
   heldGap = 0;
+  /** signs holds the boxes of the marks drawn over the ground: a fall's ring and a person's badge. A
+   * ground name stands off them while it has another spot. */
+  readonly signs: Box[] = [];
   /** marks holds what each unit draws, and names each unit's name by its id. */
   readonly marks: UnitMark[] = [];
   names = new Map<string, string | undefined>();
@@ -1287,6 +1313,8 @@ function drawGuns(d: Drawer, ch: Chapter, f: Frame, t: number, card: { box: Box;
 /** FELL_RING_PX is the radius of the ring a fall's mark keeps once its pulse is done: the pulse's
  * own radius 200 ms in, so the ring it settles into is the one it shows then. */
 const FELL_RING_PX = 6 + 200 / 14;
+/** BADGE_PX is the radius of a person's badge on a wide screen and on a phone. */
+const BADGE_PX = [7, 8];
 
 /** drawMarkSymbol draws a standing mark: a bar with a ring that pulses once as it appears. A fall's
  * mark keeps a ring after the pulse, so the bar reads as a mark long after its label goes. */
@@ -1313,7 +1341,7 @@ function drawFlag(d: Drawer, x: number, y: number, fall: number, alpha: number, 
 
 /** drawPersonBadge draws the round badge that opens a person's page, and returns its hotspot. */
 function drawPersonBadge(d: Drawer, x: number, y: number, alpha: number, m: Mark): Hotspot {
-  const g = d.g, r = d.phone ? 8 : 7;
+  const g = d.g, r = BADGE_PX[d.phone ? 1 : 0];
   g.save(); g.globalAlpha = alpha;
   g.fillStyle = '#f4f1e8'; g.strokeStyle = '#15171c'; g.lineWidth = 1.6;
   g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.stroke();
@@ -1728,6 +1756,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
       if (m.label && la > 0) L.add(d, m.label, sx, sy - (m.kind === 'fell' ? 30 : 34), { alpha: la * Math.max(st.alpha, m.kind === 'captured' ? 1 : 0), gone: unseen(m, [sx, sy]) }, 3);
     } else if (t >= m.t && (m.kind === 'fell' || m.kind === 'highwater')) {
       drawMarkSymbol(d, mx, my, t - m.t, m.kind === 'fell');
+      d.signs.push(boxAround(mx, my, m.kind === 'fell' ? FELL_RING_PX : BADGE_PX[d.phone ? 1 : 0]));
       if (m.label && la > 0) {
         const hwm = m.kind === 'highwater';
         const lx = hwm && !d.phone ? mx + 70 : mx, ly = hwm ? (d.phone ? my - 22 : my) : my - 24;
@@ -1743,7 +1772,11 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
     }
     // A badge that ends with its label fades out over the last 400 ms of the last window.
     const last = m.badgeEnds && m.labels?.length ? Math.max(...m.labels.map((w) => w[1])) : Infinity;
-    if (m.person && t >= m.t && t < last) hot.push(drawPersonBadge(d, mx + (d.phone ? 14 : 12), my - 12, seg(t, m.t, m.t + 400) * (1 - seg(t, last - 400, last)), m));
+    if (m.person && t >= m.t && t < last) {
+      const bx = mx + (d.phone ? 14 : 12), by = my - 12;
+      hot.push(drawPersonBadge(d, bx, by, seg(t, m.t, m.t + 400) * (1 - seg(t, last - 400, last)), m));
+      d.signs.push(boxAround(bx, by, BADGE_PX[d.phone ? 1 : 0]));
+    }
   }
 
   // Unit names inside their windows, behind each body. One the sentence says goes before the rest.

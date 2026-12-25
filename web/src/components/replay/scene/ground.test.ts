@@ -6,7 +6,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { FLOOR_SLACK_M, addPeriodLayers, applyTerrain, floorBounds, groundKey, groundStyle, nearOnly, redrawGround } from './ground.ts';
+import { FLOOR_SLACK_M, addPeriodLayers, applyTerrain, floorBounds, groundKey, groundStyle, levelAltitude, nearOnly, redrawGround } from './ground.ts';
 import type { MinMax, PeriodBundle } from './ground.ts';
 
 // The period patterns paint on a canvas, so a context that takes any call stands in for one.
@@ -123,12 +123,23 @@ test('a crag is shaded a second time from its own heights and takes a line aroun
   const g = { low: 1130, high: 1330, exaggeration: 1.8, credit: '', crag };
   const style = groundStyle(g);
   assert.deepEqual(style.layers.map((l) => l.id), ['bg', 'tint', 'shade', 'crag-shade', 'crag-case', 'crag-line']);
-  const [shade, again] = [style.layers[2], style.layers[3]] as unknown as { paint: object; source: string }[];
-  assert.deepEqual(again.paint, shade.paint);
+  const [shade, again] = [style.layers[2], style.layers[3]] as unknown as { paint: Record<string, unknown>; source: string }[];
+  assert.deepEqual(again.paint['hillshade-illumination-direction'], shade.paint['hillshade-illumination-direction']);
+  assert.deepEqual(again.paint['hillshade-highlight-color'], shade.paint['hillshade-highlight-color']);
+  assert.notDeepEqual(again.paint['hillshade-shadow-color'], shade.paint['hillshade-shadow-color']);
   assert.equal(again.source, 'crag');
   assert.deepEqual((style.sources.crag as { bounds?: number[] }).bounds, [30.65, -28.354, 30.654, -28.35]);
   assert.ok(!groundStyle({ ...g, crag: undefined }).sources.crag);
   assert.notEqual(groundKey(g), groundKey({ ...g, crag: undefined }));
+});
+
+test("a crag's second shading leaves the flat ground around it bare", () => {
+  const rad = Math.PI / 180, lat = -28.36, flat = (2 * ((128 / 255) * 8 - 4)) / Math.cos(lat * rad);
+  // The map's own multidirectional formula, in which one half draws nothing.
+  const lit = (dir: number, alt: number) =>
+    (Math.sin(alt * rad) + Math.cos(alt * rad) * flat * (Math.cos(dir * rad) - Math.sin(dir * rad))) / Math.hypot(1, flat, flat);
+  for (const dir of [315, 280, 350, 45, 135, 225]) assert.ok(Math.abs(lit(dir, levelAltitude(dir, lat)) - 0.5) < 1e-9, `${dir}`);
+  assert.ok(Math.abs(lit(315, 30) - 0.5) > 0.04);
 });
 
 test('two chapters on one ground share a key, and a change of ground or rivers changes it', () => {

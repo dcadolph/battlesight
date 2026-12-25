@@ -150,14 +150,41 @@ function cragSources(c: Crag, maxzoom: number, heights?: string): StyleSpecifica
   };
 }
 
-/** cragLayers shades the crag a second time over the ground's own hillshade, which doubles it, and
- * draws the form line around its foot. */
-function cragLayers(turn: number): LayerSpecification[] {
+/** LEVEL_SLOPE is the slope the map reads on flat ground. It keeps a slope in 256 steps with none
+ * of them at zero, so flat ground comes out a hair above it, east and south. */
+const LEVEL_SLOPE = (128 / 255) * 8 - 4;
+
+/** levelAltitude returns the height, in degrees, at which a hillshade light from direction dir leaves
+ * flat ground at latitude lat bare. A higher light brightens it and a lower one darkens it. */
+export function levelAltitude(dir: number, lat: number): number {
+  const rad = Math.PI / 180, slope = (2 * LEVEL_SLOPE) / Math.cos(lat * rad), toward = slope * (Math.cos(dir * rad) - Math.sin(dir * rad));
+  return (Math.asin((0.5 * Math.hypot(1, slope, slope)) / Math.hypot(1, toward)) - Math.atan(toward)) / rad;
+}
+
+/** CRAG_SHADOW is how strong the crag's second shadow is, as a hex alpha, short of full so its dark
+ * face keeps some shape. */
+const CRAG_SHADOW = '99';
+
+/** cragShade is the crag's second hillshade. The crag's heights are flat around it, so its lights
+ * stand at the heights that leave the flat part of each tile clear. */
+function cragShade(c: Crag, turn: number): LayerSpecification {
+  const shade = shadeLayer(turn, 'crag-shade', CRAG_SOURCE), paint = shade.paint as { 'hillshade-illumination-direction': number[]; 'hillshade-shadow-color': string[] };
+  return {
+    ...shade, minzoom: CRAG_FADE_Z[0], paint: {
+      ...paint, 'hillshade-illumination-altitude': paint['hillshade-illumination-direction'].map((d) => levelAltitude(d, c.line[0][0])),
+      'hillshade-shadow-color': paint['hillshade-shadow-color'].map((color) => color + CRAG_SHADOW),
+    },
+  } as LayerSpecification;
+}
+
+/** cragLayers shades the crag a second time over the ground's own hillshade, which about doubles it,
+ * and draws the form line around its foot. */
+function cragLayers(c: Crag, turn: number): LayerSpecification[] {
   const [far, near] = CRAG_FADE_Z;
   const line = { type: 'line', source: 'crag-line', minzoom: far, layout: { 'line-cap': 'round', 'line-join': 'round' } } as const;
   const opacity = ['interpolate', ['linear'], ['zoom'], far, 0, near, 1];
   return [
-    { ...shadeLayer(turn, 'crag-shade', CRAG_SOURCE), minzoom: far },
+    cragShade(c, turn),
     { ...line, id: 'crag-case', paint: { 'line-color': CRAG_CASE, 'line-width': 3, 'line-opacity': opacity } },
     { ...line, id: 'crag-line', paint: { 'line-color': CRAG_LINE, 'line-width': 1.4, 'line-opacity': opacity } },
   ] as LayerSpecification[];
@@ -195,7 +222,7 @@ export function groundStyle(ground: SceneGround, heights?: string, rivers?: stri
       { id: 'tint', type: 'color-relief', source: coast ? 'dem2' : 'dem', paint: { 'color-relief-color': tintOf(ground), 'color-relief-opacity': 1 } },
       ...(ground.wide ? [wideLayer(ground.wide)] : []),
       shadeLayer(turn),
-      ...(ground.crag ? cragLayers(turn) : []),
+      ...(ground.crag ? cragLayers(ground.crag, turn) : []),
       ...(coast ? [shoreLayer()] : []),
       ...(rivers ? riverLayers() : []),
     ] as LayerSpecification[],

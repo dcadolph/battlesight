@@ -65,18 +65,24 @@ func scaleBoxKm(scale string) float64 {
 // Scene vocabularies. A value outside them is a typo, not a new kind.
 var (
 	sceneEases      = []string{"", "inout", "march", "stop", "linear"}
-	sceneStateKinds = []string{"fight", "waver", "broken", "surrendered", "burning"}
+	sceneStateKinds = []string{"fight", "waver", "broken", "surrendered", "burning", "pinned"}
 	// sceneBurnKinds lists the piece kinds that may burn: the kit's vehicles, ships, and works.
 	sceneBurnKinds  = []string{"armor", "craft", "warship", "strongpoint"}
-	scenePieceKinds = []string{"foot", "horse", "guns", "staff", "company", "armor", "craft", "warship",
-		"strongpoint", "obstacles"}
+	scenePieceKinds = []string{"foot", "horse", "guns", "staff", "mass", "company", "armor", "craft",
+		"warship", "strongpoint", "obstacles"}
 	sceneSized       = []string{"class", "row"}
 	sceneEffectKinds = []string{"gunfire", "salvo", "naval", "sortie", "smoke", "fire", "surf"}
 	// sceneFireWeapons lists how fire may reach its target.
 	sceneFireWeapons = []string{"mg", "gun", "indirect", "musket"}
 	// sceneMusketKinds lists the bodies that trade small-arms fire on the musket engine: the line
-	// era's foot and horse, and the kit's rifle companies and the works they fight.
-	sceneMusketKinds = []string{"foot", "horse", "company", "strongpoint"}
+	// era's foot and horse, a mass, and the kit's rifle companies and the works they fight.
+	sceneMusketKinds = []string{"foot", "horse", "mass", "company", "strongpoint"}
+	// sceneMassPersonM2 is the ground each person in a mass covers, in square meters: open order,
+	// about 5 m from the next. Every mass is drawn at this one scale, so two can be compared.
+	sceneMassPersonM2 = 25.0
+	// sceneMassSlack is how far a mass's key may be from the ground its strength covers, as a share
+	// of that ground, so a key may be written in round meters.
+	sceneMassSlack = 0.05
 	// sceneMusketPrecisions lists how finely a musket fire's row must give its time: a report
 	// that places two bodies in contact at an hour.
 	sceneMusketPrecisions = []string{"minute", "hour"}
@@ -995,7 +1001,8 @@ func checkGroup(ch Chapter, g GroupName, add adder) {
 // vocabularies, a kit piece draws a picture from its kind's set and no other piece draws one, a
 // key turns about a pivot or bends toward a via but not both, a pivot key lands where the turn
 // puts it, a march leg lasts at least its start, ramp, sway, and stragglers belong to a waver,
-// shards belong to a broken state, and a stop lasts its squash and spring.
+// shards belong to a broken state, a mass covers the ground its strength takes, and a stop lasts its
+// squash and spring.
 func checkShape(ch Chapter, add adder) {
 	for _, p := range ch.Pieces {
 		where := ch.ID + "/" + p.ID
@@ -1012,6 +1019,7 @@ func checkShape(ch Chapter, add adder) {
 		} else if p.Margin > 0 && p.Kind != "company" {
 			add("S12", where, "a %s has a margin; only a company placed by sector does", p.Kind)
 		}
+		checkMass(where, p, add)
 		if !slices.Contains(sceneSized, p.Sized) {
 			add("S12", where, "sized %q is not class or row", p.Sized)
 		}
@@ -1047,12 +1055,15 @@ func checkShape(ch Chapter, add adder) {
 		}
 		for _, st := range p.States {
 			if !slices.Contains(sceneStateKinds, st.Kind) {
-				add("S12", where, "state %q is not fight, waver, broken, surrendered, or burning", st.Kind)
+				add("S12", where, "state %q is not fight, waver, broken, surrendered, burning, or pinned", st.Kind)
 			}
 			if st.Kind == "burning" && !slices.Contains(sceneBurnKinds, p.Kind) {
 				add("S12", where, "a %s cannot burn; only %s do", p.Kind, strings.Join(sceneBurnKinds, ", "))
 			}
-			if st.Kind != "waver" && (st.Ramp != 0 || st.Sway != 0 || st.Stragglers) {
+			if st.Kind == "pinned" && (st.Sway != 0 || st.Stragglers || st.Ramp < 0) {
+				add("S12", where, "state pinned has sway, stragglers, or a ramp under 0")
+			}
+			if st.Kind != "waver" && st.Kind != "pinned" && (st.Ramp != 0 || st.Sway != 0 || st.Stragglers) {
 				add("S12", where, "state %s has ramp, sway, or stragglers, which belong to a waver", st.Kind)
 			}
 			if st.Shards != 0 && (st.Kind != "broken" || st.Shards < 2) {
@@ -1076,6 +1087,39 @@ func checkShape(ch Chapter, add adder) {
 				add("S12", where, "firing part %v is not two shares from -0.5 to 0.5, at least %.1f apart",
 					st.Firing, sceneFiringMin)
 			}
+		}
+	}
+}
+
+// checkMass applies S12 to a mass: it says how many people it holds, each key covers the ground they
+// take at the one scale, and it has no line to rock or to split. Only a mass has a strength, a soft
+// edge, or a pinned state.
+func checkMass(where string, p Piece, add adder) {
+	if p.Kind != "mass" {
+		if p.Strength != 0 || p.Soft {
+			add("S12", where, "a %s has a strength or a soft edge; only a mass does", p.Kind)
+		}
+		for _, st := range p.States {
+			if st.Kind == "pinned" {
+				add("S12", where, "a %s is pinned; only a mass is", p.Kind)
+			}
+		}
+		return
+	}
+	if p.Strength <= 0 {
+		add("S12", where, "a mass has strength %d; it needs how many people it holds", p.Strength)
+		return
+	}
+	want := float64(p.Strength) * sceneMassPersonM2
+	for i, k := range p.Keys {
+		if got := k.Len * k.Depth; math.Abs(got-want) > sceneMassSlack*want {
+			add("S12", where, "key %d covers %.0f m2; %d people cover %.0f", i, got, p.Strength, want)
+		}
+	}
+	for _, st := range p.States {
+		if st.Sway != 0 || st.Shards != 0 || st.Firing != nil {
+			add("S12", where, "state %s of a mass has sway, shards, or a firing part, which a line has",
+				st.Kind)
 		}
 	}
 }
@@ -1436,7 +1480,7 @@ func checkMusket(frame LatLon, rows map[string]SourceRow, ch Chapter, add adder)
 		case a.Side == b.Side:
 			add("S19", where, "musket fire between %s and %s, which are on one side", a.ID, b.ID)
 		case !slices.Contains(sceneMusketKinds, a.Kind) || !slices.Contains(sceneMusketKinds, b.Kind):
-			add("S19", where, "musket fire between a %s and a %s, not foot, horse, company, or strongpoint",
+			add("S19", where, "musket fire between a %s and a %s, not foot, horse, mass, company, or strongpoint",
 				a.Kind, b.Kind)
 		}
 		checkMusketRow(where, rows, e, add)

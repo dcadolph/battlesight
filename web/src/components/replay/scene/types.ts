@@ -185,14 +185,15 @@ export interface Cited {
   ruling?: string;
 }
 
-/** The line era's kinds, which Gettysburg proved. */
-export type LineKind = 'foot' | 'horse' | 'guns' | 'staff';
+/** The line era's kinds, which Gettysburg proved, and mass: an army that fights as one loose body
+ * with no ranks. */
+export type LineKind = 'foot' | 'horse' | 'guns' | 'staff' | 'mass';
 /** The 1914 kit's kinds: companies as small bars, armor and trucks, landing craft, warships, strongpoints
  * as their casemates, pillboxes, and pits, and obstacle belts as rows of obstacles. */
 export type KitKind = 'company' | 'armor' | 'craft' | 'warship' | 'strongpoint' | 'obstacles';
 export type PieceKind = LineKind | KitKind;
 export type Ease = 'inout' | 'march' | 'stop' | 'linear';
-export type StateKind = 'fight' | 'waver' | 'broken' | 'surrendered' | 'burning';
+export type StateKind = 'fight' | 'waver' | 'broken' | 'surrendered' | 'burning' | 'pinned';
 
 /** A body of troops with timed keys. */
 export interface Piece {
@@ -220,16 +221,21 @@ export interface Piece {
    * front the row allows it to be, in meters. Such a company draws as a soft span of that reach,
    * not as a bar at one point. */
   margin?: number;
+  /** strength is how many people a mass holds, which sets the ground each of its keys covers. */
+  strength?: number;
+  /** soft is true when a mass's place comes from words alone, so its edge draws soft. */
+  soft?: boolean;
 }
 
-/** A window in which a piece fights, wavers, breaks, surrenders, or burns. States overlap: fight
+/** A window in which a piece fights, wavers, breaks, surrenders, burns, or is pinned. States overlap: fight
  * adds, broken overrides waver (fray full, sway frozen), surrendered overrides all, and burning, on
- * a kit vehicle, ship, or work, adds flames to whatever else holds. */
+ * a kit vehicle, ship, or work, adds flames to whatever else holds. Pinned is a mass held by fire:
+ * its front stalls, settles, and thins. */
 export interface PieceState extends Cited {
   kind: StateKind;
   from: number;
   to: number;
-  /** Waver only: milliseconds it takes to come in after from and to go out after to. */
+  /** Waver and pinned only: milliseconds it takes to come in after from and to go out after to. */
   ramp?: number;
   /** Waver only: degrees the line rocks to either side. */
   sway?: number;

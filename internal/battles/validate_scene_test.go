@@ -568,12 +568,96 @@ func TestValidateMusket(t *testing.T) { //nolint:funlen // Test function.
 			p := &in.Scene.Chapters[0].Pieces[0]
 			p.Kind, p.Art = "armor", "sherman"
 		},
+	}, { // Test 16: Musket fire between a line and a mass passes.
+		Change: func(in *SceneCheck) { makeMass(&in.Scene.Chapters[0].Pieces[1]) },
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
 			t.Parallel()
 			in := musketCheck()
 			test.Change(&in)
+			var got []string
+			for _, p := range ValidateScene(in) {
+				if !slices.Contains(got, p.Rule) {
+					got = append(got, p.Rule)
+				}
+			}
+			if diff := cmp.Diff(test.WantRules, got, cmpopts.EquateEmpty()); diff != "" {
+				t.Errorf("rules mismatch (-want +got):\n%s\nproblems: %v", diff, ValidateScene(in))
+			}
+		})
+	}
+}
+
+// makeMass turns a piece into a mass of 2,000 people on 400 by 125 m.
+func makeMass(p *Piece) {
+	p.Kind, p.Strength = "mass", 2000
+	for i := range p.Keys {
+		p.Keys[i].Len, p.Keys[i].Depth = 400, 125
+	}
+}
+
+// TestValidateMass checks that a mass passes and that each way it can break S12 fails by that rule
+// alone.
+func TestValidateMass(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		WantRules []string
+		Change    func(p *Piece)
+	}{{ // Test 0: A mass at the scale of its strength passes.
+		Change: func(*Piece) {},
+	}, { // Test 1: A mass with a soft edge, held by fire, passes.
+		Change: func(p *Piece) {
+			p.Soft = true
+			p.States = append(p.States, PieceState{Kind: "pinned", From: 11000, To: 14000, Ramp: 900})
+		},
+	}, { // Test 2: A key within a twentieth of its ground passes.
+		Change: func(p *Piece) { p.Keys[0].Depth = 130 },
+	}, { // Test 3: S12 a mass with no strength.
+		WantRules: []string{"S12"}, Change: func(p *Piece) { p.Strength = 0 },
+	}, { // Test 4: S12 a mass with a strength under zero.
+		WantRules: []string{"S12"}, Change: func(p *Piece) { p.Strength = -2000 },
+	}, { // Test 5: S12 a key that covers too much ground.
+		WantRules: []string{"S12"}, Change: func(p *Piece) { p.Keys[1].Depth = 140 },
+	}, { // Test 6: S12 a key that covers too little ground.
+		WantRules: []string{"S12"}, Change: func(p *Piece) { p.Keys[2].Len = 300 },
+	}, { // Test 7: S12 a fighting mass that fires from part of a line.
+		WantRules: []string{"S12"}, Change: func(p *Piece) { p.States[0].Firing = []float64{-0.5, 0} },
+	}, { // Test 8: S12 a wavering mass that rocks as a line does.
+		WantRules: []string{"S12"}, Change: func(p *Piece) {
+			p.States = append(p.States, PieceState{Kind: "waver", From: 11000, To: 14000, Sway: 3})
+		},
+	}, { // Test 9: S12 a broken mass that splits along a line.
+		WantRules: []string{"S12"}, Change: func(p *Piece) {
+			p.States = append(p.States, PieceState{Kind: "broken", From: 15500, To: 18000, Shards: 3})
+		},
+	}, { // Test 10: S12 a pinned state with stragglers.
+		WantRules: []string{"S12"}, Change: func(p *Piece) {
+			p.States = append(p.States, PieceState{Kind: "pinned", From: 11000, To: 14000, Stragglers: true})
+		},
+	}, { // Test 11: S12 a pinned state with a ramp under zero.
+		WantRules: []string{"S12"}, Change: func(p *Piece) {
+			p.States = append(p.States, PieceState{Kind: "pinned", From: 11000, To: 14000, Ramp: -1})
+		},
+	}, { // Test 12: S12 a mass drawn with a picture.
+		WantRules: []string{"S12"}, Change: func(p *Piece) { p.Art = "sherman" },
+	}, { // Test 13: S12 a line with a strength.
+		WantRules: []string{"S12"}, Change: func(p *Piece) { p.Kind = "foot" },
+	}, { // Test 14: S12 a line with a soft edge.
+		WantRules: []string{"S12"}, Change: func(p *Piece) { p.Kind, p.Strength, p.Soft = "foot", 0, true },
+	}, { // Test 15: S12 a pinned line.
+		WantRules: []string{"S12"}, Change: func(p *Piece) {
+			p.Kind, p.Strength = "foot", 0
+			p.States = append(p.States, PieceState{Kind: "pinned", From: 11000, To: 14000})
+		},
+	}}
+	for testNum, test := range tests {
+		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
+			t.Parallel()
+			in := testCheck()
+			p := &in.Scene.Chapters[0].Pieces[1]
+			makeMass(p)
+			test.Change(p)
 			var got []string
 			for _, p := range ValidateScene(in) {
 				if !slices.Contains(got, p.Rule) {

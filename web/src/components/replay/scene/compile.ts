@@ -105,9 +105,11 @@ const MOVE_MS_MAX = 3000;
 const MOVE_SHARE = 0.5;
 // FADE_MS is how long a piece takes to appear or leave.
 const FADE_MS = 600;
+// ClassKind is a kind a compiled piece may have. No type of unit makes a mass, which needs a strength.
+type ClassKind = Exclude<LineKind, 'mass'>;
 // FRONTAGE_M is each kind's class frontage at strength 3, in meters. No row gives a frontage, so
 // every compiled piece is sized by class.
-const FRONTAGE_M: Record<LineKind, number> = { foot: 700, horse: 450, guns: 260, staff: 140 };
+const FRONTAGE_M: Record<ClassKind, number> = { foot: 700, horse: 450, guns: 260, staff: 140 };
 // FIGHT, WAVER, and BROKEN sort a unit's status into the stage's states.
 const FIGHT: UnitStatus[] = ['pressing', 'pursuing'];
 const WAVER: UnitStatus[] = ['pressed', 'encircled', 'isolated', 'thinning', 'exposed', 'gap', 'bait'];
@@ -119,7 +121,7 @@ const ADVANCING = new Set(['advance', 'charge', 'flank', 'breakout', 'envelopmen
 const RIBBON_REACH = 0.35;
 
 /** kindOf returns the piece kind for a unit type. */
-function kindOf(t: UnitType | undefined): LineKind {
+function kindOf(t: UnitType | undefined): ClassKind {
   if (t === 'cavalry' || t === 'recon') return 'horse';
   if (t === 'artillery') return 'guns';
   if (t === 'command') return 'staff';

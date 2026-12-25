@@ -14,12 +14,14 @@ import { drawHeldLines } from './draw-held';
 import { heldInk, type HeldRun, heldView } from './held';
 import { HIDDEN, isSaid, SAID_PLACE_RANK, SAID_RANK, SAID_TOWN_RANK, UNIT_RANK, WORKS_RANK } from './lookahead';
 import type { Cand, PlanItem } from './lookahead';
+import { drawMass, holdsName, MASS_NAME_INK, nameBehind } from './draw-mass';
 import { clipLine, drawKitEffects, drawKitMovers, drawKitWorks } from './draw-kit';
 import type { KitFrame } from './draw-kit';
 import { alphaAt, clamp, frameOf, gunNow, hash, io, keepsName, lerp, pieceAt, seg, sentenceAt, spring, toLatLon, toXY, windowAlpha } from './engine';
 import type { Frame, PieceAt } from './engine';
 import { isKit, kitSize } from './kit';
 import { bandSpots, boxSpots, coveredShare, inFrame, inPoly, labelTries, LEAD_HOLD_MS, leadLine, leadSpots, lineGap, type NameSpot, nearestOn, OWN_SHARE, OWN_SHARE_LIVE, PLACE_SPOTS, placeSpots, ptsBox, readsOwn, RETURN_MS, sameSpot, segHitsBox, segHitsPoly, segsCross, shownShift, type Stand, STAND_PX, standOf, struck, takeSpot, trimLine, type UnitMark, wholeNames } from './leads';
+import { massAt, massPoints } from './mass';
 import { musketDots } from './musket';
 import type { TitleLines } from './acts';
 import { nameParts, personInView } from './people';
@@ -122,6 +124,9 @@ interface LabelOpts {
   /** was holds the words a label is changing from and how far the change has gone, 0 to 1. The new
    * words come up over the old in the same place, and the label holds room for the wider. */
   was?: { text: string; u: number };
+  /** inside sets a unit's name on its own body, at the point given and nowhere else: dark words with
+   * no pill, on a soft halo of the body's color, which this holds. */
+  inside?: string;
 }
 export interface Queued {
   key: string;
@@ -242,7 +247,7 @@ export class LabelLayer {
     this.clock = now;
     // A name with a planned spot goes before others of its rank, so none takes its place.
     const plans = new Map(this.queue.map((q) => [q, this.guide && planned(q) ? this.guide(q.key) : undefined]));
-    const sure = (q: Queued) => ((plans.get(q)?.[0] ?? HIDDEN) >= 0 ? 0 : 1);
+    const sure = (q: Queued) => q.o.inside ? -1 : ((plans.get(q)?.[0] ?? HIDDEN) >= 0 ? 0 : 1);
     const items = this.queue.splice(0).sort((a, b) => b.rank - a.rank || sure(a) - sure(b) || a.i - b.i);
     // gaps holds the way from each unit to its name where no line shows it, which no other name may cut.
     const placed: Box[] = [...chrome], lines: [Pt, Pt][] = [], gaps: [Pt, Pt][] = [], rooms: Box[] = [];
@@ -255,6 +260,10 @@ export class LabelLayer {
         ok = false;
       } else if (!this.layout) {
         ok = true;
+      } else if (q.o.inside) {
+        const b = d.labelBox(q.text, q.x, q.y, q.o);
+        ok = !hit(b);
+        if (ok) placed.push(b);
       } else if (q.o.rot !== undefined && (q.o.alpha ?? 1) > 0.02) {
         const r = d.labelBox(q.text, q.x, q.y, q.o), hw = (r[2] - r[0]) / 2, hh = (r[3] - r[1]) / 2;
         const cs = Math.cos(q.o.rot), sn = Math.sin(q.o.rot);
@@ -531,7 +540,7 @@ function wordsNow(q: Queued): string {
 /** planned reports whether the look ahead sets a label's spot: an upright event or unit name, a held
  * line's name, or a route town's or a spoken place's while it ranks with them. */
 function planned(q: Queued): boolean {
-  return (q.rank >= UNIT_RANK || !!q.o.names) && (!q.ground || !!q.o.spots || q.rank === SAID_PLACE_RANK) && q.o.rot === undefined && q.o.group === undefined;
+  return !q.o.inside && (q.rank >= UNIT_RANK || !!q.o.names) && (!q.ground || !!q.o.spots || q.rank === SAID_PLACE_RANK) && q.o.rot === undefined && q.o.group === undefined;
 }
 
 /** LIVE_STAND_PX is the slack a shown name has before it reads as a nearer unit's. It is over the
@@ -872,15 +881,20 @@ export class Drawer {
     }
   }
 
-  /** fillBody fills an outline with its side's stroke, or the stroke given, and a soft shadow. */
-  fillBody(pts: Outline, fill: string, alpha: number, dashed: boolean, side: string, stroke?: string): void {
-    const g = this.g, ring = [...pts.front, ...pts.rear.slice().reverse()];
+  /** note keeps a body's outline on screen, for the labels to stand by and keep off. */
+  note(ring: Pt[], side: string, alpha: number): void {
     const o = alpha > 0.02 ? this.ring(ring) : [];
     if (this.owner !== undefined) this.mark(this.owner, side, o, alpha);
     if (alpha > 0.3) {
       if (o.length) this.outlines.push(o);
       if (this.owner !== undefined) this.ownerOf.set(o, this.owner);
     }
+  }
+
+  /** fillBody fills an outline with its side's stroke, or the stroke given, and a soft shadow. */
+  fillBody(pts: Outline, fill: string, alpha: number, dashed: boolean, side: string, stroke?: string): void {
+    const g = this.g, ring = [...pts.front, ...pts.rear.slice().reverse()];
+    this.note(ring, side, alpha);
     g.save();
     g.globalAlpha = alpha;
     this.poly(ring);
@@ -940,6 +954,10 @@ export class Drawer {
     if (o.serif) {
       g.textAlign = 'center'; g.lineWidth = 3.4; g.strokeStyle = 'rgba(14,20,13,0.8)'; g.fillStyle = o.fill ?? 'rgba(239,228,200,0.92)';
       g.lineJoin = 'round'; g.strokeText(s, 0, 0); g.fillText(s, 0, 0);
+    } else if (o.inside) {
+      g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+      g.lineWidth = 5; g.strokeStyle = o.inside; g.fillStyle = MASS_NAME_INK;
+      g.strokeText(s, 0, 0.5); g.fillText(s, 0, 0.5);
     } else {
       const u = o.was?.u ?? 1, w = lerp(o.was ? g.measureText(o.was.text).width : 0, g.measureText(s).width, u) + 12, h = fs + 8;
       g.fillStyle = 'rgba(10,14,26,0.8)'; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, 4); g.fill();
@@ -1624,7 +1642,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
     const br = brokenAt(p), wa = br !== undefined && t > br ? lerp(0.34, 0.13, seg(t, br, br + 1500)) : 0.34;
     const [walked] = d.cut([s, [hx, hy]]);
     if (!walked) continue;
-    const [a0, a1] = walked, gr = g.createLinearGradient(a0[0], a0[1], a1[0], a1[1]), rgb = routColors(p.side).wake;
+    const [a0, a1] = walked, gr = g.createLinearGradient(a0[0], a0[1], a1[0], a1[1]), rgb = p.kind === 'mass' ? sideInk(scene, p.side).join(',') : routColors(p.side).wake;
     gr.addColorStop(0, `rgba(${rgb},0)`); gr.addColorStop(0.3, `rgba(${rgb},${wa * 0.45})`); gr.addColorStop(1, `rgba(${rgb},${wa})`);
     const dx = hx - s[0], dy = hy - s[1], len = Math.hypot(dx, dy), nx = -dy / len, ny = dx / len, L0 = k0.len;
     g.fillStyle = gr;
@@ -1692,7 +1710,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
       if (age < 0 || age > 4200) continue;
       const s0 = pieceAt(f, ch, p, born), u = hash(k * 3 + i) - 0.5, a = (s0.face * Math.PI) / 180, back = s0.depth / 2 + (age / 1000) * 22;
       const [px, py] = d.P(s0.x - Math.cos(a) * back - Math.sin(a) * u * s0.len, s0.y - Math.sin(a) * back + Math.cos(a) * u * s0.len);
-      g.fillStyle = p.side === 'u' ? `rgba(63,125,232,${0.85 * (1 - age / 4200)})` : `rgba(196,70,56,${0.85 * (1 - age / 4200)})`;
+      g.fillStyle = p.kind === 'mass' ? `rgba(${sideInk(scene, p.side).join(',')},${0.85 * (1 - age / 4200)})` : p.side === 'u' ? `rgba(63,125,232,${0.85 * (1 - age / 4200)})` : `rgba(196,70,56,${0.85 * (1 - age / 4200)})`;
       g.beginPath(); g.arc(px, py, d.phone ? 1.8 : 2.4, 0, 7); g.fill();
     }
   });
@@ -1700,7 +1718,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   // The bodies. The side that attacks (its pieces carry intents) draws over the side that holds.
   // Era kit pieces draw by their own rules after the line era's bodies.
   const attacks = new Set((ch.intents ?? []).map((it) => ch.pieces.find((q) => q.id === it.piece)?.side));
-  const line = ch.pieces.filter((q) => !isKit(q.kind));
+  const line = ch.pieces.filter((q) => !isKit(q.kind)), masses: Pt[][] = [];
   for (const p of [...line.filter((q) => !attacks.has(q.side)), ...line.filter((q) => attacks.has(q.side))]) {
     const st = states.get(p.id)!, al = st.alpha, k = idx.get(p.id)!;
     d.owner = p.id;
@@ -1708,6 +1726,13 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
     const fight = p.states?.find((s) => s.kind === 'fight' && t >= s.from && t < s.to);
     // A body that has re-formed after breaking flashes its front once: the rally.
     const rally = rallyAt(p, ch.endMs, t);
+    if (p.kind === 'mass') {
+      const m = massAt(f, ch, p, st, t), pts = massPoints(ch, p, st, m, t, k);
+      d.note([...pts.front, ...pts.rear.slice().reverse()], p.side, al);
+      drawMass(d, pts, st, m, { ink: st.surrendered ? [196, 190, 182] : sideInk(scene, p.side), alpha: st.broken ? al * 0.85 : al, soft: !!p.soft, seed: k, over: masses });
+      if (rally > 0) d.edge(pts.front, `rgba(255,255,255,${al * rally})`, 3);
+      continue;
+    }
     if (p.side === 'u' && !st.broken && !st.surrendered) {
       let back: ((u: number) => [number, number]) | undefined;
       let snap = 0;
@@ -1788,7 +1813,8 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   // Musketry: smoke along each engaged front away from a wall, carbines thinner than rifles. Of
   // the kit, companies, works, and armor fire this way.
   ch.pieces.forEach((p, n) => {
-    if (atWall(p) || p.kind === 'craft' || p.kind === 'warship' || p.kind === 'obstacles') return;
+    // A mass fights hand to hand, so only the fire its scene cites raises smoke.
+    if (atWall(p) || p.kind === 'mass' || p.kind === 'craft' || p.kind === 'warship' || p.kind === 'obstacles') return;
     const horse = p.kind === 'horse';
     for (const s of p.states ?? []) {
       if (s.kind !== 'fight') continue;
@@ -1873,9 +1899,17 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
     if (!p.name) continue;
     const st = states.get(p.id)!, al = st.alpha * windowAlpha(p.named ?? [], t, 500, ch.endMs);
     if (al <= 0.02 || !keepsName(p, t)) continue;
-    const a = (st.face * Math.PI) / 180, back = st.depth / 2 + 46, [x, y] = d.P(st.x - Math.cos(a) * back, st.y - Math.sin(a) * back);
+    const a = (st.face * Math.PI) / 180, back = st.depth / 2 + 46, tag = p.kind === 'mass' ? d.labelBox(p.name, 0, 0, {}) : null;
+    const [x, y] = tag ? nameBehind(d, st, tag[2] - tag[0], tag[3] - tag[1]) : d.P(st.x - Math.cos(a) * back, st.y - Math.sin(a) * back);
     // With no room behind the body, or another unit nearer, it stands farther off on a short line.
-    const mid = d.P(st.x, st.y), hx = (Math.sin(a) * st.len) / 2, hy = (-Math.cos(a) * st.len) / 2;
+    const mid = d.P(st.x, st.y);
+    // A mass big enough on screen holds its name in its middle. A smaller one is named as a line is.
+    if (p.kind === 'mass' && holdsName(d, st, d.labelBox(p.name, mid[0], mid[1], {}))) {
+      const ink = `rgba(${(st.surrendered ? [196, 190, 182] : sideInk(scene, p.side)).join(',')},0.86)`;
+      L.add(d, p.name, mid[0], mid[1], { alpha: al, owner: p.id, id: `${p.id}-inside`, gone: !inFrame(mid, W, H, panels), inside: ink }, said?.has(p.name) ? SAID_RANK : UNIT_RANK);
+      continue;
+    }
+    const hx = (Math.sin(a) * st.len) / 2, hy = (-Math.cos(a) * st.len) / 2;
     const spots = bandSpots(d.P(st.x - hx, st.y - hy), d.P(st.x + hx, st.y + hy), [x, y], (st.depth * d.ppm) / 2, [x, y]);
     L.add(d, p.name, x, y, { alpha: al, owner: p.id, gone: !inFrame(mid, W, H, panels), lead: { spots, from: 0, body: true } }, said?.has(p.name) ? SAID_RANK : UNIT_RANK);
   }

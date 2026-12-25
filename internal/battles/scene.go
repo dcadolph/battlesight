@@ -190,8 +190,9 @@ type Piece struct {
 	Name string `json:"name"`
 	// Side is the side key.
 	Side string `json:"side"`
-	// Kind is foot, horse, guns, or staff for the line era, or company, armor, craft, warship,
-	// strongpoint, or obstacles for the 1914 kit.
+	// Kind is foot, horse, guns, or staff for the line era, mass for an army that fights as one
+	// loose body with no ranks, or company, armor, craft, warship, strongpoint, or obstacles for
+	// the 1914 kit.
 	Kind string `json:"kind"`
 	// Sized is class when no row gives a frontage, or row when one does.
 	Sized string `json:"sized"`
@@ -199,7 +200,7 @@ type Piece struct {
 	Keys []Key `json:"keys"`
 	// Alpha holds opacity keys as time and opacity, linear between.
 	Alpha [][2]float64 `json:"alpha,omitempty"`
-	// States holds fight, waver, broken, surrendered, and burning windows.
+	// States holds fight, waver, broken, surrendered, burning, and pinned windows.
 	States []PieceState `json:"states,omitempty"`
 	// Named holds the windows when the piece's name shows: [from, to], or [from, to, in, out]
 	// with its own fade lengths in ms. A window without them fades 500 ms each way.
@@ -215,6 +216,11 @@ type Piece struct {
 	// front the row allows it to be, in meters. Such a company draws as a soft span of that
 	// reach, not as a bar at one point.
 	Margin float64 `json:"margin,omitempty"`
+	// Strength is how many people a mass holds, which sets the ground each of its keys covers. No
+	// other piece has one.
+	Strength int `json:"strength,omitempty"`
+	// Soft reports that a mass's place comes from words alone, so its edge draws soft.
+	Soft bool `json:"soft,omitempty"`
 }
 
 // Key is a piece's place at one time.
@@ -244,15 +250,16 @@ type Key struct {
 	Ruling string `json:"ruling,omitempty"`
 }
 
-// PieceState is a window in which a piece fights, wavers, breaks, surrenders, or burns.
+// PieceState is a window in which a piece fights, wavers, breaks, surrenders, burns, or is pinned.
 type PieceState struct {
-	// Kind is fight, waver, broken, surrendered, or burning.
+	// Kind is fight, waver, broken, surrendered, burning, or pinned, which is a mass held by fire.
 	Kind string `json:"kind"`
 	// From is when the state starts.
 	From int `json:"from"`
 	// To is when the state ends.
 	To int `json:"to"`
-	// Ramp is how many milliseconds a waver takes to come in after From and to go out after To.
+	// Ramp is how many milliseconds a waver or a pinned state takes to come in after From and to go
+	// out after To.
 	Ramp int `json:"ramp,omitempty"`
 	// Sway is how many degrees a wavering line rocks to either side.
 	Sway float64 `json:"sway,omitempty"`

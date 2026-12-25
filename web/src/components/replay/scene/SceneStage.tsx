@@ -964,7 +964,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
       L.groundStep = redrawGround(map, L.groundStep);
       if (L.ready && !L.swapping && !off.has('ahead')) {
         const el = map.getContainer(), w = el.clientWidth;
-        L.ahead.step(map, [ch.id, camMode(L), L.fit, w, el.clientHeight, !!map.getTerrain(), L.ground].join('|'), L.follow ? { at: (t) => viewAt(ch, { ...L, t }, w), t: L.t, end: ch.endMs } : null);
+        L.ahead.step(map, [ch.id, camMode(L), L.fit, w, el.clientHeight, !!map.getTerrain(), L.ground].join('|'), L.follow ? { at: (t) => viewAt(ch, { ...L, t }, w), t: L.t, end: ch.endMs } : null, ch.ground?.scale === 'continent');
       }
       if (L.ready) map.triggerRepaint();
       const n = narrRef.current;

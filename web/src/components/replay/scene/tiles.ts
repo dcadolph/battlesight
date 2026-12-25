@@ -23,20 +23,22 @@ export interface Tiles {
 }
 
 /** Hold is what a tile manager is asked to keep: the tiles in want, and the keys of the ones among
- * them that it draws under the rest at all times. */
+ * them that it draws under the rest, in a view no more than finer zoom levels wider than them. */
 interface Hold {
   want: Map<string, TileId>;
   under: Set<string>;
+  finer: number;
 }
 
 /** holds keeps what each tile manager is asked to hold, by the manager. */
 const holds = new WeakMap<Tiles, Hold>();
 
 /** holdAhead makes a tile manager load and keep the tiles in want beside the ones its view needs. A
- * tile it only holds is left out of what it draws, unless under names it. */
-export function holdAhead(m: Tiles, want: Map<string, TileId>, under = new Set<string>()): void {
+ * tile it only holds is left out of what it draws, unless under names it and it is no more than finer
+ * zoom levels finer than the view. */
+export function holdAhead(m: Tiles, want: Map<string, TileId>, under = new Set<string>(), finer = Infinity): void {
   const had = holds.has(m);
-  holds.set(m, { want, under });
+  holds.set(m, { want, under, finer });
   if (had) return;
   const retain = m._updateRetainedTiles.bind(m), visible = m.getVisibleCoordinates.bind(m);
   let spare = new Set<string>();
@@ -48,7 +50,7 @@ export function holdAhead(m: Tiles, want: Map<string, TileId>, under = new Set<s
       if (keep[key]) continue;
       m._addTile(id);
       keep[key] = id;
-      if (!hold.under.has(key)) spare.add(key);
+      if (!hold.under.has(key) || id.overscaledZ > zoom + hold.finer) spare.add(key);
     }
     return keep;
   };

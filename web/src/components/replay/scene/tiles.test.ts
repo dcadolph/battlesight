@@ -23,7 +23,7 @@ function manager(ids: TileId[]): Fake {
   return {
     asked: [], view: ids, kept: {}, used: true, usedForTerrain: false, tileSize: 256,
     _source: { type: 'raster-dem', tileSize: 256, minzoom: 8, maxzoom: 15 },
-    update(this: Fake) { this.kept = this._updateRetainedTiles(this.view, 14); },
+    update(this: Fake) { this.kept = this._updateRetainedTiles(this.view, this.view[0]?.overscaledZ ?? 14); },
     getTileByID: () => undefined,
     getVisibleCoordinates(this: Fake) { return Object.values(this.kept); },
     _updateRetainedTiles: (ideal) => Object.fromEntries(ideal.map((id) => [id.key, id])),
@@ -53,6 +53,14 @@ test('a coarse tile named as under is drawn beside the sharp ones', () => {
   holdAhead(m, named(tile('c'), tile('low')), new Set(['low']));
   m.update(null);
   assert.deepEqual(m.getVisibleCoordinates().map((id) => id.key), ['a', 'low']);
+});
+
+test('a coarse tile far finer than a wide view is held and is not drawn', () => {
+  const m = manager([tile('wide', 6)]);
+  holdAhead(m, named(tile('near', 9), tile('fine', 10)), new Set(['near', 'fine']), 3);
+  m.update(null);
+  assert.deepEqual(Object.keys(m.kept).sort(), ['fine', 'near', 'wide']);
+  assert.deepEqual(m.getVisibleCoordinates().map((id) => id.key), ['wide', 'near']);
 });
 
 test('a new hold replaces the last, and an empty one lets every tile go', () => {

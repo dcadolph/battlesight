@@ -1210,7 +1210,13 @@
                 -77.2311
               ],
               "t": 86500,
-              "row": "p-early-gettysburg"
+              "row": "p-early-gettysburg",
+              "priority": [
+                [
+                  100640,
+                  115680
+                ]
+              ]
             },
             {
               "name": "York",

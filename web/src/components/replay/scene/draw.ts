@@ -1315,6 +1315,10 @@ const TOWN_ROOM_PX = 7;
 
 /** ROUTE_LINE_PX is how far a route's name moves for a line of room. */
 const ROUTE_LINE_PX = 24;
+
+/** ROUTE_NUDGE_PX is how far down or up a route's name moves beside its head, to clear a town's name
+ * just over or under it. */
+const ROUTE_NUDGE_PX = 6;
 /** ROUTE_NEAR are the short lines a route's name tries last: how far past the head's own spots the name
  * stands, and how far above level, in px. */
 const ROUTE_NEAR = [[8, 20], [20, 15], [20, 12], [20, 9]];
@@ -1389,13 +1393,13 @@ function drawRoutes(d: Drawer, L: LabelLayer, scene: Scene, ch: Chapter, t: numb
     }
     // The route's name lies below the head, and below the dot when the head rests on a town, so
     // it clears a town name set beside the dot. With no room there it goes above or beside the
-    // head, and last farther out on a short line, so columns that meet each keep a name. A head off the stage gets no name, so none is
-    // pinned to the edge away from its column. A route with name windows shows it only inside
-    // them.
+    // head, then beside it and a little down or up, and last farther out on a short line, so
+    // columns that meet each keep a name. A head off the stage gets no name, so none is pinned to
+    // the edge away from its column. A route with name windows shows it only inside them.
     const na = windowAlpha(r.named, t, 500, ch.endMs);
     if (r.name && na > 0.02 && hx >= 0 && hx <= d.W && hy >= 0 && hy <= d.H) {
       const gap = s + 8, low = (rests[ri] >= 0 ? Math.max(0, hy - by) : 0) + gap, side = s + 6;
-      const spots: [number, number, number][] = [[0, low, 0], [0, -gap, 0], [side, 0, 1], [-side, 0, -1], [0, low + ROUTE_LINE_PX, 0], [0, -gap - ROUTE_LINE_PX, 0]];
+      const spots: [number, number, number][] = [[0, low, 0], [0, -gap, 0], [side, 0, 1], [-side, 0, -1], [0, low + ROUTE_LINE_PX, 0], [0, -gap - ROUTE_LINE_PX, 0], ...[ROUTE_NUDGE_PX, -ROUTE_NUDGE_PX].flatMap((v): [number, number, number][] => [[side, v, 1], [-side, v, -1]])];
       // Towns can box a head in, so last a short line runs a little above level between their names.
       const near = ROUTE_NEAR.flatMap(([out, up]) => [1, -1].map((h): [number, number, number] => [h * (gap + out), -up, h]));
       // The name keeps off every town's dot and arrowhead, its own too, so it never hides the column

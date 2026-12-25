@@ -2,7 +2,7 @@
   <img src="../internal/logo/battlesight-tools-banner.png" alt="BattleSight command-line tools" width="100%" />
 </p>
 
-Five Go programs build, serve, check, and curate the catalog. Run each from the
+Six Go programs build, serve, check, and curate the catalog. Run each from the
 repository root so the default `data/` paths resolve. Every flag has a
 sensible default; the tables below list the ones worth overriding.
 
@@ -70,6 +70,20 @@ Parses the year from the date, writes it back, and derives the era.
 ```bash
 go run ./cmd/fixdates
 ```
+
+## `planput` — a plan's bodies on the ground
+
+Prints the bodies of a battle's `plan.json` as scene keys, one to a line, with
+its camps and crossings first. Every place comes from the plan's one slide and
+one turn. It writes nothing.
+
+```bash
+go run ./cmd/planput -plan data/scenes/cannae-216bc/plan.json
+```
+
+| Flag | Purpose |
+| --- | --- |
+| `-plan <file>` | Plan file to lay on the ground. Required. |
 
 ## `quality` — completeness and mismatch reports
 

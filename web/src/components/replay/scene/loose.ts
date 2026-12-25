@@ -5,7 +5,7 @@
 import type { Outline } from './body';
 import { clamp, hash, io, lerp, seg } from './engine.ts';
 import type { PieceAt } from './engine';
-import { flecksOf, stepAt } from './mass.ts';
+import { flecksOf, shareAt, stepAt, thickAt } from './mass.ts';
 import type { MassAt } from './mass';
 import type { Piece } from './types';
 
@@ -131,97 +131,147 @@ function inBody(o: Outline, u: number, v: number): Pt {
 /** FRAYED is how far a mass has come apart when nothing of its one body is left. */
 export const FRAYED = 0.6;
 
-/** FRAY_LOBES is how many tongues the fraying edge has, and FRAY_DEEP how far the last of them lags, as
- * a share of the way back through the body. */
-const FRAY_LOBES = 11;
-const FRAY_DEEP = 0.45;
+/** FRAY_COLS and FRAY_ROWS are how many steps a body's fray is worked out in, along it and from its
+ * rear to its front. */
+const FRAY_COLS = 120;
+const FRAY_ROWS = 24;
 
-/** FRAY_ENDS is the share of the front, in from each end, where the edge lags less and less, so no
- * sliver of the body is left standing at its tips. */
-const FRAY_ENDS = 0.32;
+/** CORE_BACK is how far behind a body's middle the place that frays last lies, as a share of its depth,
+ * and ENDS_NEAR how far its ends stand from that place next to how far its front does. The nearer they
+ * are, the longer the ends last. */
+const CORE_BACK = 0.36;
+const ENDS_NEAR = 0.95;
 
-/** ENDS_FIRST and ENDS_ROUND are how much sooner a body frays the nearer its ends. It closes in from
- * them as it goes back, so what is left stays a small body and never a ribbon along its rear. */
-const ENDS_FIRST = 0.85;
-const ENDS_ROUND = 1.5;
+/** CLUMPS is how many clumps of people stand in a body's depth, coarse and then fine, and each one's
+ * part in how well a place holds. CLUMP_TURN is how far their rows lie off the body's own, in radians,
+ * so no side of it breaks along a line. CLUMP_HOLD is how much longer those that hold best stay. */
+const CLUMPS: [number, number][] = [[5, 0.7], [10, 0.3]];
+const CLUMP_TURN = 0.6;
+const CLUMP_HOLD = 0.55;
+
+/** LONG is how many depths long a body counts as when it frays. */
+const LONG = 2.7;
+
+/** NEXT_HOLD is how much longer a place holds than the one beside it that went first, at the least, for
+ * each depth of the body between them. */
+const NEXT_HOLD = 0.4;
 
 /** AWAY is how much further a mass comes apart while one person goes from its body to its own ground. */
 const AWAY = 0.4;
 
-/** lagAt returns how far the fraying edge lags at share s along the front, 0 to 1. */
-function lagAt(s: number, k: number): number {
-  const at = clamp(s) * (FRAY_LOBES - 1), i = Math.min(FRAY_LOBES - 2, Math.floor(at));
-  return lerp(hash(i * 13 + k * 29 + 3), hash((i + 1) * 13 + k * 29 + 3), io(at - i)) * io(seg(Math.min(s, 1 - s), 0, FRAY_ENDS));
+const frays = new Map<number, Float64Array>();
+
+/** clumpAt returns how well the people at a place in a body hold together, 0 to 1. The place is in depths
+ * of the body from its middle. */
+function clumpAt([a, b]: Pt, k: number): number {
+  const c = Math.cos(CLUMP_TURN), s = Math.sin(CLUMP_TURN);
+  return CLUMPS.reduce((sum, [many, part], n) => {
+    const x = (a * c - b * s) * many, y = (a * s + b * c) * many, i = Math.floor(x), j = Math.floor(y), p = io(x - i), q = io(y - j);
+    const h = (di: number, dj: number) => hash((i + di) * 13 + (j + dj) * 101 + n * 57 + k * 29 + 3);
+    return sum + part * lerp(lerp(h(0, 0), h(1, 0), p), lerp(h(0, 1), h(1, 1), p), q);
+  }, 0);
 }
 
-/** paceAt returns how fast the edge goes back at share s along the front, 1 at the middle and more
- * toward the ends. */
-const paceAt = (s: number): number => 1 / (1 - ENDS_FIRST * Math.pow(Math.abs(Math.sin((clamp(s) - 0.5) * Math.PI)), ENDS_ROUND));
-
-/** lasts holds, for each body's seed, how far the edge must run to reach the rear at its slowest place. */
-const lasts = new Map<number, number>();
-
-/** lastOf returns that run, so the last of a body goes at FRAYED and never sooner. */
-function lastOf(k: number): number {
-  let most = lasts.get(k);
-  if (most === undefined) {
-    most = 0;
-    for (let i = 0; i <= LAST_STEPS; i++) most = Math.max(most, 1 / paceAt(i / LAST_STEPS) + FRAY_DEEP * lagAt(i / LAST_STEPS, k));
-    // A hair more, so rounding leaves no sliver at the end.
-    lasts.set(k, most += 1e-3);
+/** fraysOf returns the loose share at which each place in a body goes, a row at a time from its rear,
+ * made once for each seed. The side it faces goes first and its rear middle last, clump by clump, and
+ * each step of the fray takes as much ground as the last. */
+function fraysOf(k: number): Float64Array {
+  let out = frays.get(k);
+  if (out) return out;
+  const wide = FRAY_COLS + 1, n = wide * (FRAY_ROWS + 1), hold = new Float64Array(n), room = new Float64Array(n), place: Pt[] = [];
+  for (let i = 0; i < n; i++) {
+    // The body is thinner at its ends, so clumps there are the same size and there are fewer.
+    const s = (i % wide) / FRAY_COLS, u = shareAt(s), y = (Math.floor(i / wide) / FRAY_ROWS - 0.5) * thickAt(u);
+    place.push([u * LONG, y]);
+    hold[i] = CLUMP_HOLD * clumpAt(place[i], k) - Math.hypot(2 * u * ENDS_NEAR, (y + CORE_BACK) / (0.5 + CORE_BACK));
+    room[i] = thickAt(u) * Math.sin(s * Math.PI);
   }
-  return most;
-}
-
-/** LAST_STEPS is how many steps of a front lastOf looks at. */
-const LAST_STEPS = 200;
-
-/** reachAt is frayAt with no stop at the rear, so the place where the edge crosses it can be found. */
-const reachAt = (loose: number, s: number, k: number): number => Math.max(0, (loose / FRAYED) * lastOf(k) - FRAY_DEEP * lagAt(s, k)) * paceAt(s);
-
-/** frayAt returns how far back a body has frayed at share s along its front when it has come apart by
- * loose: 0 is its own front and 1 is its rear. The side it faces goes first, in uneven tongues, and
- * its ends before its middle. */
-export function frayAt(loose: number, s: number, k: number): number {
-  return Math.min(1, reachAt(loose, s, k));
+  // A place goes only once one beside it has, in from the edge, so no hole opens inside.
+  const beside = (i: number) => [i % wide ? i - 1 : -1, i % wide < FRAY_COLS ? i + 1 : -1, i - wide, i + wide < n ? i + wide : -1];
+  const at = hold.map((h, i) => (beside(i).some((j) => j < 0) ? h : Infinity));
+  for (let moved = true; moved;) {
+    moved = false;
+    for (let j = 0; j < 2 * n; j++) {
+      const i = j < n ? j : 2 * n - 1 - j, [x, y] = place[i];
+      let by = Infinity;
+      for (const q of beside(i)) if (q >= 0) by = Math.min(by, at[q] + NEXT_HOLD * Math.hypot(place[q][0] - x, place[q][1] - y));
+      const v = Math.max(hold[i], by);
+      if (v < at[i]) { at[i] = v; moved = true; }
+    }
+  }
+  const order = Array.from(at.keys()).sort((a, b) => at[a] - at[b]), ground = room.reduce((a, x) => a + x, 0) - room[order[n - 1]];
+  let gone = 0;
+  out = new Float64Array(n);
+  for (const i of order) { out[i] = FRAYED * Math.min(1, gone / ground); gone += room[i]; }
+  frays.set(k, out);
+  return out;
 }
 
 /** goneAt returns the loose share at which the fraying edge reaches a person at share s along the front
  * and depth v, and so when it leaves the body. */
 export function goneAt(s: number, v: number, k: number): number {
-  return (FRAYED * ((1 - v) / paceAt(s) + FRAY_DEEP * lagAt(s, k))) / lastOf(k);
+  const all = fraysOf(k), x = clamp(s) * FRAY_COLS, y = clamp(v) * FRAY_ROWS, i = Math.min(FRAY_COLS - 1, Math.floor(x)), j = Math.min(FRAY_ROWS - 1, Math.floor(y));
+  const at = (di: number, dj: number) => all[(j + dj) * (FRAY_COLS + 1) + i + di];
+  return lerp(lerp(at(0, 0), at(1, 0), x - i), lerp(at(0, 1), at(1, 1), x - i), y - j);
 }
 
-/** EVEN_STEPS is how many steps of a rear to each side go into its even line, and EVEN_MOST how far
- * the rear goes toward that line. */
-const EVEN_STEPS = 5;
-const EVEN_MOST = 0.85;
+/** Left is one piece left of a body that frays, in frame meters. */
+export interface Left {
+  ring: Pt[];
+  /** front and rear are the runs of the ring that people leave from, and that lie on the body's rear. */
+  front: Pt[][];
+  rear: Pt[][];
+}
 
-/** evened returns a rear with its ups and downs taken out. */
-const evened = (rear: Pt[]): Pt[] => rear.map((_, i) => {
-  const w = Math.min(EVEN_STEPS, i, rear.length - 1 - i), near = rear.slice(i - w, i + w + 1);
-  return [0, 1].map((c) => near.reduce((a, p) => a + p[c], 0) / near.length) as Pt;
-});
-
-/** leftOf returns what is left of a body that has come apart by loose: one outline for each piece of
- * it, and none where the edge has reached the rear. Its rear grows even as it goes, since a thin piece
- * along an uneven one reads as a zigzag. */
-export function leftOf(o: Outline, loose: number, k: number): Outline[] {
-  if (loose <= 0) return [o];
-  const last = o.front.length - 1, at = o.front.map((_, i) => reachAt(loose, i / last, k)), out: Outline[] = [];
-  const mix = (a: Pt, b: Pt, u: number): Pt => [lerp(a[0], b[0], u), lerp(a[1], b[1], u)];
-  const flat = evened(o.rear), rear = o.rear.map((p, i) => mix(p, flat[i], EVEN_MOST * io(seg(loose, 0, FRAYED / 2))));
-  // Where the edge crosses the rear between step i and the next, the piece comes to a point.
-  const tip = (i: number): Pt => mix(rear[i], rear[i + 1], (1 - at[i]) / (at[i + 1] - at[i]));
-  let one: Outline | undefined;
-  for (let i = 0; i <= last; i++) {
-    if (at[i] >= 1) { one = undefined; continue; }
-    if (!one) {
-      out.push(one = { front: [], rear: [] });
-      if (i > 0) { const p = tip(i - 1); one.front.push(p); one.rear.push(p); }
+/** leftOf returns what is left of a body that has come apart by loose, one ring for each piece. */
+export function leftOf(o: Outline, loose: number, k: number): Left[] {
+  if (loose <= 0) return [{ ring: [...o.front, ...o.rear.slice().reverse()], front: [o.front], rear: [o.rear] }];
+  if (loose >= FRAYED) return [];
+  const all = fraysOf(k), last = o.front.length - 1, W = FRAY_COLS + 3, H = FRAY_ROWS + 3;
+  // A row past each side stands where the side does and is always gone, so a piece ends on the outline.
+  const col = (c: number) => clamp(c - 1, 0, FRAY_COLS), row = (r: number) => clamp(r - 1, 0, FRAY_ROWS);
+  const stays = (c: number, r: number) => (c < 1 || r < 1 || c > FRAY_COLS + 1 || r > FRAY_ROWS + 1 ? -1 : all[row(r) * (FRAY_COLS + 1) + col(c)] - loose);
+  // Each crossing is known by the grid point it follows and whether it lies along a row or up a column.
+  const next = new Map<number, number>();
+  for (let r = 0; r < H - 1; r++) for (let c = 0; c < W - 1; c++) {
+    const v = [stays(c, r), stays(c + 1, r), stays(c + 1, r + 1), stays(c, r + 1)], up = v.map((x) => x > 0), n = up.filter(Boolean).length;
+    if (n === 0 || n === 4) continue;
+    const id = r * W + c, side = [id * 2, (id + 1) * 2 + 1, (id + W) * 2, id * 2 + 1];
+    // Walking round the cell, an edge that goes out of a piece leads to one that comes back into it.
+    const outs = [0, 1, 2, 3].filter((e) => up[e] && !up[(e + 1) % 4]), ins = [0, 1, 2, 3].filter((e) => !up[e] && up[(e + 1) % 4]);
+    const joined = v[0] + v[1] + v[2] + v[3] > 0;
+    for (const e of outs) next.set(side[e], side[ins.length === 1 ? ins[0] : joined ? (e + 1) % 4 : (e + 3) % 4]);
+  }
+  const place = (x: number): [Pt, number] => {
+    const id = x >> 1, c = id % W, r = (id - c) / W, [dc, dr] = x & 1 ? [0, 1] : [1, 0], a = stays(c, r), b = stays(c + dc, r + dr), q = a / (a - b);
+    const s = (lerp(col(c), col(c + dc), q) / FRAY_COLS) * last, v = lerp(row(r), row(r + dr), q) / FRAY_ROWS;
+    const j = Math.min(last - 1, Math.floor(s)), at = (e: Pt[]): Pt => [lerp(e[j][0], e[j + 1][0], s - j), lerp(e[j][1], e[j + 1][1], s - j)];
+    const [rx, ry] = at(o.rear), [fx, fy] = at(o.front);
+    return [[lerp(rx, fx, v), lerp(ry, fy, v)], v];
+  };
+  const out: Left[] = [], done = new Set<number>();
+  for (const from of next.keys()) {
+    if (done.has(from)) continue;
+    const ring: Pt[] = [], deep: number[] = [];
+    for (let at = from; !done.has(at); at = next.get(at)!) {
+      done.add(at);
+      const [p, v] = place(at);
+      ring.push(p); deep.push(v);
     }
-    one.front.push(mix(o.front[i], rear[i], at[i])); one.rear.push(rear[i]);
-    if (i < last && at[i + 1] >= 1) { const p = tip(i); one.front.push(p); one.rear.push(p); }
+    out.push({ ring, front: runsOf(ring, deep.map((v) => v > 0)), rear: runsOf(ring, deep.map((v) => v === 0)) });
+  }
+  return out;
+}
+
+/** runsOf returns the runs of a ring's points that are on. */
+function runsOf(ring: Pt[], on: boolean[]): Pt[][] {
+  const n = ring.length, from = on.findIndex((x, i) => x && !on[(i + n - 1) % n]), out: Pt[][] = [];
+  if (from < 0) return on[0] ? [[...ring, ring[0]]] : [];
+  for (let i = 0, was = false; i < n; i++) {
+    const j = (from + i) % n;
+    if (on[j] && !was) out.push([]);
+    if (on[j]) out[out.length - 1].push(ring[j]);
+    was = on[j];
   }
   return out;
 }

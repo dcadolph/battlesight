@@ -466,6 +466,9 @@ func checkPlaces(frame LatLon, boxKm float64, own bool, catalog *LatLon, ch Chap
 	}
 	for _, p := range ch.Places {
 		at(p.Text, p.At)
+		if p.WideAt != nil {
+			at(p.Text+" wide", *p.WideAt)
+		}
 		if p.Words != nil {
 			at(p.Text+" words", *p.Words)
 		}
@@ -1026,6 +1029,9 @@ func checkGroup(ch Chapter, g GroupName, add adder) {
 	where := ch.ID + "/" + g.ID
 	if strings.TrimSpace(g.Name) == "" || len(g.Named) == 0 {
 		add("S11", where, "the group has no name or no window")
+	}
+	if g.WideLabel && g.PhoneLabel {
+		add("S11", where, "the name shows on no screen, being for a phone only and a wide screen only")
 	}
 	if n := len(g.Pieces) + len(g.Guns); n < 2 && len(g.Guns) != 1 && (n != 1 || !g.WideLabel) && !renames(ch, g) {
 		add("S11", where, "the group names %d pieces, not two or more, one with a name of its own, or one on a wide screen", n)

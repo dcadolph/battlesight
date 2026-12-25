@@ -2,7 +2,7 @@
 // with a thin line back to the piece. The order a label tries its spots in lives here too. The
 // geometry here is pure so the checks can test it.
 
-import type { GroupName } from './types.ts';
+import type { GroupName, LatLon } from './types.ts';
 
 export type Pt = [number, number];
 export type Box = [number, number, number, number];
@@ -131,6 +131,10 @@ const BESIDE_PX = { phone: 18, desk: 22 };
 /** besideShift returns how far right of its point a name's middle moves to stand beside it, for its
  * box. */
 export const besideShift = (b: Box, phone: boolean): number => (b[2] - b[0]) / 2 + BESIDE_PX[phone ? 'phone' : 'desk'];
+
+/** wideOr returns the point a name stands at: its own on a phone, and its wide one, when it has one,
+ * on a wider screen. */
+export const wideOr = (p: { at: LatLon; wideAt?: LatLon }, phone: boolean): LatLon => (phone ? p.at : p.wideAt ?? p.at);
 
 /** placeSpots returns the spots of a place name the sentence says: its own, whose middle is mid under
  * its point, one line up and one down, then beside the point, right before left, near before far, then
@@ -404,6 +408,18 @@ const BOX_ROOM_PX = 18;
 export function boxSpots(b: Box, out = 0): [number, number, number][] {
   const w = (b[2] - b[0]) / 2, h = (b[3] - b[1]) / 2 + BOX_ROOM_PX + out, side = w + BOX_ROOM_PX / 2 + out;
   return [[0, h, 0], [0, -h, 0], [side, 0, 1], [-side, 0, -1], [w, h, 0], [-w, h, 0], [w, -h, 0], [-w, -h, 0]];
+}
+
+/** namedOn reports whether a group's name shows at this screen size. */
+export const namedOn = (gr: GroupName, phone: boolean): boolean => (phone ? !gr.wideLabel : !gr.phoneLabel);
+
+/** GROUP_FAR_PX is how much farther out a group's name stands on a line than beside its pieces. */
+const GROUP_FAR_PX = 34;
+
+/** groupLead returns the spots a group's name takes at the end of a line to the box around its pieces,
+ * and none for a name that shows only right beside them. */
+export function groupLead(b: Box, near?: boolean): { spots: [number, number, number][]; from: number; body: true } | undefined {
+  return near ? undefined : { spots: boxSpots(b, GROUP_FAR_PX), from: 0, body: true };
 }
 
 /** CORNER_DROP_PX is how far past a box's top or bottom the middle line of a name off its corner is. */

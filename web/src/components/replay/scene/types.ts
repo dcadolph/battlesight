@@ -154,6 +154,12 @@ export interface GroupName {
   named: ([number, number] | [number, number, number, number])[];
   /** True when the name shows only on a screen wider than a phone. */
   wideLabel?: boolean;
+  /** True when the name shows only on a phone, where another group names the same men on a wider
+   * screen. */
+  phoneLabel?: boolean;
+  /** True when the name shows only right beside its pieces, never at the end of a lead line, such
+   * as where the line would set it against another unit. */
+  near?: boolean;
 }
 
 /** A column's march, drawn as a headed ribbon along the towns it reached. Each town is placed and
@@ -558,6 +564,8 @@ export interface Hold {
 /** A place name on the wider field. */
 export interface Place {
   at: LatLon;
+  /** Where the name stands on a screen wider than a phone, when a phone has no room for it there. */
+  wideAt?: LatLon;
   /** Where the name's words stand when units cover the place itself, tied back to it by a short
    * line that ends in a dot. */
   words?: LatLon;

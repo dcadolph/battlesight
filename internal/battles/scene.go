@@ -650,6 +650,9 @@ type Hold struct {
 type Place struct {
 	// At is the place's point.
 	At LatLon `json:"at"`
+	// WideAt is where the name stands on a screen wider than a phone, when a phone has no room for it
+	// there. It is a point of the same place.
+	WideAt *LatLon `json:"wideAt,omitempty"`
 	// Words is where the name's words stand when units cover the place itself, tied back to it by
 	// a short line that ends in a dot.
 	Words *LatLon `json:"words,omitempty"`
@@ -687,6 +690,12 @@ type GroupName struct {
 	Named [][]int `json:"named"`
 	// WideLabel is true when the name shows only on a screen wider than a phone.
 	WideLabel bool `json:"wideLabel,omitempty"`
+	// PhoneLabel is true when the name shows only on a phone, where another group names the same men
+	// on a wider screen.
+	PhoneLabel bool `json:"phoneLabel,omitempty"`
+	// Near is true when the name shows only right beside its pieces, never at the end of a lead line,
+	// such as where the line would set it against another unit.
+	Near bool `json:"near,omitempty"`
 }
 
 // MarchRoute is a column's march, drawn as a headed ribbon along the towns it reached. Each town is

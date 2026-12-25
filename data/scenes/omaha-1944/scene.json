@@ -6642,8 +6642,8 @@
      "keys": [
       {
        "t": 993,
-       "lat": 49.3854251,
-       "lon": -0.8987895,
+       "lat": 49.3868195,
+       "lon": -0.9020095,
        "face": -112.8,
        "len": 3,
        "depth": 11,
@@ -6651,14 +6651,14 @@
       },
       {
        "t": 9993,
-       "lat": 49.3814777,
-       "lon": -0.9013334,
+       "lat": 49.3828721,
+       "lon": -0.9045534,
        "face": -112.8,
        "len": 3,
        "depth": 11,
        "ease": "linear",
        "row": "s2-b116",
-       "ruling": "A craft runs in a straight line on the wave's heading, its landing's line square to the shore turned 12 degrees east for the set (row s1-g116-text), over the 9 s before it grounds 10 m off the water's edge; no row places a craft before it grounds. It draws with the kit's picture from above, its bow along its run. Company sections ride LCVPs; the Rangers rode British LCAs, drawn with the LCVP picture, which has no LCA. Two or three craft stand for a unit's boat sections, since no row places each craft. The chapter's clock runs with its sentences: 0700 as the first begins, 0710 at the fourth, 0725 at the fifth, 0731 at the sixth, 0740 at the seventh, 0800 at the eighth, and 0815 near the end, evenly between; a unit that lands at 0700 comes in as its own sentence begins, a few minutes on, since no row gives those minutes."
+       "ruling": "A craft runs in a straight line on the wave's heading, its landing's line square to the shore turned 12 degrees east for the set (row s1-g116-text), over the 9 s before it grounds 10 m off the water's edge; no row places a craft before it grounds. It draws with the kit's picture from above, its bow along its run. Company sections ride LCVPs; the Rangers rode British LCAs, drawn with the LCVP picture, which has no LCA. Two or three craft stand for a unit's boat sections, since no row places each craft. The chapter's clock runs with its sentences: 0700 as the first begins, 0710 at the fourth, 0725 at the fifth, 0731 at the sixth, 0740 at the seventh, 0800 at the eighth, and 0815 near the end, evenly between; a unit that lands at 0700 comes in as its own sentence begins, a few minutes on, since no row gives those minutes. The company's three craft ground along 1,250 m of shore, to both sides of the draw's mouth, inside the row's near mile."
       }
      ],
      "alpha": [
@@ -6740,8 +6740,8 @@
      "keys": [
       {
        "t": 993,
-       "lat": 49.3826438,
-       "lon": -0.8925223,
+       "lat": 49.3806538,
+       "lon": -0.8879223,
        "face": -109.2,
        "len": 3,
        "depth": 11,
@@ -6749,14 +6749,14 @@
       },
       {
        "t": 9993,
-       "lat": 49.3786,
-       "lon": -0.8946813,
+       "lat": 49.37661,
+       "lon": -0.8900813,
        "face": -109.2,
        "len": 3,
        "depth": 11,
        "ease": "linear",
        "row": "s2-b116",
-       "ruling": "A craft runs in a straight line on the wave's heading, its landing's line square to the shore turned 12 degrees east for the set (row s1-g116-text), over the 9 s before it grounds 10 m off the water's edge; no row places a craft before it grounds. It draws with the kit's picture from above, its bow along its run. Company sections ride LCVPs; the Rangers rode British LCAs, drawn with the LCVP picture, which has no LCA. Two or three craft stand for a unit's boat sections, since no row places each craft. The chapter's clock runs with its sentences: 0700 as the first begins, 0710 at the fourth, 0725 at the fifth, 0731 at the sixth, 0740 at the seventh, 0800 at the eighth, and 0815 near the end, evenly between; a unit that lands at 0700 comes in as its own sentence begins, a few minutes on, since no row gives those minutes."
+       "ruling": "A craft runs in a straight line on the wave's heading, its landing's line square to the shore turned 12 degrees east for the set (row s1-g116-text), over the 9 s before it grounds 10 m off the water's edge; no row places a craft before it grounds. It draws with the kit's picture from above, its bow along its run. Company sections ride LCVPs; the Rangers rode British LCAs, drawn with the LCVP picture, which has no LCA. Two or three craft stand for a unit's boat sections, since no row places each craft. The chapter's clock runs with its sentences: 0700 as the first begins, 0710 at the fourth, 0725 at the fifth, 0731 at the sixth, 0740 at the seventh, 0800 at the eighth, and 0815 near the end, evenly between; a unit that lands at 0700 comes in as its own sentence begins, a few minutes on, since no row gives those minutes. The company's three craft ground along 1,250 m of shore, to both sides of the draw's mouth, inside the row's near mile."
       }
      ],
      "alpha": [
@@ -6954,8 +6954,8 @@
      "keys": [
       {
        "t": 0,
-       "lat": 49.3653,
-       "lon": -0.8548,
+       "lat": 49.36564,
+       "lon": -0.85608,
        "face": -131.7,
        "len": 3,
        "depth": 6,
@@ -6988,8 +6988,8 @@
      "keys": [
       {
        "t": 0,
-       "lat": 49.3656,
-       "lon": -0.8561,
+       "lat": 49.36594,
+       "lon": -0.85738,
        "face": -101.7,
        "len": 3,
        "depth": 6,
@@ -7016,8 +7016,8 @@
      "keys": [
       {
        "t": 0,
-       "lat": 49.3643,
-       "lon": -0.8508,
+       "lat": 49.36403,
+       "lon": -0.84977,
        "face": -76.7,
        "len": 3,
        "depth": 6,
@@ -8110,8 +8110,8 @@
      ],
      "named": [
       [
-       65083,
-       74200,
+       70100,
+       81818,
        600,
        600
       ]
@@ -8119,7 +8119,7 @@
     },
     {
      "id": "lci92",
-     "name": "",
+     "name": "LCI 92",
      "side": "us",
      "kind": "craft",
      "sized": "class",
@@ -8172,6 +8172,14 @@
        "row": "c-lci91-hit",
        "ruling": "The two craft burned for hours, the row's words, so it burns from the blast to the chapter's end under the smoke that rises from it."
       }
+     ],
+     "named": [
+      [
+       73600,
+       81818,
+       600,
+       800
+      ]
      ]
     },
     {
@@ -8227,7 +8235,7 @@
      "states": [],
      "named": [
       [
-       74600,
+       73600,
        81818,
        600,
        800
@@ -9016,8 +9024,8 @@
      "id": "lbl-dog-white",
      "kind": "label",
      "at": [
-      49.3765123,
-      -0.8860414
+      49.3779068,
+      -0.8849174
      ],
      "label": "Dog White",
      "labels": [
@@ -9031,14 +9039,18 @@
        ]
      ],
      "row": "s2-c116",
-     "ruling": "The label sits on the sector's middle, 330 m seaward of today's high-water line, clear of the beach."
+     "ruling": "The label sits on the sector's middle, 330 m seaward of today's high-water line, clear of the beach, and 505 m seaward on a phone, clear of the LCIs' names.",
+     "wideAt": [
+      49.3765123,
+      -0.8860414
+     ]
     },
     {
      "id": "lbl-shingle",
      "kind": "label",
      "at": [
-      49.3673233,
-      -0.8695092
+      49.3676733,
+      -0.8691992
      ],
      "label": "Shingle",
      "labels": [
@@ -9048,7 +9060,7 @@
       ]
      ],
      "row": "n-shingle-line",
-     "ruling": "The label sits on the land just above today's high-water line, where the shingle bank lay; no row gives the bank as a line."
+     "ruling": "The label sits on the upper beach by today's high-water line, among the men the words put behind the shingle; no row gives the bank as a line."
     }
    ],
    "guns": [],
@@ -16452,13 +16464,13 @@
      },
      {
       "view": "to-easyred",
-      "from": 17600,
-      "to": 19500
+      "from": 18700,
+      "to": 20400
      },
      {
       "view": "easyred",
-      "from": 19500,
-      "to": 21390
+      "from": 20400,
+      "to": 22100
      },
      {
       "view": "to-white",
@@ -16553,8 +16565,8 @@
      "id": "taylor",
      "kind": "post",
      "at": [
-      49.3654,
-      -0.8607
+      49.3664,
+      -0.8601
      ],
      "t": 87800,
      "label": "Taylor",
@@ -16565,7 +16577,7 @@
       ]
      ],
      "row": "p-taylor",
-     "ruling": "On the beach where his craft is drawn landing. No row gives the spot.",
+     "ruling": "On his craft as it is drawn landing. No row gives the spot.",
      "person": {
       "name": "George A. Taylor",
       "link": "https://en.wikipedia.org/wiki/George_A._Taylor"

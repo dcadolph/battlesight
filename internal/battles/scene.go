@@ -564,8 +564,10 @@ type GunTaken struct {
 type Mark struct {
 	// ID is the mark id, unique within the chapter.
 	ID string `json:"id"`
-	// Kind is the mark kind, such as fell, captured, or surrendered.
+	// Kind is the mark kind, such as fell, captured, surrendered, or dot.
 	Kind string `json:"kind"`
+	// Side is the side key whose color a dot is drawn in.
+	Side string `json:"side,omitempty"`
 	// At is the cited place of the event, where the mark's symbol rests.
 	At LatLon `json:"at"`
 	// Piece is the piece the mark's label rides above while it shows, if any.
@@ -600,9 +602,10 @@ type Person struct {
 
 // Effect is smoke or fire: gunfire at a battery, a salvo into a piece, naval gunfire from a
 // warship at a point, an air sortie that flies a route to a target, fire from a piece or a point
-// into a piece or onto open ground, or surf breaking along the water's edge.
+// into a piece or onto open ground, surf breaking along the water's edge, or a wash of a side's
+// color over a region.
 type Effect struct {
-	// Kind is gunfire, salvo, naval, sortie, smoke, dust, fire, or surf.
+	// Kind is gunfire, salvo, naval, sortie, smoke, dust, fire, surf, or wash.
 	Kind string `json:"kind"`
 	// Weapon is how fire reaches its target: mg as tracer from its source, gun as a shell from
 	// its source, indirect as mortar or artillery bursts that fall with no line from a source, or
@@ -622,7 +625,7 @@ type Effect struct {
 	// Piece is the id of the piece a salvo strikes, of the warship naval gunfire comes from, or of
 	// the piece fire comes from.
 	Piece string `json:"piece,omitempty"`
-	// Side is the side key a sortie flies for.
+	// Side is the side key a sortie flies for, or whose color a wash is.
 	Side string `json:"side,omitempty"`
 	// Art is the picture a sortie's aircraft draw, p47 or b26.
 	Art string `json:"art,omitempty"`
@@ -630,8 +633,8 @@ type Effect struct {
 	// there, or the point the middle of a line of dust drifts to.
 	At *LatLon `json:"at,omitempty"`
 	// Route holds a sortie's track from its origin through any turn points to its target, the
-	// line smoke lies along, in the order it drifts, the line dust rises along, or the water's
-	// edge surf breaks along.
+	// line smoke lies along, in the order it drifts, the line dust rises along, the water's edge
+	// surf breaks along, or the ring a wash fades out at.
 	Route []LatLon `json:"route,omitempty"`
 	// Rise holds, for surf on a rising tide, the water's edge at later times, each point for point
 	// with Route, which is the edge at From. The edge moves evenly from one to the next and holds
@@ -641,7 +644,8 @@ type Effect struct {
 	// moving edge, over the sand the period ground draws there.
 	Flood []LatLon `json:"flood,omitempty"`
 	// Ms is how long a sortie flies, out and, unless Returns is false, home, how long smoke
-	// hangs, how long dust blows, how long fire lasts, or how long surf breaks.
+	// hangs, how long dust blows, how long fire lasts, how long surf breaks, or how long a wash
+	// lies. A wash with none stays to the chapter's end.
 	Ms int `json:"ms,omitempty"`
 	// Returns is false for a sortie that does not come home. Absent, it comes home.
 	Returns *bool `json:"returns,omitempty"`
@@ -650,7 +654,7 @@ type Effect struct {
 	// U is where along the struck piece's line a salvo lands, from 0 to 1.
 	U float64 `json:"u,omitempty"`
 	// From is when gunfire, naval gunfire, or fire starts, when a sortie takes off, when smoke
-	// or dust rises, or when surf starts to break.
+	// or dust rises, when surf starts to break, or when a wash comes in.
 	From int `json:"from,omitempty"`
 	// Every is the interval between shots of gunfire, naval gunfire, or fire. Musket fire sets
 	// none: the engine fixes its rate.
@@ -658,10 +662,11 @@ type Effect struct {
 	// Count is how many times gunfire or naval gunfire repeats, or how many aircraft a sortie
 	// flies.
 	Count int `json:"count,omitempty"`
-	// Row is the source row naval gunfire, a sortie, smoke, dust, fire, or surf is read from.
+	// Row is the source row naval gunfire, a sortie, smoke, dust, fire, surf, or a wash is read
+	// from.
 	Row string `json:"row,omitempty"`
-	// Ruling is the owner ruling that set naval gunfire, a sortie, smoke, dust, fire, or surf when
-	// no row does.
+	// Ruling is the owner ruling that set naval gunfire, a sortie, smoke, dust, fire, surf, or a
+	// wash when no row does.
 	Ruling string `json:"ruling,omitempty"`
 }
 

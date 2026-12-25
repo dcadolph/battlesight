@@ -8798,6 +8798,66 @@
      "labels": [
       [
        92800,
+       109600
+      ]
+     ]
+    },
+    {
+     "at": [
+      42.75,
+      12.75
+     ],
+     "text": "Italy",
+     "size": 19,
+     "labels": [
+      [
+       116700,
+       119600
+      ]
+     ]
+    },
+    {
+     "at": [
+      41.8933203,
+      12.4829321
+     ],
+     "text": "Rome",
+     "size": 15,
+     "beside": true,
+     "labels": [
+      [
+       116700,
+       119600
+      ]
+     ]
+    },
+    {
+     "at": [
+      41.219631,
+      16.067466
+     ],
+     "text": "Canusium",
+     "size": 15,
+     "beside": true,
+     "labels": [
+      [
+       121600,
+       124800
+      ]
+     ]
+    },
+    {
+     "at": [
+      41.219631,
+      16.067466
+     ],
+     "text": "Canusium",
+     "size": 15,
+     "beside": true,
+     "wideLabel": true,
+     "labels": [
+      [
+       128200,
        131000
       ]
      ]
@@ -8814,7 +8874,13 @@
       41.32619,
       16.18281
      ],
-     "text": "Aufidus"
+     "text": "Aufidus",
+     "labels": [
+      [
+       0,
+       109600
+      ]
+     ]
     }
    ],
    "note": "Where was this fought? Most follow Polybius to the south bank, below the hill, where Johannes Kromayer placed it in 1912. Peter Connolly and Adrian Goldsworthy think the river ran farther north then, and put the fight closer under the hill. Earlier writers chose the other bank. Nobody has found the field. The river on this map is today's Ofanto. The pale band is the flat ground it could have run on, drawn by us from the heights. Who closed the ring? Polybius says Hasdrubal's horsemen, charging the rear at many points. Livy says the Africans' two wings stretched round and met behind the Romans. Martin Samuels doubts that the horsemen were enough to seal it. Hasdrubal's way behind the Romans is ours, after modern writers. Where the Roman line first comes apart, where men break out of the ring, and how many we show are ours too. Polybius calls the trap a plan, and also says the moment showed the Africans what to do. How Paullus died: Polybius has him fighting in the center, covered with wounds. Livy has him hurt by a sling stone early on, then sitting on a boulder, refusing a horse. How many died? Polybius has about 70,000 Roman foot killed and 10,000 taken. Livy has 45,500 foot and 2,700 horse killed, which we add up. Appian and Plutarch say 50,000. Polybius's own figures add up to more men than he put on the field. Hannibal's dead: Polybius has 4,000 Gauls, 1,500 Spaniards and Africans, and about 200 horsemen, which we add up. Livy has as many as 8,000. Appian alone gives the hours. When Varro came home, Livy says, Rome thanked him for not despairing.",
@@ -9080,54 +9146,6 @@
        "m": 1
       }
      },
-     "valley": {
-      "top": {
-       "c": [
-        16.165,
-        41.318
-       ],
-       "z": 12.28,
-       "p": 0,
-       "b": 37.5,
-       "n": 0.9,
-       "m": 1
-      },
-      "tilt": {
-       "c": [
-        16.165,
-        41.318
-       ],
-       "z": 12.28,
-       "p": 0,
-       "b": 37.5,
-       "n": 0.9,
-       "m": 1
-      }
-     },
-     "valley-near": {
-      "top": {
-       "c": [
-        16.163,
-        41.313
-       ],
-       "z": 12.44,
-       "p": 0,
-       "b": 37.5,
-       "n": 0.9,
-       "m": 1
-      },
-      "tilt": {
-       "c": [
-        16.163,
-        41.313
-       ],
-       "z": 12.44,
-       "p": 0,
-       "b": 37.5,
-       "n": 0.9,
-       "m": 1
-      }
-     },
      "pocket-in-1": {
       "top": {
        "c": [
@@ -9248,28 +9266,236 @@
        "m": 1.0
       }
      },
-     "valley-near-1": {
+     "south-1": {
       "top": {
        "c": [
-        16.164342,
-        41.316355
+        16.17196,
+        41.294215
        ],
-       "z": 12.333,
-       "p": 0.0,
-       "b": 37.5,
-       "n": 0.9,
-       "m": 1.0
+       "z": 12.245,
+       "p": 0,
+       "b": 31.25,
+       "n": 0.975,
+       "m": 1
       },
       "tilt": {
        "c": [
-        16.164342,
-        41.316355
+        16.17196,
+        41.294215
        ],
-       "z": 12.333,
-       "p": 0.0,
-       "b": 37.5,
+       "z": 12.245,
+       "p": 0,
+       "b": 31.25,
+       "n": 0.975,
+       "m": 1
+      }
+     },
+     "south-2": {
+      "top": {
+       "c": [
+        16.161654,
+        41.262602
+       ],
+       "z": 11.12,
+       "p": 0,
+       "b": 25.0,
+       "n": 0.95,
+       "m": 1
+      },
+      "tilt": {
+       "c": [
+        16.161654,
+        41.262602
+       ],
+       "z": 11.12,
+       "p": 0,
+       "b": 25.0,
+       "n": 0.95,
+       "m": 1
+      }
+     },
+     "south-3": {
+      "top": {
+       "c": [
+        16.139174,
+        41.193655
+       ],
+       "z": 9.995,
+       "p": 0,
+       "b": 18.75,
+       "n": 0.925,
+       "m": 1
+      },
+      "tilt": {
+       "c": [
+        16.139174,
+        41.193655
+       ],
+       "z": 9.995,
+       "p": 0,
+       "b": 18.75,
+       "n": 0.925,
+       "m": 1
+      }
+     },
+     "south-4": {
+      "top": {
+       "c": [
+        16.090147,
+        41.04328
+       ],
+       "z": 8.87,
+       "p": 0,
+       "b": 12.5,
        "n": 0.9,
-       "m": 1.0
+       "m": 1
+      },
+      "tilt": {
+       "c": [
+        16.090147,
+        41.04328
+       ],
+       "z": 8.87,
+       "p": 0,
+       "b": 12.5,
+       "n": 0.9,
+       "m": 1
+      }
+     },
+     "south-5": {
+      "top": {
+       "c": [
+        15.983216,
+        40.715309
+       ],
+       "z": 7.745,
+       "p": 0,
+       "b": 6.25,
+       "n": 0.875,
+       "m": 1
+      },
+      "tilt": {
+       "c": [
+        15.983216,
+        40.715309
+       ],
+       "z": 7.745,
+       "p": 0,
+       "b": 6.25,
+       "n": 0.875,
+       "m": 1
+      }
+     },
+     "south": {
+      "top": {
+       "c": [
+        15.75,
+        40.0
+       ],
+       "z": 6.62,
+       "p": 0,
+       "b": 0.0,
+       "n": 0.85,
+       "m": 1
+      },
+      "tilt": {
+       "c": [
+        15.75,
+        40.0
+       ],
+       "z": 6.62,
+       "p": 0,
+       "b": 0.0,
+       "n": 0.85,
+       "m": 1
+      }
+     },
+     "rome": {
+      "top": {
+       "c": [
+        13.9,
+        41.3
+       ],
+       "z": 6.62,
+       "p": 0,
+       "b": 0,
+       "n": 0.85,
+       "m": 1
+      },
+      "tilt": {
+       "c": [
+        13.9,
+        41.3
+       ],
+       "z": 6.62,
+       "p": 0,
+       "b": 0,
+       "n": 0.85,
+       "m": 1
+      }
+     },
+     "canusium": {
+      "top": {
+       "nc": [
+        15.9,
+        40.5
+       ],
+       "c": [
+        15.4,
+        40.7
+       ],
+       "z": 6.75,
+       "p": 0,
+       "b": 0,
+       "n": 0.85,
+       "m": 1
+      },
+      "tilt": {
+       "nc": [
+        15.9,
+        40.5
+       ],
+       "c": [
+        15.4,
+        40.7
+       ],
+       "z": 6.75,
+       "p": 0,
+       "b": 0,
+       "n": 0.85,
+       "m": 1
+      }
+     },
+     "africa": {
+      "top": {
+       "nc": [
+        12.7,
+        38.0
+       ],
+       "c": [
+        12.9,
+        38.45
+       ],
+       "z": 5.92,
+       "p": 0,
+       "b": 0,
+       "n": 0.75,
+       "m": 1
+      },
+      "tilt": {
+       "nc": [
+        12.7,
+        38.0
+       ],
+       "c": [
+        12.9,
+        38.45
+       ],
+       "z": 5.92,
+       "p": 0,
+       "b": 0,
+       "n": 0.75,
+       "m": 1
       }
      }
     },
@@ -9354,19 +9580,49 @@
       "to": 108400
      },
      {
-      "view": "valley",
+      "view": "south-1",
       "from": 109300,
-      "to": 112600
+      "to": 109900
      },
      {
-      "view": "valley-near-1",
+      "view": "south-2",
+      "from": 109900,
+      "to": 110500
+     },
+     {
+      "view": "south-3",
+      "from": 110500,
+      "to": 111100
+     },
+     {
+      "view": "south-4",
+      "from": 111100,
+      "to": 111700
+     },
+     {
+      "view": "south-5",
+      "from": 111700,
+      "to": 112300
+     },
+     {
+      "view": "south",
+      "from": 112300,
+      "to": 112900
+     },
+     {
+      "view": "rome",
       "from": 114500,
-      "to": 119600
+      "to": 116900
      },
      {
-      "view": "valley-near",
+      "view": "canusium",
       "from": 119600,
-      "to": 130000
+      "to": 121800
+     },
+     {
+      "view": "africa",
+      "from": 124800,
+      "to": 128200
      }
     ],
     "tilt": [
@@ -9645,6 +9901,69 @@
      ],
      "row": "c3-10-falls",
      "ruling": "In the middle, by the row. Where in it is ours."
+    },
+    {
+     "id": "rome",
+     "kind": "dot",
+     "side": "r",
+     "at": [
+      41.8933203,
+      12.4829321
+     ],
+     "t": 116300,
+     "labels": [
+      [
+       116300,
+       119600
+      ]
+     ],
+     "row": "g-rome"
+    },
+    {
+     "id": "canusium",
+     "kind": "dot",
+     "side": "r",
+     "at": [
+      41.219631,
+      16.067466
+     ],
+     "t": 121300,
+     "label": "Scipio",
+     "labels": [
+      [
+       122000,
+       124800
+      ]
+     ],
+     "row": "c3-17-scipio-tribune",
+     "person": {
+      "name": "Scipio Africanus",
+      "link": "https://en.wikipedia.org/wiki/Scipio_Africanus"
+     },
+     "badgeEnds": true,
+     "labelOver": true
+    },
+    {
+     "id": "africa",
+     "kind": "dot",
+     "side": "r",
+     "at": [
+      36.1121194,
+      9.2858705
+     ],
+     "t": 127800,
+     "label": "Scipio",
+     "labels": [
+      [
+       128200,
+       131000
+      ]
+     ],
+     "row": "c3-17-zama-town",
+     "person": {
+      "name": "Scipio Africanus",
+      "link": "https://en.wikipedia.org/wiki/Scipio_Africanus"
+     }
     }
    ],
    "effects": [
@@ -9671,8 +9990,242 @@
      "from": 0,
      "ms": 80200,
      "row": "c2-08-wind-livy"
+    },
+    {
+     "kind": "wash",
+     "side": "c",
+     "route": [
+      [
+       41.25,
+       14.05
+      ],
+      [
+       40.98,
+       13.93
+      ],
+      [
+       40.78,
+       14.18
+      ],
+      [
+       40.7,
+       14.45
+      ],
+      [
+       40.55,
+       14.62
+      ],
+      [
+       40.35,
+       14.8
+      ],
+      [
+       40.1,
+       14.78
+      ],
+      [
+       39.9,
+       15.12
+      ],
+      [
+       39.92,
+       15.48
+      ],
+      [
+       39.7,
+       15.62
+      ],
+      [
+       39.3,
+       15.86
+      ],
+      [
+       39.05,
+       15.9
+      ],
+      [
+       38.85,
+       15.85
+      ],
+      [
+       38.68,
+       15.66
+      ],
+      [
+       38.5,
+       15.65
+      ],
+      [
+       38.3,
+       15.6
+      ],
+      [
+       38.05,
+       15.6
+      ],
+      [
+       37.8,
+       15.8
+      ],
+      [
+       37.78,
+       16.12
+      ],
+      [
+       38.1,
+       16.42
+      ],
+      [
+       38.35,
+       16.75
+      ],
+      [
+       38.62,
+       16.76
+      ],
+      [
+       38.7,
+       16.98
+      ],
+      [
+       38.86,
+       17.3
+      ],
+      [
+       39.1,
+       17.33
+      ],
+      [
+       39.45,
+       17.33
+      ],
+      [
+       39.72,
+       16.95
+      ],
+      [
+       39.8,
+       16.72
+      ],
+      [
+       40.0,
+       16.75
+      ],
+      [
+       40.2,
+       16.98
+      ],
+      [
+       40.3,
+       17.25
+      ],
+      [
+       40.2,
+       17.5
+      ],
+      [
+       39.95,
+       17.8
+      ],
+      [
+       39.7,
+       18.1
+      ],
+      [
+       39.68,
+       18.4
+      ],
+      [
+       40.0,
+       18.52
+      ],
+      [
+       40.3,
+       18.2
+      ],
+      [
+       40.5,
+       17.85
+      ],
+      [
+       40.7,
+       17.4
+      ],
+      [
+       40.85,
+       16.9
+      ],
+      [
+       41.0,
+       16.4
+      ],
+      [
+       41.1,
+       16.1
+      ],
+      [
+       41.3,
+       15.95
+      ],
+      [
+       41.5,
+       15.7
+      ],
+      [
+       41.6,
+       15.4
+      ],
+      [
+       41.47,
+       14.9
+      ],
+      [
+       41.4,
+       14.4
+      ]
+     ],
+     "from": 112200,
+     "row": "c3-15-south-livy"
     }
-   ]
+   ],
+   "ground": {
+    "low": 0,
+    "high": 80,
+    "exaggeration": 1.8,
+    "modern": true,
+    "heights": "heights",
+    "grass": true,
+    "rivers": "rivers.geojson",
+    "dry": true,
+    "valley": {
+     "url": "valley.png",
+     "corners": [
+      [
+       15.979958,
+       41.385052
+      ],
+      [
+       16.299934,
+       41.385052
+      ],
+      [
+       16.299934,
+       41.220244
+      ],
+      [
+       15.979958,
+       41.220244
+      ]
+     ]
+    },
+    "credit": "Ground as it is today. Armies placed from Polybius and Livy. The exact field is not known. Relief from Mapzen terrain tiles, with Copernicus EU-DEM data funded by the European Union. The survey's noise is evened out on the flat ground, and the modern salt pans by the shore are drawn as plain land. River from OpenStreetMap contributors, Open Database License. The dry summer colors are ours.",
+    "scale": "continent",
+    "wide": {
+     "low": 0,
+     "high": 2000
+    },
+    "quietFar": true
+   }
   }
  ]
 }

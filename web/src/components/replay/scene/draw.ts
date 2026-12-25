@@ -23,7 +23,9 @@ import { drawRibbon, nameUnder, ribbonInk, type RibbonLook } from './draw-ribbon
 import { drawLeaks } from './draw-leak';
 import { drawMiddle } from './draw-ring';
 import { drawTrail } from './draw-trail';
+import { drawDot } from './draw-dot';
 import { dustOver, layDust, veilDust } from './draw-dust';
+import { layWashes } from './draw-wash';
 import { clipLine, drawKitEffects, drawKitMovers, drawKitWorks } from './draw-kit';
 import type { JoinedMarks, KitFrame } from './draw-kit';
 import { alphaAt, clamp, frameOf, groundOf, gunNow, hash, io, keepsName, lerp, litAt, pieceAt, seg, sentenceAt, spring, toLatLon, toXY, windowAlpha } from './engine';
@@ -183,6 +185,8 @@ interface Shown extends NameSpot {
   lost?: number;
   /** slide is which of its slides a name set along a line holds. */
   slide?: number;
+  /** faint marks a name that was too faint to see last frame. */
+  faint?: boolean;
 }
 
 /** LONG_NAME_RANK is the rank of a name set along a ridge, road, or stream in a chapter with held
@@ -206,6 +210,8 @@ const PLACE_RANK = 1;
 const PLACE_FADE_MS = 300;
 /** isPlace reports whether a rank is a place name's, which keeps off every unit. */
 const isPlace = (rank: number): boolean => rank <= PLACE_RANK || rank === SAID_PLACE_RANK;
+/** FAINT is how strongly a name must show before it takes a place among the others. */
+const FAINT = 0.02;
 /** LOST_MS is how long a planned name waits for its spot before it looks for another. */
 const LOST_MS = 500;
 
@@ -301,7 +307,7 @@ export class LabelLayer {
         const b = d.labelBox(q.text, q.x, q.y, q.o);
         ok = !hit(b);
         if (ok) placed.push(b);
-      } else if (q.o.rot !== undefined && (q.o.alpha ?? 1) > 0.02) {
+      } else if (q.o.rot !== undefined && (q.o.alpha ?? 1) > FAINT) {
         const r = d.labelBox(q.text, q.x, q.y, q.o), hw = (r[2] - r[0]) / 2, hh = (r[3] - r[1]) / 2;
         const cs = Math.cos(q.o.rot), sn = Math.sin(q.o.rot);
         const polyAt = (mx: number, my: number) => [[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]].map(([u, v]) => [q.x + mx + u * cs - v * sn, q.y + my + u * sn + v * cs] as Pt);
@@ -325,7 +331,7 @@ export class LabelLayer {
         }
         // Its upright bounds hold the room, so nothing laid after it lands on it.
         if (ok) placed.push(ptsBox(polyAt(dx, dy)));
-      } else if ((q.o.alpha ?? 1) > 0.02) {
+      } else if ((q.o.alpha ?? 1) > FAINT) {
         const raw = d.labelBox(q.text, q.x, q.y, q.o), lh = raw[3] - raw[1] + 3;
         if (!q.o.serif) dx = raw[0] < 4 ? 4 - raw[0] : raw[2] > d.W - 4 ? d.W - 4 - raw[2] : 0;
         // A serif name, such as a town's, never slides along the edge: one the edge cuts tries its
@@ -521,7 +527,10 @@ export class LabelLayer {
     const whole = wholeNames(found.map((l) => ({ ok: l.ok, group: l.q.o.group })));
     for (const [i, { q, dy, dx, lead, slid }] of found.entries()) {
       const ok = whole[i];
-      const s: Shown = this.seen.get(q.key) ?? { v: ok ? 1 : 0, dy, dx, at: -Infinity, gx: 0, gy: 0 }, showing = !this.snap && s.v > 0.01;
+      // A name too faint to see is not laid out and stands on its own point. It takes its first spot at once,
+      // so it is never seen to slide out from there.
+      const s: Shown = this.seen.get(q.key) ?? { v: ok ? 1 : 0, dy, dx, at: -Infinity, gx: 0, gy: 0 }, showing = !this.snap && s.v > 0.01 && !s.faint;
+      s.faint = (q.o.alpha ?? 1) <= FAINT;
       s.v = this.snap ? (ok ? 1 : 0) : s.v + Math.max(-step, Math.min(step, (ok ? 1 : 0) - s.v));
       if (ok) {
         takeSpot(s, dx, dy, now, showing);
@@ -534,7 +543,7 @@ export class LabelLayer {
       q.s = s;
       q.ok = ok;
     }
-    this.unplaced = items.filter((q) => q.o.id && !q.o.gone && !q.ok && (q.o.alpha ?? 1) > 0.02).map((q) => q.o.id!);
+    this.unplaced = items.filter((q) => q.o.id && !q.o.gone && !q.ok && (q.o.alpha ?? 1) > FAINT).map((q) => q.o.id!);
     this.drawn = [];
     this.leads = [];
     this.shown = [];
@@ -752,9 +761,9 @@ export class PlanLayer extends LabelLayer {
   override flush(d: Drawer, chrome: Box[], bodies: Pt[][], bands: Pt[][] = []): void {
     this.open = new Map();
     const e = PLAN_ROOM_PX, hits = (b: Box, c: Box) => Math.min(b[2], c[2]) > Math.max(b[0], c[0]) && Math.min(b[3], c[3]) > Math.max(b[1], c[1]);
-    const queue = this.queue.splice(0), places = queue.filter((q) => q.rank === PLACE_RANK && q.o.rot === undefined && (q.o.alpha ?? 1) > 0.02).map((q) => ownBox(d, q));
+    const queue = this.queue.splice(0), places = queue.filter((q) => q.rank === PLACE_RANK && q.o.rot === undefined && (q.o.alpha ?? 1) > FAINT).map((q) => ownBox(d, q));
     for (const q of queue) {
-      if (!planned(q) || q.o.gone || (q.o.alpha ?? 1) <= 0.02) continue;
+      if (!planned(q) || q.o.gone || (q.o.alpha ?? 1) <= FAINT) continue;
       const cands: Cand[] = [], owner = q.o.owner, near = isPlace(q.rank) || !!q.o.avoid;
       const mineOwn = owner === undefined ? [] : bodies.filter((p) => d.ownerOf.get(p) === owner);
       const otherGuns = owner === undefined ? [] : bodies.filter((p) => d.guns.has(p) && d.ownerOf.get(p) !== owner);
@@ -1849,6 +1858,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
     shapes.set(p.id, { at, body });
     states.set(p.id, middleOf(f, body, states.get(p.id)!));
   }
+  layWashes(d, ch, t, (side) => sideInk(scene, side));
   const dust = dustOver(d, ch, f, t);
   if (dust) layDust(d, dust);
   drawHeldLines(d, L, ch, t, f, states, (side) => sideInk(scene, side));
@@ -2154,6 +2164,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   for (const m of ch.marks ?? []) {
     const rider = m.piece ? ch.pieces.find((p) => p.id === m.piece) : undefined;
     const [mx, my] = d.PG(m.at);
+    if (m.kind === 'dot') drawDot(d, m, [mx, my], sideInk(scene, m.side ?? ''), t);
     const la = windowAlpha(m.labels, t, 300, ch.endMs), keep = m.person && (m.kind === 'fell' || m.kind === 'wounded') ? FALLEN_ROOM_PX : undefined;
     const badge = m.person && t >= m.t ? badgeAt(m, [mx, my], [d.phone ? 14 : 12, -12], rider && states.get(rider.id), (x, y) => d.P(x, y)) : undefined;
     if (rider) {

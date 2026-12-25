@@ -296,6 +296,14 @@ with the label's last window instead, so a fall told early does not leave a lone
 for the rest of the chapter. A `fell` or `highwater` symbol stands to the chapter's end too. One with
 `labels` windows and no `label` goes out with the last window.
 
+A `dot` marks a town or a person's place on a view too wide for a body. It is a plain dot in the color of
+its `side`, the size of a reached town's on a march route. It comes in once at `t` and holds still. It
+stands as a `fell` symbol does, and no name covers it. S13 holds the side in the checker.
+
+```json
+{ "id": "canusium", "kind": "dot", "side": "r", "at": [41.2196, 16.0675], "t": 119600, "row": "g-canusium" }
+```
+
 A foot or horse body takes `lit`, the windows when its whole edge draws bright, `[[62800, 66600]]`:
 it brightens over a second and settles back over the last. Light the bodies the words pick out from
 others on the same side, for as long as they speak of them, and leave the others as they are. A body
@@ -423,6 +431,23 @@ It lies on the ground under every body, line, and name, and covers at most 25 pe
 same dust goes over the bodies that hide the ground, at most 10 percent of them. Riders and light troops
 are marks on open ground, so it stays under theirs. No name ever has dust over it. S13 holds the line, the
 point, and the time in the checker.
+
+#### Wash
+
+A wash lays a side's color softly over a region, for land that goes over to that side. `route` is a ring
+of three or more points around the region, and `side` is the side. It comes in over 1.8 s at `from` and
+stays to the chapter's end, or fades out over the last 1.2 s of `ms`. It cites the `row` that says the
+region changed hands.
+
+```json
+{ "kind": "wash", "side": "c", "route": [[41.0, 13.9], [41.6, 15.5], [40.1, 18.4], [37.9, 15.7]],
+  "from": 113000, "row": "c3-15-south" }
+```
+
+The color is gone at the ring and rises inward from it, so no line shows and none of it spills past the
+ring. A source seldom draws such a border, so say in the row's note whose the ring is. Where the land is
+narrow and the color would be thin, let the ring run a few kilometers out to sea. It lies on the ground
+under every body, line, and name. S13 holds the side, the ring, and the time in the checker.
 
 ### The held line
 

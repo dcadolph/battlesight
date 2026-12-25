@@ -9,7 +9,7 @@ import type maplibregl from 'maplibre-gl';
 
 import { transformAt } from './project';
 import type { Transform } from './project';
-import { COARSE_LEVELS, coarseOf, heldIn, holdAhead, tilesFor } from './tiles';
+import { coarseOf, heldIn, holdAhead, tilesFor } from './tiles';
 import type { TileId, Tiles } from './tiles';
 import type { Rig } from './types';
 
@@ -67,8 +67,8 @@ export class GroundAhead {
   /** step reads the ground one more moment of the path needs, soonest first, then the coarse ground
    * under the rest of the chapter, then the ground past the edges of a still view. key names the
    * chapter, the camera mode, and the stage's size: a change of any starts over. A null path is a
-   * camera the viewer moves by hand. clear keeps the coarse ground of the close views out of a far wider
-   * one, where its hills show as specks. */
+   * camera the viewer moves by hand. clear keeps the coarse ground of the close views out of a wider one,
+   * where its hills show as a sharp block in a soft map. */
   step(map: maplibregl.Map, key: string, path: Path | null, clear = false): void {
     this.clear = clear;
     const inner = map as unknown as Inner, all = managersOf(map);
@@ -134,7 +134,7 @@ export class GroundAhead {
     for (const m of all) {
       const kind = kindOf(m), want = new Map<string, TileId>();
       for (const r of [this.coarse, ...this.near.values(), this.rim]) for (const id of r.get(kind) ?? []) want.set(id.key, id);
-      holdAhead(m, want, new Set(m._source.type === 'raster-dem' ? this.coarse.get(kind)?.map((id) => id.key) : []), this.clear ? COARSE_LEVELS : Infinity);
+      holdAhead(m, want, new Set(m._source.type === 'raster-dem' ? this.coarse.get(kind)?.map((id) => id.key) : []), this.clear ? 0 : Infinity);
     }
   }
 

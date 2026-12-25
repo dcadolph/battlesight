@@ -49,8 +49,8 @@ STEP, LIFT, GRAIN = 8 / 255, 0.3, 0.45
 # a modern pier and goes. WIDEST is the widest zoom whose flat ground is evened.
 SHORE_M, EDGE_M, PIER_M, WIDEST = 1.7, 25, 120, 10
 
-# DEEP_M is the depth that tells the sea from a salt basin inland, which never reaches it. Land that stands
-# straight out of water LOST_M deep is a fault in the survey.
+# DEEP_M is the depth that tells the sea from a salt basin inland, which never reaches it but for a stray
+# height or two. Land that stands straight out of water LOST_M deep is a fault in the survey.
 DEEP_M, LOST_M = 50, 2500
 
 # GAP_M is the width of the narrowest opening that lets the sea in behind the shore. The mouth of a modern
@@ -61,9 +61,12 @@ GAP_M = 500
 # hides a step that small, and the pictures come out far smaller.
 FINE, COARSE = 16, 2
 
-# GROW is how many tiles past the field each zoom reaches, so a wide or a tilted view stays on the
-# folder's own ground.
-GROW = {14: 1, 13: 2, 12: 2, 7: 3, 6: 2}
+# GROW is how many tiles past the field each zoom reaches, west, north, east, and south, so a wide or a
+# tilted view stays on the folder's own ground. A view that shows a whole country runs far past the field,
+# and where the finer tiles end inside it, a hard line crosses the hills. These hold a window 1,920 pixels
+# wide.
+GROW = {14: (1, 1, 1, 1), 13: (2, 2, 2, 2), 12: (2, 2, 2, 2), 8: (7, 4, 5, 5), 7: (6, 3, 4, 5),
+        6: (3, 2, 3, 4), 5: (2, 1, 1, 3)}
 
 
 def spread(grid, pixels):
@@ -99,7 +102,8 @@ def dry_land(grid, pixel, start=None):
     lost = level((grid < -LOST_M).astype(float), 3) > 0.5
     water, reach = (grid <= 0) | lost, round(GAP_M / 2 / pixel)
     broad = Image.fromarray((level(water.astype(float), reach) > 0.999).astype(np.uint8)).copy()
-    deep = zip(*(v.tolist() for v in np.nonzero(grid < -DEEP_M)))
+    deep = level((grid < -DEEP_M).astype(float), 1) > 0.5
+    deep = zip(*(v.tolist() for v in np.nonzero(deep)))
     for row, col in [*([start] if start else []), *deep]:
         if broad.getpixel((col, row)) == 1:
             ImageDraw.floodfill(broad, (col, row), 2)
@@ -127,8 +131,8 @@ def tiles(box, zoom):
     west, south, east, north = box
     left, top = (math.floor(v) for v in place(north, west, zoom))
     right, foot = (math.floor(v) for v in place(south, east, zoom))
-    grow, last = GROW.get(zoom, 1), 2**zoom - 1
-    return max(left - grow, 0), max(top - grow, 0), min(right + grow, last), min(foot + grow, last)
+    (out, up, over, down), last = GROW.get(zoom, (1, 1, 1, 1)), 2**zoom - 1
+    return max(left - out, 0), max(top - up, 0), min(right + over, last), min(foot + down, last)
 
 
 def main(argv):

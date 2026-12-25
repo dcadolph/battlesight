@@ -55,9 +55,9 @@ test('a coarse tile named as under is drawn beside the sharp ones', () => {
   assert.deepEqual(m.getVisibleCoordinates().map((id) => id.key), ['a', 'low']);
 });
 
-test('a coarse tile far finer than a wide view is held and is not drawn', () => {
+test('a coarse tile finer than a wide view is held and is not drawn', () => {
   const m = manager([tile('wide', 6)]);
-  holdAhead(m, named(tile('near', 9), tile('fine', 10)), new Set(['near', 'fine']), 3);
+  holdAhead(m, named(tile('near', 6), tile('fine', 7)), new Set(['near', 'fine']), 0);
   m.update(null);
   assert.deepEqual(Object.keys(m.kept).sort(), ['fine', 'near', 'wide']);
   assert.deepEqual(m.getVisibleCoordinates().map((id) => id.key), ['wide', 'near']);

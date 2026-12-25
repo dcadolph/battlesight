@@ -13935,6 +13935,86 @@
               94800
             ]
           ]
+        },
+        {
+          "id": "lang",
+          "name": "Lang's brigade",
+          "side": "c",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.811111,
+              "lon": -77.25325,
+              "face": -10,
+              "len": 170,
+              "depth": 45,
+              "row": "fh-perry-tablet"
+            },
+            {
+              "t": 66800,
+              "lat": 39.811111,
+              "lon": -77.25325,
+              "face": -10,
+              "len": 170,
+              "depth": 45,
+              "row": "fh-perry-tablet"
+            },
+            {
+              "t": 84400,
+              "lat": 39.808818,
+              "lon": -77.243722,
+              "face": 15,
+              "len": 170,
+              "depth": 45,
+              "row": "wf-perry-road-tablet",
+              "ease": "march"
+            },
+            {
+              "t": 105100,
+              "lat": 39.808818,
+              "lon": -77.243722,
+              "face": 15,
+              "len": 170,
+              "depth": 45,
+              "row": "wf-perry-road-tablet"
+            },
+            {
+              "t": 111100,
+              "lat": 39.811111,
+              "lon": -77.25325,
+              "face": 15,
+              "len": 170,
+              "depth": 45,
+              "row": "wf-perry-road-tablet",
+              "ease": "linear"
+            }
+          ],
+          "alpha": [
+            [
+              66800,
+              0
+            ],
+            [
+              68300,
+              1
+            ]
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 78500,
+              "to": 86900,
+              "row": "wf-perry-road-tablet"
+            }
+          ],
+          "named": [
+            [
+              80500,
+              90400
+            ]
+          ]
         }
       ],
       "fixtures": [
@@ -14515,6 +14595,15 @@
           "from": 78500,
           "ms": 8400,
           "row": "fire-humphreys-wilcox"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "humphreys",
+          "target": "lang",
+          "from": 78500,
+          "ms": 8400,
+          "row": "fire-humphreys-lang"
         }
       ],
       "places": [
@@ -14553,7 +14642,7 @@
           "size": 13
         }
       ],
-      "note": "Sources disagree on the hour the Peach Orchard broke. The Humphreys tablet and the Trust say about 6 p.m., and the Third Corps and Birney tablets and the Park Service about 6:30. Barksdale's tablet has his brigade advance at 5 p.m., and Wilcox's report has McLaws' troops advance at 6:20. They also disagree on the hour of the fight in the Wheatfield. Kershaw's report has his brigade advance about 4 o'clock, and the Caldwell division tablet and the Cross, Kelly, and Zook brigade tablets put the division's advance into the Wheatfield between 5 and 6 p.m.",
+      "note": "Sources disagree on the hour the Peach Orchard broke. The Humphreys tablet and the Trust say about 6 p.m., and the Third Corps and Birney tablets and the Park Service about 6:30. Barksdale's tablet has his brigade advance at 5 p.m., and Wilcox's report has McLaws' troops advance at 6:20. They also disagree on the hour of the fight in the Wheatfield. Kershaw's report has his brigade advance about 4 o'clock, and the Caldwell division tablet and the Cross, Kelly, and Zook brigade tablets put the division's advance into the Wheatfield between 5 and 6 p.m. Lang's Florida brigade starts and stops at its two tablets, one on Seminary Ridge and one by the Emmitsburg Road, and its path between them is ours. Lang reported going some 300 yards past the road before falling back.",
       "camera": {
         "views": {
           "wide": {

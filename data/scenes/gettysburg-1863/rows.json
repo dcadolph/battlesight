@@ -21677,5 +21677,58 @@
       "to": "11:00",
       "precision": "hour"
     }
+  },
+  {
+    "id": "wf-1mass-monument",
+    "battle": "gettysburg-1863",
+    "chapter": 7,
+    "piece": "The 1st Massachusetts monument on the Emmitsburg Road",
+    "kind": "Ground",
+    "lat": 39.808722,
+    "lon": -77.243722,
+    "latlon_derivation": "Stone Sentinels coordinate line '(39°48’31.4″N 77°14’37.4″W)' converted from degrees, minutes, seconds.",
+    "time": null,
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: 1st Massachusetts Infantry",
+      "part": "Location line under the monument text",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/union-monuments/massachusetts/1st-massachusetts/"
+    },
+    "read": "The main monument to the 1st Massachusetts Infantry is south of Gettysburg on the west side of Emmitsburg Road, 85 yards northeast of its intersection with Sickles Avenue. (39°48’31.4″N 77°14’37.4″W)",
+    "grade": 1,
+    "note": "The page gives the tablet of Perry's brigade on this road as 35 feet north of the monument (row wf-perry-road-tablet).",
+    "role": "ground",
+    "derive": "page-line"
+  },
+  {
+    "id": "wf-perry-road-tablet",
+    "battle": "gettysburg-1863",
+    "chapter": 7,
+    "piece": "Perry's Florida brigade under Lang on the Emmitsburg Road",
+    "kind": "Marker (tablet) with position text",
+    "lat": 39.808818,
+    "lon": -77.243722,
+    "latlon_derivation": "The page gives this tablet no coordinate line. It puts the tablet 35 feet north of the 1st Massachusetts monument, whose point is row wf-1mass-monument, so the point is that one moved 35 feet north.",
+    "time": "July 2, 6 P. M.",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: Perry's Brigade",
+      "part": "Emmitsburg Road tablet text as transcribed on the page, and the page's words for where the tablet stands",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/confederate-headquarters/perrys-brigade/"
+    },
+    "read": "Advanced at 6 P. M. and assisted in driving back the Union lines on Emmitsburg Road and by rapid pursuit compelled the temporary abandonment of several guns. At the foot of the slope met Union infantry and the line on the right retiring also fell back. ... A position tablet is south of Gettysburg on the west side of Emmitsburg Road. It is ... 35 feet north of the monument to the First Massachusetts Regiment",
+    "grade": 1,
+    "note": "A tablet place, not a surveyed line. Lang (part 2, p. 631-632) went on past the road: 'I arrived behind a small eminence at the foot of the heights', then 'ordered my men back to the road, some 300 yards to the rear', and fell back to 'the line from which we started'. No source gives a point for the farthest place, so the brigade is drawn no farther than the tablet.",
+    "role": "position",
+    "pieceId": "perry-brigade",
+    "side": "c",
+    "echelon": "brigade",
+    "when": {
+      "day": "1863-07-02",
+      "from": "18:00",
+      "precision": "hour"
+    },
+    "derive": "named-ground",
+    "at": "wf-1mass-monument"
   }
 ]

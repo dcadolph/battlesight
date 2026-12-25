@@ -980,7 +980,8 @@
        "face": 0,
        "len": 160,
        "depth": 40,
-       "ruling": "Ours. In front of the camp, where the companies were drawn up. The spot is ours."
+       "row": "n-left-in-camp",
+       "ruling": "The row leaves two companies of each battalion of the Native Contingent in camp. In front of the camp, where the companies were drawn up, is ours, and so is the spot."
       }
      ],
      "named": [],
@@ -1015,7 +1016,8 @@
        "face": 0,
        "len": 160,
        "depth": 40,
-       "ruling": "Ours. In front of the camp, where the companies were drawn up. The spot is ours."
+       "row": "n-left-in-camp",
+       "ruling": "The row leaves two companies of each battalion of the Native Contingent in camp. In front of the camp, where the companies were drawn up, is ours, and so is the spot."
       }
      ],
      "named": [],

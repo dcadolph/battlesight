@@ -1877,8 +1877,10 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
     const st = states.get(p.id)!, k0 = p.keys[0], s = toXY(f, [k0.lat, k0.lon]);
     const a = (st.face * Math.PI) / 180, ca = Math.cos(a), sa = Math.sin(a);
     const hx = st.x - (st.depth / 2) * ca, hy = st.y - (st.depth / 2) * sa;
-    if (Math.hypot(hx - s[0], hy - s[1]) < 40) continue;
-    const br = brokenAt(p), wa = br !== undefined && t > br ? lerp(0.34, 0.13, seg(t, br, br + 1500)) : 0.34;
+    // A deep body's rear lies far behind its place before it has stepped off, and its trail fades with it.
+    const deep = shapes.has(p.id);
+    if (Math.hypot(hx - s[0], hy - s[1]) < 40 || (deep && Math.hypot(st.x - s[0], st.y - s[1]) < st.depth / 2 + 40)) continue;
+    const br = brokenAt(p), wa = (br !== undefined && t > br ? lerp(0.34, 0.13, seg(t, br, br + 1500)) : 0.34) * (deep ? st.alpha : 1);
     const [walked] = d.cut([s, [hx, hy]]);
     if (!walked) continue;
     const [a0, a1] = walked, gr = g.createLinearGradient(a0[0], a0[1], a1[0], a1[1]), rgb = p.kind === 'mass' || shapes.has(p.id) ? sideInk(scene, p.side).join(',') : routColors(p.side).wake;

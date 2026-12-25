@@ -256,7 +256,8 @@ lies on its own body only when none is.
 | `broken`, no `shards` | The body frays and fades out inside its last 2 s.                                                  |
 | `labels`              | A mark or fixture label fades in and out inside each window.                                       |
 
-A piece with `wake` trails a wake, in its side's color, from its first key to its body.
+A piece with `wake` trails a wake, in its side's color, from its first key to its body. A
+ribbon's wake starts once its rear has left the place it stood on, and fades with it.
 
 A mark's `at` is the cited place of the event, where its symbol rests, and `t` is when the event
 happens. A mark may name a `piece`: its label then rides above that piece while it shows, and

@@ -130,17 +130,11 @@
      "refs": [
       {
        "text": "Paullus",
-       "person": {
-        "name": "Lucius Aemilius Paullus",
-        "link": "https://en.wikipedia.org/wiki/Lucius_Aemilius_Paullus_%28consul_219_BC%29"
-       }
+       "mark": "paullus-mark"
       },
       {
        "text": "Varro",
-       "person": {
-        "name": "Gaius Terentius Varro",
-        "link": "https://en.wikipedia.org/wiki/Gaius_Terentius_Varro"
-       }
+       "mark": "varro-mark"
       }
      ]
     },
@@ -151,10 +145,7 @@
      "refs": [
       {
        "text": "Varro",
-       "person": {
-        "name": "Gaius Terentius Varro",
-        "link": "https://en.wikipedia.org/wiki/Gaius_Terentius_Varro"
-       }
+       "mark": "varro-mark"
       }
      ]
     },
@@ -172,15 +163,3576 @@
      "refs": [
       {
        "text": "Hannibal",
-       "person": {
-        "name": "Hannibal",
-        "link": "https://en.wikipedia.org/wiki/Hannibal"
-       }
+       "mark": "hannibal-mark"
       }
      ]
     }
    ],
-   "pieces": [],
+   "pieces": [
+    {
+     "id": "hill-foot",
+     "name": "",
+     "side": "c",
+     "kind": "ribbon",
+     "sized": "class",
+     "grain": "files",
+     "lit": [
+      [
+       40300,
+       43000
+      ]
+     ],
+     "alpha": [
+      [
+       19300,
+       0
+      ],
+      [
+       20300,
+       1
+      ],
+      [
+       46800,
+       1
+      ],
+      [
+       47800,
+       0
+      ]
+     ],
+     "keys": [
+      {
+       "t": 19300,
+       "lat": 41.3009309,
+       "lon": 16.1597079,
+       "face": 52.5,
+       "len": 1000,
+       "depth": 320,
+       "front": [
+        [
+         -500.0,
+         160.0
+        ],
+        [
+         -333.3,
+         160.0
+        ],
+        [
+         -166.7,
+         160.0
+        ],
+        [
+         0.0,
+         160.0
+        ],
+        [
+         166.7,
+         160.0
+        ],
+        [
+         333.3,
+         160.0
+        ],
+        [
+         500.0,
+         160.0
+        ]
+       ],
+       "depths": [
+        320,
+        320,
+        320,
+        320,
+        320,
+        320,
+        320
+       ],
+       "row": "c1-06-carthage-number",
+       "ruling": "The number is in the row. Every body here covers 8 m2 a person, so the four can be compared by eye. The place and the shape are ours, from the plan."
+      }
+     ]
+    },
+    {
+     "id": "hill-horse",
+     "name": "",
+     "side": "c",
+     "kind": "horse",
+     "sized": "class",
+     "look": "troops",
+     "lit": [
+      [
+       42600,
+       46400
+      ]
+     ],
+     "alpha": [
+      [
+       19300,
+       0
+      ],
+      [
+       20300,
+       1
+      ],
+      [
+       46800,
+       1
+      ],
+      [
+       47800,
+       0
+      ]
+     ],
+     "keys": [
+      {
+       "t": 19300,
+       "lat": 41.294882,
+       "lon": 16.1686138,
+       "face": 52.5,
+       "len": 500,
+       "depth": 160,
+       "row": "c1-06-carthage-number",
+       "ruling": "The number is in the row. Every body here covers 8 m2 a person, so the four can be compared by eye. The place and the shape are ours, from the plan."
+      },
+      {
+       "t": 42500,
+       "lat": 41.294882,
+       "lon": 16.1686138,
+       "face": 52.5,
+       "len": 500,
+       "depth": 160,
+       "row": "c1-06-carthage-number",
+       "ruling": "The number is in the row. Every body here covers 8 m2 a person, so the four can be compared by eye. The place and the shape are ours, from the plan."
+      },
+      {
+       "t": 44100,
+       "lat": 41.2960242,
+       "lon": 16.1697787,
+       "face": 52.5,
+       "len": 500,
+       "depth": 160,
+       "row": "c1-06-carthage-number",
+       "ruling": "The number is in the row. Every body here covers 8 m2 a person, so the four can be compared by eye. The place and the shape are ours, from the plan."
+      }
+     ]
+    },
+    {
+     "id": "march-1",
+     "name": "",
+     "side": "r",
+     "kind": "ribbon",
+     "sized": "class",
+     "grain": "parts",
+     "alpha": [
+      [
+       22300,
+       0
+      ],
+      [
+       23200,
+       1
+      ],
+      [
+       33300,
+       1
+      ],
+      [
+       33900,
+       0
+      ]
+     ],
+     "keys": [
+      {
+       "t": 22300,
+       "lat": 41.3168791,
+       "lon": 16.149765,
+       "face": 322.5,
+       "len": 160,
+       "depth": 2000,
+       "front": [
+        [
+         -80.0,
+         1000.0
+        ],
+        [
+         -53.3,
+         1000.0
+        ],
+        [
+         -26.7,
+         1000.0
+        ],
+        [
+         0.0,
+         1000.0
+        ],
+        [
+         26.7,
+         1000.0
+        ],
+        [
+         53.3,
+         1000.0
+        ],
+        [
+         80.0,
+         1000.0
+        ]
+       ],
+       "depths": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000
+       ],
+       "row": "c1-04-eight-legions",
+       "ruling": "The army is in the row. The line it comes by is ours, and so are its shape and its size, from the plan."
+      },
+      {
+       "t": 29100,
+       "lat": 41.306211,
+       "lon": 16.1682436,
+       "face": 322.5,
+       "len": 160,
+       "depth": 2000,
+       "front": [
+        [
+         -80.0,
+         1000.0
+        ],
+        [
+         -53.3,
+         1000.0
+        ],
+        [
+         -26.7,
+         1000.0
+        ],
+        [
+         0.0,
+         1000.0
+        ],
+        [
+         26.7,
+         1000.0
+        ],
+        [
+         53.3,
+         1000.0
+        ],
+        [
+         80.0,
+         1000.0
+        ]
+       ],
+       "depths": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000
+       ],
+       "ease": "march",
+       "row": "c1-04-eight-legions",
+       "ruling": "The army is in the row. The line it comes by is ours, and so are its shape and its size, from the plan."
+      },
+      {
+       "t": 30600,
+       "lat": 41.304617,
+       "lon": 16.1710047,
+       "face": 322.5,
+       "len": 160,
+       "depth": 2000,
+       "front": [
+        [
+         -80.0,
+         1000.0
+        ],
+        [
+         -53.3,
+         1000.0
+        ],
+        [
+         -26.7,
+         1000.0
+        ],
+        [
+         0.0,
+         1000.0
+        ],
+        [
+         26.7,
+         1000.0
+        ],
+        [
+         53.3,
+         1000.0
+        ],
+        [
+         80.0,
+         1000.0
+        ]
+       ],
+       "depths": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000
+       ],
+       "ease": "linear",
+       "row": "c1-04-eight-legions",
+       "ruling": "The army is in the row. The line it comes by is ours, and so are its shape and its size, from the plan."
+      },
+      {
+       "t": 31400,
+       "lat": 41.304617,
+       "lon": 16.1710047,
+       "face": 322.5,
+       "len": 160,
+       "depth": 2000,
+       "front": [
+        [
+         -80.0,
+         1000.0
+        ],
+        [
+         -53.3,
+         1000.0
+        ],
+        [
+         -26.7,
+         1000.0
+        ],
+        [
+         0.0,
+         1000.0
+        ],
+        [
+         26.7,
+         1000.0
+        ],
+        [
+         53.3,
+         1000.0
+        ],
+        [
+         80.0,
+         1000.0
+        ]
+       ],
+       "depths": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000
+       ],
+       "row": "c1-04-eight-legions",
+       "ruling": "The army is in the row. The line it comes by is ours, and so are its shape and its size, from the plan."
+      },
+      {
+       "t": 32900,
+       "lat": 41.3041886,
+       "lon": 16.1705679,
+       "face": 322.5,
+       "len": 160,
+       "depth": 2000,
+       "front": [
+        [
+         -80.0,
+         1000.0
+        ],
+        [
+         -53.3,
+         1000.0
+        ],
+        [
+         -26.7,
+         1000.0
+        ],
+        [
+         0.0,
+         1000.0
+        ],
+        [
+         26.7,
+         1000.0
+        ],
+        [
+         53.3,
+         1000.0
+        ],
+        [
+         80.0,
+         1000.0
+        ]
+       ],
+       "depths": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000
+       ],
+       "row": "c1-04-eight-legions",
+       "ruling": "The army is in the row. The line it comes by is ours, and so are its shape and its size, from the plan."
+      }
+     ]
+    },
+    {
+     "id": "march-2",
+     "name": "",
+     "side": "r",
+     "kind": "ribbon",
+     "sized": "class",
+     "grain": "parts",
+     "alpha": [
+      [
+       22300,
+       0
+      ],
+      [
+       23200,
+       1
+      ],
+      [
+       33300,
+       1
+      ],
+      [
+       33900,
+       0
+      ]
+     ],
+     "keys": [
+      {
+       "t": 22300,
+       "lat": 41.3148802,
+       "lon": 16.1477264,
+       "face": 322.5,
+       "len": 160,
+       "depth": 2000,
+       "front": [
+        [
+         -80.0,
+         1000.0
+        ],
+        [
+         -53.3,
+         1000.0
+        ],
+        [
+         -26.7,
+         1000.0
+        ],
+        [
+         0.0,
+         1000.0
+        ],
+        [
+         26.7,
+         1000.0
+        ],
+        [
+         53.3,
+         1000.0
+        ],
+        [
+         80.0,
+         1000.0
+        ]
+       ],
+       "depths": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000
+       ],
+       "row": "c1-04-eight-legions",
+       "ruling": "The army is in the row. The line it comes by is ours, and so are its shape and its size, from the plan."
+      },
+      {
+       "t": 29100,
+       "lat": 41.3042121,
+       "lon": 16.166205,
+       "face": 322.5,
+       "len": 160,
+       "depth": 2000,
+       "front": [
+        [
+         -80.0,
+         1000.0
+        ],
+        [
+         -53.3,
+         1000.0
+        ],
+        [
+         -26.7,
+         1000.0
+        ],
+        [
+         0.0,
+         1000.0
+        ],
+        [
+         26.7,
+         1000.0
+        ],
+        [
+         53.3,
+         1000.0
+        ],
+        [
+         80.0,
+         1000.0
+        ]
+       ],
+       "depths": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000
+       ],
+       "ease": "march",
+       "row": "c1-04-eight-legions",
+       "ruling": "The army is in the row. The line it comes by is ours, and so are its shape and its size, from the plan."
+      },
+      {
+       "t": 30600,
+       "lat": 41.3026181,
+       "lon": 16.1689661,
+       "face": 322.5,
+       "len": 160,
+       "depth": 2000,
+       "front": [
+        [
+         -80.0,
+         1000.0
+        ],
+        [
+         -53.3,
+         1000.0
+        ],
+        [
+         -26.7,
+         1000.0
+        ],
+        [
+         0.0,
+         1000.0
+        ],
+        [
+         26.7,
+         1000.0
+        ],
+        [
+         53.3,
+         1000.0
+        ],
+        [
+         80.0,
+         1000.0
+        ]
+       ],
+       "depths": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000
+       ],
+       "ease": "linear",
+       "row": "c1-04-eight-legions",
+       "ruling": "The army is in the row. The line it comes by is ours, and so are its shape and its size, from the plan."
+      },
+      {
+       "t": 31400,
+       "lat": 41.3026181,
+       "lon": 16.1689661,
+       "face": 322.5,
+       "len": 160,
+       "depth": 2000,
+       "front": [
+        [
+         -80.0,
+         1000.0
+        ],
+        [
+         -53.3,
+         1000.0
+        ],
+        [
+         -26.7,
+         1000.0
+        ],
+        [
+         0.0,
+         1000.0
+        ],
+        [
+         26.7,
+         1000.0
+        ],
+        [
+         53.3,
+         1000.0
+        ],
+        [
+         80.0,
+         1000.0
+        ]
+       ],
+       "depths": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000
+       ],
+       "row": "c1-04-eight-legions",
+       "ruling": "The army is in the row. The line it comes by is ours, and so are its shape and its size, from the plan."
+      },
+      {
+       "t": 32900,
+       "lat": 41.3030464,
+       "lon": 16.169403,
+       "face": 322.5,
+       "len": 160,
+       "depth": 2000,
+       "front": [
+        [
+         -80.0,
+         1000.0
+        ],
+        [
+         -53.3,
+         1000.0
+        ],
+        [
+         -26.7,
+         1000.0
+        ],
+        [
+         0.0,
+         1000.0
+        ],
+        [
+         26.7,
+         1000.0
+        ],
+        [
+         53.3,
+         1000.0
+        ],
+        [
+         80.0,
+         1000.0
+        ]
+       ],
+       "depths": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000
+       ],
+       "row": "c1-04-eight-legions",
+       "ruling": "The army is in the row. The line it comes by is ours, and so are its shape and its size, from the plan."
+      }
+     ]
+    },
+    {
+     "id": "rome-foot",
+     "name": "",
+     "side": "r",
+     "kind": "ribbon",
+     "sized": "class",
+     "grain": "files",
+     "lit": [
+      [
+       34000,
+       36900
+      ]
+     ],
+     "alpha": [
+      [
+       32800,
+       0
+      ],
+      [
+       33500,
+       1
+      ],
+      [
+       46800,
+       1
+      ],
+      [
+       47800,
+       0
+      ]
+     ],
+     "keys": [
+      {
+       "t": 32800,
+       "lat": 41.3036175,
+       "lon": 16.1699854,
+       "face": 232.5,
+       "len": 2000,
+       "depth": 320,
+       "front": [
+        [
+         -1000.0,
+         160.0
+        ],
+        [
+         -666.7,
+         160.0
+        ],
+        [
+         -333.3,
+         160.0
+        ],
+        [
+         0.0,
+         160.0
+        ],
+        [
+         333.3,
+         160.0
+        ],
+        [
+         666.7,
+         160.0
+        ],
+        [
+         1000.0,
+         160.0
+        ]
+       ],
+       "depths": [
+        320,
+        320,
+        320,
+        320,
+        320,
+        320,
+        320
+       ],
+       "row": "c1-05-roman-number",
+       "ruling": "The number is in the row. Every body here covers 8 m2 a person, so the four can be compared by eye. The place and the shape are ours, from the plan."
+      }
+     ]
+    },
+    {
+     "id": "rome-horse",
+     "name": "",
+     "side": "r",
+     "kind": "horse",
+     "sized": "class",
+     "look": "troops",
+     "lit": [
+      [
+       37000,
+       39900
+      ]
+     ],
+     "alpha": [
+      [
+       22300,
+       0
+      ],
+      [
+       23200,
+       1
+      ],
+      [
+       46800,
+       1
+      ],
+      [
+       47800,
+       0
+      ]
+     ],
+     "keys": [
+      {
+       "t": 22300,
+       "lat": 41.3083517,
+       "lon": 16.1602135,
+       "face": 322.5,
+       "len": 160,
+       "depth": 300,
+       "row": "c1-05-roman-number",
+       "ruling": "The number is in the row. Every body here covers 8 m2 a person, so the four can be compared by eye. The place and the shape are ours, from the plan."
+      },
+      {
+       "t": 29100,
+       "lat": 41.2976836,
+       "lon": 16.1786921,
+       "face": 322.5,
+       "len": 160,
+       "depth": 300,
+       "ease": "march",
+       "row": "c1-05-roman-number",
+       "ruling": "The number is in the row. Every body here covers 8 m2 a person, so the four can be compared by eye. The place and the shape are ours, from the plan."
+      },
+      {
+       "t": 30600,
+       "lat": 41.2960896,
+       "lon": 16.1814532,
+       "face": 322.5,
+       "len": 160,
+       "depth": 300,
+       "ease": "linear",
+       "row": "c1-05-roman-number",
+       "ruling": "The number is in the row. Every body here covers 8 m2 a person, so the four can be compared by eye. The place and the shape are ours, from the plan."
+      },
+      {
+       "t": 33400,
+       "lat": 41.2960896,
+       "lon": 16.1814532,
+       "face": 322.5,
+       "len": 160,
+       "depth": 300,
+       "row": "c1-05-roman-number",
+       "ruling": "The number is in the row. Every body here covers 8 m2 a person, so the four can be compared by eye. The place and the shape are ours, from the plan."
+      },
+      {
+       "t": 34400,
+       "lat": 41.2960896,
+       "lon": 16.1814532,
+       "face": 232.5,
+       "len": 300,
+       "depth": 160,
+       "row": "c1-05-roman-number",
+       "ruling": "The number is in the row. Every body here covers 8 m2 a person, so the four can be compared by eye. The place and the shape are ours, from the plan."
+      }
+     ]
+    },
+    {
+     "id": "cross-a1",
+     "name": "",
+     "side": "r",
+     "kind": "ribbon",
+     "sized": "class",
+     "grain": "parts",
+     "alpha": [
+      [
+       70500,
+       0
+      ],
+      [
+       71100,
+       1
+      ],
+      [
+       79300,
+       1
+      ],
+      [
+       80300,
+       0
+      ]
+     ],
+     "wake": true,
+     "keys": [
+      {
+       "t": 70500,
+       "lat": 41.3351021,
+       "lon": 16.1858341,
+       "face": 278.5,
+       "len": 110,
+       "depth": 330,
+       "front": [
+        [
+         -55.0,
+         165.0
+        ],
+        [
+         -36.7,
+         165.0
+        ],
+        [
+         -18.3,
+         165.0
+        ],
+        [
+         0.0,
+         165.0
+        ],
+        [
+         18.3,
+         165.0
+        ],
+        [
+         36.7,
+         165.0
+        ],
+        [
+         55.0,
+         165.0
+        ]
+       ],
+       "depths": [
+        330,
+        330,
+        330,
+        330,
+        330,
+        330,
+        330
+       ],
+       "row": "c1-10-crossing",
+       "ruling": "The crossing is in the row. The two ways over, the parts, and the pace are ours, from the plan."
+      },
+      {
+       "t": 79100,
+       "lat": 41.315968,
+       "lon": 16.1896334,
+       "face": 278.5,
+       "len": 110,
+       "depth": 330,
+       "front": [
+        [
+         -55.0,
+         165.0
+        ],
+        [
+         -36.7,
+         165.0
+        ],
+        [
+         -18.3,
+         165.0
+        ],
+        [
+         0.0,
+         165.0
+        ],
+        [
+         18.3,
+         165.0
+        ],
+        [
+         36.7,
+         165.0
+        ],
+        [
+         55.0,
+         165.0
+        ]
+       ],
+       "depths": [
+        330,
+        330,
+        330,
+        330,
+        330,
+        330,
+        330
+       ],
+       "ease": "march",
+       "row": "c1-10-crossing",
+       "ruling": "The crossing is in the row. The two ways over, the parts, and the pace are ours, from the plan."
+      }
+     ]
+    },
+    {
+     "id": "cross-a2",
+     "name": "",
+     "side": "r",
+     "kind": "ribbon",
+     "sized": "class",
+     "grain": "parts",
+     "alpha": [
+      [
+       72220,
+       0
+      ],
+      [
+       72820,
+       1
+      ],
+      [
+       79300,
+       1
+      ],
+      [
+       80300,
+       0
+      ]
+     ],
+     "keys": [
+      {
+       "t": 72220,
+       "lat": 41.3351021,
+       "lon": 16.1858341,
+       "face": 278.5,
+       "len": 110,
+       "depth": 330,
+       "front": [
+        [
+         -55.0,
+         165.0
+        ],
+        [
+         -36.7,
+         165.0
+        ],
+        [
+         -18.3,
+         165.0
+        ],
+        [
+         0.0,
+         165.0
+        ],
+        [
+         18.3,
+         165.0
+        ],
+        [
+         36.7,
+         165.0
+        ],
+        [
+         55.0,
+         165.0
+        ]
+       ],
+       "depths": [
+        330,
+        330,
+        330,
+        330,
+        330,
+        330,
+        330
+       ],
+       "row": "c1-10-crossing",
+       "ruling": "The crossing is in the row. The two ways over, the parts, and the pace are ours, from the plan."
+      },
+      {
+       "t": 79100,
+       "lat": 41.3197947,
+       "lon": 16.1888734,
+       "face": 278.5,
+       "len": 110,
+       "depth": 330,
+       "front": [
+        [
+         -55.0,
+         165.0
+        ],
+        [
+         -36.7,
+         165.0
+        ],
+        [
+         -18.3,
+         165.0
+        ],
+        [
+         0.0,
+         165.0
+        ],
+        [
+         18.3,
+         165.0
+        ],
+        [
+         36.7,
+         165.0
+        ],
+        [
+         55.0,
+         165.0
+        ]
+       ],
+       "depths": [
+        330,
+        330,
+        330,
+        330,
+        330,
+        330,
+        330
+       ],
+       "ease": "march",
+       "row": "c1-10-crossing",
+       "ruling": "The crossing is in the row. The two ways over, the parts, and the pace are ours, from the plan."
+      }
+     ]
+    },
+    {
+     "id": "cross-a3",
+     "name": "",
+     "side": "r",
+     "kind": "ribbon",
+     "sized": "class",
+     "grain": "parts",
+     "alpha": [
+      [
+       73940,
+       0
+      ],
+      [
+       74540,
+       1
+      ],
+      [
+       79300,
+       1
+      ],
+      [
+       80300,
+       0
+      ]
+     ],
+     "keys": [
+      {
+       "t": 73940,
+       "lat": 41.3351021,
+       "lon": 16.1858341,
+       "face": 278.5,
+       "len": 110,
+       "depth": 330,
+       "front": [
+        [
+         -55.0,
+         165.0
+        ],
+        [
+         -36.7,
+         165.0
+        ],
+        [
+         -18.3,
+         165.0
+        ],
+        [
+         0.0,
+         165.0
+        ],
+        [
+         18.3,
+         165.0
+        ],
+        [
+         36.7,
+         165.0
+        ],
+        [
+         55.0,
+         165.0
+        ]
+       ],
+       "depths": [
+        330,
+        330,
+        330,
+        330,
+        330,
+        330,
+        330
+       ],
+       "row": "c1-10-crossing",
+       "ruling": "The crossing is in the row. The two ways over, the parts, and the pace are ours, from the plan."
+      },
+      {
+       "t": 79100,
+       "lat": 41.3236221,
+       "lon": 16.1881141,
+       "face": 278.5,
+       "len": 110,
+       "depth": 330,
+       "front": [
+        [
+         -55.0,
+         165.0
+        ],
+        [
+         -36.7,
+         165.0
+        ],
+        [
+         -18.3,
+         165.0
+        ],
+        [
+         0.0,
+         165.0
+        ],
+        [
+         18.3,
+         165.0
+        ],
+        [
+         36.7,
+         165.0
+        ],
+        [
+         55.0,
+         165.0
+        ]
+       ],
+       "depths": [
+        330,
+        330,
+        330,
+        330,
+        330,
+        330,
+        330
+       ],
+       "ease": "march",
+       "row": "c1-10-crossing",
+       "ruling": "The crossing is in the row. The two ways over, the parts, and the pace are ours, from the plan."
+      }
+     ]
+    },
+    {
+     "id": "cross-a4",
+     "name": "",
+     "side": "r",
+     "kind": "ribbon",
+     "sized": "class",
+     "grain": "parts",
+     "alpha": [
+      [
+       75660,
+       0
+      ],
+      [
+       76260,
+       1
+      ],
+      [
+       79300,
+       1
+      ],
+      [
+       80300,
+       0
+      ]
+     ],
+     "keys": [
+      {
+       "t": 75660,
+       "lat": 41.3351021,
+       "lon": 16.1858341,
+       "face": 278.5,
+       "len": 110,
+       "depth": 330,
+       "front": [
+        [
+         -55.0,
+         165.0
+        ],
+        [
+         -36.7,
+         165.0
+        ],
+        [
+         -18.3,
+         165.0
+        ],
+        [
+         0.0,
+         165.0
+        ],
+        [
+         18.3,
+         165.0
+        ],
+        [
+         36.7,
+         165.0
+        ],
+        [
+         55.0,
+         165.0
+        ]
+       ],
+       "depths": [
+        330,
+        330,
+        330,
+        330,
+        330,
+        330,
+        330
+       ],
+       "row": "c1-10-crossing",
+       "ruling": "The crossing is in the row. The two ways over, the parts, and the pace are ours, from the plan."
+      },
+      {
+       "t": 79100,
+       "lat": 41.3274487,
+       "lon": 16.1873541,
+       "face": 278.5,
+       "len": 110,
+       "depth": 330,
+       "front": [
+        [
+         -55.0,
+         165.0
+        ],
+        [
+         -36.7,
+         165.0
+        ],
+        [
+         -18.3,
+         165.0
+        ],
+        [
+         0.0,
+         165.0
+        ],
+        [
+         18.3,
+         165.0
+        ],
+        [
+         36.7,
+         165.0
+        ],
+        [
+         55.0,
+         165.0
+        ]
+       ],
+       "depths": [
+        330,
+        330,
+        330,
+        330,
+        330,
+        330,
+        330
+       ],
+       "ease": "march",
+       "row": "c1-10-crossing",
+       "ruling": "The crossing is in the row. The two ways over, the parts, and the pace are ours, from the plan."
+      }
+     ]
+    },
+    {
+     "id": "cross-b1",
+     "name": "",
+     "side": "r",
+     "kind": "ribbon",
+     "sized": "class",
+     "grain": "parts",
+     "alpha": [
+      [
+       71000,
+       0
+      ],
+      [
+       71600,
+       1
+      ],
+      [
+       79300,
+       1
+      ],
+      [
+       80300,
+       0
+      ]
+     ],
+     "wake": true,
+     "keys": [
+      {
+       "t": 71000,
+       "lat": 41.3335529,
+       "lon": 16.1842542,
+       "face": 278.5,
+       "len": 110,
+       "depth": 330,
+       "front": [
+        [
+         -55.0,
+         165.0
+        ],
+        [
+         -36.7,
+         165.0
+        ],
+        [
+         -18.3,
+         165.0
+        ],
+        [
+         0.0,
+         165.0
+        ],
+        [
+         18.3,
+         165.0
+        ],
+        [
+         36.7,
+         165.0
+        ],
+        [
+         55.0,
+         165.0
+        ]
+       ],
+       "depths": [
+        330,
+        330,
+        330,
+        330,
+        330,
+        330,
+        330
+       ],
+       "row": "c1-10-crossing",
+       "ruling": "The crossing is in the row. The two ways over, the parts, and the pace are ours, from the plan."
+      },
+      {
+       "t": 79120,
+       "lat": 41.315487,
+       "lon": 16.1878419,
+       "face": 278.5,
+       "len": 110,
+       "depth": 330,
+       "front": [
+        [
+         -55.0,
+         165.0
+        ],
+        [
+         -36.7,
+         165.0
+        ],
+        [
+         -18.3,
+         165.0
+        ],
+        [
+         0.0,
+         165.0
+        ],
+        [
+         18.3,
+         165.0
+        ],
+        [
+         36.7,
+         165.0
+        ],
+        [
+         55.0,
+         165.0
+        ]
+       ],
+       "depths": [
+        330,
+        330,
+        330,
+        330,
+        330,
+        330,
+        330
+       ],
+       "ease": "march",
+       "row": "c1-10-crossing",
+       "ruling": "The crossing is in the row. The two ways over, the parts, and the pace are ours, from the plan."
+      }
+     ]
+    },
+    {
+     "id": "cross-b2",
+     "name": "",
+     "side": "r",
+     "kind": "ribbon",
+     "sized": "class",
+     "grain": "parts",
+     "alpha": [
+      [
+       72720,
+       0
+      ],
+      [
+       73320,
+       1
+      ],
+      [
+       79300,
+       1
+      ],
+      [
+       80300,
+       0
+      ]
+     ],
+     "keys": [
+      {
+       "t": 72720,
+       "lat": 41.3335529,
+       "lon": 16.1842542,
+       "face": 278.5,
+       "len": 110,
+       "depth": 330,
+       "front": [
+        [
+         -55.0,
+         165.0
+        ],
+        [
+         -36.7,
+         165.0
+        ],
+        [
+         -18.3,
+         165.0
+        ],
+        [
+         0.0,
+         165.0
+        ],
+        [
+         18.3,
+         165.0
+        ],
+        [
+         36.7,
+         165.0
+        ],
+        [
+         55.0,
+         165.0
+        ]
+       ],
+       "depths": [
+        330,
+        330,
+        330,
+        330,
+        330,
+        330,
+        330
+       ],
+       "row": "c1-10-crossing",
+       "ruling": "The crossing is in the row. The two ways over, the parts, and the pace are ours, from the plan."
+      },
+      {
+       "t": 79120,
+       "lat": 41.3193137,
+       "lon": 16.1870818,
+       "face": 278.5,
+       "len": 110,
+       "depth": 330,
+       "front": [
+        [
+         -55.0,
+         165.0
+        ],
+        [
+         -36.7,
+         165.0
+        ],
+        [
+         -18.3,
+         165.0
+        ],
+        [
+         0.0,
+         165.0
+        ],
+        [
+         18.3,
+         165.0
+        ],
+        [
+         36.7,
+         165.0
+        ],
+        [
+         55.0,
+         165.0
+        ]
+       ],
+       "depths": [
+        330,
+        330,
+        330,
+        330,
+        330,
+        330,
+        330
+       ],
+       "ease": "march",
+       "row": "c1-10-crossing",
+       "ruling": "The crossing is in the row. The two ways over, the parts, and the pace are ours, from the plan."
+      }
+     ]
+    },
+    {
+     "id": "cross-b3",
+     "name": "",
+     "side": "r",
+     "kind": "ribbon",
+     "sized": "class",
+     "grain": "parts",
+     "alpha": [
+      [
+       74440,
+       0
+      ],
+      [
+       75040,
+       1
+      ],
+      [
+       79300,
+       1
+      ],
+      [
+       80300,
+       0
+      ]
+     ],
+     "keys": [
+      {
+       "t": 74440,
+       "lat": 41.3335529,
+       "lon": 16.1842542,
+       "face": 278.5,
+       "len": 110,
+       "depth": 330,
+       "front": [
+        [
+         -55.0,
+         165.0
+        ],
+        [
+         -36.7,
+         165.0
+        ],
+        [
+         -18.3,
+         165.0
+        ],
+        [
+         0.0,
+         165.0
+        ],
+        [
+         18.3,
+         165.0
+        ],
+        [
+         36.7,
+         165.0
+        ],
+        [
+         55.0,
+         165.0
+        ]
+       ],
+       "depths": [
+        330,
+        330,
+        330,
+        330,
+        330,
+        330,
+        330
+       ],
+       "row": "c1-10-crossing",
+       "ruling": "The crossing is in the row. The two ways over, the parts, and the pace are ours, from the plan."
+      },
+      {
+       "t": 79120,
+       "lat": 41.3231404,
+       "lon": 16.1863218,
+       "face": 278.5,
+       "len": 110,
+       "depth": 330,
+       "front": [
+        [
+         -55.0,
+         165.0
+        ],
+        [
+         -36.7,
+         165.0
+        ],
+        [
+         -18.3,
+         165.0
+        ],
+        [
+         0.0,
+         165.0
+        ],
+        [
+         18.3,
+         165.0
+        ],
+        [
+         36.7,
+         165.0
+        ],
+        [
+         55.0,
+         165.0
+        ]
+       ],
+       "depths": [
+        330,
+        330,
+        330,
+        330,
+        330,
+        330,
+        330
+       ],
+       "ease": "march",
+       "row": "c1-10-crossing",
+       "ruling": "The crossing is in the row. The two ways over, the parts, and the pace are ours, from the plan."
+      }
+     ]
+    },
+    {
+     "id": "cross-b4",
+     "name": "",
+     "side": "r",
+     "kind": "ribbon",
+     "sized": "class",
+     "grain": "parts",
+     "alpha": [
+      [
+       76160,
+       0
+      ],
+      [
+       76760,
+       1
+      ],
+      [
+       79300,
+       1
+      ],
+      [
+       80300,
+       0
+      ]
+     ],
+     "keys": [
+      {
+       "t": 76160,
+       "lat": 41.3335529,
+       "lon": 16.1842542,
+       "face": 278.5,
+       "len": 110,
+       "depth": 330,
+       "front": [
+        [
+         -55.0,
+         165.0
+        ],
+        [
+         -36.7,
+         165.0
+        ],
+        [
+         -18.3,
+         165.0
+        ],
+        [
+         0.0,
+         165.0
+        ],
+        [
+         18.3,
+         165.0
+        ],
+        [
+         36.7,
+         165.0
+        ],
+        [
+         55.0,
+         165.0
+        ]
+       ],
+       "depths": [
+        330,
+        330,
+        330,
+        330,
+        330,
+        330,
+        330
+       ],
+       "row": "c1-10-crossing",
+       "ruling": "The crossing is in the row. The two ways over, the parts, and the pace are ours, from the plan."
+      },
+      {
+       "t": 79120,
+       "lat": 41.326967,
+       "lon": 16.1855618,
+       "face": 278.5,
+       "len": 110,
+       "depth": 330,
+       "front": [
+        [
+         -55.0,
+         165.0
+        ],
+        [
+         -36.7,
+         165.0
+        ],
+        [
+         -18.3,
+         165.0
+        ],
+        [
+         0.0,
+         165.0
+        ],
+        [
+         18.3,
+         165.0
+        ],
+        [
+         36.7,
+         165.0
+        ],
+        [
+         55.0,
+         165.0
+        ]
+       ],
+       "depths": [
+        330,
+        330,
+        330,
+        330,
+        330,
+        330,
+        330
+       ],
+       "ease": "march",
+       "row": "c1-10-crossing",
+       "ruling": "The crossing is in the row. The two ways over, the parts, and the pace are ours, from the plan."
+      }
+     ]
+    },
+    {
+     "id": "cross-small",
+     "name": "",
+     "side": "r",
+     "kind": "ribbon",
+     "sized": "class",
+     "grain": "parts",
+     "alpha": [
+      [
+       76300,
+       0
+      ],
+      [
+       76900,
+       1
+      ],
+      [
+       79300,
+       1
+      ],
+      [
+       80300,
+       0
+      ]
+     ],
+     "keys": [
+      {
+       "t": 76300,
+       "lat": 41.3203991,
+       "lon": 16.1929797,
+       "face": 278.5,
+       "len": 110,
+       "depth": 330,
+       "front": [
+        [
+         -55.0,
+         165.0
+        ],
+        [
+         -36.7,
+         165.0
+        ],
+        [
+         -18.3,
+         165.0
+        ],
+        [
+         0.0,
+         165.0
+        ],
+        [
+         18.3,
+         165.0
+        ],
+        [
+         36.7,
+         165.0
+        ],
+        [
+         55.0,
+         165.0
+        ]
+       ],
+       "depths": [
+        330,
+        330,
+        330,
+        330,
+        330,
+        330,
+        330
+       ],
+       "row": "c1-10-crossing",
+       "ruling": "The small camp's men are in the row. Their way and their pace are ours, from the plan."
+      },
+      {
+       "t": 78900,
+       "lat": 41.3150594,
+       "lon": 16.1940403,
+       "face": 278.5,
+       "len": 110,
+       "depth": 330,
+       "front": [
+        [
+         -55.0,
+         165.0
+        ],
+        [
+         -36.7,
+         165.0
+        ],
+        [
+         -18.3,
+         165.0
+        ],
+        [
+         0.0,
+         165.0
+        ],
+        [
+         18.3,
+         165.0
+        ],
+        [
+         36.7,
+         165.0
+        ],
+        [
+         55.0,
+         165.0
+        ]
+       ],
+       "depths": [
+        330,
+        330,
+        330,
+        330,
+        330,
+        330,
+        330
+       ],
+       "ease": "march",
+       "row": "c1-10-crossing",
+       "ruling": "The small camp's men are in the row. Their way and their pace are ours, from the plan."
+      }
+     ]
+    },
+    {
+     "id": "legions",
+     "name": "Roman and allied infantry",
+     "side": "r",
+     "kind": "ribbon",
+     "sized": "class",
+     "grain": "files",
+     "named": [
+      [
+       90200,
+       95300
+      ]
+     ],
+     "lit": [
+      [
+       89900,
+       95300
+      ]
+     ],
+     "alpha": [
+      [
+       79300,
+       0
+      ],
+      [
+       80300,
+       1
+      ]
+     ],
+     "keys": [
+      {
+       "t": 79300,
+       "lat": 41.3124812,
+       "lon": 16.1917636,
+       "face": 232.5,
+       "len": 2310,
+       "depth": 220,
+       "front": [
+        [
+         -1155,
+         0
+        ],
+        [
+         -770,
+         0
+        ],
+        [
+         -385,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         385,
+         0
+        ],
+        [
+         770,
+         0
+        ],
+        [
+         1155,
+         0
+        ]
+       ],
+       "depths": [
+        220,
+        220,
+        220,
+        220,
+        220,
+        220,
+        220
+       ],
+       "gap": 0.5,
+       "row": "c1-10-crossing",
+       "ruling": "The place is in the row. How far they step and how open they stand before they close are ours, from the plan."
+      },
+      {
+       "t": 89500,
+       "lat": 41.3124812,
+       "lon": 16.1917636,
+       "face": 232.5,
+       "len": 2310,
+       "depth": 220,
+       "front": [
+        [
+         -1155,
+         0
+        ],
+        [
+         -770,
+         0
+        ],
+        [
+         -385,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         385,
+         0
+        ],
+        [
+         770,
+         0
+        ],
+        [
+         1155,
+         0
+        ]
+       ],
+       "depths": [
+        220,
+        220,
+        220,
+        220,
+        220,
+        220,
+        220
+       ],
+       "gap": 0.5,
+       "row": "c1-12-depth",
+       "ruling": "The place is in the row. How far they step and how open they stand before they close are ours, from the plan."
+      },
+      {
+       "t": 91600,
+       "lat": 41.3124812,
+       "lon": 16.1917636,
+       "face": 232.5,
+       "len": 1650,
+       "depth": 220,
+       "front": [
+        [
+         -825,
+         0
+        ],
+        [
+         -550,
+         0
+        ],
+        [
+         -275,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         275,
+         0
+        ],
+        [
+         550,
+         0
+        ],
+        [
+         825,
+         0
+        ]
+       ],
+       "depths": [
+        220,
+        220,
+        220,
+        220,
+        220,
+        220,
+        220
+       ],
+       "row": "c1-12-depth",
+       "ruling": "The place is in the row. How far they step and how open they stand before they close are ours, from the plan."
+      },
+      {
+       "t": 91800,
+       "lat": 41.3124812,
+       "lon": 16.1917636,
+       "face": 232.5,
+       "len": 1650,
+       "depth": 220,
+       "front": [
+        [
+         -825,
+         0
+        ],
+        [
+         -550,
+         0
+        ],
+        [
+         -275,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         275,
+         0
+        ],
+        [
+         550,
+         0
+        ],
+        [
+         825,
+         0
+        ]
+       ],
+       "depths": [
+        220,
+        220,
+        220,
+        220,
+        220,
+        220,
+        220
+       ],
+       "row": "c1-11-livy",
+       "ruling": "The place is in the row. How far they step and how open they stand before they close are ours, from the plan."
+      },
+      {
+       "t": 94500,
+       "lat": 41.3089118,
+       "lon": 16.1881232,
+       "face": 232.5,
+       "len": 1650,
+       "depth": 220,
+       "front": [
+        [
+         -825,
+         0
+        ],
+        [
+         -550,
+         0
+        ],
+        [
+         -275,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         275,
+         0
+        ],
+        [
+         550,
+         0
+        ],
+        [
+         825,
+         0
+        ]
+       ],
+       "depths": [
+        220,
+        220,
+        220,
+        220,
+        220,
+        220,
+        220
+       ],
+       "row": "c1-11-livy",
+       "ruling": "The place is in the row. How far they step and how open they stand before they close are ours, from the plan."
+      }
+     ]
+    },
+    {
+     "id": "roman-light",
+     "name": "Light troops",
+     "side": "r",
+     "kind": "foot",
+     "sized": "class",
+     "look": "skirmishers",
+     "named": [
+      [
+       90200,
+       95300
+      ]
+     ],
+     "alpha": [
+      [
+       79300,
+       0
+      ],
+      [
+       80300,
+       1
+      ]
+     ],
+     "keys": [
+      {
+       "t": 79300,
+       "lat": 41.3116959,
+       "lon": 16.1909627,
+       "face": 232.5,
+       "len": 1500,
+       "depth": 50,
+       "row": "c2-07-roman-light",
+       "ruling": "Their place ahead of the line is in the row. When they come on is ours, from the plan."
+      },
+      {
+       "t": 91800,
+       "lat": 41.3116959,
+       "lon": 16.1909627,
+       "face": 232.5,
+       "len": 1500,
+       "depth": 50,
+       "row": "c2-07-roman-light",
+       "ruling": "Their place ahead of the line is in the row. When they come on is ours, from the plan."
+      },
+      {
+       "t": 94500,
+       "lat": 41.3081265,
+       "lon": 16.1873223,
+       "face": 232.5,
+       "len": 1500,
+       "depth": 50,
+       "row": "c2-07-roman-light",
+       "ruling": "Their place ahead of the line is in the row. When they come on is ours, from the plan."
+      }
+     ]
+    },
+    {
+     "id": "roman-horse",
+     "name": "Roman cavalry",
+     "side": "r",
+     "kind": "horse",
+     "sized": "class",
+     "look": "troops",
+     "named": [
+      [
+       80900,
+       86400
+      ]
+     ],
+     "lit": [
+      [
+       80400,
+       83600
+      ]
+     ],
+     "alpha": [
+      [
+       79300,
+       0
+      ],
+      [
+       80300,
+       1
+      ]
+     ],
+     "keys": [
+      {
+       "t": 79300,
+       "lat": 41.3131822,
+       "lon": 16.1842626,
+       "face": 160,
+       "len": 120,
+       "depth": 170,
+       "row": "c1-11-roman-horse",
+       "ruling": "The move is in the row. How far, how fast, and the shape are ours, from the plan."
+      },
+      {
+       "t": 80600,
+       "lat": 41.3131822,
+       "lon": 16.1842626,
+       "face": 160,
+       "len": 120,
+       "depth": 170,
+       "row": "c1-11-roman-horse",
+       "ruling": "The move is in the row. How far, how fast, and the shape are ours, from the plan."
+      },
+      {
+       "t": 82700,
+       "lat": 41.3144881,
+       "lon": 16.1795644,
+       "face": 160,
+       "len": 120,
+       "depth": 170,
+       "ease": "march",
+       "row": "c1-11-roman-horse",
+       "ruling": "The move is in the row. How far, how fast, and the shape are ours, from the plan."
+      },
+      {
+       "t": 83500,
+       "lat": 41.3147133,
+       "lon": 16.1786635,
+       "face": 232.5,
+       "len": 340,
+       "depth": 60,
+       "row": "c1-11-roman-horse",
+       "ruling": "The move is in the row. How far, how fast, and the shape are ours, from the plan."
+      }
+     ]
+    },
+    {
+     "id": "allied-horse",
+     "name": "Allied cavalry",
+     "side": "r",
+     "kind": "horse",
+     "sized": "class",
+     "look": "troops",
+     "named": [
+      [
+       83700,
+       86400
+      ]
+     ],
+     "lit": [
+      [
+       83600,
+       87000
+      ]
+     ],
+     "alpha": [
+      [
+       79300,
+       0
+      ],
+      [
+       80300,
+       1
+      ]
+     ],
+     "keys": [
+      {
+       "t": 79300,
+       "lat": 41.3071566,
+       "lon": 16.1946998,
+       "face": 312.1,
+       "len": 150,
+       "depth": 340,
+       "row": "c1-11-allied-horse",
+       "ruling": "The move is in the row. How far, how fast, and the shape are ours, from the plan."
+      },
+      {
+       "t": 83600,
+       "lat": 41.3071566,
+       "lon": 16.1946998,
+       "face": 312.1,
+       "len": 150,
+       "depth": 340,
+       "row": "c1-11-allied-horse",
+       "ruling": "The move is in the row. How far, how fast, and the shape are ours, from the plan."
+      },
+      {
+       "t": 86000,
+       "lat": 41.3030846,
+       "lon": 16.1995919,
+       "face": 312.1,
+       "len": 150,
+       "depth": 340,
+       "ease": "march",
+       "row": "c1-11-allied-horse",
+       "ruling": "The move is in the row. How far, how fast, and the shape are ours, from the plan."
+      },
+      {
+       "t": 87000,
+       "lat": 41.3015939,
+       "lon": 16.2013881,
+       "face": 232.5,
+       "len": 850,
+       "depth": 60,
+       "row": "c1-11-allied-horse",
+       "ruling": "The move is in the row. How far, how fast, and the shape are ours, from the plan."
+      }
+     ]
+    },
+    {
+     "id": "center",
+     "name": "Gauls and Spaniards",
+     "side": "c",
+     "kind": "ribbon",
+     "sized": "class",
+     "grain": "companies",
+     "alpha": [
+      [
+       97000,
+       0
+      ],
+      [
+       97500,
+       1
+      ]
+     ],
+     "keys": [
+      {
+       "t": 97000,
+       "lat": 41.3167254,
+       "lon": 16.1649622,
+       "face": 37.60000000000002,
+       "len": 650,
+       "depth": 130,
+       "front": [
+        [
+         -325.0,
+         65.0
+        ],
+        [
+         -216.7,
+         65.0
+        ],
+        [
+         -108.3,
+         65.0
+        ],
+        [
+         0.0,
+         65.0
+        ],
+        [
+         108.3,
+         65.0
+        ],
+        [
+         216.7,
+         65.0
+        ],
+        [
+         325.0,
+         65.0
+        ]
+       ],
+       "depths": [
+        130,
+        130,
+        130,
+        130,
+        130,
+        130,
+        130
+       ],
+       "row": "c2-01-two-places",
+       "ruling": "The crossing at two places is in the row. Who crossed where, the shape, and the pace are ours, from the plan."
+      },
+      {
+       "t": 99077,
+       "lat": 41.312507,
+       "lon": 16.1692829,
+       "face": 37.5,
+       "len": 650,
+       "depth": 130,
+       "front": [
+        [
+         -325.0,
+         65.0
+        ],
+        [
+         -216.7,
+         65.0
+        ],
+        [
+         -108.3,
+         65.0
+        ],
+        [
+         0.0,
+         65.0
+        ],
+        [
+         108.3,
+         65.0
+        ],
+        [
+         216.7,
+         65.0
+        ],
+        [
+         325.0,
+         65.0
+        ]
+       ],
+       "depths": [
+        130,
+        130,
+        130,
+        130,
+        130,
+        130,
+        130
+       ],
+       "ease": "march",
+       "row": "c2-01-two-places",
+       "ruling": "The crossing at two places is in the row. Who crossed where, the shape, and the pace are ours, from the plan."
+      },
+      {
+       "t": 101745,
+       "lat": 41.3070762,
+       "lon": 16.1748137,
+       "face": 37.5,
+       "len": 650,
+       "depth": 130,
+       "front": [
+        [
+         -325.0,
+         65.0
+        ],
+        [
+         -216.7,
+         65.0
+        ],
+        [
+         -108.3,
+         65.0
+        ],
+        [
+         0.0,
+         65.0
+        ],
+        [
+         108.3,
+         65.0
+        ],
+        [
+         216.7,
+         65.0
+        ],
+        [
+         325.0,
+         65.0
+        ]
+       ],
+       "depths": [
+        130,
+        130,
+        130,
+        130,
+        130,
+        130,
+        130
+       ],
+       "ease": "linear",
+       "row": "c2-01-two-places",
+       "ruling": "The crossing at two places is in the row. Who crossed where, the shape, and the pace are ours, from the plan."
+      },
+      {
+       "t": 103850,
+       "lat": 41.3047186,
+       "lon": 16.1772137,
+       "face": 52.5,
+       "len": 650,
+       "depth": 130,
+       "front": [
+        [
+         -325.0,
+         65.0
+        ],
+        [
+         -216.7,
+         65.0
+        ],
+        [
+         -108.3,
+         65.0
+        ],
+        [
+         0.0,
+         65.0
+        ],
+        [
+         108.3,
+         65.0
+        ],
+        [
+         216.7,
+         65.0
+        ],
+        [
+         325.0,
+         65.0
+        ]
+       ],
+       "depths": [
+        130,
+        130,
+        130,
+        130,
+        130,
+        130,
+        130
+       ],
+       "row": "c2-01-two-places",
+       "ruling": "The crossing at two places is in the row. Who crossed where, the shape, and the pace are ours, from the plan."
+      }
+     ]
+    },
+    {
+     "id": "africans-west",
+     "name": "African infantry",
+     "side": "c",
+     "kind": "ribbon",
+     "sized": "class",
+     "grain": "parts",
+     "alpha": [
+      [
+       97400,
+       0
+      ],
+      [
+       97900,
+       1
+      ]
+     ],
+     "keys": [
+      {
+       "t": 97400,
+       "lat": 41.3159451,
+       "lon": 16.1635634,
+       "face": 303.6,
+       "len": 110,
+       "depth": 420,
+       "front": [
+        [
+         -55.0,
+         210.0
+        ],
+        [
+         -36.7,
+         210.0
+        ],
+        [
+         -18.3,
+         210.0
+        ],
+        [
+         0.0,
+         210.0
+        ],
+        [
+         18.3,
+         210.0
+        ],
+        [
+         36.7,
+         210.0
+        ],
+        [
+         55.0,
+         210.0
+        ]
+       ],
+       "depths": [
+        420,
+        420,
+        420,
+        420,
+        420,
+        420,
+        420
+       ],
+       "row": "c2-01-two-places",
+       "ruling": "The crossing at two places is in the row. Who crossed where, the shape, and the pace are ours, from the plan."
+      },
+      {
+       "t": 99374,
+       "lat": 41.3120271,
+       "lon": 16.1670297,
+       "face": 293.9,
+       "len": 110,
+       "depth": 420,
+       "front": [
+        [
+         -55.0,
+         210.0
+        ],
+        [
+         -36.7,
+         210.0
+        ],
+        [
+         -18.3,
+         210.0
+        ],
+        [
+         0.0,
+         210.0
+        ],
+        [
+         18.3,
+         210.0
+        ],
+        [
+         36.7,
+         210.0
+        ],
+        [
+         55.0,
+         210.0
+        ]
+       ],
+       "depths": [
+        420,
+        420,
+        420,
+        420,
+        420,
+        420,
+        420
+       ],
+       "ease": "march",
+       "row": "c2-01-two-places",
+       "ruling": "The crossing at two places is in the row. Who crossed where, the shape, and the pace are ours, from the plan."
+      },
+      {
+       "t": 102909,
+       "lat": 41.3038533,
+       "lon": 16.1697736,
+       "face": 348.3,
+       "len": 110,
+       "depth": 420,
+       "front": [
+        [
+         -55.0,
+         210.0
+        ],
+        [
+         -36.7,
+         210.0
+        ],
+        [
+         -18.3,
+         210.0
+        ],
+        [
+         0.0,
+         210.0
+        ],
+        [
+         18.3,
+         210.0
+        ],
+        [
+         36.7,
+         210.0
+        ],
+        [
+         55.0,
+         210.0
+        ]
+       ],
+       "depths": [
+        420,
+        420,
+        420,
+        420,
+        420,
+        420,
+        420
+       ],
+       "ease": "linear",
+       "row": "c2-01-two-places",
+       "ruling": "The crossing at two places is in the row. Who crossed where, the shape, and the pace are ours, from the plan."
+      },
+      {
+       "t": 105036,
+       "lat": 41.3060663,
+       "lon": 16.1720306,
+       "face": 412.5,
+       "len": 110,
+       "depth": 420,
+       "front": [
+        [
+         -55.0,
+         210.0
+        ],
+        [
+         -36.7,
+         210.0
+        ],
+        [
+         -18.3,
+         210.0
+        ],
+        [
+         0.0,
+         210.0
+        ],
+        [
+         18.3,
+         210.0
+        ],
+        [
+         36.7,
+         210.0
+        ],
+        [
+         55.0,
+         210.0
+        ]
+       ],
+       "depths": [
+        420,
+        420,
+        420,
+        420,
+        420,
+        420,
+        420
+       ],
+       "row": "c2-01-two-places",
+       "ruling": "The crossing at two places is in the row. Who crossed where, the shape, and the pace are ours, from the plan."
+      }
+     ]
+    },
+    {
+     "id": "africans-east",
+     "name": "African infantry",
+     "side": "c",
+     "kind": "ribbon",
+     "sized": "class",
+     "grain": "parts",
+     "alpha": [
+      [
+       95700,
+       0
+      ],
+      [
+       96200,
+       1
+      ]
+     ],
+     "keys": [
+      {
+       "t": 95700,
+       "lat": 41.3159451,
+       "lon": 16.1635634,
+       "face": 303.6,
+       "len": 110,
+       "depth": 420,
+       "front": [
+        [
+         -55.0,
+         210.0
+        ],
+        [
+         -36.7,
+         210.0
+        ],
+        [
+         -18.3,
+         210.0
+        ],
+        [
+         0.0,
+         210.0
+        ],
+        [
+         18.3,
+         210.0
+        ],
+        [
+         36.7,
+         210.0
+        ],
+        [
+         55.0,
+         210.0
+        ]
+       ],
+       "depths": [
+        420,
+        420,
+        420,
+        420,
+        420,
+        420,
+        420
+       ],
+       "row": "c2-01-two-places",
+       "ruling": "The crossing at two places is in the row. Who crossed where, the shape, and the pace are ours, from the plan."
+      },
+      {
+       "t": 97535,
+       "lat": 41.3120271,
+       "lon": 16.1670297,
+       "face": 295.3,
+       "len": 110,
+       "depth": 420,
+       "front": [
+        [
+         -55.0,
+         210.0
+        ],
+        [
+         -36.7,
+         210.0
+        ],
+        [
+         -18.3,
+         210.0
+        ],
+        [
+         0.0,
+         210.0
+        ],
+        [
+         18.3,
+         210.0
+        ],
+        [
+         36.7,
+         210.0
+        ],
+        [
+         55.0,
+         210.0
+        ]
+       ],
+       "depths": [
+        420,
+        420,
+        420,
+        420,
+        420,
+        420,
+        420
+       ],
+       "ease": "march",
+       "row": "c2-01-two-places",
+       "ruling": "The crossing at two places is in the row. Who crossed where, the shape, and the pace are ours, from the plan."
+      },
+      {
+       "t": 99110,
+       "lat": 41.3081645,
+       "lon": 16.1685927,
+       "face": 304.5,
+       "len": 110,
+       "depth": 420,
+       "front": [
+        [
+         -55.0,
+         210.0
+        ],
+        [
+         -36.7,
+         210.0
+        ],
+        [
+         -18.3,
+         210.0
+        ],
+        [
+         0.0,
+         210.0
+        ],
+        [
+         18.3,
+         210.0
+        ],
+        [
+         36.7,
+         210.0
+        ],
+        [
+         55.0,
+         210.0
+        ]
+       ],
+       "depths": [
+        420,
+        420,
+        420,
+        420,
+        420,
+        420,
+        420
+       ],
+       "ease": "linear",
+       "row": "c2-01-two-places",
+       "ruling": "The crossing at two places is in the row. Who crossed where, the shape, and the pace are ours, from the plan."
+      },
+      {
+       "t": 102303,
+       "lat": 41.3031276,
+       "lon": 16.1771739,
+       "face": 322,
+       "len": 110,
+       "depth": 420,
+       "front": [
+        [
+         -55.0,
+         210.0
+        ],
+        [
+         -36.7,
+         210.0
+        ],
+        [
+         -18.3,
+         210.0
+        ],
+        [
+         0.0,
+         210.0
+        ],
+        [
+         18.3,
+         210.0
+        ],
+        [
+         36.7,
+         210.0
+        ],
+        [
+         55.0,
+         210.0
+        ]
+       ],
+       "depths": [
+        420,
+        420,
+        420,
+        420,
+        420,
+        420,
+        420
+       ],
+       "ease": "linear",
+       "row": "c2-01-two-places",
+       "ruling": "The crossing at two places is in the row. Who crossed where, the shape, and the pace are ours, from the plan."
+      },
+      {
+       "t": 104408,
+       "lat": 41.3013006,
+       "lon": 16.1802854,
+       "face": 412.5,
+       "len": 110,
+       "depth": 420,
+       "front": [
+        [
+         -55.0,
+         210.0
+        ],
+        [
+         -36.7,
+         210.0
+        ],
+        [
+         -18.3,
+         210.0
+        ],
+        [
+         0.0,
+         210.0
+        ],
+        [
+         18.3,
+         210.0
+        ],
+        [
+         36.7,
+         210.0
+        ],
+        [
+         55.0,
+         210.0
+        ]
+       ],
+       "depths": [
+        420,
+        420,
+        420,
+        420,
+        420,
+        420,
+        420
+       ],
+       "row": "c2-01-two-places",
+       "ruling": "The crossing at two places is in the row. Who crossed where, the shape, and the pace are ours, from the plan."
+      }
+     ]
+    },
+    {
+     "id": "carthage-light",
+     "name": "Slingers and spearmen",
+     "side": "c",
+     "kind": "foot",
+     "sized": "class",
+     "look": "skirmishers",
+     "alpha": [
+      [
+       94400,
+       0
+      ],
+      [
+       94900,
+       1
+      ]
+     ],
+     "keys": [
+      {
+       "t": 94400,
+       "lat": 41.3167254,
+       "lon": 16.1649622,
+       "face": 37.60000000000002,
+       "len": 620,
+       "depth": 50,
+       "row": "c1-13-hannibal-coming",
+       "ruling": "The crossing at two places is in the row. Who crossed where, the shape, and the pace are ours, from the plan."
+      },
+      {
+       "t": 96477,
+       "lat": 41.312507,
+       "lon": 16.1692829,
+       "face": 43,
+       "len": 620,
+       "depth": 50,
+       "ease": "march",
+       "row": "c1-13-hannibal-coming",
+       "ruling": "The crossing at two places is in the row. Who crossed where, the shape, and the pace are ours, from the plan."
+      },
+      {
+       "t": 99216,
+       "lat": 41.3078497,
+       "lon": 16.1762735,
+       "face": 48.5,
+       "len": 620,
+       "depth": 50,
+       "ease": "linear",
+       "row": "c1-13-hannibal-coming",
+       "ruling": "The crossing at two places is in the row. Who crossed where, the shape, and the pace are ours, from the plan."
+      },
+      {
+       "t": 101321,
+       "lat": 41.3058808,
+       "lon": 16.1792281,
+       "face": 52.5,
+       "len": 620,
+       "depth": 50,
+       "row": "c1-13-hannibal-coming",
+       "ruling": "The crossing at two places is in the row. Who crossed where, the shape, and the pace are ours, from the plan."
+      }
+     ]
+    },
+    {
+     "id": "hasdrubal",
+     "name": "Hasdrubal's cavalry",
+     "side": "c",
+     "kind": "horse",
+     "sized": "class",
+     "look": "troops",
+     "alpha": [
+      [
+       98900,
+       0
+      ],
+      [
+       99400,
+       1
+      ]
+     ],
+     "keys": [
+      {
+       "t": 98900,
+       "lat": 41.3159451,
+       "lon": 16.1635634,
+       "face": 303.6,
+       "len": 120,
+       "depth": 220,
+       "row": "c2-01-two-places",
+       "ruling": "The crossing at two places is in the row. Who crossed where, the shape, and the pace are ours, from the plan."
+      },
+      {
+       "t": 100735,
+       "lat": 41.3120271,
+       "lon": 16.1670297,
+       "face": 305.4,
+       "len": 120,
+       "depth": 220,
+       "ease": "march",
+       "row": "c2-01-two-places",
+       "ruling": "The crossing at two places is in the row. Who crossed where, the shape, and the pace are ours, from the plan."
+      },
+      {
+       "t": 101451,
+       "lat": 41.3105649,
+       "lon": 16.1685036,
+       "face": 307.2,
+       "len": 120,
+       "depth": 220,
+       "ease": "linear",
+       "row": "c2-01-two-places",
+       "ruling": "The crossing at two places is in the row. Who crossed where, the shape, and the pace are ours, from the plan."
+      },
+      {
+       "t": 103556,
+       "lat": 41.3081995,
+       "lon": 16.1708896,
+       "face": 412.5,
+       "len": 220,
+       "depth": 120,
+       "row": "c2-01-two-places",
+       "ruling": "The crossing at two places is in the row. Who crossed where, the shape, and the pace are ours, from the plan."
+      }
+     ]
+    },
+    {
+     "id": "numidians",
+     "name": "Numidian cavalry",
+     "side": "c",
+     "kind": "horse",
+     "sized": "class",
+     "look": "riders",
+     "alpha": [
+      [
+       93600,
+       0
+      ],
+      [
+       94100,
+       1
+      ]
+     ],
+     "keys": [
+      {
+       "t": 93600,
+       "lat": 41.3159451,
+       "lon": 16.1635634,
+       "face": 303.6,
+       "len": 200,
+       "depth": 560,
+       "row": "c2-01-two-places",
+       "ruling": "The crossing at two places is in the row. Who crossed where, the shape, and the pace are ours, from the plan."
+      },
+      {
+       "t": 95435,
+       "lat": 41.3120271,
+       "lon": 16.1670297,
+       "face": 295.3,
+       "len": 200,
+       "depth": 560,
+       "ease": "march",
+       "row": "c2-01-two-places",
+       "ruling": "The crossing at two places is in the row. Who crossed where, the shape, and the pace are ours, from the plan."
+      },
+      {
+       "t": 97010,
+       "lat": 41.3081645,
+       "lon": 16.1685927,
+       "face": 306.6,
+       "len": 200,
+       "depth": 560,
+       "ease": "linear",
+       "row": "c2-01-two-places",
+       "ruling": "The crossing at two places is in the row. Who crossed where, the shape, and the pace are ours, from the plan."
+      },
+      {
+       "t": 102322,
+       "lat": 41.3005923,
+       "lon": 16.1836439,
+       "face": 326.2,
+       "len": 200,
+       "depth": 560,
+       "ease": "linear",
+       "row": "c2-01-two-places",
+       "ruling": "The crossing at two places is in the row. Who crossed where, the shape, and the pace are ours, from the plan."
+      },
+      {
+       "t": 104427,
+       "lat": 41.2989419,
+       "lon": 16.186925,
+       "face": 412.5,
+       "len": 560,
+       "depth": 200,
+       "row": "c2-01-two-places",
+       "ruling": "The crossing at two places is in the row. Who crossed where, the shape, and the pace are ours, from the plan."
+      }
+     ]
+    },
+    {
+     "id": "hannibal",
+     "name": "",
+     "side": "c",
+     "kind": "staff",
+     "sized": "class",
+     "alpha": [
+      [
+       98400,
+       0
+      ],
+      [
+       98900,
+       1
+      ]
+     ],
+     "keys": [
+      {
+       "t": 98400,
+       "lat": 41.3167254,
+       "lon": 16.1649622,
+       "face": 307.6,
+       "len": 12,
+       "depth": 10,
+       "row": "c2-01-livy-daybreak",
+       "ruling": "The crossing at two places is in the row. Who crossed where, the shape, and the pace are ours, from the plan."
+      },
+      {
+       "t": 100477,
+       "lat": 41.312507,
+       "lon": 16.1692829,
+       "face": 303.6,
+       "len": 12,
+       "depth": 10,
+       "ease": "march",
+       "row": "c2-01-livy-daybreak",
+       "ruling": "The crossing at two places is in the row. Who crossed where, the shape, and the pace are ours, from the plan."
+      },
+      {
+       "t": 103350,
+       "lat": 41.3060968,
+       "lon": 16.1741133,
+       "face": 299.6,
+       "len": 12,
+       "depth": 10,
+       "ease": "linear",
+       "row": "c2-01-livy-daybreak",
+       "ruling": "The crossing at two places is in the row. Who crossed where, the shape, and the pace are ours, from the plan."
+      },
+      {
+       "t": 105455,
+       "lat": 41.3035133,
+       "lon": 16.1760598,
+       "face": 412.5,
+       "len": 12,
+       "depth": 10,
+       "row": "c2-01-livy-daybreak",
+       "ruling": "The crossing at two places is in the row. Who crossed where, the shape, and the pace are ours, from the plan."
+      }
+     ]
+    }
+   ],
+   "groups": [
+    {
+     "id": "army-c",
+     "name": "Hannibal's army",
+     "pieces": [
+      "hill-foot",
+      "hill-horse"
+     ],
+     "named": [
+      [
+       20300,
+       23600
+      ],
+      [
+       40600,
+       46400
+      ]
+     ]
+    },
+    {
+     "id": "army-r",
+     "name": "Roman army",
+     "pieces": [
+      "rome-foot",
+      "rome-horse"
+     ],
+     "named": [
+      [
+       33900,
+       39800
+      ]
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "id": "paullus-mark",
+     "kind": "post",
+     "at": [
+      41.335422,
+      16.176191
+     ],
+     "t": 62600,
+     "label": "Paullus",
+     "labels": [
+      [
+       62800,
+       67300
+      ]
+     ],
+     "row": "c1-09-paullus-waits",
+     "ruling": "The badge stands by the main camp. Which camp he was in is not in the row, so the place is ours.",
+     "person": {
+      "name": "Lucius Aemilius Paullus",
+      "link": "https://en.wikipedia.org/wiki/Lucius_Aemilius_Paullus_%28consul_219_BC%29"
+     },
+     "badgeEnds": true
+    },
+    {
+     "id": "varro-mark",
+     "kind": "post",
+     "at": [
+      41.332245,
+      16.181695
+     ],
+     "t": 65600,
+     "label": "Varro",
+     "labels": [
+      [
+       65800,
+       67300
+      ],
+      [
+       71400,
+       78900
+      ]
+     ],
+     "row": "c1-09-varro-fights",
+     "ruling": "The badge stands by the main camp. Which camp he was in is not in the row, so the place is ours.",
+     "person": {
+      "name": "Gaius Terentius Varro",
+      "link": "https://en.wikipedia.org/wiki/Gaius_Terentius_Varro"
+     },
+     "badgeEnds": true
+    },
+    {
+     "id": "hannibal-mark",
+     "kind": "post",
+     "at": [
+      41.303513,
+      16.17606
+     ],
+     "piece": "hannibal",
+     "t": 98000,
+     "label": "Hannibal",
+     "labels": [
+      [
+       99400,
+       105200
+      ]
+     ],
+     "row": "c2-01-livy-daybreak",
+     "ruling": "The badge rides with him.",
+     "person": {
+      "name": "Hannibal",
+      "link": "https://en.wikipedia.org/wiki/Hannibal"
+     }
+    }
+   ],
    "fixtures": [
     {
      "id": "cannae-ruin",
@@ -223,8 +3775,8 @@
      "id": "camp-r-small",
      "kind": "camp",
      "at": [
-      41.321012,
-      16.19074
+      41.321135,
+      16.193277
      ],
      "size": [
       450,
@@ -272,6 +3824,34 @@
      ],
      "row": "c1-08-hannibal-camp",
      "ruling": "The place and the size are ours, from the plan."
+    },
+    {
+     "id": "rome",
+     "kind": "city",
+     "at": [
+      41.8933203,
+      12.4829321
+     ],
+     "side": "r",
+     "row": "g-rome",
+     "ruling": "The place is in the row. The dot is not to scale."
+    },
+    {
+     "id": "carthage",
+     "kind": "city",
+     "at": [
+      36.8548083,
+      10.3309924
+     ],
+     "side": "c",
+     "lit": [
+      [
+       10700,
+       13100
+      ]
+     ],
+     "row": "g-carthage",
+     "ruling": "The place is in the row. The dot is not to scale."
     }
    ],
    "places": [
@@ -301,7 +3881,8 @@
        1500,
        15900
       ]
-     ]
+     ],
+     "beside": true
     },
     {
      "at": [
@@ -315,7 +3896,8 @@
        1500,
        15900
       ]
-     ]
+     ],
+     "beside": true
     },
     {
      "at": [
@@ -326,7 +3908,7 @@
      "size": 15,
      "labels": [
       [
-       18200,
+       18900,
        67000
       ]
      ],
@@ -371,7 +3953,7 @@
      ]
     }
    ],
-   "note": "Where was this fought? Most follow Polybius to the south bank, below the hill, where Johannes Kromayer placed it in 1912. Peter Connolly and Adrian Goldsworthy think the river ran farther north then, and put the fight closer under the hill. Earlier writers chose the other bank. Nobody has found the field. The river on this map is today's Ofanto. The pale band is the flat ground it could have run on, drawn by us from the heights. How many Romans? Livy found that the writers before him disagreed so much that he would not swear to any figure. The highest was 87,200. Ten thousand of the Roman foot were left in camp. Where the camps and crossings lay is ours, by the words of Polybius and Livy. The day comes from Quadrigarius and Rome's own calendar, which had drifted from the sun's year. The open side is our name for the wing away from the river. Was it Varro's fault? Polybius and Livy both blame him. Yozan Mosig argues that Paullus may have held command, and that Polybius had reason to protect the family. Polybius has both consuls of the year before die in the center. Livy says that one of them had already gone home to Rome, for his age.",
+   "note": "Where was this fought? Most follow Polybius to the south bank, below the hill, where Johannes Kromayer placed it in 1912. Peter Connolly and Adrian Goldsworthy think the river ran farther north then, and put the fight closer under the hill. Earlier writers chose the other bank. Nobody has found the field. The river on this map is today's Ofanto. The pale band is the flat ground it could have run on, drawn by us from the heights. How many Romans? Livy found that the writers before him disagreed so much that he would not swear to any figure. The highest was 87,200. Ten thousand of the Roman foot were left in camp. Where the camps and crossings lay is ours, by the words of Polybius and Livy. In the count, every body covers eight square meters a person, so the four can be compared by eye. That size is ours. So are the line the Romans come in by, the pace of each march, and the order in which Hannibal's men cross. The day comes from Quadrigarius and Rome's own calendar, which had drifted from the sun's year. The open side is our name for the wing away from the river. Was it Varro's fault? Polybius and Livy both blame him. Yozan Mosig argues that Paullus may have held command, and that Polybius had reason to protect the family. Polybius has both consuls of the year before die in the center. Livy says that one of them had already gone home to Rome, for his age.",
    "camera": {
     "views": {
      "far": {
@@ -462,8 +4044,8 @@
        "p": 0,
        "b": 37.5,
        "nc": [
-        16.169076,
-        41.306865
+        16.174769,
+        41.303578
        ],
        "n": 0.65
       },
@@ -476,8 +4058,8 @@
        "p": 45,
        "b": 37.5,
        "nc": [
-        16.169076,
-        41.306865
+        16.174769,
+        41.303578
        ],
        "n": 0.65
       }
@@ -561,7 +4143,11 @@
        "z": 14.69,
        "p": 0,
        "b": 37.5,
-       "n": 0.8
+       "n": 0.8,
+       "nc": [
+        16.182088,
+        41.323171
+       ]
       },
       "tilt": {
        "c": [
@@ -571,7 +4157,11 @@
        "z": 14.69,
        "p": 40,
        "b": 37.5,
-       "n": 0.8
+       "n": 0.8,
+       "nc": [
+        16.182088,
+        41.323171
+       ]
       }
      },
      "line": {
@@ -601,23 +4191,31 @@
      "front": {
       "top": {
        "c": [
-        16.186383,
-        41.309349
+        16.190023,
+        41.312918
        ],
        "z": 16.88,
        "p": 0,
        "b": 37.5,
-       "n": 0.6
+       "n": 0.3,
+       "nc": [
+        16.19087,
+        41.312418
+       ]
       },
       "tilt": {
        "c": [
-        16.186383,
-        41.309349
+        16.190023,
+        41.312918
        ],
        "z": 16.88,
        "p": 52,
        "b": 37.5,
-       "n": 0.6
+       "n": 0.3,
+       "nc": [
+        16.19087,
+        41.312418
+       ]
       }
      },
      "front-along": {
@@ -629,7 +4227,11 @@
        "z": 16.77,
        "p": 0,
        "b": 37.5,
-       "n": 0.6
+       "n": 0.3,
+       "nc": [
+        16.188179,
+        41.308301
+       ]
       },
       "tilt": {
        "c": [
@@ -639,29 +4241,41 @@
        "z": 16.77,
        "p": 52,
        "b": 37.5,
-       "n": 0.6
+       "n": 0.3,
+       "nc": [
+        16.188179,
+        41.308301
+       ]
       }
      },
      "south": {
       "top": {
        "c": [
-        16.184847,
-        41.305699
+        16.178584,
+        41.307614
        ],
-       "z": 14.3,
+       "z": 14.15,
        "p": 0,
        "b": 217.5,
-       "n": 0.8
+       "n": 0.65,
+       "nc": [
+        16.17395,
+        41.309722
+       ]
       },
       "tilt": {
        "c": [
-        16.184847,
-        41.305699
+        16.178584,
+        41.307614
        ],
-       "z": 14.3,
+       "z": 14.15,
        "p": 50,
        "b": 217.5,
-       "n": 0.8
+       "n": 0.65,
+       "nc": [
+        16.17395,
+        41.309722
+       ]
       }
      },
      "hill-1": {
@@ -858,8 +4472,8 @@
        "p": 0.0,
        "b": 37.5,
        "nc": [
-        16.168708,
-        41.3067
+        16.170606,
+        41.305604
        ],
        "n": 0.65
       },
@@ -872,8 +4486,8 @@
        "p": 45.0,
        "b": 37.5,
        "nc": [
-        16.168708,
-        41.3067
+        16.170606,
+        41.305604
        ],
        "n": 0.65
       }
@@ -888,8 +4502,8 @@
        "p": 0.0,
        "b": 37.5,
        "nc": [
-        16.168928,
-        41.306799
+        16.173198,
+        41.304334
        ],
        "n": 0.65
       },
@@ -902,8 +4516,8 @@
        "p": 45.0,
        "b": 37.5,
        "nc": [
-        16.168928,
-        41.306799
+        16.173198,
+        41.304334
        ],
        "n": 0.65
       }
@@ -1001,7 +4615,7 @@
      },
      {
       "view": "front-along",
-      "from": 89800,
+      "from": 91800,
       "to": 94500
      },
      {

@@ -14937,14 +14937,14 @@
           "row": "dk-johnson-report"
         },
         {
-          "at": 96200,
+          "at": 97600,
           "text": "July 2 \u00b7 near midnight",
           "row": "dk-gibbon-council"
         }
       ],
       "title": "Dusk at Culp's Hill",
       "kicker": "Gettysburg \u00b7 July 2, 1863 \u00b7 Dusk to midnight",
-      "endMs": 111747,
+      "endMs": 113147,
       "sentences": [
         {
           "at": 2400,
@@ -15063,8 +15063,8 @@
         },
         {
           "at": 86400,
-          "text": "In the night, Kane's brigade came back and was fired on from its own works. It formed on Greene's right, and Johnson's men kept the lower hill until morning.",
-          "clip": "culps-dusk-n10.m4a",
+          "text": "In the night, Kane's brigade came back and was fired on from behind a stone wall near its own works. It formed on Greene's right, and Johnson's men kept the lower hill until morning.",
+          "clip": "culps-dusk-v2-n10.m4a",
           "refs": [
             {
               "text": "Kane's",
@@ -15076,7 +15076,7 @@
           ]
         },
         {
-          "at": 96200,
+          "at": 97600,
           "text": "Near midnight, in a farmhouse behind the lines, George Meade asked his generals whether the army should stay or fall back. Gibbon wrote that the vote to stay was unanimous. Slocum's answer was, stay and fight it out.",
           "clip": "culps-dusk-n11.m4a",
           "refs": [
@@ -15141,7 +15141,7 @@
             ],
             [
               89400,
-              111747
+              113147
             ]
           ]
         },
@@ -15334,7 +15334,7 @@
             ],
             [
               86900,
-              96200
+              97600
             ]
           ]
         },
@@ -16207,8 +16207,8 @@
           "label": "Meade's headquarters",
           "labels": [
             [
-              96200,
-              111747
+              97600,
+              113147
             ]
           ],
           "row": "dk-leister"
@@ -16722,8 +16722,8 @@
           },
           {
             "view": "council",
-            "from": 94160,
-            "to": 97160
+            "from": 95560,
+            "to": 98560
           }
         ],
         "tilt": [
@@ -16733,8 +16733,8 @@
               9000
             ],
             "out": [
-              99700,
-              103200
+              101100,
+              104600
             ]
           }
         ],

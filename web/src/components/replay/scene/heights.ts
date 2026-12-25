@@ -19,14 +19,16 @@ export const HEIGHT_SLACK_M = 1000;
 export const MEND_PROTOCOL = 'mended';
 
 /** MENDED_TILES are the shared height tiles with a corrupt patch that reaches sea level, a real
- * height the mender cannot tell from ground. The site serves its own mended copy of each, cut by
- * scripts/mend_heights.py. */
+ * height the mender cannot tell from ground, and the ones a modern quarry shows on, filled in for a
+ * ground of 1863. The site serves its own copy of each, cut by scripts/mend_heights.py. */
 export const MENDED_TILES: ReadonlySet<string> = new Set([
-  '11/576/776', '11/580/777', '12/1153/1552', '12/1153/1553', '12/1161/1555',
-  '12/1170/1556', '12/1170/1557', '13/2306/3105', '13/2306/3106', '13/2307/3105',
-  '13/2307/3106', '13/2322/3111', '13/2341/3113', '13/2341/3114', '14/4613/6211',
-  '14/4613/6212', '14/4644/6223', '14/4682/6227', '14/4682/6228', '15/9227/12423',
-  '15/9227/12424', '15/9289/12446', '15/9364/12455', '15/9364/12456',
+  '11/576/776', '11/580/777', '11/584/776', '12/1153/1552', '12/1153/1553',
+  '12/1161/1555', '12/1169/1553', '12/1170/1556', '12/1170/1557', '13/2306/3105',
+  '13/2306/3106', '13/2307/3105', '13/2307/3106', '13/2322/3111', '13/2338/3107',
+  '13/2339/3107', '13/2341/3113', '13/2341/3114', '14/4613/6211', '14/4613/6212',
+  '14/4644/6223', '14/4677/6214', '14/4678/6214', '14/4682/6227', '14/4682/6228',
+  '15/9227/12423', '15/9227/12424', '15/9289/12446', '15/9355/12428', '15/9355/12429',
+  '15/9356/12428', '15/9356/12429', '15/9364/12455', '15/9364/12456',
 ]);
 
 /** ownTile returns the path of the site's mended copy of a shared height tile, or null when the

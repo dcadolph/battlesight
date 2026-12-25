@@ -19,6 +19,12 @@ const SLACK_S = 1.5;
  * so a clip slow to start never stops the picture for long. */
 const HOLD_SLACK_MS = 500;
 
+/** Where a clip's first word is sought, in seconds. The unlock plays every clip muted and stops it
+ * at once. In Chrome a rewind to 0 of a clip still at 0 is skipped, and a clip started later from
+ * there often runs dry after a tenth of a second and never sounds again. A seek to any other time
+ * is always made, and it starts the clip's sound afresh. */
+const FIRST_S = 0.001;
+
 /** A clip, whether a play call on it is still settling, whether the unlock's muted play still
  * holds it, whether it has begun speaking since play last reached it, and the start of each of
  * its words in seconds, empty when it has no word times. */
@@ -174,7 +180,7 @@ export class Narration {
           // Play reached this sentence: speak it whole, from its first word. After a jump into
           // the middle of a sentence, start where the picture is instead.
           const into = seek && o > SLACK_S ? from(c, i) : 0;
-          if (a.readyState >= 1 && Math.abs(a.currentTime - into) > 0.05) a.currentTime = into;
+          if (a.readyState >= 1) a.currentTime = Math.max(FIRST_S, into);
           c.begun = true;
         } else if (seek && a.readyState >= 2 && Math.abs(a.currentTime - o) > 0.05) {
           a.currentTime = Math.max(0, from(c, i));

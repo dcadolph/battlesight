@@ -15,19 +15,30 @@ class FakeAudio {
   muted = false;
   paused = true;
   ended = false;
-  currentTime = 0;
   playbackRate = 1;
   readyState = 4;
   duration: number;
+  private at = 0;
+  // starved is true for a clip that runs dry: it was played muted and stopped, with no seek since.
+  private starved = false;
   constructor(src: string) {
     this.src = src;
     this.duration = FakeAudio.lengths[src] ?? 3;
     FakeAudio.made.push(this);
   }
+  get currentTime(): number {
+    return this.at;
+  }
+  set currentTime(s: number) {
+    // A seek to where the clip already is does nothing, as in Chrome.
+    if (s !== this.at) this.starved = false;
+    this.at = s;
+  }
   play(): Promise<void> {
     // A stuck clip takes the play call and never starts.
     if (FakeAudio.stuck) return Promise.resolve();
     this.paused = false;
+    if (this.muted && FakeAudio.starves) this.starved = true;
     // A browser may hold a muted play's promise until data arrives, or never settle it.
     if (this.muted && FakeAudio.hangMuted) return new Promise(() => {});
     return Promise.resolve();
@@ -37,16 +48,17 @@ class FakeAudio {
   }
   load(): void {}
   tick(s: number): void {
-    if (this.paused || this.ended) return;
-    this.currentTime += s;
-    if (this.currentTime >= this.duration) {
-      this.currentTime = this.duration;
+    if (this.paused || this.ended || this.starved) return;
+    this.at += s;
+    if (this.at >= this.duration) {
+      this.at = this.duration;
       this.ended = true;
       this.paused = true;
     }
   }
   static hangMuted = false;
   static stuck = false;
+  static starves = false;
   static lengths: Record<string, number> = {};
   static made: FakeAudio[] = [];
 }
@@ -84,7 +96,7 @@ test('a sentence reached late still starts from its first word', async () => {
     audio.forEach((a) => a.tick(step / 1000));
     t += step;
   }
-  assert.equal(started, 0);
+  assert.ok(started >= 0 && started < 0.05, `started ${started}`);
 });
 
 test('a speaking clip is never skipped forward to catch the picture', async () => {
@@ -98,7 +110,7 @@ test('a speaking clip is never skipped forward to catch the picture', async () =
     n.sync(SENTENCES, t, 100, true, 1, 60000);
     await settle();
   }
-  assert.equal(audio[0].currentTime, 0);
+  assert.ok(audio[0].currentTime < 0.05, `currentTime ${audio[0].currentTime}`);
 });
 
 test('a jump into a sentence still seeks its clip', async () => {
@@ -127,6 +139,23 @@ test('a sentence speaks even when the unlock muted play never settles', async ()
     assert.equal(audio[0].muted, false);
   } finally {
     FakeAudio.hangMuted = false;
+  }
+});
+
+test('every sentence is heard to its end though the unlock leaves its clip starved', async () => {
+  FakeAudio.starves = true;
+  try {
+    const { n, audio } = await narration(SENTENCES, [2, 3]);
+    let t = 0;
+    for (let k = 0; k < 80; k++) {
+      t = n.sync(SENTENCES, t, 100, true, 1, 60000);
+      await settle();
+      audio.forEach((a) => a.tick(0.1));
+      t += 100;
+    }
+    assert.deepEqual(audio.map((a) => a.ended), [true, true]);
+  } finally {
+    FakeAudio.starves = false;
   }
 });
 

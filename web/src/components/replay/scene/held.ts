@@ -52,18 +52,24 @@ export interface HeldAt {
 
 /** HeldView is the camera's view at one moment, as held lines matter to it: which view of the chapter
  * it is, whether the camera is moving, and every held line drawn at some time while the view lasts,
- * in frame meters. */
+ * in frame meters, with the side that holds it. */
 export interface HeldView {
   i: number;
   moving: boolean;
-  lines: Pt[][];
+  lines: HeldRun[];
+}
+
+/** HeldRun is one run of a held line and the side that holds it. */
+export interface HeldRun {
+  side: string;
+  pts: Pt[];
 }
 
 /** HELD_LOOKS are the shares of a view's time its held lines are read at, so one that forms, bends,
  * or fades in it counts from the start of the view. */
 const HELD_LOOKS = [0, 0.5, 1];
 /** heldLines keeps the held lines of each view of a chapter, which do not change. */
-const heldLines = new WeakMap<Chapter, Map<number, Pt[][]>>();
+const heldLines = new WeakMap<Chapter, Map<number, HeldRun[]>>();
 
 /** heldView returns the view at t and its held lines, or null in a chapter with none. A view starts
  * as the camera leaves the one before it. */
@@ -77,7 +83,7 @@ export function heldView(f: Frame, ch: Chapter, t: number): HeldView | null {
   if (!kept) heldLines.set(ch, (kept = new Map()));
   let lines = kept.get(i);
   if (!lines) {
-    const all = HELD_LOOKS.flatMap((u) => held.flatMap((fx) => heldAt(f, fx, lerp(from, to, u)).stretches));
+    const all = HELD_LOOKS.flatMap((u) => held.flatMap((fx) => heldAt(f, fx, lerp(from, to, u)).stretches.map((pts) => ({ side: fx.side ?? '', pts }))));
     kept.set(i, (lines = [...new Map(all.map((s) => [JSON.stringify(s), s])).values()]));
   }
   return { i, moving: [...moves, ...tilts].some(([a, b]) => t >= a && t < b), lines };

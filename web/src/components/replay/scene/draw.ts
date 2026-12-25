@@ -11,7 +11,7 @@ import { cardAlpha, cardEnd, cardFrames, cardShift } from './card';
 import { EDGE_COVER_MS, edgesFor, edgeWordAlpha, nextEdgeSpot } from './compass';
 import type { EdgeSpot } from './compass';
 import { drawHeldLines } from './draw-held';
-import { heldInk, heldView } from './held';
+import { heldInk, type HeldRun, heldView } from './held';
 import { HIDDEN, isSaid, SAID_PLACE_RANK, SAID_RANK, SAID_TOWN_RANK, UNIT_RANK, WORKS_RANK } from './lookahead';
 import type { Cand, PlanItem } from './lookahead';
 import { clipLine, drawKitEffects, drawKitMovers, drawKitWorks } from './draw-kit';
@@ -94,8 +94,9 @@ interface LabelOpts {
    * line runs through its own, which opens the rest. */
   clear?: { plain: number };
   /** names holds the held line a line's name belongs to and every other one drawn. The name stands
-   * nearest its own, and a place name in the way of its only such spot gives way. */
-  names?: { own: Pt[][]; rest: Pt[][] };
+   * nearest its own, and a place name in the way of its only such spot gives way. foes are the ones
+   * of rest the other side holds. */
+  names?: { own: Pt[][]; rest: Pt[][]; foes: Pt[][] };
   /** soft lets the label lie on a unit in the first of its spots clear of the chrome and every
    * other label, when no spot or line keeps it off them all, so it is never dropped for units. */
   soft?: boolean;
@@ -545,6 +546,11 @@ function nearestLine(b: Box, { own, rest }: { own: Pt[][]; rest: Pt[][] }): bool
   return !rest.length || gap(own) < gap(rest);
 }
 
+/** crosses reports whether a leader line crosses a held line. */
+function crosses([a, b]: [Pt, Pt], l: Pt[]): boolean {
+  return l.some((p, i) => i > 0 && segsCross(a, b, l[i - 1], p));
+}
+
 /** unitOf returns the unit a label names, or undefined for an event's or a place's. */
 function unitOf(q: Queued): string | undefined {
   return q.ground || q.rank < UNIT_RANK || q.rank > SAID_RANK ? undefined : q.o.owner ?? q.o.id;
@@ -628,6 +634,14 @@ const FOE_COST = 0.4;
 const FOE_MOST = 0.9;
 const FAR_LINE_COST = 0.4;
 const OVER_PLACE_COST = 0.5;
+/** CROSS_LINE_COST is what one struck by another line, or nearer the other side's than its own,
+ * costs a held line's name over FAR_LINE_COST. FOE_LINE_COST is what one on a line the other side
+ * holds, or with its leader line over one, costs a unit's name. */
+const CROSS_LINE_COST = 0.4;
+const FOE_LINE_COST = 0.8;
+/** SAID_FOE_MOST is FOE_MOST for a name the sentence says, whose hiding costs more, so it moves off
+ * the other side's ground sooner. */
+const SAID_FOE_MOST = 2;
 
 /** SIGN_COST is what a second under a ring or a badge costs a name in the look ahead: over a move
  * within a few seconds, and under hiding it. */
@@ -666,6 +680,8 @@ export class PlanLayer extends LabelLayer {
       if (!planned(q) || q.o.gone || (q.o.alpha ?? 1) <= 0.02) continue;
       const cands: Cand[] = [], owner = q.o.owner, near = isPlace(q.rank) || !!q.o.avoid;
       const mineOwn = owner === undefined ? [] : bodies.filter((p) => d.ownerOf.get(p) === owner);
+      const unit = unitOf(q), side = unit === undefined ? undefined : d.marks.find((m) => m.id === unit)?.side;
+      const foeLines = side === undefined ? [] : d.heldBy.filter((l) => l.side !== side).map((l) => l.pts);
       const tries = q.o.spots ? 0 : labelTries(q.o.alts ?? [], 1, owner !== undefined).filter((x) => !x.strict).length;
       const ids = [...(q.o.spots ?? []).map((_, k) => k), ...(q.o.lead?.spots ?? []).map((_, k) => LEAD_ID + k), ...Array.from({ length: tries }, (_, k) => TRY_ID + k)];
       ids.forEach((id, order) => {
@@ -683,16 +699,18 @@ export class PlanLayer extends LabelLayer {
           const tight = onAny(r), over = tight && onAny(b);
           if (over && (!q.o.soft || c.line)) continue;
           if (c.line && !leadClear(d, [q.x, q.y], c.line, chrome, [], bodies, owner)) continue;
-          const unit = unitOf(q), s = unit === undefined ? null : standOf(b, unit, d.marks);
+          const s = unit === undefined ? null : standOf(b, unit, d.marks);
           if (c.line ? s?.onEnemy && q.rank !== SAID_RANK : !readsOwn(s)) continue;
           if (!c.line && s && s.own > 0) c.gap = s.gap;
           const shaky = c.line ? !!s?.onEnemy : !readsOwn(s, STAND_PX - PLAN_ROOM_PX) && s!.other < Infinity;
           const own = mineOwn.some((p) => rectHitsPoly(b, p));
           const gun = owner !== undefined && bodies.some((p) => d.guns.has(p) && rectHitsPoly(b, p));
-          const cost = order * 0.002 + (q.o.usual !== undefined && order >= q.o.usual ? LAST_COST : 0) + (gun ? GUN_COST : 0) + (q.o.clear ? struckCost(struck(ownBox(d, q), b, d.held, d.heldGap)) : 0) + (q.ground && d.signs.some((k) => boxesMeet(b, k)) ? SIGN_COST : 0) + (over || (c.line && shaky) ? 0.5 : tight || shaky ? TIGHT_COST : 0) + (own ? 0.15 : 0) + (c.line ? 0.12 : 0) + (q.o.names && !nearestLine(b, q.o.names) ? FAR_LINE_COST : 0) + (q.o.names && places.some((k) => boxesMeet(b, k)) ? OVER_PLACE_COST : 0) + (slid ? 0.05 : 0);
-          // Standing by the other side never costs a name more than hiding it would.
-          const foe = s && s.foe < Infinity ? Math.min(FOE_COST, Math.max(0, FOE_MOST - cost)) : 0;
-          cands.push({ ...c, cost: cost + foe, room: q.o.keep ? grown(b, q.o.keep) : undefined });
+          const cost = order * 0.002 + (q.o.usual !== undefined && order >= q.o.usual ? LAST_COST : 0) + (gun ? GUN_COST : 0) + (q.o.clear ? struckCost(struck(ownBox(d, q), b, d.held, d.heldGap)) : 0) + (q.ground && d.signs.some((k) => boxesMeet(b, k)) ? SIGN_COST : 0) + (over || (c.line && shaky) ? 0.5 : tight || shaky ? TIGHT_COST : 0) + (own ? 0.15 : 0) + (c.line ? 0.12 : 0) + (q.o.names && !nearestLine(b, q.o.names) ? FAR_LINE_COST : 0) + (q.o.names && (q.o.names.rest.some((l) => lineGap(b, l) === 0) || !nearestLine(b, { own: q.o.names.own, rest: q.o.names.foes })) ? CROSS_LINE_COST : 0) + (q.o.names && places.some((k) => boxesMeet(b, k)) ? OVER_PLACE_COST : 0) + (slid ? 0.05 : 0);
+          // Standing by the other side, on its line, or on a ring never costs a name more than hiding
+          // it would.
+          const bad = (s && s.foe < Infinity ? FOE_COST : 0) + (foeLines.some((l) => lineGap(b, l) === 0 || (!!c.line && crosses(c.line, l))) ? FOE_LINE_COST : 0) + (unit !== undefined && d.signs.some((k) => boxesMeet(b, k)) ? SIGN_COST : 0);
+          const most = isSaid(q.rank) ? SAID_FOE_MOST : FOE_MOST;
+          cands.push({ ...c, cost: cost + Math.min(bad, Math.max(0, most - cost)), room: q.o.keep ? grown(b, q.o.keep) : undefined });
         }
       });
       this.open.set(q.key, { rank: q.rank, i: q.i, cands });
@@ -770,6 +788,8 @@ export class Drawer {
    * px a place name keeps from the middle of one. */
   held: Pt[][] = [];
   heldGap = 0;
+  /** heldBy is held with the side that holds each line. */
+  heldBy: HeldRun[] = [];
   /** signs holds the boxes of the marks drawn over the ground: a fall's ring and a person's badge. A
    * ground name stands off them while it has another spot. */
   readonly signs: Box[] = [];
@@ -1551,7 +1571,8 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   d.measure(centre);
   const view = heldView(f, ch, t);
   L.view = view;
-  d.held = (view?.lines ?? []).flatMap((l) => d.cut(l));
+  d.heldBy = (view?.lines ?? []).flatMap((l) => d.cut(l.pts).map((pts) => ({ side: l.side, pts })));
+  d.held = d.heldBy.map((l) => l.pts);
   d.heldGap = heldInk(d.ppm).casing / 2 + 1;
   drawHeldLines(d, L, ch, t, f, states, (side) => sideInk(scene, side));
   drawGround(d, L, ch, t, f);

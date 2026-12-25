@@ -188,6 +188,7 @@ test('a view knows every line it will hold from its start, and says while the ca
   assert.deepEqual([at(0).i, at(499).i, at(500).i, at(3499).i, at(3500).i], [0, 0, 1, 1, 2]);
   assert.deepEqual([at(499).moving, at(500).moving, at(899).moving, at(900).moving], [false, true, true, false]);
   assert.deepEqual(at(0).lines, [], 'the line forms after the first view ends');
-  assert.ok(at(500).lines.some((l) => Math.round(l[l.length - 1][0]) === 1000), 'the whole line counts before it forms');
+  assert.ok(at(500).lines.some((l) => Math.round(l.pts[l.pts.length - 1][0]) === 1000), 'the whole line counts before it forms');
+  assert.ok(at(500).lines.every((l) => l.side === (line.side ?? '')), 'each line keeps the side that holds it');
   assert.equal(at(500).lines, at(3400).lines, 'the lines do not change in a view');
 });

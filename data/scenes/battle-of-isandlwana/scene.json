@@ -5373,6 +5373,4181 @@
     ],
     "narrow": 0.8
    }
+  },
+  {
+   "id": "the-neck",
+   "day": "January 22",
+   "title": "The Neck",
+   "kicker": "Isandlwana · January 22, 1879 · Afternoon",
+   "frame": [
+    -28.354,
+    30.66
+   ],
+   "ground": {
+    "low": 1130,
+    "high": 1330,
+    "exaggeration": 1.8,
+    "scale": "region",
+    "wide": {
+     "low": 125,
+     "high": 1455
+    },
+    "rivers": "zululand-rivers.geojson",
+    "period": "period-1879.json",
+    "crag": {
+     "foot": 1235.0,
+     "line": [
+      [
+       -28.34995,
+       30.65207
+      ],
+      [
+       -28.35006,
+       30.65166
+      ],
+      [
+       -28.35015,
+       30.65146
+      ],
+      [
+       -28.35042,
+       30.65118
+      ],
+      [
+       -28.35105,
+       30.65079
+      ],
+      [
+       -28.35141,
+       30.65051
+      ],
+      [
+       -28.35195,
+       30.65043
+      ],
+      [
+       -28.3524,
+       30.65026
+      ],
+      [
+       -28.35258,
+       30.65024
+      ],
+      [
+       -28.35312,
+       30.65032
+      ],
+      [
+       -28.35366,
+       30.65055
+      ],
+      [
+       -28.35384,
+       30.65074
+      ],
+      [
+       -28.35412,
+       30.65115
+      ],
+      [
+       -28.35431,
+       30.65176
+      ],
+      [
+       -28.35432,
+       30.65197
+      ],
+      [
+       -28.35425,
+       30.65217
+      ],
+      [
+       -28.35401,
+       30.65248
+      ],
+      [
+       -28.3538,
+       30.65288
+      ],
+      [
+       -28.35366,
+       30.65301
+      ],
+      [
+       -28.35294,
+       30.65316
+      ],
+      [
+       -28.3524,
+       30.65335
+      ],
+      [
+       -28.3515,
+       30.6534
+      ],
+      [
+       -28.35069,
+       30.65353
+      ],
+      [
+       -28.35051,
+       30.65352
+      ],
+      [
+       -28.35033,
+       30.65345
+      ],
+      [
+       -28.35015,
+       30.6533
+      ],
+      [
+       -28.35002,
+       30.65309
+      ],
+      [
+       -28.34996,
+       30.65288
+      ],
+      [
+       -28.34995,
+       30.65207
+      ]
+     ],
+     "row": "f-isandlwana-survey"
+    },
+    "credit": "Relief: Mapzen terrain tiles. Rivers: OpenStreetMap contributors. Line, streams, track and camp from the army's 1879 survey map, placed to about 140 meters. Zulu positions are drawn from the words of the accounts. Motion between them is ours."
+   },
+   "clock": [
+    {
+     "at": 0,
+     "text": "January 22 · about 1 p.m.",
+     "row": "s-plate-iv-line"
+    },
+    {
+     "at": 11800,
+     "text": "January 22 · after 1 p.m.",
+     "row": "s-plate-iv-line"
+    },
+    {
+     "at": 31000,
+     "text": "January 22 · 1:10 p.m.",
+     "row": "t-line-breaks"
+    },
+    {
+     "at": 66500,
+     "text": "January 22 · about 1:30 p.m.",
+     "row": "t-essex-leaves"
+    },
+    {
+     "at": 95900,
+     "text": "January 22 · 2 p.m.",
+     "row": "t-two-pm"
+    },
+    {
+     "at": 114500,
+     "text": "January 22",
+     "row": "u-reserve-road"
+    },
+    {
+     "at": 120700,
+     "text": "July 1879",
+     "row": "u-ulundi"
+    }
+   ],
+   "endMs": 134000,
+   "sentences": [
+    {
+     "at": 2000,
+     "text": "The Neck is the low ground between Isandlwana and the next hill. The only wagon road out goes over it."
+    },
+    {
+     "at": 11800,
+     "text": "The left horn reaches around the donga. Durnford takes his men back, and the end of the line is open.",
+     "refs": [
+      {
+       "text": "Durnford",
+       "person": {
+        "name": "Anthony Durnford",
+        "link": "https://en.wikipedia.org/wiki/Anthony_Durnford"
+       }
+      }
+     ]
+    },
+    {
+     "at": 21800,
+     "text": "On the northern slope the uKhandempemvu are falling back. One of their chiefs runs down to them, shouting to go on."
+    },
+    {
+     "at": 31000,
+     "text": "They charge. He is shot dead, and they go on past him."
+    },
+    {
+     "at": 36600,
+     "text": "The soldiers are ordered back, and the line comes apart, the Zulu in among them."
+    },
+    {
+     "at": 45800,
+     "text": "Behind the hill the right horn reaches the Neck, and the road is shut."
+    },
+    {
+     "at": 52400,
+     "text": "The sun turned black in the middle of the battle, said the uNokhenke warrior.",
+     "credit": "A warrior of the uNokhenke, told to Bertram Mitford"
+    },
+    {
+     "at": 59000,
+     "text": "Part of the sun was covered that afternoon, and smoke lay over the camp."
+    },
+    {
+     "at": 66500,
+     "text": "The only way left is over broken ground to the Buffalo River, more than four miles off. Some get through. Many do not."
+    },
+    {
+     "at": 77600,
+     "text": "In the camp men stand back to back."
+    },
+    {
+     "at": 81500,
+     "text": "Captain Younghusband's company holds a ledge under the cliff, then gives a shout and charges down."
+    },
+    {
+     "at": 89100,
+     "text": "Durnford dies near the Neck, with horsemen and infantry rallied around him.",
+     "refs": [
+      {
+       "text": "Durnford",
+       "person": {
+        "name": "Anthony Durnford",
+        "link": "https://en.wikipedia.org/wiki/Anthony_Durnford"
+       }
+      }
+     ]
+    },
+    {
+     "at": 95900,
+     "text": "By two o'clock the camp has fallen."
+    },
+    {
+     "at": 100800,
+     "text": "More than thirteen hundred are dead on the British side, hundreds of them African, and among the Zulu, by estimates, from about one thousand to three thousand."
+    },
+    {
+     "at": 114500,
+     "text": "The Zulu reserve goes on to attack the British post at Rorke's Drift."
+    },
+    {
+     "at": 120700,
+     "text": "The war goes on. In July the British defeat the Zulu army at Ulundi, and the kingdom is broken up."
+    }
+   ],
+   "pieces": [
+    {
+     "id": "nokhenke",
+     "name": "uNokhenke",
+     "side": "z",
+     "kind": "mass",
+     "sized": "class",
+     "strength": 2000,
+     "soft": true,
+     "keys": [
+      {
+       "t": 0,
+       "lat": -28.35517,
+       "lon": 30.647444,
+       "face": 340,
+       "len": 500,
+       "depth": 200,
+       "row": "u-nokenke-behind",
+       "ruling": "The row gives the way and not the point. The point is ours."
+      },
+      {
+       "t": 45900,
+       "lat": -28.35517,
+       "lon": 30.647444,
+       "face": 340,
+       "len": 500,
+       "depth": 200,
+       "row": "c-nokenke-circle-jail",
+       "ruling": "The row gives the way and not the point. The point is ours."
+      },
+      {
+       "t": 50600,
+       "lat": -28.35625,
+       "lon": 30.648363,
+       "face": 372,
+       "len": 500,
+       "depth": 200,
+       "row": "c-wings-meet-mitford",
+       "ruling": "The row gives the way and not the point. The point is ours."
+      },
+      {
+       "t": 96000,
+       "lat": -28.35625,
+       "lon": 30.648363,
+       "face": 372,
+       "len": 500,
+       "depth": 200,
+       "row": "t-two-pm",
+       "ruling": "The row gives the way and not the point. The point is ours."
+      }
+     ],
+     "named": [
+      [
+       57400,
+       65200
+      ]
+     ],
+     "alpha": [
+      [
+       0,
+       1
+      ],
+      [
+       101000,
+       1
+      ],
+      [
+       111600,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "nodwengu",
+     "name": "uNodwengu",
+     "side": "z",
+     "kind": "mass",
+     "sized": "class",
+     "strength": 2000,
+     "soft": true,
+     "keys": [
+      {
+       "t": 0,
+       "lat": -28.344372,
+       "lon": 30.653059,
+       "face": 276,
+       "len": 600,
+       "depth": 167,
+       "row": "u-zulu-order",
+       "ruling": "The row gives the way and not the point. The point is ours."
+      },
+      {
+       "t": 39000,
+       "lat": -28.344372,
+       "lon": 30.653059,
+       "face": 276,
+       "len": 600,
+       "depth": 167,
+       "row": "c-nokenke-circle-jail",
+       "ruling": "The row gives the way and not the point. The point is ours."
+      },
+      {
+       "t": 43000,
+       "lat": -28.345902,
+       "lon": 30.646424,
+       "face": 262,
+       "len": 600,
+       "depth": 167,
+       "row": "c-nokenke-circle-jail",
+       "ease": "linear",
+       "ruling": "The row gives the way and not the point. The point is ours."
+      },
+      {
+       "t": 46400,
+       "lat": -28.349681,
+       "lon": 30.645403,
+       "face": 300,
+       "len": 600,
+       "depth": 167,
+       "row": "c-nokenke-circle-jail",
+       "ease": "linear",
+       "ruling": "The row gives the way and not the point. The point is ours."
+      },
+      {
+       "t": 51400,
+       "lat": -28.350671,
+       "lon": 30.646832,
+       "face": 345,
+       "len": 600,
+       "depth": 167,
+       "row": "c-wings-meet-mitford",
+       "ruling": "The row gives the way and not the point. The point is ours."
+      },
+      {
+       "t": 96000,
+       "lat": -28.350671,
+       "lon": 30.646832,
+       "face": 345,
+       "len": 600,
+       "depth": 167,
+       "row": "t-two-pm",
+       "ruling": "The row gives the way and not the point. The point is ours."
+      }
+     ],
+     "named": [],
+     "alpha": [
+      [
+       0,
+       1
+      ],
+      [
+       101000,
+       1
+      ],
+      [
+       111600,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "khandempemvu",
+     "name": "uKhandempemvu",
+     "side": "z",
+     "kind": "mass",
+     "sized": "class",
+     "strength": 4000,
+     "soft": true,
+     "keys": [
+      {
+       "t": 0,
+       "lat": -28.342932,
+       "lon": 30.661735,
+       "face": 262,
+       "len": 1000,
+       "depth": 200,
+       "row": "u-zulus-lie-down",
+       "ruling": "The row gives the way and not the point. The point is ours."
+      },
+      {
+       "t": 21800,
+       "lat": -28.342932,
+       "lon": 30.661735,
+       "face": 262,
+       "len": 1000,
+       "depth": 200,
+       "row": "c-kandampemvu-rally",
+       "ruling": "The row gives the way and not the point. The point is ours."
+      },
+      {
+       "t": 26000,
+       "lat": -28.341942,
+       "lon": 30.661939,
+       "face": 262,
+       "len": 1000,
+       "depth": 200,
+       "row": "c-kandampemvu-rally",
+       "ruling": "The row gives the way and not the point. The point is ours."
+      },
+      {
+       "t": 31200,
+       "lat": -28.341942,
+       "lon": 30.661939,
+       "face": 262,
+       "len": 1000,
+       "depth": 200,
+       "row": "c-kandampemvu-rally",
+       "ruling": "The row gives the way and not the point. The point is ours."
+      },
+      {
+       "t": 36200,
+       "lat": -28.345362,
+       "lon": 30.660612,
+       "face": 255,
+       "len": 1000,
+       "depth": 200,
+       "row": "c-kandampemvu-rally",
+       "ruling": "The row gives the way and not the point. The point is ours."
+      },
+      {
+       "t": 40800,
+       "lat": -28.345902,
+       "lon": 30.660612,
+       "face": 255,
+       "len": 1000,
+       "depth": 200,
+       "row": "t-line-breaks",
+       "ruling": "The row gives the way and not the point. The point is ours."
+      },
+      {
+       "t": 44400,
+       "lat": -28.348961,
+       "lon": 30.657652,
+       "face": 250,
+       "len": 1000,
+       "depth": 200,
+       "row": "c-tents-uguku",
+       "ruling": "The row gives the way and not the point. The point is ours."
+      },
+      {
+       "t": 88000,
+       "lat": -28.348961,
+       "lon": 30.657652,
+       "face": 250,
+       "len": 1000,
+       "depth": 200,
+       "row": "t-two-pm",
+       "ruling": "The row gives the way and not the point. The point is ours."
+      },
+      {
+       "t": 96000,
+       "lat": -28.349501,
+       "lon": 30.657448,
+       "face": 250,
+       "len": 1000,
+       "depth": 200,
+       "row": "t-two-pm",
+       "ruling": "The row gives the way and not the point. The point is ours."
+      }
+     ],
+     "named": [
+      [
+       23800,
+       36400
+      ]
+     ],
+     "states": [
+      {
+       "kind": "pinned",
+       "from": 0,
+       "to": 30600,
+       "ramp": 1500,
+       "row": "u-zulus-lie-down"
+      }
+     ],
+     "alpha": [
+      [
+       0,
+       1
+      ],
+      [
+       101000,
+       1
+      ],
+      [
+       111600,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "mbonambi",
+     "name": "uMbonambi",
+     "side": "z",
+     "kind": "mass",
+     "sized": "class",
+     "strength": 3000,
+     "soft": true,
+     "keys": [
+      {
+       "t": 0,
+       "lat": -28.349681,
+       "lon": 30.668166,
+       "face": 208,
+       "len": 900,
+       "depth": 167,
+       "row": "u-mbonambi-center",
+       "ruling": "The row gives the way and not the point. The point is ours."
+      },
+      {
+       "t": 31400,
+       "lat": -28.349681,
+       "lon": 30.668166,
+       "face": 208,
+       "len": 900,
+       "depth": 167,
+       "row": "t-line-breaks",
+       "ruling": "The row gives the way and not the point. The point is ours."
+      },
+      {
+       "t": 36400,
+       "lat": -28.350671,
+       "lon": 30.666329,
+       "face": 208,
+       "len": 900,
+       "depth": 167,
+       "row": "t-line-breaks",
+       "ruling": "The row gives the way and not the point. The point is ours."
+      },
+      {
+       "t": 40800,
+       "lat": -28.351031,
+       "lon": 30.665716,
+       "face": 205,
+       "len": 900,
+       "depth": 167,
+       "row": "t-line-breaks",
+       "ruling": "The row gives the way and not the point. The point is ours."
+      },
+      {
+       "t": 44400,
+       "lat": -28.35454,
+       "lon": 30.660102,
+       "face": 190,
+       "len": 900,
+       "depth": 167,
+       "row": "c-intermixed-mehlokazulu",
+       "ruling": "The row gives the way and not the point. The point is ours."
+      },
+      {
+       "t": 88000,
+       "lat": -28.35454,
+       "lon": 30.660102,
+       "face": 190,
+       "len": 900,
+       "depth": 167,
+       "row": "t-two-pm",
+       "ruling": "The row gives the way and not the point. The point is ours."
+      },
+      {
+       "t": 96000,
+       "lat": -28.35472,
+       "lon": 30.659388,
+       "face": 190,
+       "len": 900,
+       "depth": 167,
+       "row": "t-two-pm",
+       "ruling": "The row gives the way and not the point. The point is ours."
+      }
+     ],
+     "named": [],
+     "states": [
+      {
+       "kind": "pinned",
+       "from": 0,
+       "to": 30600,
+       "ramp": 1500,
+       "row": "u-zulus-lie-down"
+      }
+     ],
+     "alpha": [
+      [
+       0,
+       1
+      ],
+      [
+       101000,
+       1
+      ],
+      [
+       111600,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "ngobamakhosi",
+     "name": "Left horn",
+     "side": "z",
+     "kind": "mass",
+     "sized": "class",
+     "strength": 5000,
+     "soft": true,
+     "keys": [
+      {
+       "t": 0,
+       "lat": -28.359039,
+       "lon": 30.674291,
+       "face": 177,
+       "len": 1200,
+       "depth": 208,
+       "row": "c-donga-fire-mehlokazulu",
+       "ruling": "The row gives the way and not the point. The point is ours."
+      },
+      {
+       "t": 11400,
+       "lat": -28.359039,
+       "lon": 30.674291,
+       "face": 177,
+       "len": 1200,
+       "depth": 208,
+       "row": "u-durnford-retire",
+       "ruling": "The row gives the way and not the point. The point is ours."
+      },
+      {
+       "t": 16400,
+       "lat": -28.364078,
+       "lon": 30.672556,
+       "face": 150,
+       "len": 1200,
+       "depth": 208,
+       "row": "u-durnford-retire",
+       "ease": "linear",
+       "ruling": "The row gives the way and not the point. The point is ours."
+      },
+      {
+       "t": 23500,
+       "lat": -28.364168,
+       "lon": 30.666941,
+       "face": 125,
+       "len": 1200,
+       "depth": 208,
+       "row": "u-durnford-retire",
+       "ruling": "The row gives the way and not the point. The point is ours."
+      },
+      {
+       "t": 37000,
+       "lat": -28.364168,
+       "lon": 30.666941,
+       "face": 125,
+       "len": 1200,
+       "depth": 208,
+       "row": "c-wings-meet-mitford",
+       "ruling": "The row gives the way and not the point. The point is ours."
+      },
+      {
+       "t": 44400,
+       "lat": -28.364168,
+       "lon": 30.659183,
+       "face": 95,
+       "len": 1200,
+       "depth": 208,
+       "row": "c-wings-meet-mitford",
+       "ruling": "The row gives the way and not the point. The point is ours."
+      },
+      {
+       "t": 50600,
+       "lat": -28.362098,
+       "lon": 30.655713,
+       "face": 78,
+       "len": 1200,
+       "depth": 208,
+       "row": "c-wings-meet-mitford",
+       "ruling": "The row gives the way and not the point. The point is ours."
+      },
+      {
+       "t": 88000,
+       "lat": -28.362098,
+       "lon": 30.655713,
+       "face": 78,
+       "len": 1200,
+       "depth": 208,
+       "row": "t-two-pm",
+       "ruling": "The row gives the way and not the point. The point is ours."
+      },
+      {
+       "t": 96000,
+       "lat": -28.361649,
+       "lon": 30.655509,
+       "face": 78,
+       "len": 1200,
+       "depth": 208,
+       "row": "t-two-pm",
+       "ruling": "The row gives the way and not the point. The point is ours."
+      }
+     ],
+     "named": [
+      [
+       12200,
+       20600
+      ]
+     ],
+     "states": [
+      {
+       "kind": "pinned",
+       "from": 0,
+       "to": 11000,
+       "ramp": 1500,
+       "row": "c-donga-fire-mehlokazulu"
+      }
+     ],
+     "alpha": [
+      [
+       0,
+       1
+      ],
+      [
+       101000,
+       1
+      ],
+      [
+       111600,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "chief",
+     "name": "",
+     "side": "z",
+     "kind": "staff",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 24200,
+       "lat": -28.336903,
+       "lon": 30.665716,
+       "face": 262,
+       "len": 34,
+       "depth": 26,
+       "row": "u-biyela",
+       "ruling": "The row has him run down from the hill to his men. The way is ours."
+      },
+      {
+       "t": 29600,
+       "lat": -28.342932,
+       "lon": 30.661531,
+       "face": 262,
+       "len": 34,
+       "depth": 26,
+       "row": "u-biyela",
+       "ruling": "The row has him run down from the hill to his men. The way is ours."
+      },
+      {
+       "t": 31200,
+       "lat": -28.342932,
+       "lon": 30.661531,
+       "face": 262,
+       "len": 34,
+       "depth": 26,
+       "row": "u-biyela",
+       "ruling": "The row has him run down from the hill to his men. The way is ours."
+      },
+      {
+       "t": 33000,
+       "lat": -28.344282,
+       "lon": 30.661123,
+       "face": 262,
+       "len": 34,
+       "depth": 26,
+       "row": "u-biyela",
+       "ruling": "The row has him run down from the hill to his men. The way is ours."
+      }
+     ],
+     "named": [],
+     "alpha": [
+      [
+       24200,
+       0
+      ],
+      [
+       24800,
+       1
+      ],
+      [
+       32800,
+       1
+      ],
+      [
+       34000,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "reserve",
+     "name": "Zulu reserve",
+     "side": "z",
+     "kind": "mass",
+     "symbol": true,
+     "sized": "class",
+     "soft": true,
+     "named": [
+      [
+       115300,
+       120300
+      ]
+     ],
+     "alpha": [
+      [
+       114300,
+       0
+      ],
+      [
+       115100,
+       1
+      ],
+      [
+       120000,
+       1
+      ],
+      [
+       121000,
+       0
+      ]
+     ],
+     "keys": [
+      {
+       "t": 114600,
+       "lat": -28.351678,
+       "lon": 30.666972,
+       "face": 180,
+       "len": 4600,
+       "depth": 1900,
+       "row": "u-reserve-road",
+       "ruling": "The row sends them there. The mark is a sign, and its size and way are ours."
+      },
+      {
+       "t": 119600,
+       "lat": -28.350779,
+       "lon": 30.555708,
+       "face": 180,
+       "len": 4600,
+       "depth": 1900,
+       "row": "u-reserve-road",
+       "ruling": "The row sends them there. The mark is a sign, and its size and way are ours."
+      }
+     ]
+    },
+    {
+     "id": "british-army",
+     "name": "British army",
+     "side": "b",
+     "kind": "foot",
+     "sized": "class",
+     "named": [
+      [
+       121400,
+       128600
+      ]
+     ],
+     "keys": [
+      {
+       "t": 120800,
+       "lat": -28.338181,
+       "lon": 31.116112,
+       "face": 11,
+       "len": 6000,
+       "depth": 1100,
+       "row": "u-ulundi",
+       "ruling": "The day and the place are in the row. The way to it and the size of the mark are ours."
+      },
+      {
+       "t": 126400,
+       "lat": -28.295889,
+       "lon": 31.35089,
+       "face": 11,
+       "len": 6000,
+       "depth": 1100,
+       "row": "u-ulundi",
+       "ruling": "The day and the place are in the row. The way to it and the size of the mark are ours."
+      }
+     ],
+     "alpha": [
+      [
+       120600,
+       0
+      ],
+      [
+       121400,
+       1
+      ],
+      [
+       128800,
+       1
+      ],
+      [
+       130000,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "younghusband",
+     "name": "Younghusband",
+     "side": "b",
+     "kind": "foot",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 0,
+       "lat": -28.34872,
+       "lon": 30.65511,
+       "face": 100,
+       "len": 180,
+       "depth": 22,
+       "row": "p4-younghusband-1pm"
+      },
+      {
+       "t": 36800,
+       "lat": -28.34872,
+       "lon": 30.65511,
+       "face": 100,
+       "len": 180,
+       "depth": 22,
+       "row": "p4-younghusband-1pm"
+      },
+      {
+       "t": 39600,
+       "lat": -28.350041,
+       "lon": 30.654284,
+       "face": 60,
+       "len": 140,
+       "depth": 24,
+       "row": "u-younghusband-ledge",
+       "ruling": "The row has them gain a ledge on the south side of the hill. The spot is ours."
+      },
+      {
+       "t": 44600,
+       "lat": -28.35364,
+       "lon": 30.652426,
+       "face": -20,
+       "len": 80,
+       "depth": 26,
+       "row": "u-younghusband-ledge",
+       "ruling": "The row has them gain a ledge on the south side of the hill. The spot is ours."
+      },
+      {
+       "t": 86200,
+       "lat": -28.35364,
+       "lon": 30.652426,
+       "face": -20,
+       "len": 80,
+       "depth": 26,
+       "row": "u-younghusband-ledge",
+       "ruling": "The row has them gain a ledge on the south side of the hill. The spot is ours."
+      },
+      {
+       "t": 88400,
+       "lat": -28.35454,
+       "lon": 30.653875,
+       "face": -35,
+       "len": 80,
+       "depth": 26,
+       "row": "c-younghusband-nokenke",
+       "ruling": "The row has them gain a ledge on the south side of the hill. The spot is ours."
+      }
+     ],
+     "named": [
+      [
+       82000,
+       88600
+      ]
+     ],
+     "states": [
+      {
+       "kind": "fight",
+       "from": 0,
+       "to": 36800,
+       "row": "u-line-engaged"
+      },
+      {
+       "kind": "fight",
+       "from": 46000,
+       "to": 88600,
+       "row": "u-younghusband-ledge"
+      },
+      {
+       "kind": "broken",
+       "from": 88600,
+       "to": 134000,
+       "row": "c-younghusband-nokenke"
+      }
+     ],
+     "alpha": [
+      [
+       0,
+       1
+      ],
+      [
+       89000,
+       1
+      ],
+      [
+       90600,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "mostyn",
+     "name": "",
+     "side": "b",
+     "kind": "foot",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 0,
+       "lat": -28.34829,
+       "lon": 30.65724,
+       "face": 95,
+       "len": 180,
+       "depth": 22,
+       "row": "p4-mostyn-1pm"
+      },
+      {
+       "t": 36800,
+       "lat": -28.34829,
+       "lon": 30.65724,
+       "face": 95,
+       "len": 180,
+       "depth": 22,
+       "row": "c-curling-retire",
+       "ruling": "The row has them ordered back. That it was toward the tents is ours."
+      },
+      {
+       "t": 39000,
+       "lat": -28.349578,
+       "lon": 30.656783,
+       "face": 95,
+       "len": 180,
+       "depth": 22,
+       "row": "c-curling-retire",
+       "ruling": "The row has them ordered back. That it was toward the tents is ours."
+      },
+      {
+       "t": 43400,
+       "lat": -28.350118,
+       "lon": 30.65566,
+       "face": 95,
+       "len": 180,
+       "depth": 22,
+       "row": "u-mostyn-end",
+       "ruling": "The row has them ordered back. That it was toward the tents is ours."
+      }
+     ],
+     "named": [],
+     "states": [
+      {
+       "kind": "fight",
+       "from": 0,
+       "to": 36800,
+       "row": "u-line-engaged"
+      },
+      {
+       "kind": "broken",
+       "from": 39400,
+       "to": 134000,
+       "row": "u-mostyn-end"
+      }
+     ],
+     "alpha": [
+      [
+       0,
+       1
+      ],
+      [
+       40400,
+       1
+      ],
+      [
+       43200,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "cavaye",
+     "name": "",
+     "side": "b",
+     "kind": "foot",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 0,
+       "lat": -28.34785,
+       "lon": 30.65942,
+       "face": 90,
+       "len": 180,
+       "depth": 22,
+       "row": "p4-cavaye-1pm"
+      },
+      {
+       "t": 36800,
+       "lat": -28.34785,
+       "lon": 30.65942,
+       "face": 90,
+       "len": 180,
+       "depth": 22,
+       "row": "c-curling-retire",
+       "ruling": "The row has them ordered back. That it was toward the tents is ours."
+      },
+      {
+       "t": 39000,
+       "lat": -28.349025,
+       "lon": 30.658666,
+       "face": 90,
+       "len": 180,
+       "depth": 22,
+       "row": "c-curling-retire",
+       "ruling": "The row has them ordered back. That it was toward the tents is ours."
+      },
+      {
+       "t": 43400,
+       "lat": -28.349565,
+       "lon": 30.657543,
+       "face": 90,
+       "len": 180,
+       "depth": 22,
+       "row": "u-mostyn-end",
+       "ruling": "The row has them ordered back. That it was toward the tents is ours."
+      }
+     ],
+     "named": [],
+     "states": [
+      {
+       "kind": "fight",
+       "from": 0,
+       "to": 36800,
+       "row": "u-line-engaged"
+      },
+      {
+       "kind": "broken",
+       "from": 39400,
+       "to": 134000,
+       "row": "u-mostyn-end"
+      }
+     ],
+     "alpha": [
+      [
+       0,
+       1
+      ],
+      [
+       40400,
+       1
+      ],
+      [
+       43200,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "nnc",
+     "name": "",
+     "side": "b",
+     "kind": "foot",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 0,
+       "lat": -28.34726,
+       "lon": 30.66156,
+       "face": 45,
+       "len": 180,
+       "depth": 22,
+       "row": "p4-nnc-corner-1pm"
+      },
+      {
+       "t": 36800,
+       "lat": -28.34726,
+       "lon": 30.66156,
+       "face": 45,
+       "len": 180,
+       "depth": 22,
+       "row": "c-curling-retire",
+       "ruling": "The row has them ordered back. That it was toward the tents is ours."
+      },
+      {
+       "t": 39000,
+       "lat": -28.34833,
+       "lon": 30.660627,
+       "face": 45,
+       "len": 180,
+       "depth": 22,
+       "row": "c-curling-retire",
+       "ruling": "The row has them ordered back. That it was toward the tents is ours."
+      },
+      {
+       "t": 43400,
+       "lat": -28.34887,
+       "lon": 30.659504,
+       "face": 45,
+       "len": 180,
+       "depth": 22,
+       "row": "t-line-breaks",
+       "ruling": "The row has them ordered back. That it was toward the tents is ours."
+      }
+     ],
+     "named": [],
+     "states": [
+      {
+       "kind": "fight",
+       "from": 0,
+       "to": 36800,
+       "row": "u-line-engaged"
+      },
+      {
+       "kind": "broken",
+       "from": 39400,
+       "to": 134000,
+       "row": "t-line-breaks"
+      }
+     ],
+     "alpha": [
+      [
+       0,
+       1
+      ],
+      [
+       40400,
+       1
+      ],
+      [
+       43200,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "nnc-rear",
+     "name": "",
+     "side": "b",
+     "kind": "foot",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 0,
+       "lat": -28.35485,
+       "lon": 30.66034,
+       "face": 20,
+       "len": 200,
+       "depth": 40,
+       "row": "p4-nnc-rear-1pm"
+      },
+      {
+       "t": 36800,
+       "lat": -28.35485,
+       "lon": 30.66034,
+       "face": 20,
+       "len": 200,
+       "depth": 40,
+       "row": "c-curling-retire",
+       "ruling": "The row has them ordered back. That it was toward the tents is ours."
+      },
+      {
+       "t": 39000,
+       "lat": -28.354864,
+       "lon": 30.658809,
+       "face": 20,
+       "len": 200,
+       "depth": 40,
+       "row": "c-curling-retire",
+       "ruling": "The row has them ordered back. That it was toward the tents is ours."
+      },
+      {
+       "t": 43400,
+       "lat": -28.355404,
+       "lon": 30.657686,
+       "face": 20,
+       "len": 200,
+       "depth": 40,
+       "row": "c-intermixed-mehlokazulu",
+       "ruling": "The row has them ordered back. That it was toward the tents is ours."
+      }
+     ],
+     "named": [],
+     "states": [
+      {
+       "kind": "broken",
+       "from": 39400,
+       "to": 134000,
+       "row": "c-intermixed-mehlokazulu"
+      }
+     ],
+     "alpha": [
+      [
+       0,
+       1
+      ],
+      [
+       40400,
+       1
+      ],
+      [
+       43200,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "co-north",
+     "name": "",
+     "side": "b",
+     "kind": "foot",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 0,
+       "lat": -28.3505,
+       "lon": 30.66173,
+       "face": 20,
+       "len": 180,
+       "depth": 22,
+       "row": "p4-24th-north-1pm"
+      },
+      {
+       "t": 36800,
+       "lat": -28.3505,
+       "lon": 30.66173,
+       "face": 20,
+       "len": 180,
+       "depth": 22,
+       "row": "c-curling-retire",
+       "ruling": "The row has them ordered back. That it was toward the tents is ours."
+      },
+      {
+       "t": 39000,
+       "lat": -28.351296,
+       "lon": 30.660494,
+       "face": 20,
+       "len": 180,
+       "depth": 22,
+       "row": "c-curling-retire",
+       "ruling": "The row has them ordered back. That it was toward the tents is ours."
+      },
+      {
+       "t": 40400,
+       "lat": -28.351296,
+       "lon": 30.660494,
+       "face": 20,
+       "len": 180,
+       "depth": 22,
+       "row": "c-tents-uguku",
+       "ruling": "The row has them ordered back. That it was toward the tents is ours."
+      },
+      {
+       "t": 44600,
+       "lat": -28.35364,
+       "lon": 30.656631,
+       "face": 20,
+       "len": 80,
+       "depth": 30,
+       "row": "c-last-square-uguku",
+       "ruling": "The row has men hold together in the camp. The spot is ours."
+      },
+      {
+       "t": 77800,
+       "lat": -28.35364,
+       "lon": 30.656631,
+       "face": 20,
+       "len": 80,
+       "depth": 30,
+       "row": "c-last-square-uguku",
+       "ruling": "The row has men hold together in the camp. The spot is ours."
+      },
+      {
+       "t": 79800,
+       "lat": -28.35364,
+       "lon": 30.656631,
+       "face": 20,
+       "len": 58,
+       "depth": 42,
+       "row": "c-last-square-uguku",
+       "ruling": "The row has them close up, back to back. How close is ours."
+      }
+     ],
+     "named": [],
+     "states": [
+      {
+       "kind": "fight",
+       "from": 0,
+       "to": 36800,
+       "row": "u-line-engaged"
+      },
+      {
+       "kind": "fight",
+       "from": 44600,
+       "to": 92600,
+       "row": "c-last-square-uguku"
+      },
+      {
+       "kind": "broken",
+       "from": 92600,
+       "to": 134000,
+       "row": "t-two-pm"
+      }
+     ],
+     "alpha": [
+      [
+       0,
+       1
+      ],
+      [
+       93000,
+       1
+      ],
+      [
+       94800,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "co-south-a",
+     "name": "",
+     "side": "b",
+     "kind": "foot",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 0,
+       "lat": -28.353775,
+       "lon": 30.663189,
+       "face": 5,
+       "len": 150,
+       "depth": 16,
+       "row": "p4-24th-south-1pm",
+       "ruling": "Half of the bar the survey draws."
+      },
+      {
+       "t": 36800,
+       "lat": -28.353775,
+       "lon": 30.663189,
+       "face": 5,
+       "len": 150,
+       "depth": 16,
+       "row": "c-curling-retire",
+       "ruling": "The row has them ordered back. That it was toward the tents is ours."
+      },
+      {
+       "t": 39000,
+       "lat": -28.353857,
+       "lon": 30.66166,
+       "face": 5,
+       "len": 150,
+       "depth": 16,
+       "row": "c-curling-retire",
+       "ruling": "The row has them ordered back. That it was toward the tents is ours."
+      },
+      {
+       "t": 40400,
+       "lat": -28.353857,
+       "lon": 30.66166,
+       "face": 5,
+       "len": 150,
+       "depth": 16,
+       "row": "c-tents-uguku",
+       "ruling": "The row has them ordered back. That it was toward the tents is ours."
+      },
+      {
+       "t": 44600,
+       "lat": -28.35571,
+       "lon": 30.656631,
+       "face": 10,
+       "len": 80,
+       "depth": 30,
+       "row": "u-stands-official",
+       "ruling": "The row has men hold together in the camp. The spot is ours."
+      },
+      {
+       "t": 77800,
+       "lat": -28.35571,
+       "lon": 30.656631,
+       "face": 10,
+       "len": 80,
+       "depth": 30,
+       "row": "u-stands-official",
+       "ruling": "The row has men hold together in the camp. The spot is ours."
+      },
+      {
+       "t": 79800,
+       "lat": -28.35571,
+       "lon": 30.656631,
+       "face": 10,
+       "len": 58,
+       "depth": 42,
+       "row": "c-last-square-uguku",
+       "ruling": "The row has them close up, back to back. How close is ours."
+      }
+     ],
+     "named": [],
+     "states": [
+      {
+       "kind": "fight",
+       "from": 0,
+       "to": 36800,
+       "row": "u-line-engaged"
+      },
+      {
+       "kind": "fight",
+       "from": 44600,
+       "to": 90000,
+       "row": "u-stands-official"
+      },
+      {
+       "kind": "broken",
+       "from": 90000,
+       "to": 134000,
+       "row": "t-two-pm"
+      }
+     ],
+     "alpha": [
+      [
+       0,
+       1
+      ],
+      [
+       90400,
+       1
+      ],
+      [
+       92200,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "co-south-b",
+     "name": "",
+     "side": "b",
+     "kind": "foot",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 0,
+       "lat": -28.355125,
+       "lon": 30.663331,
+       "face": 5,
+       "len": 150,
+       "depth": 16,
+       "row": "p4-24th-south-1pm",
+       "ruling": "Half of the bar the survey draws."
+      },
+      {
+       "t": 36800,
+       "lat": -28.355125,
+       "lon": 30.663331,
+       "face": 5,
+       "len": 150,
+       "depth": 16,
+       "row": "c-curling-retire",
+       "ruling": "The row has them ordered back. That it was toward the tents is ours."
+      },
+      {
+       "t": 39000,
+       "lat": -28.355207,
+       "lon": 30.661803,
+       "face": 5,
+       "len": 150,
+       "depth": 16,
+       "row": "c-curling-retire",
+       "ruling": "The row has them ordered back. That it was toward the tents is ours."
+      },
+      {
+       "t": 40400,
+       "lat": -28.355207,
+       "lon": 30.661803,
+       "face": 5,
+       "len": 150,
+       "depth": 16,
+       "row": "c-tents-uguku",
+       "ruling": "The row has them ordered back. That it was toward the tents is ours."
+      },
+      {
+       "t": 44600,
+       "lat": -28.357599,
+       "lon": 30.656223,
+       "face": -10,
+       "len": 80,
+       "depth": 30,
+       "row": "u-stands-official",
+       "ruling": "The row has men hold together in the camp. The spot is ours."
+      },
+      {
+       "t": 77800,
+       "lat": -28.357599,
+       "lon": 30.656223,
+       "face": -10,
+       "len": 80,
+       "depth": 30,
+       "row": "u-stands-official",
+       "ruling": "The row has men hold together in the camp. The spot is ours."
+      },
+      {
+       "t": 79800,
+       "lat": -28.357599,
+       "lon": 30.656223,
+       "face": -10,
+       "len": 58,
+       "depth": 42,
+       "row": "c-last-square-uguku",
+       "ruling": "The row has them close up, back to back. How close is ours."
+      }
+     ],
+     "named": [],
+     "states": [
+      {
+       "kind": "fight",
+       "from": 0,
+       "to": 36800,
+       "row": "u-line-engaged"
+      },
+      {
+       "kind": "fight",
+       "from": 44600,
+       "to": 93400,
+       "row": "u-stands-official"
+      },
+      {
+       "kind": "broken",
+       "from": 93400,
+       "to": 134000,
+       "row": "t-two-pm"
+      }
+     ],
+     "alpha": [
+      [
+       0,
+       1
+      ],
+      [
+       93800,
+       1
+      ],
+      [
+       95600,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "pope",
+     "name": "Pope",
+     "side": "b",
+     "kind": "foot",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 0,
+       "lat": -28.35743,
+       "lon": 30.6639,
+       "face": 0,
+       "len": 180,
+       "depth": 22,
+       "row": "p4-pope-1pm"
+      },
+      {
+       "t": 36800,
+       "lat": -28.35743,
+       "lon": 30.6639,
+       "face": 0,
+       "len": 180,
+       "depth": 22,
+       "row": "c-curling-retire",
+       "ruling": "The row has them ordered back. That it was toward the tents is ours."
+      },
+      {
+       "t": 39000,
+       "lat": -28.35702,
+       "lon": 30.662441,
+       "face": 0,
+       "len": 180,
+       "depth": 22,
+       "row": "c-curling-retire",
+       "ruling": "The row has them ordered back. That it was toward the tents is ours."
+      },
+      {
+       "t": 40400,
+       "lat": -28.35702,
+       "lon": 30.662441,
+       "face": 0,
+       "len": 180,
+       "depth": 22,
+       "row": "c-tents-uguku",
+       "ruling": "The row has them ordered back. That it was toward the tents is ours."
+      },
+      {
+       "t": 44600,
+       "lat": -28.358859,
+       "lon": 30.654692,
+       "face": -40,
+       "len": 80,
+       "depth": 30,
+       "row": "u-stands-official",
+       "ruling": "The row has men hold together in the camp. The spot is ours."
+      },
+      {
+       "t": 77800,
+       "lat": -28.358859,
+       "lon": 30.654692,
+       "face": -40,
+       "len": 80,
+       "depth": 30,
+       "row": "u-stands-official",
+       "ruling": "The row has men hold together in the camp. The spot is ours."
+      },
+      {
+       "t": 79800,
+       "lat": -28.358859,
+       "lon": 30.654692,
+       "face": -40,
+       "len": 58,
+       "depth": 42,
+       "row": "c-last-square-uguku",
+       "ruling": "The row has them close up, back to back. How close is ours."
+      }
+     ],
+     "named": [
+      [
+       17700,
+       20600
+      ]
+     ],
+     "states": [
+      {
+       "kind": "fight",
+       "from": 0,
+       "to": 36800,
+       "row": "u-line-engaged"
+      },
+      {
+       "kind": "fight",
+       "from": 44600,
+       "to": 91200,
+       "row": "u-stands-official"
+      },
+      {
+       "kind": "broken",
+       "from": 91200,
+       "to": 134000,
+       "row": "t-two-pm"
+      }
+     ],
+     "alpha": [
+      [
+       0,
+       1
+      ],
+      [
+       91600,
+       1
+      ],
+      [
+       93400,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "donga-men",
+     "name": "",
+     "side": "b",
+     "kind": "foot",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 0,
+       "lat": -28.3608,
+       "lon": 30.66936,
+       "face": 0,
+       "len": 480,
+       "depth": 22,
+       "row": "p4-mounted-1pm"
+      },
+      {
+       "t": 15200,
+       "lat": -28.3608,
+       "lon": 30.66936,
+       "face": 0,
+       "len": 480,
+       "depth": 22,
+       "row": "p4-mounted-1pm"
+      }
+     ],
+     "named": [],
+     "states": [
+      {
+       "kind": "fight",
+       "from": 0,
+       "to": 13600,
+       "row": "u-donga-fire-official"
+      }
+     ],
+     "alpha": [
+      [
+       0,
+       1
+      ],
+      [
+       14000,
+       1
+      ],
+      [
+       15000,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "troop-a",
+     "name": "",
+     "side": "b",
+     "kind": "horse",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 14000,
+       "lat": -28.35963,
+       "lon": 30.668748,
+       "face": 0,
+       "len": 200,
+       "depth": 24,
+       "row": "u-troopers-neck",
+       "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
+      },
+      {
+       "t": 14800,
+       "lat": -28.35963,
+       "lon": 30.668748,
+       "face": 180,
+       "len": 200,
+       "depth": 24,
+       "row": "u-troopers-neck",
+       "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
+      },
+      {
+       "t": 17600,
+       "lat": -28.359219,
+       "lon": 30.661531,
+       "face": 170,
+       "len": 90,
+       "depth": 60,
+       "row": "u-troopers-neck",
+       "ease": "linear",
+       "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
+      },
+      {
+       "t": 20200,
+       "lat": -28.355935,
+       "lon": 30.653875,
+       "face": 150,
+       "len": 90,
+       "depth": 50,
+       "row": "u-troopers-neck",
+       "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
+      },
+      {
+       "t": 45000,
+       "lat": -28.355935,
+       "lon": 30.653875,
+       "face": 150,
+       "len": 90,
+       "depth": 50,
+       "row": "u-troopers-neck",
+       "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
+      },
+      {
+       "t": 46000,
+       "lat": -28.355935,
+       "lon": 30.653875,
+       "face": 20,
+       "len": 90,
+       "depth": 40,
+       "row": "u-troopers-neck",
+       "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
+      }
+     ],
+     "named": [],
+     "alpha": [
+      [
+       14000,
+       0
+      ],
+      [
+       15000,
+       1
+      ],
+      [
+       45000,
+       1
+      ],
+      [
+       46200,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "troop-b",
+     "name": "",
+     "side": "b",
+     "kind": "horse",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 14000,
+       "lat": -28.36197,
+       "lon": 30.668748,
+       "face": 0,
+       "len": 200,
+       "depth": 24,
+       "row": "c-carbineers-stand",
+       "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
+      },
+      {
+       "t": 14800,
+       "lat": -28.36197,
+       "lon": 30.668748,
+       "face": 180,
+       "len": 200,
+       "depth": 24,
+       "row": "c-carbineers-stand",
+       "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
+      },
+      {
+       "t": 17600,
+       "lat": -28.360299,
+       "lon": 30.661531,
+       "face": 170,
+       "len": 90,
+       "depth": 60,
+       "row": "c-carbineers-stand",
+       "ease": "linear",
+       "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
+      },
+      {
+       "t": 20200,
+       "lat": -28.356969,
+       "lon": 30.654284,
+       "face": 150,
+       "len": 90,
+       "depth": 50,
+       "row": "c-carbineers-stand",
+       "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
+      },
+      {
+       "t": 45000,
+       "lat": -28.356969,
+       "lon": 30.654284,
+       "face": 150,
+       "len": 90,
+       "depth": 50,
+       "row": "c-carbineers-stand",
+       "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
+      },
+      {
+       "t": 46000,
+       "lat": -28.356969,
+       "lon": 30.654284,
+       "face": 20,
+       "len": 90,
+       "depth": 40,
+       "row": "c-carbineers-stand",
+       "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
+      }
+     ],
+     "named": [],
+     "alpha": [
+      [
+       14000,
+       0
+      ],
+      [
+       15000,
+       1
+      ],
+      [
+       45000,
+       1
+      ],
+      [
+       46200,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "neck-party",
+     "name": "",
+     "side": "b",
+     "kind": "foot",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 45000,
+       "lat": -28.35643,
+       "lon": 30.653467,
+       "face": 150,
+       "len": 90,
+       "depth": 34,
+       "row": "u-durnford-end-official",
+       "ruling": "The row has men hold together in the camp. The spot is ours."
+      },
+      {
+       "t": 77800,
+       "lat": -28.35643,
+       "lon": 30.653467,
+       "face": 150,
+       "len": 90,
+       "depth": 34,
+       "row": "u-durnford-end-official",
+       "ruling": "The row has men hold together in the camp. The spot is ours."
+      },
+      {
+       "t": 79800,
+       "lat": -28.35643,
+       "lon": 30.653467,
+       "face": 150,
+       "len": 64,
+       "depth": 46,
+       "row": "c-back-to-back-mehlokazulu",
+       "ruling": "The row has them close up, back to back. How close is ours."
+      }
+     ],
+     "named": [],
+     "states": [
+      {
+       "kind": "fight",
+       "from": 46200,
+       "to": 91600,
+       "row": "u-durnford-end-official"
+      },
+      {
+       "kind": "broken",
+       "from": 91600,
+       "to": 134000,
+       "row": "t-two-pm"
+      }
+     ],
+     "alpha": [
+      [
+       45000,
+       0
+      ],
+      [
+       46200,
+       1
+      ],
+      [
+       92000,
+       1
+      ],
+      [
+       93600,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "carbineers",
+     "name": "",
+     "side": "b",
+     "kind": "foot",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 45000,
+       "lat": -28.35508,
+       "lon": 30.654692,
+       "face": 60,
+       "len": 90,
+       "depth": 34,
+       "row": "c-carbineers-stand",
+       "ruling": "The row has men hold together in the camp. The spot is ours."
+      },
+      {
+       "t": 77800,
+       "lat": -28.35508,
+       "lon": 30.654692,
+       "face": 60,
+       "len": 90,
+       "depth": 34,
+       "row": "c-carbineers-stand",
+       "ruling": "The row has men hold together in the camp. The spot is ours."
+      },
+      {
+       "t": 79800,
+       "lat": -28.35508,
+       "lon": 30.654692,
+       "face": 60,
+       "len": 64,
+       "depth": 46,
+       "row": "c-back-to-back-mehlokazulu",
+       "ruling": "The row has them close up, back to back. How close is ours."
+      }
+     ],
+     "named": [],
+     "states": [
+      {
+       "kind": "fight",
+       "from": 46200,
+       "to": 94200,
+       "row": "c-carbineers-stand"
+      },
+      {
+       "kind": "broken",
+       "from": 94200,
+       "to": 134000,
+       "row": "t-two-pm"
+      }
+     ],
+     "alpha": [
+      [
+       45000,
+       0
+      ],
+      [
+       46200,
+       1
+      ],
+      [
+       94600,
+       1
+      ],
+      [
+       96200,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "durnford",
+     "name": "",
+     "side": "b",
+     "kind": "staff",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 0,
+       "lat": -28.3608,
+       "lon": 30.668033,
+       "face": 0,
+       "len": 34,
+       "depth": 26,
+       "row": "u-troopers-neck",
+       "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
+      },
+      {
+       "t": 14800,
+       "lat": -28.3608,
+       "lon": 30.668033,
+       "face": 0,
+       "len": 34,
+       "depth": 26,
+       "row": "u-troopers-neck",
+       "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
+      },
+      {
+       "t": 17600,
+       "lat": -28.359399,
+       "lon": 30.660612,
+       "face": 0,
+       "len": 34,
+       "depth": 26,
+       "row": "u-troopers-neck",
+       "ease": "linear",
+       "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
+      },
+      {
+       "t": 20400,
+       "lat": -28.35607,
+       "lon": 30.652957,
+       "face": 0,
+       "len": 34,
+       "depth": 26,
+       "row": "u-troopers-neck",
+       "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
+      },
+      {
+       "t": 91500,
+       "lat": -28.35607,
+       "lon": 30.652957,
+       "face": 0,
+       "len": 34,
+       "depth": 26,
+       "row": "u-durnford-end-official",
+       "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
+      }
+     ],
+     "named": [],
+     "alpha": [
+      [
+       0,
+       1
+      ],
+      [
+       91500,
+       1
+      ],
+      [
+       93500,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "away-1",
+     "name": "",
+     "side": "b",
+     "kind": "horse",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 70600,
+       "lat": -28.357785,
+       "lon": 30.652952,
+       "face": -128,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 71290,
+       "lat": -28.359763,
+       "lon": 30.651216,
+       "face": -139,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ease": "linear",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 72320,
+       "lat": -28.362246,
+       "lon": 30.648001,
+       "face": 127,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ease": "linear",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 72800,
+       "lat": -28.360848,
+       "lon": 30.646804,
+       "face": -179,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ease": "linear",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 73150,
+       "lat": -28.360876,
+       "lon": 30.645375,
+       "face": -168,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ease": "linear",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 73820,
+       "lat": -28.36139,
+       "lon": 30.642671,
+       "face": -157,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ease": "linear",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 74600,
+       "lat": -28.362522,
+       "lon": 30.639686,
+       "face": -157,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ease": "linear",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      }
+     ],
+     "named": [],
+     "alpha": [
+      [
+       70600,
+       0
+      ],
+      [
+       71100,
+       1
+      ],
+      [
+       73400,
+       1
+      ],
+      [
+       74600,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "away-2",
+     "name": "",
+     "side": "b",
+     "kind": "foot",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 68600,
+       "lat": -28.357785,
+       "lon": 30.652952,
+       "face": -128,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 69290,
+       "lat": -28.359763,
+       "lon": 30.651216,
+       "face": -139,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ease": "linear",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 70320,
+       "lat": -28.362246,
+       "lon": 30.648001,
+       "face": 127,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ease": "linear",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 70800,
+       "lat": -28.360848,
+       "lon": 30.646804,
+       "face": -179,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ease": "linear",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 71150,
+       "lat": -28.360876,
+       "lon": 30.645375,
+       "face": -168,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ease": "linear",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 71820,
+       "lat": -28.36139,
+       "lon": 30.642671,
+       "face": -157,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ease": "linear",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 72810,
+       "lat": -28.362829,
+       "lon": 30.638873,
+       "face": -169,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ease": "linear",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 73800,
+       "lat": -28.363526,
+       "lon": 30.634854,
+       "face": -121,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ease": "linear",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 75150,
+       "lat": -28.36772,
+       "lon": 30.631992,
+       "face": -121,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ease": "linear",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      }
+     ],
+     "named": [],
+     "alpha": [
+      [
+       68600,
+       0
+      ],
+      [
+       69100,
+       1
+      ],
+      [
+       73950,
+       1
+      ],
+      [
+       75150,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "away-3",
+     "name": "",
+     "side": "b",
+     "kind": "foot",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 66900,
+       "lat": -28.357785,
+       "lon": 30.652952,
+       "face": -128,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 67590,
+       "lat": -28.359763,
+       "lon": 30.651216,
+       "face": -139,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ease": "linear",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 68620,
+       "lat": -28.362246,
+       "lon": 30.648001,
+       "face": 127,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ease": "linear",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 69100,
+       "lat": -28.360848,
+       "lon": 30.646804,
+       "face": -179,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ease": "linear",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 69450,
+       "lat": -28.360876,
+       "lon": 30.645375,
+       "face": -168,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ease": "linear",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 70120,
+       "lat": -28.36139,
+       "lon": 30.642671,
+       "face": -157,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ease": "linear",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 71110,
+       "lat": -28.362829,
+       "lon": 30.638873,
+       "face": -169,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ease": "linear",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 72100,
+       "lat": -28.363526,
+       "lon": 30.634854,
+       "face": -121,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ease": "linear",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 75080,
+       "lat": -28.372836,
+       "lon": 30.628501,
+       "face": -121,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ease": "linear",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      }
+     ],
+     "named": [],
+     "alpha": [
+      [
+       66900,
+       0
+      ],
+      [
+       67400,
+       1
+      ],
+      [
+       73880,
+       1
+      ],
+      [
+       75080,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "away-4",
+     "name": "",
+     "side": "b",
+     "kind": "horse",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 66400,
+       "lat": -28.361616,
+       "lon": 30.648826,
+       "face": -139,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 66670,
+       "lat": -28.362246,
+       "lon": 30.648001,
+       "face": 127,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ease": "linear",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 67150,
+       "lat": -28.360848,
+       "lon": 30.646804,
+       "face": -179,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ease": "linear",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 67490,
+       "lat": -28.360876,
+       "lon": 30.645375,
+       "face": -168,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ease": "linear",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 68160,
+       "lat": -28.36139,
+       "lon": 30.642671,
+       "face": -157,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ease": "linear",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 69160,
+       "lat": -28.362829,
+       "lon": 30.638873,
+       "face": -169,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ease": "linear",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 70150,
+       "lat": -28.363526,
+       "lon": 30.634854,
+       "face": -121,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ease": "linear",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 71490,
+       "lat": -28.36772,
+       "lon": 30.631992,
+       "face": -121,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ease": "linear",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      }
+     ],
+     "named": [],
+     "alpha": [
+      [
+       66400,
+       0
+      ],
+      [
+       66900,
+       1
+      ],
+      [
+       70290,
+       1
+      ],
+      [
+       71490,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "away-5",
+     "name": "",
+     "side": "b",
+     "kind": "foot",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 66400,
+       "lat": -28.361015,
+       "lon": 30.644644,
+       "face": -168,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 66890,
+       "lat": -28.36139,
+       "lon": 30.642671,
+       "face": -157,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ease": "linear",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 67890,
+       "lat": -28.362829,
+       "lon": 30.638873,
+       "face": -169,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ease": "linear",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 68880,
+       "lat": -28.363526,
+       "lon": 30.634854,
+       "face": -121,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ease": "linear",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 72160,
+       "lat": -28.373802,
+       "lon": 30.627842,
+       "face": -117,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ease": "linear",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 74950,
+       "lat": -28.382881,
+       "lon": 30.622693,
+       "face": -117,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ease": "linear",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      }
+     ],
+     "named": [],
+     "alpha": [
+      [
+       66400,
+       0
+      ],
+      [
+       66900,
+       1
+      ],
+      [
+       73750,
+       1
+      ],
+      [
+       74950,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "away-6",
+     "name": "",
+     "side": "b",
+     "kind": "foot",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 66400,
+       "lat": -28.362784,
+       "lon": 30.638995,
+       "face": -157,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 66430,
+       "lat": -28.362829,
+       "lon": 30.638873,
+       "face": -169,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ease": "linear",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 67420,
+       "lat": -28.363526,
+       "lon": 30.634854,
+       "face": -121,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ease": "linear",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 70710,
+       "lat": -28.373802,
+       "lon": 30.627842,
+       "face": -117,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ease": "linear",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 74840,
+       "lat": -28.3873,
+       "lon": 30.620187,
+       "face": -116,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ease": "linear",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 74950,
+       "lat": -28.387629,
+       "lon": 30.620003,
+       "face": -116,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ease": "linear",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      }
+     ],
+     "named": [],
+     "alpha": [
+      [
+       66400,
+       0
+      ],
+      [
+       66900,
+       1
+      ],
+      [
+       73750,
+       1
+      ],
+      [
+       74950,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "away-7",
+     "name": "",
+     "side": "b",
+     "kind": "horse",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 66400,
+       "lat": -28.365447,
+       "lon": 30.633544,
+       "face": -121,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 69070,
+       "lat": -28.373802,
+       "lon": 30.627842,
+       "face": -117,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ease": "linear",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 71130,
+       "lat": -28.380508,
+       "lon": 30.624039,
+       "face": -117,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ease": "linear",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      }
+     ],
+     "named": [],
+     "alpha": [
+      [
+       66400,
+       0
+      ],
+      [
+       66900,
+       1
+      ],
+      [
+       69930,
+       1
+      ],
+      [
+       71130,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "away-8",
+     "name": "",
+     "side": "b",
+     "kind": "foot",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 66400,
+       "lat": -28.369994,
+       "lon": 30.63044,
+       "face": -121,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 67620,
+       "lat": -28.373802,
+       "lon": 30.627842,
+       "face": -117,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ease": "linear",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 71750,
+       "lat": -28.3873,
+       "lon": 30.620187,
+       "face": -116,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ease": "linear",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 75490,
+       "lat": -28.39954,
+       "lon": 30.613373,
+       "face": -116,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ease": "linear",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      }
+     ],
+     "named": [],
+     "alpha": [
+      [
+       66400,
+       0
+      ],
+      [
+       66900,
+       1
+      ],
+      [
+       74290,
+       1
+      ],
+      [
+       75490,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "away-9",
+     "name": "",
+     "side": "b",
+     "kind": "foot",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 66400,
+       "lat": -28.375168,
+       "lon": 30.627068,
+       "face": -117,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 70120,
+       "lat": -28.3873,
+       "lon": 30.620187,
+       "face": -116,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ease": "linear",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 74010,
+       "lat": -28.400042,
+       "lon": 30.61309,
+       "face": -145,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ease": "linear",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 75670,
+       "lat": -28.403491,
+       "lon": 30.60743,
+       "face": -145,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ease": "linear",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      }
+     ],
+     "named": [],
+     "alpha": [
+      [
+       66400,
+       0
+      ],
+      [
+       66900,
+       1
+      ],
+      [
+       74470,
+       1
+      ],
+      [
+       75670,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "away-10",
+     "name": "",
+     "side": "b",
+     "kind": "horse",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 66400,
+       "lat": -28.380508,
+       "lon": 30.624039,
+       "face": -117,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 68480,
+       "lat": -28.3873,
+       "lon": 30.620187,
+       "face": -116,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ease": "linear",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 72370,
+       "lat": -28.400042,
+       "lon": 30.61309,
+       "face": -145,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ease": "linear",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      },
+      {
+       "t": 74040,
+       "lat": -28.403491,
+       "lon": 30.60743,
+       "face": -145,
+       "len": 44,
+       "depth": 70,
+       "row": "u-fugitives",
+       "ease": "linear",
+       "ruling": "The ravine is traced from the survey. The way on to the river, the spacing and where each is lost are ours."
+      }
+     ],
+     "named": [],
+     "alpha": [
+      [
+       66400,
+       0
+      ],
+      [
+       66900,
+       1
+      ],
+      [
+       72840,
+       1
+      ],
+      [
+       74040,
+       0
+      ]
+     ]
+    }
+   ],
+   "fixtures": [
+    {
+     "id": "line",
+     "role": "held",
+     "side": "b",
+     "line": [
+      [
+       -28.34872,
+       30.65511
+      ],
+      [
+       -28.34829,
+       30.65724
+      ],
+      [
+       -28.34785,
+       30.65942
+      ],
+      [
+       -28.34726,
+       30.66156
+      ],
+      [
+       -28.3505,
+       30.66173
+      ],
+      [
+       -28.35445,
+       30.66326
+      ],
+      [
+       -28.35743,
+       30.6639
+      ]
+     ],
+     "row": "s-plate-iv-line",
+     "states": [
+      {
+       "kind": "bent",
+       "from": 36800,
+       "to": 39000,
+       "line": [
+        [
+         -28.350069,
+         30.655063
+        ],
+        [
+         -28.349578,
+         30.656783
+        ],
+        [
+         -28.349025,
+         30.658666
+        ],
+        [
+         -28.34833,
+         30.660627
+        ],
+        [
+         -28.351296,
+         30.660494
+        ],
+        [
+         -28.354532,
+         30.661732
+        ],
+        [
+         -28.35702,
+         30.662441
+        ]
+       ],
+       "row": "c-curling-retire",
+       "ruling": "The row has them ordered back. That it was toward the tents is ours."
+      },
+      {
+       "kind": "broken",
+       "from": 39200,
+       "to": 39500,
+       "gap": [
+        0.13,
+        0.24
+       ],
+       "row": "t-line-breaks",
+       "ruling": "The row has the line come apart. Where each gap opens is ours."
+      },
+      {
+       "kind": "broken",
+       "from": 39500,
+       "to": 39800,
+       "gap": [
+        0.36,
+        0.52
+       ],
+       "row": "t-line-breaks",
+       "ruling": "The row has the line come apart. Where each gap opens is ours."
+      },
+      {
+       "kind": "broken",
+       "from": 39800,
+       "to": 40100,
+       "gap": [
+        0.62,
+        0.7
+       ],
+       "row": "t-line-breaks",
+       "ruling": "The row has the line come apart. Where each gap opens is ours."
+      },
+      {
+       "kind": "broken",
+       "from": 40100,
+       "to": 40400,
+       "gap": [
+        0.82,
+        0.92
+       ],
+       "row": "t-line-breaks",
+       "ruling": "The row has the line come apart. Where each gap opens is ours."
+      },
+      {
+       "kind": "fading",
+       "from": 40400,
+       "to": 41000,
+       "row": "t-line-breaks"
+      }
+     ]
+    },
+    {
+     "id": "road-out",
+     "kind": "road",
+     "line": [
+      [
+       -28.356358,
+       30.655509
+      ],
+      [
+       -28.356304,
+       30.653732
+      ],
+      [
+       -28.35625,
+       30.65265
+      ],
+      [
+       -28.356178,
+       30.651497
+      ],
+      [
+       -28.355836,
+       30.650017
+      ],
+      [
+       -28.355548,
+       30.648353
+      ],
+      [
+       -28.354765,
+       30.647689
+      ],
+      [
+       -28.354153,
+       30.646271
+      ],
+      [
+       -28.354099,
+       30.644219
+      ],
+      [
+       -28.353604,
+       30.642157
+      ],
+      [
+       -28.353496,
+       30.640871
+      ],
+      [
+       -28.354873,
+       30.639983
+      ],
+      [
+       -28.35589,
+       30.638309
+      ],
+      [
+       -28.356744,
+       30.635828
+      ],
+      [
+       -28.3558,
+       30.634317
+      ],
+      [
+       -28.356151,
+       30.632633
+      ]
+     ],
+     "laid": [
+      2200,
+      7600
+     ],
+     "ruling": "Traced from the wagon track on the army's 1879 survey map."
+    },
+    {
+     "id": "tents-nnc2",
+     "kind": "tents",
+     "at": [
+      -28.35098,
+      30.65544
+     ],
+     "row": "p4-camp-nnc2",
+     "gone": [
+      115000,
+      117000
+     ],
+     "ruling": "Ours. The army pillaged the camp and left it by the evening. The marks come down while the map is far off."
+    },
+    {
+     "id": "tents-nnc1",
+     "kind": "tents",
+     "at": [
+      -28.35209,
+      30.65522
+     ],
+     "row": "p4-camp-nnc1",
+     "gone": [
+      115000,
+      117000
+     ],
+     "ruling": "Ours. The army pillaged the camp and left it by the evening. The marks come down while the map is far off."
+    },
+    {
+     "id": "tents-24-2",
+     "kind": "tents",
+     "at": [
+      -28.35319,
+      30.65492
+     ],
+     "row": "p4-camp-24-2",
+     "gone": [
+      115000,
+      117000
+     ],
+     "ruling": "Ours. The army pillaged the camp and left it by the evening. The marks come down while the map is far off."
+    },
+    {
+     "id": "tents-ra",
+     "kind": "tents",
+     "at": [
+      -28.35424,
+      30.65475
+     ],
+     "row": "p4-camp-ra",
+     "gone": [
+      115000,
+      117000
+     ],
+     "ruling": "Ours. The army pillaged the camp and left it by the evening. The marks come down while the map is far off."
+    },
+    {
+     "id": "tents-mounted",
+     "kind": "tents",
+     "at": [
+      -28.35535,
+      30.65454
+     ],
+     "row": "p4-camp-mounted",
+     "gone": [
+      115000,
+      117000
+     ],
+     "ruling": "Ours. The army pillaged the camp and left it by the evening. The marks come down while the map is far off."
+    },
+    {
+     "id": "tents-24-1",
+     "kind": "tents",
+     "at": [
+      -28.35685,
+      30.65418
+     ],
+     "row": "p4-camp-24-1",
+     "gone": [
+      115000,
+      117000
+     ],
+     "ruling": "Ours. The army pillaged the camp and left it by the evening. The marks come down while the map is far off."
+    }
+   ],
+   "places": [
+    {
+     "at": [
+      -28.351031,
+      30.646424
+     ],
+     "text": "Isandlwana",
+     "size": 15,
+     "labels": [
+      [
+       1000,
+       20600
+      ]
+     ]
+    },
+    {
+     "at": [
+      -28.3549,
+      30.651017
+     ],
+     "text": "Isandlwana",
+     "size": 15,
+     "labels": [
+      [
+       45400,
+       65200
+      ],
+      [
+       66100,
+       76200
+      ],
+      [
+       77200,
+       94200
+      ],
+      [
+       95900,
+       112400
+      ]
+     ]
+    },
+    {
+     "at": [
+      -28.351031,
+      30.646424
+     ],
+     "text": "Isandlwana",
+     "size": 15,
+     "labels": [
+      [
+       21400,
+       39000
+      ]
+     ],
+     "wideLabel": true
+    },
+    {
+     "at": [
+      -28.393071,
+      30.65166
+     ],
+     "text": "Isandlwana",
+     "size": 14,
+     "labels": [
+      [
+       114200,
+       129200
+      ]
+     ]
+    },
+    {
+     "at": [
+      -28.35463,
+      30.653263
+     ],
+     "text": "Isandlwana",
+     "size": 14,
+     "labels": [
+      [
+       131600,
+       134000
+      ]
+     ]
+    },
+    {
+     "at": [
+      -28.35667,
+      30.65211
+     ],
+     "text": "The Neck",
+     "size": 13,
+     "labels": [
+      [
+       1000,
+       10700
+      ],
+      [
+       49100,
+       65200
+      ],
+      [
+       90800,
+       94200
+      ]
+     ]
+    },
+    {
+     "at": [
+      -28.35667,
+      30.65211
+     ],
+     "text": "The Neck",
+     "size": 13,
+     "labels": [
+      [
+       11400,
+       20600
+      ]
+     ],
+     "wideLabel": true
+    },
+    {
+     "at": [
+      -28.356969,
+      30.656631
+     ],
+     "text": "The camp",
+     "size": 13,
+     "labels": [
+      [
+       21400,
+       44500
+      ]
+     ]
+    },
+    {
+     "at": [
+      -28.356969,
+      30.656631
+     ],
+     "text": "The camp",
+     "size": 13,
+     "labels": [
+      [
+       1000,
+       10700
+      ]
+     ],
+     "wideLabel": true
+    },
+    {
+     "at": [
+      -28.35229,
+      30.655713
+     ],
+     "text": "The camp",
+     "size": 13,
+     "labels": [
+      [
+       45400,
+       65200
+      ],
+      [
+       77200,
+       94200
+      ],
+      [
+       95900,
+       99200
+      ]
+     ]
+    },
+    {
+     "at": [
+      -28.35844,
+      30.65213
+     ],
+     "text": "Stony hill",
+     "size": 12,
+     "labels": [
+      [
+       6200,
+       10700
+      ]
+     ]
+    },
+    {
+     "at": [
+      -28.35346,
+      30.673678
+     ],
+     "text": "The donga",
+     "size": 12.5,
+     "labels": [
+      [
+       14300,
+       20600
+      ]
+     ],
+     "wideLabel": true
+    },
+    {
+     "at": [
+      -28.393593,
+      30.618148
+     ],
+     "text": "Buffalo River",
+     "size": 13,
+     "labels": [
+      [
+       70700,
+       76500
+      ]
+     ]
+    },
+    {
+     "at": [
+      -28.307587,
+      30.580206
+     ],
+     "text": "Rorke's Drift",
+     "size": 13,
+     "labels": [
+      [
+       119000,
+       126100
+      ]
+     ]
+    },
+    {
+     "at": [
+      -28.3252778,
+      31.4602778
+     ],
+     "text": "Ulundi",
+     "size": 13,
+     "labels": [
+      [
+       126100,
+       129200
+      ]
+     ]
+    },
+    {
+     "at": [
+      -28.207706,
+      31.05997
+     ],
+     "text": "Zulu Kingdom",
+     "size": 17,
+     "labels": [
+      [
+       120700,
+       129200
+      ]
+     ],
+     "wideLabel": true
+    }
+   ],
+   "guns": [
+    {
+     "id": "guns-one",
+     "side": "b",
+     "at": [
+      -28.34953,
+      30.66051
+     ],
+     "face": 50,
+     "row": "p4-guns-1pm",
+     "gone": [
+      40400,
+      43000
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "id": "durnford-mark",
+     "kind": "post",
+     "at": [
+      -28.35607,
+      30.652957
+     ],
+     "piece": "durnford",
+     "t": 0,
+     "label": "Durnford",
+     "labels": [
+      [
+       14800,
+       20600
+      ],
+      [
+       45400,
+       65200
+      ],
+      [
+       77200,
+       93500
+      ]
+     ],
+     "badgeEnds": true,
+     "row": "u-durnford-end-official",
+     "ruling": "The badge rides with him, and goes out where the row has him fall.",
+     "person": {
+      "name": "Anthony Durnford",
+      "link": "https://en.wikipedia.org/wiki/Anthony_Durnford"
+     }
+    }
+   ],
+   "groups": [
+    {
+     "id": "the-24th",
+     "name": "24th Regiment",
+     "pieces": [
+      "co-north",
+      "co-south-a",
+      "co-south-b"
+     ],
+     "named": [
+      [
+       21400,
+       43000
+      ]
+     ]
+    },
+    {
+     "id": "right-horn",
+     "name": "Right horn",
+     "pieces": [
+      "nokhenke",
+      "nodwengu"
+     ],
+     "named": [
+      [
+       47500,
+       52000
+      ]
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "kind": "gunfire",
+     "gun": "guns-one",
+     "from": 1500,
+     "every": 1900,
+     "count": 18
+    },
+    {
+     "kind": "fire",
+     "weapon": "musket",
+     "piece": "co-north",
+     "target": "mbonambi",
+     "from": 500,
+     "ms": 35500,
+     "row": "u-line-engaged"
+    },
+    {
+     "kind": "smoke",
+     "route": [
+      [
+       -28.351301,
+       30.658775
+      ],
+      [
+       -28.35382,
+       30.658367
+      ],
+      [
+       -28.356699,
+       30.658469
+      ]
+     ],
+     "from": 52600,
+     "ms": 44400,
+     "row": "c-sun-nokenke",
+     "ruling": "The row has smoke over the camp. Where it lies is ours."
+    },
+    {
+     "kind": "smoke",
+     "route": [
+      [
+       -28.35184,
+       30.656938
+      ],
+      [
+       -28.35418,
+       30.655713
+      ],
+      [
+       -28.356969,
+       30.656121
+      ],
+      [
+       -28.359399,
+       30.654692
+      ]
+     ],
+     "from": 59400,
+     "ms": 38600,
+     "row": "c-wings-meet-mitford",
+     "ruling": "The row has smoke over the camp. Where it lies is ours."
+    }
+   ],
+   "note": "Sources disagree. The official account has the Native Contingent run and leave a gap. A later study has the whole line overrun as it was ordered back, and the chapter follows the witness who heard the order. That they stepped back toward the tents is ours, and so are the gaps. The sun was partly covered from 1:13 to 3:54 p.m., and most of all, a little over half, at 2:39 p.m., after the camp had fallen by the official times. That it was Captain Younghusband's men who shouted and charged is Bertram Mitford's reading of the warrior's words. The counts of the dead are estimates. The British took the king captive in August. Where each knot of men stood, the way down to the river after the ravine, and the marks on the far view are ours. The official account has the reserve go to Rorke's Drift by the west of the hill. The sizes show which regiments were bigger, by one Zulu deserter's list. They do not add up to a count. The ground was surveyed in November 1879. The places of the units were presumably put in from reports. Streams and track as sketched on the 1879 survey. Some streams on the survey do not fit the ground as measured today and are left out. One tent mark is not one tent. ",
+   "camera": {
+    "views": {
+     "open": {
+      "top": {
+       "c": [
+        30.660204,
+        -28.355935
+       ],
+       "z": 14.36,
+       "p": 0,
+       "b": 0,
+       "nc": [
+        30.658061,
+        -28.358319
+       ],
+       "n": 1.28
+      },
+      "tilt": {
+       "c": [
+        30.660204,
+        -28.355935
+       ],
+       "z": 14.36,
+       "p": 40,
+       "b": 0,
+       "nc": [
+        30.658061,
+        -28.358319
+       ],
+       "n": 1.28
+      }
+     },
+     "field": {
+      "top": {
+       "c": [
+        30.660204,
+        -28.355935
+       ],
+       "z": 14.46,
+       "p": 0,
+       "b": 0,
+       "nc": [
+        30.658061,
+        -28.358319
+       ],
+       "n": 1.28
+      },
+      "tilt": {
+       "c": [
+        30.660204,
+        -28.355935
+       ],
+       "z": 14.46,
+       "p": 40,
+       "b": 0,
+       "nc": [
+        30.658061,
+        -28.358319
+       ],
+       "n": 1.28
+      }
+     },
+     "stand": {
+      "top": {
+       "c": [
+        30.651221,
+        -28.357959
+       ],
+       "z": 15.2,
+       "p": 0,
+       "b": 0,
+       "nc": [
+        30.652957,
+        -28.359759
+       ],
+       "n": 0.8
+      },
+      "tilt": {
+       "c": [
+        30.651221,
+        -28.357959
+       ],
+       "z": 15.2,
+       "p": 40,
+       "b": 0,
+       "nc": [
+        30.652957,
+        -28.359759
+       ],
+       "n": 0.8
+      }
+     },
+     "camp-stand": {
+      "top": {
+       "c": [
+        30.651426,
+        -28.357779
+       ],
+       "z": 15.23,
+       "p": 0,
+       "b": 0,
+       "nc": [
+        30.653467,
+        -28.359579
+       ],
+       "n": 0.8
+      },
+      "tilt": {
+       "c": [
+        30.651426,
+        -28.357779
+       ],
+       "z": 15.23,
+       "p": 40,
+       "b": 0,
+       "nc": [
+        30.653467,
+        -28.359579
+       ],
+       "n": 0.8
+      }
+     },
+     "river": {
+      "top": {
+       "c": [
+        30.632602,
+        -28.381445
+       ],
+       "z": 13.45,
+       "p": 0,
+       "b": 0,
+       "nc": [
+        30.629703,
+        -28.387294
+       ],
+       "n": 0.4
+      },
+      "tilt": {
+       "c": [
+        30.632602,
+        -28.381445
+       ],
+       "z": 13.45,
+       "p": 40,
+       "b": 0,
+       "nc": [
+        30.629703,
+        -28.387294
+       ],
+       "n": 0.4
+      }
+     },
+     "quiet": {
+      "top": {
+       "c": [
+        30.653202,
+        -28.3558
+       ],
+       "z": 15.2,
+       "p": 0,
+       "b": 0,
+       "nc": [
+        30.653467,
+        -28.356699
+       ],
+       "n": 0.7
+      },
+      "tilt": {
+       "c": [
+        30.653202,
+        -28.3558
+       ],
+       "z": 15.2,
+       "p": 40,
+       "b": 0,
+       "nc": [
+        30.653467,
+        -28.356699
+       ],
+       "n": 0.7
+      }
+     },
+     "far": {
+      "top": {
+       "c": [
+        30.957892,
+        -28.369675
+       ],
+       "z": 9.575,
+       "p": 0,
+       "b": 0,
+       "nc": [
+        30.992772,
+        -28.369675
+       ],
+       "n": 1.383
+      },
+      "tilt": {
+       "c": [
+        30.957892,
+        -28.369675
+       ],
+       "z": 9.575,
+       "p": 0,
+       "b": 0,
+       "nc": [
+        30.992772,
+        -28.369675
+       ],
+       "n": 1.383
+      }
+     }
+    },
+    "beats": [
+     {
+      "view": "open",
+      "t": 0
+     },
+     {
+      "view": "field",
+      "from": 1800,
+      "to": 5000
+     },
+     {
+      "view": "stand",
+      "from": 44300,
+      "to": 45700
+     },
+     {
+      "view": "river",
+      "from": 64900,
+      "to": 66400
+     },
+     {
+      "view": "camp-stand",
+      "from": 76200,
+      "to": 77500
+     },
+     {
+      "view": "quiet",
+      "from": 94300,
+      "to": 95800
+     },
+     {
+      "view": "far",
+      "from": 112400,
+      "to": 114200
+     },
+     {
+      "view": "quiet",
+      "from": 129200,
+      "to": 131500
+     }
+    ],
+    "tilt": [
+     {
+      "in": [
+       0,
+       1
+      ],
+      "out": [
+       133999,
+       134000
+      ]
+     }
+    ],
+    "narrow": 0.8
+   }
   }
  ]
 }

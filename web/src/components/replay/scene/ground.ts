@@ -476,12 +476,23 @@ const FLAT_FILL = '#655d46';
 const LAND_FILL = '#5a663f';
 const LAND_OPACITY = 0.5;
 
+/** PERIOD_FADE_Z are the zooms between which period lines come in on a ground with a far view, where
+ * they would crowd into a smudge. */
+const PERIOD_FADE_Z: [number, number] = [11, 12.5];
+
+/** nearOnly returns a period line layer that comes in as a far view falls to the field. */
+export function nearOnly(o: LayerSpecification): LayerSpecification {
+  if (o.type !== 'line') return o;
+  const [far, near] = PERIOD_FADE_Z, full = o.paint?.['line-opacity'] ?? 1;
+  return { ...o, minzoom: far, paint: { ...o.paint, 'line-opacity': ['interpolate', ['linear'], ['zoom'], far, 0, near, full] } } as LayerSpecification;
+}
+
 /** addPeriodLayers adds the period ground once the style has loaded. Layers whose source the
  * bundle lacks are skipped. A coastal bundle may carry `sea` and `flat` polygons, which cover the
  * height tiles' stepped waterline, a `land` polygon, which mutes coarse height tiles' blocks, and
- * a fitted sheet, drawn over them; base is the scene's
- * folder the sheet's path is read from. */
-export function addPeriodLayers(map: maplibregl.Map, period: PeriodBundle, base = ''): void {
+ * a fitted sheet, drawn over them; base is the scene's folder the sheet's path is read from. With
+ * far, for a ground that opens on a far view, its lines come in as the camera falls. */
+export function addPeriodLayers(map: maplibregl.Map, period: PeriodBundle, base = '', far = false): void {
   map.addImage('wood', woodPattern(), { pixelRatio: 2 });
   map.addImage('orchard', orchardPattern(), { pixelRatio: 2 });
   map.addImage('house', houseIcon(), { pixelRatio: 2 });
@@ -489,7 +500,7 @@ export function addPeriodLayers(map: maplibregl.Map, period: PeriodBundle, base 
   const has = (src: string) => !!period.layers[src.slice(2)];
   const L = (o: LayerSpecification & { source: string }, before?: string) => {
     if (!has(o.source)) return;
-    map.addLayer(o, before && map.getLayer(before) ? before : undefined);
+    map.addLayer(far ? nearOnly(o) : o, before && map.getLayer(before) ? before : undefined);
   };
   const zoomed = (a: number, b: number, c: number, d: number) =>
     ['interpolate', ['linear'], ['zoom'], a, b, c, d] as unknown as ExpressionSpecification;

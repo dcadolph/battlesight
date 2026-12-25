@@ -6,7 +6,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { FLOOR_SLACK_M, addPeriodLayers, applyTerrain, floorBounds, groundKey, groundStyle, redrawGround } from './ground.ts';
+import { FLOOR_SLACK_M, addPeriodLayers, applyTerrain, floorBounds, groundKey, groundStyle, nearOnly, redrawGround } from './ground.ts';
 import type { MinMax, PeriodBundle } from './ground.ts';
 
 // The period patterns paint on a canvas, so a context that takes any call stands in for one.
@@ -167,4 +167,14 @@ test('kept ground tiles are drawn again only when the zoom enters another quarte
   }
   const flat = { getZoom: () => 14, terrain: null } as unknown as Parameters<typeof redrawGround>[0];
   assert.equal(redrawGround(flat, 0), 56);
+});
+
+test('a period line stays out of a far view and comes in at its own strength', () => {
+  const line = nearOnly({ id: 'stream', type: 'line', source: 'p-stream63', paint: { 'line-opacity': 0.8, 'line-width': 3 } }) as unknown as { minzoom: number; paint: Record<string, unknown> };
+  assert.equal(line.minzoom, 11);
+  assert.deepEqual(line.paint, { 'line-opacity': ['interpolate', ['linear'], ['zoom'], 11, 0, 12.5, 0.8], 'line-width': 3 });
+  const bare = nearOnly({ id: 'stream', type: 'line', source: 'p-stream63' }) as unknown as { paint: Record<string, unknown> };
+  assert.deepEqual(bare.paint['line-opacity'], ['interpolate', ['linear'], ['zoom'], 11, 0, 12.5, 1]);
+  const fill = { id: 'water', type: 'fill', source: 'p-stmpy63' } as const;
+  assert.equal(nearOnly(fill), fill);
 });

@@ -667,7 +667,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
   // loaded.
   const dressGround = useCallback((map: maplibregl.Map, g: SceneGround) => {
     const bundle = g.period ? periods?.[g.period] : undefined;
-    if (bundle && !off.has('period')) addPeriodLayers(map, bundle, `/scenes/${battleId}`);
+    if (bundle && !off.has('period')) addPeriodLayers(map, bundle, `/scenes/${battleId}`, !!g.wide);
     applyTerrain(map, camMode(loop.current) === 'top' || off.has('terrain'), !off.has('floor'));
   }, [periods, off, battleId]);
 

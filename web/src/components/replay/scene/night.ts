@@ -168,10 +168,17 @@ export function shadeAt(ch: Pick<Chapter, 'shade'>, t: number, fade = NIGHT_FADE
   return SHADE * Math.max(0, past(s.from) - past(s.to));
 }
 
-/** nightFilter returns the CSS filter that dims the map's canvas by dark, or 'none' by day. */
-export function nightFilter(dark: number): string {
+/** WARM_SEPIA is how much warm color a low sun lays over ground that asks for it, once it is down to dusk, and
+ * WARM_SATURATE how much stronger that makes the ground's own color, so it glows and does not go gray. */
+export const WARM_SEPIA = 0.24;
+export const WARM_SATURATE = 0.35;
+
+/** nightFilter returns the CSS filter that dims the map's canvas by dark, or 'none' by day. With warm, the
+ * light of a low sun also colors the ground. */
+export function nightFilter(dark: number, warm = false): string {
   if (dark <= 0) return 'none';
   const k = Math.min(1, dark);
   const b = 1 - (1 - FLOOR_BRIGHTNESS) * k, s = 1 - (1 - FLOOR_SATURATE) * k;
-  return `brightness(${b.toFixed(3)}) saturate(${s.toFixed(3)})`;
+  const w = Math.min(1, k / DARK.dusk), low = warm ? ` sepia(${(WARM_SEPIA * w).toFixed(3)}) saturate(${(1 + WARM_SATURATE * w).toFixed(3)})` : '';
+  return `brightness(${b.toFixed(3)}) saturate(${s.toFixed(3)})${low}`;
 }

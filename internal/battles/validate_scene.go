@@ -1014,6 +1014,12 @@ func checkPersons(ch Chapter, add adder) {
 // phone's caption.
 const sceneCreditRunes = 56
 
+// nameLeastPx and nameMostPx bound the size of a ground name that has its own.
+const (
+	nameLeastPx = 10
+	nameMostPx  = 24
+)
+
 // checkLabels applies S11: labels stay at four words or fewer, piece ids are unique, and a mark
 // that rides a piece names one that exists.
 func checkLabels(ch Chapter, add adder) {
@@ -1038,6 +1044,12 @@ func checkLabels(ch Chapter, add adder) {
 	}
 	for _, f := range ch.Fixtures {
 		long(f.ID, f.Label)
+	}
+	for _, n := range ch.Names {
+		if n.Size != 0 && (n.Size < nameLeastPx || n.Size > nameMostPx) {
+			add("S11", ch.ID+"/"+n.Text, "the name is %.0f px; one with its own size is %d to %d", n.Size,
+				nameLeastPx, nameMostPx)
+		}
 	}
 	for i, s := range ch.Sentences {
 		if n := len([]rune(s.Credit)); n > sceneCreditRunes {

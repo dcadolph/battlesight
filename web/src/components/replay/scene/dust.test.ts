@@ -51,5 +51,5 @@ test('no pile of patches covers more than its share', () => {
   const haze = hazeOf(spots, 12, 12, 12);
   assert.ok(Math.max(...haze) <= 1 && Math.max(...haze) > 0.99);
   assert.equal(haze[0], 0);
-  assert.ok(OPEN_ALPHA <= 0.25 && BODY_ALPHA <= 0.1);
+  assert.ok(OPEN_ALPHA <= 0.35 && BODY_ALPHA <= 0.1);
 });

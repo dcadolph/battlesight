@@ -184,9 +184,9 @@ const NO_FLOOR_BRIGHTNESS = 0.15;
 /** dimGround sets the night look on the map's own canvas, so only the ground and its water dim
  * and the overlay draws over them undimmed. The nightfloor control instead dims the overlay too,
  * past the floor. */
-function dimGround(map: maplibregl.Map, overlay: HTMLCanvasElement | null, dark: number, noFloor: boolean): void {
+function dimGround(map: maplibregl.Map, overlay: HTMLCanvasElement | null, dark: number, noFloor: boolean, warm: boolean): void {
   if (!noFloor) {
-    map.getCanvas().style.filter = nightFilter(dark);
+    map.getCanvas().style.filter = nightFilter(dark, warm);
     return;
   }
   const f = dark > 0 ? `brightness(${(1 - (1 - NO_FLOOR_BRIGHTNESS) * Math.min(1, dark)).toFixed(3)})` : 'none';
@@ -992,7 +992,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
       const dark = off.has('night') ? 0 : Math.max(darkAt(ch, L.t, (ch.frame ?? scene.frame)[0], fade), shadeAt(ch, L.t, fade));
       if (dark !== L.dark) {
         L.dark = dark;
-        dimGround(map, cvEl.current, dark, off.has('nightfloor'));
+        dimGround(map, cvEl.current, dark, off.has('nightfloor'), !!groundOf(scene, ch).warmSun);
       }
       setFarOn(!!ch.far && L.t >= ch.far.from && L.t < ch.far.until);
       setRouteWords(routeNote(ch.routes, L.t));

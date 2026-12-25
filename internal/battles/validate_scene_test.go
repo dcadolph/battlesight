@@ -521,6 +521,8 @@ func TestValidateScene(t *testing.T) { //nolint:funlen // Test function.
 			g := testGroup(in)
 			g.WideLabel, g.PhoneLabel = true, true
 		},
+	}, { // Test 91: S11 a ground name too big for the map.
+		WantRules: []string{"S11"}, Change: func(in *SceneCheck) { in.Scene.Chapters[0].Names[0].Size = 40 },
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {

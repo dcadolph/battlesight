@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { DARK, FLOOR_BRIGHTNESS, FLOOR_SATURATE, NIGHT_FADE_MS, NIGHT_SHORT_MS, SHADE, darkAt, dayOfYear, hourOf, lightOf, lightOfSun, lightSteps, nightFilter, shadeAt, sunHeight } from './night.ts';
+import { DARK, FLOOR_BRIGHTNESS, FLOOR_SATURATE, NIGHT_FADE_MS, NIGHT_SHORT_MS, SHADE, darkAt, dayOfYear, hourOf, lightOf, lightOfSun, lightSteps, nightFilter, shadeAt, sunHeight, WARM_SATURATE, WARM_SEPIA } from './night.ts';
 import type { Light } from './night.ts';
 import type { Chapter, Scene } from './types';
 
@@ -171,6 +171,9 @@ test('the filter dims to the floor and no further', () => {
   assert.equal(nightFilter(0), 'none');
   assert.equal(nightFilter(1), `brightness(${FLOOR_BRIGHTNESS.toFixed(3)}) saturate(${FLOOR_SATURATE.toFixed(3)})`);
   assert.equal(nightFilter(3), nightFilter(1));
+  assert.equal(nightFilter(0, true), 'none');
+  assert.equal(nightFilter(DARK.dusk, true), `${nightFilter(DARK.dusk)} sepia(${WARM_SEPIA.toFixed(3)}) saturate(${(1 + WARM_SATURATE).toFixed(3)})`);
+  assert.equal(nightFilter(DARK.dusk / 2, true), `${nightFilter(DARK.dusk / 2)} sepia(${(WARM_SEPIA / 2).toFixed(3)}) saturate(${(1 + WARM_SATURATE / 2).toFixed(3)})`);
   assert.equal(nightFilter(0.5), `brightness(${(1 - (1 - FLOOR_BRIGHTNESS) / 2).toFixed(3)}) saturate(${(1 - (1 - FLOOR_SATURATE) / 2).toFixed(3)})`);
 });
 

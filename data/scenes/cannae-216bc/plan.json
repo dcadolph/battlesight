@@ -310,14 +310,15 @@
    "basis": "from the end of sentence 9 the five bodies are drawn as one ring with four named arcs. It draws in by three unequal steps with rests between: ours. The oval is the Roman edge. What is left inside it thins from the edge inward, and the arcs hold their ground",
    "keys": {
     "3": [
-     {"t": 62200, "at": [1245, -840], "oval": [630, 205]},
+     {"t": 62100, "at": [1245, -840], "oval": [630, 205]},
      {"t": 72900, "at": [1245, -840], "oval": [600, 195]},
      {"t": 74500, "at": [1235, -842], "oval": [500, 168]},
      {"t": 75500, "at": [1235, -842], "oval": [494, 166]},
      {"t": 77300, "at": [1250, -835], "oval": [360, 133]},
-     {"t": 78300, "at": [1250, -835], "oval": [355, 132]},
-     {"t": 79500, "at": [1248, -836], "oval": [296, 118]},
-     {"t": 86800, "at": [1248, -836], "oval": [290, 116]}
+     {"t": 77600, "at": [1250, -835], "oval": [355, 132]},
+     {"t": 78700, "at": [1248, -836], "oval": [296, 118]},
+     {"t": 80300, "at": [1248, -836], "oval": [296, 118]},
+     {"t": 84300, "at": [1248, -836], "oval": [290, 116]}
     ]
    }
   },

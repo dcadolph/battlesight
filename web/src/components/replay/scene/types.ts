@@ -86,6 +86,8 @@ export interface SceneGround {
   valley?: ValleyBand;
   /** Whether the ground is drawn in dry summer colors, stubble and straw, in place of green. */
   dry?: boolean;
+  /** Whether the ground takes a little warm color while a low sun dims it. */
+  warmSun?: boolean;
   /** The crag the battle turns on, drawn so it reads as a hill: a lit side and a shaded side that meet
    * at its crest. */
   crag?: Crag;
@@ -560,6 +562,9 @@ export interface GroundName {
   b: LatLon;
   at?: LatLon;
   text: string;
+  /** The name's size in px, for one that must stand out. It is then drawn lighter too. Absent, it takes
+   * the size of its kind. */
+  size?: number;
   /** The windows when the name shows. None means it always shows. */
   labels?: [number, number][];
 }

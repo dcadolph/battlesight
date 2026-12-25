@@ -1236,8 +1236,8 @@ export function drawGround(d: Drawer, L: LabelLayer, ch: Chapter, t: number, f: 
     if (alpha <= 0) continue;
     const a = d.PG(n.a), b = d.PG(n.b), [x, y] = d.PG(n.at ?? [(n.a[0] + n.b[0]) / 2, (n.a[1] + n.b[1]) / 2]);
     const lead = n.text === ch.title || !!said?.has(n.text), rot = upright(Math.atan2(b[1] - a[1], b[0] - a[0]));
-    const road = n.kind !== 'ridge', fill = n.kind === 'river' ? 'rgba(178,210,228,0.9)' : road ? 'rgba(232,214,170,0.82)' : undefined;
-    L.add(d, n.text, x, y, { serif: true, italic: true, size: road ? 12 : 15, alpha, rot, fill, slides: lead ? slidesOf(d, n, [x, y], rot) : undefined }, lead ? LEAD_LONG_NAME_RANK : L.view ? LONG_NAME_RANK : PLACE_RANK);
+    const road = n.kind !== 'ridge', fill = n.kind === 'river' ? (n.size ? 'rgba(218,237,248,0.98)' : 'rgba(178,210,228,0.9)') : road ? 'rgba(232,214,170,0.82)' : undefined;
+    L.add(d, n.text, x, y, { serif: true, italic: true, size: n.size ?? (road ? 12 : 15), alpha, rot, fill, slides: lead ? slidesOf(d, n, [x, y], rot) : undefined }, lead ? LEAD_LONG_NAME_RANK : L.view ? LONG_NAME_RANK : PLACE_RANK);
   }
   const contact = ch.holds?.[0]?.t;
   for (const fx of ch.fixtures ?? []) {

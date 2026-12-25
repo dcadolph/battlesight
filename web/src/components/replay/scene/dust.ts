@@ -7,7 +7,7 @@ import { hash, io, lerp, seg } from './engine.ts';
 type Pt = [number, number];
 
 /** OPEN_ALPHA and BODY_ALPHA are the most that dust ever covers of open ground and of a body. */
-export const OPEN_ALPHA = 0.25;
+export const OPEN_ALPHA = 0.35;
 export const BODY_ALPHA = 0.1;
 
 /** DustRun is one stretch of dust: the line it rises along and how far it drifts, in frame meters, when it
@@ -38,9 +38,9 @@ const LANES: Pt = [3, 16];
 const ROWS: Pt = [2, 9];
 /** PATCH_M is how far a patch reaches from its middle, the least and the most, SWELL how much of that it has
  * as it rises, and LONG how much farther it reaches along the drift. */
-const PATCH_M: Pt = [85, 165];
+const PATCH_M: Pt = [70, 130];
 const SWELL = 0.55;
-const LONG = 2;
+const LONG = 4;
 /** DRIFT_MPS is how fast a patch goes on the wind, and SPREAD_MPS how fast the first dust opens the ground
  * ahead of it. SPREAD_EDGE_M is how deep that first edge is. */
 const DRIFT_MPS = 13;

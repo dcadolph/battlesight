@@ -105,6 +105,8 @@ type SceneGround struct {
 	Valley *ValleyBand `json:"valley,omitempty"`
 	// Dry draws the ground in dry summer colors, stubble and straw, in place of green.
 	Dry bool `json:"dry,omitempty"`
+	// WarmSun lays a little warm color over the ground while a low sun dims it.
+	WarmSun bool `json:"warmSun,omitempty"`
 	// Crag is the steep hill the battle turns on, drawn so it reads as a shape.
 	Crag *Crag `json:"crag,omitempty"`
 }
@@ -518,6 +520,9 @@ type GroundName struct {
 	At *LatLon `json:"at,omitempty"`
 	// Text is the name.
 	Text string `json:"text"`
+	// Size is the name's size in px on the screen, for one that must stand out. It is then drawn
+	// lighter too. Absent, it takes the size of its kind.
+	Size float64 `json:"size,omitempty"`
 	// Labels holds the windows when the name shows. None means it always shows.
 	Labels [][2]int `json:"labels,omitempty"`
 }

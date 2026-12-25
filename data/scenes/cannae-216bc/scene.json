@@ -35,7 +35,8 @@
     ]
    ]
   },
-  "credit": "Ground as it is today. Armies placed from Polybius and Livy. The exact field is not known. Relief from Mapzen terrain tiles, with Copernicus EU-DEM data funded by the European Union. The survey's noise is evened out on the flat ground, and the modern salt pans by the shore are drawn as plain land. River from OpenStreetMap contributors, Open Database License. The dry summer colors are ours."
+  "credit": "Ground as it is today. Armies placed from Polybius and Livy. The exact field is not known. Relief from Mapzen terrain tiles, with Copernicus EU-DEM data funded by the European Union. The survey's noise is evened out on the flat ground, and the modern salt pans by the shore are drawn as plain land. River from OpenStreetMap contributors, Open Database License. The dry summer colors are ours.",
+  "warmSun": true
  },
  "sides": {
   "r": {
@@ -63,19 +64,19 @@
    "clock": [
     {
      "at": 0,
-     "text": "216 BC · Summer",
+     "text": "Summer",
      "row": "c1-03-harvest",
      "fromSunrise": -43200
     },
     {
      "at": 69000,
-     "text": "216 BC · Sunrise",
+     "text": "Sunrise",
      "row": "c1-10-varro-day",
      "fromSunrise": 0
     },
     {
      "at": 80200,
-     "text": "216 BC · Morning",
+     "text": "Morning",
      "row": "c1-10-crossing",
      "fromSunrise": 60
     }
@@ -3556,6 +3557,7 @@
       16.16517
      ],
      "text": "Aufidus",
+     "size": 17,
      "labels": [
       [
        47000,
@@ -3574,6 +3576,7 @@
       16.17593
      ],
      "text": "Aufidus",
+     "size": 17,
      "labels": [
       [
        67800,
@@ -4221,7 +4224,8 @@
      "low": 0,
      "high": 2000
     },
-    "quietFar": true
+    "quietFar": true,
+    "warmSun": true
    },
    "chart": {
     "from": 31300,
@@ -4279,7 +4283,7 @@
    "clock": [
     {
      "at": 0,
-     "text": "216 BC · Morning",
+     "text": "Morning",
      "row": "c2-01-livy-daybreak",
      "fromSunrise": 140
     }
@@ -6122,7 +6126,8 @@
       41.32619,
       16.18281
      ],
-     "text": "Aufidus"
+     "text": "Aufidus",
+     "size": 17
     }
    ],
    "note": "Where was this fought? Most follow Polybius to the south bank, below the hill, where Johannes Kromayer placed it in 1912. Peter Connolly and Adrian Goldsworthy think the river ran farther north then, and put the fight closer under the hill. Earlier writers chose the other bank. Nobody has found the field. The river on this map is today's Ofanto. The pale band is the flat ground it could have run on, drawn by us from the heights. The wind: Livy, Plutarch and Appian have dust blow in Roman faces. Polybius does not mention wind. Who led the Numidians? Polybius says Hanno, and Livy says Maharbal. That Numidians were light horsemen from North Africa comes from other parts of the two histories. Livy has the Gauls bare to the waist, and Polybius has them naked. The depth of the bow is ours. Polybius has the middle hold for a short time, and Livy for a long one. The way of the chase along the bank is ours. The five hundred: Livy tells of Numidians who pretended to desert, hid swords, and struck the Romans from behind. Polybius does not mention them, and we leave it out.",
@@ -6662,19 +6667,19 @@
    "clock": [
     {
      "at": 0,
-     "text": "216 BC · Later that day",
+     "text": "Later that day",
      "row": "c3-12-hours",
      "fromSunrise": 300
     },
     {
      "at": 86800,
-     "text": "216 BC · Toward evening",
+     "text": "Toward evening",
      "row": "c3-12-hours",
      "fromSunrise": 710
     },
     {
      "at": 92800,
-     "text": "216 BC · After",
+     "text": "After",
      "row": "c3-13-dead-polybius",
      "fromSunrise": 1440
     }
@@ -7324,7 +7329,7 @@
      "grain": "companies",
      "named": [
       [
-       63300,
+       62300,
        80000
       ]
      ],
@@ -7560,7 +7565,7 @@
        14700
       ],
       [
-       63300,
+       62300,
        80000
       ]
      ],
@@ -7802,7 +7807,7 @@
        14700
       ],
       [
-       63300,
+       62300,
        80000
       ]
      ],
@@ -8406,7 +8411,7 @@
        59600
       ],
       [
-       63300,
+       62300,
        80000
       ]
      ],
@@ -8590,6 +8595,7 @@
       16.17043
      ],
      "text": "Aufidus",
+     "size": 17,
      "labels": [
       [
        0,
@@ -9299,17 +9305,17 @@
      {
       "view": "ring-end-1",
       "from": 64600,
-      "to": 72500
+      "to": 71800
      },
      {
       "view": "ring-end-2",
       "from": 72500,
-      "to": 80200
+      "to": 78700
      },
      {
       "view": "ring-end-3",
       "from": 80200,
-      "to": 86800
+      "to": 84300
      },
      {
       "view": "ring-end",
@@ -9390,11 +9396,11 @@
     "id": "ring",
     "come": [
      59100,
-     63000
+     62100
     ],
     "keys": [
      {
-      "t": 63000,
+      "t": 62100,
       "lat": 41.3007735,
       "lon": 16.1798232,
       "face": 52.5,
@@ -9439,7 +9445,7 @@
       "row": "c3-11-circle"
      },
      {
-      "t": 78300,
+      "t": 77600,
       "lat": 41.3007818,
       "lon": 16.1799071,
       "face": 52.5,
@@ -9448,7 +9454,7 @@
       "row": "c3-11-circle"
      },
      {
-      "t": 79500,
+      "t": 78700,
       "lat": 41.3007856,
       "lon": 16.1798808,
       "face": 52.5,
@@ -9457,7 +9463,16 @@
       "row": "c3-11-circle"
      },
      {
-      "t": 86800,
+      "t": 80300,
+      "lat": 41.3007856,
+      "lon": 16.1798808,
+      "face": 52.5,
+      "len": 592,
+      "depth": 236,
+      "row": "c3-11-circle"
+     },
+     {
+      "t": 84300,
       "lat": 41.3007856,
       "lon": 16.1798808,
       "face": 52.5,
@@ -9469,8 +9484,8 @@
     "middle": {
      "piece": "legions",
      "thins": [
-      82500,
-      87500
+      81200,
+      85000
      ]
     },
     "arcs": [
@@ -9495,23 +9510,23 @@
      {
       "seam": 1,
       "from": 80300,
-      "ms": 6600,
+      "ms": 4700,
       "reach": 300,
       "row": "n-breakout-appian",
       "ruling": "That some broke out is in the row. Which seams, when, and how many show are ours."
      },
      {
       "seam": 0,
-      "from": 80900,
-      "ms": 6600,
+      "from": 80600,
+      "ms": 4500,
       "reach": 270,
       "row": "n-breakout-appian",
       "ruling": "That some broke out is in the row. Which seams, when, and how many show are ours."
      },
      {
       "seam": 2,
-      "from": 81500,
-      "ms": 6400,
+      "from": 80900,
+      "ms": 4300,
       "reach": 280,
       "row": "n-breakout-appian",
       "ruling": "That some broke out is in the row. Which seams, when, and how many show are ours."
@@ -10024,7 +10039,8 @@
      "low": 0,
      "high": 2000
     },
-    "quietFar": true
+    "quietFar": true,
+    "warmSun": true
    }
   }
  ]

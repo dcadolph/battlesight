@@ -19,6 +19,7 @@ import { drawLook } from './draw-looks';
 import { drawFigures, drawMass, figuresAt, holdsName, MASS_EDGE, MASS_NAME_INK, nameBehind } from './draw-mass';
 import { drawRibbon, nameUnder, ribbonInk } from './draw-ribbon';
 import { dustOver, layDust, veilDust } from './draw-dust';
+import { layWashes } from './draw-wash';
 import { clipLine, drawKitEffects, drawKitMovers, drawKitWorks } from './draw-kit';
 import type { JoinedMarks, KitFrame } from './draw-kit';
 import { alphaAt, clamp, frameOf, groundOf, gunNow, hash, io, keepsName, lerp, litAt, pieceAt, seg, sentenceAt, spring, toLatLon, toXY, windowAlpha } from './engine';
@@ -1836,6 +1837,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
     shapes.set(p.id, { at, body });
     states.set(p.id, middleOf(f, body, states.get(p.id)!));
   }
+  layWashes(d, ch, t, (side) => sideInk(scene, side));
   const dust = dustOver(d, ch, f, t);
   if (dust) layDust(d, dust);
   drawHeldLines(d, L, ch, t, f, states, (side) => sideInk(scene, side));

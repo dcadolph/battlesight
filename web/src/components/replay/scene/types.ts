@@ -514,8 +514,8 @@ export interface Mark extends Cited {
 
 /** Smoke at a gun on a schedule, one shot that bites a piece's front, a warship's fire on a
  * point, a flight of aircraft that flies a route to a target and, unless returns is false,
- * comes home, smoke that hangs along a line, dust on the wind, fire into a piece, or surf along the
- * water's edge. */
+ * comes home, smoke that hangs along a line, dust on the wind, a wash of a side's color over a region,
+ * fire into a piece, or surf along the water's edge. */
 export type Effect =
   | { kind: 'gunfire'; gun: string; from: number; every: number; count: number }
   | { kind: 'salvo'; gun: string; piece: string; t: number; u: number }
@@ -523,6 +523,7 @@ export type Effect =
   | Sortie
   | Smoke
   | Dust
+  | Wash
   | Fire
   | Surf;
 
@@ -556,6 +557,16 @@ export interface Smoke extends Cited {
   route: LatLon[];
   from: number;
   ms: number;
+}
+
+/** A soft wash of side's color over the region route goes round, up from from. It stays for ms, or to the
+ * chapter's end with none. */
+export interface Wash extends Cited {
+  kind: 'wash';
+  side: string;
+  route: LatLon[];
+  from: number;
+  ms?: number;
 }
 
 /** Dust that rises along route from from for ms and drifts on the wind, its middle toward at. */

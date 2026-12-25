@@ -93,7 +93,8 @@ var (
 	sceneSized = []string{"class", "row", figureSize}
 	// sceneFigureKinds lists the piece kinds that may draw as one figure for one person.
 	sceneFigureKinds = []string{"foot", "horse", "staff"}
-	sceneEffectKinds = []string{"gunfire", "salvo", "naval", "sortie", "smoke", "dust", "fire", "surf"}
+	sceneEffectKinds = []string{"gunfire", "salvo", "naval", "sortie", "smoke", "dust", "fire", "surf",
+		"wash"}
 	// sceneFireWeapons lists how fire may reach its target.
 	sceneFireWeapons = []string{"mg", "gun", "indirect", "musket"}
 	// sceneLitKinds lists the bodies with an edge to light.
@@ -312,7 +313,7 @@ func checkTimes(ch Chapter, add adder) {
 		switch e.Kind {
 		case "naval":
 			in("effect naval last shot", e.From+max(0, e.Count-1)*e.Every)
-		case "sortie", "smoke", "dust", "fire", "surf":
+		case "sortie", "smoke", "dust", "fire", "surf", "wash":
 			in("effect "+e.Kind+" end", e.From+e.Ms)
 		}
 	}
@@ -587,7 +588,7 @@ func checkRows(rows map[string]SourceRow, ch Chapter, add adder) {
 	}
 	for i, e := range ch.Effects {
 		switch e.Kind {
-		case "naval", "sortie", "smoke", "dust", "fire", "surf":
+		case "naval", "sortie", "smoke", "dust", "fire", "surf", "wash":
 			cite(fmt.Sprintf("effect %d %s", i, e.Kind), e.Row, e.Ruling)
 		}
 	}
@@ -1504,6 +1505,7 @@ func checkSides(sc Scene, add adder) {
 // and indirect fire from neither. Only gun and indirect fire fall on open ground. Musket fire
 // passes between a piece and its target and sets no interval: the engine fixes its rate. Every
 // other fire sets one. Only musket fire is marked one way, since every other fire already is.
+// Dust and a wash have checks of their own.
 func checkEffects(sc Scene, ch Chapter, add adder) {
 	guns, pieces := map[string]bool{}, map[string]Piece{}
 	come, taken, gone := map[string]int{}, map[string]int{}, map[string]int{}
@@ -1600,6 +1602,9 @@ func checkEffects(sc Scene, ch Chapter, add adder) {
 			checkFire(where, e, pieces, add)
 		case "dust":
 			checkDust(where, e, add)
+			checkRise(where, e, add)
+		case "wash":
+			checkWash(where, sc, e, add)
 			checkRise(where, e, add)
 		case "smoke", "surf":
 			if len(e.Route) < 2 {

@@ -393,6 +393,23 @@ same dust goes over the bodies that hide the ground, at most 10 percent of them.
 are marks on open ground, so it stays under theirs. No name ever has dust over it. S13 holds the line, the
 point, and the time in the checker.
 
+#### Wash
+
+A wash lays a side's color softly over a region, for land that goes over to that side. `route` is a ring
+of three or more points around the region, and `side` is the side. It comes in over 1.8 s at `from` and
+stays to the chapter's end, or fades out over the last 1.2 s of `ms`. It cites the `row` that says the
+region changed hands.
+
+```json
+{ "kind": "wash", "side": "c", "route": [[41.0, 13.9], [41.6, 15.5], [40.1, 18.4], [37.9, 15.7]],
+  "from": 113000, "row": "c3-15-south" }
+```
+
+The color is gone at the ring and rises inward from it, so no line shows and none of it spills past the
+ring. A source seldom draws such a border, so say in the row's note whose the ring is. Where the land is
+narrow and the color would be thin, let the ring run a few kilometers out to sea. It lies on the ground
+under every body, line, and name. S13 holds the side, the ring, and the time in the checker.
+
 ### The held line
 
 A held line is the position a side holds: a line in the side's color on a dark casing. It is a

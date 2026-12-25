@@ -144,6 +144,8 @@ export interface Chapter {
   marks?: Mark[];
   /** Names that stand for several pieces at once, such as a corps whose brigades are drawn apart. */
   groups?: GroupName[];
+  /** The shape some of the pieces take once one side has closed round the other. */
+  ring?: Ring;
   effects?: Effect[];
   intents?: Intent[];
   holds?: Hold[];
@@ -161,6 +163,25 @@ export interface Chapter {
   /** The text the chapter quotes from, which the viewer may read or hear whole. */
   document?: SceneDocument;
   camera: Camera;
+}
+
+/** The shape the bodies of two sides take once one has closed round the other: one body in the middle, and
+ * the rest as arcs round it. Each arc keeps its piece's name, colors, and pattern. */
+export interface Ring {
+  id: string;
+  /** come is the window in which the bodies bend from their own places into the ring. */
+  come: [number, number];
+  /** keys places the middle: len is its whole width, depth its whole height, and face the way its height
+   * runs. */
+  keys: Key[];
+  middle: {
+    piece: string;
+    /** thins is the window in which what is left of the middle thins, from its edge inward. */
+    thins?: [number, number];
+  };
+  /** arcs holds the bodies round the middle, counterclockwise. from is where each starts, in degrees from
+   * the ring's right end, and each reaches to where the next starts. */
+  arcs: { piece: string; from: number }[];
 }
 
 /** One name for several pieces of one side. It shows beside them at full strength while any of them
@@ -257,6 +278,14 @@ export type LineKind = 'foot' | 'horse' | 'guns' | 'staff' | 'mass' | 'ribbon';
 /** What a ribbon shows inside its edge: the files of a close body, companies in two tones, or a solid
  * body in three parts. */
 export type RibbonGrain = 'files' | 'companies' | 'parts';
+/** A window in which part of a close body's straight lines break into small blocks that turn to face
+ * outward. They stay broken after it. */
+export interface RibbonBreak extends Cited {
+  from: number;
+  to: number;
+  /** The stretch of the front that breaks, as two shares from 0 at the body's right end to 1 at its left. */
+  part: [number, number];
+}
 /** The side of a ribbon that its light line shows on, as it faces. */
 export type RibbonFace = 'front' | 'left' | 'right';
 /** How a body draws when its piece asks for more than its kind's plain bar: a body of horse as troops, a
@@ -316,6 +345,8 @@ export interface Piece {
   figures?: number;
   /** grain is what a ribbon shows inside its edge. */
   grain?: RibbonGrain;
+  /** breaks is when parts of a close ribbon's straight lines break into small blocks. */
+  breaks?: RibbonBreak[];
   /** look is how a body draws in place of its kind's plain bar. Absent, it draws the bar. */
   look?: PieceLook;
 }

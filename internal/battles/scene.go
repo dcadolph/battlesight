@@ -189,6 +189,8 @@ type Chapter struct {
 	// Groups holds the names that stand for several pieces at once, such as a corps whose
 	// brigades are drawn apart.
 	Groups []GroupName `json:"groups,omitempty"`
+	// Ring is the shape some of the pieces take once one side has closed round the other.
+	Ring *Ring `json:"ring,omitempty"`
 	// Effects holds smoke and fire.
 	Effects []Effect `json:"effects,omitempty"`
 	// Intents holds the dashed lines that show where a piece means to go.
@@ -295,6 +297,9 @@ type Piece struct {
 	// Grain is what a ribbon shows inside its edge: files for a close body, companies for companies
 	// in two tones, or parts for a solid body in three.
 	Grain string `json:"grain,omitempty"`
+	// Breaks holds the windows in which parts of a close ribbon's straight lines break into small
+	// blocks that face outward.
+	Breaks []RibbonBreak `json:"breaks,omitempty"`
 	// Look is how a body draws in place of its kind's plain bar: troops for a body of horse as a bar
 	// with a zigzag along it, whose points become a wedge for each troop up close, riders for loose
 	// ones that keep no order, or skirmishers for a body of foot as a thin row of dots that throws

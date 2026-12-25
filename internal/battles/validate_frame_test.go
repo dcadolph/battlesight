@@ -340,7 +340,7 @@ func TestRouteSpeed(t *testing.T) {
 	a, b := ch.Routes[0].Towns[1], ch.Routes[0].Towns[2]
 	piece := Piece{ID: "column", Keys: []Key{{T: a.T, Lat: a.At[0], Lon: a.At[1]}, {T: b.T, Lat: b.At[0], Lon: b.At[1]}}}
 	var got []string
-	checkSpeed(Chapter{ID: "march", Pieces: []Piece{piece}}, scaleBoxKm("region"), func(rule, _, _ string, _ ...any) {
+	checkSpeed(Chapter{ID: "march", Pieces: []Piece{piece}}, speedLimit("region"), func(rule, _, _ string, _ ...any) {
 		got = append(got, rule)
 	})
 	if diff := cmp.Diff([]string{"S4"}, got); diff != "" {

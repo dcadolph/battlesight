@@ -193,6 +193,21 @@ line, so give both the same points along it and leave them a meter or two apart.
 On a phone, where a bent body's name must move between a far view and a near one, end its `named` window
 before the camera goes and start another after, so the name comes up in its new place.
 
+A ribbon of `files` may break. Each of its `breaks` gives `from` and `to`, the `part` of its front that goes
+as two shares from its right end, 0, to its left, 1, and a `row` or a `ruling`. Over that time the straight
+lines there end in small blocks that turn to face outward, the edge first, and the edge itself goes rough.
+Once broken it stays so. How many blocks show is ours.
+
+A chapter may close one `ring`. It has an `id`, the window `come` in which the bodies bend into it, and
+`keys` that give the oval of its middle: a place, `face` as the way its height runs, `len` as its width and
+`depth` as its height. `middle` names the ribbon of files inside. `arcs` name the enemy bodies round it, each
+a ribbon or a bar of `troops`, with `from`, the angle in degrees counterclockwise from the ring's right end
+where it starts. It runs to where the next one starts. Every body stays the piece it was, with its name, its
+pattern, and its states, and a seam of 3 px stays open between one and the next. From the end of `come` only
+the ring's keys move them, so give none of them a later key. As the ring draws in, the blocks inside a
+broken middle pack closer. Give the middle `thins`, a window, and what is left of it goes from its edge
+inward while the arcs stand where they are.
+
 A piece of kind `horse` with a `look` of `troops` is a body of horse that fights hand to hand. It draws as a
 bar in its side's colors with a light zigzag of wedges along it, whose points lie at its front and show the
 way it rides. As the camera comes near there are more of them, up to one for each troop of 16 m. How many
@@ -617,7 +632,8 @@ python3 scripts/calm_heights.py 16.10 41.265 16.25 41.36 \
 When no one has found the exact field, draw the battle as a plan in meters and lay the whole plan on the
 real ground. It is `plan.json`, beside the scene. In it `x` runs along the battle line away from the
 river and `y` up behind the side at the top. `units` holds each body's keys by chapter, as a `front` of
-seven points with their `depths` or as a rectangle `at` a point, `wide` and `deep`. `camps` and
+seven points with their `depths`, as a rectangle `at` a point, `wide` and `deep`, or as an `oval` `at` a point,
+which gives half its width and half its height and holds the keys of a ring. `camps` and
 `crossings` are points. `placing` is where the plan's point lies and which way its up points.
 
 `scripts/fit_plan.py` finds the placing. It slides the plan along the bank by up to 1 km and turns it by
@@ -629,8 +645,8 @@ python3 scripts/fit_plan.py data/scenes/<battle id>/plan.json web/public/scenes/
 go run ./cmd/planput -plan data/scenes/<battle id>/plan.json
 ```
 
-`planput` prints every body as scene keys. Take each body's place from it. A body moved on its own fails
-rule P3.
+`planput` prints every body as scene keys. Take each body's place from it, and a ring's keys too. A body
+moved on its own fails rule P3.
 
 #### March routes
 
@@ -863,7 +879,8 @@ the build.
 | S20  | A plot is not a single place, has no label, no wedge that runs outward between two sides, no rows, or no graves; its laid window or a fill does not run forward, a fill starts before the plot is laid or the fill before it is done, or reaches a share not above the last or over 1; or a fixture other than a plot has a wedge, graves, or fills, or one other than a plot, a track, or a road is laid                                                                                                                                                                                                                                   |
 | S21  | A document has no link or button words, no text, no clip, or a window that does not run forward, its link is not a clean https link, or its clip is not in the audio manifest or speaks other text                                                                                                                                                                                                                                                                                                                                |
 | S22  | A sentence's spoken words, or a document's text, hold a year or a date in digits, or a sentence's `say` leaves out a word of its caption                                                                                                                                                                                                                                                                                                                                                                                          |
-| S23  | A ribbon's key does not give seven points that run from its right end to its left and seven depths over 0, its `len` or `depth` is over 1 m off what they give, its grain is not `files`, `companies`, or `parts`, it faces a side other than `front`, `left`, or `right`, or it has a state other than a plain fight, break, or surrender; a key that turns it to another side also moves or bends it, or comes under 1,500 ms after the last; a piece that is not a ribbon has any of these; or, at any quarter second while two enemy ribbons both show, in a fight or out of one, their fronts cross or one stands in the other |
+| S23  | A ribbon's key does not give seven points that run from its right end to its left and seven depths over 0, its `len` or `depth` is over 1 m off what they give, its grain is not `files`, `companies`, or `parts`, it faces a side other than `front`, `left`, or `right`, or it has a state other than a plain fight, break, or surrender; a key that turns it to another side also moves or bends it, or comes under 1,500 ms after the last; a piece that is not a ribbon has any of these; or, at any quarter second while two enemy ribbons both show, in a fight or out of one, their fronts cross or one stands in the other; or a piece breaks that is not a ribbon of `files`, or a break takes a part of the front that is not two rising shares from 0 to 1 |
+| S24  | A ring has no id or a piece's, its middle is not a ribbon of `files`, it has under two arcs, an arc is under 15 degrees, out of order, of the middle's own side, in it twice, or neither a ribbon nor a bar of `troops`; a body of it has a key after the ring has formed; it has no key by then; a key is not an oval with a size, or gives more than a place, a size, and an ease; or its middle thins before it has formed. Its windows and keys fall under S1, S2, and S4 as a piece's do                                                                                                                                       |
 | R1   | A row has no source title, no place in the source, or (unless grade 3) no address                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | R2   | A row quotes nothing, or says it was placed from memory                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | R3   | A row's grade is not 1, 2, R, C, T, or 3                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
@@ -875,7 +892,7 @@ the build.
 | R9   | A grade T row quotes nothing, its address is not an https en.wikipedia.org article with `oldid=`, its `claimed` is not a `YYYY-MM-DD` date, or it has a coordinate, points, or a `position`, `path`, `gun`, or `site` role                                                                                                                                                                                                                                                                                                        |
 | P1   | A plan's placing slides it over 1 km or turns it over 15 degrees, its up is not the start's with the turn, or its point lies farther from the start than the slide and the bank allow                                                                                                                                                                                                                                                                                                                                             |
 | P2   | A plan's front does not have seven points along the line with as many depths, its times do not rise, or a body's side is not one of the scene's                                                                                                                                                                                                                                                                                                                                                                                   |
-| P3   | A scene with a plan has a body the plan lacks, or a key that stands over 1 m from every key the plan gives that body in that chapter, or faces another way                                                                                                                                                                                                                                                                                                                                                                        |
+| P3   | A scene with a plan has a body the plan lacks, or a key that stands over 1 m from every key the plan gives that body in that chapter, or faces another way, or a ring's key does or is another size                                                                                                                                                                                                                                                                                                                               |
 
 A chapter may have no pieces, as Gettysburg's The Cemetery does. S7 then counts its marks,
 effects, and the camera beats that ease, so the camera moves under each sentence.

@@ -39,7 +39,11 @@ func planScene(p Plan) Scene {
 				piece.Keys = append(piece.Keys,
 					Key{T: k.T, Lat: k.Lat, Lon: k.Lon, Face: k.Face, Len: k.Len, Depth: k.Depth})
 			}
-			if len(piece.Keys) > 0 {
+			switch {
+			case len(piece.Keys) == 0:
+			case u.Kind == "ring":
+				ch.Ring = &Ring{ID: id, Keys: piece.Keys}
+			default:
 				ch.Pieces = append(ch.Pieces, piece)
 			}
 		}
@@ -119,8 +123,11 @@ func TestPlanUnitPlaced(t *testing.T) {
 	}, { // Test 2: A turned rectangle faces as far round as it is turned.
 		Unit: PlanUnit{Behind: "down"}, Key: PlanKey{Wide: 300, Deep: 90, Turn: 8}, WantOut: true,
 		Want: PlacedKey{Face: 98, Len: 300, Depth: 90},
-	}, { // Test 3: An oval faces no way.
-		Unit: PlanUnit{}, Key: PlanKey{Oval: PlanPoint{600, 200}},
+	}, { // Test 3: An oval is as wide and as high as its whole width and height, and stands up the plan.
+		Unit: PlanUnit{}, Key: PlanKey{Oval: PlanPoint{600, 200}}, WantOut: true,
+		Want: PlacedKey{Face: 90, Len: 1200, Depth: 400},
+	}, { // Test 4: An oval of no size is gone.
+		Unit: PlanUnit{}, Key: PlanKey{},
 	}}
 	for i, tt := range tests {
 		t.Run(strconv.Itoa(i), func(t *testing.T) {
@@ -235,6 +242,16 @@ func TestValidatePlan(t *testing.T) { //nolint:funlen // Test function.
 			sc.Sides = map[string]SceneSide{"c": {Name: "Carthage"}}
 		},
 		WantRules: []string{"P2", "P2", "P2", "P2"},
+	}, { // Test 9: A ring drawn 10 m wider than the plan's.
+		Break: func(_ *Plan, sc *Scene) {
+			sc.Chapters[2].Ring.Keys[0].Len += 10
+		},
+		WantRules: []string{"P3"},
+	}, { // Test 10: A ring moved 20 m on its own.
+		Break: func(_ *Plan, sc *Scene) {
+			sc.Chapters[2].Ring.Keys[1].Lat += 20 / metersPerDegLat
+		},
+		WantRules: []string{"P3"},
 	}}
 	for i, tt := range tests {
 		t.Run(strconv.Itoa(i), func(t *testing.T) {

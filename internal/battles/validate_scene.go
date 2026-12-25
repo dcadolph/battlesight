@@ -78,6 +78,11 @@ func speedBoxKm(scale string) float64 {
 	return scaleBoxKm(scale)
 }
 
+// speedLimit returns how fast a body may go on a ground of a scale, in meters a second.
+func speedLimit(scale string) float64 {
+	return sceneMaxSpeedMps * speedBoxKm(scale) / sceneScaleKm[""]
+}
+
 // figureSize is the sizing of a piece that is one person, drawn as one figure at a fixed size on the
 // screen.
 const figureSize = "figure"
@@ -192,7 +197,7 @@ func TextHash(text string) string {
 	return hex.EncodeToString(sum[:])
 }
 
-// ValidateScene checks a scene against rules S1 to S23 and returns every problem found. A chapter
+// ValidateScene checks a scene against rules S1 to S24 and returns every problem found. A chapter
 // with its own frame or ground is checked against them, and the box and the speed limit grow with
 // the ground's scale.
 func ValidateScene(in SceneCheck) []SceneProblem {
@@ -211,9 +216,10 @@ func ValidateScene(in SceneCheck) []SceneProblem {
 		checkTimes(ch, add)
 		checkPlaces(frame, boxKm, ch.Frame != nil, in.Catalog, ch, add)
 		checkRows(in.Rows, ch, add)
-		checkSpeed(ch, speedBoxKm(sc.ChapterGround(ch).Scale), add)
+		checkSpeed(ch, speedLimit(sc.ChapterGround(ch).Scale), add)
 		checkOverlap(frame, ch, add)
 		checkRibbons(frame, ch, add)
+		checkRing(ch, speedLimit(sc.ChapterGround(ch).Scale), add)
 		if in.Audio != nil {
 			checkClips(in.Audio, ch, add)
 		}
@@ -446,6 +452,11 @@ func checkPlaces(frame LatLon, boxKm float64, own bool, catalog *LatLon, ch Chap
 			}
 		}
 	}
+	if ch.Ring != nil {
+		for _, k := range ch.Ring.Keys {
+			at(ch.Ring.ID, LatLon{k.Lat, k.Lon})
+		}
+	}
 	for _, f := range ch.Fixtures {
 		for _, p := range f.Line {
 			at(f.ID, p)
@@ -555,6 +566,9 @@ func checkRows(rows map[string]SourceRow, ch Chapter, add adder) {
 			}
 		}
 	}
+	for _, c := range ringRows(ch) {
+		cite(c[0], c[1], c[2])
+	}
 	for _, f := range ch.Fixtures {
 		cite(f.ID, f.Row, f.Ruling)
 		for _, s := range f.States {
@@ -597,8 +611,7 @@ func checkRows(rows map[string]SourceRow, ch Chapter, add adder) {
 // limit between two keys. The limit grows with the ground's box, so a region chapter's pieces may
 // move twenty times as fast as a field's. A march route is not a piece: S16 bounds each of its legs
 // by its towns' rows instead.
-func checkSpeed(ch Chapter, boxKm float64, add adder) {
-	limit := sceneMaxSpeedMps * boxKm / sceneScaleKm[""]
+func checkSpeed(ch Chapter, limit float64, add adder) {
 	for _, p := range ch.Pieces {
 		for i := 1; i < len(p.Keys); i++ {
 			a, b := p.Keys[i-1], p.Keys[i]
@@ -751,6 +764,7 @@ func checkDeadSentences(ch Chapter, add adder) {
 			starts = append(starts, w[0])
 		}
 	}
+	starts = append(starts, ringStarts(ch)...)
 	for _, e := range ch.Effects {
 		starts = append(starts, e.T, e.From)
 	}
@@ -1125,6 +1139,7 @@ func checkShape(ch Chapter, add adder) {
 		}
 		checkMass(where, p, add)
 		checkRibbon(where, p, add)
+		checkBreaks(ch, p, add)
 		checkLook(where, p, add)
 		if p.Post != "" && p.Kind != "strongpoint" {
 			add("S12", where, "a %s is a part of strongpoint %q; only a work is", p.Kind, p.Post)

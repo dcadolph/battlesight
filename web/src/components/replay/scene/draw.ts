@@ -1271,6 +1271,16 @@ function sideInk(scene: Scene, side: string): [number, number, number] {
   return side === 'u' ? [63, 125, 232] : [220, 74, 60];
 }
 
+/** LINE_RED and LINE_DULL are the red of the line eras, steady and wavering. */
+const LINE_RED: [number, number, number] = [220, 74, 60], LINE_DULL: [number, number, number] = [168, 88, 78];
+
+/** lineInk returns the fill of a body on the second side: the line eras' red, or on a scene where
+ * no side is the Union the side's own color. Each dulls as the body wavers. */
+function lineInk(scene: Scene, side: string, waver: number): number[] {
+  const own = scene.sides.u ? LINE_RED : sideInk(scene, side), dull = scene.sides.u ? LINE_DULL : own.map((c) => c * 0.77);
+  return own.map((c, i) => Math.round(lerp(c, dull[i], waver)));
+}
+
 /** MUSKET_PX is a musket dot's radius on a desk and on a phone, in px. */
 const MUSKET_PX: [number, number] = [2.1, 1.7];
 
@@ -1821,7 +1831,8 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
     } else if (st.broken) {
       d.fillBody(bodyPoints(ch, p, st, t, k), rout.broken, al * 0.85, true, p.side);
     } else {
-      const fill = `rgb(${Math.round(lerp(220, 168, st.waver))},${Math.round(lerp(74, 88, st.waver))},${Math.round(lerp(60, 78, st.waver))})`;
+      // A side with a color of its own is drawn in it, dulled while it wavers.
+      const fill = `rgb(${lineInk(scene, p.side, st.waver).join(',')})`;
       const pts = bodyPoints(ch, p, st, t, k);
       d.fillBody(pts, fill, al, false, 'c');
       d.edge(pts.front, `rgba(255,217,210,${0.8 * al})`, 1.2);

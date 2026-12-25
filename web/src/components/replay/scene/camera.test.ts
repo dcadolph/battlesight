@@ -6,7 +6,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { camAt, openingBearing, stageFit } from './engine.ts';
+import { camAt, openingBearing, stageFit, tiltWeight } from './engine.ts';
 import type { Chapter, Rig } from './types.ts';
 
 /** rig returns an overhead rig at zoom z with an optional narrow pull. */
@@ -42,6 +42,18 @@ test("a narrow screen frames a rig's narrow center, and a wide screen its center
   assert.deepEqual(camAt(ch, 0, 'top', 390).c, [-1, 2]);
   assert.deepEqual(camAt(ch, 0, 'top', 1440).c, [0, 0]);
   assert.deepEqual(camAt(ch, 1500, 'top', 390).c, [0, 0]);
+});
+
+test('a tilt whose moves take no time holds from the first frame to the last, and others ease', () => {
+  const ch = chapter();
+  const tests = [
+    { name: 'no time', tilt: { in: [0, 0], out: [2000, 2000] }, want: [[0, 1], [1, 1], [1999, 1], [2000, 1]] },
+    { name: 'eased', tilt: { in: [0, 400], out: [1600, 2000] }, want: [[0, 0], [200, 0.5], [400, 1], [1600, 1], [1800, 0.5], [2000, 0]] },
+  ];
+  for (const { name, tilt, want } of tests) {
+    ch.camera.tilt = [tilt] as typeof ch.camera.tilt;
+    for (const [t, w] of want) assert.equal(tiltWeight(ch, t, 'story'), w, `${name} at ${t}`);
+  }
 });
 
 test('stageFit keeps what showed above the caption on a stage that lost its top', () => {

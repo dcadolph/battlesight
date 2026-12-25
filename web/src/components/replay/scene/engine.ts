@@ -241,13 +241,16 @@ export function pieceAt(f: Frame, ch: Chapter, p: Piece, t: number): PieceAt {
 /** Camera mode: the authored story, always overhead, or always tilted. */
 export type CamMode = 'story' | 'top' | 'tilt';
 
-/** tiltWeight returns how far the story camera has tilted at t, 0 overhead and 1 tilted. */
+/** tiltWeight returns how far the story camera has tilted at t, 0 overhead and 1 tilted. A window
+ * whose move in or out takes no time holds the tilt right up to it, so one from the chapter's start
+ * to its end is tilted on the first frame and the last. */
 export function tiltWeight(ch: Chapter, t: number, mode: CamMode): number {
   if (mode === 'top') return 0;
   if (mode === 'tilt') return 1;
   let w = 0;
   for (const win of ch.camera.tilt ?? []) {
-    w = Math.max(w, io(seg(t, win.in[0], win.in[1])) * (1 - io(seg(t, win.out[0], win.out[1]))));
+    const up = t >= win.in[1] ? 1 : io(seg(t, win.in[0], win.in[1])), down = t <= win.out[0] ? 0 : io(seg(t, win.out[0], win.out[1]));
+    w = Math.max(w, up * (1 - down));
   }
   return w;
 }

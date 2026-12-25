@@ -269,7 +269,7 @@
      "look": "troops",
      "lit": [
       [
-       42600,
+       43500,
        46400
       ]
      ],
@@ -303,7 +303,7 @@
        "ruling": "The number is in the row. Every body here covers 8 m2 a person, so the four can be compared by eye. The place and the shape are ours, from the plan."
       },
       {
-       "t": 42500,
+       "t": 43500,
        "lat": 41.294882,
        "lon": 16.1686138,
        "face": 52.5,
@@ -313,7 +313,7 @@
        "ruling": "The number is in the row. Every body here covers 8 m2 a person, so the four can be compared by eye. The place and the shape are ours, from the plan."
       },
       {
-       "t": 44100,
+       "t": 45100,
        "lat": 41.2960242,
        "lon": 16.1697787,
        "face": 52.5,
@@ -333,11 +333,11 @@
      "grain": "parts",
      "alpha": [
       [
-       22300,
+       23000,
        0
       ],
       [
-       23200,
+       23900,
        1
       ],
       [
@@ -608,11 +608,11 @@
      "grain": "parts",
      "alpha": [
       [
-       22300,
+       23000,
        0
       ],
       [
-       23200,
+       23900,
        1
       ],
       [
@@ -972,11 +972,11 @@
      ],
      "alpha": [
       [
-       22300,
+       23000,
        0
       ],
       [
-       23200,
+       23900,
        1
       ],
       [
@@ -3679,7 +3679,7 @@
      "labels": [
       [
        62800,
-       67300
+       68200
       ]
      ],
      "row": "c1-09-paullus-waits",
@@ -3702,10 +3702,10 @@
      "labels": [
       [
        65800,
-       67300
+       68200
       ],
       [
-       71400,
+       72300,
        78900
       ]
      ],
@@ -3873,7 +3873,7 @@
      "labels": [
       [
        1500,
-       15900
+       15400
       ]
      ]
     },
@@ -3887,7 +3887,7 @@
      "labels": [
       [
        1500,
-       15900
+       15400
       ]
      ],
      "beside": true
@@ -3902,7 +3902,7 @@
      "labels": [
       [
        1500,
-       15900
+       15400
       ]
      ],
      "beside": true
@@ -4802,7 +4802,7 @@
      "states": [
       {
        "kind": "fight",
-       "from": 75400,
+       "from": 73300,
        "to": 104000,
        "row": "c2-11-gauls-hold"
       }
@@ -4907,7 +4907,7 @@
        "ruling": "The move is in the row. How far and how fast are ours, from the plan."
       },
       {
-       "t": 75500,
+       "t": 73400,
        "lat": 41.3054494,
        "lon": 16.1845921,
        "face": 232.5,
@@ -5173,7 +5173,7 @@
      "states": [
       {
        "kind": "fight",
-       "from": 75400,
+       "from": 73300,
        "to": 104000,
        "row": "c2-12-gives-ground"
       }
@@ -6028,7 +6028,7 @@
       {
        "kind": "fight",
        "from": 58800,
-       "to": 65400,
+       "to": 66900,
        "row": "c2-09-on-foot"
       }
      ],
@@ -6074,7 +6074,7 @@
        "ruling": "The move is in the row. How far and how fast are ours, from the plan."
       },
       {
-       "t": 65400,
+       "t": 66900,
        "lat": 41.3125849,
        "lon": 16.1759652,
        "face": 52.5,
@@ -6084,7 +6084,7 @@
        "ruling": "The move is in the row. How far and how fast are ours, from the plan."
       },
       {
-       "t": 69500,
+       "t": 70300,
        "lat": 41.3155924,
        "lon": 16.1800877,
        "face": 60.5,
@@ -6094,7 +6094,7 @@
        "ruling": "The move is in the row. How far and how fast are ours, from the plan."
       },
       {
-       "t": 71400,
+       "t": 71900,
        "lat": 41.3163512,
        "lon": 16.1819168,
        "face": 60.5,
@@ -6104,7 +6104,7 @@
        "ruling": "The move is in the row. How far and how fast are ours, from the plan."
       },
       {
-       "t": 77200,
+       "t": 75600,
        "lat": 41.321679,
        "lon": 16.1903503,
        "face": 52.5,
@@ -6260,8 +6260,12 @@
        1
       ],
       [
-       69500,
+       66900,
        0.6
+      ],
+      [
+       70300,
+       0.5
       ],
       [
        73100,
@@ -6300,7 +6304,7 @@
        "ruling": "The move is in the row. How far and how fast are ours, from the plan."
       },
       {
-       "t": 65400,
+       "t": 66900,
        "lat": 41.3129643,
        "lon": 16.1768797,
        "face": 232.5,
@@ -6310,7 +6314,7 @@
        "ruling": "The move is in the row. How far and how fast are ours, from the plan."
       },
       {
-       "t": 69500,
+       "t": 70300,
        "lat": 41.3188363,
        "lon": 16.1817378,
        "face": 228.5,
@@ -6320,7 +6324,7 @@
        "ruling": "The move is in the row. How far and how fast are ours, from the plan."
       },
       {
-       "t": 73100,
+       "t": 73900,
        "lat": 41.3235579,
        "lon": 16.1853472,
        "face": 226.5,
@@ -6469,7 +6473,7 @@
        11000
       ],
       [
-       65600,
+       64700,
        70000
       ]
      ],
@@ -6502,8 +6506,8 @@
       41.31034,
       16.189579
      ],
-     "from": 49500,
-     "ms": 56500,
+     "from": 48500,
+     "ms": 57500,
      "row": "c2-08-wind-livy"
     }
    ],
@@ -6558,6 +6562,30 @@
         41.306804
        ],
        "z": 14.08,
+       "p": 0,
+       "b": 37.5,
+       "n": 1.05,
+       "m": 1
+      }
+     },
+     "both-in": {
+      "top": {
+       "c": [
+        16.187255,
+        41.306804
+       ],
+       "z": 14.15,
+       "p": 0,
+       "b": 37.5,
+       "n": 1.05,
+       "m": 1
+      },
+      "tilt": {
+       "c": [
+        16.187255,
+        41.306804
+       ],
+       "z": 14.15,
        "p": 0,
        "b": 37.5,
        "n": 1.05,
@@ -6945,6 +6973,11 @@
      {
       "view": "both",
       "t": 0
+     },
+     {
+      "view": "both-in",
+      "from": 1500,
+      "to": 5400
      },
      {
       "view": "river-end",
@@ -8441,7 +8474,7 @@
        "ruling": "The move is in the row. How far and how fast are ours, from the plan."
       },
       {
-       "t": 47400,
+       "t": 48600,
        "lat": 41.2983683,
        "lon": 16.2018673,
        "face": 42.5,
@@ -8451,7 +8484,7 @@
        "ruling": "The move is in the row. How far and how fast are ours, from the plan."
       },
       {
-       "t": 57500,
+       "t": 60000,
        "lat": 41.3013554,
        "lon": 16.2106421,
        "face": 12.5,
@@ -8461,7 +8494,7 @@
        "ruling": "The move is in the row. How far and how fast are ours, from the plan."
       },
       {
-       "t": 61300,
+       "t": 63500,
        "lat": 41.3029347,
        "lon": 16.2220516,
        "face": 12.5,
@@ -8478,7 +8511,7 @@
        33200
       ],
       [
-       53400,
+       52900,
        55600
       ]
      ],
@@ -8492,11 +8525,11 @@
      ],
      "alpha": [
       [
-       57500,
+       60000,
        1
       ],
       [
-       61300,
+       63500,
        0
       ]
      ]
@@ -8878,7 +8911,7 @@
      "labels": [
       [
        92800,
-       109600
+       109300
       ]
      ]
     },
@@ -8891,7 +8924,7 @@
      "size": 19,
      "labels": [
       [
-       116700,
+       115800,
        119600
       ]
      ]
@@ -8906,7 +8939,7 @@
      "beside": true,
      "labels": [
       [
-       116700,
+       115800,
        119600
       ]
      ]
@@ -8922,7 +8955,7 @@
      "labels": [
       [
        121600,
-       124800
+       125150
       ]
      ]
     },
@@ -8937,7 +8970,7 @@
      "wideLabel": true,
      "labels": [
       [
-       128200,
+       127100,
        131000
       ]
      ]
@@ -8962,7 +8995,7 @@
      "labels": [
       [
        0,
-       109600
+       109300
       ]
      ]
     }
@@ -9647,8 +9680,8 @@
      },
      {
       "view": "ride",
-      "from": 33600,
-      "to": 36600
+      "from": 33000,
+      "to": 35200
      },
      {
       "view": "ride-in",
@@ -9727,8 +9760,8 @@
      },
      {
       "view": "rome",
-      "from": 114500,
-      "to": 116900
+      "from": 113500,
+      "to": 115900
      },
      {
       "view": "canusium",
@@ -9737,8 +9770,8 @@
      },
      {
       "view": "africa",
-      "from": 124800,
-      "to": 128200
+      "from": 125150,
+      "to": 127150
      }
     ],
     "tilt": [
@@ -10026,10 +10059,10 @@
       41.8933203,
       12.4829321
      ],
-     "t": 116300,
+     "t": 115400,
      "labels": [
       [
-       116300,
+       115400,
        119600
       ]
      ],
@@ -10048,7 +10081,7 @@
      "labels": [
       [
        122000,
-       124800
+       125150
       ]
      ],
      "row": "c3-17-scipio-tribune",
@@ -10067,11 +10100,11 @@
       36.1121194,
       9.2858705
      ],
-     "t": 127800,
+     "t": 126400,
      "label": "Scipio",
      "labels": [
       [
-       128200,
+       127100,
        131000
       ]
      ],

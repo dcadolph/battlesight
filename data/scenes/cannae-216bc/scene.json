@@ -1,0 +1,2067 @@
+{
+ "battleId": "cannae-216bc",
+ "version": 1,
+ "frame": [
+  41.31359,
+  16.174126
+ ],
+ "ground": {
+  "low": 0,
+  "high": 80,
+  "exaggeration": 1.8,
+  "modern": true,
+  "heights": "heights",
+  "grass": true,
+  "rivers": "rivers.geojson",
+  "dry": true,
+  "valley": {
+   "url": "valley.png",
+   "corners": [
+    [
+     15.979958,
+     41.385052
+    ],
+    [
+     16.299934,
+     41.385052
+    ],
+    [
+     16.299934,
+     41.220244
+    ],
+    [
+     15.979958,
+     41.220244
+    ]
+   ]
+  },
+  "credit": "Ground as it is today. Armies placed from Polybius and Livy. The exact field is not known. Relief from Mapzen terrain tiles, with Copernicus EU-DEM data funded by the European Union. The survey's noise is evened out on the flat ground, and the modern salt pans by the shore are drawn as plain land. River from OpenStreetMap contributors, Open Database License. The dry summer colors are ours."
+ },
+ "sides": {
+  "r": {
+   "name": "Rome",
+   "color": "#F2B63A"
+  },
+  "c": {
+   "name": "Carthage",
+   "color": "#5E2470"
+  }
+ },
+ "decisive": "the-ring",
+ "span": "216 BC",
+ "chapters": [
+  {
+   "id": "the-river",
+   "day": "216 BC",
+   "title": "The River",
+   "kicker": "Cannae · summer, 216 BC",
+   "clock": [
+    {
+     "at": 0,
+     "text": "216 BC · Summer",
+     "row": "c1-03-harvest"
+    },
+    {
+     "at": 69000,
+     "text": "216 BC · Sunrise",
+     "row": "c1-10-varro-day"
+    },
+    {
+     "at": 80200,
+     "text": "216 BC · Morning",
+     "row": "c1-10-crossing"
+    }
+   ],
+   "endMs": 106000,
+   "sentences": [
+    {
+     "at": 1500,
+     "text": "Two sixteen BC, southern Italy. Hannibal, the general of Carthage, has beaten the Romans in three great battles.",
+     "refs": [
+      {
+       "text": "Hannibal",
+       "person": {
+        "name": "Hannibal",
+        "link": "https://en.wikipedia.org/wiki/Hannibal"
+       }
+      }
+     ]
+    },
+    {
+     "at": 10300,
+     "text": "Carthage is a city across the sea in North Africa, and Rome's rival for empire."
+    },
+    {
+     "at": 16700,
+     "text": "This summer he takes Cannae, a ruined hill town where the Romans kept their grain."
+    },
+    {
+     "at": 23900,
+     "text": "Rome answers with eight legions, Polybius says, more than it has ever put in the field."
+    },
+    {
+     "at": 31300,
+     "text": "With the Italian allies, Polybius counts eighty thousand men on foot and a little over six thousand on horseback."
+    },
+    {
+     "at": 40100,
+     "text": "Hannibal has about half as many on foot. But he has ten thousand horsemen.",
+     "refs": [
+      {
+       "text": "Hannibal",
+       "person": {
+        "name": "Hannibal",
+        "link": "https://en.wikipedia.org/wiki/Hannibal"
+       }
+      }
+     ]
+    },
+    {
+     "at": 47000,
+     "text": "The land here is open, which is just what horsemen want."
+    },
+    {
+     "at": 54100,
+     "text": "The river is the Aufidus, and both armies camp beside it."
+    },
+    {
+     "at": 59600,
+     "text": "Two consuls lead the Romans, on alternate days. Paullus wants to wait for better ground. Varro wants to fight.",
+     "refs": [
+      {
+       "text": "Paullus",
+       "person": {
+        "name": "Lucius Aemilius Paullus",
+        "link": "https://en.wikipedia.org/wiki/Lucius_Aemilius_Paullus_%28consul_219_BC%29"
+       }
+      },
+      {
+       "text": "Varro",
+       "person": {
+        "name": "Gaius Terentius Varro",
+        "link": "https://en.wikipedia.org/wiki/Gaius_Terentius_Varro"
+       }
+      }
+     ]
+    },
+    {
+     "at": 69000,
+     "text": "On August second, by the Roman calendar, the command is Varro's. At sunrise he leads the army across the river.",
+     "credit": "Quadrigarius, quoted by Aulus Gellius",
+     "refs": [
+      {
+       "text": "Varro",
+       "person": {
+        "name": "Gaius Terentius Varro",
+        "link": "https://en.wikipedia.org/wiki/Gaius_Terentius_Varro"
+       }
+      }
+     ]
+    },
+    {
+     "at": 80200,
+     "text": "The Roman horsemen take the side by the river. The allied horsemen take the open side."
+    },
+    {
+     "at": 87700,
+     "text": "Between them stands the infantry, packed closer than usual, each company several times deeper than it is wide."
+    },
+    {
+     "at": 97900,
+     "text": "They face south. Across the plain, Hannibal's army is already coming.",
+     "refs": [
+      {
+       "text": "Hannibal",
+       "person": {
+        "name": "Hannibal",
+        "link": "https://en.wikipedia.org/wiki/Hannibal"
+       }
+      }
+     ]
+    }
+   ],
+   "pieces": [],
+   "places": [
+    {
+     "at": [
+      41.296607,
+      16.151285
+     ],
+     "text": "Cannae",
+     "size": 15,
+     "labels": [
+      [
+       16700,
+       67000
+      ]
+     ]
+    },
+    {
+     "at": [
+      41.335653,
+      16.18306
+     ],
+     "text": "Roman camp",
+     "size": 13,
+     "labels": [
+      [
+       56000,
+       80000
+      ]
+     ]
+    },
+    {
+     "at": [
+      41.321012,
+      16.19074
+     ],
+     "text": "Small Roman camp",
+     "size": 13,
+     "labels": [
+      [
+       56000,
+       80000
+      ]
+     ]
+    },
+    {
+     "at": [
+      41.319782,
+      16.165366
+     ],
+     "text": "Hannibal's camp",
+     "size": 13,
+     "labels": [
+      [
+       56000,
+       68500
+      ]
+     ]
+    }
+   ],
+   "names": [
+    {
+     "kind": "river",
+     "a": [
+      41.30703,
+      16.1484
+     ],
+     "b": [
+      41.31207,
+      16.16517
+     ],
+     "text": "Aufidus",
+     "labels": [
+      [
+       47000,
+       67600
+      ]
+     ]
+    },
+    {
+     "kind": "river",
+     "a": [
+      41.31202,
+      16.16708
+     ],
+     "b": [
+      41.31922,
+      16.17593
+     ],
+     "text": "Aufidus",
+     "labels": [
+      [
+       67800,
+       106000
+      ]
+     ]
+    }
+   ],
+   "note": "Where was this fought? Most follow Polybius to the south bank, below the hill, where Johannes Kromayer placed it in 1912. Peter Connolly and Adrian Goldsworthy think the river ran farther north then, and put the fight closer under the hill. Earlier writers chose the other bank. Nobody has found the field. The river on this map is today's Ofanto. The pale band is the flat ground it could have run on, drawn by us from the heights. How many Romans? Livy found that the writers before him disagreed so much that he would not swear to any figure. The highest was 87,200. Ten thousand of the Roman foot were left in camp. Where the camps and crossings lay is ours, by the words of Polybius and Livy. The day comes from Quadrigarius and Rome's own calendar, which had drifted from the sun's year. The open side is our name for the wing away from the river. Was it Varro's fault? Polybius and Livy both blame him. Yozan Mosig argues that Paullus may have held command, and that Polybius had reason to protect the family. Polybius has both consuls of the year before die in the center. Livy says that one of them had already gone home to Rome, for his age.",
+   "camera": {
+    "views": {
+     "valley": {
+      "top": {
+       "c": [
+        16.165,
+        41.318
+       ],
+       "z": 12.28,
+       "p": 0,
+       "b": 0,
+       "n": 0.9,
+       "m": 1
+      },
+      "tilt": {
+       "c": [
+        16.165,
+        41.318
+       ],
+       "z": 12.28,
+       "p": 0,
+       "b": 0,
+       "n": 0.9,
+       "m": 1
+      }
+     },
+     "valley-near": {
+      "top": {
+       "c": [
+        16.163,
+        41.313
+       ],
+       "z": 12.44,
+       "p": 0,
+       "b": 0,
+       "n": 0.9,
+       "m": 1
+      },
+      "tilt": {
+       "c": [
+        16.163,
+        41.313
+       ],
+       "z": 12.44,
+       "p": 0,
+       "b": 0,
+       "n": 0.9,
+       "m": 1
+      }
+     },
+     "hill": {
+      "top": {
+       "c": [
+        16.164628,
+        41.30206
+       ],
+       "z": 13.69,
+       "p": 0,
+       "b": 37.5,
+       "nc": [
+        16.168522,
+        41.306617
+       ],
+       "n": 0.65
+      },
+      "tilt": {
+       "c": [
+        16.164628,
+        41.30206
+       ],
+       "z": 13.69,
+       "p": 45,
+       "b": 37.5,
+       "nc": [
+        16.168522,
+        41.306617
+       ],
+       "n": 0.65
+      }
+     },
+     "hill-near": {
+      "top": {
+       "c": [
+        16.164628,
+        41.30206
+       ],
+       "z": 13.86,
+       "p": 0,
+       "b": 37.5,
+       "nc": [
+        16.169076,
+        41.306865
+       ],
+       "n": 0.65
+      },
+      "tilt": {
+       "c": [
+        16.164628,
+        41.30206
+       ],
+       "z": 13.86,
+       "p": 45,
+       "b": 37.5,
+       "nc": [
+        16.169076,
+        41.306865
+       ],
+       "n": 0.65
+      }
+     },
+     "plain": {
+      "top": {
+       "c": [
+        16.183946,
+        41.30622
+       ],
+       "z": 14.6,
+       "p": 0,
+       "b": 37.5,
+       "n": 0.7
+      },
+      "tilt": {
+       "c": [
+        16.183946,
+        41.30622
+       ],
+       "z": 14.6,
+       "p": 48,
+       "b": 37.5,
+       "n": 0.7
+      }
+     },
+     "camps": {
+      "top": {
+       "c": [
+        16.172672,
+        41.310686
+       ],
+       "z": 12.76,
+       "p": 0,
+       "b": 37.5,
+       "n": 0.36,
+       "m": 0.5
+      },
+      "tilt": {
+       "c": [
+        16.172672,
+        41.310686
+       ],
+       "z": 12.76,
+       "p": 0,
+       "b": 37.5,
+       "n": 0.36,
+       "m": 0.5
+      }
+     },
+     "camps-near": {
+      "top": {
+       "c": [
+        16.172672,
+        41.310686
+       ],
+       "z": 12.82,
+       "p": 0,
+       "b": 37.5,
+       "n": 0.36,
+       "m": 0.5
+      },
+      "tilt": {
+       "c": [
+        16.172672,
+        41.310686
+       ],
+       "z": 12.82,
+       "p": 0,
+       "b": 37.5,
+       "n": 0.36,
+       "m": 0.5
+      }
+     },
+     "crossing": {
+      "top": {
+       "c": [
+        16.184286,
+        41.321335
+       ],
+       "z": 14.69,
+       "p": 0,
+       "b": 37.5,
+       "n": 0.8
+      },
+      "tilt": {
+       "c": [
+        16.184286,
+        41.321335
+       ],
+       "z": 14.69,
+       "p": 40,
+       "b": 37.5,
+       "n": 0.8
+      }
+     },
+     "line": {
+      "top": {
+       "c": [
+        16.188328,
+        41.306525
+       ],
+       "z": 14.17,
+       "p": 0,
+       "b": 37.5,
+       "n": 1.05,
+       "m": 1
+      },
+      "tilt": {
+       "c": [
+        16.188328,
+        41.306525
+       ],
+       "z": 14.17,
+       "p": 0,
+       "b": 37.5,
+       "n": 1.05,
+       "m": 1
+      }
+     },
+     "front": {
+      "top": {
+       "c": [
+        16.186383,
+        41.309349
+       ],
+       "z": 16.88,
+       "p": 0,
+       "b": 37.5,
+       "n": 0.6
+      },
+      "tilt": {
+       "c": [
+        16.186383,
+        41.309349
+       ],
+       "z": 16.88,
+       "p": 52,
+       "b": 37.5,
+       "n": 0.6
+      }
+     },
+     "front-along": {
+      "top": {
+       "c": [
+        16.190179,
+        41.307158
+       ],
+       "z": 16.77,
+       "p": 0,
+       "b": 37.5,
+       "n": 0.6
+      },
+      "tilt": {
+       "c": [
+        16.190179,
+        41.307158
+       ],
+       "z": 16.77,
+       "p": 52,
+       "b": 37.5,
+       "n": 0.6
+      }
+     },
+     "south": {
+      "top": {
+       "c": [
+        16.184847,
+        41.305699
+       ],
+       "z": 14.3,
+       "p": 0,
+       "b": 217.5,
+       "n": 0.8
+      },
+      "tilt": {
+       "c": [
+        16.184847,
+        41.305699
+       ],
+       "z": 14.3,
+       "p": 50,
+       "b": 217.5,
+       "n": 0.8
+      }
+     },
+     "hill-near-1": {
+      "top": {
+       "c": [
+        16.164628,
+        41.30206
+       ],
+       "z": 13.747,
+       "p": 0.0,
+       "b": 37.5,
+       "nc": [
+        16.168708,
+        41.3067
+       ],
+       "n": 0.65
+      },
+      "tilt": {
+       "c": [
+        16.164628,
+        41.30206
+       ],
+       "z": 13.747,
+       "p": 45.0,
+       "b": 37.5,
+       "nc": [
+        16.168708,
+        41.3067
+       ],
+       "n": 0.65
+      }
+     },
+     "hill-near-2": {
+      "top": {
+       "c": [
+        16.164628,
+        41.30206
+       ],
+       "z": 13.815,
+       "p": 0.0,
+       "b": 37.5,
+       "nc": [
+        16.168928,
+        41.306799
+       ],
+       "n": 0.65
+      },
+      "tilt": {
+       "c": [
+        16.164628,
+        41.30206
+       ],
+       "z": 13.815,
+       "p": 45.0,
+       "b": 37.5,
+       "nc": [
+        16.168928,
+        41.306799
+       ],
+       "n": 0.65
+      }
+     }
+    },
+    "beats": [
+     {
+      "view": "valley",
+      "t": 0
+     },
+     {
+      "view": "valley-near",
+      "from": 1500,
+      "to": 10300
+     },
+     {
+      "view": "hill",
+      "from": 13600,
+      "to": 16900
+     },
+     {
+      "view": "hill-near-1",
+      "from": 23900,
+      "to": 31300
+     },
+     {
+      "view": "hill-near-2",
+      "from": 31300,
+      "to": 40100
+     },
+     {
+      "view": "hill-near",
+      "from": 40100,
+      "to": 46000
+     },
+     {
+      "view": "plain",
+      "from": 47000,
+      "to": 50000
+     },
+     {
+      "view": "camps",
+      "from": 53400,
+      "to": 56400
+     },
+     {
+      "view": "camps-near",
+      "from": 59600,
+      "to": 67400
+     },
+     {
+      "view": "crossing",
+      "from": 68200,
+      "to": 71200
+     },
+     {
+      "view": "line",
+      "from": 79200,
+      "to": 82200
+     },
+     {
+      "view": "front",
+      "from": 86800,
+      "to": 89800
+     },
+     {
+      "view": "front-along",
+      "from": 89800,
+      "to": 94500
+     },
+     {
+      "view": "south",
+      "from": 95700,
+      "to": 99700
+     }
+    ],
+    "tilt": [
+     {
+      "in": [
+       0,
+       0
+      ],
+      "out": [
+       106000,
+       106000
+      ]
+     }
+    ],
+    "narrow": 0.8
+   }
+  },
+  {
+   "id": "the-crescent",
+   "day": "216 BC",
+   "title": "The Crescent",
+   "kicker": "Cannae · the morning",
+   "clock": [
+    {
+     "at": 0,
+     "text": "216 BC · Morning",
+     "row": "c2-01-livy-daybreak"
+    }
+   ],
+   "endMs": 106000,
+   "sentences": [
+    {
+     "at": 1500,
+     "text": "Hannibal crosses at two places and draws up facing them.",
+     "refs": [
+      {
+       "text": "Hannibal",
+       "person": {
+        "name": "Hannibal",
+        "link": "https://en.wikipedia.org/wiki/Hannibal"
+       }
+      }
+     ]
+    },
+    {
+     "at": 6300,
+     "text": "By the river stand his Spanish and Gallic horsemen, under Hasdrubal.",
+     "refs": [
+      {
+       "text": "Hasdrubal",
+       "person": {
+        "name": "Hasdrubal",
+        "link": "https://en.wikipedia.org/wiki/Hasdrubal_%28quartermaster%29"
+       }
+      }
+     ]
+    },
+    {
+     "at": 11700,
+     "text": "On the open side ride the Numidians, light horsemen from North Africa."
+    },
+    {
+     "at": 17500,
+     "text": "In the middle, company by company, stand Gauls, bare to the waist, and Spaniards in white edged with purple."
+    },
+    {
+     "at": 26800,
+     "text": "At each end he holds back his African infantry, wearing armor taken from the Romans."
+    },
+    {
+     "at": 34000,
+     "text": "Then he leads the middle forward, until his line bends toward the Romans like a crescent moon."
+    },
+    {
+     "at": 44500,
+     "text": "Slingers and spearmen open the fight, and neither side gains."
+    },
+    {
+     "at": 49500,
+     "text": "The wind, Livy says, is throwing dust in the Romans' faces."
+    },
+    {
+     "at": 54800,
+     "text": "Along the river, Livy says, there is no room to turn. The horsemen crash together, drag each other down, and fight on foot."
+    },
+    {
+     "at": 64900,
+     "text": "Hasdrubal's men kill most of the Romans there and chase the rest along the bank.",
+     "refs": [
+      {
+       "text": "Hasdrubal",
+       "person": {
+        "name": "Hasdrubal",
+        "link": "https://en.wikipedia.org/wiki/Hasdrubal_%28quartermaster%29"
+       }
+      }
+     ]
+    },
+    {
+     "at": 71600,
+     "text": "Now the infantry meets. For a while the Gauls and Spaniards hold."
+    },
+    {
+     "at": 78600,
+     "text": "Then the weight of the Romans tells, and the middle gives ground."
+    },
+    {
+     "at": 85400,
+     "text": "The bow goes flat, Livy says. Then it bends the other way."
+    },
+    {
+     "at": 92600,
+     "text": "The Romans press in after them, crowding toward the middle."
+    },
+    {
+     "at": 98700,
+     "text": "On either side, the African infantry has not yet fought."
+    }
+   ],
+   "pieces": [],
+   "places": [
+    {
+     "at": [
+      41.296607,
+      16.151285
+     ],
+     "text": "Cannae",
+     "size": 14,
+     "labels": [
+      [
+       0,
+       6000
+      ]
+     ]
+    }
+   ],
+   "names": [
+    {
+     "kind": "river",
+     "a": [
+      41.3121,
+      16.16621
+     ],
+     "b": [
+      41.32619,
+      16.18281
+     ],
+     "text": "Aufidus"
+    }
+   ],
+   "note": "Where was this fought? Most follow Polybius to the south bank, below the hill, where Johannes Kromayer placed it in 1912. Peter Connolly and Adrian Goldsworthy think the river ran farther north then, and put the fight closer under the hill. Earlier writers chose the other bank. Nobody has found the field. The river on this map is today's Ofanto. The pale band is the flat ground it could have run on, drawn by us from the heights. The wind: Livy, Plutarch and Appian have dust blow in Roman faces. Polybius does not mention wind. Who led the Numidians? Polybius says Hanno, and Livy says Maharbal. That Numidians were light horsemen from North Africa comes from other parts of the two histories. Livy has the Gauls bare to the waist, and Polybius has them naked. The depth of the bow is ours. Polybius has the middle hold for a short time, and Livy for a long one. The way of the chase along the bank is ours. The five hundred: Livy tells of Numidians who pretended to desert, hid swords, and struck the Romans from behind. Polybius does not mention them, and we leave it out.",
+   "camera": {
+    "views": {
+     "both": {
+      "top": {
+       "c": [
+        16.186309,
+        41.305876
+       ],
+       "z": 14.08,
+       "p": 0,
+       "b": 37.5,
+       "n": 1.05,
+       "m": 1
+      },
+      "tilt": {
+       "c": [
+        16.186309,
+        41.305876
+       ],
+       "z": 14.08,
+       "p": 0,
+       "b": 37.5,
+       "n": 1.05,
+       "m": 1
+      }
+     },
+     "river-end": {
+      "top": {
+       "c": [
+        16.178473,
+        41.308245
+       ],
+       "z": 14.99,
+       "p": 0,
+       "b": 37.5,
+       "n": 0.8
+      },
+      "tilt": {
+       "c": [
+        16.178473,
+        41.308245
+       ],
+       "z": 14.99,
+       "p": 42,
+       "b": 37.5,
+       "n": 0.8
+      }
+     },
+     "open-end": {
+      "top": {
+       "c": [
+        16.194603,
+        41.298932
+       ],
+       "z": 14.94,
+       "p": 0,
+       "b": 37.5,
+       "n": 0.8
+      },
+      "tilt": {
+       "c": [
+        16.194603,
+        41.298932
+       ],
+       "z": 14.94,
+       "p": 42,
+       "b": 37.5,
+       "n": 0.8
+      }
+     },
+     "middle": {
+      "top": {
+       "c": [
+        16.181068,
+        41.304138
+       ],
+       "z": 16.52,
+       "p": 0,
+       "b": 37.5,
+       "n": 0.6
+      },
+      "tilt": {
+       "c": [
+        16.181068,
+        41.304138
+       ],
+       "z": 16.52,
+       "p": 50,
+       "b": 37.5,
+       "n": 0.6
+      }
+     },
+     "ends": {
+      "top": {
+       "c": [
+        16.182153,
+        41.303058
+       ],
+       "z": 14.94,
+       "p": 0,
+       "b": 37.5,
+       "n": 1.1,
+       "m": 1
+      },
+      "tilt": {
+       "c": [
+        16.182153,
+        41.303058
+       ],
+       "z": 14.94,
+       "p": 40,
+       "b": 37.5,
+       "n": 1.1,
+       "m": 1
+      }
+     },
+     "bow": {
+      "top": {
+       "c": [
+        16.184847,
+        41.305699
+       ],
+       "z": 14.94,
+       "p": 0,
+       "b": 37.5,
+       "n": 1.1,
+       "m": 1
+      },
+      "tilt": {
+       "c": [
+        16.184847,
+        41.305699
+       ],
+       "z": 14.94,
+       "p": 0,
+       "b": 37.5,
+       "n": 1.1,
+       "m": 1
+      }
+     },
+     "space": {
+      "top": {
+       "c": [
+        16.18623,
+        41.307056
+       ],
+       "z": 15.17,
+       "p": 0,
+       "b": 37.5,
+       "n": 0.9
+      },
+      "tilt": {
+       "c": [
+        16.18623,
+        41.307056
+       ],
+       "z": 15.17,
+       "p": 35,
+       "b": 37.5,
+       "n": 0.9
+      }
+     },
+     "space-near": {
+      "top": {
+       "c": [
+        16.186376,
+        41.307198
+       ],
+       "z": 15.3,
+       "p": 0,
+       "b": 37.5,
+       "n": 0.9
+      },
+      "tilt": {
+       "c": [
+        16.186376,
+        41.307198
+       ],
+       "z": 15.3,
+       "p": 35,
+       "b": 37.5,
+       "n": 0.9
+      }
+     },
+     "river-fight": {
+      "top": {
+       "c": [
+        16.177264,
+        41.312232
+       ],
+       "z": 15.99,
+       "p": 0,
+       "b": 37.5,
+       "n": 0.7
+      },
+      "tilt": {
+       "c": [
+        16.177264,
+        41.312232
+       ],
+       "z": 15.99,
+       "p": 42,
+       "b": 37.5,
+       "n": 0.7
+      }
+     },
+     "bank": {
+      "top": {
+       "c": [
+        16.184584,
+        41.317193
+       ],
+       "z": 14.99,
+       "p": 0,
+       "b": 37.5,
+       "n": 0.8
+      },
+      "tilt": {
+       "c": [
+        16.184584,
+        41.317193
+       ],
+       "z": 14.99,
+       "p": 40,
+       "b": 37.5,
+       "n": 0.8
+      }
+     },
+     "press": {
+      "top": {
+       "c": [
+        16.182881,
+        41.303772
+       ],
+       "z": 14.83,
+       "p": 0,
+       "b": 37.5,
+       "n": 1.1,
+       "m": 1
+      },
+      "tilt": {
+       "c": [
+        16.182881,
+        41.303772
+       ],
+       "z": 14.83,
+       "p": 0,
+       "b": 37.5,
+       "n": 1.1,
+       "m": 1
+      }
+     },
+     "press-end": {
+      "top": {
+       "c": [
+        16.181862,
+        41.302772
+       ],
+       "z": 14.99,
+       "p": 0,
+       "b": 37.5,
+       "n": 1.1,
+       "m": 1
+      },
+      "tilt": {
+       "c": [
+        16.181862,
+        41.302772
+       ],
+       "z": 14.99,
+       "p": 0,
+       "b": 37.5,
+       "n": 1.1,
+       "m": 1
+      }
+     },
+     "press-end-1": {
+      "top": {
+       "c": [
+        16.182619,
+        41.303514
+       ],
+       "z": 14.871,
+       "p": 0.0,
+       "b": 37.5,
+       "n": 1.1,
+       "m": 1.0
+      },
+      "tilt": {
+       "c": [
+        16.182619,
+        41.303514
+       ],
+       "z": 14.871,
+       "p": 0.0,
+       "b": 37.5,
+       "n": 1.1,
+       "m": 1.0
+      }
+     },
+     "press-end-2": {
+      "top": {
+       "c": [
+        16.182341,
+        41.303242
+       ],
+       "z": 14.915,
+       "p": 0.0,
+       "b": 37.5,
+       "n": 1.1,
+       "m": 1.0
+      },
+      "tilt": {
+       "c": [
+        16.182341,
+        41.303242
+       ],
+       "z": 14.915,
+       "p": 0.0,
+       "b": 37.5,
+       "n": 1.1,
+       "m": 1.0
+      }
+     },
+     "press-end-3": {
+      "top": {
+       "c": [
+        16.182105,
+        41.303011
+       ],
+       "z": 14.952,
+       "p": 0.0,
+       "b": 37.5,
+       "n": 1.1,
+       "m": 1.0
+      },
+      "tilt": {
+       "c": [
+        16.182105,
+        41.303011
+       ],
+       "z": 14.952,
+       "p": 0.0,
+       "b": 37.5,
+       "n": 1.1,
+       "m": 1.0
+      }
+     }
+    },
+    "beats": [
+     {
+      "view": "both",
+      "t": 0
+     },
+     {
+      "view": "river-end",
+      "from": 5400,
+      "to": 8000
+     },
+     {
+      "view": "open-end",
+      "from": 11000,
+      "to": 14000
+     },
+     {
+      "view": "middle",
+      "from": 16800,
+      "to": 19600
+     },
+     {
+      "view": "ends",
+      "from": 26000,
+      "to": 29000
+     },
+     {
+      "view": "bow",
+      "from": 33000,
+      "to": 35600
+     },
+     {
+      "view": "space",
+      "from": 43600,
+      "to": 46200
+     },
+     {
+      "view": "space-near",
+      "from": 49500,
+      "to": 53800
+     },
+     {
+      "view": "river-fight",
+      "from": 54000,
+      "to": 56600
+     },
+     {
+      "view": "bank",
+      "from": 65000,
+      "to": 68000
+     },
+     {
+      "view": "press",
+      "from": 70600,
+      "to": 73600
+     },
+     {
+      "view": "press-end-1",
+      "from": 78600,
+      "to": 85400
+     },
+     {
+      "view": "press-end-2",
+      "from": 85400,
+      "to": 92600
+     },
+     {
+      "view": "press-end-3",
+      "from": 92600,
+      "to": 98700
+     },
+     {
+      "view": "press-end",
+      "from": 98700,
+      "to": 105000
+     }
+    ],
+    "tilt": [
+     {
+      "in": [
+       0,
+       0
+      ],
+      "out": [
+       106000,
+       106000
+      ]
+     }
+    ],
+    "narrow": 0.8
+   }
+  },
+  {
+   "id": "the-ring",
+   "day": "216 BC",
+   "title": "The Ring",
+   "kicker": "Cannae · the ring closes",
+   "clock": [
+    {
+     "at": 0,
+     "text": "216 BC · Later that day",
+     "row": "c3-12-hours"
+    },
+    {
+     "at": 86800,
+     "text": "216 BC · Toward evening",
+     "row": "c3-12-hours"
+    },
+    {
+     "at": 92800,
+     "text": "216 BC · After",
+     "row": "c3-13-dead-polybius"
+    }
+   ],
+   "endMs": 131000,
+   "sentences": [
+    {
+     "at": 1500,
+     "text": "The Romans have pushed so far in that there are Africans on both sides of them."
+    },
+    {
+     "at": 9000,
+     "text": "The Africans turn inward and strike."
+    },
+    {
+     "at": 15000,
+     "text": "Hannibal had planned it so, Polybius says.",
+     "refs": [
+      {
+       "text": "Hannibal",
+       "person": {
+        "name": "Hannibal",
+        "link": "https://en.wikipedia.org/wiki/Hannibal"
+       }
+      }
+     ]
+    },
+    {
+     "at": 18800,
+     "text": "The Roman line comes apart. Men turn to face whatever is hitting them, alone or by companies."
+    },
+    {
+     "at": 26900,
+     "text": "On the open side, the Numidians have kept the allied horsemen busy, striking and pulling away."
+    },
+    {
+     "at": 34500,
+     "text": "Now Hasdrubal crosses from the river side to the other wing.",
+     "refs": [
+      {
+       "text": "Hasdrubal",
+       "person": {
+        "name": "Hasdrubal",
+        "link": "https://en.wikipedia.org/wiki/Hasdrubal_%28quartermaster%29"
+       }
+      }
+     ]
+    },
+    {
+     "at": 43300,
+     "text": "The allied horsemen see him coming and run. Varro, who leads them, gets away.",
+     "refs": [
+      {
+       "text": "Varro",
+       "person": {
+        "name": "Gaius Terentius Varro",
+        "link": "https://en.wikipedia.org/wiki/Gaius_Terentius_Varro"
+       }
+      }
+     ]
+    },
+    {
+     "at": 51100,
+     "text": "Hasdrubal leaves the chase to the Numidians, and turns on the back of the legions.",
+     "refs": [
+      {
+       "text": "Hasdrubal",
+       "person": {
+        "name": "Hasdrubal",
+        "link": "https://en.wikipedia.org/wiki/Hasdrubal_%28quartermaster%29"
+       }
+      }
+     ]
+    },
+    {
+     "at": 60500,
+     "text": "The ring is closed."
+    },
+    {
+     "at": 64600,
+     "text": "Paullus has ridden to the middle to fight beside his men. He is killed there.",
+     "refs": [
+      {
+       "text": "Paullus",
+       "person": {
+        "name": "Lucius Aemilius Paullus",
+        "link": "https://en.wikipedia.org/wiki/Lucius_Aemilius_Paullus_%28consul_219_BC%29"
+       }
+      }
+     ]
+    },
+    {
+     "at": 72500,
+     "text": "The men on the outside fall, and the circle draws in, and draws in again."
+    },
+    {
+     "at": 80200,
+     "text": "Some break out. By either writer's count, thousands get away."
+    },
+    {
+     "at": 86800,
+     "text": "Appian says it began in the morning and ended toward evening."
+    },
+    {
+     "at": 92800,
+     "text": "Polybius counts about seventy thousand Roman foot soldiers dead. Livy counts about forty-eight thousand dead in all."
+    },
+    {
+     "at": 102000,
+     "text": "Hannibal lost nearly six thousand men, by Polybius, or eight thousand, by Livy.",
+     "refs": [
+      {
+       "text": "Hannibal",
+       "person": {
+        "name": "Hannibal",
+        "link": "https://en.wikipedia.org/wiki/Hannibal"
+       }
+      }
+     ]
+    },
+    {
+     "at": 109300,
+     "text": "After Cannae, much of southern Italy went over to Hannibal.",
+     "refs": [
+      {
+       "text": "Hannibal",
+       "person": {
+        "name": "Hannibal",
+        "link": "https://en.wikipedia.org/wiki/Hannibal"
+       }
+      }
+     ]
+    },
+    {
+     "at": 114500,
+     "text": "In Rome, Livy says, no one spoke of peace."
+    },
+    {
+     "at": 119600,
+     "text": "One of the officers who got away was a young man named Scipio. Years later, in Africa, he beat Hannibal.",
+     "refs": [
+      {
+       "text": "Hannibal",
+       "person": {
+        "name": "Hannibal",
+        "link": "https://en.wikipedia.org/wiki/Hannibal"
+       }
+      },
+      {
+       "text": "Scipio",
+       "person": {
+        "name": "Scipio Africanus",
+        "link": "https://en.wikipedia.org/wiki/Scipio_Africanus"
+       }
+      }
+     ]
+    }
+   ],
+   "pieces": [],
+   "places": [
+    {
+     "at": [
+      41.296607,
+      16.151285
+     ],
+     "text": "Cannae",
+     "size": 14,
+     "labels": [
+      [
+       92800,
+       131000
+      ]
+     ]
+    }
+   ],
+   "names": [
+    {
+     "kind": "river",
+     "a": [
+      41.3121,
+      16.16621
+     ],
+     "b": [
+      41.32619,
+      16.18281
+     ],
+     "text": "Aufidus"
+    }
+   ],
+   "note": "Where was this fought? Most follow Polybius to the south bank, below the hill, where Johannes Kromayer placed it in 1912. Peter Connolly and Adrian Goldsworthy think the river ran farther north then, and put the fight closer under the hill. Earlier writers chose the other bank. Nobody has found the field. The river on this map is today's Ofanto. The pale band is the flat ground it could have run on, drawn by us from the heights. Who closed the ring? Polybius says Hasdrubal's horsemen, charging the rear at many points. Livy says the Africans' two wings stretched round and met behind the Romans. Martin Samuels doubts that the horsemen were enough to seal it. Hasdrubal's way behind the Romans is ours, after modern writers. Polybius calls the trap a plan, and also says the moment showed the Africans what to do. How Paullus died: Polybius has him fighting in the center, covered with wounds. Livy has him hurt by a sling stone early on, then sitting on a boulder, refusing a horse. How many died? Polybius has about 70,000 Roman foot killed and 10,000 taken. Livy has 45,500 foot and 2,700 horse killed, which we add up. Appian and Plutarch say 50,000. Polybius's own figures add up to more men than he put on the field. Hannibal's dead: Polybius has 4,000 Gauls, 1,500 Spaniards and Africans, and about 200 horsemen, which we add up. Livy has as many as 8,000. Appian alone gives the hours. When Varro came home, Livy says, Rome thanked him for not despairing.",
+   "camera": {
+    "views": {
+     "pocket": {
+      "top": {
+       "c": [
+        16.181425,
+        41.302344
+       ],
+       "z": 15.17,
+       "p": 0,
+       "b": 37.5,
+       "n": 1.1,
+       "m": 1
+      },
+      "tilt": {
+       "c": [
+        16.181425,
+        41.302344
+       ],
+       "z": 15.17,
+       "p": 0,
+       "b": 37.5,
+       "n": 1.1,
+       "m": 1
+      }
+     },
+     "pocket-in": {
+      "top": {
+       "c": [
+        16.181279,
+        41.302201
+       ],
+       "z": 15.23,
+       "p": 0,
+       "b": 37.5,
+       "n": 1.1,
+       "m": 1
+      },
+      "tilt": {
+       "c": [
+        16.181279,
+        41.302201
+       ],
+       "z": 15.23,
+       "p": 0,
+       "b": 37.5,
+       "n": 1.1,
+       "m": 1
+      }
+     },
+     "flank": {
+      "top": {
+       "c": [
+        16.175276,
+        41.305554
+       ],
+       "z": 16.44,
+       "p": 0,
+       "b": 37.5,
+       "n": 0.6
+      },
+      "tilt": {
+       "c": [
+        16.175276,
+        41.305554
+       ],
+       "z": 16.44,
+       "p": 48,
+       "b": 37.5,
+       "n": 0.6
+      }
+     },
+     "open": {
+      "top": {
+       "c": [
+        16.199707,
+        41.299502
+       ],
+       "z": 15.44,
+       "p": 0,
+       "b": 37.5,
+       "n": 0.8
+      },
+      "tilt": {
+       "c": [
+        16.199707,
+        41.299502
+       ],
+       "z": 15.44,
+       "p": 40,
+       "b": 37.5,
+       "n": 0.8
+      }
+     },
+     "ride": {
+      "top": {
+       "c": [
+        16.19113,
+        41.305134
+       ],
+       "z": 14.17,
+       "p": 0,
+       "b": 37.5,
+       "n": 1.05,
+       "m": 1
+      },
+      "tilt": {
+       "c": [
+        16.19113,
+        41.305134
+       ],
+       "z": 14.17,
+       "p": 0,
+       "b": 37.5,
+       "n": 1.05,
+       "m": 1
+      }
+     },
+     "ride-in": {
+      "top": {
+       "c": [
+        16.191823,
+        41.305075
+       ],
+       "z": 14.23,
+       "p": 0,
+       "b": 37.5,
+       "n": 1.05,
+       "m": 1
+      },
+      "tilt": {
+       "c": [
+        16.191823,
+        41.305075
+       ],
+       "z": 14.23,
+       "p": 0,
+       "b": 37.5,
+       "n": 1.05,
+       "m": 1
+      }
+     },
+     "rear": {
+      "top": {
+       "c": [
+        16.187266,
+        41.304302
+       ],
+       "z": 14.94,
+       "p": 0,
+       "b": 37.5,
+       "n": 0.9
+      },
+      "tilt": {
+       "c": [
+        16.187266,
+        41.304302
+       ],
+       "z": 14.94,
+       "p": 38,
+       "b": 37.5,
+       "n": 0.9
+      }
+     },
+     "ring": {
+      "top": {
+       "c": [
+        16.180114,
+        41.301059
+       ],
+       "z": 15.3,
+       "p": 0,
+       "b": 37.5,
+       "n": 1.0,
+       "m": 1
+      },
+      "tilt": {
+       "c": [
+        16.180114,
+        41.301059
+       ],
+       "z": 15.3,
+       "p": 0,
+       "b": 37.5,
+       "n": 1.0,
+       "m": 1
+      }
+     },
+     "ring-end": {
+      "top": {
+       "c": [
+        16.179969,
+        41.300916
+       ],
+       "z": 15.56,
+       "p": 0,
+       "b": 37.5,
+       "n": 1.0,
+       "m": 1
+      },
+      "tilt": {
+       "c": [
+        16.179969,
+        41.300916
+       ],
+       "z": 15.56,
+       "p": 0,
+       "b": 37.5,
+       "n": 1.0,
+       "m": 1
+      }
+     },
+     "after": {
+      "top": {
+       "c": [
+        16.180923,
+        41.303995
+       ],
+       "z": 14.3,
+       "p": 0,
+       "b": 37.5,
+       "n": 1.0,
+       "m": 1
+      },
+      "tilt": {
+       "c": [
+        16.180923,
+        41.303995
+       ],
+       "z": 14.3,
+       "p": 0,
+       "b": 37.5,
+       "n": 1.0,
+       "m": 1
+      }
+     },
+     "after-wide": {
+      "top": {
+       "c": [
+        16.176686,
+        41.308709
+       ],
+       "z": 13.37,
+       "p": 0,
+       "b": 37.5,
+       "n": 1.0,
+       "m": 1
+      },
+      "tilt": {
+       "c": [
+        16.176686,
+        41.308709
+       ],
+       "z": 13.37,
+       "p": 0,
+       "b": 37.5,
+       "n": 1.0,
+       "m": 1
+      }
+     },
+     "valley": {
+      "top": {
+       "c": [
+        16.165,
+        41.318
+       ],
+       "z": 12.28,
+       "p": 0,
+       "b": 37.5,
+       "n": 0.9,
+       "m": 1
+      },
+      "tilt": {
+       "c": [
+        16.165,
+        41.318
+       ],
+       "z": 12.28,
+       "p": 0,
+       "b": 37.5,
+       "n": 0.9,
+       "m": 1
+      }
+     },
+     "valley-near": {
+      "top": {
+       "c": [
+        16.163,
+        41.313
+       ],
+       "z": 12.44,
+       "p": 0,
+       "b": 37.5,
+       "n": 0.9,
+       "m": 1
+      },
+      "tilt": {
+       "c": [
+        16.163,
+        41.313
+       ],
+       "z": 12.44,
+       "p": 0,
+       "b": 37.5,
+       "n": 0.9,
+       "m": 1
+      }
+     },
+     "pocket-in-1": {
+      "top": {
+       "c": [
+        16.181357,
+        41.302277
+       ],
+       "z": 15.198,
+       "p": 0.0,
+       "b": 37.5,
+       "n": 1.1,
+       "m": 1.0
+      },
+      "tilt": {
+       "c": [
+        16.181357,
+        41.302277
+       ],
+       "z": 15.198,
+       "p": 0.0,
+       "b": 37.5,
+       "n": 1.1,
+       "m": 1.0
+      }
+     },
+     "pocket-in-2": {
+      "top": {
+       "c": [
+        16.181303,
+        41.302224
+       ],
+       "z": 15.22,
+       "p": 0.0,
+       "b": 37.5,
+       "n": 1.1,
+       "m": 1.0
+      },
+      "tilt": {
+       "c": [
+        16.181303,
+        41.302224
+       ],
+       "z": 15.22,
+       "p": 0.0,
+       "b": 37.5,
+       "n": 1.1,
+       "m": 1.0
+      }
+     },
+     "ring-end-1": {
+      "top": {
+       "c": [
+        16.180071,
+        41.301017
+       ],
+       "z": 15.377,
+       "p": 0.0,
+       "b": 37.5,
+       "n": 1.0,
+       "m": 1.0
+      },
+      "tilt": {
+       "c": [
+        16.180071,
+        41.301017
+       ],
+       "z": 15.377,
+       "p": 0.0,
+       "b": 37.5,
+       "n": 1.0,
+       "m": 1.0
+      }
+     },
+     "ring-end-2": {
+      "top": {
+       "c": [
+        16.18003,
+        41.300976
+       ],
+       "z": 15.451,
+       "p": 0.0,
+       "b": 37.5,
+       "n": 1.0,
+       "m": 1.0
+      },
+      "tilt": {
+       "c": [
+        16.18003,
+        41.300976
+       ],
+       "z": 15.451,
+       "p": 0.0,
+       "b": 37.5,
+       "n": 1.0,
+       "m": 1.0
+      }
+     },
+     "ring-end-3": {
+      "top": {
+       "c": [
+        16.179994,
+        41.300941
+       ],
+       "z": 15.515,
+       "p": 0.0,
+       "b": 37.5,
+       "n": 1.0,
+       "m": 1.0
+      },
+      "tilt": {
+       "c": [
+        16.179994,
+        41.300941
+       ],
+       "z": 15.515,
+       "p": 0.0,
+       "b": 37.5,
+       "n": 1.0,
+       "m": 1.0
+      }
+     },
+     "valley-near-1": {
+      "top": {
+       "c": [
+        16.164342,
+        41.316355
+       ],
+       "z": 12.333,
+       "p": 0.0,
+       "b": 37.5,
+       "n": 0.9,
+       "m": 1.0
+      },
+      "tilt": {
+       "c": [
+        16.164342,
+        41.316355
+       ],
+       "z": 12.333,
+       "p": 0.0,
+       "b": 37.5,
+       "n": 0.9,
+       "m": 1.0
+      }
+     }
+    },
+    "beats": [
+     {
+      "view": "pocket",
+      "t": 0
+     },
+     {
+      "view": "pocket-in-1",
+      "from": 1500,
+      "to": 9000
+     },
+     {
+      "view": "pocket-in-2",
+      "from": 9000,
+      "to": 15000
+     },
+     {
+      "view": "pocket-in",
+      "from": 15000,
+      "to": 17600
+     },
+     {
+      "view": "flank",
+      "from": 17600,
+      "to": 20400
+     },
+     {
+      "view": "open",
+      "from": 25800,
+      "to": 28400
+     },
+     {
+      "view": "ride",
+      "from": 33600,
+      "to": 36600
+     },
+     {
+      "view": "ride-in",
+      "from": 43300,
+      "to": 49400
+     },
+     {
+      "view": "rear",
+      "from": 50200,
+      "to": 53200
+     },
+     {
+      "view": "ring",
+      "from": 58400,
+      "to": 61400
+     },
+     {
+      "view": "ring-end-1",
+      "from": 64600,
+      "to": 72500
+     },
+     {
+      "view": "ring-end-2",
+      "from": 72500,
+      "to": 80200
+     },
+     {
+      "view": "ring-end-3",
+      "from": 80200,
+      "to": 86800
+     },
+     {
+      "view": "ring-end",
+      "from": 86800,
+      "to": 91400
+     },
+     {
+      "view": "after",
+      "from": 92000,
+      "to": 96000
+     },
+     {
+      "view": "after-wide",
+      "from": 102000,
+      "to": 108400
+     },
+     {
+      "view": "valley",
+      "from": 109300,
+      "to": 112600
+     },
+     {
+      "view": "valley-near-1",
+      "from": 114500,
+      "to": 119600
+     },
+     {
+      "view": "valley-near",
+      "from": 119600,
+      "to": 130000
+     }
+    ],
+    "tilt": [
+     {
+      "in": [
+       0,
+       0
+      ],
+      "out": [
+       131000,
+       131000
+      ]
+     }
+    ],
+    "narrow": 0.8
+   }
+  }
+ ]
+}

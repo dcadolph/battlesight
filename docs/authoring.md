@@ -199,7 +199,7 @@ before the camera goes and start another after, so the name comes up in its new 
 A ribbon of `files` may break. Each of its `breaks` gives `from` and `to`, the `part` of its front that goes
 as two shares from its right end, 0, to its left, 1, and a `row` or a `ruling`. Over that time the straight
 lines there end in small blocks that turn to face outward, the edge first, and the edge itself goes rough.
-Once broken it stays so. How many blocks show is ours.
+Once broken it stays so, and it stays one body however near the camera comes. How many blocks show is ours.
 
 A chapter may close one `ring`. It has an `id`, the window `come` in which the bodies bend into it, and
 `keys` that give the oval of its middle: a place, `face` as the way its height runs, `len` as its width and

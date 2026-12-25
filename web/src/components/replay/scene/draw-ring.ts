@@ -50,7 +50,7 @@ export function drawMiddle(d: Drawer, p: Piece, r: RingAt, body: Outline, look: 
   g.lineCap = 'butt';
   drawGrain(d, p, at, ink, 1, b);
   if (r.come < 1) frontLine(d, at, tint(ink.light, 1 - r.come));
-  drawBlocks(d, b, 1);
+  drawBlocks(d, b);
   g.restore();
   d.trace([ring], true); g.strokeStyle = tint(ink.edge, leftAt(r.thin, 0)); g.lineWidth = EDGE_PX[desk]; g.stroke();
   g.restore();

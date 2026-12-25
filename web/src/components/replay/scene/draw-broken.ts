@@ -3,8 +3,8 @@
 
 import { blocksOf, BLOCK_M, brokenAt, depthIn, outwardOf, roughAt, turnAt, turned } from './broken';
 import type { Drawer } from './draw';
-import type { Cell, Grid, RibbonInk } from './draw-ribbon';
-import { clamp, hash, lerp, seg } from './engine';
+import type { Grid, RibbonInk } from './draw-ribbon';
+import { clamp, lerp, seg } from './engine';
 import type { Piece } from './types';
 
 type Pt = [number, number];
@@ -55,55 +55,20 @@ function facingAt(at: Grid, s: number, v: number, lean: number, w: number): numb
   return turned(Math.atan2(-back[1], -back[0]), outwardOf(s, v, along, back) + lean, turnAt(w));
 }
 
-/** drawBlocks draws the small blocks of a body seen from too far off to show its companies, at the strength
- * a. Its lines give way to them as they break. */
-export function drawBlocks(d: Drawer, b: Broken, a: number): void {
+/** drawBlocks draws the small blocks a body breaks into. Its lines give way to them as they break. */
+export function drawBlocks(d: Drawer, b: Broken): void {
   const g = d.g, desk = d.phone ? 1 : 0, wide = Math.max(BLOCK_M[0] * d.ppm, LEAST_PX[desk][0]), deep = Math.max(BLOCK_M[1] * d.ppm, LEAST_PX[desk][1]);
   g.save();
   g.lineJoin = 'miter'; g.lineCap = 'butt';
   for (const q of blocksOf(b.p, b.seed)) {
     const v = q.round === undefined ? q.v : lerp(q.v, q.round, b.round), depth = depthIn(q.s, v, b.round), w = brokenAt(b.p.breaks, q.s, depth, b.t, q);
-    const show = a * seg(w, 0, 0.25) * (q.round === undefined ? 1 - b.round : 1) * (b.left?.(depth) ?? 1);
+    const show = seg(w, 0, 0.25) * (q.round === undefined ? 1 - b.round : 1) * (b.left?.(depth) ?? 1);
     if (show <= 0.02) continue;
     const c = blockAt(b.at(q.s, v), wide, deep, facingAt(b.at, q.s, v, q.lean, w));
     d.trace([c], true); g.strokeStyle = `rgba(${b.ink.edge.join(',')},${0.62 * show})`; g.lineWidth = LINE_PX[desk]; g.stroke();
     d.trace([[c[0], c[1]]]); g.strokeStyle = `rgba(${b.ink.light.join(',')},${show})`; g.lineWidth = LIGHT_PX[desk]; g.stroke();
   }
   g.restore();
-}
-
-/** SPLIT is how many blocks one company breaks into from front to back, and SPLIT_ROOM how much of each
- * one's room is ground once they stand apart. */
-const SPLIT = 3;
-const SPLIT_ROOM = 0.24;
-
-/** splitCells parts a body's companies, up close, into those that still stand in their lines and the blocks
- * the rest have broken into. open is how far its companies have drawn apart, 0 to 1. */
-export function splitCells(b: Broken, cells: Cell[], open: number): { whole: Cell[]; blocks: Pt[][] } {
-  const whole: Cell[] = [], blocks: Pt[][] = [];
-  cells.forEach((c, i) => {
-    const [s0, s1, v0, v1] = c, s = (s0 + s1) / 2, r = (k: number) => hash(b.seed * 611 + i * 17 + k * 53) - 0.5;
-    const w = brokenAt(b.p.breaks, s, depthIn(s, (v0 + v1) / 2, b.round), b.t, { late: r(9) * 0.14, own: r(12) + 0.5 });
-    if (w <= 0) { whole.push(c); return; }
-    const [x0, y0] = b.at(s0, (v0 + v1) / 2), [x1, y1] = b.at(s1, (v0 + v1) / 2), [x2, y2] = b.at(s, v0), [x3, y3] = b.at(s, v1);
-    const room = Math.hypot(x3 - x2, y3 - y2) / SPLIT, wide = Math.hypot(x1 - x0, y1 - y0), go = turnAt(w), apart = seg(w, 0, 0.4) * open;
-    for (let j = 0; j < SPLIT; j++) {
-      const v = lerp(v0, v1, (j + 0.5) / SPLIT), [x, y] = b.at(s, v), q: Pt = [x + r(j) * wide * 0.3 * go, y + r(j + 4) * room * 0.3 * go];
-      blocks.push(blockAt(q, wide, room * (1 - SPLIT_ROOM * apart), facingAt(b.at, s, v, r(j + 20) * 0.8, w)));
-    }
-  });
-  return { whole, blocks };
-}
-
-/** FRONT_IN is how far inside a block's front edge its light line lies, as a share of its depth. */
-const FRONT_IN = 0.14;
-
-/** drawFronts draws the light line on the side each block of a body faces. */
-export function drawFronts(d: Drawer, blocks: Pt[][], light: string, px: number): void {
-  if (!blocks.length) return;
-  const g = d.g, inside = (a: Pt, b: Pt): Pt => [lerp(a[0], b[0], FRONT_IN), lerp(a[1], b[1], FRONT_IN)];
-  d.trace(blocks.map(([a, b, c, e]) => [inside(a, e), inside(b, c)]));
-  g.strokeStyle = light; g.lineWidth = px; g.stroke();
 }
 
 /** roughRing returns the outline of a body on the screen, rough where its lines have broken. */

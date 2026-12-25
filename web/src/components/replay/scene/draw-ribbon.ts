@@ -8,7 +8,7 @@ import type { Drawer } from './draw';
 import { noPaint } from './draw-kit';
 import { nameBehind } from './draw-mass';
 import { brokenAt, depthIn } from './broken';
-import { drawBlocks, drawFronts, roughRing, splitCells } from './draw-broken';
+import { drawBlocks, roughRing } from './draw-broken';
 import type { Broken } from './draw-broken';
 import { lerp, seg } from './engine';
 import type { PieceAt } from './engine';
@@ -153,16 +153,17 @@ export function drawRibbon(d: Drawer, p: Piece, r: RibbonAt, body: Outline, look
     g.restore();
     return;
   }
-  const at = gridOf(d, body, p, r, look.seed, t), open = look.closed ? 0 : seg(d.ppm, ...OPEN_PPM), b = p.breaks?.some((q) => t > q.from) ? { p, at, ink, t, seed: look.seed, round: 0 } : undefined;
-  const { whole: cells, blocks } = b && open > 0 ? splitCells(b, cellsOf(p, open, r.gap), open) : { whole: cellsOf(p, open, r.gap), blocks: [] };
-  const rings = b && open <= 0 ? [roughRing(d, b)] : [...cells.map((c) => ringOf(at, c)), ...blocks];
+  const at = gridOf(d, body, p, r, look.seed, t), b = p.breaks?.some((q) => t > q.from) ? { p, at, ink, t, seed: look.seed, round: 0 } : undefined;
+  // Once its lines break it stays one body, so its companies never part and close again as the camera passes.
+  const open = look.closed || b ? 0 : seg(d.ppm, ...OPEN_PPM), cells = cellsOf(p, open, r.gap);
+  const rings = b ? [roughRing(d, b)] : cells.map((c) => ringOf(at, c));
   d.trace(rings, true); g.fill(); g.shadowColor = 'transparent';
   if (p.grain === 'companies') drawTones(d, p, at, cells, tint(ink.second));
   g.save();
   d.trace(rings, true); g.clip();
   g.lineCap = 'butt';
   drawGrain(d, p, at, ink, 1 - open, b, look.turned);
-  if (b && open < 1) drawBlocks(d, b, 1 - open);
+  if (b) drawBlocks(d, b);
   // The light line lies inside the edge, on the side each company faces.
   const rows = cells.length / (open > 0 ? companiesOf(p) : 1);
   for (const face of ['front', 'left', 'right'] as RibbonFace[]) {
@@ -170,7 +171,6 @@ export function drawRibbon(d: Drawer, p: Piece, r: RibbonAt, body: Outline, look
     const lines = cells.filter((_, i) => face !== 'front' || p.grain !== 'parts' || i < cells.length / rows).map((c) => (face === 'front' ? acrossOf(at, c, c[2]) : sideOf(at, c, face === 'left' ? c[1] : c[0])));
     d.trace(lines); g.strokeStyle = tint(ink.light, r.faces[face]); g.lineWidth = 2 * (LIGHT_PX[desk] + EDGE_PX[desk] / 2); g.stroke();
   }
-  drawFronts(d, blocks, tint(ink.light), LIGHT_PX[desk]);
   g.restore();
   d.trace(rings, true); g.strokeStyle = tint(ink.edge); g.lineWidth = lerp(EDGE_PX[desk], EDGE_PX[desk] * 0.7, open); g.stroke();
   g.restore();

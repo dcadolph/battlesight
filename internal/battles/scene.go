@@ -516,8 +516,11 @@ type Effect struct {
 	Kind string `json:"kind"`
 	// Weapon is how fire reaches its target: mg as tracer from its source, gun as a shell from
 	// its source, indirect as mortar or artillery bursts that fall with no line from a source, or
-	// musket as small dots crossing both ways between Piece and Target.
+	// musket as small dots crossing both ways between Piece and Target, or only from Piece when
+	// OneWay is set.
 	Weapon string `json:"weapon,omitempty"`
+	// OneWay is true for musket fire that Piece sends and Target does not return.
+	OneWay bool `json:"oneWay,omitempty"`
 	// Target is the id of the piece fire falls on.
 	Target string `json:"target,omitempty"`
 	// Land is the point fire falls about when it falls on open ground, never with Target.
@@ -861,7 +864,8 @@ type SourceRow struct {
 	Role string `json:"role,omitempty"`
 	// PieceID is the unit the row is about, as a short id shared by every row about that unit.
 	PieceID string `json:"pieceId,omitempty"`
-	// Side is the side key of the unit or person the row is about.
+	// Side is the side key of the unit or person the row is about. On the row of one-way fire it is
+	// the side that fires.
 	Side string `json:"side,omitempty"`
 	// Echelon is the size of the unit, such as corps, division, brigade, regiment, or battery.
 	Echelon string `json:"echelon,omitempty"`

@@ -111,6 +111,16 @@ export function sideOrder(first: NameSide): NameSide[] {
   return out;
 }
 
+/** NAME_NEAR_PX is how much nearer its own town's point a name must be than any other town's. */
+const NAME_NEAR_PX = 3;
+
+/** ownsName reports whether a town's name in a box, given as left, top, right, bottom, reads as
+ * that town's: off its own point, and nearer it than the point of any other town on the ground. */
+export function ownsName(b: [number, number, number, number], own: [number, number], others: [number, number][]): boolean {
+  const gap = ([x, y]: [number, number]) => Math.hypot(Math.max(0, b[0] - x, x - b[2]), Math.max(0, b[1] - y, y - b[3])), mine = gap(own);
+  return mine > 0 && others.every((p) => gap(p) >= mine + NAME_NEAR_PX);
+}
+
 /** RouteTown is one town name on the ground, met by one or more routes, perhaps more than once. */
 export interface RouteTown {
   name: string;

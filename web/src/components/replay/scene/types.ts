@@ -494,10 +494,12 @@ export interface Surf extends Cited {
  * and gun fire come from piece, or from at when no piece stands there. Fire with land falls on
  * open ground instead of a piece, each shot somewhere within spread meters of land. Musket fire
  * crosses both ways between piece and target, each body's dots in its side's color, at the
- * engine's own rate, so it sets no every. */
+ * engine's own rate, so it sets no every. With oneWay only piece fires and target does not
+ * answer. */
 export interface Fire extends Cited {
   kind: 'fire';
   weapon: 'mg' | 'gun' | 'indirect' | 'musket';
+  oneWay?: boolean;
   piece?: string;
   at?: LatLon;
   target?: string;

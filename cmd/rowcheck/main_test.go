@@ -250,6 +250,9 @@ func TestAddresses(t *testing.T) {
 		In: "https://www.openstreetmap.org/node/5689244632", WantElement: osmElement{Kind: "node", ID: "5689244632"},
 	}, { // Test 3: Another address is neither.
 		In: "https://gettysburg.stonesentinels.com/other-monuments/first-shot-at-gettysburg/",
+	}, { // Test 4: An item whose files spell its name in other letters.
+		In:      "https://archive.org/details/zuluwar1879",
+		WantOCR: "https://archive.org/download/zuluwar1879/ZuluWar1879_djvu.txt",
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {

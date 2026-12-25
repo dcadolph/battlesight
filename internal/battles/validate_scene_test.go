@@ -521,6 +521,16 @@ func musketFire(in *SceneCheck) *Effect {
 	return &ch.Effects[len(ch.Effects)-1]
 }
 
+// oneWayFire turns the musket fire into one-way fire from the gray brigade, on a row that has
+// side firing.
+func oneWayFire(in *SceneCheck, side string) {
+	r := in.Rows["r-fire"]
+	r.Side = side
+	in.Rows["r-fire"] = r
+	e := musketFire(in)
+	e.Piece, e.Target, e.OneWay = e.Target, e.Piece, true
+}
+
 // TestValidateMusket checks that musket fire with its row passes and that each way it can break
 // S13 or S19 fails by that rule alone.
 func TestValidateMusket(t *testing.T) { //nolint:funlen // Test function.
@@ -589,6 +599,23 @@ func TestValidateMusket(t *testing.T) { //nolint:funlen // Test function.
 		},
 	}, { // Test 16: Musket fire between a line and a mass passes.
 		Change: func(in *SceneCheck) { makeMass(&in.Scene.Chapters[0].Pieces[1]) },
+	}, { // Test 17: One-way musket fire at a body that does not fight, from the side firing, passes.
+		WantRules: nil, Change: func(in *SceneCheck) { oneWayFire(in, "c") },
+	}, { // Test 18: S19 one-way musket fire at a body in a fight state.
+		WantRules: []string{"S19"}, Change: func(in *SceneCheck) {
+			oneWayFire(in, "c")
+			p := &in.Scene.Chapters[0].Pieces[0]
+			p.States = append(p.States, PieceState{Kind: "fight", From: 12000, To: 13000})
+		},
+	}, { // Test 19: S19 one-way musket fire from the side its row does not have firing.
+		WantRules: []string{"S19"}, Change: func(in *SceneCheck) { oneWayFire(in, "u") },
+	}, { // Test 20: S19 one-way musket fire on a row that names no side.
+		WantRules: []string{"S19"}, Change: func(in *SceneCheck) { oneWayFire(in, "") },
+	}, { // Test 21: S13 the one-way mark on fire from a gun.
+		WantRules: []string{"S13"}, Change: func(in *SceneCheck) {
+			e := musketFire(in)
+			e.Weapon, e.Every, e.OneWay = "gun", 1000, true
+		},
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {

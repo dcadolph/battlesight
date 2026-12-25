@@ -30,7 +30,7 @@ import { gravesPerStone, isPlot, plotAt, plotScaleAlpha, raisedStones, stoneRows
 import { placePlotNames, turnAlpha } from './plotnames';
 import type { PlotNames } from './plotnames';
 import { rallyAt, routColors } from './rout';
-import { inWindows, nameSide, routeAt, routeTowns, sideOrder } from './route';
+import { inWindows, nameSide, ownsName, routeAt, routeTowns, sideOrder } from './route';
 import type { NameSide } from './route';
 import { placesIn, saidIn } from './said';
 import { TENT, TENT_PX, tentsAlpha, TENTS_KIND, tentSpots, tentsUp } from './tents';
@@ -86,6 +86,8 @@ interface LabelOpts {
   avoid?: boolean;
   /** owner names the piece a unit's name belongs to: the name keeps off every other unit's body. */
   owner?: string;
+  /** fits says which boxes the label may take at all, so a town's name never stands by another. */
+  fits?: (b: Box) => boolean;
   /** spots, when given, are the only places tried, each as a shift from x and y and an
    * alignment: -1 sets the label's right edge on the spot, 1 its left edge, 0 its center. */
   spots?: [number, number, number][];
@@ -296,7 +298,7 @@ export class LabelLayer {
         const mineOwn = owner === undefined ? [] : bodies.filter((p) => d.ownerOf.get(p) === owner);
         const hides = (b: Box) => mineOwn.length > 0 && coveredShare(b, mineOwn) > OWN_SHARE_LIVE;
         const ordinary = q.rank < EVENT_RANK && !isSaid(q.rank);
-        const open = (b: Box) => !edgeCut(b) && !hit(b) && !(ordinary && rooms.some((c) => boxesMeet(b, c))) && !lines.some(([a, c]) => segHitsBox(a, c, b));
+        const open = (b: Box) => !edgeCut(b) && (q.o.fits?.(b) ?? true) && !hit(b) && !(ordinary && rooms.some((c) => boxesMeet(b, c))) && !lines.some(([a, c]) => segHitsBox(a, c, b));
         // A name with no line stands nearest its own unit, off the other side's marks, and with no
         // other name between. On a line it need only keep off the other side's marks.
         const unit = unitOf(q), names = placed.length > chrome.length;
@@ -709,6 +711,7 @@ export class PlanLayer extends LabelLayer {
           if (!c) continue;
           const b = c.box, r: Box = [b[0] - e, b[1] - e, b[2] + e, b[3] + e];
           if (q.o.serif && (b[0] < 0 || b[2] > d.W)) continue;
+          if (q.o.fits && !q.o.fits(b)) continue;
           if (chrome.some((k) => hits(b, k))) continue;
           if (mineOwn.length && coveredShare(b, mineOwn) > OWN_SHARE) continue;
           const onAny = (x: Box) => (owner !== undefined && bodies.some((p) => { const o = d.ownerOf.get(p); return o !== undefined && o !== owner && rectHitsPoly(x, p); })) ||
@@ -1092,6 +1095,8 @@ export function drawGround(d: Drawer, L: LabelLayer, ch: Chapter, t: number, f: 
     const at = d.PG(p.at), [x, y] = p.words ? d.PG(p.words) : at;
     const alpha = windowAlpha(p.labels, t, PLACE_FADE_MS, ch.endMs);
     if (alpha <= 0 || !(x > -80 && x < d.W + 80 && y > -20 && y < d.H + 20)) continue;
+    // Out of view, a place that asks for an edge word has only that, never its name on the map too.
+    if (p.edge && edgeToward(at, d.W, d.H)) continue;
     const o: LabelOpts = { serif: true, caps: true, size: p.size, alpha, tie: p.words && at }, spoken = !!said?.has(p.text);
     if (spoken || (!p.words && L.view)) Object.assign(o, placeRoom(d, p.text, o, spoken));
     L.add(d, p.text, x, y, o, spoken ? SAID_PLACE_RANK : PLACE_RANK);
@@ -1286,7 +1291,8 @@ function lineInk(scene: Scene, side: string, waver: number): number[] {
 const MUSKET_PX: [number, number] = [2.1, 1.7];
 
 /** drawMusket draws each musket fire's dots in flight: small dots crossing both ways between the
- * two engaged bodies, each body's in its side's color on a dark casing, only while both show. */
+ * two engaged bodies, or only from the piece when the fire is one way, each body's in its side's
+ * color on a dark casing, only while both show. */
 function drawMusket(d: Drawer, scene: Scene, ch: Chapter, states: Map<string, PieceAt>, t: number): void {
   const g = d.g, r = MUSKET_PX[d.phone ? 1 : 0];
   (ch.effects ?? []).forEach((e, n) => {
@@ -1296,7 +1302,7 @@ function drawMusket(d: Drawer, scene: Scene, ch: Chapter, states: Map<string, Pi
     if (!p || !q || !sp || !sq) return;
     const al = Math.min(sp.alpha, sq.alpha);
     if (al < 0.05) return;
-    for (const dot of musketDots(e.from, e.ms, n, t)) {
+    for (const dot of musketDots(e.from, e.ms, n, e.oneWay === true, t)) {
       const [from, to, side] = dot.back ? [sq, sp, q.side] : [sp, sq, p.side];
       const a = frontPoint(from, dot.out, 2), b = frontPoint(to, dot.land, 0);
       const [x, y] = d.P(lerp(a[0], b[0], dot.u), lerp(a[1], b[1], dot.u));
@@ -1318,6 +1324,10 @@ function drawMusket(d: Drawer, scene: Scene, ch: Chapter, states: Map<string, Pi
 const TOWN_RANK = 1.5;
 const TOWN_FIRST_RANK = 2.7;
 
+/** TOWN_ROOM_PX is the room from a town's point to the near edge of its name's box, just past the
+ * dot and its ring. */
+const TOWN_ROOM_PX = 7;
+
 /** ROUTE_LINE_PX is how far a route's name moves for a line of room. */
 const ROUTE_LINE_PX = 24;
 /** ROUTE_NEAR are the short lines a route's name tries last: how far past the head's own spots the name
@@ -1338,20 +1348,25 @@ function drawRoutes(d: Drawer, L: LabelLayer, scene: Scene, ch: Chapter, t: numb
   const ats = routes.map((r) => routeAt(r, t));
   // The town each head rests on, if any: the last one reached, while the head has not left it.
   const rests = ats.map((at) => (at.head && at.path.length === at.reached ? at.reached - 1 : -1));
-  for (const w of routeTowns(routes)) {
-    const [x, y] = d.PG(w.at), o = { serif: true, caps: true };
+  const towns = routeTowns(routes), dots = towns.map((w) => d.PG(w.at));
+  for (const [ti, w] of towns.entries()) {
+    const [x, y] = dots[ti], o = { serif: true, caps: true };
     const side = nameSide([x, y], w.legs.map((p) => d.PG(p)), w.stops.some(([ri, i]) => rests[ri] === i));
     const box = d.labelBox(w.name, x, y, o), half = (box[2] - box[0]) / 2;
-    const anchor = (s: NameSide): Pt => (s === 'above' ? [x, y - 13] : s === 'below' ? [x, y + 15] : [x + (s === 'right' ? 1 : -1) * (half + 5), 2 * y - (box[1] + box[3]) / 2]);
+    const anchor = (s: NameSide): Pt => (s === 'above' ? [x, y - TOWN_ROOM_PX - (box[3] - y)] : s === 'below' ? [x, y + TOWN_ROOM_PX + (y - box[1])] : [x + (s === 'right' ? 1 : -1) * (half + TOWN_ROOM_PX), 2 * y - (box[1] + box[3]) / 2]);
     // The preferred side first, one line up and one line down as any label tries, then the other
     // sides in sideOrder's order. Each spot moves the name from the preferred side's place to its
-    // own, and the layout takes the first that the edge does not cut and nothing else takes.
+    // own, and the layout takes the first that the edge does not cut and nothing else takes. Last it
+    // tries each corner. A spot on its own dot, or as near another town's, is never taken.
     const [lx, ly] = anchor(side), b0 = d.labelBox(w.name, lx, ly, o), cx0 = (b0[0] + b0[2]) / 2, cy0 = (b0[1] + b0[3]) / 2;
     const lh = b0[3] - b0[1] + 3;
     const spot = ([px, py]: Pt): [number, number, number] => [px - lx + cx0 - lx, py - ly + cy0 - ly, 0];
-    const spots = [spot([lx, ly]), spot([lx, ly - lh]), spot([lx, ly + lh]), ...sideOrder(side).slice(1).map((s) => spot(anchor(s)))];
+    const spots = [spot([lx, ly]), spot([lx, ly - lh]), spot([lx, ly + lh]), ...sideOrder(side).slice(1).map((s) => spot(anchor(s)))], usual = spots.length;
+    for (const v of ['above', 'below'] as const) for (const h of [1, -1]) spots.push(spot([x + h * half, anchor(v)[1]]));
+    const others = [...dots.filter((_, i) => i !== ti), ...(ch.places ?? []).filter((p) => p.text !== w.name).map((p) => d.PG(p.at))], first = inWindows(w.priority, t), spoken = !!saidTowns?.has(w.name);
+    const fits = (b: Box) => ownsName(b, [x, y], others);
     L.ground = true;
-    L.add(d, w.name, lx, ly, { ...o, spots }, inWindows(w.priority, t) ? TOWN_FIRST_RANK : saidTowns?.has(w.name) ? SAID_TOWN_RANK : TOWN_RANK);
+    L.add(d, w.name, lx, ly, { ...o, spots, usual, fits, avoid: true, soft: first || spoken }, first ? TOWN_FIRST_RANK : spoken ? SAID_TOWN_RANK : TOWN_RANK);
     L.ground = false;
   }
   routes.forEach((r, ri) => {
@@ -1398,9 +1413,10 @@ function drawRoutes(d: Drawer, L: LabelLayer, scene: Scene, ch: Chapter, t: numb
       const spots: [number, number, number][] = [[0, low, 0], [0, -gap, 0], [side, 0, 1], [-side, 0, -1], [0, low + ROUTE_LINE_PX, 0], [0, -gap - ROUTE_LINE_PX, 0]];
       // Towns can box a head in, so last a short line runs a little above level between their names.
       const near = ROUTE_NEAR.flatMap(([out, up]) => [1, -1].map((h): [number, number, number] => [h * (gap + out), -up, h]));
-      // A route that changes its name is one label from the start, so the change never moves it.
+      // The name keeps off every town's dot and arrowhead, its own too, so it never hides the column
+      // it names or seems to name another. A route that changes its name is one label from the start, so the change never moves it.
       const to = r.renamed, was = to && { text: r.name, u: io(seg(t, to.t, to.t + RENAME_MS)) }, spoken = [r.name, to?.name].some((n) => n && said?.has(n));
-      L.add(d, to?.name ?? r.name, bx, by, { id: 'route-' + r.id, alpha: na, spots, lead: { spots: [...leadSpots(gap), ...near], from: s }, was }, spoken ? SAID_RANK : UNIT_RANK);
+      L.add(d, to?.name ?? r.name, bx, by, { id: 'route-' + r.id, alpha: na, spots, lead: { spots: [...leadSpots(gap), ...near], from: s }, was, avoid: true, soft: spoken }, spoken ? SAID_RANK : UNIT_RANK);
     }
   });
 }
@@ -1455,6 +1471,13 @@ function drawGuns(d: Drawer, ch: Chapter, f: Frame, t: number, card: { box: Box;
 /** FELL_RING_PX is the radius of the ring a fall's mark keeps once its pulse is done: the pulse's
  * own radius 200 ms in, so the ring it settles into is the one it shows then. */
 const FELL_RING_PX = 6 + 200 / 14;
+
+/** BESIDE_RING_PX is the room between a fall's ring and a label beside it, past the badge there. */
+const BESIDE_RING_PX = 10;
+
+/** HIGHWATER_CLEAR_PX is how far right of its mark the high water mark's name starts, past the bar
+ * the mark stands on and a badge beside it. */
+const HIGHWATER_CLEAR_PX = 26;
 /** BADGE_PX is the radius of a person's badge on a wide screen and on a phone. */
 const BADGE_PX = [7, 8];
 
@@ -1920,16 +1943,20 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
         const red = m.kind === 'surrendered';
         drawFlag(d, sx, sy, seg(t, at, at + 600), st.alpha, red ? '#c8473a' : '#f4f1e8', red ? '#f4f1e8' : '#15171c');
       }
-      if (m.label && la > 0) L.add(d, m.label, sx, sy - (m.kind === 'fell' ? 30 : 34), { alpha: la * Math.max(st.alpha, m.kind === 'captured' ? 1 : 0), gone: unseen(m, [sx, sy]), keep }, EVENT_RANK);
+      if (m.label && la > 0) L.add(d, m.label, sx, sy - (m.kind === 'fell' ? 30 : 34), { alpha: la * (m.kind === 'captured' || (m.kind === 'fell' && t >= m.t) ? 1 : st.alpha), gone: unseen(m, [sx, sy]), keep }, EVENT_RANK);
     } else if (t >= m.t && (m.kind === 'fell' || m.kind === 'highwater')) {
       drawMarkSymbol(d, mx, my, t - m.t, m.kind === 'fell');
       d.signs.push(boxAround(mx, my, m.kind === 'fell' ? FELL_RING_PX : BADGE_PX[d.phone ? 1 : 0]));
       if (m.label && la > 0) {
         const hwm = m.kind === 'highwater';
         const o: LabelOpts = { serif: true, caps: true, size: 11.5, alpha: la * seg(t - m.t, 300, 600), gone: unseen(m, [mx, my]), keep };
-        const ly = hwm ? (d.phone ? my - 22 : my) : my - 24;
-        const lx = hwm ? (d.phone ? mx : mx + 70) : mx + offBadges(d, d.labelBox(m.label, mx, ly, o), (ch.marks ?? []).filter((k) => k !== m && k.person && !k.piece));
-        L.add(d, m.label, lx, ly, o, EVENT_RANK);
+        // The mark stands on a line, so its name starts clear of the line's bar and any badge there.
+        const ly = hwm ? my : my - 24, half = d.labelBox(m.label, 0, 0, o)[2];
+        const lx = hwm ? mx + HIGHWATER_CLEAR_PX + half : mx + offBadges(d, d.labelBox(m.label, mx, ly, o), (ch.marks ?? []).filter((k) => k !== m && k.person && !k.piece));
+        // Over a unit's bar the words cannot be read, so they go beside the ring where that is clear.
+        const beside = mx + FELL_RING_PX + BESIDE_RING_PX + half, onBar = (x: number, y: number) => d.outlines.some((q) => rectHitsPoly(d.labelBox(m.label!, x, y, o), q));
+        const aside = !hwm && onBar(lx, ly) && beside + half < W && !onBar(beside, my);
+        L.add(d, m.label, aside ? beside : lx, aside ? my : ly, o, EVENT_RANK);
       }
     } else if (m.label && la > 0) {
       // What a mark says goes beside its spot and off every unit, on a line back to it if need be.
@@ -2121,7 +2148,7 @@ const EDGE_ARROWS: Record<Edge, string> = { left: '\u2190', right: '\u2192', top
 /** drawEdgeWords writes a faint WEST and EAST at the screen edges they lie toward while a sentence
  * names either, and the name of a place that asks for it while a sentence says it and it is out of
  * view, in the caption's type at low emphasis. Each tries spots along its edge and stands at the
- * first clear of the chrome, every label, and every unit and work in bodies. West and east share a
+ * first clear of the chrome, every label, each other, and every unit and work in bodies. West and east share a
  * row wherever one is clear for both. The whole word goes while anything covers part of it. */
 function drawEdgeWords(d: Drawer, ch: Chapter, t: number, bearing: number, keep: Box[], bodies: Pt[][], fs: FrameState): void {
   const now = performance.now(), sides = edgesFor(bearing), said = placesIn(ch), dirs = edgeWordAlpha(ch.sentences, t);
@@ -2150,20 +2177,24 @@ function drawEdgeWords(d: Drawer, ch: Chapter, t: number, bearing: number, keep:
     const spots: Pt[] = edge === 'left' || edge === 'right'
       ? steps.map((s) => [edge === 'left' ? pad + w / 2 : d.W - pad - w / 2, d.H * 0.42 + s])
       : steps.map((s) => [d.W / 2 + s * 2.5, edge === 'top' ? d.H * 0.2 : d.H * 0.66]);
-    const clear = spots.map(([x, y]) => {
-      const b: Box = [x - w / 2 - 4, y - h / 2, x + w / 2 + 4, y + h / 2], e = EDGE_CLEAR_PX, r: Box = [b[0] - e, b[1] - e, b[2] + e, b[3] + e];
-      return b[0] >= 0 && b[2] <= d.W && b[1] >= 0 && b[3] <= d.H && !keep.some((c) => Math.min(b[2], c[2]) > Math.max(b[0], c[0]) && Math.min(b[3], c[3]) > Math.max(b[1], c[1])) &&
+    const boxes = spots.map(([x, y]): Box => [x - w / 2 - 4, y - h / 2, x + w / 2 + 4, y + h / 2]);
+    const clear = boxes.map((b) => {
+      const e = EDGE_CLEAR_PX, r: Box = [b[0] - e, b[1] - e, b[2] + e, b[3] + e];
+      return b[0] >= 0 && b[2] <= d.W && b[1] >= 0 && b[3] <= d.H && !keep.some((c) => boxesMeet(b, c)) &&
         !bodies.some((p) => rectHitsPoly(r, p)) && !d.strokes.some((p) => p.some((q, i) => i > 0 && segHitsBox(p[i - 1], q, r)));
     });
-    return { word, a, key: `${word}|${edge}`, spots, clear };
+    return { word, a, key: `${word}|${edge}`, spots, boxes, clear };
   });
   const both = dirs > 0.01 ? words[0].clear.map((c, i) => c && words[1].clear[i]) : [];
   // A jump lays the words out afresh.
   if (fs.labels.snap) fs.edgeSpots.clear();
-  for (const [i, { word, a, key, spots, clear }] of words.entries()) {
-    const at = nextEdgeSpot(fs.edgeSpots.get(key) ?? { spot: -1, show: 0 }, i < 2 && both.includes(true) ? both : clear, step);
+  const taken: Box[] = [];
+  for (const [i, { word, a, key, spots, boxes, clear }] of words.entries()) {
+    const free = (i < 2 && both.includes(true) ? both : clear).map((c, k) => c && !taken.some((b) => boxesMeet(b, boxes[k])));
+    const at = nextEdgeSpot(fs.edgeSpots.get(key) ?? { spot: -1, show: 0 }, free, step);
     fs.edgeSpots.set(key, at);
     if (at.spot < 0 || at.show <= 0) continue;
+    taken.push(boxes[at.spot]);
     g.globalAlpha = a * at.show * EDGE_WORD_A;
     g.shadowColor = 'rgba(0,0,0,0.85)';
     g.shadowBlur = 4;

@@ -496,11 +496,11 @@
               1
             ],
             [
-              48700,
+              51300,
               1
             ],
             [
-              49700,
+              52300,
               0
             ]
           ],
@@ -710,11 +710,11 @@
               1
             ],
             [
-              39000,
+              39200,
               1
             ],
             [
-              41800,
+              40500,
               0
             ]
           ],
@@ -729,7 +729,7 @@
           "named": [
             [
               33700,
-              38100
+              40000
             ]
           ]
         }
@@ -815,7 +815,17 @@
             38.9,
             -78.04
           ],
-          "text": "Blue Ridge"
+          "text": "Blue Ridge",
+          "labels": [
+            [
+              0,
+              56800
+            ],
+            [
+              64500,
+              115680
+            ]
+          ]
         }
       ],
       "marks": [
@@ -900,6 +910,23 @@
             "name": "George Meade",
             "link": "https://en.wikipedia.org/wiki/George_Meade"
           }
+        },
+        {
+          "id": "rodes-williamsport",
+          "kind": "post",
+          "at": [
+            39.5993627,
+            -77.8215298
+          ],
+          "t": 50000,
+          "label": "Rodes's division",
+          "labels": [
+            [
+              50000,
+              54000
+            ]
+          ],
+          "row": "p-rodes-williamsport"
         }
       ],
       "places": [
@@ -926,13 +953,36 @@
           ],
           "text": "Hagerstown",
           "size": 11.5
+        },
+        {
+          "at": [
+            38.78,
+            -78.25
+          ],
+          "text": "Blue Ridge",
+          "size": 13,
+          "labels": [
+            [
+              56800,
+              64500
+            ]
+          ]
         }
       ],
       "routes": [
         {
           "id": "longstreet",
           "name": "Longstreet's corps",
-          "named": [[0, 102800]],
+          "named": [[
+            14300,
+            32900
+          ], [
+            56500,
+            64900
+          ], [
+            74500,
+            95500
+          ]],
           "side": "c",
           "towns": [
             {
@@ -972,12 +1022,21 @@
               "row": "p-longstreet-ashby"
             },
             {
+              "name": "Ashby's Gap",
+              "at": [
+                39.0137082,
+                -77.962159
+              ],
+              "t": 60900,
+              "row": "p-longstreet-ashby"
+            },
+            {
               "name": "Williamsport",
               "at": [
                 39.5993627,
                 -77.8215298
               ],
-              "t": 76900,
+              "t": 78000,
               "row": "p-longstreet-williamsport"
             },
             {
@@ -1068,12 +1127,28 @@
               "t": 89700,
               "row": "p-ewell-reaches-carlisle"
             }
+          ],
+          "named": [
+            [
+              14300,
+              37500
+            ],
+            [
+              42500,
+              115680
+            ]
           ]
         },
         {
           "id": "hill",
           "name": "Hill's corps",
-          "named": [[0, 102800]],
+          "named": [[
+            52000,
+            56500
+          ], [
+            74500,
+            95500
+          ]],
           "side": "c",
           "towns": [
             {
@@ -1082,7 +1157,7 @@
                 38.3001159,
                 -77.4571472
               ],
-              "t": 49400,
+              "t": 52000,
               "row": "p-hill-leaves"
             },
             {
@@ -1091,7 +1166,7 @@
                 38.4733823,
                 -77.9961275
               ],
-              "t": 54000,
+              "t": 56800,
               "row": "p-hill-culpeper"
             },
             {
@@ -1146,6 +1221,16 @@
               "t": 104300,
               "row": "p-early-reaches-york"
             }
+          ],
+          "named": [
+            [
+              83500,
+              95000
+            ],
+            [
+              102000,
+              115680
+            ]
           ]
         },
         {
@@ -1189,6 +1274,16 @@
               "t": 106400,
               "row": "p-stuart-rockville"
             }
+          ],
+          "named": [
+            [
+              70000,
+              84000
+            ],
+            [
+              102000,
+              115680
+            ]
           ]
         },
         {
@@ -1597,6 +1692,11 @@
           "row": "q-buford-june30"
         },
         {
+          "at": 79900,
+          "text": "July 1 \u00b7 5 a.m.",
+          "row": "c-heth-report"
+        },
+        {
           "at": 85600,
           "text": "June 30 \u00b7 10:30 p.m.",
           "row": "q-buford-night"
@@ -1765,7 +1865,7 @@
           "at": 59800,
           "text": "On June 30, Heth sent Pettigrew's brigade toward Gettysburg to search the town for supplies, \"shoes especially,\" as Heth's report put it that September.",
           "say": "On June thirtieth, Heth sent Pettigrew's brigade toward Gettysburg to search the town for supplies, \"shoes especially,\" as Heth's report put it that September.",
-          "clip": "ten-roads-v2-n7.m4a",
+          "clip": "ten-roads-v3-n7.m4a",
           "refs": [
             {
               "text": "Pettigrew's",
@@ -1800,7 +1900,7 @@
         {
           "at": 76200,
           "text": "Pettigrew found Union cavalry at the edge of town and turned back, and the next morning Hill sent Heth's whole division down the pike to see what was there.",
-          "clip": "ten-roads-n9.m4a",
+          "clip": "ten-roads-v2-n9.m4a",
           "refs": [
             {
               "text": "Pettigrew",
@@ -1857,7 +1957,7 @@
           "at": 94400,
           "text": "Years later, in 1877, Heth wrote that he went to Gettysburg for shoes, but the battle came here because ten roads met here.",
           "say": "Years later, in eighteen seventy-seven, Heth wrote that he went to Gettysburg for shoes, but the battle came here because ten roads met here.",
-          "clip": "ten-roads-v2-n11.m4a",
+          "clip": "ten-roads-v3-n11.m4a",
           "refs": [
             {
               "text": "Heth",
@@ -1908,9 +2008,9 @@
           "named": [
             [
               51300,
-              59800,
+              61300,
               600,
-              800
+              1500
             ]
           ]
         },
@@ -1952,9 +2052,9 @@
           "named": [
             [
               51300,
-              59800,
+              61300,
               600,
-              800
+              1500
             ]
           ]
         },
@@ -1996,9 +2096,9 @@
           "named": [
             [
               51300,
-              59800,
+              61300,
               600,
-              800
+              1500
             ]
           ]
         },
@@ -2040,9 +2140,9 @@
           "named": [
             [
               51300,
-              59800,
+              61300,
               600,
-              800
+              1500
             ]
           ]
         },
@@ -2084,9 +2184,9 @@
           "named": [
             [
               51300,
-              59800,
+              61300,
               600,
-              800
+              1500
             ]
           ]
         },
@@ -2128,9 +2228,9 @@
           "named": [
             [
               51300,
-              59800,
+              61300,
               600,
-              800
+              1500
             ]
           ]
         },
@@ -2172,9 +2272,9 @@
           "named": [
             [
               51300,
-              59800,
+              61300,
               600,
-              800
+              1500
             ]
           ]
         },
@@ -2205,7 +2305,7 @@
               "ease": "march"
             },
             {
-              "t": 77000,
+              "t": 76500,
               "lat": 39.8329,
               "lon": -77.2405,
               "face": 283,
@@ -2215,7 +2315,7 @@
               "ease": "stop"
             },
             {
-              "t": 87400,
+              "t": 86400,
               "lat": 39.884538,
               "lon": -77.3594303,
               "face": 283,
@@ -2233,15 +2333,87 @@
             [
               60500,
               1
+            ],
+            [
+              79500,
+              1
+            ],
+            [
+              80300,
+              0
             ]
           ],
           "named": [
             [
               60700,
-              88100,
+              80300,
               600,
               800
             ]
+          ]
+        },
+        {
+          "id": "heth",
+          "side": "c",
+          "kind": "foot",
+          "sized": "class",
+          "name": "Heth's division",
+          "named": [
+            [
+              59800,
+              85500,
+              600,
+              600
+            ]
+          ],
+          "alpha": [
+            [
+              59800,
+              0
+            ],
+            [
+              60500,
+              1
+            ],
+            [
+              85200,
+              1
+            ],
+            [
+              85800,
+              0
+            ]
+          ],
+          "keys": [
+            {
+              "t": 59800,
+              "lat": 39.884538,
+              "lon": -77.3594303,
+              "face": 103,
+              "len": 1000,
+              "depth": 80,
+              "row": "p-heth-cashtown"
+            },
+            {
+              "t": 79900,
+              "lat": 39.884538,
+              "lon": -77.3594303,
+              "face": 103,
+              "len": 1000,
+              "depth": 80,
+              "row": "p-heth-cashtown",
+              "ease": "stop"
+            },
+            {
+              "t": 88800,
+              "lat": 39.8350194,
+              "lon": -77.2547963,
+              "face": 103,
+              "len": 1000,
+              "depth": 80,
+              "row": "c-archer-advance-tablet",
+              "ease": "march"
+            }
           ]
         }
       ],
@@ -2609,7 +2781,8 @@
           "person": {
             "name": "Robert E. Lee",
             "link": "https://en.wikipedia.org/wiki/Robert_E._Lee"
-          }
+          },
+          "badgeEnds": true
         },
         {
           "id": "meade",
@@ -2630,18 +2803,11 @@
           "person": {
             "name": "George Meade",
             "link": "https://en.wikipedia.org/wiki/George_Meade"
-          }
+          },
+          "badgeEnds": true
         }
       ],
       "places": [
-        {
-          "at": [
-            39.9235112,
-            -77.6612586
-          ],
-          "text": "Chambersburg",
-          "size": 11.5
-        },
         {
           "at": [
             39.6453585,
@@ -2694,7 +2860,7 @@
       "routes": [
         {
           "id": "hill",
-          "name": "Heth's division",
+          "name": "Hill's corps",
           "side": "c",
           "towns": [
             {
@@ -2703,7 +2869,7 @@
                 39.9111965,
                 -77.5500296
               ],
-              "t": 34500,
+              "t": 42600,
               "row": "p-hill-fayetteville"
             },
             {
@@ -2712,8 +2878,49 @@
                 39.884538,
                 -77.3594303
               ],
-              "t": 42300,
+              "t": 49800,
               "row": "p-heth-cashtown"
+            }
+          ],
+          "named": [
+            [
+              42900,
+              59000
+            ],
+            [
+              85600,
+              101300
+            ]
+          ]
+        },
+        {
+          "id": "longstreet",
+          "name": "Longstreet's corps",
+          "side": "c",
+          "named": [
+            [
+              44500,
+              52000
+            ]
+          ],
+          "towns": [
+            {
+              "name": "Chambersburg",
+              "at": [
+                39.9375112,
+                -77.6612586
+              ],
+              "t": 44500,
+              "row": "p-longstreet-chambersburg"
+            },
+            {
+              "name": "Greenwood",
+              "at": [
+                39.9059252,
+                -77.5194326
+              ],
+              "t": 50600,
+              "row": "p-longstreet-greenwood"
             }
           ]
         },
@@ -2728,7 +2935,7 @@
                 40.201499,
                 -77.1890783
               ],
-              "t": 43500,
+              "t": 46200,
               "row": "p-ewell-carlisle"
             },
             {
@@ -2762,7 +2969,7 @@
                 39.962493,
                 -76.7276989
               ],
-              "t": 43800,
+              "t": 46400,
               "row": "p-early-york"
             },
             {
@@ -2782,7 +2989,7 @@
           "side": "u",
           "named": [
             [
-              53000,
+              69500,
               101800
             ]
           ],
@@ -2803,7 +3010,7 @@
                 39.7045417,
                 -77.3269307
               ],
-              "t": 53000,
+              "t": 69000,
               "row": "p-buford-emmitsburg"
             },
             {
@@ -2812,7 +3019,7 @@
                 39.8309,
                 -77.2311
               ],
-              "t": 71500,
+              "t": 73800,
               "row": "q-buford-june30"
             }
           ]
@@ -2889,30 +3096,30 @@
           "close": {
             "top": {
               "c": [
-                -77.116711,
-                39.955
+                -77.19,
+                39.95
               ],
-              "z": 9.5,
+              "z": 9.2,
               "p": 0,
               "b": 0,
               "n": 1,
               "nc": [
-                -77.161351,
-                40.005
+                -77.19,
+                39.98
               ]
             },
             "tilt": {
               "c": [
-                -77.115222,
-                39.91
+                -77.19,
+                39.905
               ],
-              "z": 9.55,
+              "z": 9.25,
               "p": 40,
               "b": 0,
               "n": 1,
               "nc": [
-                -77.14629,
-                39.96
+                -77.19,
+                39.935
               ]
             }
           },
@@ -2925,10 +3132,10 @@
               "z": 9.95,
               "p": 0,
               "b": 0,
-              "n": 1,
+              "n": 0.72,
               "nc": [
-                -77.11,
-                39.7
+                -77.1,
+                39.69
               ]
             },
             "tilt": {
@@ -2939,10 +3146,10 @@
               "z": 10,
               "p": 42,
               "b": 0,
-              "n": 1,
+              "n": 0.72,
               "nc": [
-                -77.11,
-                39.67
+                -77.1,
+                39.665
               ]
             }
           },
@@ -3140,7 +3347,7 @@
         {
           "at": 7200,
           "text": "Heth's Confederate division has been sent ahead to find out what is in front of it. Two of its brigades deploy on Herr Ridge, on either side of the Chambersburg Pike, as Buford's dismounted cavalry hold McPherson's Ridge.",
-          "clip": "july1-morning-v2-n1.m4a",
+          "clip": "july1-morning-v3-n1.m4a",
           "refs": [
             {
               "text": "Heth's",
@@ -3325,13 +3532,6 @@
               0,
               0.85
             ]
-          ],
-          "states": [
-            {
-              "kind": "fight",
-              "from": 5200,
-              "to": 14000
-            }
           ]
         },
         {
@@ -3420,12 +3620,6 @@
             [
               44800,
               52800
-            ],
-            [
-              62300,
-              74500,
-              1000,
-              1000
             ]
           ]
         },
@@ -3517,13 +3711,7 @@
             ],
             [
               52000,
-              61800
-            ],
-            [
-              62300,
-              74500,
-              1000,
-              1000
+              57900
             ]
           ]
         },
@@ -3596,6 +3784,27 @@
               "len": 440,
               "depth": 46,
               "row": "u-meredith-tablet"
+            },
+            {
+              "t": 62000,
+              "lat": 39.83525,
+              "lon": -77.25439,
+              "face": 180,
+              "len": 440,
+              "depth": 46,
+              "row": "u-meredith-tablet",
+              "ease": "stop"
+            },
+            {
+              "t": 66500,
+              "lat": 39.835,
+              "lon": -77.2528,
+              "face": 180,
+              "len": 440,
+              "depth": 46,
+              "row": "u-meredith-tablet",
+              "ease": "march",
+              "ruling": "The brigade retires and forms line in the woods, where the next chapter finds it."
             }
           ],
           "alpha": [
@@ -3703,6 +3912,27 @@
               "len": 170,
               "depth": 40,
               "row": "u-6wis-monument"
+            },
+            {
+              "t": 62800,
+              "lat": 39.83724,
+              "lon": -77.24828,
+              "face": 54,
+              "len": 170,
+              "depth": 40,
+              "row": "u-6wis-monument",
+              "ease": "stop"
+            },
+            {
+              "t": 68500,
+              "lat": 39.8354,
+              "lon": -77.2496,
+              "face": 54,
+              "len": 170,
+              "depth": 40,
+              "row": "u-meredith-tablet",
+              "ease": "march",
+              "ruling": "The regiment comes to the support of its brigade in the woods. No row gives the spot, so it stands just behind the line."
             }
           ],
           "alpha": [
@@ -3731,13 +3961,7 @@
             ],
             [
               52000,
-              61800
-            ],
-            [
-              62300,
-              74500,
-              1000,
-              1000
+              57900
             ]
           ]
         },
@@ -4210,8 +4434,8 @@
           ],
           "named": [
             [
-              65400,
-              74500
+              64300,
+              70500
             ]
           ]
         }
@@ -4283,7 +4507,17 @@
             39.8306,
             -77.2502
           ],
-          "text": "McPherson's Ridge"
+          "text": "McPherson's Ridge",
+          "labels": [
+            [
+              0,
+              7000
+            ],
+            [
+              21000,
+              74500
+            ]
+          ]
         },
         {
           "kind": "ridge",
@@ -4315,7 +4549,17 @@
             39.8345,
             -77.2627
           ],
-          "text": "Herr Ridge"
+          "text": "Herr Ridge",
+          "labels": [
+            [
+              0,
+              9000
+            ],
+            [
+              24000,
+              74500
+            ]
+          ]
         },
         {
           "kind": "run",
@@ -4347,7 +4591,79 @@
             39.841,
             -77.2583
           ],
-          "text": "Chambersburg Pike"
+          "text": "Chambersburg Pike",
+          "labels": [
+            [
+              23000,
+              74500
+            ]
+          ]
+        },
+        {
+          "kind": "ridge",
+          "a": [
+            39.833,
+            -77.2628
+          ],
+          "b": [
+            39.844,
+            -77.2618
+          ],
+          "at": [
+            39.8392,
+            -77.2622
+          ],
+          "text": "Herr Ridge",
+          "labels": [
+            [
+              9000,
+              24000
+            ]
+          ]
+        },
+        {
+          "kind": "road",
+          "a": [
+            39.83967,
+            -77.2555
+          ],
+          "b": [
+            39.84112,
+            -77.25865
+          ],
+          "at": [
+            39.8393,
+            -77.2547
+          ],
+          "text": "Chambersburg Pike",
+          "labels": [
+            [
+              0,
+              23000
+            ]
+          ]
+        },
+        {
+          "kind": "ridge",
+          "a": [
+            39.8295,
+            -77.2503
+          ],
+          "b": [
+            39.843,
+            -77.249
+          ],
+          "at": [
+            39.8404,
+            -77.2493
+          ],
+          "text": "McPherson's Ridge",
+          "labels": [
+            [
+              7000,
+              21000
+            ]
+          ]
         }
       ],
       "guns": [
@@ -4521,6 +4837,40 @@
           "ms": 9451,
           "every": 1050,
           "row": "fire-calef-guns"
+        },
+        {
+          "kind": "fire",
+          "weapon": "gun",
+          "at": [
+            39.8378,
+            -77.25
+          ],
+          "land": [
+            39.8378,
+            -77.2617
+          ],
+          "spread": 120,
+          "from": 4200,
+          "ms": 9451,
+          "every": 1050,
+          "row": "fire-calef-north-column"
+        },
+        {
+          "kind": "fire",
+          "weapon": "gun",
+          "at": [
+            39.8378,
+            -77.25
+          ],
+          "land": [
+            39.8378,
+            -77.2617
+          ],
+          "spread": 300,
+          "from": 23000,
+          "ms": 12351,
+          "every": 650,
+          "row": "fire-calef-north-pegram"
         }
       ],
       "intents": [
@@ -4984,6 +5334,10 @@
                 "name": "Adolph von Steinwehr",
                 "link": "https://en.wikipedia.org/wiki/Adolph_von_Steinwehr"
               }
+            },
+            {
+              "text": "Hancock",
+              "mark": "hancock"
             }
           ]
         },
@@ -5143,11 +5497,6 @@
               "to": 23800
             },
             {
-              "kind": "fight",
-              "from": 49500,
-              "to": 53500
-            },
-            {
               "kind": "waver",
               "from": 53500,
               "to": 71500,
@@ -5156,12 +5505,6 @@
             }
           ],
           "named": [
-            [
-              2600,
-              12000,
-              600,
-              1000
-            ],
             [
               19500,
               25300
@@ -5290,8 +5633,8 @@
           "states": [
             {
               "kind": "fight",
-              "from": 49500,
-              "to": 53500
+              "from": 44400,
+              "to": 47800
             },
             {
               "kind": "waver",
@@ -5324,7 +5667,7 @@
               "row": "u-stone-tablet"
             },
             {
-              "t": 46800,
+              "t": 50300,
               "lat": 39.8375,
               "lon": -77.2515,
               "face": 180,
@@ -5333,7 +5676,7 @@
               "row": "u-stone-tablet"
             },
             {
-              "t": 49800,
+              "t": 53300,
               "lat": 39.8343,
               "lon": -77.2453,
               "face": 180,
@@ -5343,7 +5686,7 @@
               "ease": "march"
             },
             {
-              "t": 55500,
+              "t": 57200,
               "lat": 39.8343,
               "lon": -77.2453,
               "face": 180,
@@ -5352,7 +5695,7 @@
               "row": "u-seminary-last-stand"
             },
             {
-              "t": 58000,
+              "t": 59200,
               "lat": 39.8325,
               "lon": -77.24,
               "face": 0,
@@ -5362,7 +5705,7 @@
               "ease": "linear"
             },
             {
-              "t": 60000,
+              "t": 60800,
               "lat": 39.8309,
               "lon": -77.2367,
               "face": 0,
@@ -5415,17 +5758,18 @@
           "states": [
             {
               "kind": "fight",
-              "from": 34000,
-              "to": 46500
+              "from": 16700,
+              "to": 51200,
+              "row": "fire-stone-daniel"
             },
             {
               "kind": "fight",
-              "from": 51500,
-              "to": 55500
+              "from": 54200,
+              "to": 57200
             },
             {
               "kind": "waver",
-              "from": 55500,
+              "from": 57200,
               "to": 71500,
               "ramp": 1500
             }
@@ -5460,7 +5804,7 @@
               "row": "u-meredith-tablet"
             },
             {
-              "t": 46800,
+              "t": 50300,
               "lat": 39.835,
               "lon": -77.2528,
               "face": 180,
@@ -5469,7 +5813,7 @@
               "row": "u-meredith-tablet"
             },
             {
-              "t": 50000,
+              "t": 53300,
               "lat": 39.8316,
               "lon": -77.2455,
               "face": 180,
@@ -5479,7 +5823,7 @@
               "ease": "march"
             },
             {
-              "t": 55500,
+              "t": 57200,
               "lat": 39.8316,
               "lon": -77.2455,
               "face": 180,
@@ -5488,7 +5832,7 @@
               "row": "u-seminary-last-stand"
             },
             {
-              "t": 58200,
+              "t": 59200,
               "lat": 39.832,
               "lon": -77.24,
               "face": 0,
@@ -5498,7 +5842,7 @@
               "ease": "linear"
             },
             {
-              "t": 60300,
+              "t": 61100,
               "lat": 39.8308,
               "lon": -77.2367,
               "face": 0,
@@ -5552,16 +5896,16 @@
             {
               "kind": "fight",
               "from": 34000,
-              "to": 46500
+              "to": 51200
             },
             {
               "kind": "fight",
-              "from": 51500,
-              "to": 55500
+              "from": 54200,
+              "to": 57200
             },
             {
               "kind": "waver",
-              "from": 55500,
+              "from": 57200,
               "to": 72000,
               "ramp": 1500
             }
@@ -5689,10 +6033,65 @@
             [
               17000,
               26000
+            ]
+          ]
+        },
+        {
+          "id": "ny45",
+          "name": "45th New York",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 9500,
+              "lat": 39.8446,
+              "lon": -77.24005,
+              "face": 130,
+              "len": 250,
+              "depth": 12,
+              "row": "u-45ny-advance-marker"
+            },
+            {
+              "t": 26500,
+              "lat": 39.8446,
+              "lon": -77.24005,
+              "face": 130,
+              "len": 250,
+              "depth": 12,
+              "row": "u-45ny-advance-marker"
+            }
+          ],
+          "alpha": [
+            [
+              9500,
+              0
             ],
             [
-              59600,
-              66500
+              11000,
+              1
+            ],
+            [
+              24500,
+              1
+            ],
+            [
+              26500,
+              0
+            ]
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 16000,
+              "to": 19500,
+              "row": "fire-45ny-oneal"
+            }
+          ],
+          "named": [
+            [
+              14000,
+              22000
             ]
           ]
         },
@@ -5796,10 +6195,6 @@
             [
               17000,
               26000
-            ],
-            [
-              59600,
-              66500
             ]
           ]
         },
@@ -5927,10 +6322,6 @@
             [
               37800,
               44000
-            ],
-            [
-              59600,
-              66500
             ]
           ]
         },
@@ -5990,7 +6381,7 @@
               "ease": "stop"
             },
             {
-              "t": 66000,
+              "t": 70600,
               "lat": 39.8352,
               "lon": -77.2282,
               "face": 60,
@@ -5999,7 +6390,7 @@
               "row": "u-coster-tablet"
             },
             {
-              "t": 68000,
+              "t": 72600,
               "lat": 39.833,
               "lon": -77.2311,
               "face": -90,
@@ -6009,7 +6400,7 @@
               "ease": "linear"
             },
             {
-              "t": 71500,
+              "t": 76000,
               "lat": 39.825,
               "lon": -77.231,
               "face": -90,
@@ -6019,7 +6410,7 @@
               "ease": "linear"
             },
             {
-              "t": 74000,
+              "t": 78500,
               "lat": 39.8222,
               "lon": -77.229,
               "face": 90,
@@ -6043,17 +6434,17 @@
             {
               "kind": "fight",
               "from": 57000,
-              "to": 66000
+              "to": 70600
             },
             {
               "kind": "broken",
-              "from": 66000,
-              "to": 68000
+              "from": 70600,
+              "to": 72600
             },
             {
               "kind": "waver",
-              "from": 68000,
-              "to": 74000,
+              "from": 72600,
+              "to": 78500,
               "ramp": 600,
               "sway": 0.5,
               "stragglers": true
@@ -6062,7 +6453,7 @@
           "named": [
             [
               57000,
-              71200
+              70600
             ]
           ]
         },
@@ -6321,6 +6712,69 @@
           ]
         },
         {
+          "id": "daniel",
+          "name": "Daniel",
+          "side": "c",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 15200,
+              "lat": 39.8388,
+              "lon": -77.2493,
+              "face": -126,
+              "len": 230,
+              "depth": 40,
+              "row": "c-daniel-cut-line"
+            },
+            {
+              "t": 54000,
+              "lat": 39.8388,
+              "lon": -77.2493,
+              "face": -126,
+              "len": 230,
+              "depth": 40,
+              "row": "c-daniel-cut-line"
+            }
+          ],
+          "alpha": [
+            [
+              15200,
+              0
+            ],
+            [
+              16700,
+              1
+            ],
+            [
+              51500,
+              1
+            ],
+            [
+              54000,
+              0
+            ]
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 16700,
+              "to": 50300,
+              "row": "fire-daniel-stone"
+            }
+          ],
+          "named": [
+            [
+              16700,
+              24800
+            ],
+            [
+              48000,
+              51500
+            ]
+          ]
+        },
+        {
           "id": "ramseur",
           "name": "Ramseur",
           "side": "c",
@@ -6356,7 +6810,7 @@
               "ease": "march"
             },
             {
-              "t": 46000,
+              "t": 39900,
               "lat": 39.8484,
               "lon": -77.2453,
               "face": -90,
@@ -6365,7 +6819,7 @@
               "row": "c-ramseur-tablet"
             },
             {
-              "t": 50500,
+              "t": 44400,
               "lat": 39.8452,
               "lon": -77.243,
               "face": -75,
@@ -6406,14 +6860,14 @@
           "states": [
             {
               "kind": "fight",
-              "from": 49500,
-              "to": 53500
+              "from": 44400,
+              "to": 47800
             }
           ],
           "named": [
             [
-              46000,
-              54000
+              44400,
+              48300
             ]
           ]
         },
@@ -6532,8 +6986,8 @@
             },
             {
               "t": 41500,
-              "lat": 39.8471,
-              "lon": -77.2256,
+              "lat": 39.8478,
+              "lon": -77.2253,
               "face": -110,
               "len": 420,
               "depth": 40,
@@ -6541,9 +6995,9 @@
               "ease": "march"
             },
             {
-              "t": 44500,
-              "lat": 39.8471,
-              "lon": -77.2256,
+              "t": 47000,
+              "lat": 39.8478,
+              "lon": -77.2253,
               "face": -110,
               "len": 420,
               "depth": 40,
@@ -6629,7 +7083,7 @@
               "ease": "march"
             },
             {
-              "t": 66000,
+              "t": 70600,
               "lat": 39.8382,
               "lon": -77.2252,
               "face": -130,
@@ -6638,7 +7092,7 @@
               "row": "u-coster-tablet"
             },
             {
-              "t": 72000,
+              "t": 76000,
               "lat": 39.834,
               "lon": -77.229,
               "face": -120,
@@ -6679,7 +7133,7 @@
             {
               "kind": "fight",
               "from": 57000,
-              "to": 66000
+              "to": 70600
             }
           ],
           "named": [
@@ -6743,7 +7197,7 @@
               "ease": "march"
             },
             {
-              "t": 66000,
+              "t": 70600,
               "lat": 39.8372,
               "lon": -77.2215,
               "face": -150,
@@ -6752,7 +7206,7 @@
               "row": "u-coster-tablet"
             },
             {
-              "t": 71500,
+              "t": 76000,
               "lat": 39.829,
               "lon": -77.2225,
               "face": -124,
@@ -6775,7 +7229,7 @@
             {
               "kind": "fight",
               "from": 57000,
-              "to": 66000
+              "to": 70600
             }
           ],
           "named": [
@@ -6831,11 +7285,11 @@
               1
             ],
             [
-              47000,
+              51500,
               1
             ],
             [
-              50000,
+              54000,
               0
             ]
           ],
@@ -6843,7 +7297,7 @@
             {
               "kind": "fight",
               "from": 34500,
-              "to": 46500
+              "to": 51200
             }
           ],
           "named": [
@@ -6872,7 +7326,7 @@
               "row": "c-perrin-tablet"
             },
             {
-              "t": 52000,
+              "t": 55000,
               "lat": 39.8318,
               "lon": -77.2485,
               "face": 0,
@@ -6882,7 +7336,7 @@
               "ease": "march"
             },
             {
-              "t": 55500,
+              "t": 57200,
               "lat": 39.8318,
               "lon": -77.2485,
               "face": 0,
@@ -6913,8 +7367,8 @@
           "states": [
             {
               "kind": "fight",
-              "from": 51500,
-              "to": 55500
+              "from": 54200,
+              "to": 57200
             }
           ],
           "named": [
@@ -6941,7 +7395,7 @@
               "row": "c-scales-tablet"
             },
             {
-              "t": 52200,
+              "t": 55000,
               "lat": 39.835,
               "lon": -77.2485,
               "face": 0,
@@ -6964,8 +7418,8 @@
           "states": [
             {
               "kind": "fight",
-              "from": 51700,
-              "to": 55500
+              "from": 54200,
+              "to": 57200
             }
           ],
           "named": [
@@ -6985,7 +7439,17 @@
             -77.2443793
           ],
           "label": "Lutheran Seminary",
-          "row": "f-seminary"
+          "row": "f-seminary",
+          "labels": [
+            [
+              0,
+              47000
+            ],
+            [
+              53000,
+              98000
+            ]
+          ]
         },
         {
           "id": "pits",
@@ -7142,7 +7606,31 @@
           "person": {
             "name": "Francis C. Barlow",
             "link": "https://en.wikipedia.org/wiki/Francis_C._Barlow"
-          }
+          },
+          "badgeEnds": true
+        },
+        {
+          "id": "hancock",
+          "kind": "post",
+          "at": [
+            39.8217,
+            -77.2293
+          ],
+          "t": 73300,
+          "label": "Hancock",
+          "labels": [
+            [
+              73300,
+              82000
+            ]
+          ],
+          "row": "u-hancock-arrival",
+          "ruling": "On Cemetery Hill, where the columns rally and he meets Howard (row t-hancock-howard-report). No row gives the spot.",
+          "person": {
+            "name": "Winfield Scott Hancock",
+            "link": "https://en.wikipedia.org/wiki/Winfield_Scott_Hancock"
+          },
+          "badgeEnds": true
         }
       ],
       "effects": [
@@ -7191,7 +7679,7 @@
           "piece": "iron",
           "target": "pettigrew",
           "from": 34500,
-          "ms": 12000,
+          "ms": 16700,
           "row": "fire-pettigrew-iron"
         },
         {
@@ -7218,7 +7706,7 @@
           "piece": "coster",
           "target": "hays",
           "from": 57000,
-          "ms": 9000,
+          "ms": 13600,
           "row": "fire-coster-early"
         },
         {
@@ -7227,7 +7715,7 @@
           "piece": "coster",
           "target": "avery",
           "from": 57000,
-          "ms": 9000,
+          "ms": 13600,
           "row": "fire-coster-early"
         },
         {
@@ -7235,8 +7723,8 @@
           "weapon": "musket",
           "piece": "iron",
           "target": "perrin",
-          "from": 51500,
-          "ms": 4000,
+          "from": 54200,
+          "ms": 3000,
           "row": "fire-perrin-seminary"
         },
         {
@@ -7244,8 +7732,8 @@
           "weapon": "musket",
           "piece": "stone",
           "target": "scales",
-          "from": 51700,
-          "ms": 3800,
+          "from": 54200,
+          "ms": 3000,
           "row": "fire-perrin-seminary"
         },
         {
@@ -7286,6 +7774,33 @@
           "ms": 9601,
           "every": 800,
           "row": "fire-jones-barlow"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "ramseur",
+          "target": "paul",
+          "from": 44400,
+          "ms": 3400,
+          "row": "fire-ramseur-paul"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "stone",
+          "target": "daniel",
+          "from": 16700,
+          "ms": 33600,
+          "row": "fire-stone-daniel"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "ny45",
+          "target": "oneal",
+          "from": 16000,
+          "ms": 3500,
+          "row": "fire-45ny-oneal"
         }
       ],
       "intents": [
@@ -7575,6 +8090,36 @@
               ],
               "n": 0.47
             }
+          },
+          "ridge": {
+            "top": {
+              "c": [
+                -77.2347,
+                39.8443
+              ],
+              "z": 14.6,
+              "p": 0,
+              "b": 0,
+              "nc": [
+                -77.2348,
+                39.8438
+              ],
+              "n": 0.8
+            },
+            "tilt": {
+              "c": [
+                -77.2347,
+                39.8434
+              ],
+              "z": 14.65,
+              "p": 40,
+              "b": -5,
+              "nc": [
+                -77.2347,
+                39.8428
+              ],
+              "n": 0.85
+            }
           }
         },
         "beats": [
@@ -7598,9 +8143,14 @@
             "to": 38960
           },
           {
+            "view": "ridge",
+            "from": 43200,
+            "to": 44700
+          },
+          {
             "view": "west",
-            "from": 47300,
-            "to": 50500
+            "from": 47800,
+            "to": 50800
           },
           {
             "view": "town",
@@ -7631,7 +8181,54 @@
           }
         ],
         "narrow": 0.8
-      }
+      },
+      "groups": [
+        {
+          "id": "rodes-line",
+          "name": "Rodes's division",
+          "pieces": [
+            "oneal",
+            "iverson",
+            "ramseur"
+          ],
+          "named": [
+            [
+              4200,
+              12000
+            ]
+          ]
+        },
+        {
+          "id": "first",
+          "name": "First Corps",
+          "pieces": [
+            "stone",
+            "iron"
+          ],
+          "named": [
+            [
+              59600,
+              65500
+            ]
+          ]
+        },
+        {
+          "id": "eleventh",
+          "name": "Eleventh Corps",
+          "pieces": [
+            "amsberg",
+            "krzyz",
+            "barlow"
+          ],
+          "named": [
+            [
+              59600,
+              65500
+            ]
+          ]
+        }
+      ],
+      "note": "Daniel's piece is two of his units, the 45th North Carolina and the 2nd Battalion. Its place north of the railroad cut is ours, from the reports, and good to about 100 meters. The 45th New York's skirmish line is centered on the regiment's own marker, and its length is ours."
     },
     {
       "id": "fishhook",
@@ -11282,6 +11879,45 @@
           "from": 77600,
           "ms": 23400,
           "row": "fire-vincent-law"
+        },
+        {
+          "kind": "fire",
+          "weapon": "gun",
+          "at": [
+            39.785361,
+            -77.254139
+          ],
+          "land": [
+            39.7922,
+            -77.2432
+          ],
+          "spread": 120,
+          "from": 41350,
+          "ms": 11701,
+          "every": 900,
+          "row": "fire-reilly-guns"
+        },
+        {
+          "kind": "fire",
+          "weapon": "gun",
+          "at": [
+            39.792007,
+            -77.24251
+          ],
+          "target": "robertson",
+          "from": 42600,
+          "ms": 7701,
+          "every": 1100,
+          "row": "fire-smith-infantry"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "weed",
+          "target": "law",
+          "from": 86300,
+          "ms": 14800,
+          "row": "fire-weed-48al"
         }
       ],
       "places": [
@@ -11771,7 +12407,8 @@
           }
         ],
         "narrow": 0.8
-      }
+      },
+      "note": "The 4th and 5th Texas of Robertson's brigade went up Little Round Top with Law's brigade. They are not drawn on the hill by themselves."
     },
     {
       "id": "wheatfield-peach-orchard",
@@ -12075,7 +12712,7 @@
               "row": "wf-humphreys-tablet"
             },
             {
-              "t": 67800,
+              "t": 62800,
               "lat": 39.8058,
               "lon": -77.246,
               "face": 135,
@@ -12084,7 +12721,7 @@
               "row": "wf-humphreys-tablet"
             },
             {
-              "t": 69300,
+              "t": 64300,
               "lat": 39.8058,
               "lon": -77.246,
               "face": 190,
@@ -12092,6 +12729,15 @@
               "depth": 40,
               "row": "wf-humphreys-tablet",
               "ease": "stop"
+            },
+            {
+              "t": 69300,
+              "lat": 39.8058,
+              "lon": -77.246,
+              "face": 190,
+              "len": 420,
+              "depth": 40,
+              "row": "wf-humphreys-tablet"
             },
             {
               "t": 78500,
@@ -12127,8 +12773,8 @@
           "states": [
             {
               "kind": "fight",
-              "from": 67300,
-              "to": 74500,
+              "from": 64300,
+              "to": 69300,
               "row": "wf-humphreys-tablet"
             },
             {
@@ -12146,7 +12792,7 @@
               18100
             ],
             [
-              67300,
+              64300,
               76500
             ],
             [
@@ -13476,6 +14122,194 @@
               94800
             ]
           ]
+        },
+        {
+          "id": "lang",
+          "name": "Lang's brigade",
+          "side": "c",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.811111,
+              "lon": -77.25325,
+              "face": -10,
+              "len": 170,
+              "depth": 45,
+              "row": "fh-perry-tablet"
+            },
+            {
+              "t": 66800,
+              "lat": 39.811111,
+              "lon": -77.25325,
+              "face": -10,
+              "len": 170,
+              "depth": 45,
+              "row": "fh-perry-tablet"
+            },
+            {
+              "t": 84400,
+              "lat": 39.808818,
+              "lon": -77.243722,
+              "face": 15,
+              "len": 170,
+              "depth": 45,
+              "row": "wf-perry-road-tablet",
+              "ease": "march"
+            },
+            {
+              "t": 105100,
+              "lat": 39.808818,
+              "lon": -77.243722,
+              "face": 15,
+              "len": 170,
+              "depth": 45,
+              "row": "wf-perry-road-tablet"
+            },
+            {
+              "t": 111100,
+              "lat": 39.811111,
+              "lon": -77.25325,
+              "face": 15,
+              "len": 170,
+              "depth": 45,
+              "row": "wf-perry-road-tablet",
+              "ease": "linear"
+            }
+          ],
+          "alpha": [
+            [
+              66800,
+              0
+            ],
+            [
+              68300,
+              1
+            ]
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 78500,
+              "to": 86900,
+              "row": "wf-perry-road-tablet"
+            }
+          ],
+          "named": [
+            [
+              80500,
+              90400
+            ]
+          ]
+        },
+        {
+          "id": "anderson",
+          "name": "G. T. Anderson's brigade",
+          "side": "c",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.7951,
+              "lon": -77.2449,
+              "face": 58,
+              "len": 400,
+              "depth": 40,
+              "row": "c-gt-anderson-rose-woods"
+            },
+            {
+              "t": 11900,
+              "lat": 39.7951,
+              "lon": -77.2449,
+              "face": 58,
+              "len": 400,
+              "depth": 40,
+              "row": "c-gt-anderson-rose-woods"
+            },
+            {
+              "t": 14400,
+              "lat": 39.7944,
+              "lon": -77.24547,
+              "face": 58,
+              "len": 400,
+              "depth": 40,
+              "row": "c-gt-anderson-falls-back",
+              "ease": "linear"
+            },
+            {
+              "t": 16400,
+              "lat": 39.7944,
+              "lon": -77.24547,
+              "face": 58,
+              "len": 400,
+              "depth": 40,
+              "row": "c-gt-anderson-falls-back"
+            },
+            {
+              "t": 18900,
+              "lat": 39.7951,
+              "lon": -77.2449,
+              "face": 58,
+              "len": 400,
+              "depth": 40,
+              "row": "c-gt-anderson-rose-woods",
+              "ease": "march"
+            },
+            {
+              "t": 29400,
+              "lat": 39.7951,
+              "lon": -77.2449,
+              "face": 58,
+              "len": 400,
+              "depth": 40,
+              "row": "c-gt-anderson-rose-woods"
+            },
+            {
+              "t": 33400,
+              "lat": 39.7951,
+              "lon": -77.2449,
+              "face": 58,
+              "len": 400,
+              "depth": 40,
+              "row": "c-gt-anderson-rose-woods"
+            }
+          ],
+          "alpha": [
+            [
+              31900,
+              1
+            ],
+            [
+              33400,
+              0
+            ]
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 2900,
+              "to": 11900,
+              "row": "fire-gt-anderson-detrobriand"
+            },
+            {
+              "kind": "fight",
+              "from": 18900,
+              "to": 29400,
+              "row": "fire-gt-anderson-detrobriand"
+            }
+          ],
+          "named": [
+            [
+              2900,
+              8400
+            ],
+            [
+              19800,
+              26400
+            ]
+          ]
         }
       ],
       "fixtures": [
@@ -14029,6 +14863,60 @@
           "from": 95800,
           "ms": 9300,
           "row": "fire-wilcox-minnesota"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "tilton",
+          "target": "kershaw",
+          "from": 19600,
+          "ms": 2000,
+          "row": "fire-tilton-kershaw"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "humphreys",
+          "target": "barksdale",
+          "from": 64300,
+          "ms": 5000,
+          "row": "fire-humphreys-barksdale"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "humphreys",
+          "target": "wilcox",
+          "from": 78500,
+          "ms": 8400,
+          "row": "fire-humphreys-wilcox"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "humphreys",
+          "target": "lang",
+          "from": 78500,
+          "ms": 8400,
+          "row": "fire-humphreys-lang"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "detrobriand",
+          "target": "anderson",
+          "from": 2900,
+          "ms": 9000,
+          "row": "fire-detrobriand-anderson"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "detrobriand",
+          "target": "anderson",
+          "from": 18900,
+          "ms": 10500,
+          "row": "fire-detrobriand-anderson"
         }
       ],
       "places": [
@@ -14067,7 +14955,7 @@
           "size": 13
         }
       ],
-      "note": "Sources disagree on the hour the Peach Orchard broke. The Humphreys tablet and the Trust say about 6 p.m., and the Third Corps and Birney tablets and the Park Service about 6:30. Barksdale's tablet has his brigade advance at 5 p.m., and Wilcox's report has McLaws' troops advance at 6:20. They also disagree on the hour of the fight in the Wheatfield. Kershaw's report has his brigade advance about 4 o'clock, and the Caldwell division tablet and the Cross, Kelly, and Zook brigade tablets put the division's advance into the Wheatfield between 5 and 6 p.m.",
+      "note": "Sources disagree on the hour the Peach Orchard broke. The Humphreys tablet and the Trust say about 6 p.m., and the Third Corps and Birney tablets and the Park Service about 6:30. Barksdale's tablet has his brigade advance at 5 p.m., and Wilcox's report has McLaws' troops advance at 6:20. They also disagree on the hour of the fight in the Wheatfield. Kershaw's report has his brigade advance about 4 o'clock, and the Caldwell division tablet and the Cross, Kelly, and Zook brigade tablets put the division's advance into the Wheatfield between 5 and 6 p.m. Lang's Florida brigade starts and stops at its two tablets, one on Seminary Ridge and one by the Emmitsburg Road, and its path between them is ours. Lang reported going some 300 yards past the road before falling back. G. T. Anderson's place in Rose Woods is ours, from the reports, and good to about 75 meters. The reports have his line give 100 yards and come on again some time between about 5 and 5:45, so the moment shown is approximate.",
       "camera": {
         "views": {
           "wide": {
@@ -14361,14 +15249,14 @@
           "row": "dk-johnson-report"
         },
         {
-          "at": 96200,
+          "at": 97600,
           "text": "July 2 \u00b7 near midnight",
           "row": "dk-gibbon-council"
         }
       ],
       "title": "Dusk at Culp's Hill",
       "kicker": "Gettysburg \u00b7 July 2, 1863 \u00b7 Dusk to midnight",
-      "endMs": 111747,
+      "endMs": 113147,
       "sentences": [
         {
           "at": 2400,
@@ -14487,8 +15375,8 @@
         },
         {
           "at": 86400,
-          "text": "In the night, Kane's brigade came back and was fired on from its own works. It formed on Greene's right, and Johnson's men kept the lower hill until morning.",
-          "clip": "culps-dusk-n10.m4a",
+          "text": "In the night, Kane's brigade came back and was fired on from behind a stone wall near its own works. It formed on Greene's right, and Johnson's men kept the lower hill until morning.",
+          "clip": "culps-dusk-v2-n10.m4a",
           "refs": [
             {
               "text": "Kane's",
@@ -14500,7 +15388,7 @@
           ]
         },
         {
-          "at": 96200,
+          "at": 97600,
           "text": "Near midnight, in a farmhouse behind the lines, George Meade asked his generals whether the army should stay or fall back. Gibbon wrote that the vote to stay was unanimous. Slocum's answer was, stay and fight it out.",
           "clip": "culps-dusk-n11.m4a",
           "refs": [
@@ -14565,7 +15453,7 @@
             ],
             [
               89400,
-              111747
+              113147
             ]
           ]
         },
@@ -14751,14 +15639,6 @@
               1
             ]
           ],
-          "states": [
-            {
-              "kind": "fight",
-              "from": 88400,
-              "to": 89400,
-              "row": "dk-geary-kane-back"
-            }
-          ],
           "named": [
             [
               7300,
@@ -14766,7 +15646,7 @@
             ],
             [
               86900,
-              96200
+              97600
             ]
           ]
         },
@@ -15033,6 +15913,12 @@
               "from": 47200,
               "to": 90400,
               "row": "dk-steuart-report"
+            },
+            {
+              "kind": "fight",
+              "from": 94900,
+              "to": 96900,
+              "row": "fire-steuart-kane-second"
             }
           ],
           "named": [
@@ -15358,7 +16244,7 @@
             {
               "kind": "fight",
               "from": 81500,
-              "to": 83800,
+              "to": 86400,
               "row": "dk-carroll-tablet"
             }
           ],
@@ -15633,8 +16519,8 @@
           "label": "Meade's headquarters",
           "labels": [
             [
-              96200,
-              111747
+              97600,
+              113147
             ]
           ],
           "row": "dk-leister"
@@ -15806,6 +16692,44 @@
           "from": 52100,
           "ms": 36300,
           "row": "fire-ireland-steuart"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "carroll",
+          "target": "hays",
+          "from": 81500,
+          "ms": 4900,
+          "row": "fire-carroll-hays"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "carroll",
+          "target": "hoke",
+          "from": 81500,
+          "ms": 4900,
+          "row": "fire-carroll-hoke"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "oneWay": true,
+          "piece": "steuart",
+          "target": "kane",
+          "from": 87700,
+          "ms": 2700,
+          "row": "fire-steuart-kane-first"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "oneWay": true,
+          "piece": "steuart",
+          "target": "kane",
+          "from": 94900,
+          "ms": 2000,
+          "row": "fire-steuart-kane-second"
         }
       ],
       "places": [
@@ -16110,8 +17034,8 @@
           },
           {
             "view": "council",
-            "from": 94160,
-            "to": 97160
+            "from": 95560,
+            "to": 98560
           }
         ],
         "tilt": [
@@ -16121,8 +17045,8 @@
               9000
             ],
             "out": [
-              99700,
-              103200
+              101100,
+              104600
             ]
           }
         ],
@@ -16380,16 +17304,8 @@
           ],
           "named": [
             [
-              3900,
-              18400
-            ],
-            [
               36800,
               50500
-            ],
-            [
-              102800,
-              112979
             ]
           ]
         },
@@ -16467,7 +17383,7 @@
               "row": "cul-2ma-monument"
             },
             {
-              "t": 72500,
+              "t": 66000,
               "lat": 39.8129,
               "lon": -77.2176,
               "face": 92,
@@ -16476,7 +17392,7 @@
               "row": "cul-2ma-monument"
             },
             {
-              "t": 75500,
+              "t": 74400,
               "lat": 39.8141,
               "lon": -77.2176,
               "face": 95,
@@ -16528,7 +17444,7 @@
           "states": [
             {
               "kind": "fight",
-              "from": 74600,
+              "from": 73600,
               "to": 78500,
               "row": "cul-colgrove-report"
             },
@@ -16565,7 +17481,7 @@
               "row": "cul-colgrove-tablet"
             },
             {
-              "t": 72500,
+              "t": 66000,
               "lat": 39.8129,
               "lon": -77.2161,
               "face": 90,
@@ -16574,7 +17490,7 @@
               "row": "cul-colgrove-tablet"
             },
             {
-              "t": 75800,
+              "t": 74800,
               "lat": 39.814,
               "lon": -77.216,
               "face": 90,
@@ -16626,7 +17542,7 @@
           "states": [
             {
               "kind": "fight",
-              "from": 74600,
+              "from": 73600,
               "to": 77800,
               "row": "cul-27in-marker"
             },
@@ -16717,10 +17633,6 @@
             [
               30600,
               36500
-            ],
-            [
-              55000,
-              60700
             ]
           ]
         },
@@ -17041,10 +17953,6 @@
           ],
           "named": [
             [
-              9100,
-              27900
-            ],
-            [
               92800,
               99800
             ]
@@ -17089,7 +17997,7 @@
           "states": [
             {
               "kind": "fight",
-              "from": 74600,
+              "from": 72800,
               "to": 78500,
               "row": "cul-smith-tablet"
             }
@@ -17203,7 +18111,13 @@
             39.8116,
             -77.22095
           ],
-          "text": "Baltimore Pike"
+          "text": "Baltimore Pike",
+          "labels": [
+            [
+              16500,
+              112979
+            ]
+          ]
         },
         {
           "kind": "run",
@@ -17220,6 +18134,28 @@
             -77.2137
           ],
           "text": "Rock Creek"
+        },
+        {
+          "kind": "road",
+          "a": [
+            39.81095,
+            -77.22038
+          ],
+          "b": [
+            39.81348,
+            -77.22264
+          ],
+          "at": [
+            39.814,
+            -77.2245
+          ],
+          "text": "Baltimore Pike",
+          "labels": [
+            [
+              8500,
+              16000
+            ]
+          ]
         }
       ],
       "guns": [
@@ -17537,6 +18473,24 @@
           "ms": 58520,
           "every": 3400,
           "row": "cul-art-tablet"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "oneal",
+          "target": "greene",
+          "from": 55200,
+          "ms": 41400,
+          "row": "fire-oneal-greene"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "kane",
+          "target": "steuart",
+          "from": 30500,
+          "ms": 66400,
+          "row": "fire-kane-steuart-morning"
         }
       ],
       "places": [
@@ -17794,7 +18748,43 @@
           }
         ],
         "narrow": 0.8
-      }
+      },
+      "groups": [
+        {
+          "id": "twelfth",
+          "name": "Twelfth Corps",
+          "pieces": [
+            "greene",
+            "kane"
+          ],
+          "named": [
+            [
+              3900,
+              27900
+            ],
+            [
+              101800,
+              112979
+            ]
+          ]
+        },
+        {
+          "id": "johnson",
+          "name": "Johnson's division",
+          "pieces": [
+            "jones",
+            "nicholls",
+            "steuart",
+            "walker"
+          ],
+          "named": [
+            [
+              9100,
+              27900
+            ]
+          ]
+        }
+      ]
     },
     {
       "id": "cannonade",
@@ -18068,12 +19058,6 @@
               48372,
               600,
               1000
-            ],
-            [
-              93900,
-              106952,
-              600,
-              1000
             ]
           ]
         },
@@ -18108,12 +19092,6 @@
             [
               40500,
               48372,
-              600,
-              1000
-            ],
-            [
-              93900,
-              106952,
               600,
               1000
             ]
@@ -18183,7 +19161,13 @@
             39.804,
             -77.2348
           ],
-          "text": "Cemetery Ridge"
+          "text": "Cemetery Ridge",
+          "labels": [
+            [
+              31000,
+              106952
+            ]
+          ]
         },
         {
           "kind": "ridge",
@@ -18216,6 +19200,28 @@
             -77.2452
           ],
           "text": "Emmitsburg Road"
+        },
+        {
+          "kind": "ridge",
+          "a": [
+            39.8,
+            -77.2352
+          ],
+          "b": [
+            39.82,
+            -77.2336
+          ],
+          "at": [
+            39.8018,
+            -77.2351
+          ],
+          "text": "Cemetery Ridge",
+          "labels": [
+            [
+              0,
+              30500
+            ]
+          ]
         }
       ],
       "groups": [{"id": "fresh-batteries", "name": "Fresh batteries", "guns": ["cowan", "parsons"], "named": [[102400, 106952]]}],
@@ -18393,6 +19399,23 @@
             "name": "Henry Jackson Hunt",
             "link": "https://en.wikipedia.org/wiki/Henry_Jackson_Hunt"
           }
+        },
+        {
+          "id": "brown-leaves",
+          "kind": "post",
+          "at": [
+            39.8122,
+            -77.2325
+          ],
+          "t": 74800,
+          "label": "Brown's battery",
+          "labels": [
+            [
+              74800,
+              79500
+            ]
+          ],
+          "row": "u-brown"
         }
       ],
       "effects": [
@@ -19022,7 +20045,17 @@
             -77.246
           ],
           "text": "Devil's Den",
-          "size": 11.5
+          "size": 11.5,
+          "labels": [
+            [
+              0,
+              91800
+            ],
+            [
+              95600,
+              106952
+            ]
+          ]
         }
       ],
       "camera": {
@@ -19056,7 +20089,7 @@
             "top": {
               "c": [
                 -77.2415,
-                39.809369
+                39.8073
               ],
               "z": 14.15,
               "p": 0,
@@ -19427,9 +20460,9 @@
               "ruling": "retreat keys, 12-04 07:50"
             },
             {
-              "t": 61100,
-              "lat": 39.8110049,
-              "lon": -77.2398221,
+              "t": 66500,
+              "lat": 39.8105027,
+              "lon": -77.2409661,
               "face": 29.70777990936985,
               "len": 520,
               "depth": 62,
@@ -19535,9 +20568,9 @@
               "ruling": "retreat keys, 12-04 07:50"
             },
             {
-              "t": 61100,
-              "lat": 39.8156144,
-              "lon": -77.2391818,
+              "t": 66500,
+              "lat": 39.8160007,
+              "lon": -77.2403995,
               "face": -22.410421209722617,
               "len": 500,
               "depth": 62,
@@ -19643,9 +20676,9 @@
               "ruling": "retreat keys, 12-04 07:50"
             },
             {
-              "t": 61100,
-              "lat": 39.8150666,
-              "lon": -77.2413885,
+              "t": 66500,
+              "lat": 39.8154348,
+              "lon": -77.2426157,
               "face": -21.300284861482492,
               "len": 320,
               "depth": 62,
@@ -19895,7 +20928,7 @@
           "labels": [
             [
               0,
-              29700
+              26000
             ],
             [
               56100,
@@ -19932,7 +20965,17 @@
             -77.24
           ],
           "label": "Codori Farm",
-          "row": "f-codori"
+          "row": "f-codori",
+          "labels": [
+            [
+              0,
+              24000
+            ],
+            [
+              36000,
+              66500
+            ]
+          ]
         }
       ],
       "names": [
@@ -19950,7 +20993,13 @@
             39.804,
             -77.2348
           ],
-          "text": "Cemetery Ridge"
+          "text": "Cemetery Ridge",
+          "labels": [
+            [
+              17500,
+              66500
+            ]
+          ]
         },
         {
           "kind": "ridge",
@@ -19966,7 +21015,13 @@
             39.805,
             -77.2512
           ],
-          "text": "Seminary Ridge"
+          "text": "Seminary Ridge",
+          "labels": [
+            [
+              17500,
+              66500
+            ]
+          ]
         },
         {
           "kind": "road",
@@ -19983,6 +21038,50 @@
             -77.2452
           ],
           "text": "Emmitsburg Road"
+        },
+        {
+          "kind": "ridge",
+          "a": [
+            39.8,
+            -77.2352
+          ],
+          "b": [
+            39.82,
+            -77.2336
+          ],
+          "at": [
+            39.8092,
+            -77.2343
+          ],
+          "text": "Cemetery Ridge",
+          "labels": [
+            [
+              0,
+              17000
+            ]
+          ]
+        },
+        {
+          "kind": "ridge",
+          "a": [
+            39.82,
+            -77.249
+          ],
+          "b": [
+            39.828,
+            -77.2474
+          ],
+          "at": [
+            39.8233,
+            -77.2484
+          ],
+          "text": "Seminary Ridge",
+          "labels": [
+            [
+              0,
+              17000
+            ]
+          ]
         }
       ],
       "guns": [
@@ -20084,7 +21183,7 @@
           "labels": [
             [
               39700,
-              44000
+              46500
             ]
           ],
           "row": "x-armistead-fell",
@@ -20103,10 +21202,6 @@
           "t": 40700,
           "label": "High Water Mark",
           "labels": [
-            [
-              40700,
-              43800
-            ],
             [
               55300,
               66500
@@ -20358,6 +21453,24 @@
           ],
           "text": "Devil's Den",
           "size": 11.5
+        },
+        {
+          "at": [
+            39.81345,
+            -77.23635
+          ],
+          "text": "The Angle",
+          "size": 11.5,
+          "labels": [
+            [
+              38500,
+              46500
+            ]
+          ],
+          "words": [
+            39.8121,
+            -77.2322
+          ]
         }
       ],
       "camera": {
@@ -20852,7 +21965,7 @@
         {
           "at": 100700,
           "text": "At Falling Waters, Union cavalry struck Heth's rear guard, and Pettigrew was mortally wounded. By one in the afternoon of July fourteenth, the army was across.",
-          "clip": "road-south-n12.m4a",
+          "clip": "road-south-v2-n12.m4a",
           "refs": [
             {
               "text": "Heth's",
@@ -20863,10 +21976,7 @@
             },
             {
               "text": "Pettigrew",
-              "person": {
-                "name": "J. Johnston Pettigrew",
-                "link": "https://en.wikipedia.org/wiki/J._Johnston_Pettigrew"
-              }
+              "mark": "pettigrew"
             }
           ]
         },
@@ -20923,7 +22033,7 @@
           "named": [
             [
               3000,
-              29400
+              28200
             ]
           ]
         },
@@ -20976,26 +22086,6 @@
               "len": 10500,
               "depth": 300,
               "row": "ret-lee-line-july12"
-            },
-            {
-              "t": 93000,
-              "lat": 39.59049,
-              "lon": -77.77269,
-              "face": 332,
-              "len": 10500,
-              "depth": 300,
-              "row": "ret-lee-line-july12",
-              "ease": "stop"
-            },
-            {
-              "t": 105900,
-              "lat": 39.5592639,
-              "lon": -77.8908301,
-              "face": 332,
-              "len": 1500,
-              "depth": 300,
-              "row": "ret-crossing-done",
-              "ease": "march"
             }
           ],
           "alpha": [
@@ -21008,19 +22098,148 @@
               1
             ],
             [
-              104900,
+              91800,
               1
             ],
             [
-              106300,
+              92300,
               0
             ]
           ],
           "named": [
             [
               74800,
-              103700
+              91800
             ]
+          ]
+        },
+        {
+          "id": "ewell-corps",
+          "side": "c",
+          "kind": "foot",
+          "sized": "class",
+          "name": "Ewell's corps",
+          "named": [
+            [
+              92000,
+              101500
+            ]
+          ],
+          "alpha": [
+            [
+              91800,
+              0
+            ],
+            [
+              92300,
+              1
+            ],
+            [
+              101000,
+              1
+            ],
+            [
+              102500,
+              0
+            ]
+          ],
+          "keys": [
+            {
+              "t": 91800,
+              "face": 332,
+              "depth": 300,
+              "lat": 39.61152,
+              "lon": -77.7582,
+              "len": 5200,
+              "row": "ret-lee-line-july12",
+              "ruling": "No row says which part of the line each corps held. This is the half nearer where it crossed."
+            },
+            {
+              "t": 92600,
+              "face": 332,
+              "depth": 300,
+              "lat": 39.61152,
+              "lon": -77.7582,
+              "len": 5200,
+              "row": "ret-lee-line-july12",
+              "ruling": "No row says which part of the line each corps held. This is the half nearer where it crossed.",
+              "ease": "stop"
+            },
+            {
+              "t": 97500,
+              "face": 332,
+              "depth": 300,
+              "lat": 39.5993627,
+              "lon": -77.8215298,
+              "len": 1500,
+              "row": "ret-ewell-ford",
+              "ruling": "The ford at Williamsport, where the report has the corps cross.",
+              "ease": "march"
+            }
+          ]
+        },
+        {
+          "id": "bridge-corps",
+          "side": "c",
+          "kind": "foot",
+          "sized": "class",
+          "name": "Longstreet's and Hill's corps",
+          "named": [
+            [
+              94500,
+              102800
+            ]
+          ],
+          "alpha": [
+            [
+              91800,
+              0
+            ],
+            [
+              92300,
+              1
+            ],
+            [
+              105600,
+              1
+            ],
+            [
+              106600,
+              0
+            ]
+          ],
+          "keys": [
+            {
+              "t": 91800,
+              "face": 332,
+              "depth": 300,
+              "lat": 39.56947,
+              "lon": -77.78718,
+              "len": 5200,
+              "row": "ret-lee-line-july12",
+              "ruling": "No row says which part of the line each corps held. This is the half nearer where it crossed."
+            },
+            {
+              "t": 93400,
+              "face": 332,
+              "depth": 300,
+              "lat": 39.56947,
+              "lon": -77.78718,
+              "len": 5200,
+              "row": "ret-lee-line-july12",
+              "ruling": "No row says which part of the line each corps held. This is the half nearer where it crossed.",
+              "ease": "stop"
+            },
+            {
+              "t": 101000,
+              "face": 332,
+              "depth": 300,
+              "lat": 39.5592639,
+              "lon": -77.8908301,
+              "len": 1500,
+              "row": "ret-crossing-done",
+              "ease": "march"
+            }
           ]
         },
         {
@@ -21068,12 +22287,20 @@
             [
               74900,
               1
+            ],
+            [
+              110500,
+              1
+            ],
+            [
+              111600,
+              0
             ]
           ],
           "named": [
             [
               74600,
-              123227
+              110800
             ]
           ]
         }
@@ -21093,7 +22320,17 @@
             39.535,
             -77.868
           ],
-          "text": "Potomac River"
+          "text": "Potomac River",
+          "labels": [
+            [
+              0,
+              50900
+            ],
+            [
+              59600,
+              105500
+            ]
+          ]
         },
         {
           "kind": "ridge",
@@ -21110,6 +22347,50 @@
             -77.505
           ],
           "text": "South Mountain"
+        },
+        {
+          "kind": "river",
+          "a": [
+            39.607,
+            -77.96
+          ],
+          "b": [
+            39.607,
+            -77.86
+          ],
+          "at": [
+            39.619,
+            -77.91
+          ],
+          "text": "Potomac River",
+          "labels": [
+            [
+              50900,
+              59600
+            ]
+          ]
+        },
+        {
+          "kind": "ridge",
+          "a": [
+            39.72,
+            -77.51
+          ],
+          "b": [
+            40.08,
+            -77.26
+          ],
+          "at": [
+            40.0,
+            -77.36
+          ],
+          "text": "South Mountain",
+          "labels": [
+            [
+              67000,
+              73600
+            ]
+          ]
         }
       ],
       "places": [
@@ -21159,7 +22440,7 @@
           "named": [
             [
               0,
-              100700
+              50900
             ]
           ]
         },
@@ -21171,11 +22452,11 @@
             {
               "name": "Gettysburg",
               "at": [
-                39.8309,
-                -77.2311
+                39.8321258,
+                -77.2443793
               ],
               "t": 28100,
-              "row": "ret-lee-gettysburg"
+              "row": "ret-ewell-july4"
             },
             {
               "name": "Fairfield",
@@ -21183,7 +22464,7 @@
                 39.7873173,
                 -77.3685984
               ],
-              "t": 46600,
+              "t": 41600,
               "row": "ret-ewell-fairfield"
             },
             {
@@ -21194,6 +22475,43 @@
               ],
               "t": 53500,
               "row": "ret-lee-hagerstown"
+            }
+          ],
+          "named": [
+            [
+              28100,
+              73600
+            ]
+          ]
+        },
+        {
+          "id": "ewell",
+          "name": "Ewell's corps",
+          "side": "c",
+          "named": [
+            [
+              41800,
+              54000
+            ]
+          ],
+          "towns": [
+            {
+              "name": "Gettysburg",
+              "at": [
+                39.8321258,
+                -77.2443793
+              ],
+              "t": 41300,
+              "row": "ret-ewell-july4"
+            },
+            {
+              "name": "Fairfield",
+              "at": [
+                39.7873173,
+                -77.3685984
+              ],
+              "t": 49000,
+              "row": "ret-ewell-fairfield"
             },
             {
               "name": "Hagerstown",
@@ -21201,7 +22519,29 @@
                 39.6430455,
                 -77.7191081
               ],
-              "t": 82200,
+              "t": 55500,
+              "row": "ret-lee-hagerstown"
+            }
+          ]
+        },
+        {
+          "id": "crossing",
+          "name": "Lee's army",
+          "side": "c",
+          "named": [
+            [
+              106000,
+              123227
+            ]
+          ],
+          "towns": [
+            {
+              "name": "Hagerstown",
+              "at": [
+                39.6430455,
+                -77.7191081
+              ],
+              "t": 82400,
               "row": "ret-lee-leaves-hagerstown"
             },
             {
@@ -21214,11 +22554,29 @@
               "row": "ret-crossing-done",
               "priority": [
                 [
+                  94000,
+                  107500
+                ],
+                [
                   111600,
                   123227
                 ]
               ]
             }
+          ],
+          "alpha": [
+            [
+              0,
+              0
+            ],
+            [
+              105600,
+              0
+            ],
+            [
+              106600,
+              1
+            ]
           ]
         },
         {
@@ -21226,6 +22584,15 @@
           "name": "Meade's headquarters",
           "side": "u",
           "towns": [
+            {
+              "name": "Frederick",
+              "at": [
+                39.415779,
+                -77.4127562
+              ],
+              "t": 59800,
+              "row": "ret-meade-frederick"
+            },
             {
               "name": "Frederick",
               "at": [
@@ -21253,6 +22620,16 @@
               "t": 71200,
               "row": "ret-meade-beaver-creek"
             }
+          ],
+          "named": [
+            [
+              59800,
+              91000
+            ],
+            [
+              111200,
+              123227
+            ]
           ]
         }
       ],
@@ -21589,7 +22966,50 @@
           }
         ],
         "narrow": 1
-      }
+      },
+      "marks": [
+        {
+          "id": "rear-guard",
+          "kind": "post",
+          "at": [
+            39.5592639,
+            -77.8908301
+          ],
+          "t": 101000,
+          "label": "Union cavalry strikes Heth",
+          "labels": [
+            [
+              101000,
+              104000
+            ]
+          ],
+          "row": "ret-meade-falling-waters",
+          "ruling": "The report has the cavalry overtake the rear guard at Falling Waters."
+        },
+        {
+          "id": "pettigrew",
+          "kind": "wounded",
+          "at": [
+            39.5592639,
+            -77.8908301
+          ],
+          "t": 104000,
+          "label": "Pettigrew mortally wounded",
+          "labels": [
+            [
+              104000,
+              108000
+            ]
+          ],
+          "row": "ret-pettigrew",
+          "ruling": "Lee's report halts the rear guard about a mile and a half from the bridge and gives no direction, so the mark stands at Falling Waters.",
+          "person": {
+            "name": "J. Johnston Pettigrew",
+            "link": "https://en.wikipedia.org/wiki/J._Johnston_Pettigrew"
+          },
+          "badgeEnds": true
+        }
+      ]
     },
     {
       "id": "cemetery",
@@ -21778,6 +23198,22 @@
           "labels": [
             [
               36400,
+              62100
+            ]
+          ],
+          "row": "f-soldiers-monument"
+        },
+        {
+          "id": "national-cemetery-wide",
+          "kind": "label",
+          "at": [
+            39.81845,
+            -77.2313
+          ],
+          "label": "Soldiers' National Cemetery",
+          "labels": [
+            [
+              63500,
               98700
             ]
           ],
@@ -21794,7 +23230,7 @@
           "labels": [
             [
               36400,
-              98700
+              48000
             ]
           ],
           "row": "f-gatehouse"
@@ -23122,7 +24558,8 @@
               ],
               "z": 15.9,
               "p": 0,
-              "b": 0
+              "b": 0,
+              "n": 0.3
             },
             "tilt": {
               "c": [
@@ -23131,7 +24568,8 @@
               ],
               "z": 16.0,
               "p": 50,
-              "b": 20
+              "b": 20,
+              "n": 0.3
             }
           },
           "plots": {
@@ -23162,7 +24600,8 @@
               ],
               "z": 15.4,
               "p": 0,
-              "b": 0
+              "b": 0,
+              "n": 0.3
             },
             "tilt": {
               "c": [
@@ -23171,7 +24610,8 @@
               ],
               "z": 15.5,
               "p": 50,
-              "b": 185
+              "b": 185,
+              "n": 0.3
             }
           },
           "rise": {
@@ -23182,7 +24622,8 @@
               ],
               "z": 15.5,
               "p": 0,
-              "b": 0
+              "b": 0,
+              "n": 0.3
             },
             "tilt": {
               "c": [
@@ -23191,7 +24632,8 @@
               ],
               "z": 15.6,
               "p": 46,
-              "b": 25
+              "b": 25,
+              "n": 0.3
             }
           },
           "rise2": {
@@ -23202,7 +24644,8 @@
               ],
               "z": 15.1,
               "p": 0,
-              "b": 0
+              "b": 0,
+              "n": 0.3
             },
             "tilt": {
               "c": [
@@ -23211,7 +24654,8 @@
               ],
               "z": 15.1,
               "p": 42,
-              "b": 30
+              "b": 30,
+              "n": 0.3
             }
           },
           "lots": {

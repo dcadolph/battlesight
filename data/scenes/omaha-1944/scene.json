@@ -546,14 +546,6 @@
        "ruling": "A belt is drawn as the kit's pictures of the obstacles the row names, each scattered one every 34 m in three loose lanes, a reading density; the rows give no count. The first band draws Element C, whose lashed Teller mines the picture does not show apart; the second draws both its mine-tipped logs and its mined log ramps, so it is twice as dense; the third draws hedgehogs. The kit's steel stake with a mine is not drawn, as no row places steel stakes. The belts draw dark and quiet in the side's own color with no outline, the owner's ruling of 2026-12-11, so they are exempt from the 3:1 kit contrast check; their worst measured casing is 1.77:1. A band is laid at the row's distance seaward of today's mapped high-water line, in pieces about 700 m long that follow the shore, from 600 m west of Dog Green to the east end of Fox Green. The rows say the bands were not continuous and give no gaps' places for 0630, so the pieces join."
       }
      ],
-     "named": [
-      [
-       12913,
-       23981,
-       600,
-       800
-      ]
-     ],
      "alpha": [
       [
        12913,
@@ -570,6 +562,14 @@
       [
        25481,
        0.4
+      ]
+     ],
+     "named": [
+      [
+       12913,
+       23981,
+       600,
+       800
       ]
      ]
     },
@@ -1183,7 +1183,7 @@
     },
     {
      "id": "o-hedgehogs-1",
-     "name": "",
+     "name": "Hedgehogs",
      "side": "de",
      "kind": "obstacles",
      "sized": "class",
@@ -1217,11 +1217,19 @@
        25481,
        0.4
       ]
+     ],
+     "named": [
+      [
+       12913,
+       23981,
+       600,
+       800
+      ]
      ]
     },
     {
      "id": "o-hedgehogs-2",
-     "name": "Hedgehogs",
+     "name": "",
      "side": "de",
      "kind": "obstacles",
      "sized": "class",
@@ -1237,14 +1245,6 @@
        "row": "o-hedgehogs",
        "ruling": "A belt is drawn as the kit's pictures of the obstacles the row names, each scattered one every 34 m in three loose lanes, a reading density; the rows give no count. The first band draws Element C, whose lashed Teller mines the picture does not show apart; the second draws both its mine-tipped logs and its mined log ramps, so it is twice as dense; the third draws hedgehogs. The kit's steel stake with a mine is not drawn, as no row places steel stakes. The belts draw dark and quiet in the side's own color with no outline, the owner's ruling of 2026-12-11, so they are exempt from the 3:1 kit contrast check; their worst measured casing is 1.77:1. A band is laid at the row's distance seaward of today's mapped high-water line, in pieces about 700 m long that follow the shore, from 600 m west of Dog Green to the east end of Fox Green. The rows say the bands were not continuous and give no gaps' places for 0630, so the pieces join."
       }
-     ],
-     "named": [
-      [
-       12913,
-       23981,
-       600,
-       800
-      ]
      ],
      "alpha": [
       [
@@ -2470,7 +2470,7 @@
      "named": [
       [
        43520,
-       52023,
+       65864,
        600,
        800
       ]
@@ -2626,13 +2626,68 @@
        "lossAt": -0.4,
        "ruling": "The row's three eastern sections lost half their number over the 45 minutes they took to cross; the chapter ends about 20 minutes after they land, so the block loses 0.11 of its strength, drawn as one part going out at its east end."
       }
+     ]
+    },
+    {
+     "id": "f116-west",
+     "name": "",
+     "side": "us",
+     "kind": "company",
+     "sized": "class",
+     "margin": 245,
+     "keys": [
+      {
+       "t": 53223,
+       "lat": 49.374052,
+       "lon": -0.88154,
+       "face": -116.9,
+       "len": 75,
+       "depth": 25,
+       "row": "s1-f116-text",
+       "ruling": "The sections under the smoke, which cross with few losses (rows s1-f116-text, c-smoke-dog-red). The row gives no point for them, so they stand 130 m west of the rest, toward the smoke, and cross as the sentence says it."
+      },
+      {
+       "t": 55023,
+       "lat": 49.373932,
+       "lon": -0.881633,
+       "face": -116.9,
+       "len": 75,
+       "depth": 25,
+       "row": "s1-f116-text",
+       "ruling": "The sections under the smoke, which cross with few losses (rows s1-f116-text, c-smoke-dog-red). The row gives no point for them, so they stand 130 m west of the rest, toward the smoke, and cross as the sentence says it.",
+       "ease": "linear"
+      },
+      {
+       "t": 58600,
+       "lat": 49.373932,
+       "lon": -0.881633,
+       "face": -116.9,
+       "len": 75,
+       "depth": 25,
+       "row": "s1-f116-text",
+       "ruling": "The sections under the smoke, which cross with few losses (rows s1-f116-text, c-smoke-dog-red). The row gives no point for them, so they stand 130 m west of the rest, toward the smoke, and cross as the sentence says it.",
+       "ease": "stop"
+      },
+      {
+       "t": 65000,
+       "lat": 49.37248,
+       "lon": -0.88345,
+       "face": -116.9,
+       "len": 75,
+       "depth": 25,
+       "row": "s1-f116-text",
+       "ruling": "The sections under the smoke, which cross with few losses (rows s1-f116-text, c-smoke-dog-red). The row gives no point for them, so they stand 130 m west of the rest, toward the smoke, and cross as the sentence says it.",
+       "ease": "march"
+      }
      ],
-     "named": [
+     "alpha": [
       [
-       53223,
-       65864,
-       600,
-       800
+       53423,
+       0
+      ],
+      [
+       54123,
+       1
       ]
      ]
     },
@@ -3595,8 +3650,8 @@
        -0.88374
       ]
      ],
-     "from": 42920,
-     "ms": 47559,
+     "from": 57000,
+     "ms": 33479,
      "row": "c-smoke-dog-red",
      "ruling": "Several hundred yards of bluff west of les Moulins draw is drawn as a line 430 m long, 170 m inland of today's high-water line, ending 90 m west of the draw's road; the smoke drifts east along it, as the row's note reads. It is shown from Company G's run-in; the row gives no time."
     },
@@ -4683,21 +4738,29 @@
      "white": {
       "top": {
        "c": [
-        -0.8817857,
-        49.3731856
+        -0.8808857,
+        49.3742856
        ],
        "z": 14.4,
        "p": 0,
-       "b": 210
+       "b": 210,
+       "nc": [
+        -0.8817857,
+        49.3731856
+       ]
       },
       "tilt": {
        "c": [
-        -0.8831295,
-        49.3715115
+        -0.8822295,
+        49.3726115
        ],
        "z": 14.5,
        "p": 50,
-       "b": 210
+       "b": 210,
+       "nc": [
+        -0.8831295,
+        49.3715115
+       ]
       }
      },
      "moulins": {
@@ -4902,7 +4965,23 @@
     ],
     "narrow": 0.8
    },
-   "note": "Sources disagree on the DD tanks of the 741st. Omaha Beachhead says 2 of the 32 swam in and 3 more were beached from a craft whose ramp would not let them launch, and Harrison says all thirty-two were launched and five reached shore. They also disagree on how far east Company I of the 16th drifted. The text says almost as far as Port-en-Bessin, and Map V's note says two miles. And they disagree on where the F-1 draw lies. The text puts it 600 yards east of E-3, and Map V draws it farther east. The source gives no gun position at the E-3 draw, so the fire there fades in from that side with no gun drawn."
+   "note": "Sources disagree on the DD tanks of the 741st. Omaha Beachhead says 2 of the 32 swam in and 3 more were beached from a craft whose ramp would not let them launch, and Harrison says all thirty-two were launched and five reached shore. They also disagree on how far east Company I of the 16th drifted. The text says almost as far as Port-en-Bessin, and Map V's note says two miles. And they disagree on where the F-1 draw lies. The text puts it 600 yards east of E-3, and Map V draws it farther east. The source gives no gun position at the E-3 draw, so the fire there fades in from that side with no gun drawn.",
+   "groups": [
+    {
+     "id": "f116-all",
+     "name": "Company F, 116th",
+     "pieces": [
+      "f116",
+      "f116-west"
+     ],
+     "named": [
+      [
+       53223,
+       65864
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "the-shingle",
@@ -5006,6 +5085,10 @@
         "name": "George A. Taylor",
         "link": "https://en.wikipedia.org/wiki/George_A._Taylor"
        }
+      },
+      {
+       "text": "George Taylor",
+       "mark": "taylor"
       }
      ]
     }
@@ -6181,6 +6264,12 @@
        "to": 99269,
        "row": "n-a116-losses"
       }
+     ],
+     "named": [
+      [
+       14500,
+       19800
+      ]
      ]
     },
     {
@@ -6827,7 +6916,7 @@
     },
     {
      "id": "dd741-0",
-     "name": "",
+     "name": "Disabled tanks",
      "side": "us",
      "kind": "armor",
      "sized": "class",
@@ -6835,13 +6924,13 @@
      "keys": [
       {
        "t": 0,
-       "lat": 49.3650964,
-       "lon": -0.8541771,
+       "lat": 49.3653,
+       "lon": -0.8548,
        "face": -131.7,
        "len": 3,
        "depth": 6,
        "row": "s2-g16-dd",
-       "ruling": "Three DD tanks stand disabled on the sand where Company G lands, 70 m above the 0700 water's edge and about 100 m apart, each turned a little its own way; the row puts them on the sand as the company passed and gives no places or facings."
+       "ruling": "Three DD tanks stand disabled on the sand where Company G lands, 70 m above the 0700 water's edge on both sides of its crossing, each turned a little its own way; the row puts them on the sand as the company passed and gives no places or facings."
       }
      ],
      "states": [
@@ -6851,6 +6940,12 @@
        "to": 99269,
        "row": "s2-g16-dd"
       }
+     ],
+     "named": [
+      [
+       21800,
+       33556
+      ]
      ]
     },
     {
@@ -6863,13 +6958,13 @@
      "keys": [
       {
        "t": 0,
-       "lat": 49.3647584,
-       "lon": -0.8528811,
+       "lat": 49.3656,
+       "lon": -0.8561,
        "face": -101.7,
        "len": 3,
        "depth": 6,
        "row": "s2-g16-dd",
-       "ruling": "Three DD tanks stand disabled on the sand where Company G lands, 70 m above the 0700 water's edge and about 100 m apart, each turned a little its own way; the row puts them on the sand as the company passed and gives no places or facings."
+       "ruling": "Three DD tanks stand disabled on the sand where Company G lands, 70 m above the 0700 water's edge on both sides of its crossing, each turned a little its own way; the row puts them on the sand as the company passed and gives no places or facings."
       }
      ],
      "states": [
@@ -6891,13 +6986,13 @@
      "keys": [
       {
        "t": 0,
-       "lat": 49.3644098,
-       "lon": -0.8515727,
+       "lat": 49.3643,
+       "lon": -0.8508,
        "face": -76.7,
        "len": 3,
        "depth": 6,
        "row": "s2-g16-dd",
-       "ruling": "Three DD tanks stand disabled on the sand where Company G lands, 70 m above the 0700 water's edge and about 100 m apart, each turned a little its own way; the row puts them on the sand as the company passed and gives no places or facings."
+       "ruling": "Three DD tanks stand disabled on the sand where Company G lands, 70 m above the 0700 water's edge on both sides of its crossing, each turned a little its own way; the row puts them on the sand as the company passed and gives no places or facings."
       }
      ],
      "states": [
@@ -7436,7 +7531,15 @@
        1
       ]
      ],
-     "states": []
+     "states": [],
+     "named": [
+      [
+       49300,
+       55010,
+       600,
+       800
+      ]
+     ]
     },
     {
      "id": "m116-craft-0",
@@ -7745,9 +7848,9 @@
      "named": [
       [
        52610,
-       68083,
+       60600,
        400,
-       800
+       600
       ]
      ]
     },
@@ -7978,9 +8081,9 @@
      "named": [
       [
        65083,
-       81818,
+       74200,
        600,
-       800
+       600
       ]
      ]
     },
@@ -8094,7 +8197,7 @@
      "states": [],
      "named": [
       [
-       70143,
+       74600,
        81818,
        600,
        800
@@ -8112,8 +8215,8 @@
      "keys": [
       {
        "t": 61143,
-       "lat": 49.3794809,
-       "lon": -0.8837481,
+       "lat": 49.37853,
+       "lon": -0.88079,
        "face": -105.4,
        "len": 3,
        "depth": 11,
@@ -8121,8 +8224,8 @@
       },
       {
        "t": 70143,
-       "lat": 49.3746931,
-       "lon": -0.88577,
+       "lat": 49.37377,
+       "lon": -0.88296,
        "face": -105.4,
        "len": 3,
        "depth": 11,
@@ -8302,7 +8405,7 @@
      "named": [
       [
        73577,
-       99269,
+       81818,
        600,
        800
       ]
@@ -8403,6 +8506,47 @@
       [
        77077,
        0
+      ]
+     ]
+    },
+    {
+     "id": "taylor-craft",
+     "name": "",
+     "side": "us",
+     "kind": "craft",
+     "sized": "class",
+     "art": "lcvp",
+     "wake": true,
+     "keys": [
+      {
+       "t": 78200,
+       "lat": 49.37136,
+       "lon": -0.8586,
+       "face": -105.2,
+       "len": 3,
+       "depth": 11,
+       "ruling": "A craft runs in a straight line on the wave's heading, its landing's line square to the shore turned 12 degrees east for the set (row s1-g116-text), over the 9 s before it grounds 10 m off the water's edge; no row places a craft before it grounds. It draws with the kit's picture from above, its bow along its run. Company sections ride LCVPs; the Rangers rode British LCAs, drawn with the LCVP picture, which has no LCA. Two or three craft stand for a unit's boat sections, since no row places each craft."
+      },
+      {
+       "t": 87200,
+       "lat": 49.3664,
+       "lon": -0.8601,
+       "face": -105.2,
+       "len": 3,
+       "depth": 11,
+       "ease": "linear",
+       "row": "p-taylor",
+       "ruling": "Colonel Taylor lands at 0815, the row says, on Easy Red. No row gives the spot or the craft, so one craft grounds west of the 1st Battalion, clear of the men already ashore."
+      }
+     ],
+     "alpha": [
+      [
+       78200,
+       0
+      ],
+      [
+       78700,
+       1
       ]
      ]
     }
@@ -8858,23 +9002,6 @@
      ],
      "row": "s2-c116",
      "ruling": "The label sits on the sector's middle, 330 m seaward of today's high-water line, clear of the beach."
-    },
-    {
-     "id": "lbl-d3",
-     "kind": "label",
-     "at": [
-      49.368676,
-      -0.8838314
-     ],
-     "label": "Les Moulins draw",
-     "labels": [
-      [
-       45435,
-       55010
-      ]
-     ],
-     "row": "g-d3-exit",
-     "ruling": "The label sits 360 m inland of the draw's mouth."
     },
     {
      "id": "lbl-shingle",
@@ -16058,6 +16185,15 @@
      ],
      "text": "Omaha Beach",
      "size": 17
+    },
+    {
+     "at": [
+      49.3672,
+      -0.8812
+     ],
+     "text": "les Moulins",
+     "size": 12.5,
+     "edge": true
     }
    ],
    "camera": {
@@ -16286,13 +16422,13 @@
      },
      {
       "view": "to-easyred",
-      "from": 16747,
-      "to": 18747
+      "from": 17600,
+      "to": 19500
      },
      {
       "view": "easyred",
-      "from": 18747,
-      "to": 20747
+      "from": 19500,
+      "to": 21390
      },
      {
       "view": "to-white",
@@ -16345,11 +16481,11 @@
      },
      {
       "from": 9593,
-      "to": 16747,
+      "to": 17600,
       "dz": 0.12
      },
      {
-      "from": 20747,
+      "from": 21390,
       "to": 30456,
       "dz": 0.12
      },
@@ -16381,7 +16517,31 @@
     ],
     "narrow": 0.8
    },
-   "note": "Sources disagree on when and where LCI 91 was hit. The text has it coming in toward Dog White about 0740, and the photo caption on the same page has LCI 91 and 92 hit about 0800 on Dog Red and Dog White. The source gives no gun positions for the fire from the E-1 and E-3 draws, so it fades in from that side with no gun drawn."
+   "note": "Sources disagree on when and where LCI 91 was hit. The text has it coming in toward Dog White about 0740, and the photo caption on the same page has LCI 91 and 92 hit about 0800 on Dog Red and Dog White. The source gives no gun positions for the fire from the E-1 and E-3 draws, so it fades in from that side with no gun drawn.",
+   "marks": [
+    {
+     "id": "taylor",
+     "kind": "post",
+     "at": [
+      49.3654,
+      -0.8607
+     ],
+     "t": 87800,
+     "label": "Taylor",
+     "labels": [
+      [
+       87800,
+       99269
+      ]
+     ],
+     "row": "p-taylor",
+     "ruling": "On the beach where his craft is drawn landing. No row gives the spot.",
+     "person": {
+      "name": "George A. Taylor",
+      "link": "https://en.wikipedia.org/wiki/George_A._Taylor"
+     }
+    }
+   ]
   },
   {
    "id": "up-the-bluffs",
@@ -16493,7 +16653,7 @@
     {
      "at": 61661,
      "text": "By nine, the third battalion of the 116th is past the bluff east of les Moulins, and Company G of the 16th heads south toward Colleville.",
-     "clip": "up-the-bluffs-n6.m4a"
+     "clip": "up-the-bluffs-v2-n6.m4a"
     },
     {
      "at": 71300,
@@ -16520,12 +16680,12 @@
     {
      "at": 92774,
      "text": "Between ten and eleven, two destroyers close to within a thousand yards and put the strongpoints from les Moulins eastward under heavy fire. Shortly after ten, the 18th Infantry begins landing just west of E-1.",
-     "clip": "up-the-bluffs-n9.m4a"
+     "clip": "up-the-bluffs-v2-n9.m4a"
     },
     {
      "at": 105698,
      "text": "At the Vierville end, the men on top move at last. Company C and the Rangers' Company B are in Vierville before eleven, and a machine gun stops the Rangers' column at the coastal highway.",
-     "clip": "up-the-bluffs-n10.m4a"
+     "clip": "up-the-bluffs-v2-n10.m4a"
     },
     {
      "at": 117171,
@@ -16549,7 +16709,7 @@
     {
      "at": 133867,
      "text": "Between noon and one, the Texas and the destroyer McCook shell the strongpoint guarding the Vierville draw, and its men come out to surrender.",
-     "clip": "up-the-bluffs-v2-n13.m4a"
+     "clip": "up-the-bluffs-v3-n13.m4a"
     },
     {
      "at": 141517,
@@ -16631,11 +16791,11 @@
      ],
      "alpha": [
       [
-       129900,
+       133000,
        1
       ],
       [
-       131400,
+       134500,
        0
       ]
      ],
@@ -16643,20 +16803,20 @@
       {
        "kind": "fight",
        "from": 0,
-       "to": 125807,
+       "to": 129200,
        "row": "w-e1-east",
        "ruling": "Still partly in action until its last pillbox surrenders at about 1130 (row w-e1-west-falls)."
       },
       {
        "kind": "burning",
-       "from": 124080,
-       "to": 129837,
+       "from": 129200,
+       "to": 133867,
        "row": "w-e1-west-falls",
        "ruling": "The destroyer gets on the target at about the fourth round, the row's words: drawn as fire on the work over its last minutes, since no salvo is placed."
       },
       {
        "kind": "surrendered",
-       "from": 125807,
+       "from": 129800,
        "to": 148267,
        "row": "w-e1-west-falls"
       }
@@ -17162,6 +17322,10 @@
        41018
       ],
       [
+       71300,
+       81429
+      ],
+      [
        105698,
        117171
       ],
@@ -17296,6 +17460,10 @@
        41018
       ],
       [
+       71300,
+       81429
+      ],
+      [
        105698,
        117171
       ],
@@ -17354,13 +17522,13 @@
      "keys": [
       {
        "t": 0,
-       "lat": 49.3676067,
-       "lon": -0.8965205,
+       "lat": 49.3671,
+       "lon": -0.89695,
        "face": 61.4,
        "len": 5,
        "depth": 5,
        "row": "f3-rn5-highway",
-       "ruling": "In the hedgerow one field south of the highway, the row's words: drawn 120 m south of where Map VII's arrow meets the highway; no row gives the point."
+       "ruling": "In the hedgerow one field south of the highway, the row's words: drawn 190 m south of where Map VII's arrow meets the highway; no row gives the point."
       }
      ],
      "alpha": [
@@ -17462,12 +17630,6 @@
        "ruling": "Past the bluff by 0900, the row's time, where Map VII's arrow from the penetration east of D-3 runs south-southwest. Drawn on Map VII's arrow (row s3-map-vii) through the sheet's fit, 14 control points, 19.3 m leave-one-out error, inside its control hull; the arrow was read by one reader.",
        "ease": "march"
       }
-     ],
-     "named": [
-      [
-       61661,
-       71300
-      ]
      ]
     },
     {
@@ -17510,12 +17672,6 @@
        "ruling": "Past the bluff by 0900, the row's time, where Map VII's arrow from the penetration east of D-3 runs south-southwest. Drawn on Map VII's arrow (row s3-map-vii) through the sheet's fit, 14 control points, 19.3 m leave-one-out error, inside its control hull; the arrow was read by one reader.",
        "ease": "march"
       }
-     ],
-     "named": [
-      [
-       61661,
-       71300
-      ]
      ]
     },
     {
@@ -17586,12 +17742,8 @@
      ],
      "named": [
       [
-       92774,
+       98500,
        105698
-      ],
-      [
-       125807,
-       133867
       ]
      ]
     },
@@ -17728,21 +17880,21 @@
      ],
      "alpha": [
       [
-       23616,
+       20200,
        1
       ],
       [
-       27190,
+       21300,
        0
       ]
      ],
      "states": [
       {
        "kind": "broken",
-       "from": 20596,
+       "from": 20200,
        "to": 148267,
        "row": "f3-dawson-mg",
-       "ruling": "Dawson's grenade kills the crew; drawn at 0748, near the start of the window the rows give, since the company is up the draw by 0830. With its crew dead the gun is out of the fight, and it fades by 0800, before the company climbs past the spot."
+       "ruling": "Dawson's grenade kills the crew, drawn as the sentence says it. With its crew dead the gun is out of the fight, and it fades."
       }
      ]
     },
@@ -17778,10 +17930,10 @@
      "states": [
       {
        "kind": "fight",
-       "from": 23616,
+       "from": 86000,
        "to": 88710,
        "row": "s3-spalding-e1",
-       "ruling": "Two hours of confused fighting, to midmorning, the row's words, which give no hour for its start or its end. It falls just as reinforcements begin to land in front of the draw, and the 18th Infantry begins landing there shortly after 1000 (row w-e1-west-falls), so the two hours are drawn from about 0750 to about 0950. Both hours are ours."
+       "ruling": "Two hours of confused fighting, to midmorning, the row's words, which give no hour for its start. The fight is drawn as its sentence says it, once the section comes on the rear, so the two hours are not drawn at their length."
       },
       {
        "kind": "surrendered",
@@ -17817,7 +17969,7 @@
        "ruling": "Working up the slope in the small draw's defilade at 0730 (row s3-g16-climb's note, page 67). The section is drawn as a company block at its class size, since the kit has no smaller body. Five hundred yards west of E-3, a small draw led up at a slight angle to the west (row s3-g16-climb's note): its foot is drawn on the shingle line 457 m west of E-3 along the shore, and its head 20 m past the first ground 44 m high inland of it, 50 m west, since the Map VIII fit fails and no row gives a point."
       },
       {
-       "t": 9781,
+       "t": 30000,
        "lat": 49.3609266,
        "lon": -0.8548292,
        "face": -129.1,
@@ -17828,29 +17980,55 @@
        "ease": "march"
       },
       {
-       "t": 23616,
+       "t": 80200,
+       "lat": 49.3609266,
+       "lon": -0.8548292,
+       "face": -129.1,
+       "len": 150,
+       "depth": 25,
+       "row": "s3-spalding",
+       "ruling": "On the crest at about 0740; no row gives the hour, so it is drawn ahead of Company G, in time to reach the strongpoint two hours before it falls. Five hundred yards west of E-3, a small draw led up at a slight angle to the west (row s3-g16-climb's note): its foot is drawn on the shingle line 457 m west of E-3 along the shore, and its head 20 m past the first ground 44 m high inland of it, 50 m west, since the Map VIII fit fails and no row gives a point. The walk west is drawn as its sentence says it.",
+       "ease": "stop"
+      },
+      {
+       "t": 87000,
        "lat": 49.3615471,
        "lon": -0.8618145,
        "face": 172.2,
        "len": 150,
        "depth": 25,
        "row": "s3-spalding",
-       "ruling": "West along the crest to the rear of the strongpoint guarding E-1, the row's words, drawn 130 m inland of it, in a straight line. The strongpoint guarding E-1 from the east side (row w-e1-east) has no coordinate: drawn on the bluff 300 m east of the draw road, at the first ground 40 m high, where its trenches overlook the beach. No row gives the hour it arrives: drawn at about 0750, two hours before the strongpoint falls.",
+       "ruling": "West along the crest to the rear of the strongpoint guarding E-1, the row's words, drawn 130 m inland of it, in a straight line. The strongpoint guarding E-1 from the east side (row w-e1-east) has no coordinate: drawn on the bluff 300 m east of the draw road, at the first ground 40 m high, where its trenches overlook the beach. No row gives the hour it arrives: drawn at about 0750, two hours before the strongpoint falls. The walk west is drawn as its sentence says it.",
        "ease": "march"
       }
      ],
      "states": [
       {
        "kind": "fight",
-       "from": 23616,
+       "from": 86000,
        "to": 88710,
-       "row": "s3-spalding-e1"
+       "row": "s3-spalding-e1",
+       "ruling": "Two hours of confused fighting, to midmorning, the row's words, which give no hour for its start. The fight is drawn as its sentence says it, once the section comes on the rear, so the two hours are not drawn at their length."
       }
      ],
      "named": [
       [
        81429,
        92774
+      ]
+     ],
+     "alpha": [
+      [
+       0,
+       0
+      ],
+      [
+       30000,
+       0
+      ],
+      [
+       31000,
+       1
       ]
      ]
     },
@@ -18256,8 +18434,8 @@
       },
       {
        "t": 57993,
-       "lat": 49.3564931,
-       "lon": -0.8332313,
+       "lat": 49.35655,
+       "lon": -0.8346,
        "face": -0.2,
        "len": 150,
        "depth": 25,
@@ -18412,6 +18590,10 @@
       [
        92774,
        105698
+      ],
+      [
+       125807,
+       133867
       ]
      ]
     },
@@ -19318,7 +19500,7 @@
       -0.8636777
      ],
      "piece": "e1-cas",
-     "t": 125807,
+     "t": 129800,
      "row": "w-e1-west-falls"
     },
     {
@@ -19475,7 +19657,7 @@
      "piece": "g16",
      "target": "g16-mg",
      "from": 4292,
-     "ms": 15242,
+     "ms": 15908,
      "row": "f3-g16-bluff"
     },
     {
@@ -19508,6 +19690,37 @@
      "every": 3400,
      "row": "s3-l16-f1",
      "ruling": "Each tank fires on the strongpoint it was called on against. The interval is a reading rate; no row gives one."
+    },
+    {
+     "kind": "fire",
+     "weapon": "gun",
+     "piece": "dd1",
+     "target": "e1-cas",
+     "from": 126000,
+     "ms": 3300,
+     "every": 1000,
+     "row": "w-e1-west-falls",
+     "ruling": "The destroyer gets on the target at about the fourth round, so four are drawn. The interval is a reading rate."
+    },
+    {
+     "kind": "fire",
+     "weapon": "indirect",
+     "target": "d1-cas",
+     "from": 134200,
+     "ms": 2900,
+     "every": 260,
+     "row": "w-d1-strongpoint",
+     "ruling": "Naval fire from ships out of view, the Texas and the McCook, so it falls with no line. The interval is a reading rate."
+    },
+    {
+     "kind": "fire",
+     "weapon": "indirect",
+     "target": "f1-sp",
+     "from": 44231,
+     "ms": 10094,
+     "every": 1300,
+     "row": "f3-l16-f1",
+     "ruling": "A destroyer's fire in the first stages of the assault. No row places the ship, so it falls with no line. The interval is a reading rate."
     }
    ],
    "intents": [],
@@ -19534,10 +19747,38 @@
       -0.847809
      ],
      "text": "Colleville",
-     "size": 12.5
+     "size": 12.5,
+     "edge": true
+    },
+    {
+     "at": [
+      49.3672,
+      -0.8812
+     ],
+     "text": "les Moulins",
+     "size": 12.5,
+     "edge": true
+    },
+    {
+     "at": [
+      49.401,
+      -0.886
+     ],
+     "text": "Texas",
+     "size": 12.5,
+     "edge": true
+    },
+    {
+     "at": [
+      49.401,
+      -0.896
+     ],
+     "text": "McCook",
+     "size": 12.5,
+     "edge": true
     }
    ],
-   "note": "Sources disagree on how close the destroyers came. Omaha Beachhead says two closed to within a thousand yards between 1000 and 1100, and Harrison says destroyers came within a few hundred yards of the beach. They also disagree on which E-1 strongpoint Spalding's section took. The text says the one on the east side of the draw, and a photo caption says the one to the west. And they disagree on where the F-1 draw lies. The text puts it 600 yards east of E-3, and Map V draws it farther east. Spalding's section is drawn at a company's size, larger than the section it stands for. The book says Spalding's fight took two hours and was over by midmorning, and gives no hour. The start near 0750 and the end near 0950 are ours.",
+   "note": "Sources disagree on how close the destroyers came. Omaha Beachhead says two closed to within a thousand yards between 1000 and 1100, and Harrison says destroyers came within a few hundred yards of the beach. They also disagree on which E-1 strongpoint Spalding's section took. The text says the one on the east side of the draw, and a photo caption says the one to the west. And they disagree on where the F-1 draw lies. The text puts it 600 yards east of E-3, and Map V draws it farther east. Spalding's section is drawn at a company's size, larger than the section it stands for. The book says Spalding's fight took two hours and was over by midmorning, and gives no hour. It is drawn as its sentence says it, not at its length.",
    "camera": {
     "views": {
      "wide": {
@@ -19938,13 +20179,13 @@
      },
      {
       "view": "to-dogwhite",
-      "from": 19622,
-      "to": 21622
+      "from": 20900,
+      "to": 22300
      },
      {
       "view": "dogwhite",
-      "from": 21622,
-      "to": 23622
+      "from": 22300,
+      "to": 23700
      },
      {
       "view": "to-fox",
@@ -20037,11 +20278,11 @@
      },
      {
       "from": 10169,
-      "to": 19622,
+      "to": 20900,
       "dz": 0.1
      },
      {
-      "from": 23622,
+      "from": 23700,
       "to": 46957,
       "dz": 0.1
      },
@@ -20097,7 +20338,23 @@
      }
     ],
     "narrow": 0.8
-   }
+   },
+   "groups": [
+    {
+     "id": "bn3-116",
+     "name": "Third battalion, 116th",
+     "pieces": [
+      "ik116",
+      "l116"
+     ],
+     "named": [
+      [
+       61661,
+       71300
+      ]
+     ]
+    }
+   ]
   }
  ]
 }

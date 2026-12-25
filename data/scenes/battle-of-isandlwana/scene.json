@@ -149,6 +149,3076 @@
  "span": "January 22, 1879",
  "chapters": [
   {
+   "id": "the-camp",
+   "day": "January 22",
+   "title": "The Camp",
+   "kicker": "Isandlwana · January 11 to 22, 1879",
+   "frame": [
+    -28.354,
+    30.66
+   ],
+   "ground": {
+    "low": 1130,
+    "high": 1330,
+    "exaggeration": 1.8,
+    "scale": "region",
+    "wide": {
+     "low": 125,
+     "high": 1455
+    },
+    "rivers": "zululand-rivers.geojson",
+    "period": "period-1879.json",
+    "crag": {
+     "foot": 1235.0,
+     "line": [
+      [
+       -28.34995,
+       30.65207
+      ],
+      [
+       -28.35006,
+       30.65166
+      ],
+      [
+       -28.35015,
+       30.65146
+      ],
+      [
+       -28.35042,
+       30.65118
+      ],
+      [
+       -28.35105,
+       30.65079
+      ],
+      [
+       -28.35141,
+       30.65051
+      ],
+      [
+       -28.35195,
+       30.65043
+      ],
+      [
+       -28.3524,
+       30.65026
+      ],
+      [
+       -28.35258,
+       30.65024
+      ],
+      [
+       -28.35312,
+       30.65032
+      ],
+      [
+       -28.35366,
+       30.65055
+      ],
+      [
+       -28.35384,
+       30.65074
+      ],
+      [
+       -28.35412,
+       30.65115
+      ],
+      [
+       -28.35431,
+       30.65176
+      ],
+      [
+       -28.35432,
+       30.65197
+      ],
+      [
+       -28.35425,
+       30.65217
+      ],
+      [
+       -28.35401,
+       30.65248
+      ],
+      [
+       -28.3538,
+       30.65288
+      ],
+      [
+       -28.35366,
+       30.65301
+      ],
+      [
+       -28.35294,
+       30.65316
+      ],
+      [
+       -28.3524,
+       30.65335
+      ],
+      [
+       -28.3515,
+       30.6534
+      ],
+      [
+       -28.35069,
+       30.65353
+      ],
+      [
+       -28.35051,
+       30.65352
+      ],
+      [
+       -28.35033,
+       30.65345
+      ],
+      [
+       -28.35015,
+       30.6533
+      ],
+      [
+       -28.35002,
+       30.65309
+      ],
+      [
+       -28.34996,
+       30.65288
+      ],
+      [
+       -28.34995,
+       30.65207
+      ]
+     ],
+     "row": "f-isandlwana-survey"
+    },
+    "credit": "Relief: Mapzen terrain tiles. Rivers: OpenStreetMap contributors. Streams, track and camp from the army's 1879 survey map, placed to about 140 meters. Zulu positions are drawn from the words of the accounts. Motion between them is ours."
+   },
+   "clock": [
+    {
+     "at": 0,
+     "text": "January 11, 1879",
+     "row": "t-crossing"
+    },
+    {
+     "at": 10300,
+     "text": "January 17",
+     "row": "u-zulu-route"
+    },
+    {
+     "at": 18300,
+     "text": "January 20",
+     "row": "t-camp-laid"
+    },
+    {
+     "at": 28900,
+     "text": "January 22 · 4 a.m.",
+     "row": "t-chelmsford-leaves"
+    },
+    {
+     "at": 39800,
+     "text": "January 22 · 8 a.m.",
+     "row": "t-eight-report"
+    },
+    {
+     "at": 44200,
+     "text": "January 22 · 9 a.m.",
+     "row": "t-nine-crest"
+    },
+    {
+     "at": 50400,
+     "text": "January 22 · 10 a.m.",
+     "row": "u-durnford-arrives"
+    },
+    {
+     "at": 72500,
+     "text": "January 22 · 11 a.m.",
+     "row": "t-durnford-leaves"
+    },
+    {
+     "at": 82800,
+     "text": "January 22 · about noon",
+     "row": "t-army-found"
+    }
+   ],
+   "endMs": 117200,
+   "sentences": [
+    {
+     "at": 2000,
+     "text": "On January eleventh, eighteen seventy-nine, a British army crosses the Buffalo River and invades the Zulu Kingdom."
+    },
+    {
+     "at": 10300,
+     "text": "The Zulu king, Cetshwayo, sends his army to drive it back across."
+    },
+    {
+     "at": 18300,
+     "text": "Nine days after crossing, the British pitch camp below a steep hill called Isandlwana."
+    },
+    {
+     "at": 24800,
+     "text": "They dig no trenches around it."
+    },
+    {
+     "at": 28900,
+     "text": "Before dawn on the twenty-second the general, Lord Chelmsford, marches out with about half his men, after Zulus seen to the southeast."
+    },
+    {
+     "at": 39800,
+     "text": "At eight, riders report more Zulus, to the northeast. At nine a few show on the hills, and then are gone."
+    },
+    {
+     "at": 50400,
+     "text": "At ten, Colonel Durnford arrives with about five hundred more men, nearly all of them Africans from Natal, fighting on the British side.",
+     "refs": [
+      {
+       "text": "Durnford",
+       "mark": "durnford-mark"
+      }
+     ]
+    },
+    {
+     "at": 60700,
+     "text": "There are now about seventeen hundred men here, and about half are African."
+    },
+    {
+     "at": 67800,
+     "text": "Durnford sends some of his horsemen up into the hills."
+    },
+    {
+     "at": 72500,
+     "text": "He hears that the Zulus are moving off toward the general, and about eleven he rides out to stop them."
+    },
+    {
+     "at": 82800,
+     "text": "In the hills his horsemen follow some cattle over a rise. Beyond it, about a mile off, is the Zulu army."
+    },
+    {
+     "at": 92500,
+     "text": "Accounts from the time count it anywhere from about fourteen thousand men to twenty-five thousand."
+    },
+    {
+     "at": 100000,
+     "text": "It had not meant to fight that day. The moon was wrong, said a warrior of the uMbonambi, one of its regiments.",
+     "credit": "A warrior of the uMbonambi, told to Bertram Mitford"
+    },
+    {
+     "at": 110400,
+     "text": "The horsemen fire, and the whole army springs up."
+    }
+   ],
+   "pieces": [
+    {
+     "id": "nodwengu",
+     "name": "uNodwengu",
+     "side": "z",
+     "kind": "mass",
+     "sized": "class",
+     "strength": 2000,
+     "soft": true,
+     "keys": [
+      {
+       "t": 87600,
+       "lat": -28.294481,
+       "lon": 30.680864,
+       "face": 255,
+       "len": 600,
+       "depth": 167,
+       "row": "u-valley-order",
+       "ruling": "The order from the right is in the row. The point is ours, by the valley."
+      },
+      {
+       "t": 111400,
+       "lat": -28.294481,
+       "lon": 30.680864,
+       "face": 255,
+       "len": 600,
+       "depth": 167,
+       "row": "u-valley-order",
+       "ruling": "The order from the right is in the row. The point is ours, by the valley."
+      },
+      {
+       "t": 117200,
+       "lat": -28.302212,
+       "lon": 30.678127,
+       "face": 253,
+       "len": 600,
+       "depth": 167,
+       "row": "u-horsemen-official",
+       "ruling": "They sprang up and came on. The way is toward where The Horns begins, and the distance is ours."
+      }
+     ],
+     "named": [],
+     "alpha": [
+      [
+       87600,
+       0
+      ],
+      [
+       90600,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "nokhenke",
+     "name": "uNokhenke",
+     "side": "z",
+     "kind": "mass",
+     "sized": "class",
+     "strength": 2000,
+     "soft": true,
+     "keys": [
+      {
+       "t": 87600,
+       "lat": -28.295926,
+       "lon": 30.686978,
+       "face": 255,
+       "len": 500,
+       "depth": 200,
+       "row": "u-valley-order",
+       "ruling": "The order from the right is in the row. The point is ours, by the valley."
+      },
+      {
+       "t": 111400,
+       "lat": -28.295926,
+       "lon": 30.686978,
+       "face": 255,
+       "len": 500,
+       "depth": 200,
+       "row": "u-valley-order",
+       "ruling": "The order from the right is in the row. The point is ours, by the valley."
+      },
+      {
+       "t": 117200,
+       "lat": -28.302732,
+       "lon": 30.682,
+       "face": 237,
+       "len": 500,
+       "depth": 200,
+       "row": "u-horsemen-official",
+       "ruling": "They sprang up and came on. The way is toward where The Horns begins, and the distance is ours."
+      }
+     ],
+     "named": [],
+     "alpha": [
+      [
+       87600,
+       0
+      ],
+      [
+       90600,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "khandempemvu",
+     "name": "uKhandempemvu",
+     "side": "z",
+     "kind": "mass",
+     "sized": "class",
+     "strength": 4000,
+     "soft": true,
+     "keys": [
+      {
+       "t": 87600,
+       "lat": -28.297837,
+       "lon": 30.695064,
+       "face": 255,
+       "len": 1000,
+       "depth": 200,
+       "row": "u-valley-order",
+       "ruling": "The order from the right is in the row. The point is ours, by the valley."
+      },
+      {
+       "t": 111400,
+       "lat": -28.297837,
+       "lon": 30.695064,
+       "face": 255,
+       "len": 1000,
+       "depth": 200,
+       "row": "u-valley-order",
+       "ruling": "The order from the right is in the row. The point is ours, by the valley."
+      },
+      {
+       "t": 117200,
+       "lat": -28.305358,
+       "lon": 30.691656,
+       "face": 248,
+       "len": 1000,
+       "depth": 200,
+       "row": "u-horsemen-official",
+       "ruling": "They sprang up and came on. The way is toward where The Horns begins, and the distance is ours."
+      }
+     ],
+     "named": [],
+     "alpha": [
+      [
+       87600,
+       0
+      ],
+      [
+       90600,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "mbonambi",
+     "name": "uMbonambi",
+     "side": "z",
+     "kind": "mass",
+     "sized": "class",
+     "strength": 3000,
+     "soft": true,
+     "keys": [
+      {
+       "t": 87600,
+       "lat": -28.300214,
+       "lon": 30.705121,
+       "face": 255,
+       "len": 900,
+       "depth": 167,
+       "row": "u-valley-order",
+       "ruling": "The order from the right is in the row. The point is ours, by the valley."
+      },
+      {
+       "t": 111400,
+       "lat": -28.300214,
+       "lon": 30.705121,
+       "face": 255,
+       "len": 900,
+       "depth": 167,
+       "row": "u-valley-order",
+       "ruling": "The order from the right is in the row. The point is ours, by the valley."
+      },
+      {
+       "t": 117200,
+       "lat": -28.307704,
+       "lon": 30.701628,
+       "face": 248,
+       "len": 900,
+       "depth": 167,
+       "row": "u-horsemen-official",
+       "ruling": "They sprang up and came on. The way is toward where The Horns begins, and the distance is ours."
+      }
+     ],
+     "named": [
+      [
+       107100,
+       117200
+      ]
+     ],
+     "alpha": [
+      [
+       87600,
+       0
+      ],
+      [
+       90600,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "ngobamakhosi",
+     "name": "iNgobamakhosi",
+     "side": "z",
+     "kind": "mass",
+     "sized": "class",
+     "strength": 5000,
+     "soft": true,
+     "keys": [
+      {
+       "t": 87600,
+       "lat": -28.302824,
+       "lon": 30.716165,
+       "face": 255,
+       "len": 1200,
+       "depth": 208,
+       "row": "u-valley-order",
+       "ruling": "The order from the right is in the row. The point is ours, by the valley."
+      },
+      {
+       "t": 111400,
+       "lat": -28.302824,
+       "lon": 30.716165,
+       "face": 255,
+       "len": 1200,
+       "depth": 208,
+       "row": "u-valley-order",
+       "ruling": "The order from the right is in the row. The point is ours, by the valley."
+      },
+      {
+       "t": 117200,
+       "lat": -28.310239,
+       "lon": 30.712471,
+       "face": 246,
+       "len": 1200,
+       "depth": 208,
+       "row": "u-horsemen-official",
+       "ruling": "They sprang up and came on. The way is toward where The Horns begins, and the distance is ours."
+      }
+     ],
+     "named": [],
+     "alpha": [
+      [
+       87600,
+       0
+      ],
+      [
+       90600,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "zulu-far",
+     "name": "Zulu army",
+     "side": "z",
+     "kind": "mass",
+     "symbol": true,
+     "sized": "class",
+     "soft": true,
+     "named": [
+      [
+       12800,
+       15700
+      ]
+     ],
+     "alpha": [
+      [
+       9900,
+       0
+      ],
+      [
+       10900,
+       1
+      ],
+      [
+       15200,
+       1
+      ],
+      [
+       16200,
+       0
+      ]
+     ],
+     "keys": [
+      {
+       "t": 10300,
+       "lat": -28.284191,
+       "lon": 31.41724,
+       "face": 180,
+       "len": 7000,
+       "depth": 2600,
+       "row": "u-zulu-route"
+      },
+      {
+       "t": 16000,
+       "lat": -28.357077,
+       "lon": 31.146735,
+       "face": 197,
+       "len": 7000,
+       "depth": 2600,
+       "row": "u-zulu-route",
+       "ruling": "The row gives the march. The way between its places is ours, and so is the size of the mark."
+      }
+     ]
+    },
+    {
+     "id": "british-column",
+     "name": "British column",
+     "side": "b",
+     "kind": "foot",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 0,
+       "lat": -28.35616,
+       "lon": 30.473199,
+       "face": 0,
+       "len": 6000,
+       "depth": 1100,
+       "row": "t-crossing",
+       "ruling": "The day and the crossing are in the row. The mark is a sign and its size is ours."
+      },
+      {
+       "t": 9800,
+       "lat": -28.3522,
+       "lon": 30.56813,
+       "face": 0,
+       "len": 6000,
+       "depth": 1100,
+       "row": "t-crossing",
+       "ruling": "The way from the river toward the hill is ours."
+      }
+     ],
+     "named": [
+      [
+       2000,
+       9500
+      ]
+     ],
+     "alpha": [
+      [
+       0,
+       1
+      ],
+      [
+       15000,
+       1
+      ],
+      [
+       16200,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "younghusband",
+     "name": "",
+     "side": "b",
+     "kind": "foot",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 17600,
+       "lat": -28.35175,
+       "lon": 30.657448,
+       "face": 0,
+       "len": 180,
+       "depth": 22,
+       "ruling": "Ours. In front of the camp, where the companies were drawn up. The spot is ours."
+      }
+     ],
+     "named": [],
+     "alpha": [
+      [
+       17700,
+       0
+      ],
+      [
+       18900,
+       1
+      ],
+      [
+       62600,
+       1
+      ],
+      [
+       63800,
+       0.45
+      ],
+      [
+       66200,
+       0.45
+      ],
+      [
+       67200,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "mostyn",
+     "name": "",
+     "side": "b",
+     "kind": "foot",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 17600,
+       "lat": -28.35355,
+       "lon": 30.657448,
+       "face": 0,
+       "len": 180,
+       "depth": 22,
+       "ruling": "Ours. In front of the camp, where the companies were drawn up. The spot is ours."
+      }
+     ],
+     "named": [],
+     "alpha": [
+      [
+       17700,
+       0
+      ],
+      [
+       18900,
+       1
+      ],
+      [
+       62600,
+       1
+      ],
+      [
+       63800,
+       0.45
+      ],
+      [
+       66200,
+       0.45
+      ],
+      [
+       67200,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "cavaye",
+     "name": "",
+     "side": "b",
+     "kind": "foot",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 17600,
+       "lat": -28.349951,
+       "lon": 30.657448,
+       "face": 0,
+       "len": 180,
+       "depth": 22,
+       "ruling": "Ours. In front of the camp, where the companies were drawn up. The spot is ours."
+      }
+     ],
+     "named": [],
+     "alpha": [
+      [
+       17700,
+       0
+      ],
+      [
+       18900,
+       1
+      ],
+      [
+       62600,
+       1
+      ],
+      [
+       63800,
+       0.45
+      ],
+      [
+       66200,
+       0.45
+      ],
+      [
+       67200,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "co-north",
+     "name": "",
+     "side": "b",
+     "kind": "foot",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 17600,
+       "lat": -28.35535,
+       "lon": 30.657448,
+       "face": 0,
+       "len": 180,
+       "depth": 22,
+       "ruling": "Ours. In front of the camp, where the companies were drawn up. The spot is ours."
+      }
+     ],
+     "named": [],
+     "alpha": [
+      [
+       17700,
+       0
+      ],
+      [
+       18900,
+       1
+      ],
+      [
+       62600,
+       1
+      ],
+      [
+       63800,
+       0.45
+      ],
+      [
+       66200,
+       0.45
+      ],
+      [
+       67200,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "co-south",
+     "name": "",
+     "side": "b",
+     "kind": "foot",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 17600,
+       "lat": -28.357149,
+       "lon": 30.657448,
+       "face": 0,
+       "len": 180,
+       "depth": 22,
+       "ruling": "Ours. In front of the camp, where the companies were drawn up. The spot is ours."
+      }
+     ],
+     "named": [],
+     "alpha": [
+      [
+       17700,
+       0
+      ],
+      [
+       18900,
+       1
+      ],
+      [
+       62600,
+       1
+      ],
+      [
+       63800,
+       0.45
+      ],
+      [
+       66200,
+       0.45
+      ],
+      [
+       67200,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "pope",
+     "name": "",
+     "side": "b",
+     "kind": "foot",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 17600,
+       "lat": -28.358949,
+       "lon": 30.657448,
+       "face": 0,
+       "len": 180,
+       "depth": 22,
+       "ruling": "Ours. In front of the camp, where the companies were drawn up. The spot is ours."
+      }
+     ],
+     "named": [],
+     "alpha": [
+      [
+       17700,
+       0
+      ],
+      [
+       18900,
+       1
+      ],
+      [
+       62600,
+       1
+      ],
+      [
+       63800,
+       0.45
+      ],
+      [
+       66200,
+       0.45
+      ],
+      [
+       67200,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "nnc-a",
+     "name": "",
+     "side": "b",
+     "kind": "foot",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 17600,
+       "lat": -28.35625,
+       "lon": 30.658418,
+       "face": 0,
+       "len": 160,
+       "depth": 40,
+       "ruling": "Ours. In front of the camp, where the companies were drawn up. The spot is ours."
+      }
+     ],
+     "named": [],
+     "alpha": [
+      [
+       17700,
+       0
+      ],
+      [
+       18900,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "nnc-b",
+     "name": "",
+     "side": "b",
+     "kind": "foot",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 17600,
+       "lat": -28.35265,
+       "lon": 30.658418,
+       "face": 0,
+       "len": 160,
+       "depth": 40,
+       "ruling": "Ours. In front of the camp, where the companies were drawn up. The spot is ours."
+      }
+     ],
+     "named": [],
+     "alpha": [
+      [
+       17700,
+       0
+      ],
+      [
+       18900,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "column-1",
+     "name": "",
+     "side": "b",
+     "kind": "foot",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 17600,
+       "lat": -28.349951,
+       "lon": 30.659388,
+       "face": 0,
+       "len": 180,
+       "depth": 22,
+       "ruling": "Ours. In front of the camp, where the companies were drawn up. The spot is ours."
+      },
+      {
+       "t": 29400,
+       "lat": -28.349951,
+       "lon": 30.659388,
+       "face": 0,
+       "len": 180,
+       "depth": 22,
+       "row": "t-chelmsford-leaves",
+       "ruling": "The hour and the men are in the row. The way is ours, southeast by the reports he marched on."
+      },
+      {
+       "t": 37200,
+       "lat": -28.362098,
+       "lon": 30.666533,
+       "face": -45,
+       "len": 180,
+       "depth": 22,
+       "row": "t-chelmsford-leaves",
+       "ease": "inout",
+       "ruling": "The hour and the men are in the row. The way is ours, southeast by the reports he marched on."
+      }
+     ],
+     "named": [],
+     "alpha": [
+      [
+       17700,
+       0
+      ],
+      [
+       18900,
+       1
+      ],
+      [
+       36400,
+       1
+      ],
+      [
+       38000,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "column-2",
+     "name": "",
+     "side": "b",
+     "kind": "foot",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 17600,
+       "lat": -28.35175,
+       "lon": 30.659388,
+       "face": 0,
+       "len": 180,
+       "depth": 22,
+       "ruling": "Ours. In front of the camp, where the companies were drawn up. The spot is ours."
+      },
+      {
+       "t": 30100,
+       "lat": -28.35175,
+       "lon": 30.659388,
+       "face": 0,
+       "len": 180,
+       "depth": 22,
+       "row": "t-chelmsford-leaves",
+       "ruling": "The hour and the men are in the row. The way is ours, southeast by the reports he marched on."
+      },
+      {
+       "t": 37200,
+       "lat": -28.361154,
+       "lon": 30.665461,
+       "face": -45,
+       "len": 180,
+       "depth": 22,
+       "row": "t-chelmsford-leaves",
+       "ease": "inout",
+       "ruling": "The hour and the men are in the row. The way is ours, southeast by the reports he marched on."
+      }
+     ],
+     "named": [],
+     "alpha": [
+      [
+       17700,
+       0
+      ],
+      [
+       18900,
+       1
+      ],
+      [
+       36400,
+       1
+      ],
+      [
+       38000,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "column-3",
+     "name": "",
+     "side": "b",
+     "kind": "foot",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 17600,
+       "lat": -28.35355,
+       "lon": 30.659388,
+       "face": 0,
+       "len": 180,
+       "depth": 22,
+       "ruling": "Ours. In front of the camp, where the companies were drawn up. The spot is ours."
+      },
+      {
+       "t": 30800,
+       "lat": -28.35355,
+       "lon": 30.659388,
+       "face": 0,
+       "len": 180,
+       "depth": 22,
+       "row": "t-chelmsford-leaves",
+       "ruling": "The hour and the men are in the row. The way is ours, southeast by the reports he marched on."
+      },
+      {
+       "t": 37200,
+       "lat": -28.360209,
+       "lon": 30.664389,
+       "face": -45,
+       "len": 180,
+       "depth": 22,
+       "row": "t-chelmsford-leaves",
+       "ease": "inout",
+       "ruling": "The hour and the men are in the row. The way is ours, southeast by the reports he marched on."
+      }
+     ],
+     "named": [],
+     "alpha": [
+      [
+       17700,
+       0
+      ],
+      [
+       18900,
+       1
+      ],
+      [
+       36400,
+       1
+      ],
+      [
+       38000,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "column-4",
+     "name": "",
+     "side": "b",
+     "kind": "foot",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 17600,
+       "lat": -28.35535,
+       "lon": 30.659388,
+       "face": 0,
+       "len": 180,
+       "depth": 22,
+       "ruling": "Ours. In front of the camp, where the companies were drawn up. The spot is ours."
+      },
+      {
+       "t": 31500,
+       "lat": -28.35535,
+       "lon": 30.659388,
+       "face": 0,
+       "len": 180,
+       "depth": 22,
+       "row": "t-chelmsford-leaves",
+       "ruling": "The hour and the men are in the row. The way is ours, southeast by the reports he marched on."
+      },
+      {
+       "t": 37200,
+       "lat": -28.359264,
+       "lon": 30.663318,
+       "face": -45,
+       "len": 180,
+       "depth": 22,
+       "row": "t-chelmsford-leaves",
+       "ease": "inout",
+       "ruling": "The hour and the men are in the row. The way is ours, southeast by the reports he marched on."
+      }
+     ],
+     "named": [],
+     "alpha": [
+      [
+       17700,
+       0
+      ],
+      [
+       18900,
+       1
+      ],
+      [
+       36400,
+       1
+      ],
+      [
+       38000,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "column-5",
+     "name": "",
+     "side": "b",
+     "kind": "foot",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 17600,
+       "lat": -28.357149,
+       "lon": 30.659388,
+       "face": 0,
+       "len": 180,
+       "depth": 22,
+       "ruling": "Ours. In front of the camp, where the companies were drawn up. The spot is ours."
+      },
+      {
+       "t": 32200,
+       "lat": -28.357149,
+       "lon": 30.659388,
+       "face": 0,
+       "len": 180,
+       "depth": 22,
+       "row": "t-chelmsford-leaves",
+       "ruling": "The hour and the men are in the row. The way is ours, southeast by the reports he marched on."
+      },
+      {
+       "t": 37200,
+       "lat": -28.358319,
+       "lon": 30.662246,
+       "face": -45,
+       "len": 180,
+       "depth": 22,
+       "row": "t-chelmsford-leaves",
+       "ease": "inout",
+       "ruling": "The hour and the men are in the row. The way is ours, southeast by the reports he marched on."
+      }
+     ],
+     "named": [],
+     "alpha": [
+      [
+       17700,
+       0
+      ],
+      [
+       18900,
+       1
+      ],
+      [
+       36400,
+       1
+      ],
+      [
+       38000,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "column-6",
+     "name": "",
+     "side": "b",
+     "kind": "foot",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 17600,
+       "lat": -28.358949,
+       "lon": 30.659388,
+       "face": 0,
+       "len": 180,
+       "depth": 22,
+       "ruling": "Ours. In front of the camp, where the companies were drawn up. The spot is ours."
+      },
+      {
+       "t": 32900,
+       "lat": -28.358949,
+       "lon": 30.659388,
+       "face": 0,
+       "len": 180,
+       "depth": 22,
+       "row": "t-chelmsford-leaves",
+       "ruling": "The hour and the men are in the row. The way is ours, southeast by the reports he marched on."
+      },
+      {
+       "t": 37200,
+       "lat": -28.357374,
+       "lon": 30.661174,
+       "face": -45,
+       "len": 180,
+       "depth": 22,
+       "row": "t-chelmsford-leaves",
+       "ease": "inout",
+       "ruling": "The hour and the men are in the row. The way is ours, southeast by the reports he marched on."
+      }
+     ],
+     "named": [],
+     "alpha": [
+      [
+       17700,
+       0
+      ],
+      [
+       18900,
+       1
+      ],
+      [
+       36400,
+       1
+      ],
+      [
+       38000,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "riders",
+     "name": "",
+     "side": "b",
+     "kind": "horse",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 40000,
+       "lat": -28.334654,
+       "lon": 30.67327,
+       "face": 215,
+       "len": 60,
+       "depth": 24,
+       "row": "t-eight-report",
+       "ruling": "The report and the hour are in the row. The way in is ours."
+      },
+      {
+       "t": 44400,
+       "lat": -28.351031,
+       "lon": 30.658775,
+       "face": 215,
+       "len": 60,
+       "depth": 24,
+       "row": "t-eight-report",
+       "ruling": "The report and the hour are in the row. The way in is ours."
+      }
+     ],
+     "named": [],
+     "alpha": [
+      [
+       39800,
+       0
+      ],
+      [
+       40400,
+       1
+      ],
+      [
+       44200,
+       1
+      ],
+      [
+       45000,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "crest-1",
+     "name": "",
+     "side": "z",
+     "kind": "foot",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 45400,
+       "lat": -28.337893,
+       "lon": 30.665104,
+       "face": 235,
+       "len": 90,
+       "depth": 24,
+       "row": "t-nine-crest",
+       "ruling": "The row puts them on the crest and has them gone again almost at once. The spots are ours."
+      },
+      {
+       "t": 47200,
+       "lat": -28.337893,
+       "lon": 30.665104,
+       "face": 235,
+       "len": 90,
+       "depth": 24,
+       "row": "t-nine-crest",
+       "ruling": "The row puts them on the crest and has them gone again almost at once. The spots are ours."
+      },
+      {
+       "t": 48600,
+       "lat": -28.336453,
+       "lon": 30.665104,
+       "face": 235,
+       "len": 90,
+       "depth": 24,
+       "row": "t-nine-crest",
+       "ruling": "The row puts them on the crest and has them gone again almost at once. The spots are ours."
+      }
+     ],
+     "named": [],
+     "alpha": [
+      [
+       45400,
+       0
+      ],
+      [
+       46000,
+       1
+      ],
+      [
+       47400,
+       1
+      ],
+      [
+       48500,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "crest-2",
+     "name": "",
+     "side": "z",
+     "kind": "foot",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 45400,
+       "lat": -28.337551,
+       "lon": 30.667503,
+       "face": 235,
+       "len": 90,
+       "depth": 24,
+       "row": "t-nine-crest",
+       "ruling": "The row puts them on the crest and has them gone again almost at once. The spots are ours."
+      },
+      {
+       "t": 47200,
+       "lat": -28.337551,
+       "lon": 30.667503,
+       "face": 235,
+       "len": 90,
+       "depth": 24,
+       "row": "t-nine-crest",
+       "ruling": "The row puts them on the crest and has them gone again almost at once. The spots are ours."
+      },
+      {
+       "t": 48600,
+       "lat": -28.336111,
+       "lon": 30.667503,
+       "face": 235,
+       "len": 90,
+       "depth": 24,
+       "row": "t-nine-crest",
+       "ruling": "The row puts them on the crest and has them gone again almost at once. The spots are ours."
+      }
+     ],
+     "named": [],
+     "alpha": [
+      [
+       45400,
+       0
+      ],
+      [
+       46000,
+       1
+      ],
+      [
+       47400,
+       1
+      ],
+      [
+       48500,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "crest-3",
+     "name": "",
+     "side": "z",
+     "kind": "foot",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 45400,
+       "lat": -28.337083,
+       "lon": 30.670004,
+       "face": 235,
+       "len": 90,
+       "depth": 24,
+       "row": "t-nine-crest",
+       "ruling": "The row puts them on the crest and has them gone again almost at once. The spots are ours."
+      },
+      {
+       "t": 47200,
+       "lat": -28.337083,
+       "lon": 30.670004,
+       "face": 235,
+       "len": 90,
+       "depth": 24,
+       "row": "t-nine-crest",
+       "ruling": "The row puts them on the crest and has them gone again almost at once. The spots are ours."
+      },
+      {
+       "t": 48600,
+       "lat": -28.335643,
+       "lon": 30.670004,
+       "face": 235,
+       "len": 90,
+       "depth": 24,
+       "row": "t-nine-crest",
+       "ruling": "The row puts them on the crest and has them gone again almost at once. The spots are ours."
+      }
+     ],
+     "named": [],
+     "alpha": [
+      [
+       45400,
+       0
+      ],
+      [
+       46000,
+       1
+      ],
+      [
+       47400,
+       1
+      ],
+      [
+       48500,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "raw",
+     "name": "",
+     "side": "b",
+     "kind": "horse",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 50800,
+       "lat": -28.35373,
+       "lon": 30.642647,
+       "face": -8,
+       "len": 70,
+       "depth": 80,
+       "row": "u-durnford-arrives",
+       "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
+      },
+      {
+       "t": 51960,
+       "lat": -28.354153,
+       "lon": 30.646271,
+       "face": -37,
+       "len": 70,
+       "depth": 80,
+       "row": "u-durnford-arrives",
+       "ease": "linear",
+       "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
+      },
+      {
+       "t": 52780,
+       "lat": -28.355548,
+       "lon": 30.648353,
+       "face": -13,
+       "len": 70,
+       "depth": 80,
+       "row": "u-durnford-arrives",
+       "ease": "linear",
+       "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
+      },
+      {
+       "t": 53800,
+       "lat": -28.356178,
+       "lon": 30.651497,
+       "face": -3,
+       "len": 70,
+       "depth": 80,
+       "row": "u-durnford-arrives",
+       "ease": "linear",
+       "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
+      },
+      {
+       "t": 55070,
+       "lat": -28.356358,
+       "lon": 30.655509,
+       "face": 51,
+       "len": 70,
+       "depth": 80,
+       "row": "u-durnford-arrives",
+       "ease": "linear",
+       "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
+      },
+      {
+       "t": 57140,
+       "lat": -28.35184,
+       "lon": 30.659592,
+       "face": 0,
+       "len": 200,
+       "depth": 24,
+       "row": "u-durnford-arrives",
+       "ease": "linear",
+       "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
+      },
+      {
+       "t": 68000,
+       "lat": -28.35184,
+       "lon": 30.659592,
+       "face": 0,
+       "len": 200,
+       "depth": 24,
+       "row": "u-raw-roberts",
+       "ruling": "The row sends two troops to the hills. The way up is ours."
+      },
+      {
+       "t": 74200,
+       "lat": -28.338253,
+       "lon": 30.662042,
+       "face": 75,
+       "len": 70,
+       "depth": 80,
+       "row": "u-raw-roberts",
+       "ruling": "The row sends two troops to the hills. The way up is ours."
+      },
+      {
+       "t": 81400,
+       "lat": -28.318457,
+       "lon": 30.681947,
+       "face": 60,
+       "len": 70,
+       "depth": 80,
+       "row": "u-raw-finds-army",
+       "ease": "linear",
+       "ruling": "The row has them three or four miles out, over a rise, about a mile from the army. The spot is ours, by the valley point."
+      },
+      {
+       "t": 83200,
+       "lat": -28.318457,
+       "lon": 30.681947,
+       "face": 60,
+       "len": 70,
+       "depth": 80,
+       "row": "u-raw-finds-army",
+       "ruling": "The row has them three or four miles out, over a rise, about a mile from the army. The spot is ours, by the valley point."
+      },
+      {
+       "t": 87400,
+       "lat": -28.310502,
+       "lon": 30.691644,
+       "face": 75,
+       "len": 200,
+       "depth": 24,
+       "row": "u-raw-finds-army",
+       "ruling": "The row has them three or four miles out, over a rise, about a mile from the army. The spot is ours, by the valley point."
+      },
+      {
+       "t": 105200,
+       "lat": -28.310502,
+       "lon": 30.691644,
+       "face": 75,
+       "len": 200,
+       "depth": 24,
+       "row": "c-horsemen-mitford",
+       "ruling": "The row has the horsemen come up to the army and fire. The spots are ours."
+      },
+      {
+       "t": 109600,
+       "lat": -28.305409,
+       "lon": 30.693277,
+       "face": 80,
+       "len": 200,
+       "depth": 24,
+       "row": "c-horsemen-mitford",
+       "ruling": "The row has the horsemen come up to the army and fire. The spots are ours."
+      },
+      {
+       "t": 111800,
+       "lat": -28.305409,
+       "lon": 30.693277,
+       "face": 80,
+       "len": 200,
+       "depth": 24,
+       "row": "c-horsemen-mitford",
+       "ruling": "The row has the horsemen come up to the army and fire. The spots are ours."
+      },
+      {
+       "t": 116800,
+       "lat": -28.315037,
+       "lon": 30.688582,
+       "face": 235,
+       "len": 200,
+       "depth": 24,
+       "row": "c-horsemen-mitford",
+       "ruling": "The row has the horsemen come up to the army and fire. The spots are ours."
+      }
+     ],
+     "named": [],
+     "states": [
+      {
+       "kind": "fight",
+       "from": 110500,
+       "to": 113600,
+       "row": "c-horsemen-mitford"
+      }
+     ],
+     "alpha": [
+      [
+       50200,
+       0
+      ],
+      [
+       50600,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "roberts",
+     "name": "",
+     "side": "b",
+     "kind": "horse",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 51800,
+       "lat": -28.35373,
+       "lon": 30.642647,
+       "face": -8,
+       "len": 70,
+       "depth": 80,
+       "row": "u-durnford-arrives",
+       "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
+      },
+      {
+       "t": 52960,
+       "lat": -28.354153,
+       "lon": 30.646271,
+       "face": -37,
+       "len": 70,
+       "depth": 80,
+       "row": "u-durnford-arrives",
+       "ease": "linear",
+       "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
+      },
+      {
+       "t": 53780,
+       "lat": -28.355548,
+       "lon": 30.648353,
+       "face": -13,
+       "len": 70,
+       "depth": 80,
+       "row": "u-durnford-arrives",
+       "ease": "linear",
+       "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
+      },
+      {
+       "t": 54800,
+       "lat": -28.356178,
+       "lon": 30.651497,
+       "face": -3,
+       "len": 70,
+       "depth": 80,
+       "row": "u-durnford-arrives",
+       "ease": "linear",
+       "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
+      },
+      {
+       "t": 56070,
+       "lat": -28.356358,
+       "lon": 30.655509,
+       "face": 35,
+       "len": 70,
+       "depth": 80,
+       "row": "u-durnford-arrives",
+       "ease": "linear",
+       "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
+      },
+      {
+       "t": 57650,
+       "lat": -28.35382,
+       "lon": 30.659592,
+       "face": 0,
+       "len": 200,
+       "depth": 24,
+       "row": "u-durnford-arrives",
+       "ease": "linear",
+       "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
+      },
+      {
+       "t": 68600,
+       "lat": -28.35382,
+       "lon": 30.659592,
+       "face": 0,
+       "len": 200,
+       "depth": 24,
+       "row": "u-raw-roberts",
+       "ruling": "The row sends two troops to the hills. The way up is ours."
+      },
+      {
+       "t": 74800,
+       "lat": -28.338253,
+       "lon": 30.66,
+       "face": 75,
+       "len": 70,
+       "depth": 80,
+       "row": "u-raw-roberts",
+       "ruling": "The row sends two troops to the hills. The way up is ours."
+      },
+      {
+       "t": 81400,
+       "lat": -28.318457,
+       "lon": 30.678578,
+       "face": 60,
+       "len": 70,
+       "depth": 80,
+       "row": "u-raw-finds-army",
+       "ease": "linear",
+       "ruling": "The row has them three or four miles out, over a rise, about a mile from the army. The spot is ours, by the valley point."
+      },
+      {
+       "t": 83200,
+       "lat": -28.318457,
+       "lon": 30.678578,
+       "face": 60,
+       "len": 70,
+       "depth": 80,
+       "row": "u-raw-finds-army",
+       "ruling": "The row has them three or four miles out, over a rise, about a mile from the army. The spot is ours, by the valley point."
+      },
+      {
+       "t": 87400,
+       "lat": -28.311222,
+       "lon": 30.688275,
+       "face": 75,
+       "len": 200,
+       "depth": 24,
+       "row": "u-raw-finds-army",
+       "ruling": "The row has them three or four miles out, over a rise, about a mile from the army. The spot is ours, by the valley point."
+      },
+      {
+       "t": 105200,
+       "lat": -28.311222,
+       "lon": 30.688275,
+       "face": 75,
+       "len": 200,
+       "depth": 24,
+       "row": "c-horsemen-mitford",
+       "ruling": "The row has the horsemen come up to the army and fire. The spots are ours."
+      },
+      {
+       "t": 109600,
+       "lat": -28.305409,
+       "lon": 30.689909,
+       "face": 80,
+       "len": 200,
+       "depth": 24,
+       "row": "c-horsemen-mitford",
+       "ruling": "The row has the horsemen come up to the army and fire. The spots are ours."
+      },
+      {
+       "t": 111800,
+       "lat": -28.305409,
+       "lon": 30.689909,
+       "face": 80,
+       "len": 200,
+       "depth": 24,
+       "row": "c-horsemen-mitford",
+       "ruling": "The row has the horsemen come up to the army and fire. The spots are ours."
+      },
+      {
+       "t": 116800,
+       "lat": -28.315037,
+       "lon": 30.685213,
+       "face": 235,
+       "len": 200,
+       "depth": 24,
+       "row": "c-horsemen-mitford",
+       "ruling": "The row has the horsemen come up to the army and fire. The spots are ours."
+      }
+     ],
+     "named": [],
+     "states": [
+      {
+       "kind": "fight",
+       "from": 110500,
+       "to": 113600,
+       "row": "c-horsemen-mitford"
+      }
+     ],
+     "alpha": [
+      [
+       50200,
+       0
+      ],
+      [
+       50600,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "troop-a",
+     "name": "",
+     "side": "b",
+     "kind": "horse",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 52800,
+       "lat": -28.35373,
+       "lon": 30.642647,
+       "face": -8,
+       "len": 70,
+       "depth": 80,
+       "row": "u-durnford-arrives",
+       "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
+      },
+      {
+       "t": 53960,
+       "lat": -28.354153,
+       "lon": 30.646271,
+       "face": -37,
+       "len": 70,
+       "depth": 80,
+       "row": "u-durnford-arrives",
+       "ease": "linear",
+       "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
+      },
+      {
+       "t": 54780,
+       "lat": -28.355548,
+       "lon": 30.648353,
+       "face": -13,
+       "len": 70,
+       "depth": 80,
+       "row": "u-durnford-arrives",
+       "ease": "linear",
+       "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
+      },
+      {
+       "t": 55800,
+       "lat": -28.356178,
+       "lon": 30.651497,
+       "face": -3,
+       "len": 70,
+       "depth": 80,
+       "row": "u-durnford-arrives",
+       "ease": "linear",
+       "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
+      },
+      {
+       "t": 57070,
+       "lat": -28.356358,
+       "lon": 30.655509,
+       "face": -22,
+       "len": 70,
+       "depth": 80,
+       "row": "u-durnford-arrives",
+       "ease": "linear",
+       "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
+      },
+      {
+       "t": 58460,
+       "lat": -28.357779,
+       "lon": 30.659592,
+       "face": 0,
+       "len": 200,
+       "depth": 24,
+       "row": "u-durnford-arrives",
+       "ease": "linear",
+       "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
+      },
+      {
+       "t": 72800,
+       "lat": -28.357779,
+       "lon": 30.659592,
+       "face": 0,
+       "len": 200,
+       "depth": 24,
+       "row": "t-durnford-leaves",
+       "ruling": "The row sends him out along the plain to the east. How far, and the line, are ours."
+      },
+      {
+       "t": 81600,
+       "lat": -28.359759,
+       "lon": 30.679905,
+       "face": 0,
+       "len": 200,
+       "depth": 24,
+       "row": "t-durnford-leaves",
+       "ruling": "The row sends him out along the plain to the east. How far, and the line, are ours."
+      },
+      {
+       "t": 84600,
+       "lat": -28.359759,
+       "lon": 30.686132,
+       "face": 0,
+       "len": 200,
+       "depth": 24,
+       "row": "t-durnford-leaves",
+       "ruling": "The row sends him out along the plain to the east. How far, and the line, are ours."
+      }
+     ],
+     "named": [],
+     "alpha": [
+      [
+       50200,
+       0
+      ],
+      [
+       50600,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "troop-b",
+     "name": "",
+     "side": "b",
+     "kind": "horse",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 53800,
+       "lat": -28.35373,
+       "lon": 30.642647,
+       "face": -8,
+       "len": 70,
+       "depth": 80,
+       "row": "u-durnford-arrives",
+       "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
+      },
+      {
+       "t": 54960,
+       "lat": -28.354153,
+       "lon": 30.646271,
+       "face": -37,
+       "len": 70,
+       "depth": 80,
+       "row": "u-durnford-arrives",
+       "ease": "linear",
+       "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
+      },
+      {
+       "t": 55780,
+       "lat": -28.355548,
+       "lon": 30.648353,
+       "face": -13,
+       "len": 70,
+       "depth": 80,
+       "row": "u-durnford-arrives",
+       "ease": "linear",
+       "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
+      },
+      {
+       "t": 56800,
+       "lat": -28.356178,
+       "lon": 30.651497,
+       "face": -3,
+       "len": 70,
+       "depth": 80,
+       "row": "u-durnford-arrives",
+       "ease": "linear",
+       "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
+      },
+      {
+       "t": 58070,
+       "lat": -28.356358,
+       "lon": 30.655509,
+       "face": -43,
+       "len": 70,
+       "depth": 80,
+       "row": "u-durnford-arrives",
+       "ease": "linear",
+       "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
+      },
+      {
+       "t": 59850,
+       "lat": -28.359759,
+       "lon": 30.659592,
+       "face": 0,
+       "len": 200,
+       "depth": 24,
+       "row": "u-durnford-arrives",
+       "ease": "linear",
+       "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
+      },
+      {
+       "t": 72800,
+       "lat": -28.359759,
+       "lon": 30.659592,
+       "face": 0,
+       "len": 200,
+       "depth": 24,
+       "row": "t-durnford-leaves",
+       "ruling": "The row sends him out along the plain to the east. How far, and the line, are ours."
+      },
+      {
+       "t": 81600,
+       "lat": -28.361919,
+       "lon": 30.679905,
+       "face": 0,
+       "len": 200,
+       "depth": 24,
+       "row": "t-durnford-leaves",
+       "ruling": "The row sends him out along the plain to the east. How far, and the line, are ours."
+      },
+      {
+       "t": 84600,
+       "lat": -28.361919,
+       "lon": 30.686132,
+       "face": 0,
+       "len": 200,
+       "depth": 24,
+       "row": "t-durnford-leaves",
+       "ruling": "The row sends him out along the plain to the east. How far, and the line, are ours."
+      }
+     ],
+     "named": [],
+     "alpha": [
+      [
+       50200,
+       0
+      ],
+      [
+       50600,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "durnford-foot-a",
+     "name": "",
+     "side": "b",
+     "kind": "foot",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 54800,
+       "lat": -28.35373,
+       "lon": 30.642647,
+       "face": -8,
+       "len": 70,
+       "depth": 80,
+       "row": "u-durnford-arrives",
+       "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
+      },
+      {
+       "t": 55960,
+       "lat": -28.354153,
+       "lon": 30.646271,
+       "face": -37,
+       "len": 70,
+       "depth": 80,
+       "row": "u-durnford-arrives",
+       "ease": "linear",
+       "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
+      },
+      {
+       "t": 56780,
+       "lat": -28.355548,
+       "lon": 30.648353,
+       "face": -13,
+       "len": 70,
+       "depth": 80,
+       "row": "u-durnford-arrives",
+       "ease": "linear",
+       "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
+      },
+      {
+       "t": 57800,
+       "lat": -28.356178,
+       "lon": 30.651497,
+       "face": -3,
+       "len": 70,
+       "depth": 80,
+       "row": "u-durnford-arrives",
+       "ease": "linear",
+       "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
+      },
+      {
+       "t": 59070,
+       "lat": -28.356358,
+       "lon": 30.655509,
+       "face": 39,
+       "len": 70,
+       "depth": 80,
+       "row": "u-durnford-arrives",
+       "ease": "linear",
+       "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
+      },
+      {
+       "t": 61350,
+       "lat": -28.35238,
+       "lon": 30.661123,
+       "face": 0,
+       "len": 180,
+       "depth": 30,
+       "row": "u-durnford-arrives",
+       "ease": "linear",
+       "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
+      }
+     ],
+     "named": [],
+     "alpha": [
+      [
+       50200,
+       0
+      ],
+      [
+       50600,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "durnford-foot-b",
+     "name": "",
+     "side": "b",
+     "kind": "foot",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 55600,
+       "lat": -28.35373,
+       "lon": 30.642647,
+       "face": -8,
+       "len": 70,
+       "depth": 80,
+       "row": "u-durnford-arrives",
+       "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
+      },
+      {
+       "t": 56760,
+       "lat": -28.354153,
+       "lon": 30.646271,
+       "face": -37,
+       "len": 70,
+       "depth": 80,
+       "row": "u-durnford-arrives",
+       "ease": "linear",
+       "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
+      },
+      {
+       "t": 57580,
+       "lat": -28.355548,
+       "lon": 30.648353,
+       "face": -13,
+       "len": 70,
+       "depth": 80,
+       "row": "u-durnford-arrives",
+       "ease": "linear",
+       "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
+      },
+      {
+       "t": 58600,
+       "lat": -28.356178,
+       "lon": 30.651497,
+       "face": -3,
+       "len": 70,
+       "depth": 80,
+       "row": "u-durnford-arrives",
+       "ease": "linear",
+       "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
+      },
+      {
+       "t": 59870,
+       "lat": -28.356358,
+       "lon": 30.655509,
+       "face": 22,
+       "len": 70,
+       "depth": 80,
+       "row": "u-durnford-arrives",
+       "ease": "linear",
+       "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
+      },
+      {
+       "t": 61780,
+       "lat": -28.35436,
+       "lon": 30.661123,
+       "face": 0,
+       "len": 180,
+       "depth": 30,
+       "row": "u-durnford-arrives",
+       "ease": "linear",
+       "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
+      }
+     ],
+     "named": [],
+     "alpha": [
+      [
+       50200,
+       0
+      ],
+      [
+       50600,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "durnford",
+     "name": "",
+     "side": "b",
+     "kind": "staff",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 50400,
+       "lat": -28.35373,
+       "lon": 30.642647,
+       "face": -8,
+       "len": 34,
+       "depth": 26,
+       "row": "u-durnford-arrives",
+       "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
+      },
+      {
+       "t": 51560,
+       "lat": -28.354153,
+       "lon": 30.646271,
+       "face": -37,
+       "len": 34,
+       "depth": 26,
+       "row": "u-durnford-arrives",
+       "ease": "linear",
+       "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
+      },
+      {
+       "t": 52380,
+       "lat": -28.355548,
+       "lon": 30.648353,
+       "face": -13,
+       "len": 34,
+       "depth": 26,
+       "row": "u-durnford-arrives",
+       "ease": "linear",
+       "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
+      },
+      {
+       "t": 53400,
+       "lat": -28.356178,
+       "lon": 30.651497,
+       "face": -3,
+       "len": 34,
+       "depth": 26,
+       "row": "u-durnford-arrives",
+       "ease": "linear",
+       "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
+      },
+      {
+       "t": 54670,
+       "lat": -28.356358,
+       "lon": 30.655509,
+       "face": -43,
+       "len": 34,
+       "depth": 26,
+       "row": "u-durnford-arrives",
+       "ease": "linear",
+       "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
+      },
+      {
+       "t": 55940,
+       "lat": -28.358769,
+       "lon": 30.658469,
+       "face": 0,
+       "len": 34,
+       "depth": 26,
+       "row": "u-durnford-arrives",
+       "ease": "linear",
+       "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
+      },
+      {
+       "t": 72600,
+       "lat": -28.358769,
+       "lon": 30.658469,
+       "face": 0,
+       "len": 34,
+       "depth": 26,
+       "row": "t-durnford-leaves",
+       "ruling": "The row sends him out along the plain to the east. How far, and the line, are ours."
+      },
+      {
+       "t": 81600,
+       "lat": -28.360839,
+       "lon": 30.677353,
+       "face": 0,
+       "len": 34,
+       "depth": 26,
+       "row": "t-durnford-leaves",
+       "ruling": "The row sends him out along the plain to the east. How far, and the line, are ours."
+      },
+      {
+       "t": 84600,
+       "lat": -28.360839,
+       "lon": 30.683478,
+       "face": 0,
+       "len": 34,
+       "depth": 26,
+       "row": "t-durnford-leaves",
+       "ruling": "The row sends him out along the plain to the east. How far, and the line, are ours."
+      }
+     ],
+     "named": [],
+     "alpha": [
+      [
+       50200,
+       0
+      ],
+      [
+       50600,
+       1
+      ]
+     ]
+    }
+   ],
+   "fixtures": [
+    {
+     "id": "tents-nnc2",
+     "kind": "tents",
+     "at": [
+      -28.35098,
+      30.65544
+     ],
+     "row": "p4-camp-nnc2",
+     "laid": [
+      18600,
+      20100
+     ]
+    },
+    {
+     "id": "tents-nnc1",
+     "kind": "tents",
+     "at": [
+      -28.35209,
+      30.65522
+     ],
+     "row": "p4-camp-nnc1",
+     "laid": [
+      19100,
+      20600
+     ]
+    },
+    {
+     "id": "tents-24-2",
+     "kind": "tents",
+     "at": [
+      -28.35319,
+      30.65492
+     ],
+     "row": "p4-camp-24-2",
+     "laid": [
+      19600,
+      21100
+     ]
+    },
+    {
+     "id": "tents-ra",
+     "kind": "tents",
+     "at": [
+      -28.35424,
+      30.65475
+     ],
+     "row": "p4-camp-ra",
+     "laid": [
+      20100,
+      21600
+     ]
+    },
+    {
+     "id": "tents-mounted",
+     "kind": "tents",
+     "at": [
+      -28.35535,
+      30.65454
+     ],
+     "row": "p4-camp-mounted",
+     "laid": [
+      20600,
+      22100
+     ]
+    },
+    {
+     "id": "tents-24-1",
+     "kind": "tents",
+     "at": [
+      -28.35685,
+      30.65418
+     ],
+     "row": "p4-camp-24-1",
+     "laid": [
+      21100,
+      22600
+     ]
+    }
+   ],
+   "places": [
+    {
+     "at": [
+      -28.531645,
+      30.508752
+     ],
+     "text": "Natal",
+     "size": 17,
+     "labels": [
+      [
+       1000,
+       15700
+      ]
+     ],
+     "wideLabel": true
+    },
+    {
+     "at": [
+      -28.207706,
+      31.05997
+     ],
+     "text": "Zulu Kingdom",
+     "size": 17,
+     "labels": [
+      [
+       8700,
+       15700
+      ]
+     ]
+    },
+    {
+     "at": [
+      -28.389471,
+      30.600622
+     ],
+     "text": "Buffalo River",
+     "size": 12,
+     "labels": [
+      [
+       6600,
+       15700
+      ]
+     ]
+    },
+    {
+     "at": [
+      -28.3252778,
+      31.4602778
+     ],
+     "text": "Ulundi",
+     "size": 13,
+     "labels": [
+      [
+       11600,
+       15700
+      ]
+     ]
+    },
+    {
+     "at": [
+      -28.3549,
+      30.650507
+     ],
+     "text": "Isandlwana",
+     "size": 15,
+     "labels": [
+      [
+       23700,
+       38400
+      ],
+      [
+       39800,
+       48900
+      ],
+      [
+       49800,
+       66500
+      ],
+      [
+       67800,
+       81200
+      ],
+      [
+       82800,
+       117200
+      ]
+     ]
+    },
+    {
+     "at": [
+      -28.358319,
+      30.653467
+     ],
+     "text": "The camp",
+     "size": 13,
+     "labels": [
+      [
+       21200,
+       28000
+      ],
+      [
+       39800,
+       48900
+      ],
+      [
+       49800,
+       66500
+      ],
+      [
+       67800,
+       81200
+      ]
+     ]
+    },
+    {
+     "at": [
+      -28.358319,
+      30.653467
+     ],
+     "text": "The camp",
+     "size": 13,
+     "labels": [
+      [
+       28400,
+       38400
+      ]
+     ],
+     "wideLabel": true
+    },
+    {
+     "at": [
+      -28.35667,
+      30.65211
+     ],
+     "text": "The Neck",
+     "size": 13,
+     "labels": [
+      [
+       24800,
+       27900
+      ],
+      [
+       49800,
+       66500
+      ]
+     ]
+    },
+    {
+     "at": [
+      -28.35314,
+      30.67851
+     ],
+     "text": "Conical hill",
+     "size": 12,
+     "labels": [
+      [
+       39800,
+       48900
+      ],
+      [
+       67800,
+       81200
+      ]
+     ],
+     "wideLabel": true
+    }
+   ],
+   "marks": [
+    {
+     "id": "durnford-mark",
+     "kind": "post",
+     "at": [
+      -28.358769,
+      30.658469
+     ],
+     "piece": "durnford",
+     "t": 50800,
+     "label": "Durnford",
+     "labels": [
+      [
+       51600,
+       66500
+      ],
+      [
+       67800,
+       81200
+      ],
+      [
+       82800,
+       117200
+      ]
+     ],
+     "row": "u-durnford-arrives",
+     "ruling": "The badge rides with him.",
+     "person": {
+      "name": "Anthony Durnford",
+      "link": "https://en.wikipedia.org/wiki/Anthony_Durnford"
+     }
+    }
+   ],
+   "groups": [
+    {
+     "id": "chelmsford",
+     "name": "Chelmsford",
+     "pieces": [
+      "column-1",
+      "column-2",
+      "column-3",
+      "column-4",
+      "column-5",
+      "column-6"
+     ],
+     "named": [
+      [
+       32300,
+       38200
+      ]
+     ]
+    },
+    {
+     "id": "the-24th",
+     "name": "24th Regiment",
+     "pieces": [
+      "younghusband",
+      "mostyn",
+      "cavaye",
+      "co-north",
+      "co-south",
+      "pope"
+     ],
+     "named": [
+      [
+       60700,
+       66500
+      ]
+     ],
+     "wideLabel": true
+    },
+    {
+     "id": "nnc",
+     "name": "Natal Native Contingent",
+     "pieces": [
+      "nnc-a",
+      "nnc-b",
+      "durnford-foot-a",
+      "durnford-foot-b"
+     ],
+     "named": [
+      [
+       64900,
+       66500
+      ]
+     ]
+    },
+    {
+     "id": "horse",
+     "name": "Natal Native Horse",
+     "pieces": [
+      "raw",
+      "roberts",
+      "troop-a",
+      "troop-b"
+     ],
+     "named": [
+      [
+       60000,
+       66500
+      ]
+     ],
+     "wideLabel": true
+    },
+    {
+     "id": "to-the-hills",
+     "name": "Natal Native Horse",
+     "pieces": [
+      "raw",
+      "roberts"
+     ],
+     "named": [
+      [
+       69800,
+       78000
+      ],
+      [
+       84400,
+       117200
+      ]
+     ]
+    },
+    {
+     "id": "army",
+     "name": "Zulu army",
+     "pieces": [
+      "nodwengu",
+      "nokhenke",
+      "khandempemvu",
+      "mbonambi",
+      "ngobamakhosi"
+     ],
+     "named": [
+      [
+       90700,
+       106900
+      ]
+     ]
+    }
+   ],
+   "note": "The marks on the far view are signs, and their sizes and ways are ours. Later the bodies are drawn by size. The sizes show which regiments were bigger, by one Zulu deserter's list. They do not add up to a count. The ground was surveyed in November 1879. The places of the units were presumably put in from reports. Streams and track as sketched on the 1879 survey. Some streams on the survey do not fit the ground as measured today and are left out. One tent mark is not one tent. The British sums are ours: about 1,170 men were left in camp and about 508 came with Durnford, by one historian's list. By the same list rather more than half were African. Where the companies stood that morning, and the way Chelmsford left, are ours. Durnford's fifth troop, which went back to his wagons, and his rockets are not drawn, nor are the cattle. The uMbonambi warrior spoke to Bertram Mitford through an interpreter. Another Zulu account and the official account also give the moon as the reason.",
+   "camera": {
+    "views": {
+     "open": {
+      "top": {
+       "c": [
+        30.957892,
+        -28.369675
+       ],
+       "z": 9.48,
+       "p": 0,
+       "b": 0,
+       "nc": [
+        30.978308,
+        -28.369675
+       ],
+       "n": 1.383
+      },
+      "tilt": {
+       "c": [
+        30.957892,
+        -28.369675
+       ],
+       "z": 9.48,
+       "p": 0,
+       "b": 0,
+       "nc": [
+        30.978308,
+        -28.369675
+       ],
+       "n": 1.383
+      }
+     },
+     "far": {
+      "top": {
+       "c": [
+        30.957892,
+        -28.369675
+       ],
+       "z": 9.575,
+       "p": 0,
+       "b": 0,
+       "nc": [
+        30.978308,
+        -28.369675
+       ],
+       "n": 1.383
+      },
+      "tilt": {
+       "c": [
+        30.957892,
+        -28.369675
+       ],
+       "z": 9.575,
+       "p": 0,
+       "b": 0,
+       "nc": [
+        30.978308,
+        -28.369675
+       ],
+       "n": 1.383
+      }
+     },
+     "camp": {
+      "top": {
+       "c": [
+        30.655907,
+        -28.356888
+       ],
+       "z": 15.4,
+       "p": 0,
+       "b": 0,
+       "nc": [
+        30.655202,
+        -28.358319
+       ],
+       "n": 0.95
+      },
+      "tilt": {
+       "c": [
+        30.655907,
+        -28.356888
+       ],
+       "z": 15.4,
+       "p": 40,
+       "b": 0,
+       "nc": [
+        30.655202,
+        -28.358319
+       ],
+       "n": 0.95
+      }
+     },
+     "camp-near": {
+      "top": {
+       "c": [
+        30.655907,
+        -28.356699
+       ],
+       "z": 15.46,
+       "p": 0,
+       "b": 0,
+       "nc": [
+        30.655202,
+        -28.358094
+       ],
+       "n": 0.95
+      },
+      "tilt": {
+       "c": [
+        30.655907,
+        -28.356699
+       ],
+       "z": 15.46,
+       "p": 40,
+       "b": 0,
+       "nc": [
+        30.655202,
+        -28.358094
+       ],
+       "n": 0.95
+      }
+     },
+     "general": {
+      "top": {
+       "c": [
+        30.662062,
+        -28.348961
+       ],
+       "z": 14.15,
+       "p": 0,
+       "b": 0,
+       "nc": [
+        30.663369,
+        -28.35175
+       ],
+       "n": 0.8
+      },
+      "tilt": {
+       "c": [
+        30.662062,
+        -28.348961
+       ],
+       "z": 14.15,
+       "p": 40,
+       "b": 0,
+       "nc": [
+        30.663369,
+        -28.35175
+       ],
+       "n": 0.8
+      }
+     },
+     "army": {
+      "top": {
+       "c": [
+        30.684325,
+        -28.335104
+       ],
+       "z": 12.95,
+       "p": 0,
+       "b": 0,
+       "nc": [
+        30.688071,
+        -28.331504
+       ],
+       "n": 1.0
+      },
+      "tilt": {
+       "c": [
+        30.684325,
+        -28.335104
+       ],
+       "z": 12.95,
+       "p": 40,
+       "b": 0,
+       "nc": [
+        30.688071,
+        -28.331504
+       ],
+       "n": 1.0
+      }
+     },
+     "army-near": {
+      "top": {
+       "c": [
+        30.684907,
+        -28.334474
+       ],
+       "z": 12.99,
+       "p": 0,
+       "b": 0,
+       "nc": [
+        30.688377,
+        -28.330964
+       ],
+       "n": 1.0
+      },
+      "tilt": {
+       "c": [
+        30.684907,
+        -28.334474
+       ],
+       "z": 12.99,
+       "p": 40,
+       "b": 0,
+       "nc": [
+        30.688377,
+        -28.330964
+       ],
+       "n": 1.0
+      }
+     }
+    },
+    "beats": [
+     {
+      "view": "open",
+      "t": 0
+     },
+     {
+      "view": "far",
+      "from": 1600,
+      "to": 5000
+     },
+     {
+      "view": "camp",
+      "from": 15400,
+      "to": 18200
+     },
+     {
+      "view": "camp-near",
+      "from": 24900,
+      "to": 27600
+     },
+     {
+      "view": "general",
+      "from": 38200,
+      "to": 39700
+     },
+     {
+      "view": "camp",
+      "from": 48700,
+      "to": 50200
+     },
+     {
+      "view": "general",
+      "from": 66300,
+      "to": 67700
+     },
+     {
+      "view": "army",
+      "from": 81000,
+      "to": 82600
+     },
+     {
+      "view": "army-near",
+      "from": 92600,
+      "to": 96600
+     }
+    ],
+    "tilt": [
+     {
+      "in": [
+       0,
+       1
+      ],
+      "out": [
+       117199,
+       117200
+      ]
+     }
+    ],
+    "narrow": 0.8
+   }
+  },
+  {
    "id": "the-horns",
    "day": "January 22",
    "title": "The Horns",

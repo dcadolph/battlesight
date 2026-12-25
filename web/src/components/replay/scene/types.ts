@@ -238,8 +238,8 @@ export type RibbonGrain = 'files' | 'companies' | 'parts';
 export type RibbonFace = 'front' | 'left' | 'right';
 /** How a body draws when its piece asks for more than its kind's plain bar: a body of horse as troops, a
  * bar with a zigzag along it whose points become a wedge for each troop up close, or as riders, loose ones
- * that keep no order. */
-export type PieceLook = 'troops' | 'riders';
+ * that keep no order, and a body of foot as skirmishers, a thin row of dots that throws as it fights. */
+export type PieceLook = 'troops' | 'riders' | 'skirmishers';
 /** The 1914 kit's kinds: companies as small bars, armor and trucks, landing craft, warships, strongpoints
  * as their casemates, pillboxes, and pits, and obstacle belts as rows of obstacles. */
 export type KitKind = 'company' | 'armor' | 'craft' | 'warship' | 'strongpoint' | 'obstacles';

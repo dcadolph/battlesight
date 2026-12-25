@@ -1986,8 +1986,8 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
     if (shape) {
       const look = { ink: ribbonInk(scene.sides[p.side], sideInk(scene, p.side), !!st.surrendered), alpha: st.broken ? al * 0.85 : al, seed: k };
       d.note([...shape.body.front, ...shape.body.rear.slice().reverse()], p.side, al);
-      if (shape.at) { drawRibbon(d, p, shape.at, shape.body, look, t); d.light(shape.body, al * lit); } else drawLook(d, p, shape.body, look, t, lit);
-      if (rally > 0 && p.look !== 'riders') d.edge(shape.body.front, `rgba(255,255,255,${al * rally})`, 3);
+      if (shape.at) { drawRibbon(d, p, shape.at, shape.body, look, t); d.light(shape.body, al * lit); } else drawLook(d, p, shape.body, look, t, lit, { pieces: ch.pieces, states });
+      if (rally > 0 && (shape.at || p.look === 'troops')) d.edge(shape.body.front, `rgba(255,255,255,${al * rally})`, 3);
       continue;
     }
     if (p.side === 'u' && !st.broken && !st.surrendered) {

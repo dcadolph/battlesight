@@ -206,6 +206,11 @@ camera, the wider apart they stand. In a `fight` the front ones ride out ahead, 
 leave it at least that much room from the body it fights. Far off, its ground is kept deep enough for them.
 How many show is ours. The rest is as for `troops`.
 
+A piece of kind `foot` with a `look` of `skirmishers` is light troops in the open. It draws as a thin uneven
+row of dots on a soft tint of its side's color, with more of them up close. In a `fight` each steps out,
+throws, and steps back, and up close what is thrown shows as short pale streaks that cross to the nearest
+enemy ahead within 220 m. How many show and how often they throw are ours. The rest is as for `troops`.
+
 A `sized` of `class` says no row gives a piece's frontage, and `row` that one does. `figure` is one
 person: the piece draws as one figure, twice the size of a person in a loose mass, going the way it
 faces. The figure keeps its size on the screen, so it can be seen and followed on a wide view. Only a

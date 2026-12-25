@@ -43,13 +43,13 @@ export function spotOf(d: Drawer, body: Outline): Spot {
   return (s, v) => d.P(r[0] + (l[0] - r[0]) * s + (b[0] - r[0]) * v, r[1] + (l[1] - r[1]) * s + (b[1] - r[1]) * v);
 }
 
-/** drawPatch lays a soft patch of color over the ground a body covers and a little past it, strongest at
- * its middle. */
-export function drawPatch(d: Drawer, at: Spot, len: number, deep: number, color: number[], alpha: number): void {
+/** drawPatch lays a soft patch of color over the ground a body covers, len by deep px, and past px beyond it,
+ * strongest at its middle. */
+export function drawPatch(d: Drawer, at: Spot, len: number, deep: number, color: number[], alpha: number, past = PATCH_PX): void {
   const g = d.g, bend = (x: number) => Math.sign(x) * Math.abs(x) ** SQUARE;
   g.fillStyle = `rgb(${color.join(',')})`; g.globalAlpha = 1 - (1 - alpha) ** (1 / PATCH_LAYERS);
   for (let i = 0; i < PATCH_LAYERS; i++) {
-    const u = i / (PATCH_LAYERS - 1), sx = lerp(1 + (2 * PATCH_PX) / len, PATCH_CORE + 0.15, u), sy = lerp(1 + (2 * PATCH_PX) / deep, PATCH_CORE, u);
+    const u = i / (PATCH_LAYERS - 1), sx = lerp(1 + (2 * past) / len, PATCH_CORE + 0.15, u), sy = lerp(1 + (2 * past) / deep, PATCH_CORE, u);
     d.trace([Array.from({ length: PATCH_POINTS }, (_, k) => { const a = (2 * Math.PI * k) / PATCH_POINTS; return at(0.5 + (bend(Math.cos(a)) * sx) / 2, 0.5 + (bend(Math.sin(a)) * sy) / 2); })], true);
     g.fill();
   }

@@ -7,7 +7,7 @@ import (
 )
 
 // lookKinds holds each look a body may ask for and the piece kind that may ask for it.
-var lookKinds = map[string]string{"riders": "horse", "troops": "horse"}
+var lookKinds = map[string]string{"riders": "horse", "skirmishers": "foot", "troops": "horse"}
 
 // checkLook applies S12 to a body that asks for a look of its own: the look is one of the engine's
 // and goes with the piece's kind, the body is not one person, and it only fights, breaks, or

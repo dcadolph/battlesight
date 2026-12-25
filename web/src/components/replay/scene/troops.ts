@@ -13,8 +13,8 @@ type Pt = [number, number];
 
 /** LEAST_DEEP_PX and LEAST_WIDE_PX are how thin and how narrow a bar may draw, on a desk and on a phone:
  * deep enough for its wedges to read. */
-const LEAST_DEEP_PX: Pt = [15, 12];
-const LEAST_WIDE_PX: Pt = [26, 22];
+export const LEAST_DEEP_PX: Pt = [15, 12];
+export const LEAST_WIDE_PX: Pt = [26, 22];
 
 /** barOf returns a straight body's front and far edge in frame meters, at equal shares of its front from
  * its right end to its left. One too thin to see is thickened at the back, so its front never leaves its

@@ -1,0 +1,3694 @@
+[
+  {
+    "id": "u-right-horn-valley",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "The Zulu right horn crosses the range and goes down the valley west of it",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "The place comes only from words, so there is no coordinate.",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, the centre column, January 22, 1879",
+      "page": "p. 33",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "An open valley lies to the north of the range, along which this troop was retiring, and while the bulk of the Zulu army was advancing direct on Isandhlwana, its right horn was pushing up towards the head of this valley. Crossing the neck by which the hills immediately north of Isandhlwana are united to the main 'Ngutu range, this right horn began to descend into the valley to the westward, and soon came under the fire of Cavaye's company, which was on the ridge overlooking this valley. The Zulus, however, did not turn aside to attack the company; but passing its front at a distance of about 800 yards streamed onwards in loose order to carry out their usual encircling movement.",
+    "grade": 2,
+    "note": "Passing Cavaye's company at about 800 yards. No regiment is named here; the order of regiments on p. 49 puts the Nokenke on the right (row u-zulu-order). OCR 'pushing u towards' read as 'pushing up towards'. OCR 'by whic the' read as 'by which the'. OCR 'encircling:' read as 'encircling'. Checked against the page image.",
+    "role": "path",
+    "pieceId": "z-right-horn",
+    "side": "z",
+    "when": {
+      "day": "1879-01-22",
+      "precision": "order"
+    }
+  },
+  {
+    "id": "t-noon-firing",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "Firing heard from the heights, the start of the fight",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "12 noon",
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, the centre column, January 22, 1879",
+      "page": "p. 33",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "At 12 o'clock, when Colonel Durnford and his party were still absent in front, and the troops in camp were engaged in preparing for dinner, firing was heard from the hill where Lieutenant Cavaye's company had been posted.",
+    "grade": 2,
+    "note": "The margin reads '12.0 noon.' The text file runs the margin into the line. OCR 'preparmg' read as 'preparing'. OCR 'firmg' read as 'firing'. OCR '12.0 noon: sill absent' read as 'still absent'. Checked against the page image.",
+    "role": "time",
+    "when": {
+      "day": "1879-01-22",
+      "from": "12:00",
+      "precision": "minute"
+    }
+  },
+  {
+    "id": "u-mostyn-heights",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "Mostyn's company, 1st Battalion 24th Regiment, goes up in support",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "The place comes only from words, so there is no coordinate.",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, the centre column, January 22, 1879",
+      "page": "p. 33",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "When the information reached the camp the troops again fell in, and Captain Mostyn's company of the 1 | 24th was sent out to support Lieutenant Cavaye. On reaching the heights Captain Mostyn extended his men along the crest between the main portion of Lieutenant Cavaye's company, and a section which that officer had detached some 500 yards to his left.",
+    "grade": 2,
+    "note": "A footnote on p. 33 says of the detached section: 'This section was commanded by Lieutenant Dyson.' OCR 'section*' read as 'section'. Checked against the page image.",
+    "role": "position",
+    "pieceId": "b-mostyn",
+    "side": "b",
+    "echelon": "company",
+    "when": {
+      "day": "1879-01-22",
+      "precision": "order"
+    }
+  },
+  {
+    "id": "u-nnc-heights",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "Native Contingent company on Cavaye's right on the heights",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "The place comes only from words, so there is no coordinate.",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, the centre column, January 22, 1879",
+      "page": "p. 33",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "On Cavaye's right a company of the Native Contingent which had arrived on the heights about the same time as Captain Mostyn's, prolonged the line, while still further in this direction the mounted Basutos were descending from the range.",
+    "grade": 2,
+    "note": "The account says on p. 34 that this company 'appears to have been' the 2nd Battalion's piquet, so the unit is the staff's inference. Checked against the page image.",
+    "role": "position",
+    "pieceId": "b-nnc-piquet",
+    "side": "b",
+    "echelon": "company",
+    "when": {
+      "day": "1879-01-22",
+      "precision": "order"
+    }
+  },
+  {
+    "id": "t-retire-heights",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "Order to leave the heights",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "12.20 p.m. order; 12.45 p.m. new line",
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, the centre column, January 22, 1879",
+      "page": "pp. 33-34",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "About five minutes after Captain Mostyn's company had joined Lieutenant Cavaye's, orders were received that the troops on the heights were to retire slowly as the enemy appeared to be threatening the front of the camp. This retreat was carried out in good order, and a fresh line was formed facing the heights, and about 400 yards from them, the two companies of the 1 | 24th being supported by a third (Captain Younghusband's), which was drawn up in échelon on their left, and like them in extended order.",
+    "grade": 2,
+    "note": "The margin gives 12.20 P.M. against the order and 12.45 P.M. against the new line about 400 yards from the heights. Checked against the page image. (p. 34) OCR 'Joned' read as 'joined'. OCR 'he threatening' read as 'be threatening'. OCR 'Captaim' read as 'Captain'. Page furniture in the text file (margin note, footnote or running head) left out: '12.20 P.m:'; '© This section was commanded by Lieutenant Dyson. 34 22nd January,'; 'ea '; '12.45 px,'.",
+    "role": "time",
+    "when": {
+      "day": "1879-01-22",
+      "from": "12:20",
+      "to": "12:45",
+      "precision": "minute"
+    }
+  },
+  {
+    "id": "u-younghusband-echelon",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "Younghusband's company, 1st Battalion 24th Regiment, in support on the left",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "The place comes only from words, so there is no coordinate.",
+    "time": "12.45 p.m.",
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, the centre column, January 22, 1879",
+      "page": "p. 34",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "a fresh line was formed facing the heights, and about 400 yards from them, the two companies of the 1 | 24th being supported by a third (Captain Younghusband's), which was drawn up in échelon on their left, and like them in extended order.",
+    "grade": 2,
+    "note": "Margin time 12.45 P.M. Checked against the page image. OCR 'Captaim' read as 'Captain'. Page furniture in the text file (margin note, footnote or running head) left out: '12.45 px,'.",
+    "role": "position",
+    "pieceId": "b-younghusband",
+    "side": "b",
+    "echelon": "company",
+    "when": {
+      "day": "1879-01-22",
+      "from": "12:45",
+      "precision": "minute"
+    }
+  },
+  {
+    "id": "u-companies-by-order",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "The three left companies at about 1 p.m., facing north",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "The place comes only from words, so there is no coordinate.",
+    "time": "about 1 p.m.",
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, the centre column, January 22, 1879",
+      "page": "p. 35",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "so far as can be ascertained, occupied the following positions about 1 P.M. On the left, facing the north, Younghusband's, Mostyn's, and Cavaye's companies were extended in the order named.",
+    "grade": 2,
+    "note": "The order from the left is Younghusband, Mostyn, Cavaye. The plate's drawn line is another reader's job and is not used here. Checked against the page image. OCR 'so far as - be ascertained' read as 'so far as can be ascertained'. OCR 'about P.M.' read as 'about 1 P.M.'.",
+    "role": "position",
+    "pieceId": "b-24th-left",
+    "side": "b",
+    "when": {
+      "day": "1879-01-22",
+      "from": "13:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "u-younghusband-1pm",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "Younghusband's company in the line at about 1 p.m.",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "The place comes only from words, so there is no coordinate.",
+    "time": "about 1 p.m.",
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, the centre column, January 22, 1879",
+      "page": "p. 35",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "so far as can be ascertained, occupied the following positions about 1 P.M. On the left, facing the north, Younghusband's, Mostyn's, and Cavaye's companies were extended in the order named.",
+    "grade": 2,
+    "note": "First of the three from the left. Checked against the page image. OCR 'as - be ascertained' read as 'as can be ascertained'. OCR 'about P.M.' read as 'about 1 P.M.'.",
+    "role": "position",
+    "pieceId": "b-younghusband",
+    "side": "b",
+    "echelon": "company",
+    "when": {
+      "day": "1879-01-22",
+      "from": "13:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "u-mostyn-1pm",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "Mostyn's company in the line at about 1 p.m.",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "The place comes only from words, so there is no coordinate.",
+    "time": "about 1 p.m.",
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, the centre column, January 22, 1879",
+      "page": "p. 35",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "so far as can be ascertained, occupied the following positions about 1 P.M. On the left, facing the north, Younghusband's, Mostyn's, and Cavaye's companies were extended in the order named.",
+    "grade": 2,
+    "note": "Second of the three from the left. Checked against the page image. OCR 'as - be ascertained' read as 'as can be ascertained'. OCR 'about P.M.' read as 'about 1 P.M.'.",
+    "role": "position",
+    "pieceId": "b-mostyn",
+    "side": "b",
+    "echelon": "company",
+    "when": {
+      "day": "1879-01-22",
+      "from": "13:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "u-cavaye-1pm",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "Cavaye's company in the line at about 1 p.m.",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "The place comes only from words, so there is no coordinate.",
+    "time": "about 1 p.m.",
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, the centre column, January 22, 1879",
+      "page": "p. 35",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "so far as can be ascertained, occupied the following positions about 1 P.M. On the left, facing the north, Younghusband's, Mostyn's, and Cavaye's companies were extended in the order named.",
+    "grade": 2,
+    "note": "Third from the left, next to the Native Contingent. Checked against the page image. OCR 'as - be ascertained' read as 'as can be ascertained'. OCR 'about P.M.' read as 'about 1 P.M.'.",
+    "role": "position",
+    "pieceId": "b-cavaye",
+    "side": "b",
+    "echelon": "company",
+    "when": {
+      "day": "1879-01-22",
+      "from": "13:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "u-nnc-1pm",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "Two Native Contingent companies at about 1 p.m., at the corner of the line",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "The place comes only from words, so there is no coordinate.",
+    "time": "about 1 p.m.",
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, the centre column, January 22, 1879",
+      "page": "p. 35",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "so far as can be ascertained, occupied the following positions about 1 P.M. ... The two companies of the Native Contingent were on Cavaye's right front, and near them were the guns, firing towards the east.",
+    "grade": 2,
+    "note": "The same page puts them 'in a somewhat advanced position at the salient of the defensive line'.  OCR 'night front' read as 'right front'. OCR 'firmg' read as 'firing'. Checked against the page image. OCR 'so far as - be ascertained' read as 'so far as can be ascertained'. OCR 'about P.M.' read as 'about 1 P.M.'.",
+    "role": "position",
+    "pieceId": "b-nnc-piquet",
+    "side": "b",
+    "echelon": "company",
+    "when": {
+      "day": "1879-01-22",
+      "from": "13:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "u-guns-noon",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "The two 7-pounder guns of N Battery, 5th Brigade, Royal Artillery, open fire",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "The place comes only from words, so there is no coordinate.",
+    "time": "12 noon; one gun moved 12.10 to 12.25 p.m.",
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, the centre column, January 22, 1879",
+      "page": "p. 35",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "The two guns of N | 5 R.A., with their detachments turned out along with the other troops at 12 o'clock, and came into action on the left of the camp, and about 400 yards from it. From this point a large body of Zulus was seen advancing, and fire was immediately opened on them at a range of about 3,400 yards. A force was also reported on the right flank, and one of the guns was presently moved a few hundred yards in this direction, but was afterwards brought back to its original position.",
+    "grade": 2,
+    "note": "Margin times 12.10 and 12.25 P.M. stand against the move of one gun and its return. Colenso and Durnford put the guns about 100 yards on the left front (row u-guns-100). The return names Major Stuart Smith (row n-return-forces). OCR 'with, the' read as 'with the'. Page furniture in the text file (margin note, footnote or running head) left out: '22nd January '; '1879. '; '12.10 p.x. '; '12.25 p.m '. Checked against the page image.",
+    "claim_group": "guns-distance",
+    "role": "gun",
+    "pieceId": "b-guns-n5",
+    "side": "b",
+    "echelon": "battery",
+    "when": {
+      "day": "1879-01-22",
+      "from": "12:00",
+      "to": "12:25",
+      "precision": "minute"
+    }
+  },
+  {
+    "id": "u-guns-100",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "The two guns, the other distance",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "The place comes only from words, so there is no coordinate.",
+    "time": null,
+    "source": {
+      "title": "Frances E. Colenso and Edward Durnford, History of the Zulu War and Its Origin (London, Chapman and Hall, 1880)",
+      "part": "Isandhlwana, after Lieutenant Curling, R.A.",
+      "page": "p. 284",
+      "url": "https://archive.org/details/historyzuluwara01colegoog"
+    },
+    "read": "The guns came into action about 100 yards on the left front of the camp, \"where they were able to throw shells into a large mass of the enemy that remained almost stationary about 3400 yards off.\"",
+    "grade": 2,
+    "note": "About 400 yards from the camp in the official account, about 100 yards on the left front here. Both give a range of about 3,400 yards.",
+    "claim_group": "guns-distance",
+    "role": "gun",
+    "pieceId": "b-guns-n5",
+    "side": "b",
+    "echelon": "battery",
+    "when": {
+      "day": "1879-01-22",
+      "precision": "order"
+    }
+  },
+  {
+    "id": "u-guns-1pm",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "The two guns at about 1 p.m.",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "The place comes only from words, so there is no coordinate.",
+    "time": "about 1 p.m.",
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, the centre column, January 22, 1879",
+      "page": "p. 35",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "so far as can be ascertained, occupied the following positions about 1 P.M. ... near them were the guns, firing towards the east.",
+    "grade": 2,
+    "note": "Near the two Native Contingent companies. OCR 'firmg' read as 'firing'. Checked against the page image. OCR 'so far as - be ascertained' read as 'so far as can be ascertained'. OCR 'about P.M.' read as 'about 1 P.M.'.",
+    "role": "gun",
+    "pieceId": "b-guns-n5",
+    "side": "b",
+    "echelon": "battery",
+    "when": {
+      "day": "1879-01-22",
+      "from": "13:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "u-pope-1pm",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "Pope's company, 2nd Battalion 24th Regiment, on the right by the wagon track",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "The place comes only from words, so there is no coordinate.",
+    "time": "at noon",
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, the centre column, January 22, 1879",
+      "page": "p. 35",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "Lieutenant Pope's company of the 2 | 24th, which, having come off piquet that morning, had not marched out with the rest of the battalion, paraded along with the companies of the 1 | 24th at noon. This company appears to have been sent direct to the front, and to have been drawn up in extended order near the wagon track.",
+    "grade": 2,
+    "note": "The same page says at about 1 p.m. it 'formed the right of the infantry line at the wagon track' (row u-24th-right-1pm). Checked against the page image.",
+    "role": "position",
+    "pieceId": "b-pope",
+    "side": "b",
+    "echelon": "company",
+    "when": {
+      "day": "1879-01-22",
+      "from": "12:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "u-24th-right-1pm",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "The two other companies of the 1st Battalion 24th Regiment and Pope's, at about 1 p.m.",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "The place comes only from words, so there is no coordinate.",
+    "time": "about 1 p.m.",
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, the centre column, January 22, 1879",
+      "page": "p. 35",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "so far as can be ascertained, occupied the following positions about 1 P.M. ... To the right of the guns, one company of the 1 | 24th in extended order faced the east, and the remaining company of the 1 | 24th was stretched over the space between this and Lieutenant Pope's, which formed the right of the infantry line at the wagon track.",
+    "grade": 2,
+    "note": "The official account does not name the officers of these two companies. Chadwick gives Wardell and Porteous. The casualty list also has Captain Degacher of this battalion, whose place in the line no source read gives (rows n-return-dead-24 and u-porteous-wardell). Which stood where is not said by any source read. Checked against the page image. OCR 'so far as - be ascertained' read as 'so far as can be ascertained'. OCR 'about P.M.' read as 'about 1 P.M.'.",
+    "role": "position",
+    "pieceId": "b-24th-right",
+    "side": "b",
+    "when": {
+      "day": "1879-01-22",
+      "from": "13:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "u-porteous-wardell",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "Porteous's and Wardell's companies, 1st Battalion 24th Regiment",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "The place comes only from words, so there is no coordinate.",
+    "time": null,
+    "source": {
+      "title": "G. A. Chadwick, The Anglo-Zulu War of 1879: Isandlwana and Rorke's Drift, Military History Journal, Vol 4 No 4 (January 1979)",
+      "part": "Isandlwana",
+      "page": "web page",
+      "url": "https://samilitaryhistory.org/vol044gc.html"
+    },
+    "read": "the other companies under Lt F.P. Porteus, Capt G.V. Wardell and Lt C.D. Pope were extended to face in that direction. ... It is evident that Porteus and Wardell were positioned on this which has a good field of fire towards the east while Pope fell back to the lower part of this ridge after Durnford's withdrawal.",
+    "grade": "R",
+    "note": "The only source read that names the two officers with their companies in the line. The official return spells it 'Porteous'. Chadwick does not say which of the two stood on the right. He places them by reasoning from the ground ('It is evident').",
+    "role": "position",
+    "pieceId": "b-24th-right",
+    "side": "b",
+    "when": {
+      "day": "1879-01-22",
+      "precision": "order"
+    },
+    "scholar": "G. A. Chadwick",
+    "work": "The Anglo-Zulu War of 1879: Isandlwana and Rorke's Drift"
+  },
+  {
+    "id": "t-line-300",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "The line falls back to about 300 yards from the camp",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "1.0 p.m.",
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, the centre column, January 22, 1879",
+      "page": "p. 35",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "On this portion of the field, owing to the Zulu advance being retarded by the mounted men, the pressure was as yet less severely felt than on the left, where the enemy, descending from the heights which they had occupied on the withdrawal of Mostyn's and Cavaye's companies, soon forced the defenders to fall back still further, and to take up a fresh position within about 300 yards of the camp. This movement, while tending to unite the two portions of the force, had the effect of leaving the Native Contingent in a somewhat advanced position at the salient of the defensive line, which now formed two nearly continuous faces, one towards the north, and the other towards the east.",
+    "grade": 2,
+    "note": "Margin time 1.0 P.M. Two faces, one to the north and one to the east, with the Native Contingent at the corner. No frontage is given in this passage; a footnote on p. 36 gives over 2,000 yards (row n-line-length). OCR 'bn this' read as 'On this'. OCR 'leas' read as 'less'. OCR 'M 's' read as 'Mostyn's'. OCR 'withm' read as 'within'. Page furniture in the text file (margin note, footnote or running head) left out: '1.0 Pt '. Checked against the page image.",
+    "role": "time",
+    "when": {
+      "day": "1879-01-22",
+      "from": "13:00",
+      "precision": "minute"
+    }
+  },
+  {
+    "id": "n-line-length",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "Length of the British line",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, the centre column, January 22, 1879",
+      "page": "p. 36, footnote",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "Over 2,000 yards in length.",
+    "grade": 2,
+    "note": "The footnote hangs on 'These extended in a long thin line'. Checked against the page image.",
+    "role": "number",
+    "when": {
+      "day": "1879-01-22",
+      "precision": "order"
+    }
+  },
+  {
+    "id": "n-six-to-one",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "Odds as the official account puts them",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, the centre column, January 22, 1879",
+      "page": "p. 36",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "The enormous force of their adversaries could now be realised by the defenders of the camp. These extended in a long thin line, saw themselves outnumbered about six to one by an enemy who pressed forward from all sides, regardless of the heaviest losses.",
+    "grade": 2,
+    "note": "The two marks taken out are footnote signs. Checked against the page image. OCR 'sould now. be' read as 'could now be'. OCR 'ina long' read as 'in a long'. OCR 'line,*' read as 'line,'. OCR 'onef' read as 'one'.",
+    "role": "number",
+    "when": {
+      "day": "1879-01-22",
+      "precision": "order"
+    }
+  },
+  {
+    "id": "u-line-colenso",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "The line in a second account",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "The place comes only from words, so there is no coordinate.",
+    "time": null,
+    "source": {
+      "title": "Frances E. Colenso and Edward Durnford, History of the Zulu War and Its Origin (London, Chapman and Hall, 1880)",
+      "part": "Isandhlwana, after Captain Essex and Lieutenant Cochrane",
+      "page": "pp. 284-285",
+      "url": "https://archive.org/details/historyzuluwara01colegoog"
+    },
+    "read": "The two guns and the whole of the 24th in line, about 300 yards from the left front of the camp; the natives took post on the right of the 24th; then came Durnford's Basutos; and the extreme right was formed by about forty mounted Europeans - the force holding the only position that afforded any shelter, viz. broken ground and a \"donga\" in front of the camp;",
+    "grade": 2,
+    "note": "Order here from the left: guns and 24th, natives, Durnford's horsemen, about forty mounted Europeans. The official account has the Native Contingent between Cavaye and the guns instead (row u-nnc-1pm). OCR '&om' read as 'from'. OCR 'Dumford's' read as 'Durnford's'. OCR 'Europeans* - ^the force' read as 'Europeans - the force'. OCR 'the' natives' read as 'the natives'. Page furniture in the text file (margin note, footnote or running head) left out: '* Captain Gudnei. t Captain Eaaex. % Lieotenant Cuiluig, E.A. Dig-izedtyGoOgle J8ANBSLWANA. 285 '.",
+    "role": "position",
+    "pieceId": "b-line",
+    "side": "b",
+    "when": {
+      "day": "1879-01-22",
+      "precision": "order"
+    }
+  },
+  {
+    "id": "u-durnford-out",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "Durnford rides out along the plain with two troops",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "The place comes only from words, so there is no coordinate.",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, the centre column, January 22, 1879",
+      "page": "p. 34",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "In the meantime Colonel Durnford, with Captain Davies' and Captain Henderson's troops of Basutos, had pushed on across the plain in front of the camp, outstripping the rocket battery and its escort of the Native Contingent, which followed him as fast as the difficulties of the ground would permit. After passing a small pointed hill on the left front of the camp Colonel Durnford's party, bearing to their left, ascended the ridge, and advanced more than a mile beyond it. Here a message, brought by two Carabineers, was received to the effect that a large Zulu force was close by, and was trying to surround the party. Shortly afterwards the enemy came in sight, and a retreat on the camp was ordered. This was carried out steadily, fire being maintained by alternate troops, and after a distance of about 2 miles had been traversed they came on all that remained of the rocket battery.",
+    "grade": 2,
+    "note": "'Basutos' is the period word. Knight names Davies's troop as men of the Edendale mission and Henderson's as Hlubi Molife's Sotho (row u-nnh-troops). Checked against the page image. OCR 'anda retreat' read as 'and a retreat'.",
+    "role": "path",
+    "pieceId": "b-durnford",
+    "side": "b",
+    "when": {
+      "day": "1879-01-22",
+      "precision": "order"
+    }
+  },
+  {
+    "id": "u-durnford-out-c",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "Durnford's ride out, the second account",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "The place comes only from words, so there is no coordinate.",
+    "time": null,
+    "source": {
+      "title": "Frances E. Colenso and Edward Durnford, History of the Zulu War and Its Origin (London, Chapman and Hall, 1880)",
+      "part": "Isandhlwana, after Lieutenant Cochrane",
+      "page": "p. 282",
+      "url": "https://archive.org/details/historyzuluwara01colegoog"
+    },
+    "read": "Colonel Durnford, having despatched his two troops to the left, had moved out to the front at a canter, followed at a foot's pace by the rocket battery, etc. About five miles out, a trooper rode down from the hills on the left, and reported an immense \" impi \" behind the hills, and almost immediately the Zulus appeared in force in front and on the left, in skirmishing order, ten or twelve deep, with supports close behind. They opened fire at about 800 yards, and advanced very rapidly. Colonel Durnford retired a little way - to a donga - and extended his men, then fell back, keeping up a steady fire, for about two miles, when he came upon the remains of the rocket battery,",
+    "grade": 2,
+    "note": "Five miles out, against 'more than a mile beyond' the ridge in the official account. The donga in this passage is a first one far out, not the stand near the camp. OCR 'Dumford' read as 'Durnford'. OCR 'eta About' read as 'etc. About'. OCR 'tdmost' read as 'almost'. Page furniture in the text file (margin note, footnote or running head) left out: 'J '.",
+    "role": "path",
+    "pieceId": "b-durnford",
+    "side": "b",
+    "when": {
+      "day": "1879-01-22",
+      "precision": "order"
+    }
+  },
+  {
+    "id": "u-rocket-battery",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "Major Russell's rocket battery is overrun",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "The place comes only from words, so there is no coordinate.",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, the centre column, January 22, 1879",
+      "page": "p. 34",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "When this, following Colonel Durnford, had got about 3 miles from the camp a Carabineer had been met, who had reported that the Basutos were heavily engaged on the further side of the ridge, and had offered to point out a short cut, by which the battery might join them. Almost at the same time a large number of Zulus had appeared on this ridge, and a rocket had been fired at them, but a party of the enemy, issuing suddenly from a ravine 100 yards off, had replied with a volley which had frightened the mules, and had led to the retreat of the native escort. The Zulus now rushing in, a hand-to-hand fight ensued, in which Major Russell, R.A., who commanded the battery, 5 of the 8 men and the mule drivers were killed. This struggle was still going on when Colonel Durnford's party approached, and on this the Zulus withdrew.",
+    "grade": 2,
+    "note": "The page image shows 3 miles where the text file has 8, and a footnote on 'Basutos': 'Raw's troop probably.' Three rocket tubes on p. 32, two in the return on p. 156 (group rocket-tubes). OCR 'about 8 miles' read as 'about 3 miles'. OCR 'a ase that' read as 'reported that'. OCR 'Basutos*' read as 'Basutos'. OCR 'R.A. who' read as 'R.A., who'. Checked against the page image.",
+    "claim_group": "rocket-hill",
+    "role": "fire",
+    "pieceId": "b-rocket",
+    "side": "b",
+    "echelon": "battery",
+    "when": {
+      "day": "1879-01-22",
+      "precision": "order"
+    }
+  },
+  {
+    "id": "u-rocket-conical",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "Where the rocket battery stood, as Mitford heard it",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "The place comes only from words, so there is no coordinate.",
+    "time": null,
+    "source": {
+      "title": "Bertram Mitford, Through the Zulu Country: Its Battlefields and Its People (London, Kegan Paul, Trench, 1883)",
+      "part": "The site of the camp",
+      "page": "p. 88",
+      "url": "https://archive.org/details/throughzulucoun01mitfgoog"
+    },
+    "read": "At the foot of this range, about two miles from camp, is a conical eminence where the rocket battery was stationed.",
+    "grade": 2,
+    "note": "Mitford visited later and took this from others. About two miles here; about 3 miles from the camp in the official account.",
+    "claim_group": "rocket-hill",
+    "role": "position",
+    "pieceId": "b-rocket",
+    "side": "b",
+    "echelon": "battery",
+    "when": {
+      "day": "1879-01-22",
+      "precision": "order"
+    }
+  },
+  {
+    "id": "u-rocket-ngobamakosi",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "The Ngobamakosi reach the rockets",
+    "kind": "Testimony",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "The place comes only from words, so there is no coordinate.",
+    "time": null,
+    "source": {
+      "title": "Bertram Mitford, Through the Zulu Country: Its Battlefields and Its People (London, Kegan Paul, Trench, 1883)",
+      "part": "Narrative of a warrior of the Umbonambi",
+      "page": "p. 91",
+      "url": "https://archive.org/details/throughzulucoun01mitfgoog"
+    },
+    "read": "By that time the Ngobamakosi had got among the \" paraffin\" (rockets) and killed the horses, and were circling round so as to shut in the camp on the side of the river, but we could not advance, the fire from the donga was too heavy.",
+    "grade": "C",
+    "note": "'Paraffin' was the Zulu word for the rockets, as Mitford glosses it. Told through interpreters to a British writer.",
+    "role": "fire",
+    "pieceId": "z-ngobamakosi",
+    "side": "z",
+    "when": {
+      "day": "1879-01-22",
+      "precision": "order"
+    },
+    "claimant": "A warrior of the uMbonambi, told to Bertram Mitford",
+    "claimed": "undated; Mitford traveled in 1882"
+  },
+  {
+    "id": "u-durnford-donga",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "Durnford holds the watercourse in front of the camp",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "The place comes only from words, so there is no coordinate.",
+    "time": "1.0 p.m.",
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, the centre column, January 22, 1879",
+      "page": "p. 34",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "This party continued its retreat on the camp, halting and opening fire where the ground was favourable, and making a determined stand at the watercourse in front of the camp, where they were supported by those of the mounted infantry and Volunteers who had remained behind when the column had marched out that morning.",
+    "grade": 2,
+    "note": "Margin time 1.0 P.M. The account does not say which bank or how far from the camp. Checked against the page image. OCR 'making 8' read as 'making a'. Page furniture in the text file (margin note, footnote or running head) left out: '1.0 p.m. '.",
+    "claim_group": "donga-distance",
+    "role": "position",
+    "pieceId": "b-durnford",
+    "side": "b",
+    "when": {
+      "day": "1879-01-22",
+      "from": "13:00",
+      "precision": "minute"
+    }
+  },
+  {
+    "id": "u-durnford-donga-800",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "The donga stand, about 800 yards out",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "The place comes only from words, so there is no coordinate.",
+    "time": null,
+    "source": {
+      "title": "Frances E. Colenso and Edward Durnford, History of the Zulu War and Its Origin (London, Chapman and Hall, 1880)",
+      "part": "Isandhlwana",
+      "page": "p. 283",
+      "url": "https://archive.org/details/historyzuluwara01colegoog"
+    },
+    "read": "Colonel Durnford retired slowly on the camp, disputing every yard of ground, until he reached a donga about 800 yards in front of the right of the camp; there, prolonging the line of the camp troops, and the right being reinforced by between thirty and forty mounted men, under Captain Bradstreet, a stand was made.",
+    "grade": 2,
+    "note": "About 800 yards in front of the right of the camp here, about half a mile in Cochrane's report as Knight quotes it (row u-donga-cochrane). OCR 'Dutnford' read as 'Durnford'. OCR 'ou the' read as 'on the'. OCR 'in&ont' read as 'in front'. Checked against the page image.",
+    "claim_group": "donga-distance",
+    "role": "position",
+    "pieceId": "b-durnford",
+    "side": "b",
+    "when": {
+      "day": "1879-01-22",
+      "precision": "order"
+    }
+  },
+  {
+    "id": "u-donga-cochrane",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "The donga stand, in the words of an officer who was there",
+    "kind": "Testimony",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "The place comes only from words, so there is no coordinate.",
+    "time": null,
+    "source": {
+      "title": "Ian Knight, Was Durnford Abandoned by his Officers?",
+      "part": "Lieutenant Cochrane's official account, quoted by Knight",
+      "page": "web PDF",
+      "url": "https://www.anglozuluwar.com/wp-content/uploads/2023/11/Was-Durnford-Abandoned-by-his-Officers.pdf"
+    },
+    "read": "A retreat was continued until we arrived at a donga about half a mile in front of the camp. Here a few mounted men - Carbineers, Natal Mounted Police, etc. - reinforced our right. A stand was made here, but we were eventually driven in",
+    "grade": "C",
+    "note": "Quoted at second hand from Knight.",
+    "claim_group": "donga-distance",
+    "role": "position",
+    "pieceId": "b-durnford",
+    "side": "b",
+    "when": {
+      "day": "1879-01-22",
+      "precision": "order"
+    },
+    "claimant": "Lieutenant William Cochrane",
+    "claimed": "undated in Knight"
+  },
+  {
+    "id": "u-donga-where-knight",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "Which donga Durnford held",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "The place comes only from words, so there is no coordinate.",
+    "time": null,
+    "source": {
+      "title": "Ian Knight, Was Durnford Abandoned by his Officers?",
+      "part": "The course of the battle",
+      "page": "web PDF",
+      "url": "https://www.anglozuluwar.com/wp-content/uploads/2023/11/Was-Durnford-Abandoned-by-his-Officers.pdf"
+    },
+    "read": "Durnford gathered up the battery survivors, and continued to retire until he reached the iNyogane donga, immediately south of the amaTutshane conical kopje.",
+    "grade": "R",
+    "note": "Gives the donga and the conical hill their modern names. The OpenStreetMap survey peak 'MATUTYANA' (row f-matutyana) may or may not be this hill.",
+    "role": "position",
+    "pieceId": "b-durnford",
+    "side": "b",
+    "when": {
+      "day": "1879-01-22",
+      "precision": "order"
+    },
+    "scholar": "Ian Knight",
+    "work": "Was Durnford Abandoned by his Officers?"
+  },
+  {
+    "id": "c-donga-fire-mitford",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "The fire from the donga, told from the Zulu side",
+    "kind": "Testimony",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Bertram Mitford, Through the Zulu Country: Its Battlefields and Its People (London, Kegan Paul, Trench, 1883)",
+      "part": "Narrative of a warrior of the Umbonambi",
+      "page": "pp. 90-91",
+      "url": "https://archive.org/details/throughzulucoun01mitfgoog"
+    },
+    "read": "Then the Ngobamakosi regiment, which formed the left horn of the impi, extended and swept round on the south of the rocket hill so as to outflank the soldiers, who, seeing this, fell back and took cover in that donga ... and fired upon us from there. By that time the Ngobamakosi had got among the \" paraffin\" (rockets) and killed the horses, and were circling round so as to shut in the camp on the side of the river, but we could not advance, the fire from the donga was too heavy.",
+    "grade": "C",
+    "note": "The first use for the design's Zulu sentence in The Horns. Mitford adds that the man pointed at a donga that cuts the field about a mile from camp. Told through interpreters to a British writer. OCR 'donga!' read as 'donga'.",
+    "role": "claim",
+    "pieceId": "z-mbonambi",
+    "side": "z",
+    "when": {
+      "day": "1879-01-22",
+      "precision": "order"
+    },
+    "claimant": "A warrior of the uMbonambi, told to Bertram Mitford",
+    "claimed": "undated; Mitford traveled in 1882"
+  },
+  {
+    "id": "c-donga-fire-mehlokazulu",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "The fire from the donga, told by Mehlokazulu",
+    "kind": "Testimony",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Charles L. Norris-Newman, In Zululand with the British Throughout the War of 1879 (London, W. H. Allen, 1880)",
+      "part": "A Zulu account of Isandwhlana, given in Durban",
+      "page": "p. 80",
+      "url": "https://archive.org/details/inzululandwithb00newmgoog"
+    },
+    "read": "But on the side of this little hill there is a donga, into which the mounted men got, and stopped our onward move there: we could not advance against their fire any longer. They had drawn their horses into this donga, and all we could see were the helmets. They fired so heavily we had to retire; we kept lying down and rising again. The Edendale men were in this donga, but we did not see the Basutos. The former were mixed with the Carbineers.",
+    "grade": "C",
+    "note": "Mehlokazulu, son of Sirayo, was with the Ngobamakosi. He says the Edendale men held the donga and that he did not see the men he calls \"Basutos\" there. Uguku says it was the Mangwane (row c-donga-fire-uguku). OCR 'helifiets' read as 'helmets'. OCR 'CarbineeiB' read as 'Carbineers'.",
+    "role": "claim",
+    "pieceId": "z-ngobamakosi",
+    "side": "z",
+    "when": {
+      "day": "1879-01-22",
+      "precision": "order"
+    },
+    "claimant": "Mehlokazulu, son of Sirayo",
+    "claimed": "1879, day not given"
+  },
+  {
+    "id": "c-donga-fire-mehlokazulu-jail",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "The donga and the turning of it, Mehlokazulu's jail statement",
+    "kind": "Testimony",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Footnote, extract from a statement made in Pietermaritzburg Jail, September 1879",
+      "page": "p. 38, footnote",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "When we pressed on the mounted men retired to the donga, where they stopped us twice. We lost heavily from their fire. My regiment (Ngobamakosi) suffered most. When we saw that we could not drive them out of the donga we extended our horn to the bottom of the donga, the lower part crossing and advancing on to the camp in a semi-circle. When the mounted men saw this they came out of the donga, and galloped to the camp.",
+    "grade": "C",
+    "note": "The account prints his name as Methlagazulu. OCR 'e lost heavily' read as 'We lost heavily'. OCR '(Ngobamakosi)f' read as '(Ngobamakosi)'. Checked against the page image.",
+    "role": "claim",
+    "pieceId": "z-ngobamakosi",
+    "side": "z",
+    "when": {
+      "day": "1879-01-22",
+      "precision": "order"
+    },
+    "claimant": "Mehlokazulu, son of Sirayo",
+    "claimed": "September 1879"
+  },
+  {
+    "id": "c-donga-fire-uguku",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "The donga fight, told by Uguku",
+    "kind": "Testimony",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Frances E. Colenso and Edward Durnford, History of the Zulu War and Its Origin (London, Chapman and Hall, 1880)",
+      "part": "Isandhlwana revisited, story of Uguku of the Kandampemvu",
+      "page": "p. 412",
+      "url": "https://archive.org/details/historyzuluwara01colegoog"
+    },
+    "read": "The engagement now became very hot between the Mangwane (mounted natives) and us, the Mangwane being supported by the infantry, who were some distance in their rear. We were now falling very fast. The Mangwane had put their horses in a donga, and were firing away at us on foot. We shouted ' Izulu!' (' The heavens!') and made for the donga, driving out the Mangwane towards the camp. The infantry then opened fire on us, and their fire was so hot, that those of us who were not in the donga retired back over the hill.",
+    "grade": "C",
+    "note": "'Mangwane' here is glossed as mounted natives. Knight names the Sikhali Horse as amaNgwane, and puts the Edendale and Hlubi troops, not them, with Durnford, so this may be another donga on the left. OCR 'fialUng veiy fast' read as 'falling very fast'. OCR 'iufantry' read as 'infantry'. OCR 'of ua who' read as 'of us who'. OCR 'Izulu I '' read as 'Izulu!''. OCR 'heavens I ' )*' read as 'heavens!')'. Checked against the page image.",
+    "role": "claim",
+    "pieceId": "z-umcityu",
+    "side": "z",
+    "when": {
+      "day": "1879-01-22",
+      "precision": "order"
+    },
+    "claimant": "Uguku, of the Kandampemvu (Umcityu)",
+    "claimed": "undated; a version printed October 1879"
+  },
+  {
+    "id": "u-uve-retire",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "The young men of the left horn fall back under fire",
+    "kind": "Testimony",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "The place comes only from words, so there is no coordinate.",
+    "time": null,
+    "source": {
+      "title": "Frances E. Colenso and Edward Durnford, History of the Zulu War and Its Origin (London, Chapman and Hall, 1880)",
+      "part": "Statement of a Zulu deserter of the Nokenke",
+      "page": "p. 409",
+      "url": "https://archive.org/details/historyzuluwara01colegoog"
+    },
+    "read": "The two regiments which formed the latter, the Ngobamakosi and Mbonambi, made a turning along the front of the camp towards the English right, but became engaged long before they could accomplish it; and the Uve Regiment, a battalion of the Ngobamakosi, was repulsed and had to retire until reinforced by the other battalion, while the Mbonambi suffered very severely from the artillery fire.",
+    "grade": "C",
+    "note": "Knight tells the same from the British side: the uVe retired until the older iNgobamakhosi came up. OCR 'mode a' read as 'made a'. OCR 'eng^od' read as 'engaged'. OCR 'accompliah' read as 'accomplish'. OCR 'B^ment' read as 'Regiment'. OCR 'Kgobamakosi' read as 'Ngobamakosi'. OCR 'artillory lire' read as 'artillery fire'.",
+    "role": "fire",
+    "pieceId": "z-uve",
+    "side": "z",
+    "when": {
+      "day": "1879-01-22",
+      "precision": "order"
+    },
+    "claimant": "A Zulu deserter of the Nokenke, taken down by Mr. Drummond",
+    "claimed": "published March 22, 1879"
+  },
+  {
+    "id": "u-center-under-fire",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "The middle of the attack under the guns and rifles",
+    "kind": "Testimony",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "The place comes only from words, so there is no coordinate.",
+    "time": null,
+    "source": {
+      "title": "Frances E. Colenso and Edward Durnford, History of the Zulu War and Its Origin (London, Chapman and Hall, 1880)",
+      "part": "Statement of a Zulu deserter of the Nokenke",
+      "page": "p. 409",
+      "url": "https://archive.org/details/historyzuluwara01colegoog"
+    },
+    "read": "Meanwhile, the centre, consisting of the Umcityu on the left centre, and the Nokenke and Nodwengu higher up on the right, under the hill, were making a direct attack on the left of the camp. The Umcityu suffered very severely, both from artillery and musketry fire; the Nokenke from musketry fire alone; while the Nodwengu lost least.",
+    "grade": "C",
+    "note": "Names which regiments suffered most. OCR 'If okenke' read as 'Nokenke'. OCR 'imder' read as 'under'. OCR 'makii^' read as 'making'. OCR 'camp, llie' read as 'camp. The'. OCR 'mnsketry' read as 'musketry'. OCR 'Xodwcngu' read as 'Nodwengu'.",
+    "role": "fire",
+    "pieceId": "z-umcityu",
+    "side": "z",
+    "when": {
+      "day": "1879-01-22",
+      "precision": "order"
+    },
+    "claimant": "A Zulu deserter of the Nokenke, taken down by Mr. Drummond",
+    "claimed": "published March 22, 1879"
+  },
+  {
+    "id": "u-horseshoe",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "The shape of the Zulu advance",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "The place comes only from words, so there is no coordinate.",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, the centre column, January 22, 1879",
+      "page": "p. 36",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "Meanwhile the advance of the Zulus was continued steadily, and without check or halt. Moving from the north-east in a loose but deep formation of horseshoe shape, their left horn was directed towards the right of the British line, while their right was descending the valley at the back of the Isandhlwana hill, and their central mass was aimed directly at the camp.",
+    "grade": 2,
+    "note": "Checked against the page image. OCR 'Tine' read as 'line'. OCR 'hull' read as 'hill'.",
+    "role": "path",
+    "pieceId": "z-army",
+    "side": "z",
+    "echelon": "army",
+    "when": {
+      "day": "1879-01-22",
+      "precision": "order"
+    }
+  },
+  {
+    "id": "u-zulu-order",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "Order of the Zulu regiments in the attack",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "The place comes only from words, so there is no coordinate.",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, Zulu accounts of the day",
+      "page": "p. 49",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "In the attack on the camp, the Zulu regiments were in the following order:-On the right was the Nokenke, with the Nodwengu, 'Mbonambi, and Umcityu next to it, in the order named; the left being formed by the 'Nkobamakosi, which was the strongest of the regiments engaged.",
+    "grade": 2,
+    "note": "From the Zulu right: Nokenke, Nodwengu, Umbonambi, Umcityu, Ngobamakosi. Mitford's warrior puts the Umbonambi and Umpunga in the middle, and the deserter puts the Umcityu left of the middle (row u-center-under-fire), so the place of the Umcityu is not agreed. OCR 'nght was' read as 'right was'. OCR 'the . Nodwengu' read as 'the Nodwengu'. OCR '\"Mbonambi' read as ''Mbonambi'. Checked against the page image.",
+    "claim_group": "zulu-order",
+    "role": "position",
+    "pieceId": "z-army",
+    "side": "z",
+    "when": {
+      "day": "1879-01-22",
+      "precision": "order"
+    }
+  },
+  {
+    "id": "u-mbonambi-center",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "The Umbonambi and Umpunga in the center",
+    "kind": "Testimony",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "The place comes only from words, so there is no coordinate.",
+    "time": null,
+    "source": {
+      "title": "Bertram Mitford, Through the Zulu Country: Its Battlefields and Its People (London, Kegan Paul, Trench, 1883)",
+      "part": "Narrative of a warrior of the Umbonambi",
+      "page": "p. 91",
+      "url": "https://archive.org/details/throughzulucoun01mitfgoog"
+    },
+    "read": "My regiment and the Umpunga formed the centre of the impi.",
+    "grade": "C",
+    "note": "Another order from the official one (row u-zulu-order).",
+    "claim_group": "zulu-order",
+    "role": "position",
+    "pieceId": "z-mbonambi",
+    "side": "z",
+    "echelon": "regiment",
+    "when": {
+      "day": "1879-01-22",
+      "precision": "order"
+    },
+    "claimant": "A warrior of the uMbonambi, told to Bertram Mitford",
+    "claimed": "undated; Mitford traveled in 1882"
+  },
+  {
+    "id": "u-reserve-circuit",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "The reserve moves round the north of the hill",
+    "kind": "Testimony",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "The place comes only from words, so there is no coordinate.",
+    "time": null,
+    "source": {
+      "title": "Frances E. Colenso and Edward Durnford, History of the Zulu War and Its Origin (London, Chapman and Hall, 1880)",
+      "part": "Statement of a Zulu deserter of the Nokenke",
+      "page": "p. 409",
+      "url": "https://archive.org/details/historyzuluwara01colegoog"
+    },
+    "read": "while the Undi Corps and the Udhloko formed a circle (as is customary in Zulu warfare when a force is about to be engaged) and remained where they were. With the latter were the two commanding officers, Mavumingwana and Tyingwayo, and several of the king's brothers, who with these two corps bore away to the north-west, after a short pause, and keeping on the northern side of the Isandlana, performed a turning movement on the right without any opposition from the whites, who, from the nature of the ground, could not see them.",
+    "grade": "C",
+    "note": "The official account says Tshingwayo sent them forward later, led by Dabulamanzi (row u-reserve-official). OCR 'UdMoko fonned' read as 'Udhloko formed'. OCR 'wheiv' read as 'where'. OCR 'force,, is' read as 'force is'. OCR 'comtoaading ofScers' read as 'commanding officers'. OCR 'Mavumingwona' read as 'Mavumingwana'. The text file has other small scanning slips in these lines; the words follow the page.",
+    "claim_group": "zulu-reserve",
+    "role": "path",
+    "pieceId": "z-undi",
+    "side": "z",
+    "when": {
+      "day": "1879-01-22",
+      "precision": "order"
+    },
+    "claimant": "A Zulu deserter of the Nokenke, taken down by Mr. Drummond",
+    "claimed": "published March 22, 1879"
+  },
+  {
+    "id": "u-reserve-official",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "The reserve, by the official account",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "The place comes only from words, so there is no coordinate.",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, Zulu accounts of the day",
+      "page": "p. 49",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "Tshingwayo ordered the Tulwana and Qikazi, which were on the left, to form circle, and remain in reserve, but afterwards sent these two regiments forward, directing them to move to the extreme right by the west of the Isandhlwana hill. These regiments, who were commanded by Dabulamanzi, a brother of Ketchwayo's, seized the road to Rorke's Drift, and, when the camp had been captured, moved off to that place and formed the force which attacked the post.",
+    "grade": 2,
+    "note": "Names the reserve as Tulwana and Qikazi. Other accounts say Undi and Udhloko. Mitford's warrior says Dabulamanzi was not present (row c-command-mitford). Rorke's Drift is named only as where the reserve went. OCR 'gent' read as 'sent'. OCR 'hove' read as 'force'. Checked against the page image.",
+    "claim_group": "zulu-reserve",
+    "role": "path",
+    "pieceId": "z-undi",
+    "side": "z",
+    "when": {
+      "day": "1879-01-22",
+      "precision": "order"
+    }
+  },
+  {
+    "id": "u-shepstone-warns",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "George Shepstone rides in with the warning",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "The place comes only from words, so there is no coordinate.",
+    "time": null,
+    "source": {
+      "title": "Frances E. Colenso and Edward Durnford, History of the Zulu War and Its Origin (London, Chapman and Hall, 1880)",
+      "part": "Isandhlwana, after Lieutenant Raw and Captain Gardner",
+      "page": "p. 282",
+      "url": "https://archive.org/details/historyzuluwara01colegoog"
+    },
+    "read": "The two troops sent on the hills to the left \"to ascertain the enemy's movements,\" had proceeded \"about five miles from the camp,\" when \"the Zulu army came forward, advancing straight on towards the camp.\" Captain Shepstone ordered a retreat on the camp, and himself rode in with the warning that the \"whole Zulu army was advancing to attack it.\" Captain Shepstone met Captain Gardner on reaching the camp, and both officers then went to Colonel Pulleine, but, says Captain Gardner, the enemy were \"already on the hill on our left in large numbers.\"",
+    "grade": 2,
+    "note": "The official account sends a Mr. Hamer in with him. OCR 'aacertain' read as 'ascertain'. OCR 'moTements' read as 'movements'. OCR 'towaids' read as 'towards'. OCR 'on t^e' read as 'on the'. OCR '\"t Captain' read as '\" Captain'. OCR 'of&cers' read as 'officers'. OCR 'saya' read as 'says'. OCR '\" already' read as '\"already'. OCR 'lai^e nmnberB' read as 'large numbers'. The text file has other small scanning slips in these lines; the words follow the page.",
+    "claim_group": "army-found",
+    "role": "path",
+    "pieceId": "b-shepstone",
+    "side": "b",
+    "when": {
+      "day": "1879-01-22",
+      "precision": "order"
+    }
+  },
+  {
+    "id": "u-escarpment-stand",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "The horsemen from the hills hold a crest north of the camp",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "The place comes only from words, so there is no coordinate.",
+    "time": null,
+    "source": {
+      "title": "Frances E. Colenso and Edward Durnford, History of the Zulu War and Its Origin (London, Chapman and Hall, 1880)",
+      "part": "Isandhlwana, after Lieutenant Raw",
+      "page": "p. 283",
+      "url": "https://archive.org/details/historyzuluwara01colegoog"
+    },
+    "read": "The two troops of native horse sent to reconnoitre the Ingqutu Hills, retired fighting before the enemy in good order \"to a crest in the neck which joins Sandhlwana to Ingqutu. Leaving their horses well sheltered here, they held this crest splendidly, keeping up a steady galling fire.\" They were eventually compelled to retire, with the loss of Captain G. Shepstone.",
+    "grade": 2,
+    "note": "Troops of Raw and Roberts, and later Vause (rows u-raw-finds-army, u-vause). OCR 'joiua' read as 'joins'. OCR 'I^eaving' read as 'Leaving'. OCR 'Shepston&t' read as 'Shepstone.'. OCR 'fire.\" * They' read as 'fire.\" They'. Checked against the page image.",
+    "role": "position",
+    "pieceId": "b-raw",
+    "side": "b",
+    "when": {
+      "day": "1879-01-22",
+      "precision": "order"
+    }
+  },
+  {
+    "id": "u-vause",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "Vause's troop comes back to the camp and joins Raw and Roberts",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "The place comes only from words, so there is no coordinate.",
+    "time": null,
+    "source": {
+      "title": "Ian Knight, Was Durnford Abandoned by his Officers?",
+      "part": "The course of the battle",
+      "page": "web PDF",
+      "url": "https://www.anglozuluwar.com/wp-content/uploads/2023/11/Was-Durnford-Abandoned-by-his-Officers.pdf"
+    },
+    "read": "Lt. Vause's troop of the Sikhali Horse was ordered to return back to escort the baggage wagons into the camp. ... Vause's troop entered the camp, with the wagons, just as the fighting began, and here Vause met Shepstone who had ridden in to report the presence of the impi on the hills. Shepstone directed Vause to take his men to reinforce Raw and Roberts' troop.",
+    "grade": "R",
+    "note": "",
+    "role": "path",
+    "pieceId": "b-vause",
+    "side": "b",
+    "when": {
+      "day": "1879-01-22",
+      "precision": "order"
+    },
+    "scholar": "Ian Knight",
+    "work": "Was Durnford Abandoned by his Officers?"
+  },
+  {
+    "id": "c-gardner-note",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "Message sent from the camp as the fight began",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Note from Captain Gardner to the staff",
+      "page": "p. 40",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "Heavy firing near left of camp. Shepstone has come in for reinforcements, and reports the Basutos falling back. The whole force at camp turned out and fighting about 1 mile to left flank.",
+    "grade": "C",
+    "note": "READ FROM PAGE IMAGE p. 40. The two notes sent from the camp stand together on this page.",
+    "role": "claim",
+    "when": {
+      "day": "1879-01-22",
+      "precision": "order"
+    },
+    "claimant": "Captain Alan Gardner",
+    "claimed": "January 22, 1879"
+  },
+  {
+    "id": "c-pulleine-note-2",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "Pulleine's last note",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Note from Lieutenant-Colonel Pulleine to the staff",
+      "page": "p. 40",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "Heavy firing to left of our camp ; cannot move camp at present.",
+    "grade": "C",
+    "note": "READ FROM PAGE IMAGE p. 40. The text file has other small scanning slips in these lines; the words follow the page.",
+    "role": "claim",
+    "when": {
+      "day": "1879-01-22",
+      "precision": "order"
+    },
+    "claimant": "Lieutenant-Colonel Henry Pulleine",
+    "claimed": "January 22, 1879"
+  },
+  {
+    "id": "f-hill-shape",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "Isandlwana, the shape of the hill",
+    "kind": "Ground",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "The place comes only from words, so there is no coordinate.",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, the centre column, January 11 to 22, 1879",
+      "page": "p. 28",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "This hill, which forms a conspicuous landmark, is elongated, its greatest length being from north to south, and its shape has been compared to that of a sphinx or lion couchant. The highest part of the hill, or head of the animal, is to the south, and still further to the south is a small stony hill or koppie, beyond which the ground is extremely rugged and broken.",
+    "grade": 2,
+    "note": "The coordinate of the hill is in row f-isandlwana-peak. OCR 'extremely a ed and' read as 'extremely rugged and'. OCR 'or hesdl of' read as 'or head of'. Checked against the page image.",
+    "role": "ground"
+  },
+  {
+    "id": "f-neck-words",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "The Neck, in words",
+    "kind": "Ground",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "The place comes only from words, so there is no coordinate.",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, the centre column, January 11 to 22, 1879",
+      "page": "p. 28",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "in this barrier the only track passable by wheeled vehicles is that which leads over the neck of land uniting the koppie to the Isandhlwana hill.",
+    "grade": 2,
+    "note": "The neck joins Isandlwana to the small stony hill south of it. Colenso and Durnford quote a camp witness who saw the same shape (row u-camp-neck). Checked against the page image.",
+    "role": "ground"
+  },
+  {
+    "id": "f-camp-slope",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "The camp, on the slope east of the hill",
+    "kind": "Ground",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "The place comes only from words, so there is no coordinate.",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, the centre column, January 11 to 22, 1879",
+      "page": "p. 28",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "The ground on the eastern side of the hill falls gently like a glacis towards a watercourse in front, and on the upper part of this slope the camp was formed.",
+    "grade": 2,
+    "note": "Checked against the page image.",
+    "role": "ground"
+  },
+  {
+    "id": "f-plain",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "The plain in front of the camp",
+    "kind": "Ground",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "The place comes only from words, so there is no coordinate.",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, the centre column, January 11 to 22, 1879",
+      "page": "p. 28",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "In front of the camp thus formed, with its back to the Isandhlwana hill, an open plain extended to a distance of some 8 miles. This plain, which is much intersected by watercourses, is about 4 miles wide, and is bounded on the south by the 'Ndlazagazi range, and on the north by rolling hills of no great height connected with the 'Ngutu range, which lies a few miles behind. Thus, while the view from the camp towards the front was extensive, it was limited on either side by the crests of these two nearly parallel ranges of hills between which the plain lies.",
+    "grade": 2,
+    "note": "OCR '18 about 4 miles' read as 'is about 4 miles'. OCR 'no eat height' read as 'no great height'. OCR 'a ew miles' read as 'a few miles'. OCR '\"Ndlazagazi' read as ''Ndlazagazi'. OCR '\"Ngutu' read as ''Ngutu'. Checked against the page image.",
+    "role": "ground"
+  },
+  {
+    "id": "u-little-hand",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "What the name means, the official reading",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, the centre column, January 11 to 22, 1879",
+      "page": "p. 27, footnote",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "The name Isandhlwana signifies \"the little hand.\"",
+    "grade": 2,
+    "note": "Mitford says this is wrong (row u-name-mitford). Best left out of narration. OCR 'Isand)]wana' read as 'Isandhlwana'. OCR ''\" the little' read as '\"the little'.",
+    "claim_group": "hill-name",
+    "role": "claim"
+  },
+  {
+    "id": "u-name-mitford",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "What the name means, Mitford's reading",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Bertram Mitford, Through the Zulu Country: Its Battlefields and Its People (London, Kegan Paul, Trench, 1883)",
+      "part": "Chapter X, footnote",
+      "page": "p. 88, footnote",
+      "url": "https://archive.org/details/throughzulucoun01mitfgoog"
+    },
+    "read": "neither 'little hand,' nor 'little house,' nor any other of the hundred and one interpretations which were devised at the time of the disaster, but refers to a portion of bovine intestinal anatomy.",
+    "grade": 2,
+    "note": "OCR 'neither' little' read as 'neither 'little'. OCR 'thetime' read as 'the time'.",
+    "claim_group": "hill-name",
+    "role": "claim"
+  },
+  {
+    "id": "u-nokenke-behind",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "The Nokenke come round behind the hill",
+    "kind": "Testimony",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "The place comes only from words, so there is no coordinate.",
+    "time": null,
+    "source": {
+      "title": "Bertram Mitford, Through the Zulu Country: Its Battlefields and Its People (London, Kegan Paul, Trench, 1883)",
+      "part": "Narrative of a Zulu of the Nokenke regiment",
+      "page": "p. 94",
+      "url": "https://archive.org/details/throughzulucoun01mitfgoog"
+    },
+    "read": "we worked round behind Isandhlwana under cover of the long grass and dongas, intending to join with the Ngobamakosi on the \"neck\" and sweep in upon the camp. Then we saw white men beginning to run away along the road \"'kwa Jim;\" many of these were cut off and killed, down in the stream which flows through the bottom of the valley.",
+    "grade": "C",
+    "note": "The account came through an interpreter.",
+    "role": "path",
+    "pieceId": "z-right-horn",
+    "side": "z",
+    "when": {
+      "day": "1879-01-22",
+      "precision": "order"
+    },
+    "claimant": "A warrior of the uNokhenke, told to Bertram Mitford",
+    "claimed": "undated; Mitford traveled in 1882"
+  },
+  {
+    "id": "f-isandlwana-peak",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "Isandlwana, the hill",
+    "kind": "Ground",
+    "lat": -28.3516815,
+    "lon": 30.6516588,
+    "latlon_derivation": "OpenStreetMap node 10669819694, read from the saved Overpass file src/osm.json (base 2026-12-23T21:05:17Z).",
+    "time": null,
+    "source": {
+      "title": "OpenStreetMap (ODbL)",
+      "part": "node 10669819694, natural=peak",
+      "page": "map object",
+      "url": "https://www.openstreetmap.org/node/10669819694"
+    },
+    "read": "OpenStreetMap node 10669819694, natural=peak, name 'Isandlwana'.",
+    "grade": 1,
+    "note": "The hill's highest named point on the map, not the camp. The survey peak node 7208644814 is about 117 m to the south.",
+    "role": "ground",
+    "derive": "map-element"
+  },
+  {
+    "id": "f-isandlwana-survey",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "Isandlwana, survey peak",
+    "kind": "Ground",
+    "lat": -28.352688,
+    "lon": 30.651321,
+    "latlon_derivation": "OpenStreetMap node 7208644814, read from the saved Overpass file src/osm.json (base 2026-12-23T21:05:17Z).",
+    "time": null,
+    "source": {
+      "title": "OpenStreetMap (ODbL)",
+      "part": "node 7208644814, man_made=survey_point, ele 1333.4",
+      "page": "map object",
+      "url": "https://www.openstreetmap.org/node/7208644814"
+    },
+    "read": "OpenStreetMap node 7208644814, man_made=survey_point, name 'Isandlwana', ele 1333.4.",
+    "grade": 1,
+    "note": "A survey point on the hill with a height, 1,333.4 m. The peak itself is node 10669819694.",
+    "role": "ground",
+    "derive": "map-element"
+  },
+  {
+    "id": "f-monument",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "Modern battle monument near the hill",
+    "kind": "Ground",
+    "lat": -28.3541707,
+    "lon": 30.6529494,
+    "latlon_derivation": "OpenStreetMap node 95643817, read from the saved Overpass file src/osm.json (base 2026-12-23T21:05:17Z).",
+    "time": null,
+    "source": {
+      "title": "OpenStreetMap (ODbL)",
+      "part": "node 95643817, name tag 'Battle of Isandlwana 1879'",
+      "page": "map object",
+      "url": "https://www.openstreetmap.org/node/95643817"
+    },
+    "read": "OpenStreetMap node 95643817, name 'Battle of Isandlwana 1879'.",
+    "grade": 1,
+    "note": "A modern monument. No text read here says it marks the neck or anyone's place, so it is not to be used for a unit.",
+    "role": "site",
+    "derive": "map-element"
+  },
+  {
+    "id": "f-nyoni",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "Nyoni cliff, on the Nqutu heights",
+    "kind": "Ground",
+    "lat": -28.33755,
+    "lon": 30.6674981,
+    "latlon_derivation": "OpenStreetMap node 9316740925, read from the saved Overpass file src/osm.json (base 2026-12-23T21:05:17Z).",
+    "time": null,
+    "source": {
+      "title": "OpenStreetMap (ODbL)",
+      "part": "node 9316740925, name tag 'Nyoni Cliff'",
+      "page": "map object",
+      "url": "https://www.openstreetmap.org/node/9316740925"
+    },
+    "read": "OpenStreetMap node 9316740925, name 'Nyoni Cliff'.",
+    "grade": 1,
+    "note": "The iNyoni escarpment of the modern writers. One point on a long edge.",
+    "role": "ground",
+    "derive": "map-element"
+  },
+  {
+    "id": "f-matutyana",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "Matutyana, survey peak",
+    "kind": "Ground",
+    "lat": -28.3472,
+    "lon": 30.697393,
+    "latlon_derivation": "OpenStreetMap node 7208645056, read from the saved Overpass file src/osm.json (base 2026-12-23T21:05:17Z).",
+    "time": null,
+    "source": {
+      "title": "OpenStreetMap (ODbL)",
+      "part": "node 7208645056, name tag 'MATUTYANA', ele 1335.7",
+      "page": "map object",
+      "url": "https://www.openstreetmap.org/node/7208645056"
+    },
+    "read": "OpenStreetMap node 7208645056, man_made=survey_point, name 'MATUTYANA', ele 1335.7.",
+    "grade": 1,
+    "note": "The name is close to amaTutshane, the name modern writers give the conical hill, but no source read joins the two. It lies about 4.5 km east of Isandlwana, and Mitford puts the conical hill about two miles from the camp (row f-conical-hill). Do not use it as the conical hill until a map settles it.",
+    "role": "ground",
+    "derive": "map-element"
+  },
+  {
+    "id": "f-ngwebeni",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "Ngwebini, survey peak near the Zulu bivouac valley",
+    "kind": "Ground",
+    "lat": -28.296465,
+    "lon": 30.697031,
+    "latlon_derivation": "OpenStreetMap node 7208644805, read from the saved Overpass file src/osm.json (base 2026-12-23T21:05:17Z).",
+    "time": null,
+    "source": {
+      "title": "OpenStreetMap (ODbL)",
+      "part": "node 7208644805, name tag 'NGWEBINI'",
+      "page": "map object",
+      "url": "https://www.openstreetmap.org/node/7208644805"
+    },
+    "read": "OpenStreetMap node 7208644805, man_made=survey_point, name 'NGWEBINI'.",
+    "grade": 1,
+    "note": "A peak with the name of the valley. The bivouac is a valley, not this point. The hamlet node 262713409 'Ngwebini' is at -28.3125, 30.7194444.",
+    "role": "ground",
+    "derive": "map-element"
+  },
+  {
+    "id": "f-fugitives-drift",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "Fugitives' Drift, survey peak above the river",
+    "kind": "Ground",
+    "lat": -28.400038,
+    "lon": 30.613096,
+    "latlon_derivation": "OpenStreetMap node 7208644819, read from the saved Overpass file src/osm.json (base 2026-12-23T21:05:17Z).",
+    "time": null,
+    "source": {
+      "title": "OpenStreetMap (ODbL)",
+      "part": "node 7208644819, name tag 'FUGITIVES DRIFT'",
+      "page": "map object",
+      "url": "https://www.openstreetmap.org/node/7208644819"
+    },
+    "read": "OpenStreetMap node 7208644819, man_made=survey_point, name 'FUGITIVES DRIFT'.",
+    "grade": 1,
+    "note": "A survey point that carries the drift's name, not the crossing itself.",
+    "role": "ground",
+    "derive": "map-element"
+  },
+  {
+    "id": "f-conical-hill",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "The conical hill, in words",
+    "kind": "Ground",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "The place comes only from words, so there is no coordinate.",
+    "time": null,
+    "source": {
+      "title": "Bertram Mitford, Through the Zulu Country: Its Battlefields and Its People (London, Kegan Paul, Trench, 1883)",
+      "part": "Chapter on Isandhlwana",
+      "page": "p. 88",
+      "url": "https://archive.org/details/throughzulucoun01mitfgoog"
+    },
+    "read": "At the foot of this range, about two miles from camp, is a conical eminence where the rocket battery was stationed.",
+    "grade": 2,
+    "note": "The place comes only from words, so there is no coordinate. No map object read names it. See the gap row x-conical-hill.",
+    "role": "ground"
+  },
+  {
+    "id": "n-zulu-official",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "Zulu army, official figure",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, the centre column, January 22, 1879",
+      "page": "p. 48",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "From statements made by Zulus who were present at Isandhlwana, it appears that Ketchwayo's army, 13,700 strong, and commanded by Tshingwayo,",
+    "grade": 2,
+    "note": "The staff compiled this in 1881 from reports, so it is an official account and not one witness. From statements by Zulus who were there. The footnote on p. 36 says about 14,000 (row n-zulu-attackers). Checked against the page image.",
+    "claim_group": "zulu-strength",
+    "role": "number"
+  },
+  {
+    "id": "n-zulu-by-regiment",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "Zulu army by regiment, official figures",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, the centre column, January 22, 1879",
+      "page": "p. 48",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "the Nodwengu Regiment (1220), the Nokenke (830), and the Umcityu (2880), forming the right; the 'Mbonambi (1240), and the 'Nkobamakosi (3260), the centre; and the Tulwana (2450), and Qikazi (1220), the left.",
+    "grade": 2,
+    "note": "READ FROM PAGE IMAGE p. 48, because the text file is garbled in these lines. The seven add up to 13,100, against 13,700 for the army on the same page. The order is the army's order of march and camp, not the order of attack.",
+    "claim_group": "zulu-strength",
+    "role": "number"
+  },
+  {
+    "id": "n-zulu-attackers",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "How many attacked",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, the centre column, January 22, 1879",
+      "page": "p. 36, footnote",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "The Zulu army was about 14,000, strong of whom 10,000 attacked the camp.",
+    "grade": 2,
+    "note": "The print itself has the comma before 'strong'. No other source read counts the attack itself. The staff compiled this in 1881 from reports, so it is an official account and not one witness. OCR '14;000, strong' read as '14,000, strong'. Checked against the page image.",
+    "claim_group": "zulu-strength",
+    "role": "number"
+  },
+  {
+    "id": "n-zulu-staff-officer",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "Zulu army, a staff officer's figures",
+    "kind": "Letter",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Charles L. Norris-Newman, In Zululand with the British Throughout the War of 1879 (London, W. H. Allen, 1880)",
+      "part": "Letter of a Staff-officer, quoted",
+      "page": "p. 68",
+      "url": "https://archive.org/details/inzululandwithb00newmgoog"
+    },
+    "read": "There was reason to believe that the Zulu army consisted of the Undi corps, including the Tulwana, Nkonkone, Ndhlonhlo, and Ndhluyengwe regiments, about 4,000 strong; the Umcityu, including the Unqakamatye and Umtulisazwe regiments, about 6,000 strong; the Nkobamakosi regiment, about 4,000 strong; the Inkulutyane, including the Umsikaba and Unddududu regiments, 2,500 strong; and the Nokenke, 2,000 strong; or an aggregate of about 18,500 men in regiments. Besides this there were at least another 5,000 men belonging to various tribes and head men, making the whole force employed against No. 3 Column on the 22nd inst. about 23,000 to 24,000 men.",
+    "grade": "C",
+    "note": "His regiments add up to 18,500. The larger total takes in 5,000 men of tribes and headmen, whom he says were ordered to show themselves and avoid fighting. OCR 'the UmsiJcaba' read as 'the Umsikaba'. OCR 'No. 8 Column' read as 'No. 3 Column'. Checked against the page image.",
+    "claim_group": "zulu-strength",
+    "role": "number",
+    "claimant": "A staff officer, not named",
+    "claimed": "undated; printed 1880"
+  },
+  {
+    "id": "n-zulu-deserter",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "Zulu army, a deserter from it",
+    "kind": "Testimony",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Frances E. Colenso and Edward Durnford, History of the Zulu War and Its Origin (London, Chapman and Hall, 1880)",
+      "part": "Statement of a Zulu Deserter regarding the Isandhlwana Battle, taken by Mr. Drummond",
+      "page": "pp. 407-408",
+      "url": "https://archive.org/details/historyzuluwara01colegoog"
+    },
+    "read": "consisting of the Ulundi corps, about 3000 strong; the Nokenke Regiment, 2000 strong; the Ngobamakosi Regiment, including the Uve, about 5000 strong; the Umcitya, about 4000 strong; the Nodwengu, 2000 strong; the Umbonambi, 3000 strong; and the Udhloko, about 1000 strong, or a total of about 20,000 men in all,",
+    "grade": "C",
+    "note": "Corrected against the images of pp. 407 and 408. The account came through an interpreter. OCR 'oonaiating of the Ulnndi coips, about 3000 strongs the Nokenke Segiment, 2000 strong; tho NgobamokoBi Dig-izedbyGoO^Ie 408 TEE ZULU WAR. Begiment, mcluding the Ure, &boat 5000 strong; th« TTmcitya, about 4000 strong; the Kodwengu, 2000 strong; the Umbouambi, 3000 strong; and the Udhloko, about 1000 atrong' read as 'consisting of the Ulundi corps, about 3000 strong; the Nokenke Regiment, 2000 strong; the Ngobamakosi Regiment, including the Uve, about 5000 strong; the Umcitya, about 4000 strong; the Nodwengu, 2000 strong; the Umbonambi, 3000 strong; and the Udhloko, about 1000 strong'.",
+    "claim_group": "zulu-strength",
+    "role": "number",
+    "claimant": "A Zulu deserter of the Nokenke, taken down by Mr. Drummond",
+    "claimed": "published March 22, 1879"
+  },
+  {
+    "id": "n-zulu-uguku",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "Zulu army, Uguku",
+    "kind": "Testimony",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Frances E. Colenso and Edward Durnford, History of the Zulu War and Its Origin (London, Chapman and Hall, 1880)",
+      "part": "Account of Uguku, of the Kandampenvu (or Umcityu) regiment",
+      "page": "p. 410",
+      "url": "https://archive.org/details/historyzuluwara01colegoog"
+    },
+    "read": "eight regiments strong (20,000 to 25,000 men)",
+    "grade": "C",
+    "note": "The round brackets are in the print and may be the editors' own. The account came through an interpreter. OCR 'aght regiments' read as 'eight regiments'. Checked against the page image.",
+    "claim_group": "zulu-strength",
+    "role": "number",
+    "claimant": "Uguku, of the Kandampemvu (Umcityu)",
+    "claimed": "undated; a version printed October 1879"
+  },
+  {
+    "id": "n-zulu-conductor",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "Zulu army, a conductor of wagons",
+    "kind": "Testimony",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Charles L. Norris-Newman, In Zululand with the British Throughout the War of 1879 (London, W. H. Allen, 1880)",
+      "part": "Statement of a Government conductor of waggons",
+      "page": "p. 78",
+      "url": "https://archive.org/details/inzululandwithb00newmgoog"
+    },
+    "read": "The attacking party of Zulus consisted of about 20,000 men",
+    "grade": "C",
+    "note": "A guess by eye from the camp.",
+    "claim_group": "zulu-strength",
+    "role": "number",
+    "claimant": "A Government conductor of waggons, not named",
+    "claimed": "undated"
+  },
+  {
+    "id": "n-zulu-colenso",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "Zulu army, Colenso and Durnford",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Frances E. Colenso and Edward Durnford, History of the Zulu War and Its Origin (London, Chapman and Hall, 1880)",
+      "part": "Isandhlwana",
+      "page": "p. 312",
+      "url": "https://archive.org/details/historyzuluwara01colegoog"
+    },
+    "read": "whose full nominal strength reaches a total of 30,900 men; but the actual numbers are estimated at from 20,000 to 25,000.",
+    "grade": 2,
+    "note": "The top of the range the design uses. The print reads 25,000 on the page image. OCR '26,000' read as '25,000'. Checked against the page image.",
+    "claim_group": "zulu-strength",
+    "role": "number"
+  },
+  {
+    "id": "n-zulu-chadwick",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "Zulu army, Chadwick",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "G. A. Chadwick, The Anglo-Zulu War of 1879: Isandlwana and Rorke's Drift, Military History Journal, Vol 4 No 4 (January 1979)",
+      "part": "The Zulu army",
+      "page": "web page",
+      "url": "https://samilitaryhistory.org/vol044gc.html"
+    },
+    "read": "If one goes by the careful contemporary count made by Fynney the army would have totalled 24 500 but many regiments were not up to strength and it is probable that the figure of 22 000 is more accurate.",
+    "grade": "R",
+    "note": "",
+    "claim_group": "zulu-strength",
+    "role": "number",
+    "scholar": "G. A. Chadwick",
+    "work": "The Anglo-Zulu War of 1879: Isandlwana and Rorke's Drift"
+  },
+  {
+    "id": "n-zulu-nam",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "Zulu army, National Army Museum",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "National Army Museum, Zulu War",
+      "part": "Isandlwana",
+      "page": "web page",
+      "url": "https://www.nam.ac.uk/explore/zulu-war"
+    },
+    "read": "Over 20,000 Zulus, the main part of Cetshwayo's army, then launched a surprise attack on Chelmsford's poorly fortified camp.",
+    "grade": 2,
+    "note": "A museum page with no source named for the figure.",
+    "claim_group": "zulu-strength",
+    "role": "number"
+  },
+  {
+    "id": "n-zulu-six-regiments",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "Only six regiments fought",
+    "kind": "Testimony",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Bertram Mitford, Through the Zulu Country: Its Battlefields and Its People (London, Kegan Paul, Trench, 1883)",
+      "part": "Narrative of a warrior of the Umbonambi regiment",
+      "page": "p. 93",
+      "url": "https://archive.org/details/throughzulucoun01mitfgoog"
+    },
+    "read": "Only six regiments took part in the fight - the Nodwengu, Nokenke, Umbonambi, Umpunga, Kandampemvu, and Ngobamakosi.",
+    "grade": "C",
+    "note": "He leaves out the reserve. The account came through an interpreter. OCR 'fight-the' read as 'fight - the'.",
+    "role": "number",
+    "claimant": "A warrior of the uMbonambi, told to Bertram Mitford",
+    "claimed": "undated; Mitford traveled in 1882"
+  },
+  {
+    "id": "n-dead-official",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "British dead, official text",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, the centre column, January 22, 1879",
+      "page": "p. 47",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "52 officers and 806 white non-commissioned officers and men were killed at Isandhlwana, on the 22nd January. Of the native troops in camp it seems probable that from 200 to 300 fell, but the number who perished has not been ascertained with accuracy.",
+    "grade": 2,
+    "note": "The text gives 200 to 300 for the African dead; the return on p. 157 gives 471 (row n-dead-african). The staff compiled this in 1881 from reports, so it is an official account and not one witness. Checked against the page image.",
+    "claim_group": "british-dead",
+    "role": "number"
+  },
+  {
+    "id": "n-dead-african",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "African dead, official return",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Appendix, return of casualties, Isandhlwana, 22nd January, 1879",
+      "page": "p. 157",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "The number of natives killed amounted to 471, including non-combatants.",
+    "grade": 2,
+    "note": "The return's own total for the white dead is 52 officers and 806 men. 52, 806, and 471 add up to 1,329, which is this row's sum. OCR 'non-combatants:' read as 'non-combatants.'. Checked against the page image.",
+    "claim_group": "british-dead",
+    "role": "number"
+  },
+  {
+    "id": "n-return-dead-24",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "Officers and men killed, by corps",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Appendix, return of casualties, Isandhlwana, 22nd January, 1879",
+      "page": "pp. 156-157",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "Staff: Lt.-Col. Durnford, Capt. G. Shepstone, 9. Royal Artillery, N | 5: Bt. Major Stuart Smith, 61. rocket batty.: Bt. Major Russell, 6. Royal Engineers: Lt. McDowel, 4. 1st Battn. 24th Regiment: Lt.-Col. Pulleine, Capt. Degacher, Capt. Mostyn, Capt. Wardell, Capt. Younghusband, Lieut. and Adjt. Melvill, Lieut. Porteous, Lieut. Cavaye, Lieut. Anstey, Lieut. Coghill, Lieut. Daly, Lieut. Hodson, Lieut. Atkinson, 2nd Lieut. Dyson, Paymaster White, Quartermaster Pullen, 400. 2nd Battn. 24th Regiment: Lieut. Pope, Lieut. Austen, Lieut. Dyer, Sub.-Lieut. Griffiths, Quartermast. Bloomfield, 178. Sikali's Horse: Lieut. Roberts.",
+    "grade": 2,
+    "note": "READ FROM PAGE IMAGE pp. 156-157. The table is set out here in a line: corps, officers, then men killed. Only the corps the chapters name are copied. The return does not say who led which company. Pulleine is listed with the 1st Battalion here. The quote is a table set in a line, not word for word. It leaves out the Carbineers' dead.",
+    "claim_group": "british-dead",
+    "role": "number"
+  },
+  {
+    "id": "n-dead-colenso",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "British dead, Colenso and Durnford",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Frances E. Colenso and Edward Durnford, History of the Zulu War and Its Origin (London, Chapman and Hall, 1880)",
+      "part": "Isandhlwana",
+      "page": "p. 312",
+      "url": "https://archive.org/details/historyzuluwara01colegoog"
+    },
+    "read": "Our loss at Isandhlwana is given as 689 officers and men Imperial troops, and 133 officers and men of Colonial Volunteers, Mounted Police, and Natal Native Contingents- Europeans (P. P. [C. 2260] pp. 93-98); but the actual loss was slightly in excess of those numbers.",
+    "grade": 2,
+    "note": "689 and 133 make 822 white dead, against 858 in the official return. African dead are not counted here. Checked against the page image.",
+    "claim_group": "british-dead",
+    "role": "number"
+  },
+  {
+    "id": "n-dead-chadwick",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "Dead on both sides, Chadwick",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "G. A. Chadwick, The Anglo-Zulu War of 1879: Isandlwana and Rorke's Drift, Military History Journal, Vol 4 No 4 (January 1979)",
+      "part": "The casualties",
+      "page": "web page",
+      "url": "https://samilitaryhistory.org/vol044gc.html"
+    },
+    "read": "Whites, 858, N.N.C. 471 (total 1 329) and Zulus almost 3 000.",
+    "grade": "R",
+    "note": "The one source read that gives the total 1,329 in print.",
+    "claim_group": "british-dead",
+    "role": "number",
+    "scholar": "G. A. Chadwick",
+    "work": "The Anglo-Zulu War of 1879: Isandlwana and Rorke's Drift"
+  },
+  {
+    "id": "n-zulu-dead-official",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "Zulu dead, official figure",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, the centre column, January 22, 1879",
+      "page": "p. 49",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "There is some difficulty in fixing the amount of the Zulu losses on this day, but it appears probable that at Isandhlwana not less than 1,000 fell,",
+    "grade": 2,
+    "note": "Offered as probable. Nobody counted. The staff compiled this in 1881 from reports, so it is an official account and not one witness. Checked against the page image.",
+    "claim_group": "zulu-dead",
+    "role": "number"
+  },
+  {
+    "id": "n-zulu-dead-brickhill",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "Zulu dead before the donga, Brickhill",
+    "kind": "Testimony",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Frances E. Colenso and Edward Durnford, History of the Zulu War and Its Origin (London, Chapman and Hall, 1880)",
+      "part": "Isandhlwana, quoting Mr. Brickhill",
+      "page": "p. 283",
+      "url": "https://archive.org/details/historyzuluwara01colegoog"
+    },
+    "read": "a thousand Zulu dead must have laid between the conical hill and the gully. They lay just like peppercorns upon the plain.",
+    "grade": "C",
+    "note": "One part of the field, judged by eye. Checked against the page image.",
+    "claim_group": "zulu-dead",
+    "role": "number",
+    "claimant": "James Brickhill, interpreter to No. 3 Column",
+    "claimed": "undated; printed 1880"
+  },
+  {
+    "id": "n-zulu-dead-colenso",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "Zulu dead, Colenso and Durnford",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Frances E. Colenso and Edward Durnford, History of the Zulu War and Its Origin (London, Chapman and Hall, 1880)",
+      "part": "Isandhlwana",
+      "page": "p. 313",
+      "url": "https://archive.org/details/historyzuluwara01colegoog"
+    },
+    "read": "The Zulus acknowledge to having suffered heavily, and their loss is estimated at 3000.",
+    "grade": 2,
+    "note": "An estimate, with no maker named. OCR 'sufEered' read as 'suffered'. OCR 'loaa' read as 'loss'.",
+    "claim_group": "zulu-dead",
+    "role": "number"
+  },
+  {
+    "id": "n-zulu-dead-buried",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "Where the Zulu dead were buried",
+    "kind": "Testimony",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Charles L. Norris-Newman, In Zululand with the British Throughout the War of 1879 (London, W. H. Allen, 1880)",
+      "part": "Account of Meshla Kwa Zulu (Mehlokazulu), son of Sirayo, given in Durban",
+      "page": "p. 84",
+      "url": "https://archive.org/details/inzululandwithb00newmgoog"
+    },
+    "read": "The dead Zulus were buried in the grain siloes in two kraals; some in dongas, and elsewhere. Zulus died all round Isandwhlana.",
+    "grade": "C",
+    "note": "Why no count could be made later. The account came through an interpreter.",
+    "role": "claim",
+    "claimant": "Mehlokazulu, son of Sirayo",
+    "claimed": "1879, day not given"
+  },
+  {
+    "id": "t-eclipse-local",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "The eclipse as seen from the field",
+    "kind": "Table",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "1:12:47 p.m., 2:38:36 p.m., 3:54:27 p.m., local mean time",
+    "source": {
+      "title": "NASA Goddard Space Flight Center, local circumstances for the solar eclipse of January 22, 1879, reproduced by The Oikofuge",
+      "part": "Table image for the Isandlwana site",
+      "page": "table image",
+      "url": "https://oikofuge.com/partial-eclipse-isandlwana/"
+    },
+    "read": "Lat.: 28.3542° S, Long.: 30.653° E. Partial Solar Eclipse. Magnitude 0.649. Obscuration 55.63%. Start of partial eclipse (C1) 1879/01/22 11:10:10.1. Maximum eclipse 1879/01/22 12:35:59.5. End of partial eclipse (C4) 1879/01/22 13:51:50.8.",
+    "grade": 2,
+    "note": "READ FROM TABLE IMAGE. The times are Universal Time. Local mean time at 30.653 east is 2 h 2 m 37 s later, by arithmetic here: 1:12:47, 2:38:36, and 3:54:27 p.m. The design's calculation (1:14, 2:38, 3:54, about 56 percent) agrees to within about a minute. NASA's own page for the site failed on this visit, so the table is read from the copy. No source read says which clock the column kept.",
+    "role": "time",
+    "when": {
+      "day": "1879-01-22",
+      "from": "13:13",
+      "to": "15:54",
+      "precision": "minute"
+    }
+  },
+  {
+    "id": "t-eclipse-catalog",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "The eclipse in the NASA catalog",
+    "kind": "Table",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "NASA, Five Millennium Catalog of Solar Eclipses 1801 to 1900",
+      "part": "Catalog number 09231, 1879 Jan 22",
+      "page": "table row",
+      "url": "https://eclipse.gsfc.nasa.gov/SEcat5/SE1801-1900.html"
+    },
+    "read": "09231 1879 Jan 22 11:53:08 -5 -1496 129 A nn -0.1824 0.9700",
+    "grade": 1,
+    "note": "Type A means annular. The ring of sunlight was seen along a track that did not cross this field. This row gives the world's greatest eclipse, in dynamical time, and nothing for the site.",
+    "role": "time"
+  },
+  {
+    "id": "t-eclipse-moonblink",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "The eclipse at Isandlwana, a second page",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Moonblink, Solar eclipse of January 22, 1879",
+      "part": "Isandlwana paragraph",
+      "page": "web page",
+      "url": "https://moonblink.info/Eclipse/eclipse/1879_01_22"
+    },
+    "read": "A partial eclipse covering around 55% of the Sun would have been seen from Isandlwana, lasting from 11:10-13:52 UT, with the maximum eclipse at around 12:36 UT",
+    "grade": 2,
+    "note": "Agrees with row t-eclipse-local.",
+    "role": "time"
+  },
+  {
+    "id": "t-eclipse-no-witness",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "Did anyone see the eclipse?",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Oikofuge, The Partial Eclipse at Isandlwana (August 12, 2026)",
+      "part": "Closing paragraphs",
+      "page": "web page",
+      "url": "https://oikofuge.com/partial-eclipse-isandlwana/"
+    },
+    "read": "No-one on the Isandlwana battlefield made any observation consistent with this partial eclipse",
+    "grade": "R",
+    "note": "One writer's reading of the accounts. Both of Mitford's warriors speak of a dark sun (rows c-sun-nokenke, c-sun-umbonambi).",
+    "role": "claim",
+    "scholar": "The Oikofuge",
+    "work": "The Partial Eclipse at Isandlwana"
+  },
+  {
+    "id": "t-eclipse-nonevent",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "Historians on the eclipse",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "P. S. Thompson, The Many Battles of Isandlwana: A Transformation in Historiography, Historia 52 (2007), pp. 172-217",
+      "part": "Footnote 153",
+      "page": "p. 203",
+      "url": "https://upjournals.up.ac.za/index.php/historia/article/download/1244/1143/4792"
+    },
+    "read": "rightly regard it as a non-event so far as the battle is concerned.",
+    "grade": "R",
+    "note": "He means Jackson and Beckett.",
+    "role": "claim",
+    "scholar": "P. S. Thompson",
+    "work": "The Many Battles of Isandlwana"
+  },
+  {
+    "id": "u-ulundi",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "Ulundi, July 4, 1879",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, the battle of Ulundi, July 4, 1879",
+      "page": "p. 117",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "The British loss this day amounted to 12 killed and 88 wounded, and that of the Zulus, whose force is set down at 20,000, was estimated at not less than 1,500. By this action the Zulu military power was completely broken,",
+    "grade": 2,
+    "note": "The end of Zulu power by the official account. The staff compiled this in 1881 from reports, so it is an official account and not one witness. Checked against the page image.",
+    "role": "claim",
+    "when": {
+      "day": "1879-07-04",
+      "precision": "day"
+    }
+  },
+  {
+    "id": "u-ulundi-burnt",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "The king's kraal burnt",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, the battle of Ulundi, July 4, 1879",
+      "page": "p. 116",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "Shells were also thrown into the great kraal of Ulundi, and this, as well as the other military kraals in the neighbourhood, was burnt by the mounted men.",
+    "grade": 2,
+    "note": "Checked against the page image. OCR 'Ulundi,*' read as 'Ulundi,'.",
+    "role": "claim",
+    "when": {
+      "day": "1879-07-04",
+      "precision": "day"
+    }
+  },
+  {
+    "id": "u-king-captured",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "The king is taken",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, capture of the king",
+      "page": "pp. 135-136",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "The occupants of the kraal, being completely surprised, made no resistance, and were all captured. They were found to consist of Ketchwayo, with the chief Umkosana, nine men and a lad, and five women and a girl. ... With the capture of Ketchwayo the Zulu war terminated,",
+    "grade": 2,
+    "note": "The day is August 28, 1879: p. 134 opens the day's march 'On the morning of the 28th August', the men reached the valley floor at 3 o'clock, and the next margin on p. 135 is the 29th. The margin at the head of p. 135 prints '18th August', a misprint. He reached Sir Garnet Wolseley's camp on August 31 and Cape Town on September 15 (p. 136).",
+    "role": "claim",
+    "when": {
+      "day": "1879-08-28",
+      "precision": "day"
+    }
+  },
+  {
+    "id": "u-troops-leave",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "The last British troops leave Zululand",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, evacuation",
+      "page": "p. 138",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "by the end of September, 1879, the last detachment of British troops had left Zululand.",
+    "grade": 2,
+    "note": "Checked against the page image. The source says 'by the end of September'. Never show the stored day as exact.",
+    "role": "claim",
+    "when": {
+      "day": "1879-09-30",
+      "precision": "day"
+    }
+  },
+  {
+    "id": "u-guns-found",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "The two lost guns found again",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, operations of Clarke's Column, August 1879",
+      "page": "p. 128",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "in a ravine about a mile short of the kraal, the two 7-pr. guns, captured by the Zulus at Isandhlwana, were discovered.",
+    "grade": 2,
+    "note": "About August 11, 1879, near the kraal Mayizekanye. Checked against the page image. The day is about, not exact. Never show it as exact.",
+    "role": "claim",
+    "when": {
+      "day": "1879-08-11",
+      "precision": "day"
+    }
+  },
+  {
+    "id": "s-regiments-diver",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "Zulu regiment names, modern spelling",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Luke Diver, Perceptions versus reality? Newspaper coverage on the Anglo-Zulu War of 1879, MA thesis, National University of Ireland Maynooth (October 2010)",
+      "part": "Footnote 12",
+      "page": "p. 15",
+      "url": "https://mural.maynoothuniversity.ie/id/eprint/3098/1/MA_THESIS.pdf"
+    },
+    "read": "The regiments present were as follows: right horn- iSangqu, iMbube, uDududu and uNokhenke; the centre- uMcijo, and uMxhapho; the left horn; uMbonambi, iNgobamakhosi, and uVe; reserve- uDloko, uThulwana, iNdlondlo and iNdluyengwe.",
+    "grade": "R",
+    "note": "Gives citable modern spellings for the regiments the 1879 to 1883 books name. His placing of the horns differs from the official account and the warriors, so use this row for spelling only.",
+    "role": "claim",
+    "scholar": "Luke Diver",
+    "work": "Perceptions versus reality? Newspaper coverage on the Anglo-Zulu War of 1879"
+  },
+  {
+    "id": "s-regiments-historynet",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "Zulu regiment names, a second modern list",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "HistoryNet, Anglo-Zulu War: Battle of Khambula",
+      "part": "Zulu formation at Khambula",
+      "page": "web page",
+      "url": "https://www.historynet.com/?p=3026636"
+    },
+    "read": "umCijo (also known as Khandempemvu) ... the uNdi (uThulwana, iNdlondlo and iNdluyengwe amabutho) and uNodwengu (uDududu, iMbube and isAngqu amabutho )",
+    "grade": "R",
+    "note": "Says that umCijo and Khandempemvu are one regiment, and names what made up the uNdi and uNodwengu corps. The battle described is Khambula, March 29, 1879, so nothing here places a regiment at Isandlwana.",
+    "role": "claim",
+    "scholar": "HistoryNet",
+    "work": "Anglo-Zulu War: Battle of Khambula"
+  },
+  {
+    "id": "x-c2260",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "Parliamentary paper C. 2260, the reports of Essex, Cochrane, Curling, Gardner, and Raw",
+    "kind": "Gap",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Further Correspondence respecting the Affairs of South Africa, C. 2260 (1879)",
+      "part": "whole paper",
+      "page": "not found",
+      "url": null
+    },
+    "read": "Not read: see the note.",
+    "grade": 3,
+    "note": "Not tried on this visit. Colenso and Durnford quote it, and those quotes are what the rows rest on."
+  },
+  {
+    "id": "x-nasa-local",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "NASA page of local circumstances for the site",
+    "kind": "Gap",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "NASA, local circumstances, solar eclipse of January 22, 1879",
+      "part": "Isandlwana",
+      "page": "not found",
+      "url": "https://eclipse.gsfc.nasa.gov/SEsearch/SEdata.php?Ecl=18790122"
+    },
+    "read": "Not read: see the note.",
+    "grade": 3,
+    "note": "The page answered with a server error on this visit. Row t-eclipse-local reads the table from a published copy."
+  },
+  {
+    "id": "s-plate-iv-title",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "Plate IV: its title",
+    "kind": "Map",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Plate IV, the folding map of the battlefield",
+      "page": "Plate IV, title",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "MILITARY SURVEY of the BATTLE-FIELD OF ISANDHLWANA",
+    "grade": 1,
+    "note": "READ FROM PAGE IMAGE plate-iv.jpg at full size, by two readers. A cut in the mounted sheet runs through the S, so the title can look like 'ISSANDHLWANA'; the two halves make one letter, and the hill's own label on the sheet has one S. The survey was made after the battle.",
+    "role": "claim"
+  },
+  {
+    "id": "s-plate-iv-list",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "Plate IV in the list of maps",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Contents, PLATES",
+      "page": "contents page",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "IV. Survey of Battle Field of Isandhlwana.",
+    "grade": 2,
+    "note": "The Narrative lists it on its contents page as one of its plates. Checked against the page image.",
+    "role": "claim"
+  },
+  {
+    "id": "s-plate-iv-surveyors",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "Plate IV: who surveyed it",
+    "kind": "Map",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Plate IV, the folding map of the battlefield",
+      "page": "Plate IV, References",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "The main points on this Plan are taken from the Triangulation made by Capt. Anstey R.E. and Lieut. Porter R.E.",
+    "grade": 1,
+    "note": "READ FROM PAGE IMAGE plate-iv.jpg at full size, by two readers. From the block headed References. Another line at the lower left names C. Penrose, Lieutenant, R.E., as the man who drew it; its middle is under a strip, and his first initial is not sure. Thompson, p. 197, names Anstey and Penrose as the surveyors (row s-surveyors-thompson). The sheet itself gives the triangulation to Anstey and Porter, and Penrose as the man who drew it.",
+    "role": "person"
+  },
+  {
+    "id": "s-plate-iv-date",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "Plate IV: the survey date",
+    "kind": "Map",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Plate IV, the folding map of the battlefield",
+      "page": "Plate IV, signature",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "T. H. Anstey Capt. R.E. 11.11.79",
+    "grade": 1,
+    "note": "READ FROM PAGE IMAGE plate-iv.jpg at full size, by two readers. The signed date, lower right: November 11, 1879, about ten months after the battle. This is what 'as surveyed in 1879' rests on. The sheet was printed later: 'Lithd. at the Intelligence Branch' and 'March, 1881' stand below the frame.",
+    "role": "time",
+    "when": {
+      "day": "1879-11-11",
+      "precision": "day"
+    }
+  },
+  {
+    "id": "s-plate-iv-scale",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "Plate IV: scale",
+    "kind": "Map",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Plate IV, the folding map of the battlefield",
+      "page": "Plate IV, scale",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "Scale 1/15840 or 4 inches to a mile.",
+    "grade": 1,
+    "note": "READ FROM PAGE IMAGE plate-iv.jpg at full size, by two readers. The heights are counted from a made-up level: 'Rorke's Drift has been arbitrarily fixed at this level' of 2,000 feet. Never show them as heights above the sea.",
+    "role": "claim"
+  },
+  {
+    "id": "s-plate-iv-line",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "Plate IV: the line and its hour",
+    "kind": "Map",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "about 1 P.M.",
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Plate IV, the folding map of the battlefield",
+      "page": "Plate IV, label",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "Defensive line about 1 P.M.",
+    "grade": 1,
+    "note": "READ FROM PAGE IMAGE plate-iv.jpg at full size, by two readers. The words curve along the drawn companies. The sheet was surveyed months later, so the hour is the makers' reading of the accounts, as on p. 35.",
+    "role": "claim",
+    "when": {
+      "day": "1879-01-22",
+      "from": "13:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "p4-younghusband-1pm",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "Younghusband's company at about 1 p.m., as the survey draws it",
+    "kind": "Map",
+    "lat": -28.34872,
+    "lon": 30.65511,
+    "latlon_derivation": "Read off Plate IV by two readers who worked apart, at the middle of the drawn bar or sign, then placed with the mean fit in fit-result.md: one move, turn, and scale for the whole sheet. Stated error about 140 m.",
+    "time": "about 1 P.M.",
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Plate IV, the folding map of the battlefield",
+      "page": "Plate IV, label",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "Younghusband",
+    "grade": 2,
+    "note": "READ FROM PAGE IMAGE plate-iv.jpg at full size, by two readers. The label is the sheet's own. The point is where the sheet draws it, not proof of where men stood.",
+    "role": "position",
+    "pieceId": "b-younghusband",
+    "side": "b",
+    "echelon": "company",
+    "when": {
+      "day": "1879-01-22",
+      "from": "13:00",
+      "precision": "hour"
+    },
+    "derive": "sheet",
+    "err_m": 140
+  },
+  {
+    "id": "p4-mostyn-1pm",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "Mostyn's company at about 1 p.m., as the survey draws it",
+    "kind": "Map",
+    "lat": -28.34829,
+    "lon": 30.65724,
+    "latlon_derivation": "Read off Plate IV by two readers who worked apart, at the middle of the drawn bar or sign, then placed with the mean fit in fit-result.md: one move, turn, and scale for the whole sheet. Stated error about 140 m.",
+    "time": "about 1 P.M.",
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Plate IV, the folding map of the battlefield",
+      "page": "Plate IV, label",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "Mostyn",
+    "grade": 2,
+    "note": "READ FROM PAGE IMAGE plate-iv.jpg at full size, by two readers. The label is the sheet's own. The point is where the sheet draws it, not proof of where men stood.",
+    "role": "position",
+    "pieceId": "b-mostyn",
+    "side": "b",
+    "echelon": "company",
+    "when": {
+      "day": "1879-01-22",
+      "from": "13:00",
+      "precision": "hour"
+    },
+    "derive": "sheet",
+    "err_m": 140
+  },
+  {
+    "id": "p4-cavaye-1pm",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "Cavaye's company at about 1 p.m., as the survey draws it",
+    "kind": "Map",
+    "lat": -28.34785,
+    "lon": 30.65942,
+    "latlon_derivation": "Read off Plate IV by two readers who worked apart, at the middle of the drawn bar or sign, then placed with the mean fit in fit-result.md: one move, turn, and scale for the whole sheet. Stated error about 140 m.",
+    "time": "about 1 P.M.",
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Plate IV, the folding map of the battlefield",
+      "page": "Plate IV, label",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "Cavaye",
+    "grade": 2,
+    "note": "READ FROM PAGE IMAGE plate-iv.jpg at full size, by two readers. The label is the sheet's own. The point is where the sheet draws it, not proof of where men stood.",
+    "role": "position",
+    "pieceId": "b-cavaye",
+    "side": "b",
+    "echelon": "company",
+    "when": {
+      "day": "1879-01-22",
+      "from": "13:00",
+      "precision": "hour"
+    },
+    "derive": "sheet",
+    "err_m": 140
+  },
+  {
+    "id": "p4-nnc-corner-1pm",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "The Native Contingent at the corner of the line at about 1 p.m., as the survey draws it",
+    "kind": "Map",
+    "lat": -28.34726,
+    "lon": 30.66156,
+    "latlon_derivation": "Read off Plate IV by two readers who worked apart, at the middle of the drawn bar or sign, then placed with the mean fit in fit-result.md: one move, turn, and scale for the whole sheet. Stated error about 140 m.",
+    "time": "about 1 P.M.",
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Plate IV, the folding map of the battlefield",
+      "page": "Plate IV, label",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "N.N.C.",
+    "grade": 2,
+    "note": "READ FROM PAGE IMAGE plate-iv.jpg at full size, by two readers. The label is the sheet's own. The point is where the sheet draws it, not proof of where men stood.",
+    "role": "position",
+    "pieceId": "b-nnc-corner",
+    "side": "b",
+    "when": {
+      "day": "1879-01-22",
+      "from": "13:00",
+      "precision": "hour"
+    },
+    "derive": "sheet",
+    "err_m": 140
+  },
+  {
+    "id": "p4-guns-1pm",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "The two guns at about 1 p.m., as the survey draws it",
+    "kind": "Map",
+    "lat": -28.34953,
+    "lon": 30.66051,
+    "latlon_derivation": "Read off Plate IV by two readers who worked apart, at the middle of the drawn bar or sign, then placed with the mean fit in fit-result.md: one move, turn, and scale for the whole sheet. Stated error about 140 m.",
+    "time": "about 1 P.M.",
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Plate IV, the folding map of the battlefield",
+      "page": "Plate IV, label",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "R.A.",
+    "grade": 2,
+    "note": "READ FROM PAGE IMAGE plate-iv.jpg at full size, by two readers. The label is the sheet's own. The point is where the sheet draws it, not proof of where men stood.",
+    "role": "position",
+    "pieceId": "b-guns-n5",
+    "side": "b",
+    "echelon": "battery",
+    "when": {
+      "day": "1879-01-22",
+      "from": "13:00",
+      "precision": "hour"
+    },
+    "derive": "sheet",
+    "err_m": 140
+  },
+  {
+    "id": "p4-24th-north-1pm",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "The 1st Battalion company next to the guns at about 1 p.m., as the survey draws it",
+    "kind": "Map",
+    "lat": -28.3505,
+    "lon": 30.66173,
+    "latlon_derivation": "Read off Plate IV by two readers who worked apart, at the middle of the drawn bar or sign, then placed with the mean fit in fit-result.md: one move, turn, and scale for the whole sheet. Stated error about 140 m.",
+    "time": "about 1 P.M.",
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Plate IV, the folding map of the battlefield",
+      "page": "Plate IV, label",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "Co 1-24",
+    "grade": 2,
+    "note": "READ FROM PAGE IMAGE plate-iv.jpg at full size, by two readers. The label is the sheet's own. The point is where the sheet draws it, not proof of where men stood.",
+    "role": "position",
+    "pieceId": "b-24th-right-1",
+    "side": "b",
+    "echelon": "company",
+    "when": {
+      "day": "1879-01-22",
+      "from": "13:00",
+      "precision": "hour"
+    },
+    "derive": "sheet",
+    "err_m": 140
+  },
+  {
+    "id": "p4-24th-south-1pm",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "The 1st Battalion company next to Pope's at about 1 p.m., as the survey draws it",
+    "kind": "Map",
+    "lat": -28.35445,
+    "lon": 30.66326,
+    "latlon_derivation": "Read off Plate IV by two readers who worked apart, at the middle of the drawn bar or sign, then placed with the mean fit in fit-result.md: one move, turn, and scale for the whole sheet. Stated error about 140 m.",
+    "time": "about 1 P.M.",
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Plate IV, the folding map of the battlefield",
+      "page": "Plate IV, label",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "Co 1-24",
+    "grade": 2,
+    "note": "READ FROM PAGE IMAGE plate-iv.jpg at full size, by two readers. The label is the sheet's own. The point is where the sheet draws it, not proof of where men stood. The second reader moved this point 32 m, to the middle of the bar.",
+    "role": "position",
+    "pieceId": "b-24th-right-2",
+    "side": "b",
+    "echelon": "company",
+    "when": {
+      "day": "1879-01-22",
+      "from": "13:00",
+      "precision": "hour"
+    },
+    "derive": "sheet",
+    "err_m": 140
+  },
+  {
+    "id": "p4-pope-1pm",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "Pope's company at about 1 p.m., as the survey draws it",
+    "kind": "Map",
+    "lat": -28.35743,
+    "lon": 30.6639,
+    "latlon_derivation": "Read off Plate IV by two readers who worked apart, at the middle of the drawn bar or sign, then placed with the mean fit in fit-result.md: one move, turn, and scale for the whole sheet. Stated error about 140 m.",
+    "time": "about 1 P.M.",
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Plate IV, the folding map of the battlefield",
+      "page": "Plate IV, label",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "Pope 2-24",
+    "grade": 2,
+    "note": "READ FROM PAGE IMAGE plate-iv.jpg at full size, by two readers. The label is the sheet's own. The point is where the sheet draws it, not proof of where men stood. The second reader moved this point 44 m, to the middle of the bar.",
+    "role": "position",
+    "pieceId": "b-pope",
+    "side": "b",
+    "echelon": "company",
+    "when": {
+      "day": "1879-01-22",
+      "from": "13:00",
+      "precision": "hour"
+    },
+    "derive": "sheet",
+    "err_m": 140
+  },
+  {
+    "id": "p4-mounted-1pm",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "The mounted men with Durnford at about 1 p.m., as the survey draws it",
+    "kind": "Map",
+    "lat": -28.3608,
+    "lon": 30.66936,
+    "latlon_derivation": "Read off Plate IV by two readers who worked apart, at the middle of the drawn bar or sign, then placed with the mean fit in fit-result.md: one move, turn, and scale for the whole sheet. Stated error about 140 m.",
+    "time": "about 1 P.M.",
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Plate IV, the folding map of the battlefield",
+      "page": "Plate IV, label",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "MOUNTED MEN Durnford",
+    "grade": 2,
+    "note": "READ FROM PAGE IMAGE plate-iv.jpg at full size, by two readers. The label is the sheet's own. The point is where the sheet draws it, not proof of where men stood. The text and the map disagree here. The text puts him at the watercourse in front of the camp. Thompson, p. 198, says the map has him at another one, 1,600 yards out (row u-durnford-watercourse-thompson).",
+    "role": "position",
+    "pieceId": "b-durnford",
+    "side": "b",
+    "when": {
+      "day": "1879-01-22",
+      "from": "13:00",
+      "precision": "hour"
+    },
+    "derive": "sheet",
+    "err_m": 140
+  },
+  {
+    "id": "p4-nnc-rear-1pm",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "The Native Contingent behind the line at about 1 p.m., as the survey draws it",
+    "kind": "Map",
+    "lat": -28.35485,
+    "lon": 30.66034,
+    "latlon_derivation": "Read off Plate IV by two readers who worked apart, at the middle of the drawn bar or sign, then placed with the mean fit in fit-result.md: one move, turn, and scale for the whole sheet. Stated error about 140 m.",
+    "time": "about 1 P.M.",
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Plate IV, the folding map of the battlefield",
+      "page": "Plate IV, label",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "N.N.C.",
+    "grade": 2,
+    "note": "READ FROM PAGE IMAGE plate-iv.jpg at full size, by two readers. The label is the sheet's own. The point is where the sheet draws it, not proof of where men stood.",
+    "role": "position",
+    "pieceId": "b-nnc-rear",
+    "side": "b",
+    "when": {
+      "day": "1879-01-22",
+      "from": "13:00",
+      "precision": "hour"
+    },
+    "derive": "sheet",
+    "err_m": 140
+  },
+  {
+    "id": "p4-dyson-1215",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "Dyson's section on the heights at about 12.15, as the survey draws it",
+    "kind": "Map",
+    "lat": -28.33889,
+    "lon": 30.64741,
+    "latlon_derivation": "Read off Plate IV by two readers who worked apart, at the middle of the drawn bar or sign, then placed with the mean fit in fit-result.md: one move, turn, and scale for the whole sheet. Stated error about 140 m.",
+    "time": "about 12-15 P.M.",
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Plate IV, the folding map of the battlefield",
+      "page": "Plate IV, label",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "Dyson",
+    "grade": 2,
+    "note": "READ FROM PAGE IMAGE plate-iv.jpg at full size, by two readers. The label is the sheet's own. The point is where the sheet draws it, not proof of where men stood. The hour is the sheet's label beside these companies, '(about 12-15 P.M.)'.",
+    "role": "position",
+    "pieceId": "b-dyson",
+    "side": "b",
+    "when": {
+      "day": "1879-01-22",
+      "from": "12:15",
+      "precision": "minute"
+    },
+    "derive": "sheet",
+    "err_m": 140
+  },
+  {
+    "id": "p4-mostyn-1215",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "Mostyn's company on the heights at about 12.15, as the survey draws it",
+    "kind": "Map",
+    "lat": -28.33826,
+    "lon": 30.64973,
+    "latlon_derivation": "Read off Plate IV by two readers who worked apart, at the middle of the drawn bar or sign, then placed with the mean fit in fit-result.md: one move, turn, and scale for the whole sheet. Stated error about 140 m.",
+    "time": "about 12-15 P.M.",
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Plate IV, the folding map of the battlefield",
+      "page": "Plate IV, label",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "Mostyn",
+    "grade": 2,
+    "note": "READ FROM PAGE IMAGE plate-iv.jpg at full size, by two readers. The label is the sheet's own. The point is where the sheet draws it, not proof of where men stood. The hour is the sheet's label beside these companies, '(about 12-15 P.M.)'.",
+    "role": "position",
+    "pieceId": "b-mostyn",
+    "side": "b",
+    "echelon": "company",
+    "when": {
+      "day": "1879-01-22",
+      "from": "12:15",
+      "precision": "minute"
+    },
+    "derive": "sheet",
+    "err_m": 140
+  },
+  {
+    "id": "p4-cavaye-1215",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "Cavaye's company on the heights at about 12.15, as the survey draws it",
+    "kind": "Map",
+    "lat": -28.33747,
+    "lon": 30.65289,
+    "latlon_derivation": "Read off Plate IV by two readers who worked apart, at the middle of the drawn bar or sign, then placed with the mean fit in fit-result.md: one move, turn, and scale for the whole sheet. Stated error about 140 m.",
+    "time": "about 12-15 P.M.",
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Plate IV, the folding map of the battlefield",
+      "page": "Plate IV, label",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "Cavaye",
+    "grade": 2,
+    "note": "READ FROM PAGE IMAGE plate-iv.jpg at full size, by two readers. The label is the sheet's own. The point is where the sheet draws it, not proof of where men stood. The hour is the sheet's label beside these companies, '(about 12-15 P.M.)'.",
+    "role": "position",
+    "pieceId": "b-cavaye",
+    "side": "b",
+    "echelon": "company",
+    "when": {
+      "day": "1879-01-22",
+      "from": "12:15",
+      "precision": "minute"
+    },
+    "derive": "sheet",
+    "err_m": 140
+  },
+  {
+    "id": "p4-nnc-1215",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "A Native Contingent company on the heights at about 12.15, as the survey draws it",
+    "kind": "Map",
+    "lat": -28.33579,
+    "lon": 30.65745,
+    "latlon_derivation": "Read off Plate IV by two readers who worked apart, at the middle of the drawn bar or sign, then placed with the mean fit in fit-result.md: one move, turn, and scale for the whole sheet. Stated error about 140 m.",
+    "time": "about 12-15 P.M.",
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Plate IV, the folding map of the battlefield",
+      "page": "Plate IV, label",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "N.N.C.",
+    "grade": 2,
+    "note": "READ FROM PAGE IMAGE plate-iv.jpg at full size, by two readers. The label is the sheet's own. The point is where the sheet draws it, not proof of where men stood. The hour is the sheet's label beside these companies, '(about 12-15 P.M.)'.",
+    "role": "position",
+    "pieceId": "b-nnc-piquet",
+    "side": "b",
+    "when": {
+      "day": "1879-01-22",
+      "from": "12:15",
+      "precision": "minute"
+    },
+    "derive": "sheet",
+    "err_m": 140
+  },
+  {
+    "id": "p4-neck",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "The Neck, at the wagon guard and cairn beside the road, as the survey draws it",
+    "kind": "Map",
+    "lat": -28.35667,
+    "lon": 30.65211,
+    "latlon_derivation": "Read off Plate IV by two readers who worked apart, at the middle of the drawn bar or sign, then placed with the mean fit in fit-result.md: one move, turn, and scale for the whole sheet. Stated error about 140 m.",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Plate IV, the folding map of the battlefield",
+      "page": "Plate IV, label",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "Cairn 2432",
+    "grade": 1,
+    "note": "READ FROM PAGE IMAGE plate-iv.jpg at full size, by two readers. The label is the sheet's own. The point is where the sheet draws it, not proof of where men stood. The neck itself has no label on the sheet. The road from Rorke's Drift crosses it here.",
+    "role": "ground",
+    "derive": "sheet",
+    "err_m": 140
+  },
+  {
+    "id": "p4-koppie",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "The stony hill south of the neck, as the survey draws it",
+    "kind": "Map",
+    "lat": -28.35844,
+    "lon": 30.65213,
+    "latlon_derivation": "Read off Plate IV by two readers who worked apart, at the middle of the drawn bar or sign, then placed with the mean fit in fit-result.md: one move, turn, and scale for the whole sheet. Stated error about 140 m.",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Plate IV, the folding map of the battlefield",
+      "page": "Plate IV, label",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "2570",
+    "grade": 1,
+    "note": "READ FROM PAGE IMAGE plate-iv.jpg at full size, by two readers. The label is the sheet's own. The point is where the sheet draws it, not proof of where men stood.",
+    "role": "ground",
+    "derive": "sheet",
+    "err_m": 140
+  },
+  {
+    "id": "p4-conical-hill",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "The conical hill east of the camp, as the survey draws it",
+    "kind": "Map",
+    "lat": -28.35314,
+    "lon": 30.67851,
+    "latlon_derivation": "Read off Plate IV by two readers who worked apart, at the middle of the drawn bar or sign, then placed with the mean fit in fit-result.md: one move, turn, and scale for the whole sheet. Stated error about 140 m.",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Plate IV, the folding map of the battlefield",
+      "page": "Plate IV, label",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "2570",
+    "grade": 1,
+    "note": "READ FROM PAGE IMAGE plate-iv.jpg at full size, by two readers. The sheet draws the hill and gives it no name, only a height, 2570, and a vedette sign. Mitford's 'conical eminence' (row u-rocket-conical) and Knight's 'amaTutshane conical kopje' (row u-donga-where-knight) are taken to be this hill. That is our reading. It is one of the six hills the sheet was fitted on.",
+    "role": "ground",
+    "derive": "sheet",
+    "err_m": 140
+  },
+  {
+    "id": "p4-wagons",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "The wagons on the neck, as the survey draws it",
+    "kind": "Map",
+    "lat": -28.3553,
+    "lon": 30.65157,
+    "latlon_derivation": "Read off Plate IV by two readers who worked apart, at the middle of the drawn bar or sign, then placed with the mean fit in fit-result.md: one move, turn, and scale for the whole sheet. Stated error about 140 m.",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Plate IV, the folding map of the battlefield",
+      "page": "Plate IV, label",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "WAGGONS",
+    "grade": 1,
+    "note": "READ FROM PAGE IMAGE plate-iv.jpg at full size, by two readers. The label is the sheet's own. The point is where the sheet draws it, not proof of where men stood.",
+    "role": "ground",
+    "derive": "sheet",
+    "err_m": 140
+  },
+  {
+    "id": "p4-camp-nnc2",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "Camp of the 2nd Battalion, 3rd Natal Native Contingent, as the survey draws it",
+    "kind": "Map",
+    "lat": -28.35098,
+    "lon": 30.65544,
+    "latlon_derivation": "Read off Plate IV by two readers who worked apart, at the middle of the drawn bar or sign, then placed with the mean fit in fit-result.md: one move, turn, and scale for the whole sheet. Stated error about 140 m.",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Plate IV, the folding map of the battlefield",
+      "page": "Plate IV, label",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "2-3 N.N.C.",
+    "grade": 1,
+    "note": "READ FROM PAGE IMAGE plate-iv.jpg at full size, by two readers. The label is the sheet's own. The point is where the sheet draws it, not proof of where men stood.",
+    "role": "ground",
+    "derive": "sheet",
+    "err_m": 140
+  },
+  {
+    "id": "p4-camp-nnc1",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "Camp of the 1st Battalion, 3rd Natal Native Contingent, as the survey draws it",
+    "kind": "Map",
+    "lat": -28.35209,
+    "lon": 30.65522,
+    "latlon_derivation": "Read off Plate IV by two readers who worked apart, at the middle of the drawn bar or sign, then placed with the mean fit in fit-result.md: one move, turn, and scale for the whole sheet. Stated error about 140 m.",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Plate IV, the folding map of the battlefield",
+      "page": "Plate IV, label",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "1-3 N.N.C.",
+    "grade": 1,
+    "note": "READ FROM PAGE IMAGE plate-iv.jpg at full size, by two readers. The label is the sheet's own. The point is where the sheet draws it, not proof of where men stood.",
+    "role": "ground",
+    "derive": "sheet",
+    "err_m": 140
+  },
+  {
+    "id": "p4-camp-24-2",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "Camp of the 2nd Battalion 24th, as the survey draws it",
+    "kind": "Map",
+    "lat": -28.35319,
+    "lon": 30.65492,
+    "latlon_derivation": "Read off Plate IV by two readers who worked apart, at the middle of the drawn bar or sign, then placed with the mean fit in fit-result.md: one move, turn, and scale for the whole sheet. Stated error about 140 m.",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Plate IV, the folding map of the battlefield",
+      "page": "Plate IV, label",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "2-24",
+    "grade": 1,
+    "note": "READ FROM PAGE IMAGE plate-iv.jpg at full size, by two readers. The label is the sheet's own. The point is where the sheet draws it, not proof of where men stood.",
+    "role": "ground",
+    "derive": "sheet",
+    "err_m": 140
+  },
+  {
+    "id": "p4-camp-ra",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "Camp of the Royal Artillery, as the survey draws it",
+    "kind": "Map",
+    "lat": -28.35424,
+    "lon": 30.65475,
+    "latlon_derivation": "Read off Plate IV by two readers who worked apart, at the middle of the drawn bar or sign, then placed with the mean fit in fit-result.md: one move, turn, and scale for the whole sheet. Stated error about 140 m.",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Plate IV, the folding map of the battlefield",
+      "page": "Plate IV, label",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "R.A.",
+    "grade": 1,
+    "note": "READ FROM PAGE IMAGE plate-iv.jpg at full size, by two readers. The label is the sheet's own. The point is where the sheet draws it, not proof of where men stood.",
+    "role": "ground",
+    "derive": "sheet",
+    "err_m": 140
+  },
+  {
+    "id": "p4-camp-mounted",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "Camp of the mounted men, as the survey draws it",
+    "kind": "Map",
+    "lat": -28.35535,
+    "lon": 30.65454,
+    "latlon_derivation": "Read off Plate IV by two readers who worked apart, at the middle of the drawn bar or sign, then placed with the mean fit in fit-result.md: one move, turn, and scale for the whole sheet. Stated error about 140 m.",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Plate IV, the folding map of the battlefield",
+      "page": "Plate IV, label",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "MOUNTED MEN",
+    "grade": 1,
+    "note": "READ FROM PAGE IMAGE plate-iv.jpg at full size, by two readers. The label is the sheet's own. The point is where the sheet draws it, not proof of where men stood.",
+    "role": "ground",
+    "derive": "sheet",
+    "err_m": 140
+  },
+  {
+    "id": "p4-camp-24-1",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "Camp of the 1st Battalion 24th, as the survey draws it",
+    "kind": "Map",
+    "lat": -28.35685,
+    "lon": 30.65418,
+    "latlon_derivation": "Read off Plate IV by two readers who worked apart, at the middle of the drawn bar or sign, then placed with the mean fit in fit-result.md: one move, turn, and scale for the whole sheet. Stated error about 140 m.",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Plate IV, the folding map of the battlefield",
+      "page": "Plate IV, label",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "1-24",
+    "grade": 1,
+    "note": "READ FROM PAGE IMAGE plate-iv.jpg at full size, by two readers. The label is the sheet's own. The point is where the sheet draws it, not proof of where men stood.",
+    "role": "ground",
+    "derive": "sheet",
+    "err_m": 140
+  },
+  {
+    "id": "u-24th-two-guns",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "Two more companies go out by the guns",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "The place comes only from words, so there is no coordinate.",
+    "time": "12 o'clock",
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, the centre column, January 22, 1879",
+      "page": "p. 35",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "When the troops turned out at 12 o'clock two companies of the 1 | 24th were sent, as already mentioned, to the support of Lieutenant Cavaye. The remaining two companies of the 1 | 24th were also sent to the left of the camp, and formed up in skirmishing order near the guns which were already in action.",
+    "grade": 2,
+    "note": "The officers of these two are not named here. OCR '1] | 24th' read as '1 | 24th'. Checked against the page image.",
+    "role": "position",
+    "pieceId": "b-24th-right",
+    "side": "b",
+    "when": {
+      "day": "1879-01-22",
+      "from": "12:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "u-24th-extends",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "The right company stretches toward Pope",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "The place comes only from words, so there is no coordinate.",
+    "time": "12.30 P.M.",
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, the centre column, January 22, 1879",
+      "page": "p. 35",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "It would seem that the same report of Zulus threatening the right, which caused the gun to be moved towards that flank, led also to the right company of the 1 | 24th being extended in this direction, till it approached the left of Lieutenant's Pope's company.",
+    "grade": 2,
+    "note": "Margin time 12.30 P.M. The account puts it as what seems to have happened. 'Lieutenant's Pope's' is so printed on the page. Checked against the page image.",
+    "role": "position",
+    "pieceId": "b-24th-right-2",
+    "side": "b",
+    "echelon": "company",
+    "when": {
+      "day": "1879-01-22",
+      "from": "12:30",
+      "precision": "minute"
+    }
+  },
+  {
+    "id": "u-nnc-rear",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "The rest of the Native Contingent, behind the line",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "The place comes only from words, so there is no coordinate.",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, the centre column, January 22, 1879",
+      "page": "pp. 35-36",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "The remainder of the Native Contingent was drawn up somewhat in rear of the defensive line,",
+    "grade": 2,
+    "note": "The page image is clear where the text file is garbled. The sentence goes on: it was to have been used to pursue the enemy when he fell back from the attack, and he was to be encouraged to make one. OCR 'aan January, those' is page furniture. Checked against the page image.",
+    "role": "position",
+    "pieceId": "b-nnc-rear",
+    "side": "b",
+    "when": {
+      "day": "1879-01-22",
+      "precision": "order"
+    }
+  },
+  {
+    "id": "u-tents-standing",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "The tents are left standing",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, the centre column, January 22, 1879",
+      "page": "p. 36",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "The camp itself was in no respect prepared for defence. The tents were still standing as they had been left when the troops had marched out that morning, and were occupied by officers' servants, bandsmen, clerks, and non-combatants, who were entirely unconscious of danger.",
+    "grade": 2,
+    "note": "The staff compiled this in 1881 from reports. Checked against the page image.",
+    "role": "claim",
+    "when": {
+      "day": "1879-01-22",
+      "precision": "order"
+    }
+  },
+  {
+    "id": "u-wagons-neck",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "Fifty wagons on the neck",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "The place comes only from words, so there is no coordinate.",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, the centre column, January 22, 1879",
+      "page": "p. 36",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "The 50 wagons which were to have gone back to Rorke's Drift, had been drawn up the evening before in three lines on the neck, between the track and the Isandhlwana hill, and were still in the same position.",
+    "grade": 2,
+    "note": "OCR 'drawn op' read as 'drawn up'. OCR 'the trac' read as 'the track'. Plate IV draws them there (row p4-wagons). Checked against the page image.",
+    "role": "site",
+    "when": {
+      "day": "1879-01-22",
+      "precision": "order"
+    }
+  },
+  {
+    "id": "u-donga-fire-official",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "The mounted men fire from the watercourse",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "The place comes only from words, so there is no coordinate.",
+    "time": "1.0 P.M.",
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, the centre column, January 22, 1879",
+      "page": "p. 34",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "halting and opening fire where the ground was favourable, and making a determined stand at the watercourse in front of the camp,",
+    "grade": 2,
+    "note": "Margin time 1.0 P.M. A fire row, so a drawn fire in the build has a timed source. OCR 'making 8' read as 'making a'. Checked against the page image.",
+    "role": "fire",
+    "pieceId": "b-durnford",
+    "side": "b",
+    "when": {
+      "day": "1879-01-22",
+      "from": "13:00",
+      "precision": "minute"
+    }
+  },
+  {
+    "id": "u-cavaye-fire",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "Firing from Cavaye's hill",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "The place comes only from words, so there is no coordinate.",
+    "time": "12 o'clock",
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, the centre column, January 22, 1879",
+      "page": "p. 33",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "At 12 o'clock, when Colonel Durnford and his party were still absent in front, and the troops in camp were engaged in preparing for dinner, firing was heard from the hill where Lieutenant Cavaye's company had been posted. ... this right horn began to descend into the valley to the westward, and soon came under the fire of Cavaye's company, which was on the ridge overlooking this valley.",
+    "grade": 2,
+    "note": "Cavaye's company fires on the Zulu right horn as it goes down the valley. Twelve is the hour the camp heard firing from the hill (row t-noon-firing has the same sentence). The company's own fire has no minute: it falls between the margins 12.0 noon and 12.20 P.M. OCR 'parmg' and 'firmg' read as 'paring' and 'firing'. Checked against the page image.",
+    "role": "fire",
+    "pieceId": "b-cavaye",
+    "side": "b",
+    "echelon": "company",
+    "when": {
+      "day": "1879-01-22",
+      "from": "12:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "u-line-engaged",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "The line is engaged along both faces",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "The place comes only from words, so there is no coordinate.",
+    "time": "about 1 P.M.",
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, the centre column, January 22, 1879",
+      "page": "p. 35",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "The troops thus engaged were exclusively occupied with the enemy's forces in their immediate front, and, so far as can be ascertained, occupied the following positions about 1 P.M.",
+    "grade": 2,
+    "note": "A fire row for the line as a whole. OCR 'so far as - be ascertained' read as 'so far as can be ascertained'. OCR 'about P.M.' read as 'about 1 P.M.'. Checked against the page image.",
+    "role": "fire",
+    "pieceId": "b-line",
+    "side": "b",
+    "when": {
+      "day": "1879-01-22",
+      "from": "13:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "t-watches-differ",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "No one time was kept",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Oikofuge, The Partial Eclipse at Isandlwana (August 12, 2026)",
+      "part": "After the eclipse times",
+      "page": "web page",
+      "url": "https://oikofuge.com/partial-eclipse-isandlwana/"
+    },
+    "read": "But no-one's watches seem to have been synchronized on the day, and there are some fairly gross disagreements about the timing of some events during and after the battle.",
+    "grade": "R",
+    "note": "For the note that the clocks may differ by some minutes. Checked against the live page by a second reader.",
+    "role": "claim",
+    "scholar": "The Oikofuge",
+    "work": "The Partial Eclipse at Isandlwana"
+  },
+  {
+    "id": "u-nnc-natal",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "The Native Contingent were Africans of Natal",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Deon Visser, review of P. S. Thompson, The Natal Native Contingent in the Anglo-Zulu War, 1879, in Historia",
+      "part": "Book reviews",
+      "page": "p. 174",
+      "url": "https://upjournals.up.ac.za/index.php/historia/article/download/1752/1642/6818"
+    },
+    "read": "Approximately half of the British forces that invaded Zululand in 1879 were African soldiers levied by the British. ... The Chiefs thus responded favourably to the British call for levies and the men reported for duty willingly.",
+    "grade": "R",
+    "note": "The sentences before the second part are about 'the majority of the Africans in Natal'. A review of P. S. Thompson, The Natal Native Contingent in the Anglo-Zulu War, 1879 (revised edition, 2003), not the book itself. Not opened: the book. Checked against the live page by a second reader.",
+    "role": "claim",
+    "scholar": "Deon Visser",
+    "work": "Review of The Natal Native Contingent in the Anglo-Zulu War, 1879"
+  },
+  {
+    "id": "s-name-isandlwana",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "How Isandlwana is said",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Wikipedia, Isandlwana",
+      "part": "Opening sentence",
+      "page": "web page",
+      "url": "https://en.wikipedia.org/w/index.php?title=Isandlwana&oldid=1392721211"
+    },
+    "read": "[ísanˈdɮwáːna]",
+    "grade": "T",
+    "note": "The article's own sound spelling for the hill. For the voice only. Checked against the live page by a second reader.",
+    "role": "claim",
+    "claimed": "2026-12-21"
+  },
+  {
+    "id": "s-zulu-letters",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "How Zulu letters are said",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Wikibooks, Zulu/Appendix B",
+      "part": "Vowels and consonants",
+      "page": "web page",
+      "url": "https://en.wikibooks.org/w/index.php?title=Zulu/Appendix_B&oldid=4470933"
+    },
+    "read": "For letter rules only: i as in 'ease', u as in 'pool', e as in 'bed', o as in 'law', a as in 'ark'.",
+    "grade": 3,
+    "note": "A summary of Wikibooks, Zulu/Appendix B, revision 4470933, not a quote. No page opened says how to say a regiment's name, so the readings in the script are ours, made from these rules, and need a Zulu speaker's ear before the voice is recorded. Grade 3, so the build may not cite it. Left out of the summary: the page gives e a second sound, as in 'bay', and o a second sound, as in 'boat'. Checked against the live page by a second reader: the five sounds are right as far as they go. It is a summary, so there is no quote to confirm.",
+    "role": "claim"
+  },
+  {
+    "id": "u-zulus-lie-down",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "The fire from the line makes the Zulu lie down",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Frances E. Colenso and Edward Durnford, History of the Zulu War and Its Origin (London, Chapman and Hall, 1880)",
+      "part": "Isandhlwana, after Captain Essex, Lieutenant Cochrane and Mr. Brickhill",
+      "page": "p. 285",
+      "url": "https://archive.org/details/historyzuluwara01colegoog"
+    },
+    "read": "The enemy approached to within about 400 yards, the two guns firing case. The heavy fire from the line told so upon the Zulus that they wavered and lay down; they are said to have covered the valley in detached groups to the depth of about three-quarters of a mile.",
+    "grade": 2,
+    "note": "The book's note to these lines names Mr. Brickhill, the interpreter in the camp. It says 'the Zulus', with no regiment and no part of the line. That it was the center is design's reading. OCR '&om' read as 'from'. Read from the page image. Read by one reader only.",
+    "role": "claim",
+    "side": "z",
+    "when": {
+      "day": "1879-01-22",
+      "precision": "order"
+    }
+  },
+  {
+    "id": "c-durnford-rides-line",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "Durnford rides up and down the line at the donga",
+    "kind": "Testimony",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Ian Knight, Was Durnford Abandoned by his Officers?",
+      "part": "Statement by Jabez Molife, quoted by Knight",
+      "page": "web PDF",
+      "url": "https://www.anglozuluwar.com/wp-content/uploads/2023/11/Was-Durnford-Abandoned-by-his-Officers.pdf"
+    },
+    "read": "The Colonel rode up and down our line continuously, encouraging us all, talking and even laughing with us",
+    "grade": "C",
+    "note": "Knight brings the words in as those of 'one of his men, Jabez Molife', at the Nyogane donga. Quoted at second hand: Knight's note gives 'Statement by Jabez Molife, Parliamentary Papers', with no number. The Parliamentary paper was not opened. If the voice uses the line, the word 'continuously' is left out of it. Read by one reader only.",
+    "role": "claim",
+    "pieceId": "b-durnford",
+    "side": "b",
+    "when": {
+      "day": "1879-01-22",
+      "precision": "order"
+    },
+    "claimant": "Jabez Molife, of the Natal Native Horse",
+    "claimed": "undated in Knight"
+  },
+  {
+    "id": "f-donga-meaning",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "What a donga is",
+    "kind": "Ground",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Bertram Mitford, Through the Zulu Country: Its Battlefields and Its People (London, Kegan Paul, Trench, 1883)",
+      "part": "Mitford's own footnote",
+      "page": "p. 90, footnote",
+      "url": "https://archive.org/details/throughzulucoun01mitfgoog"
+    },
+    "read": "These dongas are rifts in the ground caused by heavy rains, and varying in depth from two to fifty feet.",
+    "grade": 2,
+    "note": "Mitford writes of dongas in general, not of this one. Read from the page image. Read by one reader only.",
+    "role": "ground"
+  },
+  {
+    "id": "n-zulu-mitford",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "Zulu army, a warrior of the uMbonambi",
+    "kind": "Testimony",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Bertram Mitford, Through the Zulu Country: Its Battlefields and Its People (London, Kegan Paul, Trench, 1883)",
+      "part": "Narrative of a warrior of the Umbonambi",
+      "page": "p. 89",
+      "url": "https://archive.org/details/throughzulucoun01mitfgoog"
+    },
+    "read": "Several days before the fight we started from Undini, eight regiments strong (about 25,000 men).",
+    "grade": "C",
+    "note": "It sets the top of the range in The Camp 12. The account came through an interpreter. Read from the page image. Read by one reader only.",
+    "claim_group": "zulu-strength",
+    "role": "number",
+    "claimant": "A warrior of the uMbonambi, told to Bertram Mitford",
+    "claimed": "undated; Mitford traveled in 1882"
+  },
+  {
+    "id": "u-partition",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "The kingdom is divided",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, operations after Ulundi",
+      "page": "p. 121",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "The total abolition of the military system, and the partition of the country into a number of independent chieftainships, were also announced,",
+    "grade": 2,
+    "note": "This is the announcement, on July 19 by the margin. The chiefs signed on September 1, and a note on p. 136 names thirteen of them. OCR 'chieftain- ~\"\"' ships' read as 'chieftainships'. Read from the page image. Read by one reader only.",
+    "role": "claim",
+    "when": {
+      "day": "1879-07-19",
+      "precision": "day"
+    }
+  },
+  {
+    "id": "s-surveyors-thompson",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "Who surveyed the official map, Thompson",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "P. S. Thompson, The Many Battles of Isandlwana: A Transformation in Historiography, Historia 52 (2007), pp. 172-217",
+      "part": "The British line",
+      "page": "p. 197",
+      "url": "https://upjournals.up.ac.za/index.php/historia/article/download/1244/1143/4792"
+    },
+    "read": "The official map is based on one or possibly two careful topographical surveys, dated November 1879 (one by Captain Anstey, R.E., and Lieutenant Penrose, R.E., and the other by Lieutenant Mainwaring, 2/24th)",
+    "grade": "R",
+    "note": "The sheet itself names Anstey and Porter for the triangulation (row s-plate-iv-surveyors). Read by one reader only.",
+    "role": "person",
+    "scholar": "P. S. Thompson",
+    "work": "The Many Battles of Isandlwana"
+  },
+  {
+    "id": "u-durnford-watercourse-thompson",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "Durnford's watercourse, text against map",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "The place comes only from words, so there is no coordinate.",
+    "time": null,
+    "source": {
+      "title": "P. S. Thompson, The Many Battles of Isandlwana: A Transformation in Historiography, Historia 52 (2007), pp. 172-217",
+      "part": "The British line",
+      "page": "p. 198",
+      "url": "https://upjournals.up.ac.za/index.php/historia/article/download/1244/1143/4792"
+    },
+    "read": "The Narrative states that Durnford was at the water course in front of the camp, but on the map he is at another one, fully 1 600 yards to the right front of the camp, twice as far out as on any previous map.",
+    "grade": "R",
+    "note": "Bears on row p4-mounted-1pm and on every sentence that shows Durnford at the donga. Read by one reader only.",
+    "role": "claim",
+    "when": {
+      "day": "1879-01-22",
+      "precision": "order"
+    },
+    "scholar": "P. S. Thompson",
+    "work": "The Many Battles of Isandlwana"
+  }
+]

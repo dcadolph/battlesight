@@ -1,0 +1,2067 @@
+{
+ "battleId": "battle-of-isandlwana",
+ "version": 1,
+ "frame": [
+  -28.354,
+  30.66
+ ],
+ "ground": {
+  "low": 1130,
+  "high": 1330,
+  "exaggeration": 1.8,
+  "modern": true,
+  "credit": "Ground: modern relief from Mapzen terrain tiles. Line as surveyed in 1879, placed to about 140 meters. Zulu positions are drawn from the words of the accounts. Motion between them is ours."
+ },
+ "sides": {
+  "b": {
+   "name": "British",
+   "color": "#D8402F"
+  },
+  "z": {
+   "name": "Zulu",
+   "color": "#EADFC2"
+  }
+ },
+ "decisive": "the-horns",
+ "span": "January 22, 1879",
+ "chapters": [
+  {
+   "id": "the-horns",
+   "day": "January 22",
+   "title": "The Horns",
+   "kicker": "Isandlwana · January 22, 1879 · Noon",
+   "clock": [
+    {
+     "at": 0,
+     "text": "January 22 · noon",
+     "row": "t-noon-firing"
+    },
+    {
+     "at": 46200,
+     "text": "January 22 · 12:20 p.m.",
+     "row": "t-retire-heights"
+    },
+    {
+     "at": 97900,
+     "text": "January 22 · about 1 p.m.",
+     "row": "s-plate-iv-line"
+    }
+   ],
+   "endMs": 121600,
+   "sentences": [
+    {
+     "at": 2000,
+     "text": "At noon there is firing in the hills, and the camp turns out."
+    },
+    {
+     "at": 8200,
+     "text": "The Zulu come on in a wide curve, an arm reaching out on each side. Their own accounts call these arms horns."
+    },
+    {
+     "at": 18300,
+     "text": "By the official British count, about ten thousand made the attack."
+    },
+    {
+     "at": 24700,
+     "text": "The right horn runs past the first soldiers in the hills, and does not stop to fight them."
+    },
+    {
+     "at": 33000,
+     "text": "\"We worked round behind Isandlwana, under cover of the long grass,\" said a warrior of the uNokhenke."
+    },
+    {
+     "at": 40800,
+     "text": "They mean to come out on the Neck, behind the camp."
+    },
+    {
+     "at": 46200,
+     "text": "At twenty past twelve the soldiers in the hills are ordered down, to form a line below."
+    },
+    {
+     "at": 55100,
+     "text": "Out on the plain, Durnford has met the left horn. His horsemen ride back, stop, fire, and ride again.",
+     "refs": [
+      {
+       "text": "Durnford",
+       "person": {
+        "name": "Anthony Durnford",
+        "link": "https://en.wikipedia.org/wiki/Anthony_Durnford"
+       }
+      }
+     ]
+    },
+    {
+     "at": 63700,
+     "text": "They drop into a donga, a deep gully cut by the rains, and hold."
+    },
+    {
+     "at": 70500,
+     "text": "\"The colonel rode up and down our line,\" said Jabez Molife, one of his African soldiers, \"encouraging us all.\""
+    },
+    {
+     "at": 79400,
+     "text": "The left horn stops. \"We kept lying down and rising again,\" said Mehlokazulu, who fought there with the iNgobamakhosi."
+    },
+    {
+     "at": 89900,
+     "text": "Between the horns the rest of the army meets rifles and two guns, and goes to ground."
+    },
+    {
+     "at": 97900,
+     "text": "By one o'clock the British stand in one long, thin line, more than two thousand yards of it."
+    },
+    {
+     "at": 106100,
+     "text": "At its right end, on the road, is Lieutenant Pope's company."
+    },
+    {
+     "at": 111400,
+     "text": "This is the line as it was surveyed later that year. It is still holding."
+    }
+   ],
+   "pieces": [
+    {
+     "id": "nokhenke",
+     "name": "uNokhenke",
+     "side": "z",
+     "kind": "mass",
+     "sized": "class",
+     "strength": 2000,
+     "soft": true,
+     "keys": [
+      {
+       "t": 0,
+       "lat": -28.328625,
+       "lon": 30.663062,
+       "face": 215,
+       "len": 500,
+       "depth": 200,
+       "row": "u-nokenke-behind",
+       "ruling": "The row gives the way and the order. The point is ours."
+      },
+      {
+       "t": 22500,
+       "lat": -28.329525,
+       "lon": 30.658469,
+       "face": 190,
+       "len": 500,
+       "depth": 200,
+       "row": "u-nokenke-behind",
+       "ruling": "The row gives the way and the order. The point is ours."
+      },
+      {
+       "t": 26000,
+       "lat": -28.329705,
+       "lon": 30.654284,
+       "face": 180,
+       "len": 500,
+       "depth": 200,
+       "row": "u-nokenke-behind",
+       "ruling": "The row gives the way and the order. The point is ours.",
+       "ease": "linear"
+      },
+      {
+       "t": 29000,
+       "lat": -28.330244,
+       "lon": 30.648465,
+       "face": 190,
+       "len": 500,
+       "depth": 200,
+       "row": "u-nokenke-behind",
+       "ruling": "The row gives the way and the order. The point is ours.",
+       "ease": "linear"
+      },
+      {
+       "t": 32000,
+       "lat": -28.332404,
+       "lon": 30.642647,
+       "face": 225,
+       "len": 500,
+       "depth": 200,
+       "row": "u-nokenke-behind",
+       "ruling": "The row gives the way and the order. The point is ours.",
+       "ease": "linear"
+      },
+      {
+       "t": 35000,
+       "lat": -28.336903,
+       "lon": 30.63938,
+       "face": 262,
+       "len": 500,
+       "depth": 200,
+       "row": "u-nokenke-behind",
+       "ruling": "The row gives the way and the order. The point is ours.",
+       "ease": "linear"
+      },
+      {
+       "t": 38500,
+       "lat": -28.343202,
+       "lon": 30.639278,
+       "face": 275,
+       "len": 500,
+       "depth": 200,
+       "row": "u-nokenke-behind",
+       "ruling": "The row gives the way and the order. The point is ours.",
+       "ease": "linear"
+      },
+      {
+       "t": 42000,
+       "lat": -28.349681,
+       "lon": 30.64132,
+       "face": 295,
+       "len": 500,
+       "depth": 200,
+       "row": "u-nokenke-behind",
+       "ruling": "The row gives the way and the order. The point is ours.",
+       "ease": "linear"
+      },
+      {
+       "t": 45300,
+       "lat": -28.35328,
+       "lon": 30.64428,
+       "face": 318,
+       "len": 500,
+       "depth": 200,
+       "row": "u-nokenke-behind",
+       "ruling": "The row gives the way and the order. The point is ours."
+      },
+      {
+       "t": 60000,
+       "lat": -28.35517,
+       "lon": 30.647444,
+       "face": 340,
+       "len": 500,
+       "depth": 200,
+       "row": "u-nokenke-behind",
+       "ruling": "The row gives the way and the order. The point is ours."
+      }
+     ],
+     "named": [
+      [
+       39600,
+       53700
+      ]
+     ]
+    },
+    {
+     "id": "nodwengu",
+     "name": "uNodwengu",
+     "side": "z",
+     "kind": "mass",
+     "sized": "class",
+     "strength": 2000,
+     "soft": true,
+     "keys": [
+      {
+       "t": 0,
+       "lat": -28.327455,
+       "lon": 30.669187,
+       "face": 240,
+       "len": 600,
+       "depth": 167,
+       "row": "u-zulu-order",
+       "ruling": "The row gives the way and the order. The point is ours."
+      },
+      {
+       "t": 23000,
+       "lat": -28.330064,
+       "lon": 30.665104,
+       "face": 235,
+       "len": 600,
+       "depth": 167,
+       "row": "u-zulu-order",
+       "ruling": "The row gives the way and the order. The point is ours."
+      },
+      {
+       "t": 45000,
+       "lat": -28.330424,
+       "lon": 30.662552,
+       "face": 240,
+       "len": 600,
+       "depth": 167,
+       "row": "u-zulu-order",
+       "ruling": "The row gives the way and the order. The point is ours."
+      },
+      {
+       "t": 60000,
+       "lat": -28.332584,
+       "lon": 30.66,
+       "face": 240,
+       "len": 600,
+       "depth": 167,
+       "row": "u-zulu-order",
+       "ruling": "The row gives the way and the order. The point is ours."
+      },
+      {
+       "t": 88000,
+       "lat": -28.341402,
+       "lon": 30.654284,
+       "face": 264,
+       "len": 600,
+       "depth": 167,
+       "row": "u-zulu-order",
+       "ruling": "The row gives the way and the order. The point is ours."
+      },
+      {
+       "t": 94000,
+       "lat": -28.344372,
+       "lon": 30.653059,
+       "face": 276,
+       "len": 600,
+       "depth": 167,
+       "row": "u-zulu-order",
+       "ruling": "The row gives the way and the order. The point is ours."
+      }
+     ],
+     "named": []
+    },
+    {
+     "id": "khandempemvu",
+     "name": "Khandempemvu",
+     "side": "z",
+     "kind": "mass",
+     "sized": "class",
+     "strength": 4000,
+     "soft": true,
+     "keys": [
+      {
+       "t": 0,
+       "lat": -28.333304,
+       "lon": 30.678997,
+       "face": 235,
+       "len": 1000,
+       "depth": 200,
+       "row": "u-zulu-order",
+       "ruling": "The row gives the way and the order. The point is ours."
+      },
+      {
+       "t": 23000,
+       "lat": -28.336903,
+       "lon": 30.67327,
+       "face": 235,
+       "len": 1000,
+       "depth": 200,
+       "row": "u-zulu-order",
+       "ruling": "The row gives the way and the order. The point is ours."
+      },
+      {
+       "t": 54000,
+       "lat": -28.338523,
+       "lon": 30.669187,
+       "face": 238,
+       "len": 1000,
+       "depth": 200,
+       "row": "u-zulu-order",
+       "ruling": "The row gives the way and the order. The point is ours."
+      },
+      {
+       "t": 88000,
+       "lat": -28.341402,
+       "lon": 30.663062,
+       "face": 252,
+       "len": 1000,
+       "depth": 200,
+       "row": "u-zulu-order",
+       "ruling": "The row gives the way and the order. The point is ours."
+      },
+      {
+       "t": 94000,
+       "lat": -28.342932,
+       "lon": 30.661735,
+       "face": 262,
+       "len": 1000,
+       "depth": 200,
+       "row": "u-zulu-order",
+       "ruling": "The row gives the way and the order. The point is ours."
+      }
+     ],
+     "named": [
+      [
+       89900,
+       121600
+      ]
+     ],
+     "states": [
+      {
+       "kind": "pinned",
+       "from": 93000,
+       "to": 121600,
+       "ramp": 1500,
+       "row": "u-zulus-lie-down"
+      }
+     ]
+    },
+    {
+     "id": "mbonambi",
+     "name": "uMbonambi",
+     "side": "z",
+     "kind": "mass",
+     "sized": "class",
+     "strength": 3000,
+     "soft": true,
+     "keys": [
+      {
+       "t": 0,
+       "lat": -28.340053,
+       "lon": 30.68654,
+       "face": 215,
+       "len": 900,
+       "depth": 167,
+       "row": "u-mbonambi-center",
+       "ruling": "The row gives the way and the order. The point is ours."
+      },
+      {
+       "t": 23000,
+       "lat": -28.343652,
+       "lon": 30.681947,
+       "face": 215,
+       "len": 900,
+       "depth": 167,
+       "row": "u-mbonambi-center",
+       "ruling": "The row gives the way and the order. The point is ours."
+      },
+      {
+       "t": 54000,
+       "lat": -28.345452,
+       "lon": 30.677864,
+       "face": 212,
+       "len": 900,
+       "depth": 167,
+       "row": "u-mbonambi-center",
+       "ruling": "The row gives the way and the order. The point is ours."
+      },
+      {
+       "t": 88000,
+       "lat": -28.348601,
+       "lon": 30.671024,
+       "face": 208,
+       "len": 900,
+       "depth": 167,
+       "row": "u-mbonambi-center",
+       "ruling": "The row gives the way and the order. The point is ours."
+      },
+      {
+       "t": 94000,
+       "lat": -28.349681,
+       "lon": 30.668166,
+       "face": 208,
+       "len": 900,
+       "depth": 167,
+       "row": "u-mbonambi-center",
+       "ruling": "The row gives the way and the order. The point is ours."
+      }
+     ],
+     "named": [
+      [
+       89900,
+       121600
+      ]
+     ],
+     "states": [
+      {
+       "kind": "pinned",
+       "from": 93000,
+       "to": 121600,
+       "ramp": 1500,
+       "row": "u-zulus-lie-down"
+      }
+     ]
+    },
+    {
+     "id": "ngobamakhosi",
+     "name": "iNgobamakhosi",
+     "side": "z",
+     "kind": "mass",
+     "sized": "class",
+     "strength": 5000,
+     "soft": true,
+     "keys": [
+      {
+       "t": 0,
+       "lat": -28.348961,
+       "lon": 30.693175,
+       "face": 200,
+       "len": 1200,
+       "depth": 208,
+       "row": "c-donga-fire-mehlokazulu",
+       "ruling": "The row gives the way and the order. The point is ours."
+      },
+      {
+       "t": 23000,
+       "lat": -28.350851,
+       "lon": 30.689092,
+       "face": 190,
+       "len": 1200,
+       "depth": 208,
+       "row": "c-donga-fire-mehlokazulu",
+       "ruling": "The row gives the way and the order. The point is ours."
+      },
+      {
+       "t": 54000,
+       "lat": -28.356969,
+       "lon": 30.686948,
+       "face": 180,
+       "len": 1200,
+       "depth": 208,
+       "row": "c-donga-fire-mehlokazulu",
+       "ruling": "The row gives the way and the order. The point is ours."
+      },
+      {
+       "t": 63700,
+       "lat": -28.358859,
+       "lon": 30.681742,
+       "face": 180,
+       "len": 1200,
+       "depth": 208,
+       "row": "c-donga-fire-mehlokazulu",
+       "ruling": "The row gives the way and the order. The point is ours.",
+       "ease": "linear"
+      },
+      {
+       "t": 69600,
+       "lat": -28.359039,
+       "lon": 30.677864,
+       "face": 179,
+       "len": 1200,
+       "depth": 208,
+       "row": "c-donga-fire-mehlokazulu",
+       "ruling": "The row gives the way and the order. The point is ours.",
+       "ease": "linear"
+      },
+      {
+       "t": 79400,
+       "lat": -28.359039,
+       "lon": 30.674291,
+       "face": 177,
+       "len": 1200,
+       "depth": 208,
+       "row": "c-donga-fire-mehlokazulu",
+       "ruling": "The row gives the way and the order. The point is ours."
+      }
+     ],
+     "named": [
+      [
+       86900,
+       88400
+      ],
+      [
+       89900,
+       121600
+      ]
+     ],
+     "states": [
+      {
+       "kind": "pinned",
+       "from": 79400,
+       "to": 121600,
+       "ramp": 1500,
+       "row": "c-donga-fire-mehlokazulu"
+      }
+     ]
+    },
+    {
+     "id": "cavaye",
+     "name": "Cavaye",
+     "side": "b",
+     "kind": "foot",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 0,
+       "lat": -28.33747,
+       "lon": 30.65289,
+       "face": 100,
+       "len": 180,
+       "depth": 22,
+       "row": "p4-cavaye-1215"
+      },
+      {
+       "t": 46400,
+       "lat": -28.33747,
+       "lon": 30.65289,
+       "face": 100,
+       "len": 180,
+       "depth": 22,
+       "row": "p4-cavaye-1215"
+      },
+      {
+       "t": 53300,
+       "lat": -28.34785,
+       "lon": 30.65942,
+       "face": 90,
+       "len": 180,
+       "depth": 22,
+       "row": "p4-cavaye-1pm"
+      }
+     ],
+     "named": [],
+     "states": [
+      {
+       "kind": "fight",
+       "from": 2400,
+       "to": 45000,
+       "row": "u-cavaye-fire"
+      },
+      {
+       "kind": "fight",
+       "from": 89500,
+       "to": 121600,
+       "row": "u-line-engaged"
+      }
+     ]
+    },
+    {
+     "id": "dyson",
+     "name": "",
+     "side": "b",
+     "kind": "foot",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 0,
+       "lat": -28.33889,
+       "lon": 30.64741,
+       "face": 120,
+       "len": 90,
+       "depth": 22,
+       "row": "p4-dyson-1215"
+      },
+      {
+       "t": 46400,
+       "lat": -28.33889,
+       "lon": 30.64741,
+       "face": 120,
+       "len": 90,
+       "depth": 22,
+       "row": "p4-dyson-1215"
+      },
+      {
+       "t": 53300,
+       "lat": -28.34785,
+       "lon": 30.65942,
+       "face": 90,
+       "len": 90,
+       "depth": 22,
+       "row": "p4-cavaye-1pm"
+      }
+     ],
+     "named": [],
+     "states": [
+      {
+       "kind": "fight",
+       "from": 26000,
+       "to": 45000,
+       "row": "u-cavaye-fire"
+      }
+     ],
+     "alpha": [
+      [
+       51500,
+       1
+      ],
+      [
+       53300,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "mostyn",
+     "name": "Mostyn",
+     "side": "b",
+     "kind": "foot",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 2000,
+       "lat": -28.35355,
+       "lon": 30.655509,
+       "face": 0,
+       "len": 60,
+       "depth": 14,
+       "ruling": "Ours. Out of the camp where the companies paraded. The spot is ours."
+      },
+      {
+       "t": 6500,
+       "lat": -28.35355,
+       "lon": 30.657448,
+       "face": 0,
+       "len": 180,
+       "depth": 22,
+       "ruling": "Ours. In front of the camp where the companies paraded. The spot is ours."
+      },
+      {
+       "t": 8200,
+       "lat": -28.35355,
+       "lon": 30.657448,
+       "face": 60,
+       "len": 180,
+       "depth": 22,
+       "ruling": "Ours. In front of the camp where the companies paraded. The spot is ours."
+      },
+      {
+       "t": 24000,
+       "lat": -28.33826,
+       "lon": 30.64973,
+       "face": 95,
+       "len": 180,
+       "depth": 22,
+       "row": "p4-mostyn-1215"
+      },
+      {
+       "t": 46600,
+       "lat": -28.33826,
+       "lon": 30.64973,
+       "face": 95,
+       "len": 180,
+       "depth": 22,
+       "row": "p4-mostyn-1215"
+      },
+      {
+       "t": 53300,
+       "lat": -28.34829,
+       "lon": 30.65724,
+       "face": 95,
+       "len": 180,
+       "depth": 22,
+       "row": "p4-mostyn-1pm"
+      }
+     ],
+     "named": [],
+     "states": [
+      {
+       "kind": "fight",
+       "from": 26000,
+       "to": 45000,
+       "row": "u-cavaye-fire"
+      },
+      {
+       "kind": "fight",
+       "from": 89500,
+       "to": 121600,
+       "row": "u-line-engaged"
+      }
+     ],
+     "alpha": [
+      [
+       1800,
+       0
+      ],
+      [
+       2600,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "younghusband",
+     "name": "Younghusband",
+     "side": "b",
+     "kind": "foot",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 2000,
+       "lat": -28.35175,
+       "lon": 30.655509,
+       "face": 0,
+       "len": 60,
+       "depth": 14,
+       "ruling": "Ours. Out of the camp where the companies paraded. The spot is ours."
+      },
+      {
+       "t": 6500,
+       "lat": -28.35175,
+       "lon": 30.657448,
+       "face": 0,
+       "len": 180,
+       "depth": 22,
+       "ruling": "Ours. In front of the camp where the companies paraded. The spot is ours."
+      },
+      {
+       "t": 46200,
+       "lat": -28.35175,
+       "lon": 30.657448,
+       "face": 0,
+       "len": 180,
+       "depth": 22,
+       "ruling": "Ours. In front of the camp where the companies paraded. The spot is ours."
+      },
+      {
+       "t": 53300,
+       "lat": -28.34872,
+       "lon": 30.65511,
+       "face": 100,
+       "len": 180,
+       "depth": 22,
+       "row": "p4-younghusband-1pm"
+      }
+     ],
+     "named": [],
+     "states": [
+      {
+       "kind": "fight",
+       "from": 97000,
+       "to": 121600,
+       "row": "u-line-engaged"
+      }
+     ],
+     "alpha": [
+      [
+       1800,
+       0
+      ],
+      [
+       2600,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "nnc",
+     "name": "",
+     "side": "b",
+     "kind": "foot",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 0,
+       "lat": -28.33579,
+       "lon": 30.65745,
+       "face": 70,
+       "len": 180,
+       "depth": 22,
+       "row": "p4-nnc-1215"
+      },
+      {
+       "t": 46400,
+       "lat": -28.33579,
+       "lon": 30.65745,
+       "face": 70,
+       "len": 180,
+       "depth": 22,
+       "row": "p4-nnc-1215"
+      },
+      {
+       "t": 53300,
+       "lat": -28.34726,
+       "lon": 30.66156,
+       "face": 45,
+       "len": 180,
+       "depth": 22,
+       "row": "p4-nnc-corner-1pm"
+      }
+     ],
+     "named": [],
+     "states": [
+      {
+       "kind": "fight",
+       "from": 89500,
+       "to": 121600,
+       "row": "u-line-engaged"
+      }
+     ]
+    },
+    {
+     "id": "nnc-rear",
+     "name": "",
+     "side": "b",
+     "kind": "foot",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 0,
+       "lat": -28.35625,
+       "lon": 30.658367,
+       "face": 0,
+       "len": 160,
+       "depth": 40,
+       "ruling": "Ours. Beside the camp where the companies paraded. The spot is ours."
+      },
+      {
+       "t": 46200,
+       "lat": -28.35625,
+       "lon": 30.658367,
+       "face": 0,
+       "len": 160,
+       "depth": 40,
+       "ruling": "Ours. Beside the camp where the companies paraded. The spot is ours."
+      },
+      {
+       "t": 53300,
+       "lat": -28.35485,
+       "lon": 30.66034,
+       "face": 20,
+       "len": 200,
+       "depth": 40,
+       "row": "p4-nnc-rear-1pm"
+      }
+     ],
+     "named": []
+    },
+    {
+     "id": "co-north",
+     "name": "",
+     "side": "b",
+     "kind": "foot",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 2000,
+       "lat": -28.35535,
+       "lon": 30.655509,
+       "face": 0,
+       "len": 60,
+       "depth": 14,
+       "ruling": "Ours. Out of the camp where the companies paraded. The spot is ours."
+      },
+      {
+       "t": 6500,
+       "lat": -28.35535,
+       "lon": 30.657448,
+       "face": 0,
+       "len": 180,
+       "depth": 22,
+       "ruling": "Ours. In front of the camp where the companies paraded. The spot is ours."
+      },
+      {
+       "t": 46200,
+       "lat": -28.35535,
+       "lon": 30.657448,
+       "face": 0,
+       "len": 180,
+       "depth": 22,
+       "ruling": "Ours. In front of the camp where the companies paraded. The spot is ours."
+      },
+      {
+       "t": 53300,
+       "lat": -28.3505,
+       "lon": 30.66173,
+       "face": 20,
+       "len": 180,
+       "depth": 22,
+       "row": "p4-24th-north-1pm"
+      }
+     ],
+     "named": [],
+     "states": [
+      {
+       "kind": "fight",
+       "from": 89500,
+       "to": 121600,
+       "row": "u-line-engaged"
+      }
+     ],
+     "alpha": [
+      [
+       1800,
+       0
+      ],
+      [
+       2600,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "co-south",
+     "name": "",
+     "side": "b",
+     "kind": "foot",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 2000,
+       "lat": -28.357149,
+       "lon": 30.655509,
+       "face": 0,
+       "len": 60,
+       "depth": 14,
+       "ruling": "Ours. Out of the camp where the companies paraded. The spot is ours."
+      },
+      {
+       "t": 6500,
+       "lat": -28.357149,
+       "lon": 30.657448,
+       "face": 0,
+       "len": 180,
+       "depth": 22,
+       "ruling": "Ours. In front of the camp where the companies paraded. The spot is ours."
+      },
+      {
+       "t": 46200,
+       "lat": -28.357149,
+       "lon": 30.657448,
+       "face": 0,
+       "len": 180,
+       "depth": 22,
+       "ruling": "Ours. In front of the camp where the companies paraded. The spot is ours."
+      },
+      {
+       "t": 53300,
+       "lat": -28.35445,
+       "lon": 30.66326,
+       "face": 5,
+       "len": 300,
+       "depth": 16,
+       "row": "p4-24th-south-1pm"
+      }
+     ],
+     "named": [],
+     "states": [
+      {
+       "kind": "fight",
+       "from": 89500,
+       "to": 121600,
+       "row": "u-line-engaged"
+      }
+     ],
+     "alpha": [
+      [
+       1800,
+       0
+      ],
+      [
+       2600,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "pope",
+     "name": "Pope",
+     "side": "b",
+     "kind": "foot",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 2000,
+       "lat": -28.358949,
+       "lon": 30.655509,
+       "face": 0,
+       "len": 60,
+       "depth": 14,
+       "ruling": "Ours. Out of the camp where the companies paraded. The spot is ours."
+      },
+      {
+       "t": 6500,
+       "lat": -28.358949,
+       "lon": 30.657448,
+       "face": 0,
+       "len": 180,
+       "depth": 22,
+       "ruling": "Ours. In front of the camp where the companies paraded. The spot is ours."
+      },
+      {
+       "t": 8200,
+       "lat": -28.358949,
+       "lon": 30.657448,
+       "face": 0,
+       "len": 180,
+       "depth": 22,
+       "ruling": "Ours. In front of the camp where the companies paraded. The spot is ours."
+      },
+      {
+       "t": 21000,
+       "lat": -28.35743,
+       "lon": 30.6639,
+       "face": 0,
+       "len": 180,
+       "depth": 22,
+       "row": "p4-pope-1pm"
+      }
+     ],
+     "named": [
+      [
+       109800,
+       121600
+      ]
+     ],
+     "states": [
+      {
+       "kind": "fight",
+       "from": 106100,
+       "to": 121600,
+       "row": "u-line-engaged"
+      }
+     ],
+     "alpha": [
+      [
+       1800,
+       0
+      ],
+      [
+       2600,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "troop-a",
+     "name": "",
+     "side": "b",
+     "kind": "horse",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 0,
+       "lat": -28.359759,
+       "lon": 30.686132,
+       "face": 0,
+       "len": 200,
+       "depth": 24,
+       "row": "u-durnford-out",
+       "ruling": "The row has alternate troops firing as they go. The stops are ours."
+      },
+      {
+       "t": 54700,
+       "lat": -28.359759,
+       "lon": 30.681028,
+       "face": 0,
+       "len": 200,
+       "depth": 24,
+       "row": "u-durnford-out",
+       "ruling": "The row has alternate troops firing as they go. The stops are ours."
+      },
+      {
+       "t": 56600,
+       "lat": -28.359759,
+       "lon": 30.681028,
+       "face": 0,
+       "len": 200,
+       "depth": 24,
+       "row": "u-durnford-out",
+       "ruling": "The row has alternate troops firing as they go. The stops are ours."
+      },
+      {
+       "t": 58400,
+       "lat": -28.359759,
+       "lon": 30.676741,
+       "face": 0,
+       "len": 200,
+       "depth": 24,
+       "row": "u-durnford-out",
+       "ruling": "The row has alternate troops firing as they go. The stops are ours."
+      },
+      {
+       "t": 60400,
+       "lat": -28.359759,
+       "lon": 30.676741,
+       "face": 0,
+       "len": 200,
+       "depth": 24,
+       "row": "u-durnford-out",
+       "ruling": "The row has alternate troops firing as they go. The stops are ours."
+      },
+      {
+       "t": 62400,
+       "lat": -28.359759,
+       "lon": 30.672453,
+       "face": 0,
+       "len": 200,
+       "depth": 24,
+       "row": "u-durnford-out",
+       "ruling": "The row has alternate troops firing as they go. The stops are ours."
+      },
+      {
+       "t": 63600,
+       "lat": -28.359759,
+       "lon": 30.672453,
+       "face": 0,
+       "len": 200,
+       "depth": 24,
+       "row": "u-durnford-out",
+       "ruling": "The row has alternate troops firing as they go. The stops are ours."
+      },
+      {
+       "t": 65400,
+       "lat": -28.359759,
+       "lon": 30.66936,
+       "face": 0,
+       "len": 200,
+       "depth": 24,
+       "row": "u-durnford-out",
+       "ruling": "The row has alternate troops firing as they go. The stops are ours."
+      }
+     ],
+     "named": [],
+     "states": [
+      {
+       "kind": "fight",
+       "from": 55100,
+       "to": 56600,
+       "row": "u-donga-fire-official"
+      },
+      {
+       "kind": "fight",
+       "from": 58500,
+       "to": 60400,
+       "row": "u-donga-fire-official"
+      },
+      {
+       "kind": "fight",
+       "from": 62400,
+       "to": 63600,
+       "row": "u-donga-fire-official"
+      }
+     ],
+     "alpha": [
+      [
+       53400,
+       0
+      ],
+      [
+       54600,
+       1
+      ],
+      [
+       66600,
+       1
+      ],
+      [
+       67800,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "troop-b",
+     "name": "",
+     "side": "b",
+     "kind": "horse",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 0,
+       "lat": -28.361919,
+       "lon": 30.686132,
+       "face": 0,
+       "len": 200,
+       "depth": 24,
+       "row": "u-durnford-out",
+       "ruling": "The row has alternate troops firing as they go. The stops are ours."
+      },
+      {
+       "t": 54000,
+       "lat": -28.361919,
+       "lon": 30.683069,
+       "face": 0,
+       "len": 200,
+       "depth": 24,
+       "row": "u-durnford-out",
+       "ruling": "The row has alternate troops firing as they go. The stops are ours."
+      },
+      {
+       "t": 54900,
+       "lat": -28.361919,
+       "lon": 30.683069,
+       "face": 0,
+       "len": 200,
+       "depth": 24,
+       "row": "u-durnford-out",
+       "ruling": "The row has alternate troops firing as they go. The stops are ours."
+      },
+      {
+       "t": 56600,
+       "lat": -28.361919,
+       "lon": 30.678884,
+       "face": 0,
+       "len": 200,
+       "depth": 24,
+       "row": "u-durnford-out",
+       "ruling": "The row has alternate troops firing as they go. The stops are ours."
+      },
+      {
+       "t": 58500,
+       "lat": -28.361919,
+       "lon": 30.678884,
+       "face": 0,
+       "len": 200,
+       "depth": 24,
+       "row": "u-durnford-out",
+       "ruling": "The row has alternate troops firing as they go. The stops are ours."
+      },
+      {
+       "t": 60400,
+       "lat": -28.361919,
+       "lon": 30.674597,
+       "face": 0,
+       "len": 200,
+       "depth": 24,
+       "row": "u-durnford-out",
+       "ruling": "The row has alternate troops firing as they go. The stops are ours."
+      },
+      {
+       "t": 62400,
+       "lat": -28.361919,
+       "lon": 30.674597,
+       "face": 0,
+       "len": 200,
+       "depth": 24,
+       "row": "u-durnford-out",
+       "ruling": "The row has alternate troops firing as they go. The stops are ours."
+      },
+      {
+       "t": 65600,
+       "lat": -28.361919,
+       "lon": 30.66936,
+       "face": 0,
+       "len": 200,
+       "depth": 24,
+       "row": "u-durnford-out",
+       "ruling": "The row has alternate troops firing as they go. The stops are ours."
+      }
+     ],
+     "named": [],
+     "states": [
+      {
+       "kind": "fight",
+       "from": 56700,
+       "to": 58500,
+       "row": "u-donga-fire-official"
+      },
+      {
+       "kind": "fight",
+       "from": 60400,
+       "to": 62400,
+       "row": "u-donga-fire-official"
+      }
+     ],
+     "alpha": [
+      [
+       53400,
+       0
+      ],
+      [
+       54600,
+       1
+      ],
+      [
+       66600,
+       1
+      ],
+      [
+       67800,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "donga-men",
+     "name": "Natal Native Horse",
+     "side": "b",
+     "kind": "foot",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 0,
+       "lat": -28.3608,
+       "lon": 30.66936,
+       "face": 0,
+       "len": 480,
+       "depth": 22,
+       "row": "p4-mounted-1pm"
+      }
+     ],
+     "named": [
+      [
+       68500,
+       87700
+      ]
+     ],
+     "states": [
+      {
+       "kind": "fight",
+       "from": 67800,
+       "to": 121600,
+       "row": "u-donga-fire-official"
+      }
+     ],
+     "alpha": [
+      [
+       66400,
+       0
+      ],
+      [
+       67600,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "durnford",
+     "name": "",
+     "side": "b",
+     "kind": "staff",
+     "sized": "class",
+     "keys": [
+      {
+       "t": 0,
+       "lat": -28.360839,
+       "lon": 30.683478,
+       "face": 0,
+       "len": 34,
+       "depth": 26,
+       "row": "c-durnford-rides-line",
+       "ruling": "Behind his line, up and down it. The spots are ours."
+      },
+      {
+       "t": 54700,
+       "lat": -28.360839,
+       "lon": 30.680518,
+       "face": 0,
+       "len": 34,
+       "depth": 26,
+       "row": "c-durnford-rides-line",
+       "ruling": "Behind his line, up and down it. The spots are ours."
+      },
+      {
+       "t": 65000,
+       "lat": -28.3608,
+       "lon": 30.668033,
+       "face": 0,
+       "len": 34,
+       "depth": 26,
+       "row": "c-durnford-rides-line",
+       "ruling": "Behind his line, up and down it. The spots are ours."
+      },
+      {
+       "t": 70500,
+       "lat": -28.3608,
+       "lon": 30.668033,
+       "face": 0,
+       "len": 34,
+       "depth": 26,
+       "row": "c-durnford-rides-line",
+       "ruling": "Behind his line, up and down it. The spots are ours."
+      },
+      {
+       "t": 73200,
+       "lat": -28.35891,
+       "lon": 30.668033,
+       "face": 0,
+       "len": 34,
+       "depth": 26,
+       "row": "c-durnford-rides-line",
+       "ruling": "Behind his line, up and down it. The spots are ours."
+      },
+      {
+       "t": 77600,
+       "lat": -28.36269,
+       "lon": 30.668033,
+       "face": 0,
+       "len": 34,
+       "depth": 26,
+       "row": "c-durnford-rides-line",
+       "ruling": "Behind his line, up and down it. The spots are ours."
+      },
+      {
+       "t": 79400,
+       "lat": -28.3608,
+       "lon": 30.668033,
+       "face": 0,
+       "len": 34,
+       "depth": 26,
+       "row": "c-durnford-rides-line",
+       "ruling": "Behind his line, up and down it. The spots are ours."
+      }
+     ],
+     "alpha": [
+      [
+       53400,
+       0
+      ],
+      [
+       54600,
+       1
+      ]
+     ],
+     "named": []
+    }
+   ],
+   "fixtures": [
+    {
+     "id": "line",
+     "role": "held",
+     "side": "b",
+     "line": [
+      [
+       -28.34872,
+       30.65511
+      ],
+      [
+       -28.34829,
+       30.65724
+      ],
+      [
+       -28.34785,
+       30.65942
+      ],
+      [
+       -28.34726,
+       30.66156
+      ],
+      [
+       -28.34953,
+       30.66051
+      ],
+      [
+       -28.3505,
+       30.66173
+      ],
+      [
+       -28.35445,
+       30.66326
+      ],
+      [
+       -28.35743,
+       30.6639
+      ]
+     ],
+     "row": "s-plate-iv-line",
+     "states": [
+      {
+       "kind": "forming",
+       "from": 97900,
+       "to": 99900,
+       "row": "s-plate-iv-line"
+      }
+     ]
+    }
+   ],
+   "places": [
+    {
+     "at": [
+      -28.352688,
+      30.651321
+     ],
+     "text": "Isandlwana",
+     "size": 15,
+     "labels": [
+      [
+       1000,
+       23300
+      ],
+      [
+       24300,
+       53700
+      ],
+      [
+       89500,
+       121600
+      ]
+     ]
+    },
+    {
+     "at": [
+      -28.35424,
+      30.65475
+     ],
+     "text": "The camp",
+     "size": 13,
+     "labels": [
+      [
+       1000,
+       23300
+      ],
+      [
+       24300,
+       53700
+      ],
+      [
+       89500,
+       121600
+      ]
+     ]
+    },
+    {
+     "at": [
+      -28.35667,
+      30.65211
+     ],
+     "text": "The Neck",
+     "size": 13,
+     "labels": [
+      [
+       1000,
+       23300
+      ],
+      [
+       24300,
+       53700
+      ],
+      [
+       89500,
+       121600
+      ]
+     ]
+    },
+    {
+     "at": [
+      -28.35314,
+      30.67851
+     ],
+     "text": "Conical hill",
+     "size": 12,
+     "labels": [
+      [
+       54700,
+       87700
+      ]
+     ]
+    },
+    {
+     "at": [
+      -28.365029,
+      30.669972
+     ],
+     "text": "The donga",
+     "size": 12.5,
+     "labels": [
+      [
+       65400,
+       87700
+      ]
+     ]
+    }
+   ],
+   "guns": [
+    {
+     "id": "guns-noon",
+     "side": "b",
+     "at": [
+      -28.350005,
+      30.658806
+     ],
+     "face": 60,
+     "row": "u-guns-noon",
+     "ruling": "400 yards from the camp by the row. The spot is ours.",
+     "come": [
+      2400,
+      7000
+     ],
+     "gone": [
+      84000,
+      87000
+     ],
+     "from": [
+      -28.35364,
+      30.655713
+     ],
+     "to": [
+      -28.34953,
+      30.66051
+     ]
+    },
+    {
+     "id": "guns-one",
+     "side": "b",
+     "at": [
+      -28.34953,
+      30.66051
+     ],
+     "face": 50,
+     "row": "p4-guns-1pm",
+     "come": [
+      84000,
+      87000
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "id": "durnford-mark",
+     "kind": "post",
+     "at": [
+      -28.3608,
+      30.66936
+     ],
+     "piece": "durnford",
+     "t": 54600,
+     "label": "Durnford",
+     "labels": [
+      [
+       54700,
+       87700
+      ]
+     ],
+     "row": "u-durnford-out",
+     "person": {
+      "name": "Anthony Durnford",
+      "link": "https://en.wikipedia.org/wiki/Anthony_Durnford"
+     }
+    }
+   ],
+   "groups": [
+    {
+     "id": "durnford-line",
+     "name": "Durnford",
+     "pieces": [
+      "donga-men"
+     ],
+     "named": [
+      [
+       89500,
+       121600
+      ]
+     ]
+    },
+    {
+     "id": "first24",
+     "name": "24th Regiment",
+     "pieces": [
+      "younghusband",
+      "mostyn",
+      "co-north",
+      "co-south",
+      "pope"
+     ],
+     "named": [
+      [
+       2000,
+       8200
+      ]
+     ]
+    },
+    {
+     "id": "heights",
+     "name": "24th Regiment",
+     "pieces": [
+      "mostyn",
+      "cavaye",
+      "dyson"
+     ],
+     "named": [
+      [
+       27200,
+       53700
+      ]
+     ]
+    },
+    {
+     "id": "line24",
+     "name": "24th Regiment",
+     "pieces": [
+      "co-north",
+      "co-south"
+     ],
+     "named": [
+      [
+       89900,
+       121600
+      ]
+     ]
+    },
+    {
+     "id": "right-horn",
+     "name": "Right horn",
+     "pieces": [
+      "nokhenke"
+     ],
+     "named": [
+      [
+       17000,
+       23300
+      ],
+      [
+       24700,
+       32200
+      ]
+     ]
+    },
+    {
+     "id": "left-horn",
+     "name": "Left horn",
+     "pieces": [
+      "ngobamakhosi"
+     ],
+     "named": [
+      [
+       17000,
+       23300
+      ],
+      [
+       58500,
+       81600
+      ]
+     ]
+    },
+    {
+     "id": "horsemen",
+     "name": "Natal Native Horse",
+     "pieces": [
+      "troop-a",
+      "troop-b"
+     ],
+     "named": [
+      [
+       59700,
+       66600
+      ]
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "kind": "gunfire",
+     "gun": "guns-noon",
+     "from": 12000,
+     "every": 2600,
+     "count": 4
+    },
+    {
+     "kind": "gunfire",
+     "gun": "guns-one",
+     "from": 89900,
+     "every": 1700,
+     "count": 19
+    },
+    {
+     "kind": "fire",
+     "weapon": "musket",
+     "piece": "donga-men",
+     "target": "ngobamakhosi",
+     "from": 70500,
+     "ms": 50000,
+     "row": "u-donga-fire-official"
+    },
+    {
+     "kind": "fire",
+     "weapon": "musket",
+     "piece": "nnc",
+     "target": "khandempemvu",
+     "from": 98000,
+     "ms": 23000,
+     "row": "u-line-engaged"
+    },
+    {
+     "kind": "fire",
+     "weapon": "musket",
+     "piece": "co-north",
+     "target": "mbonambi",
+     "from": 90000,
+     "ms": 31000,
+     "row": "u-line-engaged"
+    },
+    {
+     "kind": "smoke",
+     "route": [
+      [
+       -28.34872,
+       30.65511
+      ],
+      [
+       -28.34829,
+       30.65724
+      ],
+      [
+       -28.34785,
+       30.65942
+      ],
+      [
+       -28.34726,
+       30.66156
+      ]
+     ],
+     "from": 111400,
+     "ms": 10200,
+     "row": "u-line-engaged"
+    }
+   ],
+   "note": "Sources disagree. The survey sets Durnford farther out than the official account, which has him at the watercourse in front of the camp. The uNokhenke warrior spoke to Bertram Mitford. Mehlokazulu spoke as a captive after the war. Jabez Molife rode with Durnford and is quoted by Ian Knight. Each Zulu body is sized by a round count for its regiment, 50 square meters a person, which is our figure.",
+   "camera": {
+    "views": {
+     "open": {
+      "top": {
+       "c": [
+        30.669697,
+        -28.346351
+       ],
+       "z": 13.5,
+       "p": 0,
+       "b": 0,
+       "nc": [
+        30.671229,
+        -28.347701
+       ],
+       "n": 0.72
+      },
+      "tilt": {
+       "c": [
+        30.669697,
+        -28.346351
+       ],
+       "z": 13.5,
+       "p": 40,
+       "b": 0,
+       "nc": [
+        30.671229,
+        -28.347701
+       ],
+       "n": 0.72
+      }
+     },
+     "curve": {
+      "top": {
+       "c": [
+        30.669697,
+        -28.346981
+       ],
+       "z": 13.75,
+       "p": 0,
+       "b": 0,
+       "nc": [
+        30.671229,
+        -28.346801
+       ],
+       "n": 0.84
+      },
+      "tilt": {
+       "c": [
+        30.669697,
+        -28.346981
+       ],
+       "z": 13.75,
+       "p": 40,
+       "b": 0,
+       "nc": [
+        30.671229,
+        -28.346801
+       ],
+       "n": 0.84
+      }
+     },
+     "west": {
+      "top": {
+       "c": [
+        30.651834,
+        -28.346531
+       ],
+       "z": 14.27,
+       "p": 0,
+       "b": 0,
+       "nc": [
+        30.649282,
+        -28.346801
+       ],
+       "n": 0.88
+      },
+      "tilt": {
+       "c": [
+        30.651834,
+        -28.346531
+       ],
+       "z": 14.27,
+       "p": 40,
+       "b": 0,
+       "nc": [
+        30.649282,
+        -28.346801
+       ],
+       "n": 0.88
+      }
+     },
+     "donga": {
+      "top": {
+       "c": [
+        30.670208,
+        -28.357149
+       ],
+       "z": 14.4,
+       "p": 0,
+       "b": 0,
+       "nc": [
+        30.671739,
+        -28.356699
+       ],
+       "n": 0.95
+      },
+      "tilt": {
+       "c": [
+        30.670208,
+        -28.357149
+       ],
+       "z": 14.4,
+       "p": 40,
+       "b": 0,
+       "nc": [
+        30.671739,
+        -28.356699
+       ],
+       "n": 0.95
+      }
+     },
+     "whole": {
+      "top": {
+       "c": [
+        30.661735,
+        -28.35346
+       ],
+       "z": 14.17,
+       "p": 0,
+       "b": 0,
+       "nc": [
+        30.661735,
+        -28.35481
+       ],
+       "n": 0.93
+      },
+      "tilt": {
+       "c": [
+        30.661735,
+        -28.35481
+       ],
+       "z": 14.38,
+       "p": 40,
+       "b": 0,
+       "nc": [
+        30.661735,
+        -28.35481
+       ],
+       "n": 0.93
+      }
+     }
+    },
+    "beats": [
+     {
+      "view": "open",
+      "t": 0
+     },
+     {
+      "view": "curve",
+      "from": 1800,
+      "to": 5000
+     },
+     {
+      "view": "west",
+      "from": 22900,
+      "to": 24700
+     },
+     {
+      "view": "donga",
+      "from": 53300,
+      "to": 55100
+     },
+     {
+      "view": "whole",
+      "from": 87300,
+      "to": 89900
+     }
+    ],
+    "tilt": [
+     {
+      "in": [
+       0,
+       1
+      ],
+      "out": [
+       121599,
+       121600
+      ]
+     }
+    ],
+    "narrow": 0.8
+   }
+  }
+ ]
+}

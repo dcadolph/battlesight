@@ -710,7 +710,7 @@
      "named": [
       [
        93506,
-       103900
+       97600
       ]
      ],
      "alpha": [
@@ -1049,14 +1049,14 @@
        "ruling": "The hour and the men are in the row. The way is ours, southeast by the reports he marched on."
       },
       {
-       "t": 35318,
-       "lat": -28.362098,
-       "lon": 30.666533,
+       "t": 37100,
+       "lat": -28.371225,
+       "lon": 30.6734,
        "face": -45,
        "len": 180,
        "depth": 22,
        "row": "t-chelmsford-leaves",
-       "ease": "inout",
+       "ease": "march",
        "ruling": "The hour and the men are in the row. The way is ours, southeast by the reports he marched on."
       }
      ],
@@ -1071,11 +1071,11 @@
        1
       ],
       [
-       34875,
+       36800,
        1
       ],
       [
-       35984,
+       37150,
        0
       ]
      ]
@@ -1107,14 +1107,14 @@
        "ruling": "The hour and the men are in the row. The way is ours, southeast by the reports he marched on."
       },
       {
-       "t": 35318,
-       "lat": -28.361154,
-       "lon": 30.665461,
+       "t": 37100,
+       "lat": -28.37059,
+       "lon": 30.67268,
        "face": -45,
        "len": 180,
        "depth": 22,
        "row": "t-chelmsford-leaves",
-       "ease": "inout",
+       "ease": "march",
        "ruling": "The hour and the men are in the row. The way is ours, southeast by the reports he marched on."
       }
      ],
@@ -1129,11 +1129,11 @@
        1
       ],
       [
-       34875,
+       36800,
        1
       ],
       [
-       35984,
+       37150,
        0
       ]
      ]
@@ -1165,14 +1165,14 @@
        "ruling": "The hour and the men are in the row. The way is ours, southeast by the reports he marched on."
       },
       {
-       "t": 35318,
-       "lat": -28.360209,
-       "lon": 30.664389,
+       "t": 37100,
+       "lat": -28.369955,
+       "lon": 30.67196,
        "face": -45,
        "len": 180,
        "depth": 22,
        "row": "t-chelmsford-leaves",
-       "ease": "inout",
+       "ease": "march",
        "ruling": "The hour and the men are in the row. The way is ours, southeast by the reports he marched on."
       }
      ],
@@ -1187,11 +1187,11 @@
        1
       ],
       [
-       34875,
+       36800,
        1
       ],
       [
-       35984,
+       37150,
        0
       ]
      ]
@@ -1223,14 +1223,14 @@
        "ruling": "The hour and the men are in the row. The way is ours, southeast by the reports he marched on."
       },
       {
-       "t": 35318,
-       "lat": -28.359264,
-       "lon": 30.663318,
+       "t": 37100,
+       "lat": -28.36932,
+       "lon": 30.67124,
        "face": -45,
        "len": 180,
        "depth": 22,
        "row": "t-chelmsford-leaves",
-       "ease": "inout",
+       "ease": "march",
        "ruling": "The hour and the men are in the row. The way is ours, southeast by the reports he marched on."
       }
      ],
@@ -1245,11 +1245,11 @@
        1
       ],
       [
-       34875,
+       36800,
        1
       ],
       [
-       35984,
+       37150,
        0
       ]
      ]
@@ -1281,14 +1281,14 @@
        "ruling": "The hour and the men are in the row. The way is ours, southeast by the reports he marched on."
       },
       {
-       "t": 35318,
-       "lat": -28.358319,
-       "lon": 30.662246,
+       "t": 37100,
+       "lat": -28.368685,
+       "lon": 30.67052,
        "face": -45,
        "len": 180,
        "depth": 22,
        "row": "t-chelmsford-leaves",
-       "ease": "inout",
+       "ease": "march",
        "ruling": "The hour and the men are in the row. The way is ours, southeast by the reports he marched on."
       }
      ],
@@ -1303,11 +1303,11 @@
        1
       ],
       [
-       34875,
+       36800,
        1
       ],
       [
-       35984,
+       37150,
        0
       ]
      ]
@@ -1339,14 +1339,14 @@
        "ruling": "The hour and the men are in the row. The way is ours, southeast by the reports he marched on."
       },
       {
-       "t": 35318,
-       "lat": -28.357374,
-       "lon": 30.661174,
+       "t": 37100,
+       "lat": -28.36805,
+       "lon": 30.6698,
        "face": -45,
        "len": 180,
        "depth": 22,
        "row": "t-chelmsford-leaves",
-       "ease": "inout",
+       "ease": "march",
        "ruling": "The hour and the men are in the row. The way is ours, southeast by the reports he marched on."
       }
      ],
@@ -1361,11 +1361,11 @@
        1
       ],
       [
-       34875,
+       36800,
        1
       ],
       [
-       35984,
+       37150,
        0
       ]
      ]
@@ -1378,7 +1378,7 @@
      "sized": "class",
      "keys": [
       {
-       "t": 38436,
+       "t": 38700,
        "lat": -28.334654,
        "lon": 30.67327,
        "face": 215,
@@ -1401,11 +1401,11 @@
      "named": [],
      "alpha": [
       [
-       38300,
+       38600,
        0
       ],
       [
-       38708,
+       39000,
        1
       ],
       [
@@ -1427,7 +1427,7 @@
      "sized": "class",
      "keys": [
       {
-       "t": 42461,
+       "t": 41847,
        "lat": -28.337551,
        "lon": 30.667503,
        "face": 235,
@@ -1437,7 +1437,7 @@
        "ruling": "The row puts them on the crest and has them gone again almost at once. The spot is ours."
       },
       {
-       "t": 43358,
+       "t": 43240,
        "lat": -28.337551,
        "lon": 30.667503,
        "face": 235,
@@ -1447,7 +1447,7 @@
        "ruling": "The row puts them on the crest and has them gone again almost at once. The spot is ours."
       },
       {
-       "t": 44408,
+       "t": 44700,
        "lat": -28.336111,
        "lon": 30.668303,
        "face": 235,
@@ -1459,25 +1459,25 @@
      ],
      "named": [
       [
-       42468,
-       43872
+       41900,
+       44200
       ]
      ],
      "alpha": [
       [
-       42461,
+       41847,
        0
       ],
       [
-       42760,
+       42147,
        1
       ],
       [
-       43457,
+       43700,
        1
       ],
       [
-       44005,
+       44300,
        0
       ]
      ]
@@ -2359,9 +2359,29 @@
        "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
       },
       {
-       "t": 66601,
+       "t": 60400,
        "lat": -28.358769,
        "lon": 30.658469,
+       "face": 0,
+       "len": 34,
+       "depth": 26,
+       "row": "u-durnford-arrives",
+       "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
+      },
+      {
+       "t": 62200,
+       "lat": -28.3614,
+       "lon": 30.659,
+       "face": 0,
+       "len": 34,
+       "depth": 26,
+       "row": "u-durnford-arrives",
+       "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
+      },
+      {
+       "t": 66601,
+       "lat": -28.3614,
+       "lon": 30.659,
        "face": 0,
        "len": 34,
        "depth": 26,
@@ -2520,14 +2540,14 @@
      "size": 14,
      "labels": [
       [
-       1200,
+       6100,
        15410
       ]
      ]
     },
     {
      "at": [
-      -28.3549,
+      -28.3515,
       30.650507
      ],
      "text": "Isandlwana",
@@ -2535,10 +2555,10 @@
      "labels": [
       [
        21786,
-       36466
+       37150
       ],
       [
-       38300,
+       38800,
        44478
       ],
       [
@@ -2547,10 +2567,10 @@
       ],
       [
        62200,
-       72534
+       74034
       ],
       [
-       74600,
+       75900,
        103900
       ]
      ]
@@ -2568,7 +2588,7 @@
        27747
       ],
       [
-       38300,
+       38800,
        44478
       ],
       [
@@ -2577,7 +2597,7 @@
       ],
       [
        62200,
-       72534
+       74034
       ]
      ]
     },
@@ -2591,28 +2611,25 @@
      "labels": [
       [
        28259,
-       36466
+       37150
       ]
      ],
      "wideLabel": true
     },
     {
      "at": [
-      -28.35667,
+      -28.3555,
       30.65211
      ],
      "text": "The Neck",
      "size": 13,
      "labels": [
       [
-       24500,
-       27619
-      ],
-      [
        45631,
        60408
       ]
-     ]
+     ],
+     "wideLabel": true
     },
     {
      "at": [
@@ -2623,12 +2640,12 @@
      "size": 12,
      "labels": [
       [
-       38300,
+       38800,
        44478
       ],
       [
        62200,
-       72534
+       74034
       ]
      ],
      "wideLabel": true
@@ -2643,19 +2660,19 @@
       30.658469
      ],
      "piece": "durnford",
-     "t": 46616,
+     "t": 47250,
      "label": "Durnford",
      "labels": [
       [
-       47224,
+       47400,
        55073
       ],
       [
        62200,
-       72534
+       74034
       ],
       [
-       74600,
+       75900,
        103900
       ]
      ],
@@ -2678,7 +2695,7 @@
      "named": [
       [
        31427,
-       36204
+       36700
       ]
      ]
     },
@@ -3051,8 +3068,8 @@
      },
      {
       "view": "general",
-      "from": 36200,
-      "to": 38200
+      "from": 36900,
+      "to": 38700
      },
      {
       "view": "camp",
@@ -3066,8 +3083,8 @@
      },
      {
       "view": "army",
-      "from": 72400,
-      "to": 74400
+      "from": 73900,
+      "to": 75700
      },
      {
       "view": "army-near",
@@ -3191,6 +3208,29 @@
        "row": "p-zulu-siphezi"
       }
      ]
+    }
+   ],
+   "effects": [
+    {
+     "kind": "smoke",
+     "route": [
+      [
+       -28.3049,
+       30.68935
+      ],
+      [
+       -28.30475,
+       30.69155
+      ],
+      [
+       -28.3046,
+       30.69385
+      ]
+     ],
+     "from": 97100,
+     "ms": 5200,
+     "row": "c-horsemen-mitford",
+     "ruling": "The row has the horsemen fire. Where the smoke lies is ours."
     }
    ]
   },

@@ -1530,9 +1530,10 @@ function drawRoutes(d: Drawer, L: LabelLayer, scene: Scene, ch: Chapter, t: numb
     // head, then beside it and a little down or up, and last farther out on a short line, so
     // columns that meet each keep a name. A head off the stage gets no name, so none is pinned to
     // the edge away from its column. A route with name windows shows it only inside them.
+    // A bare route's name stands one pixel farther, since the plan would count it too near its own line.
     const na = windowAlpha(r.named, t, 500, ch.endMs);
     if (r.name && na > 0.02 && hx >= 0 && hx <= d.W && hy >= 0 && hy <= d.H) {
-      const gap = s + 8, low = (rests[ri] >= 0 ? Math.max(0, hy - by) : 0) + gap, side = s + 6;
+      const gap = s + (r.bare ? 9 : 8), low = (rests[ri] >= 0 ? Math.max(0, hy - by) : 0) + gap, side = s + 6;
       const spots: [number, number, number][] = [[0, low, 0], [0, -gap, 0], [side, 0, 1], [-side, 0, -1], [0, low + ROUTE_LINE_PX, 0], [0, -gap - ROUTE_LINE_PX, 0], ...[ROUTE_NUDGE_PX, -ROUTE_NUDGE_PX].flatMap((v): [number, number, number][] => [[side, v, 1], [-side, v, -1]])];
       // Towns can box a head in, so last a short line runs a little above level between their names.
       const near = ROUTE_NEAR.flatMap(([out, up]) => [1, -1].map((h): [number, number, number] => [h * (gap + out), -up, h]));

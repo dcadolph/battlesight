@@ -76,6 +76,7 @@ var (
 	sceneFireWeapons = []string{"mg", "gun", "indirect", "musket"}
 	// sceneMusketKinds lists the bodies that trade small-arms fire on the musket engine: the line
 	// era's foot and horse, a mass, and the kit's rifle companies and the works they fight.
+	sceneLitKinds    = []string{"foot", "horse"}
 	sceneMusketKinds = []string{"foot", "horse", "mass", "company", "strongpoint"}
 	// sceneMassPersonM2 is the ground each person in a mass may cover, in square meters: 15 where
 	// it sits and waits, and 50, about 7 m from the next, where it comes on or is held by fire.
@@ -289,6 +290,9 @@ func checkTimes(ch Chapter, add adder) {
 				add("S1", ch.ID+"/"+where, "window %d to %d runs backward", w[0], w[1])
 			}
 		}
+	}
+	for _, p := range ch.Pieces {
+		windows(p.ID+" lit", p.Lit)
 	}
 	for _, m := range ch.Marks {
 		in("mark "+m.ID, m.T)
@@ -692,6 +696,9 @@ func checkDeadSentences(ch Chapter, add adder) {
 				starts = append(starts, n[0])
 			}
 		}
+		for _, w := range p.Lit {
+			starts = append(starts, w[0])
+		}
 	}
 	for _, e := range ch.Effects {
 		starts = append(starts, e.T, e.From)
@@ -1057,6 +1064,7 @@ func checkShape(ch Chapter, add adder) {
 			add("S12", where, "a %s has a margin; only a company placed by sector does", p.Kind)
 		}
 		checkMass(where, p, add)
+		checkLit(where, p, add)
 		if !slices.Contains(sceneSized, p.Sized) {
 			add("S12", where, "sized %q is not class or row", p.Sized)
 		}
@@ -1167,6 +1175,19 @@ func checkMass(where string, p Piece, add adder) {
 		if st.Sway != 0 || st.Shards != 0 || st.Firing != nil {
 			add("S12", where, "state %s of a mass has sway, shards, or a firing part, which a line has",
 				st.Kind)
+		}
+	}
+}
+
+// checkLit applies S12 to a piece's bright edge: only a foot or horse body has an edge to light, and
+// each window is long enough to brighten and settle back.
+func checkLit(where string, p Piece, add adder) {
+	if len(p.Lit) > 0 && !slices.Contains(sceneLitKinds, p.Kind) {
+		add("S12", where, "a %s is lit; only %s is", p.Kind, strings.Join(sceneLitKinds, " or "))
+	}
+	for _, w := range p.Lit {
+		if w[1]-w[0] < sceneLitMs {
+			add("S12", where, "lit from %d to %d, under %d ms", w[0], w[1], sceneLitMs)
 		}
 	}
 }

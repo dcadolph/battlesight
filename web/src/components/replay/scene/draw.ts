@@ -17,7 +17,7 @@ import type { Cand, PlanItem } from './lookahead';
 import { drawMass, holdsName, MASS_NAME_INK, nameBehind } from './draw-mass';
 import { clipLine, drawKitEffects, drawKitMovers, drawKitWorks } from './draw-kit';
 import type { KitFrame } from './draw-kit';
-import { alphaAt, clamp, frameOf, gunNow, hash, io, keepsName, lerp, pieceAt, seg, sentenceAt, spring, toLatLon, toXY, windowAlpha } from './engine';
+import { alphaAt, clamp, frameOf, gunNow, hash, io, keepsName, lerp, litAt, pieceAt, seg, sentenceAt, spring, toLatLon, toXY, windowAlpha } from './engine';
 import type { Frame, PieceAt } from './engine';
 import { isKit, kitSize } from './kit';
 import { bandSpots, boxSpots, coveredShare, inFrame, inPoly, labelTries, LEAD_HOLD_MS, leadLine, leadSpots, lineGap, type NameSpot, nearestOn, OWN_SHARE, OWN_SHARE_LIVE, PLACE_SPOTS, placeSpots, ptsBox, readsOwn, RETURN_MS, sameSpot, segHitsBox, segHitsPoly, segsCross, shownShift, type Stand, STAND_PX, standOf, struck, takeSpot, trimLine, type UnitMark, wholeNames } from './leads';
@@ -910,6 +910,17 @@ export class Drawer {
     g.restore();
   }
 
+  /** light strokes a body's whole edge bright, with a glow about it, at a strength from 0 to 1. */
+  light(pts: Outline, a: number): void {
+    if (a <= 0.01) return;
+    const g = this.g;
+    g.save(); g.globalAlpha = a; g.lineJoin = 'round';
+    this.poly([...pts.front, ...pts.rear.slice().reverse()]);
+    g.shadowColor = `rgba(${LIT_EDGE},0.9)`; g.shadowBlur = 9; g.strokeStyle = `rgb(${LIT_EDGE})`; g.lineWidth = LIT_EDGE_PX[this.phone ? 1 : 0];
+    g.stroke();
+    g.restore();
+  }
+
   /** edge strokes an open line of frame points. */
   edge(pts: Pt[], color: string, w: number): void {
     const g = this.g;
@@ -1040,10 +1051,13 @@ function drawTrack(d: Drawer, line: Pt[], share: number): void {
   g.restore();
 }
 
-/** TRENCH_INK is a trench's earth as r, g, b. LIT_MS is how long it takes to brighten to twice that
- * while a sentence speaks of it, and to settle back. */
+/** TRENCH_INK is a trench's earth as r, g, b. It brightens to twice that while a sentence speaks of
+ * it. */
 const TRENCH_INK = [92, 74, 48];
-const LIT_MS = 1000;
+/** LIT_EDGE is the bright edge of a lit body as r, g, b, and LIT_EDGE_PX its width on a desk and on a
+ * phone. */
+const LIT_EDGE = '255,240,196';
+const LIT_EDGE_PX: [number, number] = [3, 1.9];
 
 /** ROAD is the fixture kind of a road of the day lit over the ground's own, and ROAD_PX how wide it
  * draws. */
@@ -1120,7 +1134,7 @@ export function drawGround(d: Drawer, L: LabelLayer, ch: Chapter, t: number, f: 
       d.outlines.push([[x - 7, y - 7], [x + 7, y - 7], [x + 7, y + 6], [x - 7, y + 6]]);
       if (fx.label && la > 0) L.add(d, fx.label, x, y + 18, { serif: true, caps: true, size: 10.5, alpha: la, alts: [-34] }, 1);
     } else if (fx.kind === 'trench' && line.length > 1) {
-      const lit = fx.lit ? io(windowAlpha(fx.lit, t, LIT_MS, ch.endMs)) : 0;
+      const lit = litAt(fx.lit, t, ch.endMs);
       g.save(); g.lineJoin = 'round'; g.lineCap = 'round';
       g.strokeStyle = '#120e08'; g.lineWidth = Math.max(6, 22 * d.ppm); d.poly(line, false); g.stroke();
       g.strokeStyle = `rgb(${TRENCH_INK.map((c) => Math.round(c * (1 + lit))).join(',')})`; g.lineWidth = Math.max(3, 12 * d.ppm); d.poly(line, false); g.stroke();
@@ -1801,7 +1815,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
     if (al <= 0.01) continue;
     const fight = p.states?.find((s) => s.kind === 'fight' && t >= s.from && t < s.to);
     // A body that has re-formed after breaking flashes its front once: the rally.
-    const rally = rallyAt(p, ch.endMs, t);
+    const rally = rallyAt(p, ch.endMs, t), lit = litAt(p.lit, t, ch.endMs);
     if (p.kind === 'mass') {
       const m = massAt(f, p, st, t), pts = massPoints(ch, p, st, m, t, k);
       d.note([...pts.front, ...pts.rear.slice().reverse()], p.side, al);
@@ -1837,6 +1851,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
       d.edge(pts.front, `rgba(207,224,255,${0.85 * al})`, horse ? 1 : 1.4);
       if (fight) d.edge(fight.firing ? bodyPoints(ch, p, st, t, k, ...fight.firing).front : pts.front, `rgba(255,232,170,${al * (0.5 + 0.3 * Math.sin(t / 60 + k))})`, 2.2);
       if (snap > 0) d.edge(pts.front, `rgba(255,255,255,${snap})`, 3);
+      d.light(pts, al * lit);
       if (rally > 0) d.edge(pts.front, `rgba(255,255,255,${al * rally})`, 3);
       continue;
     }
@@ -1861,6 +1876,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
       const pts = bodyPoints(ch, p, st, t, k);
       d.fillBody(pts, fill, al, false, 'c');
       d.edge(pts.front, `rgba(255,217,210,${0.8 * al})`, 1.2);
+      d.light(pts, al * lit);
       if (fight) d.edge(fight.firing ? bodyPoints(ch, p, st, t, k, ...fight.firing).front : pts.front, `rgba(255,232,170,${al * (0.5 + 0.3 * Math.sin(t / 60 + k))})`, 2.2);
       if (rally > 0) d.edge(pts.front, `rgba(255,255,255,${al * rally})`, 3);
     }

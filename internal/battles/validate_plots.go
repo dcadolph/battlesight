@@ -14,7 +14,7 @@ const trackKind = "track"
 // trenchKind is the fixture kind of a line of earthworks.
 const trenchKind = "trench"
 
-// sceneLitMs is the least a trench stays lit: a second to brighten and a second to settle back.
+// sceneLitMs is the least a trench or a body stays lit: a second to brighten and a second to settle back.
 const sceneLitMs = 2000
 
 // roadKind is the fixture kind of a road of the day lit over the ground's own roads.

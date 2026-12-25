@@ -233,6 +233,9 @@ export interface Piece {
   states?: PieceState[];
   /** Windows when the name shows: [from, to], or [from, to, in, out] with its own fades in ms. */
   named?: ([number, number] | [number, number, number, number])[];
+  /** Windows as [from, to] when a foot or horse body's edge draws bright, while the words speak of it
+   * among others. */
+  lit?: [number, number][];
   /** The piece trails a wake from its first key to its body. */
   wake?: boolean;
   /** The picture a kit piece draws, from its kind's set in kit.ts: sherman or sherman-dd for

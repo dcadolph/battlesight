@@ -231,6 +231,9 @@ type Piece struct {
 	// Named holds the windows when the piece's name shows: [from, to], or [from, to, in, out]
 	// with its own fade lengths in ms. A window without them fades 500 ms each way.
 	Named [][]int `json:"named,omitempty"`
+	// Lit holds the windows as [from, to] when a foot or horse body's edge draws bright, while the
+	// words speak of it among others.
+	Lit [][2]int `json:"lit,omitempty"`
 	// Wake reports that the piece trails a wake from its first key to its body.
 	Wake bool `json:"wake,omitempty"`
 	// Art is the picture a kit piece draws, from its kind's set: sherman, sherman-dd, or truck for

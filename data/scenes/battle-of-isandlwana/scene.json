@@ -6657,7 +6657,7 @@
       {
        "t": 21976,
        "lat": -28.339963,
-       "lon": 30.663369,
+       "lon": 30.665,
        "face": 243,
        "len": 64,
        "depth": 46,
@@ -6668,11 +6668,15 @@
        "t": 24451,
        "lat": -28.344012,
        "lon": 30.660919,
-       "face": 243,
+       "face": 180,
        "len": 64,
        "depth": 46,
        "row": "u-biyela",
-       "ruling": "The row has him run down from the hill to his men. The way is ours."
+       "ruling": "The row has him run down from the hill to his men. The way is ours.",
+       "via": [
+        -28.344,
+        30.6652
+       ]
       },
       {
        "t": 26501,

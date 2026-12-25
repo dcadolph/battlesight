@@ -1911,7 +1911,7 @@
        "len": 3,
        "depth": 6,
        "row": "s1-b743",
-       "ruling": "Each tank mark comes off the bow of its craft, which grounds 115 m seaward of the edge, and crawls in to the shallows over 4 s, facing its way; the row says the tanks landed and gives no distance."
+       "ruling": "Each tank mark comes off the bow of its craft, which grounds 115 m seaward of the edge, and crawls in to the shallows over 4 s, facing its way; the row says the tanks landed and gives no distance. Four marks stand for the row's eight tanks, two to a mark, so they do not cover the company that lands among them."
       },
       {
        "t": 29181,
@@ -1970,7 +1970,7 @@
        "len": 3,
        "depth": 6,
        "row": "s1-b743",
-       "ruling": "Each tank mark comes off the bow of its craft, which grounds 115 m seaward of the edge, and crawls in to the shallows over 4 s, facing its way; the row says the tanks landed and gives no distance."
+       "ruling": "Each tank mark comes off the bow of its craft, which grounds 115 m seaward of the edge, and crawls in to the shallows over 4 s, facing its way; the row says the tanks landed and gives no distance. Four marks stand for the row's eight tanks, two to a mark, so they do not cover the company that lands among them."
       },
       {
        "t": 29181,
@@ -2037,7 +2037,7 @@
        "len": 3,
        "depth": 6,
        "row": "s1-b743",
-       "ruling": "Each tank mark comes off the bow of its craft, which grounds 115 m seaward of the edge, and crawls in to the shallows over 4 s, facing its way; the row says the tanks landed and gives no distance."
+       "ruling": "Each tank mark comes off the bow of its craft, which grounds 115 m seaward of the edge, and crawls in to the shallows over 4 s, facing its way; the row says the tanks landed and gives no distance. Four marks stand for the row's eight tanks, two to a mark, so they do not cover the company that lands among them."
       },
       {
        "t": 29181,
@@ -2096,7 +2096,7 @@
        "len": 3,
        "depth": 6,
        "row": "s1-b743",
-       "ruling": "Each tank mark comes off the bow of its craft, which grounds 115 m seaward of the edge, and crawls in to the shallows over 4 s, facing its way; the row says the tanks landed and gives no distance."
+       "ruling": "Each tank mark comes off the bow of its craft, which grounds 115 m seaward of the edge, and crawls in to the shallows over 4 s, facing its way; the row says the tanks landed and gives no distance. Four marks stand for the row's eight tanks, two to a mark, so they do not cover the company that lands among them."
       },
       {
        "t": 29181,
@@ -2868,7 +2868,7 @@
     },
     {
      "id": "f16-lcvp-0",
-     "name": "Company F, 16th",
+     "name": "",
      "side": "us",
      "kind": "craft",
      "sized": "class",
@@ -2877,8 +2877,8 @@
      "keys": [
       {
        "t": 2400,
-       "lat": 49.3662591,
-       "lon": -0.8378495,
+       "lat": 49.3670991,
+       "lon": -0.8417695,
        "face": -95.7,
        "len": 3,
        "depth": 11,
@@ -2886,14 +2886,14 @@
       },
       {
        "t": 67064,
-       "lat": 49.3621856,
-       "lon": -0.8384728,
+       "lat": 49.3630256,
+       "lon": -0.8423928,
        "face": -95.7,
        "len": 3,
        "depth": 11,
        "ease": "linear",
        "row": "s1-f16-text",
-       "ruling": "A craft starts its run 700 m seaward of its landing, on the wave's heading, as the chapter opens at H Hour, and runs in a straight line; no row places a craft before it grounds, and 700 m keeps the run-in in the opening frame beside the bluffs. Two craft stand for a company's boat sections, 200 m apart, so their pictures keep clear water between them at the phone's opening zoom; Company A rode British LCAs, drawn with the kit's LCVP picture, which has no LCA. The kit has no picture of a lowered ramp, so a craft that grounds shows surf at its bow and the company's block forms ahead of it. A craft draws with the kit's picture from above, turned so its bow leads along its run; in frames of the run-in and the Dog Green beat its side picture turned on end read as a sliver, so the side picture is not drawn. Its long side is its true length, or the kit's mark where that is longer, and its beam follows the picture. A strong current ran east along the shore and most boats landed east of their sectors (sentence 4, row s1-g116-text). Every craft of the wave runs in on one rule, its landing's line square to the shore turned 12 degrees east for the set, starting on that line 700 m out, so the wave comes in together, each craft in its own lane in the order it lands, and no two craft cross. No row gives the set's angle or a craft's lane. The rows time only Company A's touch-down (H+6, 0636) in the first wave, due at H Hour. Each other first-wave company is drawn touching down as its sentence begins, a few minutes either side; no row gives those minutes."
+       "ruling": "A craft starts its run 700 m seaward of its landing, on the wave's heading, as the chapter opens at H Hour, and runs in a straight line; no row places a craft before it grounds, and 700 m keeps the run-in in the opening frame beside the bluffs. Two craft stand for a company's boat sections, 200 m apart, so their pictures keep clear water between them at the phone's opening zoom; Company A rode British LCAs, drawn with the kit's LCVP picture, which has no LCA. The kit has no picture of a lowered ramp, so a craft that grounds shows surf at its bow and the company's block forms ahead of it. A craft draws with the kit's picture from above, turned so its bow leads along its run; in frames of the run-in and the Dog Green beat its side picture turned on end read as a sliver, so the side picture is not drawn. Its long side is its true length, or the kit's mark where that is longer, and its beam follows the picture. A strong current ran east along the shore and most boats landed east of their sectors (sentence 4, row s1-g116-text). Every craft of the wave runs in on one rule, its landing's line square to the shore turned 12 degrees east for the set, starting on that line 700 m out, so the wave comes in together, each craft in its own lane in the order it lands, and no two craft cross. No row gives the set's angle or a craft's lane. The rows time only Company A's touch-down (H+6, 0636) in the first wave, due at H Hour. Each other first-wave company is drawn touching down as its sentence begins, a few minutes either side; no row gives those minutes. This company's two craft land 800 m apart, 400 m either side of the block, since the row scatters its sections from the E-3 draw to a thousand yards farther east."
       }
      ],
      "alpha": [
@@ -2904,14 +2904,6 @@
       [
        70564,
        0
-      ]
-     ],
-     "named": [
-      [
-       65864,
-       67564,
-       400,
-       300
       ]
      ]
     },
@@ -2926,8 +2918,8 @@
      "keys": [
       {
        "t": 2400,
-       "lat": 49.3657049,
-       "lon": -0.835316,
+       "lat": 49.3648649,
+       "lon": -0.831396,
        "face": -95.2,
        "len": 3,
        "depth": 11,
@@ -2935,14 +2927,14 @@
       },
       {
        "t": 67064,
-       "lat": 49.3616281,
-       "lon": -0.8358848,
+       "lat": 49.3607881,
+       "lon": -0.8319648,
        "face": -95.2,
        "len": 3,
        "depth": 11,
        "ease": "linear",
        "row": "s1-f16-text",
-       "ruling": "A craft starts its run 700 m seaward of its landing, on the wave's heading, as the chapter opens at H Hour, and runs in a straight line; no row places a craft before it grounds, and 700 m keeps the run-in in the opening frame beside the bluffs. Two craft stand for a company's boat sections, 200 m apart, so their pictures keep clear water between them at the phone's opening zoom; Company A rode British LCAs, drawn with the kit's LCVP picture, which has no LCA. The kit has no picture of a lowered ramp, so a craft that grounds shows surf at its bow and the company's block forms ahead of it. A craft draws with the kit's picture from above, turned so its bow leads along its run; in frames of the run-in and the Dog Green beat its side picture turned on end read as a sliver, so the side picture is not drawn. Its long side is its true length, or the kit's mark where that is longer, and its beam follows the picture. A strong current ran east along the shore and most boats landed east of their sectors (sentence 4, row s1-g116-text). Every craft of the wave runs in on one rule, its landing's line square to the shore turned 12 degrees east for the set, starting on that line 700 m out, so the wave comes in together, each craft in its own lane in the order it lands, and no two craft cross. No row gives the set's angle or a craft's lane. The rows time only Company A's touch-down (H+6, 0636) in the first wave, due at H Hour. Each other first-wave company is drawn touching down as its sentence begins, a few minutes either side; no row gives those minutes."
+       "ruling": "A craft starts its run 700 m seaward of its landing, on the wave's heading, as the chapter opens at H Hour, and runs in a straight line; no row places a craft before it grounds, and 700 m keeps the run-in in the opening frame beside the bluffs. Two craft stand for a company's boat sections, 200 m apart, so their pictures keep clear water between them at the phone's opening zoom; Company A rode British LCAs, drawn with the kit's LCVP picture, which has no LCA. The kit has no picture of a lowered ramp, so a craft that grounds shows surf at its bow and the company's block forms ahead of it. A craft draws with the kit's picture from above, turned so its bow leads along its run; in frames of the run-in and the Dog Green beat its side picture turned on end read as a sliver, so the side picture is not drawn. Its long side is its true length, or the kit's mark where that is longer, and its beam follows the picture. A strong current ran east along the shore and most boats landed east of their sectors (sentence 4, row s1-g116-text). Every craft of the wave runs in on one rule, its landing's line square to the shore turned 12 degrees east for the set, starting on that line 700 m out, so the wave comes in together, each craft in its own lane in the order it lands, and no two craft cross. No row gives the set's angle or a craft's lane. The rows time only Company A's touch-down (H+6, 0636) in the first wave, due at H Hour. Each other first-wave company is drawn touching down as its sentence begins, a few minutes either side; no row gives those minutes. This company's two craft land 800 m apart, 400 m either side of the block, since the row scatters its sections from the E-3 draw to a thousand yards farther east."
       }
      ],
      "alpha": [
@@ -3341,8 +3333,8 @@
      "id": "lbl-dog-green",
      "kind": "label",
      "at": [
-      49.379757,
-      -0.8950324
+      49.3811,
+      -0.8975
      ],
      "label": "Dog Green",
      "labels": [
@@ -3352,7 +3344,7 @@
       ]
      ],
      "row": "s1-a116-text",
-     "ruling": "The label sits on the sector's middle, 330 m seaward of today's high-water line, clear of the beach."
+     "ruling": "The label sits in the sector's western half, toward the draw the words put the company in front of, 330 m seaward of today's high-water line, clear of the beach."
     },
     {
      "id": "lbl-dog-white",
@@ -4760,8 +4752,8 @@
        "p": 0,
        "b": 210,
        "nc": [
-        -0.8817857,
-        49.3731856
+        -0.8806357,
+        49.3726856
        ]
       },
       "tilt": {
@@ -4773,8 +4765,8 @@
        "p": 50,
        "b": 210,
        "nc": [
-        -0.8831295,
-        49.3715115
+        -0.8819795,
+        49.3710115
        ]
       }
      },
@@ -4993,6 +4985,22 @@
       [
        53223,
        65864
+      ]
+     ]
+    },
+    {
+     "id": "f16-boats",
+     "name": "Company F, 16th",
+     "pieces": [
+      "f16-lcvp-0",
+      "f16-lcvp-1"
+     ],
+     "named": [
+      [
+       65864,
+       67564,
+       400,
+       300
       ]
      ]
     }

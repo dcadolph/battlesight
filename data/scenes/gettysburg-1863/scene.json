@@ -1737,7 +1737,10 @@
           "refs": [
             {
               "text": "Lee's",
-              "mark": "lee"
+              "person": {
+                "name": "Robert E. Lee",
+                "link": "https://en.wikipedia.org/wiki/Robert_E._Lee"
+              }
             }
           ]
         },
@@ -1748,10 +1751,7 @@
           "refs": [
             {
               "text": "Lee's",
-              "person": {
-                "name": "Robert E. Lee",
-                "link": "https://en.wikipedia.org/wiki/Robert_E._Lee"
-              }
+              "mark": "lee"
             }
           ]
         },
@@ -2779,11 +2779,11 @@
             39.9375112,
             -77.6612586
           ],
-          "t": 3000,
+          "t": 12000,
           "label": "Lee",
           "labels": [
             [
-              3000,
+              12000,
               42900
             ]
           ],
@@ -2792,7 +2792,8 @@
             "name": "Robert E. Lee",
             "link": "https://en.wikipedia.org/wiki/Robert_E._Lee"
           },
-          "badgeEnds": true
+          "badgeEnds": true,
+          "labelOver": true
         },
         {
           "id": "meade",
@@ -3046,7 +3047,11 @@
               "z": 9.15,
               "p": 0,
               "b": 0,
-              "n": 1
+              "n": 1,
+              "nc": [
+                -77.205,
+                39.893
+              ]
             },
             "tilt": {
               "c": [
@@ -3056,7 +3061,11 @@
               "z": 9.25,
               "p": 40,
               "b": 0,
-              "n": 1
+              "n": 1,
+              "nc": [
+                -77.205,
+                39.835
+              ]
             }
           },
           "west": {
@@ -3068,7 +3077,7 @@
               "z": 10.3,
               "p": 0,
               "b": 0,
-              "n": 1
+              "n": 0.8
             },
             "tilt": {
               "c": [
@@ -3078,7 +3087,7 @@
               "z": 10.35,
               "p": 42,
               "b": 10,
-              "n": 1
+              "n": 0.8
             }
           },
           "west2": {
@@ -3090,7 +3099,7 @@
               "z": 10.4,
               "p": 0,
               "b": 0,
-              "n": 1
+              "n": 0.88
             },
             "tilt": {
               "c": [
@@ -3100,7 +3109,7 @@
               "z": 10.45,
               "p": 42,
               "b": 0,
-              "n": 1
+              "n": 0.88
             }
           },
           "close": {

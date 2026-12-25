@@ -57,7 +57,7 @@
    "side": "r",
    "kind": "horse",
    "behind": "up",
-   "basis": "3,600 horse, spread to 850 m so there is room to skirmish: ours",
+   "basis": "3,600 horse, spread to 850 m so there is room to skirmish: ours. Which way they turn, and which way they run, is ours too",
    "keys": {
     "1": [
      {"t": 80200, "at": [2620, 330], "wide": 850, "deep": 60}
@@ -69,7 +69,13 @@
     ],
     "3": [
      {"t": 0, "at": [2640, 200], "wide": 850, "deep": 60},
-     {"t": 45200, "at": [2660, 230], "wide": 850, "deep": 70},
+     {"t": 28500, "at": [2640, 200], "wide": 850, "deep": 60},
+     {"t": 29900, "at": [2645, 205], "wide": 850, "deep": 60, "turn": -7},
+     {"t": 31300, "at": [2645, 205], "wide": 850, "deep": 60, "turn": -7},
+     {"t": 32700, "at": [2635, 205], "wide": 850, "deep": 60, "turn": 7},
+     {"t": 34200, "at": [2640, 205], "wide": 850, "deep": 60},
+     {"t": 43800, "at": [2640, 205], "wide": 850, "deep": 60},
+     {"t": 46000, "at": [2680, 250], "wide": 820, "deep": 60, "turn": -8},
      {"t": 53000, "at": [3080, 720], "wide": 560, "deep": 60, "turn": -40, "alpha": 0.75},
      {"t": 57500, "at": [3600, 1300], "wide": 300, "deep": 50, "turn": -40, "alpha": 0}
     ]
@@ -158,7 +164,7 @@
    "side": "c",
    "kind": "horse",
    "behind": "down",
-   "basis": "10,000 horse in all (Polybius 3.114). The split is ours",
+   "basis": "10,000 horse in all (Polybius 3.114). The split is ours, and so are the way he rides behind the Romans and how wide he spreads",
    "keys": {
     "2": [
      {"t": 0, "at": [180, -500], "wide": 280, "deep": 95},
@@ -171,10 +177,26 @@
     "3": [
      {"t": 0, "at": [330, 640], "wide": 320, "deep": 100, "turn": 8},
      {"t": 33900, "at": [330, 640], "wide": 320, "deep": 100, "turn": 8},
-     {"t": 40500, "at": [1300, 640], "wide": 340, "deep": 100, "turn": -90},
-     {"t": 43300, "at": [1900, 590], "wide": 340, "deep": 100, "turn": -100},
+     {"t": 34800, "at": [372, 663], "wide": 326, "deep": 100, "turn": -8},
+     {"t": 35700, "at": [507, 710], "wide": 340, "deep": 100, "turn": -56},
+     {"t": 36670, "at": [708, 745], "wide": 340, "deep": 100, "turn": -81},
+     {"t": 37630, "at": [912, 758], "wide": 340, "deep": 100, "turn": -85},
+     {"t": 38600, "at": [1117, 756], "wide": 340, "deep": 100, "turn": -89},
+     {"t": 39570, "at": [1321, 739], "wide": 340, "deep": 100, "turn": -93},
+     {"t": 40530, "at": [1524, 708], "wide": 340, "deep": 100, "turn": -100},
+     {"t": 41500, "at": [1723, 659], "wide": 340, "deep": 100, "turn": -106},
+     {"t": 42400, "at": [1857, 610], "wide": 340, "deep": 100, "turn": -111},
+     {"t": 43300, "at": [1900, 590], "wide": 340, "deep": 100, "turn": -112},
      {"t": 49600, "at": [2060, 480], "wide": 340, "deep": 100, "turn": -130},
-     {"t": 53600, "at": [1620, -120], "wide": 900, "deep": 90, "turn": -172},
+     {"t": 50800, "at": [2060, 480], "wide": 340, "deep": 100, "turn": -130},
+     {"t": 51700, "at": [2041, 437], "wide": 346, "deep": 99, "turn": -135},
+     {"t": 52600, "at": [1953, 328], "wide": 375, "deep": 98, "turn": -151},
+     {"t": 53620, "at": [1786, 196], "wide": 540, "deep": 95, "turn": -174},
+     {"t": 54640, "at": [1616, 70], "wide": 704, "deep": 93, "turn": -191},
+     {"t": 55660, "at": [1460, -74], "wide": 869, "deep": 90, "turn": -189},
+     {"t": 56680, "at": [1336, -247], "wide": 1007, "deep": 86, "turn": -187},
+     {"t": 57700, "at": [1263, -446], "wide": 1139, "deep": 83, "turn": -183},
+     {"t": 58400, "at": [1247, -554], "wide": 1207, "deep": 81, "turn": -181},
      {"t": 59100, "at": [1245, -590], "wide": 1230, "deep": 80, "turn": -180}
     ]
    }
@@ -184,7 +206,7 @@
    "side": "c",
    "kind": "loose-horse",
    "behind": "down",
-   "basis": "as hcav",
+   "basis": "as hcav. When they strike and pull away, and the way they chase, are ours",
    "keys": {
     "2": [
      {"t": 0, "at": [2650, -470], "wide": 900, "deep": 150},
@@ -195,9 +217,13 @@
     ],
     "3": [
      {"t": 0, "at": [2650, 10], "wide": 900, "deep": 170},
-     {"t": 30400, "at": [2660, 80], "wide": 900, "deep": 190},
-     {"t": 37100, "at": [2650, -20], "wide": 900, "deep": 170},
-     {"t": 46500, "at": [2680, 110], "wide": 900, "deep": 170},
+     {"t": 27100, "at": [2650, 10], "wide": 900, "deep": 170},
+     {"t": 28700, "at": [2580, 62], "wide": 900, "deep": 180, "turn": -6},
+     {"t": 30000, "at": [2620, -30], "wide": 900, "deep": 170},
+     {"t": 31700, "at": [2710, 62], "wide": 900, "deep": 180, "turn": 6},
+     {"t": 33200, "at": [2650, -20], "wide": 900, "deep": 170},
+     {"t": 45200, "at": [2650, -20], "wide": 900, "deep": 170},
+     {"t": 47400, "at": [2700, 70], "wide": 880, "deep": 170, "turn": -10},
      {"t": 57500, "at": [3250, 780], "wide": 760, "deep": 210, "turn": -40},
      {"t": 61300, "at": [3900, 1500], "wide": 700, "deep": 200, "turn": -40, "alpha": 0}
     ]
@@ -234,6 +260,30 @@
      {"t": 78300, "at": [1250, -835], "oval": [355, 132]},
      {"t": 79500, "at": [1248, -836], "oval": [296, 118]},
      {"t": 86800, "at": [1248, -836], "oval": [290, 116]}
+    ]
+   }
+  },
+  "hannibal": {
+   "name": "Hannibal",
+   "side": "c",
+   "kind": "staff",
+   "behind": "down",
+   "basis": "In the center (Polybius 3.114, Livy 22.46). How far behind the line is ours, and he keeps that distance",
+   "keys": {
+    "2": [
+     {"t": 0, "at": [810, -790], "wide": 12, "deep": 10},
+     {"t": 6000, "at": [1245, -640], "wide": 12, "deep": 10},
+     {"t": 35800, "at": [1245, -640], "wide": 12, "deep": 10},
+     {"t": 42900, "at": [1245, -390], "wide": 12, "deep": 10},
+     {"t": 78400, "at": [1245, -390], "wide": 12, "deep": 10},
+     {"t": 86900, "at": [1245, -655], "wide": 12, "deep": 10},
+     {"t": 91100, "at": [1245, -1010], "wide": 12, "deep": 10},
+     {"t": 97500, "at": [1245, -1135], "wide": 12, "deep": 10}
+    ],
+    "3": [
+     {"t": 0, "at": [1245, -1135], "wide": 12, "deep": 10},
+     {"t": 9500, "at": [1245, -1135], "wide": 12, "deep": 10},
+     {"t": 13500, "at": [1245, -1160], "wide": 12, "deep": 10}
     ]
    }
   }

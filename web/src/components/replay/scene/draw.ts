@@ -17,6 +17,7 @@ import type { Cand, PlanItem } from './lookahead';
 import { drawFigure } from './draw-loose';
 import { drawFigures, drawMass, figuresAt, holdsName, MASS_EDGE, MASS_NAME_INK, nameBehind } from './draw-mass';
 import { drawRibbon, nameUnder, ribbonInk } from './draw-ribbon';
+import { drawTroops } from './draw-troops';
 import { clipLine, drawKitEffects, drawKitMovers, drawKitWorks } from './draw-kit';
 import type { JoinedMarks, KitFrame } from './draw-kit';
 import { alphaAt, clamp, frameOf, groundOf, gunNow, hash, io, keepsName, lerp, litAt, pieceAt, seg, sentenceAt, spring, toLatLon, toXY, windowAlpha } from './engine';
@@ -24,6 +25,7 @@ import type { Frame, PieceAt } from './engine';
 import { NAME_HALO, nameHalo } from './ground';
 import { isKit, kitSize } from './kit';
 import { bandSpots, behindSpots, besideShift, boxSpots, cornerSpots, coveredShare, handedFrom, inFrame, inPoly, labelTries, LEAD_HOLD_MS, leadLine, leadSpots, lineGap, markSpots, type NameSpot, nearestOn, OWN_SHARE, OWN_SHARE_LIVE, pathHitsBox, PLACE_SPOTS, placeSpots, ptsBox, readsOwn, RETURN_MS, sameSpot, segHitsBox, segHitsPoly, segsCross, shownShift, type Stand, STAND_PX, standOf, struck, takeSpot, tipLine, trimLine, type UnitMark, wholeNames } from './leads';
+import { lookOutline } from './looks';
 import { FRAYED, looseAt } from './loose';
 import { massAt, massPoints } from './mass';
 import { musketDots } from './musket';
@@ -1821,12 +1823,13 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   d.heldGap = heldInk(d.ppm).casing / 2 + 1;
   // A loose group far off stands wider than its ground, and its name and its box go by that.
   for (const p of ch.pieces) if (p.figures) states.set(p.id, figuresAt(d, states.get(p.id)!));
-  // A ribbon stands where its front bends, not at its own place.
-  const ribbons = new Map<string, { at: RibbonAt; body: Outline }>();
+  // A ribbon stands where its front bends, not at its own place, and a body with a look of its own where
+  // that look draws it.
+  const shapes = new Map<string, { at?: RibbonAt; body: Outline }>();
   for (const p of ch.pieces) {
-    if (p.kind !== 'ribbon') continue;
-    const at = ribbonAt(f, p, t), body = outlineOf(p, at, d);
-    ribbons.set(p.id, { at, body });
+    const at = p.kind === 'ribbon' ? ribbonAt(f, p, t) : undefined, body = at ? outlineOf(p, at, d) : lookOutline(p, states.get(p.id)!, d);
+    if (!body) continue;
+    shapes.set(p.id, { at, body });
     states.set(p.id, middleOf(f, body, states.get(p.id)!));
   }
   drawHeldLines(d, L, ch, t, f, states, (side) => sideInk(scene, side));
@@ -1868,7 +1871,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
     const br = brokenAt(p), wa = br !== undefined && t > br ? lerp(0.34, 0.13, seg(t, br, br + 1500)) : 0.34;
     const [walked] = d.cut([s, [hx, hy]]);
     if (!walked) continue;
-    const [a0, a1] = walked, gr = g.createLinearGradient(a0[0], a0[1], a1[0], a1[1]), rgb = p.kind === 'mass' || p.kind === 'ribbon' ? sideInk(scene, p.side).join(',') : routColors(p.side).wake;
+    const [a0, a1] = walked, gr = g.createLinearGradient(a0[0], a0[1], a1[0], a1[1]), rgb = p.kind === 'mass' || shapes.has(p.id) ? sideInk(scene, p.side).join(',') : routColors(p.side).wake;
     gr.addColorStop(0, `rgba(${rgb},0)`); gr.addColorStop(0.3, `rgba(${rgb},${wa * 0.45})`); gr.addColorStop(1, `rgba(${rgb},${wa})`);
     const dx = hx - s[0], dy = hy - s[1], len = Math.hypot(dx, dy), nx = -dy / len, ny = dx / len, L0 = k0.len;
     g.fillStyle = gr;
@@ -1936,7 +1939,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
       if (age < 0 || age > 4200) continue;
       const s0 = pieceAt(f, ch, p, born), u = hash(k * 3 + i) - 0.5, a = (s0.face * Math.PI) / 180, back = s0.depth / 2 + (age / 1000) * 22;
       const [px, py] = d.P(s0.x - Math.cos(a) * back - Math.sin(a) * u * s0.len, s0.y - Math.sin(a) * back + Math.cos(a) * u * s0.len);
-      g.fillStyle = p.kind === 'mass' || p.kind === 'ribbon' ? `rgba(${sideInk(scene, p.side).join(',')},${0.85 * (1 - age / 4200)})` : p.side === 'u' ? `rgba(63,125,232,${0.85 * (1 - age / 4200)})` : `rgba(196,70,56,${0.85 * (1 - age / 4200)})`;
+      g.fillStyle = p.kind === 'mass' || shapes.has(p.id) ? `rgba(${sideInk(scene, p.side).join(',')},${0.85 * (1 - age / 4200)})` : p.side === 'u' ? `rgba(63,125,232,${0.85 * (1 - age / 4200)})` : `rgba(196,70,56,${0.85 * (1 - age / 4200)})`;
       g.beginPath(); g.arc(px, py, d.phone ? 1.8 : 2.4, 0, 7); g.fill();
     }
   });
@@ -1974,12 +1977,14 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
       if (rally > 0) d.edge(pts.front, `rgba(255,255,255,${al * rally})`, 3);
       continue;
     }
-    const ribbon = ribbons.get(p.id);
-    if (ribbon) {
-      d.note([...ribbon.body.front, ...ribbon.body.rear.slice().reverse()], p.side, al);
-      drawRibbon(d, p, ribbon.at, ribbon.body, { ink: ribbonInk(scene.sides[p.side], sideInk(scene, p.side), !!st.surrendered), alpha: st.broken ? al * 0.85 : al, seed: k }, t);
-      d.light(ribbon.body, al * lit);
-      if (rally > 0) d.edge(ribbon.body.front, `rgba(255,255,255,${al * rally})`, 3);
+    const shape = shapes.get(p.id);
+    if (shape) {
+      const look = { ink: ribbonInk(scene.sides[p.side], sideInk(scene, p.side), !!st.surrendered), alpha: st.broken ? al * 0.85 : al, seed: k };
+      d.note([...shape.body.front, ...shape.body.rear.slice().reverse()], p.side, al);
+      if (shape.at) drawRibbon(d, p, shape.at, shape.body, look, t);
+      else drawTroops(d, p, shape.body, look, t);
+      d.light(shape.body, al * lit);
+      if (rally > 0) d.edge(shape.body.front, `rgba(255,255,255,${al * rally})`, 3);
       continue;
     }
     if (p.side === 'u' && !st.broken && !st.surrendered) {
@@ -2067,8 +2072,9 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   // Musketry: smoke along each engaged front away from a wall, carbines thinner than rifles. Of
   // the kit, companies, works, and armor fire this way.
   ch.pieces.forEach((p, n) => {
-    // A mass and a ribbon fight hand to hand, so only the fire its scene cites raises smoke.
-    if (atWall(p) || p.kind === 'mass' || p.kind === 'ribbon' || p.kind === 'craft' || p.kind === 'warship' || p.kind === 'obstacles') return;
+    // A mass, a ribbon, and a body with a look of its own fight hand to hand, so only the fire its scene
+    // cites raises smoke.
+    if (atWall(p) || p.kind === 'mass' || shapes.has(p.id) || p.kind === 'craft' || p.kind === 'warship' || p.kind === 'obstacles') return;
     const horse = p.kind === 'horse';
     for (const s of p.states ?? []) {
       if (s.kind !== 'fight') continue;
@@ -2159,7 +2165,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
     if (!p.name) continue;
     const st = states.get(p.id)!, al = st.alpha * windowAlpha(p.named ?? [], t, 500, ch.endMs);
     if (al <= 0.02 || !keepsName(p, t)) continue;
-    const a = (st.face * Math.PI) / 180, back = st.depth / 2 + 46, bend = ribbons.get(p.id), tag = p.kind === 'mass' || bend ? d.labelBox(p.name, 0, 0, {}) : null;
+    const a = (st.face * Math.PI) / 180, back = st.depth / 2 + 46, bend = shapes.get(p.id), tag = p.kind === 'mass' || bend ? d.labelBox(p.name, 0, 0, {}) : null;
     const [x, y] = tag ? (bend ? nameUnder(d, bend.body, st, tag[2] - tag[0], tag[3] - tag[1]) : nameBehind(d, st, tag[2] - tag[0], tag[3] - tag[1])) : d.P(st.x - Math.cos(a) * back, st.y - Math.sin(a) * back);
     // With no room behind the body, or another unit nearer, it stands farther off on a short line.
     const mid = d.P(st.x, st.y);

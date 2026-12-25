@@ -236,6 +236,9 @@ export type LineKind = 'foot' | 'horse' | 'guns' | 'staff' | 'mass' | 'ribbon';
 export type RibbonGrain = 'files' | 'companies' | 'parts';
 /** The side of a ribbon that its light line shows on, as it faces. */
 export type RibbonFace = 'front' | 'left' | 'right';
+/** How a body draws when its piece asks for more than its kind's plain bar: a body of horse as a bar with
+ * a zigzag along it, whose points become a wedge for each troop up close. */
+export type PieceLook = 'troops';
 /** The 1914 kit's kinds: companies as small bars, armor and trucks, landing craft, warships, strongpoints
  * as their casemates, pillboxes, and pits, and obstacle belts as rows of obstacles. */
 export type KitKind = 'company' | 'armor' | 'craft' | 'warship' | 'strongpoint' | 'obstacles';
@@ -289,6 +292,8 @@ export interface Piece {
   figures?: number;
   /** grain is what a ribbon shows inside its edge. */
   grain?: RibbonGrain;
+  /** look is how a body draws in place of its kind's plain bar. Absent, it draws the bar. */
+  look?: PieceLook;
 }
 
 /** A window in which a piece fights, wavers, breaks, surrenders, burns, or is pinned. States overlap: fight

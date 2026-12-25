@@ -278,6 +278,9 @@ type Piece struct {
 	// Grain is what a ribbon shows inside its edge: files for a close body, companies for companies
 	// in two tones, or parts for a solid body in three.
 	Grain string `json:"grain,omitempty"`
+	// Look is how a body draws in place of its kind's plain bar: troops for a body of horse as a bar
+	// with a zigzag along it, whose points become a wedge for each troop up close. Empty is the bar.
+	Look string `json:"look,omitempty"`
 }
 
 // Key is a piece's place at one time.

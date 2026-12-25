@@ -8,6 +8,7 @@ import { lerp, pieceAt, seg, toLatLon } from './engine.ts';
 import type { Frame } from './engine.ts';
 import { blockDepthPx, blockHalf, isKit, KIT_MARK_DEPTH_PX, kitSize, spanRing } from './kit.ts';
 import type { Project } from './project.ts';
+import { lookOutline } from './looks.ts';
 import { outlineOf, ribbonAt } from './ribbon.ts';
 import type { Chapter, Rig } from './types.ts';
 
@@ -74,8 +75,8 @@ export function unitRings(ch: Chapter, f: Frame, t: number, project: Project, ph
       return [...o.front, ...o.rear.slice().reverse()].map((q) => P(q[0], q[1]));
     };
     const a = P(st.x - 100, st.y), b = P(st.x + 100, st.y), ppm = Math.hypot(b[0] - a[0], b[1] - a[1]) / 200;
-    if (p.kind === 'ribbon') {
-      const o = outlineOf(p, ribbonAt(f, p, t), { P, ppm, phone });
+    const v = { P, ppm, phone }, o = p.kind === 'ribbon' ? outlineOf(p, ribbonAt(f, p, t), v) : lookOutline(p, st, v);
+    if (o) {
       out.push([...o.front, ...o.rear.slice().reverse()].map((q) => P(q[0], q[1])));
       return;
     }

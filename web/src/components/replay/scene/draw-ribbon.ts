@@ -68,7 +68,7 @@ const FILE_PPM: Pt = [0.16, 0.2];
 const FILE_LEVELS = 3;
 
 /** EDGE_PX and LIGHT_PX are how wide the dark edge and the light line draw, on a desk and on a phone. */
-const EDGE_PX: Pt = [2, 1.6];
+export const EDGE_PX: Pt = [2, 1.6];
 const LIGHT_PX: Pt = [2.6, 2];
 /** GIVE_PX is the most a front gives back as it trembles in a fight. */
 const GIVE_PX: Pt = [1.8, 1.2];
@@ -78,7 +78,7 @@ const GIVE_PX: Pt = [1.8, 1.2];
 type Grid = (s: number, v: number) => Pt;
 
 /** gridOf returns a ribbon's grid, with the side it faces trembling while it fights. */
-function gridOf(d: Drawer, body: Outline, p: Piece, r: RibbonAt, seed: number, t: number): Grid {
+export function gridOf(d: Drawer, body: Outline, p: Piece, r: Pick<RibbonAt, 'faces'>, seed: number, t: number): Grid {
   const front = body.front.map(([x, y]) => d.P(x, y)), rear = body.rear.map(([x, y]) => d.P(x, y)), stir = stirAt(p, t) * GIVE_PX[d.phone ? 1 : 0];
   const along = (pts: Pt[], s: number): Pt => {
     const k = Math.min(SLICES - 1, Math.max(0, Math.floor(s * SLICES))), u = s * SLICES - k;
@@ -100,7 +100,7 @@ function gridOf(d: Drawer, body: Outline, p: Piece, r: RibbonAt, seed: number, t
 
 /** Cell is a stretch of a ribbon: its shares along the front and back from it. */
 type Cell = [number, number, number, number];
-const WHOLE: Cell = [0, 1, 0, 1];
+export const WHOLE: Cell = [0, 1, 0, 1];
 
 /** SIDE_STEPS is how many steps the side of a ribbon is drawn in. */
 const SIDE_STEPS = 10;
@@ -116,7 +116,7 @@ function sideOf(at: Grid, [, , v0, v1]: Cell, s: number): Pt[] {
 }
 
 /** ringOf returns a cell's outline. */
-function ringOf(at: Grid, c: Cell): Pt[] {
+export function ringOf(at: Grid, c: Cell): Pt[] {
   return [...acrossOf(at, c, c[2]), ...sideOf(at, c, c[1]).slice(1), ...acrossOf(at, c, c[3]).reverse().slice(1), ...sideOf(at, c, c[0]).reverse().slice(1)];
 }
 

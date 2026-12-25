@@ -1081,7 +1081,7 @@ func checkGroup(ch Chapter, g GroupName, add adder) {
 // key turns about a pivot or bends toward a via but not both, a pivot key lands where the turn
 // puts it, a march leg lasts at least its start, ramp, sway, and stragglers belong to a waver,
 // shards belong to a broken state, a mass covers the ground its strength takes, a ribbon gives the
-// points of its front, and a stop lasts its squash and spring.
+// points of its front, a look goes with its piece's kind, and a stop lasts its squash and spring.
 func checkShape(ch Chapter, add adder) {
 	for _, p := range ch.Pieces {
 		where := ch.ID + "/" + p.ID
@@ -1100,6 +1100,7 @@ func checkShape(ch Chapter, add adder) {
 		}
 		checkMass(where, p, add)
 		checkRibbon(where, p, add)
+		checkLook(where, p, add)
 		if p.Post != "" && p.Kind != "strongpoint" {
 			add("S12", where, "a %s is a part of strongpoint %q; only a work is", p.Kind, p.Post)
 		}
@@ -1678,6 +1679,9 @@ func checkMusket(frame LatLon, rows map[string]SourceRow, ch Chapter, add adder)
 		case !slices.Contains(sceneMusketKinds, a.Kind) || !slices.Contains(sceneMusketKinds, b.Kind):
 			add("S19", where, "musket fire between a %s and a %s, not foot, horse, mass, company, or strongpoint",
 				a.Kind, b.Kind)
+		case a.Look != "" || b.Look != "":
+			add("S19", where, "musket fire between %s and %s, and a body with a look of its own has none",
+				a.ID, b.ID)
 		}
 		checkMusketRow(where, rows, e, add)
 		checkOneWay(where, rows, e, a, add)

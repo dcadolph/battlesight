@@ -649,6 +649,11 @@ func TestValidateMusket(t *testing.T) { //nolint:funlen // Test function.
 			e := musketFire(in)
 			e.Weapon, e.Every, e.OneWay = "gun", 1000, true
 		},
+	}, { // Test 22: S19 musket fire from a body of horse with a look of its own.
+		WantRules: []string{"S19"}, Change: func(in *SceneCheck) {
+			p := &in.Scene.Chapters[0].Pieces[0]
+			p.Kind, p.Look = "horse", "troops"
+		},
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {

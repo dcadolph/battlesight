@@ -7650,11 +7650,11 @@
        1
       ],
       [
-       12557,
+       12990,
        1
       ],
       [
-       13310,
+       13000,
        0
       ]
      ]
@@ -7667,83 +7667,75 @@
      "sized": "class",
      "keys": [
       {
-       "t": 12557,
-       "lat": -28.35963,
-       "lon": 30.668281,
+       "t": 12990,
+       "lat": -28.361904,
+       "lon": 30.668893,
        "face": 0,
+       "len": 230,
+       "depth": 22,
+       "row": "u-troopers-neck",
+       "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
+      },
+      {
+       "t": 13000,
+       "lat": -28.361904,
+       "lon": 30.668893,
+       "face": 0,
+       "len": 230,
+       "depth": 22,
+       "row": "u-troopers-neck",
+       "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
+      },
+      {
+       "t": 15900,
+       "lat": -28.3614,
+       "lon": 30.6615,
+       "face": -8,
        "len": 200,
-       "depth": 24,
+       "depth": 26,
        "row": "u-troopers-neck",
-       "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
+       "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours.",
+       "ease": "march"
       },
       {
-       "t": 13159,
-       "lat": -28.35963,
-       "lon": 30.668281,
-       "face": 180,
-       "len": 200,
-       "depth": 24,
+       "t": 19300,
+       "lat": -28.35643,
+       "lon": 30.653467,
+       "face": -30,
+       "len": 150,
+       "depth": 34,
        "row": "u-troopers-neck",
-       "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
+       "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours.",
+       "ease": "linear"
       },
       {
-       "t": 15041,
-       "lat": -28.359219,
-       "lon": 30.661531,
-       "face": 170,
-       "len": 90,
-       "depth": 60,
+       "t": 19900,
+       "lat": -28.35643,
+       "lon": 30.653467,
+       "face": -30,
+       "len": 150,
+       "depth": 34,
        "row": "u-troopers-neck",
-       "ease": "linear",
-       "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
-      },
-      {
-       "t": 17209,
-       "lat": -28.355935,
-       "lon": 30.653875,
-       "face": 150,
-       "len": 90,
-       "depth": 50,
-       "row": "u-troopers-neck",
-       "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
-      },
-      {
-       "t": 37516,
-       "lat": -28.355935,
-       "lon": 30.653875,
-       "face": 150,
-       "len": 90,
-       "depth": 50,
-       "row": "u-troopers-neck",
-       "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
-      },
-      {
-       "t": 38504,
-       "lat": -28.355935,
-       "lon": 30.653875,
-       "face": 150,
-       "len": 90,
-       "depth": 50,
-       "row": "u-troopers-neck",
-       "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
+       "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours.",
+       "ease": "stop"
       }
      ],
      "named": [],
      "alpha": [
       [
-       12557,
+       12990,
        0
       ],
       [
-       13310,
+       13000,
        1
       ],
       [
-       37516,
+       38340,
        1
       ],
       [
-       38560,
+       38350,
        0
       ]
      ]
@@ -7756,83 +7748,75 @@
      "sized": "class",
      "keys": [
       {
-       "t": 12557,
-       "lat": -28.36197,
-       "lon": 30.668281,
+       "t": 12990,
+       "lat": -28.359656,
+       "lon": 30.668893,
+       "face": 0,
+       "len": 230,
+       "depth": 22,
+       "row": "c-carbineers-stand",
+       "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
+      },
+      {
+       "t": 13000,
+       "lat": -28.359656,
+       "lon": 30.668893,
+       "face": 0,
+       "len": 230,
+       "depth": 22,
+       "row": "c-carbineers-stand",
+       "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
+      },
+      {
+       "t": 15900,
+       "lat": -28.35925,
+       "lon": 30.6615,
        "face": 0,
        "len": 200,
-       "depth": 24,
+       "depth": 26,
        "row": "c-carbineers-stand",
-       "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
+       "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours.",
+       "ease": "march"
       },
       {
-       "t": 13159,
-       "lat": -28.36197,
-       "lon": 30.668281,
-       "face": 180,
-       "len": 200,
-       "depth": 24,
+       "t": 19300,
+       "lat": -28.35508,
+       "lon": 30.654692,
+       "face": 60,
+       "len": 150,
+       "depth": 34,
        "row": "c-carbineers-stand",
-       "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
+       "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours.",
+       "ease": "linear"
       },
       {
-       "t": 15041,
-       "lat": -28.360299,
-       "lon": 30.661531,
-       "face": 170,
-       "len": 90,
-       "depth": 60,
+       "t": 19900,
+       "lat": -28.35508,
+       "lon": 30.654692,
+       "face": 60,
+       "len": 150,
+       "depth": 34,
        "row": "c-carbineers-stand",
-       "ease": "linear",
-       "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
-      },
-      {
-       "t": 17209,
-       "lat": -28.356969,
-       "lon": 30.654284,
-       "face": 150,
-       "len": 90,
-       "depth": 50,
-       "row": "c-carbineers-stand",
-       "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
-      },
-      {
-       "t": 37516,
-       "lat": -28.356969,
-       "lon": 30.654284,
-       "face": 150,
-       "len": 90,
-       "depth": 50,
-       "row": "c-carbineers-stand",
-       "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
-      },
-      {
-       "t": 38504,
-       "lat": -28.356969,
-       "lon": 30.654284,
-       "face": 150,
-       "len": 90,
-       "depth": 50,
-       "row": "c-carbineers-stand",
-       "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
+       "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours.",
+       "ease": "stop"
       }
      ],
      "named": [],
      "alpha": [
       [
-       12557,
+       12990,
        0
       ],
       [
-       13310,
+       13000,
        1
       ],
       [
-       37516,
+       38340,
        1
       ],
       [
-       38560,
+       38350,
        0
       ]
      ]
@@ -7845,7 +7829,17 @@
      "sized": "class",
      "keys": [
       {
-       "t": 37516,
+       "t": 38340,
+       "lat": -28.35643,
+       "lon": 30.653467,
+       "face": 150,
+       "len": 150,
+       "depth": 34,
+       "row": "u-durnford-end-official",
+       "ruling": "The row has men hold together in the camp. The spot is ours."
+      },
+      {
+       "t": 43000,
        "lat": -28.35643,
        "lon": 30.653467,
        "face": 150,
@@ -7853,26 +7847,6 @@
        "depth": 34,
        "row": "u-durnford-end-official",
        "ruling": "The row has men hold together in the camp. The spot is ours."
-      },
-      {
-       "t": 64610,
-       "lat": -28.35643,
-       "lon": 30.653467,
-       "face": 150,
-       "len": 90,
-       "depth": 34,
-       "row": "u-durnford-end-official",
-       "ruling": "The row has men hold together in the camp. The spot is ours."
-      },
-      {
-       "t": 65713,
-       "lat": -28.35643,
-       "lon": 30.653467,
-       "face": 150,
-       "len": 64,
-       "depth": 46,
-       "row": "c-back-to-back-mehlokazulu",
-       "ruling": "The row has them close up, back to back. How close is ours."
       }
      ],
      "named": [],
@@ -7893,11 +7867,11 @@
      ],
      "alpha": [
       [
-       37516,
+       38340,
        0
       ],
       [
-       38560,
+       38350,
        1
       ],
       [
@@ -7918,7 +7892,17 @@
      "sized": "class",
      "keys": [
       {
-       "t": 37516,
+       "t": 38340,
+       "lat": -28.35508,
+       "lon": 30.654692,
+       "face": 60,
+       "len": 150,
+       "depth": 34,
+       "row": "c-carbineers-stand",
+       "ruling": "The row has men hold together in the camp. The spot is ours."
+      },
+      {
+       "t": 43000,
        "lat": -28.35508,
        "lon": 30.654692,
        "face": 60,
@@ -7926,26 +7910,6 @@
        "depth": 34,
        "row": "c-carbineers-stand",
        "ruling": "The row has men hold together in the camp. The spot is ours."
-      },
-      {
-       "t": 64610,
-       "lat": -28.35508,
-       "lon": 30.654692,
-       "face": 60,
-       "len": 90,
-       "depth": 34,
-       "row": "c-carbineers-stand",
-       "ruling": "The row has men hold together in the camp. The spot is ours."
-      },
-      {
-       "t": 65713,
-       "lat": -28.35508,
-       "lon": 30.654692,
-       "face": 60,
-       "len": 64,
-       "depth": 46,
-       "row": "c-back-to-back-mehlokazulu",
-       "ruling": "The row has them close up, back to back. How close is ours."
       }
      ],
      "named": [],
@@ -7966,11 +7930,11 @@
      ],
      "alpha": [
       [
-       37516,
+       38340,
        0
       ],
       [
-       38560,
+       38350,
        1
       ],
       [
@@ -8001,7 +7965,7 @@
        "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
       },
       {
-       "t": 13159,
+       "t": 13000,
        "lat": -28.3608,
        "lon": 30.667566,
        "face": 0,
@@ -8011,35 +7975,26 @@
        "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
       },
       {
-       "t": 15041,
-       "lat": -28.359399,
-       "lon": 30.660612,
+       "t": 15900,
+       "lat": -28.36035,
+       "lon": 30.6604,
        "face": 0,
        "len": 34,
        "depth": 26,
        "row": "u-troopers-neck",
-       "ease": "linear",
-       "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
+       "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours.",
+       "ease": "march"
       },
       {
-       "t": 17359,
+       "t": 19300,
        "lat": -28.35607,
        "lon": 30.652957,
        "face": 0,
        "len": 34,
        "depth": 26,
        "row": "u-troopers-neck",
-       "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
-      },
-      {
-       "t": 76749,
-       "lat": -28.35607,
-       "lon": 30.652957,
-       "face": 0,
-       "len": 34,
-       "depth": 26,
-       "row": "u-durnford-end-official",
-       "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
+       "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours.",
+       "ease": "linear"
       }
      ],
      "named": [],
@@ -10712,7 +10667,7 @@
      "labels": [
       [
        13225,
-       16894
+       19600
       ],
       [
        37923,

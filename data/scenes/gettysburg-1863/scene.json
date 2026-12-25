@@ -14090,6 +14090,114 @@
               90400
             ]
           ]
+        },
+        {
+          "id": "anderson",
+          "name": "G. T. Anderson's brigade",
+          "side": "c",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.7951,
+              "lon": -77.2449,
+              "face": 58,
+              "len": 400,
+              "depth": 40,
+              "row": "c-gt-anderson-rose-woods"
+            },
+            {
+              "t": 11900,
+              "lat": 39.7951,
+              "lon": -77.2449,
+              "face": 58,
+              "len": 400,
+              "depth": 40,
+              "row": "c-gt-anderson-rose-woods"
+            },
+            {
+              "t": 14400,
+              "lat": 39.7944,
+              "lon": -77.24547,
+              "face": 58,
+              "len": 400,
+              "depth": 40,
+              "row": "c-gt-anderson-falls-back",
+              "ease": "linear"
+            },
+            {
+              "t": 16400,
+              "lat": 39.7944,
+              "lon": -77.24547,
+              "face": 58,
+              "len": 400,
+              "depth": 40,
+              "row": "c-gt-anderson-falls-back"
+            },
+            {
+              "t": 18900,
+              "lat": 39.7951,
+              "lon": -77.2449,
+              "face": 58,
+              "len": 400,
+              "depth": 40,
+              "row": "c-gt-anderson-rose-woods",
+              "ease": "march"
+            },
+            {
+              "t": 29400,
+              "lat": 39.7951,
+              "lon": -77.2449,
+              "face": 58,
+              "len": 400,
+              "depth": 40,
+              "row": "c-gt-anderson-rose-woods"
+            },
+            {
+              "t": 33400,
+              "lat": 39.7951,
+              "lon": -77.2449,
+              "face": 58,
+              "len": 400,
+              "depth": 40,
+              "row": "c-gt-anderson-rose-woods"
+            }
+          ],
+          "alpha": [
+            [
+              31900,
+              1
+            ],
+            [
+              33400,
+              0
+            ]
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 2900,
+              "to": 11900,
+              "row": "fire-gt-anderson-detrobriand"
+            },
+            {
+              "kind": "fight",
+              "from": 18900,
+              "to": 29400,
+              "row": "fire-gt-anderson-detrobriand"
+            }
+          ],
+          "named": [
+            [
+              2900,
+              8400
+            ],
+            [
+              19800,
+              26400
+            ]
+          ]
         }
       ],
       "fixtures": [
@@ -14679,6 +14787,24 @@
           "from": 78500,
           "ms": 8400,
           "row": "fire-humphreys-lang"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "detrobriand",
+          "target": "anderson",
+          "from": 2900,
+          "ms": 9000,
+          "row": "fire-detrobriand-anderson"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "detrobriand",
+          "target": "anderson",
+          "from": 18900,
+          "ms": 10500,
+          "row": "fire-detrobriand-anderson"
         }
       ],
       "places": [
@@ -14717,7 +14843,7 @@
           "size": 13
         }
       ],
-      "note": "Sources disagree on the hour the Peach Orchard broke. The Humphreys tablet and the Trust say about 6 p.m., and the Third Corps and Birney tablets and the Park Service about 6:30. Barksdale's tablet has his brigade advance at 5 p.m., and Wilcox's report has McLaws' troops advance at 6:20. They also disagree on the hour of the fight in the Wheatfield. Kershaw's report has his brigade advance about 4 o'clock, and the Caldwell division tablet and the Cross, Kelly, and Zook brigade tablets put the division's advance into the Wheatfield between 5 and 6 p.m. Lang's Florida brigade starts and stops at its two tablets, one on Seminary Ridge and one by the Emmitsburg Road, and its path between them is ours. Lang reported going some 300 yards past the road before falling back.",
+      "note": "Sources disagree on the hour the Peach Orchard broke. The Humphreys tablet and the Trust say about 6 p.m., and the Third Corps and Birney tablets and the Park Service about 6:30. Barksdale's tablet has his brigade advance at 5 p.m., and Wilcox's report has McLaws' troops advance at 6:20. They also disagree on the hour of the fight in the Wheatfield. Kershaw's report has his brigade advance about 4 o'clock, and the Caldwell division tablet and the Cross, Kelly, and Zook brigade tablets put the division's advance into the Wheatfield between 5 and 6 p.m. Lang's Florida brigade starts and stops at its two tablets, one on Seminary Ridge and one by the Emmitsburg Road, and its path between them is ours. Lang reported going some 300 yards past the road before falling back. G. T. Anderson's place in Rose Woods is ours, from the reports, and good to about 75 meters. The reports have his line give 100 yards and come on again some time between about 5 and 5:45, so the moment shown is approximate.",
       "camera": {
         "views": {
           "wide": {

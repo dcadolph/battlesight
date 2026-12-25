@@ -21307,7 +21307,7 @@
     "lat": null,
     "lon": null,
     "latlon_derivation": "No position given or derivable from this source.",
-    "time": "July 2, about 4 p. m., end unknown",
+    "time": "July 2, about 4 p. m. to about 5.45 p. m. (end from the regiment's monument)",
     "source": {
       "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
       "part": "Part 1, Report of Lieut. Col. Charles B. Merrill, Seventeenth Maine Infantry",
@@ -21316,11 +21316,12 @@
     },
     "read": "About 4 p. m. ... our line was formed behind a stone wall, which afforded a strong position. We opened fire upon the enemy, then within 100 yards of us. ... The ground was hotly contested",
     "grade": 2,
-    "note": "Start stated, end unknown. Opponent inferred: neither side names the other. White, for G. T. Anderson's brigade (part 2, p. 397), drove the enemy 'from a stone fence running diagonally with the line of battle', and Hillyer, 9th Georgia (part 2, p. 399), was in at about 4 with 'for nearly an hour and a half no support on its left'. The 3d Arkansas may have been at the wall too. Not Kershaw, who describes no fight with these regiments. This hour is in the span of the chapter before this one (sickles-round-tops).",
+    "note": "Start stated in the report. End from the regiment's monument in the Wheatfield (Stone Sentinels, 17th Maine): 'at this position from 4:10 to 5:45 p.m.' Merrill gives no end. Opponent inferred: neither side names the other. The first men at the wall were the 3d Arkansas: Manning (part 2, p. 407) moved at about 4, met a line 'strongly posted behind a rock fence at the edge of woods', and later had the 11th and 59th Georgia come up beside him. So Anderson is the opponent from about 4.30 (picked, row fire-gt-anderson-detrobriand). White, for G. T. Anderson's brigade (part 2, p. 397), drove the enemy 'from a stone fence running diagonally with the line of battle', and Hillyer, 9th Georgia (part 2, p. 399), had 'for nearly an hour and a half no support on its left'. Not Kershaw, who describes no fight with these regiments. The first part of this span falls in the chapter before this one (sickles-round-tops).",
     "role": "fire",
     "when": {
       "day": "1863-07-02",
       "from": "16:00",
+      "to": "17:45",
       "precision": "hour"
     }
   },
@@ -21788,6 +21789,96 @@
       "day": "1863-07-01",
       "from": "13:30",
       "to": "16:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "c-gt-anderson-rose-woods",
+    "battle": "gettysburg-1863",
+    "chapter": 7,
+    "piece": "G. T. Anderson's Georgia brigade in the edge of the Rose Woods, facing the stone wall by the Wheatfield",
+    "kind": "Formation",
+    "lat": 39.7951,
+    "lon": -77.2449,
+    "latlon_derivation": "Ours. The center of a line set about 85 m in front of the 17th Maine's monument, at 39.79575, -77.244417 by the page's own coordinate line, because Merrill of that regiment has the enemy 'within 100 yards of us'. Ends 39.7961, -77.2469 (west) and 39.7942, -77.2430 (east), facing 32. The 400 m length is ours too: no source gives one. The point is about 170 m south southwest of row wf-wheatfield.",
+    "time": "July 2, about 4.30 p. m. to about 5.45 p. m. (both approximate)",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Reports of Maj. H. D. McDaniel, Eleventh Georgia Infantry (the first, July 8)",
+      "page": "p. 401",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/401/mode/1up"
+    },
+    "read": "The Eleventh Georgia is the right center regiment of the brigade, and went into action in its place. The advance was made in good order, and, upon reaching the belt of woods in front, a vigorous fire was opened upon the enemy, followed up by a vigorous charge, which dislodged them from the woods, the ravine, and from a stone fence running diagonally with the line of battle.",
+    "grade": 2,
+    "note": "Point ours, from the reports, good to about 75 m. The distance comes from the other side: Merrill, 17th Maine (part 1, p. 522), 'our line was formed behind a stone wall ... We opened fire upon the enemy, then within 100 yards of us.' No report on either side names the other. The brigade's two tablets do not mark this line: one stands on West Confederate Avenue and one on Cross Avenue in the Rose Woods. The second reads 'charged into the woods south of Wheatfield and dislodged the Union line from the stone fence'. Order of the regiments, west to east: 9th ('on the left of the brigade and the extreme left of the division', Hillyer, part 2, p. 399), 8th, 11th, 59th ('on the extreme right of the brigade', Gee, p. 403). The 8th's place is what is left over. The 7th was away watching cavalry (White, p. 396). Hours: picked, see row fire-gt-anderson-detrobriand. The 3d Arkansas was at the fence first, and the 11th and 59th Georgia came up beside it (Manning, p. 407). Who held the wall when is disputed: McDaniel says the 11th Georgia took it, Merrill that his men held until outflanked.",
+    "role": "position",
+    "pieceId": "gt-anderson-brigade",
+    "side": "c",
+    "echelon": "brigade",
+    "when": {
+      "day": "1863-07-02",
+      "from": "16:30",
+      "to": "17:45",
+      "precision": "hour"
+    },
+    "derive": "named-ground",
+    "at": "wf-wheatfield"
+  },
+  {
+    "id": "fire-gt-anderson-detrobriand",
+    "battle": "gettysburg-1863",
+    "chapter": 7,
+    "piece": "G. T. Anderson's Georgia brigade and De Trobriand's brigade, first the 17th Maine, at the stone wall and the ravine by the Wheatfield",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 2, about 4.30 p. m. to about 5.45 p. m. (both approximate)",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Reports of Maj. H. D. McDaniel, Eleventh Georgia Infantry, and Maj. B. H. Gee, Fifty-ninth Georgia Infantry",
+      "page": "p. 401 and 403",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/401/mode/1up"
+    },
+    "read": "a vigorous fire was opened upon the enemy ... This formidable position was occupied by the Eleventh Georgia, and a galling fire opened upon the enemy's front and flank, causing his line to recoil in confusion. ... The third advance was made in connection with the entire line on that part of the field, and resulted, after a conflict in the ravine of half an hour, in the rout of the enemy from the field.",
+    "grade": 2,
+    "note": "The same fight as rows fire-detrobriand-anderson-wall and fire-detrobriand-anderson, told from the other side. Start and end picked. Start: Gee (p. 403), 'We entered the fight about 5 p. m.', runs late against the 17th Maine's monument, 'at this position from 4:10 to 5:45 p.m.', and Hillyer (p. 399) runs early, taking command of the 9th Georgia 'about 4 o'clock in the afternoon' with the fight well on. The first men at the wall were the 3d Arkansas (Manning, p. 407), so 4.30 is set between. End: the monument's 5.45, when the 17th Maine left this position. The 110th Pennsylvania, on the west end, gives 6 p. m. (part 1, p. 528). Anderson's men fought on past this row toward the hill. Opponent inferred from the wall, the ravine and the hour. For the fall back in the middle see row c-gt-anderson-falls-back.",
+    "role": "fire",
+    "side": "c",
+    "when": {
+      "day": "1863-07-02",
+      "from": "16:30",
+      "to": "17:45",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "c-gt-anderson-falls-back",
+    "battle": "gettysburg-1863",
+    "chapter": 7,
+    "piece": "G. T. Anderson's brigade forced back about 100 yards from the stone fence, then on again",
+    "kind": "Report",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 2, no hour given; between about 5 and about 5.45 p. m. (bracketed, approximate)",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Reports of Maj. H. D. McDaniel, Eleventh Georgia Infantry (the first, July 8)",
+      "page": "p. 401",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/401/mode/1up"
+    },
+    "read": "After a short interval, a second advance was made to the stone fence, but, after a furious conflict, the failure of support on the right forced the brigade back a distance of 100 yards. The third advance was made in connection with the entire line on that part of the field",
+    "grade": 2,
+    "note": "The distance is stated, the hour is not. Order from White, for the brigade (part 2, p. 397): a first charge, back 'to the crest of the hill, in the edge of the timber, where the charge commenced', then McLaws' division came up on the left and Anderson ordered another advance. In that one he was wounded 'and the command fell back a short distance the second time'. That second time is this row. The bracket: after McLaws came up (Semmes's tablet, row wf-semmes-woods, has about 5) and before the 17th Maine left the wall at 5.45 by its monument. The scene shows one fall back; the reports have two, and the first has no distance. Direction not stated. Straight back from row c-gt-anderson-rose-woods, 100 yards comes to about 39.7944, -77.2455: ours, not a source's. White gives McLaws arriving as the cause of the new advance, McDaniel gives the entire line going forward.",
+    "role": "path",
+    "pieceId": "gt-anderson-brigade",
+    "side": "c",
+    "echelon": "brigade",
+    "when": {
+      "day": "1863-07-02",
+      "from": "17:00",
+      "to": "17:45",
       "precision": "hour"
     }
   }

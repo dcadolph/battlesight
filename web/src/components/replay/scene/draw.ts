@@ -19,7 +19,7 @@ import type { JoinedMarks, KitFrame } from './draw-kit';
 import { alphaAt, clamp, frameOf, gunNow, hash, io, keepsName, lerp, pieceAt, seg, sentenceAt, spring, toLatLon, toXY, windowAlpha } from './engine';
 import type { Frame, PieceAt } from './engine';
 import { isKit, kitSize } from './kit';
-import { bandSpots, boxSpots, coveredShare, inFrame, inPoly, labelTries, LEAD_HOLD_MS, leadLine, leadSpots, lineGap, markSpots, type NameSpot, nearestOn, OWN_SHARE, OWN_SHARE_LIVE, PLACE_SPOTS, placeSpots, ptsBox, readsOwn, RETURN_MS, sameSpot, segHitsBox, segHitsPoly, segsCross, shownShift, type Stand, STAND_PX, standOf, struck, takeSpot, trimLine, type UnitMark, wholeNames } from './leads';
+import { bandSpots, boxSpots, coveredShare, inFrame, inPoly, labelTries, LEAD_HOLD_MS, leadLine, leadSpots, lineGap, markSpots, type NameSpot, nearestOn, OWN_SHARE, OWN_SHARE_LIVE, pathHitsBox, PLACE_SPOTS, placeSpots, ptsBox, readsOwn, RETURN_MS, sameSpot, segHitsBox, segHitsPoly, segsCross, shownShift, type Stand, STAND_PX, standOf, struck, takeSpot, trimLine, type UnitMark, wholeNames } from './leads';
 import { musketDots } from './musket';
 import type { TitleLines } from './acts';
 import { nameParts, personInView } from './people';
@@ -91,6 +91,9 @@ interface LabelOpts {
   /** usual is how many of the spots are the label's usual ones. The look ahead takes one past them
    * only over hiding the name. */
   usual?: number;
+  /** offPaths has the look ahead keep the name off the dashed routes while it has a spot clear of
+   * them, and lets one run through it when it has none. */
+  offPaths?: boolean;
   /** clear keeps a place name off the held lines while it has a spot off them on its own side, and
    * lets it lie under one when it has none. plain is how many of its spots it may take while no held
    * line runs through its own, which opens the rest. */
@@ -287,7 +290,9 @@ export class LabelLayer {
           ok = at >= 0;
           if (ok) [dx, dy] = slides[slid = at];
         } else {
-          ok = fits(polyAt(0, 0));
+          // No dashed route runs through a name set along the ground either, but one a sentence says.
+          const p = polyAt(0, 0);
+          ok = fits(p) && !d.paths.some((run) => run.some((c, i) => i > 0 && segHitsPoly(run[i - 1], c, p)));
         }
         // Its upright bounds hold the room, so nothing laid after it lands on it.
         if (ok) placed.push(ptsBox(polyAt(dx, dy)));
@@ -650,6 +655,9 @@ const TIGHT_COST = 0.2;
 const GUN_COST = 0.5;
 /** LAST_COST is what a spot past a name's usual ones costs, more than a spot with less room does. */
 const LAST_COST = 0.3;
+/** PATH_COST is what a second with a dashed route through it costs a town's name: more than a spot
+ * past its usual ones does, and less than one over a unit does. */
+const PATH_COST = 0.4;
 
 /** STRUCK_COST is what a place name's spot under a held line costs, more than any clear one does and
  * less than hiding, so the name shows either way. STRUCK_MORE is what one lined end to end costs over
@@ -746,7 +754,7 @@ export class PlanLayer extends LabelLayer {
           const own = mineOwn.some((p) => rectHitsPoly(b, p));
           const byGuns = (x: Box) => owner !== undefined && otherGuns.some((p) => rectHitsPoly(grown(x, FOE_TOUCH_PX), p));
           const gun = owner !== undefined && bodies.some((p) => d.guns.has(p) && rectHitsPoly(b, p));
-          const cost = order * 0.002 + (q.o.usual !== undefined && order >= q.o.usual ? LAST_COST : 0) + (gun ? GUN_COST : 0) + (q.o.clear ? struckCost(struck(ownBox(d, q), b, d.held, d.heldGap)) : 0) + (q.ground && d.signs.some((k) => boxesMeet(b, k)) ? SIGN_COST : 0) + (over || (c.line && shaky) ? 0.5 : tight || shaky ? TIGHT_COST : 0) + (own ? 0.15 : 0) + (c.line ? 0.12 : 0) + (q.o.names && !nearestLine(b, q.o.names) ? FAR_LINE_COST : 0) + (q.o.names && (q.o.names.rest.some((l) => lineGap(b, l) === 0) || !nearestLine(b, { own: q.o.names.own, rest: q.o.names.foes })) ? CROSS_LINE_COST : 0) + (q.o.names && places.some((k) => boxesMeet(b, k)) ? OVER_PLACE_COST : 0) + (slid ? 0.05 : 0);
+          const cost = order * 0.002 + (q.o.usual !== undefined && order >= q.o.usual ? LAST_COST : 0) + (q.o.offPaths && pathHitsBox(d.paths, b) ? PATH_COST : 0) + (gun ? GUN_COST : 0) + (q.o.clear ? struckCost(struck(ownBox(d, q), b, d.held, d.heldGap)) : 0) + (q.ground && d.signs.some((k) => boxesMeet(b, k)) ? SIGN_COST : 0) + (over || (c.line && shaky) ? 0.5 : tight || shaky ? TIGHT_COST : 0) + (own ? 0.15 : 0) + (c.line ? 0.12 : 0) + (q.o.names && !nearestLine(b, q.o.names) ? FAR_LINE_COST : 0) + (q.o.names && (q.o.names.rest.some((l) => lineGap(b, l) === 0) || !nearestLine(b, { own: q.o.names.own, rest: q.o.names.foes })) ? CROSS_LINE_COST : 0) + (q.o.names && places.some((k) => boxesMeet(b, k)) ? OVER_PLACE_COST : 0) + (slid ? 0.05 : 0);
           // Standing by the other side, on its line, or on a ring never costs a name more than hiding
           // it would.
           const bad = (s && s.foe < Infinity ? FOE_COST + (s.foe < FOE_TOUCH_PX ? FOE_TOUCH_COST : 0) : 0) + (foeLines.some((l) => lineGap(b, l) === 0 || (!!c.line && crosses(c.line, l))) ? FOE_LINE_COST : 0) + (unit !== undefined && d.signs.some((k) => boxesMeet(b, k)) ? SIGN_COST : 0) + (byGuns(b) ? FOE_TOUCH_COST : 0);
@@ -825,6 +833,8 @@ export class Drawer {
   readonly lines: Pt[][] = [];
   /** works holds the outlines of breastworks, which draw over a held line's name, so it keeps off them. */
   readonly works: Pt[][] = [];
+  /** paths holds the dashed routes drawn now, on the screen. */
+  paths: Pt[][] = [];
   /** held holds the held lines of the camera's whole view, on the screen now, and heldGap the room in
    * px a place name keeps from the middle of one. */
   held: Pt[][] = [];
@@ -1350,25 +1360,33 @@ function drawRoutes(d: Drawer, L: LabelLayer, scene: Scene, ch: Chapter, t: numb
   const ats = routes.map((r) => routeAt(r, t));
   // The town each head rests on, if any: the last one reached, while the head has not left it.
   const rests = ats.map((at) => (at.head && at.path.length === at.reached ? at.reached - 1 : -1));
-  const towns = routeTowns(routes), dots = towns.map((w) => d.PG(w.at));
+  const towns = routeTowns(routes), dots = towns.map((w) => d.PG(w.at)), cuts = ats.map((at) => d.cutG(at.path));
+  // What a town's name must stand clear of: every other point, or for a town the sentence says only
+  // those with a dot or a name drawn now, so an empty spot on the ground never hides it.
+  const lit = routes.map((r) => alphaAt(r, t) > 0.02), dotted = towns.map((w) => w.stops.some(([ri, i]) => lit[ri] && i < ats[ri].reached));
+  d.paths = cuts.flatMap((c, i) => (lit[i] ? c : []));
+  const shown = (ch.places ?? []).filter((p) => windowAlpha(p.labels, t, PLACE_FADE_MS, ch.endMs) > 0);
   for (const [ti, w] of towns.entries()) {
     const [x, y] = dots[ti], o = { serif: true, caps: true };
     const side = nameSide([x, y], w.legs.map((p) => d.PG(p)), w.stops.some(([ri, i]) => rests[ri] === i));
-    const box = d.labelBox(w.name, x, y, o), half = (box[2] - box[0]) / 2;
-    const anchor = (s: NameSide): Pt => (s === 'above' ? [x, y - TOWN_ROOM_PX - (box[3] - y)] : s === 'below' ? [x, y + TOWN_ROOM_PX + (y - box[1])] : [x + (s === 'right' ? 1 : -1) * (half + TOWN_ROOM_PX), 2 * y - (box[1] + box[3]) / 2]);
+    const box = d.labelBox(w.name, x, y, o), half = (box[2] - box[0]) / 2, mid = (box[1] + box[3]) / 2 - y;
+    const anchor = (s: NameSide): Pt => (s === 'above' ? [x, y - TOWN_ROOM_PX - (box[3] - y)] : s === 'below' ? [x, y + TOWN_ROOM_PX + (y - box[1])] : [x + (s === 'right' ? 1 : -1) * (half + TOWN_ROOM_PX), y - mid]);
     // The preferred side first, one line up and one line down as any label tries, then the other
-    // sides in sideOrder's order. Each spot moves the name from the preferred side's place to its
-    // own, and the layout takes the first that the edge does not cut and nothing else takes. Last it
-    // tries each corner. A spot on its own dot, or as near another town's, is never taken.
-    const [lx, ly] = anchor(side), b0 = d.labelBox(w.name, lx, ly, o), cx0 = (b0[0] + b0[2]) / 2, cy0 = (b0[1] + b0[3]) / 2;
-    const lh = b0[3] - b0[1] + 3;
-    const spot = ([px, py]: Pt): [number, number, number] => [px - lx + cx0 - lx, py - ly + cy0 - ly, 0];
+    // sides in sideOrder's order. Each spot is a shift from the town's own point, so the name stays
+    // where it is when a column that comes to rest there changes the side it would rather take. The
+    // layout takes the first that the edge does not cut and nothing else takes. Last it tries each
+    // corner. A spot on its own dot, or as near another town's, is never taken.
+    const [lx, ly] = anchor(side), lh = box[3] - box[1] + 3;
+    const spot = ([px, py]: Pt): [number, number, number] => [px - x, py - y + mid, 0];
     const spots = [spot([lx, ly]), spot([lx, ly - lh]), spot([lx, ly + lh]), ...sideOrder(side).slice(1).map((s) => spot(anchor(s)))], usual = spots.length;
     for (const v of ['above', 'below'] as const) for (const h of [1, -1]) spots.push(spot([x + h * half, anchor(v)[1]]));
-    const others = [...dots.filter((_, i) => i !== ti), ...(ch.places ?? []).filter((p) => p.text !== w.name).map((p) => d.PG(p.at))], first = inWindows(w.priority, t), spoken = !!saidTowns?.has(w.name);
-    const fits = (b: Box) => ownsName(b, [x, y], others);
+    const first = inWindows(w.priority, t), spoken = !!saidTowns?.has(w.name);
+    const others = [...dots.filter((_, i) => i !== ti && (!spoken || dotted[i])), ...(spoken ? shown : ch.places ?? []).filter((p) => p.text !== w.name).map((p) => d.PG(p.at))];
+    // A dashed route never runs through a name that is neither said nor put first. One that is keeps
+    // off them while it can, and shows either way.
+    const fits = (b: Box) => ownsName(b, [x, y], others) && (first || spoken || !pathHitsBox(d.paths, b));
     L.ground = true;
-    L.add(d, w.name, lx, ly, { ...o, spots, usual, fits, avoid: true, soft: first || spoken }, first ? TOWN_FIRST_RANK : spoken ? SAID_TOWN_RANK : TOWN_RANK);
+    L.add(d, w.name, x, y, { ...o, spots, usual, fits, offPaths: true, avoid: true, soft: first || spoken }, first ? TOWN_FIRST_RANK : spoken ? SAID_TOWN_RANK : TOWN_RANK);
     L.ground = false;
   }
   routes.forEach((r, ri) => {
@@ -1378,7 +1396,7 @@ function drawRoutes(d: Drawer, L: LabelLayer, scene: Scene, ch: Chapter, t: numb
     const ra = alphaAt(r, t);
     g.save(); g.globalAlpha = ra; g.lineCap = 'butt'; g.lineJoin = 'round'; g.setLineDash(ROUTE_DASH);
     g.strokeStyle = 'rgba(10,14,26,0.55)'; g.lineWidth = wide + 3;
-    const path = d.cutG(at.path);
+    const path = cuts[ri];
     d.trace(path); g.stroke();
     for (const run of path) d.mark('route-' + r.id, r.side, run, 1, { open: true });
     g.strokeStyle = `rgba(${light(cr)},${light(cg)},${light(cb)},0.85)`; g.lineWidth = wide;

@@ -90,6 +90,11 @@ export function segHitsBox(a: Pt, b: Pt, x: Box): boolean {
   return c.some((p, i) => segsCross(a, b, p, c[(i + 1) % 4]));
 }
 
+/** pathHitsBox reports whether a line drawn in runs touches a box. */
+export function pathHitsBox(runs: Pt[][], x: Box): boolean {
+  return runs.some((run) => run.some((p, i) => i > 0 && segHitsBox(run[i - 1], p, x)));
+}
+
 /** segHitsPoly reports whether a line segment touches an outline. */
 export function segHitsPoly(a: Pt, b: Pt, pts: Pt[]): boolean {
   if (inPoly(a, pts) || inPoly(b, pts)) return true;

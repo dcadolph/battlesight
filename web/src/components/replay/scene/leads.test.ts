@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { bandSpots, boxSpots, coveredShare, GLIDE_MS, inFrame, inPoly, labelTries, LEAD_GAP, LEAD_RINGS, leadLine, leadSpots, lineGap, nearestOn, markGap, markSpots, PLACE_SPOTS, placeSpots, ptsBox, readsOwn, segHitsBox, segHitsPoly, segsCross, shownShift, standOf, struck, takeSpot, wholeNames } from './leads.ts';
+import { bandSpots, boxSpots, coveredShare, GLIDE_MS, inFrame, inPoly, labelTries, LEAD_GAP, LEAD_RINGS, leadLine, leadSpots, lineGap, nearestOn, markGap, markSpots, pathHitsBox, PLACE_SPOTS, placeSpots, ptsBox, readsOwn, segHitsBox, segHitsPoly, segsCross, shownShift, standOf, struck, takeSpot, wholeNames } from './leads.ts';
 import type { Box, LabelTry, NameSpot, Pt, UnitMark } from './leads.ts';
 
 test('leadSpots tries the near ring first, below before above, aligned away from the piece', () => {
@@ -46,6 +46,13 @@ test('segsCross finds crossings and touches, and not near misses', () => {
     [[0, 0], [5, 5], [5, 5], [9, 0], true],
   ];
   for (const [a, b, c, d, want] of cases) assert.equal(segsCross(a, b, c, d), want, JSON.stringify([a, b, c, d]));
+});
+
+test('pathHitsBox sees any run through a box, and never the gap between two runs', () => {
+  const box: Box = [10, 10, 20, 20];
+  assert.equal(pathHitsBox([[[0, 0], [5, 0]], [[0, 5], [0, 15], [30, 15]]], box), true);
+  assert.equal(pathHitsBox([[[0, 15], [5, 15]], [[25, 15], [30, 15]]], box), false);
+  assert.equal(pathHitsBox([[[15, 15]], []], box), false);
 });
 
 test('segHitsBox and segHitsPoly see a line through, into, or past a shape', () => {

@@ -13551,12 +13551,7 @@
               "row": "wf-caldwell-flank"
             }
           ],
-          "named": [
-            [
-              35500,
-              41500
-            ]
-          ]
+          "named": []
         },
         {
           "id": "willard",
@@ -13786,7 +13781,7 @@
           "named": [
             [
               104100,
-              116023
+              106500
             ]
           ]
         },
@@ -14561,7 +14556,6 @@
           "id": "third-corps-line",
           "role": "held",
           "side": "u",
-          "label": "Third Corps line",
           "line": [
             [
               39.7955,
@@ -14586,12 +14580,6 @@
             [
               39.8072676,
               -77.2444758
-            ]
-          ],
-          "labels": [
-            [
-              8400,
-              19100
             ]
           ],
           "row": "wf-3corps-tablet",
@@ -14700,7 +14688,7 @@
           "label": "The Wheatfield",
           "labels": [
             [
-              2400,
+              8900,
               35000
             ],
             [
@@ -14711,11 +14699,31 @@
           "row": "wf-wheatfield"
         },
         {
+          "id": "wheatfield-name-wide",
+          "wideAt": [
+            39.7961,
+            -77.24048
+          ],
+          "kind": "label",
+          "at": [
+            39.79568,
+            -77.24153
+          ],
+          "label": "The Wheatfield",
+          "labels": [
+            [
+              2400,
+              8900
+            ]
+          ],
+          "row": "wf-wheatfield"
+        },
+        {
           "id": "stony-name",
           "kind": "label",
           "at": [
-            39.797867,
-            -77.244618
+            39.798346,
+            -77.245684
           ],
           "label": "Stony Hill",
           "labels": [
@@ -14724,7 +14732,11 @@
               29400
             ]
           ],
-          "row": "wf-stony-hill"
+          "row": "wf-stony-hill",
+          "wideAt": [
+            39.797867,
+            -77.244618
+          ]
         },
         {
           "id": "rose-name",
@@ -15209,6 +15221,24 @@
           ],
           "text": "Cemetery Ridge",
           "size": 13
+        },
+        {
+          "at": [
+            39.7986,
+            -77.24735
+          ],
+          "words": [
+            39.7961,
+            -77.2525
+          ],
+          "text": "Third Corps line",
+          "size": 10.5,
+          "labels": [
+            [
+              8400,
+              19100
+            ]
+          ]
         }
       ],
       "note": "Sources disagree on the hour the Peach Orchard broke. The Humphreys tablet and the Trust say about 6 p.m., and the Third Corps and Birney tablets and the Park Service about 6:30. Barksdale's tablet has his brigade advance at 5 p.m., and Wilcox's report has McLaws' troops advance at 6:20. They also disagree on the hour of the fight in the Wheatfield. Kershaw's report has his brigade advance about 4 o'clock, and the Caldwell division tablet and the Cross, Kelly, and Zook brigade tablets put the division's advance into the Wheatfield between 5 and 6 p.m. Lang's Florida brigade starts and stops at its two tablets, one on Seminary Ridge and one by the Emmitsburg Road, and its path between them is ours. Lang reported going some 300 yards past the road before falling back. G. T. Anderson's place in Rose Woods is ours, from the reports, and good to about 75 meters. The reports have his line give 100 yards and come on again some time between about 5 and 5:45, so the moment shown is approximate.",
@@ -15491,6 +15521,33 @@
             [
               52400,
               55300
+            ]
+          ]
+        },
+        {
+          "id": "lockwood-late",
+          "name": "Lockwood's brigade",
+          "pieces": [
+            "lockwood"
+          ],
+          "named": [
+            [
+              106500,
+              116023
+            ]
+          ]
+        },
+        {
+          "id": "brooke-wide",
+          "name": "Brooke's brigade",
+          "pieces": [
+            "brooke"
+          ],
+          "wideLabel": true,
+          "named": [
+            [
+              38800,
+              41500
             ]
           ]
         }

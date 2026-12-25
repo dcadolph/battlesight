@@ -158,8 +158,26 @@ function lagAt(s: number, k: number): number {
  * toward the ends. */
 const paceAt = (s: number): number => 1 / (1 - ENDS_FIRST * Math.pow(Math.abs(Math.sin((clamp(s) - 0.5) * Math.PI)), ENDS_ROUND));
 
+/** lasts holds, for each body's seed, how far the edge must run to reach the rear at its slowest place. */
+const lasts = new Map<number, number>();
+
+/** lastOf returns that run, so the last of a body goes at FRAYED and never sooner. */
+function lastOf(k: number): number {
+  let most = lasts.get(k);
+  if (most === undefined) {
+    most = 0;
+    for (let i = 0; i <= LAST_STEPS; i++) most = Math.max(most, 1 / paceAt(i / LAST_STEPS) + FRAY_DEEP * lagAt(i / LAST_STEPS, k));
+    // A hair more, so rounding leaves no sliver at the end.
+    lasts.set(k, most += 1e-3);
+  }
+  return most;
+}
+
+/** LAST_STEPS is how many steps of a front lastOf looks at. */
+const LAST_STEPS = 200;
+
 /** reachAt is frayAt with no stop at the rear, so the place where the edge crosses it can be found. */
-const reachAt = (loose: number, s: number, k: number): number => Math.max(0, (loose / FRAYED) * (1 + FRAY_DEEP) - FRAY_DEEP * lagAt(s, k)) * paceAt(s);
+const reachAt = (loose: number, s: number, k: number): number => Math.max(0, (loose / FRAYED) * lastOf(k) - FRAY_DEEP * lagAt(s, k)) * paceAt(s);
 
 /** frayAt returns how far back a body has frayed at share s along its front when it has come apart by
  * loose: 0 is its own front and 1 is its rear. The side it faces goes first, in uneven tongues, and
@@ -171,7 +189,7 @@ export function frayAt(loose: number, s: number, k: number): number {
 /** goneAt returns the loose share at which the fraying edge reaches a person at share s along the front
  * and depth v, and so when it leaves the body. */
 export function goneAt(s: number, v: number, k: number): number {
-  return (FRAYED * ((1 - v) / paceAt(s) + FRAY_DEEP * lagAt(s, k))) / (1 + FRAY_DEEP);
+  return (FRAYED * ((1 - v) / paceAt(s) + FRAY_DEEP * lagAt(s, k))) / lastOf(k);
 }
 
 /** EVEN_STEPS is how many steps of a rear to each side go into its even line, and EVEN_MOST how far

@@ -94,6 +94,7 @@ test('a body closes in from its ends as it frays, and never leaves a ribbon alon
     const o = massPoints(ch, p, st, m, 8000, k);
     assert.deepEqual(leftOf(o, 0, k), [o], 'a whole body is left as it is');
     assert.deepEqual(leftOf(o, FRAYED, k), [], 'nothing is left of it in the end');
+    assert.ok(leftOf(o, 0.97 * FRAYED, k).length > 0, 'it takes all the time it is given');
     for (let l = 0.02; l < FRAYED; l += 0.01) for (const part of leftOf(o, l, k)) {
       // The thinner it gets, the shorter it is.
       const [wide, deep] = reach(part);

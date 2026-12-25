@@ -8847,14 +8847,14 @@
      ],
      "label": "Dog White",
      "labels": [
-      [
-       33556,
-       45435
-      ],
-      [
-       68083,
-       81818
-      ]
+       [
+         33556,
+         45435
+       ],
+       [
+         55010,
+         81818
+       ]
      ],
      "row": "s2-c116",
      "ruling": "The label sits on the sector's middle, 330 m seaward of today's high-water line, clear of the beach."
@@ -19064,6 +19064,10 @@
     },
     {
      "id": "lbl-dog-white",
+     "wideAt": [
+      49.3747,
+      -0.8876
+     ],
      "kind": "label",
      "at": [
       49.3765123,
@@ -19071,13 +19075,17 @@
      ],
      "label": "Dog White",
      "labels": [
-      [
-       22722,
-       41018
-      ]
+       [
+         22722,
+         50657
+       ],
+       [
+         71300,
+         81429
+       ]
      ],
      "row": "s2-c116",
-     "ruling": "The label sits where chapter 2 sets it, on the sector's middle, 330 m seaward of today's high-water line."
+     "ruling": "The label sits where chapter 2 sets it, on the sector's middle, 330 m seaward of today's high-water line. On a wide screen it sits about 100 m seaward, where that view shows the water."
     },
     {
      "id": "lbl-fox-green",

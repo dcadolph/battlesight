@@ -7946,8 +7946,8 @@
        33200
       ],
       [
-       43700,
-       46700
+       35400,
+       43300
       ]
      ],
      "states": [
@@ -8558,6 +8558,20 @@
        131000
       ]
      ]
+    },
+    {
+     "at": [
+      35.15,
+      9.95
+     ],
+     "text": "Africa",
+     "size": 19,
+     "labels": [
+      [
+       126000,
+       131000
+      ]
+     ]
     }
    ],
    "names": [
@@ -8584,7 +8598,7 @@
      ]
     }
    ],
-   "note": "Where was this fought? Most follow Polybius to the south bank, below the hill, where Johannes Kromayer placed it in 1912. Peter Connolly and Adrian Goldsworthy think the river ran farther north then, and put the fight closer under the hill. Earlier writers chose the other bank. Nobody has found the field. The river on this map is today's Ofanto. The pale band is the flat ground it could have run on, drawn by us from the heights. Who closed the ring? Polybius says Hasdrubal's horsemen, charging the rear at many points. Livy says the Africans' two wings stretched round and met behind the Romans. Martin Samuels doubts that the horsemen were enough to seal it. Hasdrubal's way behind the Romans is ours, after modern writers. Where the Roman line first comes apart, where men break out of the ring, and how many we show are ours too. Polybius calls the trap a plan, and also says the moment showed the Africans what to do. How Paullus died: Polybius has him fighting in the center, covered with wounds. Livy has him hurt by a sling stone early on, then sitting on a boulder, refusing a horse. How many died? Polybius has about 70,000 Roman foot killed and 10,000 taken. Livy has 45,500 foot and 2,700 horse killed, which we add up. Appian and Plutarch say 50,000. Polybius's own figures add up to more men than he put on the field. Hannibal's dead: Polybius has 4,000 Gauls, 1,500 Spaniards and Africans, and about 200 horsemen, which we add up. Livy has as many as 8,000. Appian alone gives the hours. When Varro came home, Livy says, Rome thanked him for not despairing.",
+   "note": "Where was this fought? Most follow Polybius to the south bank, below the hill, where Johannes Kromayer placed it in 1912. Peter Connolly and Adrian Goldsworthy think the river ran farther north then, and put the fight closer under the hill. Earlier writers chose the other bank. Nobody has found the field. The river on this map is today's Ofanto. The pale band is the flat ground it could have run on, drawn by us from the heights. Who closed the ring? Polybius says Hasdrubal's horsemen, charging the rear at many points. Livy says the Africans' two wings stretched round and met behind the Romans. Martin Samuels doubts that the horsemen were enough to seal it. Hasdrubal's way behind the Romans is ours, after modern writers. Where the Roman line first comes apart, where men break out of the ring, and how many we show are ours too. Polybius calls the trap a plan, and also says the moment showed the Africans what to do. How Paullus died: Polybius has him fighting in the center, covered with wounds. Livy has him hurt by a sling stone early on, then sitting on a boulder, refusing a horse. How many died? Polybius has about 70,000 Roman foot killed and 10,000 taken. Livy has 45,500 foot and 2,700 horse killed, which we add up. Appian and Plutarch say 50,000. Polybius's own figures add up to more men than he put on the field. Hannibal's dead: Polybius has 4,000 Gauls, 1,500 Spaniards and Africans, and about 200 horsemen, which we add up. Livy has as many as 8,000. Appian alone gives the hours. When Varro came home, Livy says, Rome thanked him for not despairing. The shaded south of Italy is our outline, from Livy's list of the peoples who went over. Nobody has found the field in Africa where Scipio beat Hannibal, so the patch there is ours too.",
    "camera": {
     "views": {
      "pocket": {
@@ -9203,11 +9217,11 @@
       "top": {
        "nc": [
         12.7,
-        38.0
+        37.2
        ],
        "c": [
         12.9,
-        38.45
+        37.62
        ],
        "z": 5.92,
        "p": 0,
@@ -9218,11 +9232,11 @@
       "tilt": {
        "nc": [
         12.7,
-        38.0
+        37.2
        ],
        "c": [
         12.9,
-        38.45
+        37.62
        ],
        "z": 5.92,
        "p": 0,
@@ -9561,12 +9575,12 @@
       16.200631
      ],
      "piece": "allied-horse",
-     "t": 43300,
+     "t": 47000,
      "label": "Varro",
      "labels": [
       [
        47000,
-       50200
+       52400
       ]
      ],
      "row": "c3-07-varro-escapes",
@@ -9678,11 +9692,10 @@
     },
     {
      "id": "africa",
-     "kind": "dot",
-     "side": "r",
+     "kind": "post",
      "at": [
-      36.1121194,
-      9.2858705
+      36.2,
+      9.5
      ],
      "t": 126400,
      "label": "Scipio",
@@ -9692,11 +9705,8 @@
        131000
       ]
      ],
-     "row": "c3-17-zama-town",
-     "person": {
-      "name": "Scipio Africanus",
-      "link": "https://en.wikipedia.org/wiki/Scipio_Africanus"
-     }
+     "row": "g-zama",
+     "ruling": "Nobody has found the field. The name stands on our patch, near the ruins of one of the towns called Zama."
     }
    ],
    "effects": [
@@ -9919,6 +9929,63 @@
      ],
      "from": 112200,
      "row": "c3-15-south-livy"
+    },
+    {
+     "kind": "wash",
+     "side": "r",
+     "route": [
+      [
+       36.2,
+       10.1
+      ],
+      [
+       36.397,
+       9.988
+      ],
+      [
+       36.578,
+       9.812
+      ],
+      [
+       36.607,
+       9.5
+      ],
+      [
+       36.582,
+       9.185
+      ],
+      [
+       36.4,
+       9.006
+      ],
+      [
+       36.2,
+       8.9
+      ],
+      [
+       35.98,
+       8.954
+      ],
+      [
+       35.851,
+       9.212
+      ],
+      [
+       35.767,
+       9.5
+      ],
+      [
+       35.854,
+       9.785
+      ],
+      [
+       35.986,
+       10.03
+      ]
+     ],
+     "from": 125600,
+     "row": "g-zama",
+     "ruling": "Nobody has found the field. Where the patch lies and its outline are ours, near the ruins of one of the towns called Zama."
     }
    ],
    "ground": {

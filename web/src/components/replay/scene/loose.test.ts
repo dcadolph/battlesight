@@ -8,7 +8,8 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import { frameOf, pieceAt } from './engine.ts';
-import { crowdOf, type Foe, FRAYED, frayAt, goneAt, leftOf, looseAt, roundFoe } from './loose.ts';
+import { inPoly } from './leads.ts';
+import { crowdOf, type Foe, FRAYED, goneAt, leftOf, looseAt, roundFoe } from './loose.ts';
 import { flecksOf, massAt, massPoints, stepAt } from './mass.ts';
 import type { Chapter, Piece } from './types.ts';
 
@@ -31,6 +32,15 @@ function crowd(t: number, foes: Foe[] = [], loose = looseAt(body(), t), n = MOST
   return { st, o, people: crowdOf(o, st, m, loose, t, 1, n, foes) };
 }
 
+/** bodyAt returns the place at share u across a body and v from its rear to its front. */
+function bodyAt(o: { front: [number, number][]; rear: [number, number][] }, u: number, v: number): [number, number] {
+  const s = stepAt(u), j = Math.floor(s), q = s - j;
+  return [0, 1].map((c) => {
+    const rear = o.rear[j][c] + (o.rear[j + 1][c] - o.rear[j][c]) * q, front = o.front[j][c] + (o.front[j + 1][c] - o.front[j][c]) * q;
+    return rear + (front - rear) * v;
+  }) as [number, number];
+}
+
 /** foeAt returns a body of the other side that stands off from the middle of the mass at t. */
 function foeAt(t: number, east = 0, north = 0): Foe {
   const st = pieceAt(f, ch, body(), t);
@@ -51,64 +61,64 @@ test('no one shows while the body is whole, and everyone has left it once it has
 });
 
 test('people leave where the fraying edge passes them, and start from their places in the body', () => {
-  const loose = 0.25, { o, people } = crowd(8000, [], loose), flecks = flecksOf(1), last = o.front.length - 1;
+  const loose = 0.25, { o, people } = crowd(8000, [], loose), flecks = flecksOf(1), last = o.front.length - 1, parts = leftOf(o, loose, 1);
   const left = new Set(people.map((p) => p.nth));
   assert.ok(left.size > 20 && left.size < MOST - 20, `${left.size} have left`);
   for (let i = 0; i < MOST; i++) {
-    const s = stepAt(flecks[i].u) / last;
-    assert.equal(left.has(i), flecks[i].v > 1 - frayAt(loose, s, 1), `person ${i}`);
-    assert.equal(left.has(i), loose > goneAt(s, flecks[i].v, 1), `person ${i}`);
+    const s = stepAt(flecks[i].u) / last, at = goneAt(s, flecks[i].v, 1);
+    assert.equal(left.has(i), loose > at, `person ${i}`);
+    // Whoever is not right at the edge stands in a piece that is left, or has left them all.
+    if (Math.abs(at - loose) > 0.02) assert.equal(left.has(i), !parts.some((q) => inPoly(bodyAt(o, flecks[i].u, flecks[i].v), q.ring)), `person ${i}`);
   }
   for (const p of people.filter((x) => x.out < 0.2)) {
-    const { u, v } = flecks[p.nth], s = stepAt(u), j = Math.floor(s), q = s - j;
-    const [x, y] = [0, 1].map((c) => {
-      const rear = o.rear[j][c] + (o.rear[j + 1][c] - o.rear[j][c]) * q, front = o.front[j][c] + (o.front[j + 1][c] - o.front[j][c]) * q;
-      return rear + (front - rear) * v;
-    });
+    const [x, y] = bodyAt(o, flecks[p.nth].u, flecks[p.nth].v);
     assert.ok(Math.hypot(p.x - x, p.y - y) < 3, `person ${p.nth} starts ${Math.hypot(p.x - x, p.y - y).toFixed(1)} m off`);
   }
 });
 
-test('a body frays from its front to its rear, unevenly and never back', () => {
-  for (const s of [0, 0.3, 0.5, 0.8, 1]) {
-    assert.equal(frayAt(0, s, 1), 0);
-    assert.equal(frayAt(FRAYED, s, 1), 1);
-    for (let l = 0; l < FRAYED; l += 0.01) assert.ok(frayAt(l + 0.01, s, 1) >= frayAt(l, s, 1));
-  }
-  const edge = Array.from({ length: 41 }, (_, i) => frayAt(FRAYED / 2, i / 40, 1));
-  assert.ok(Math.max(...edge) - Math.min(...edge) > 0.2, 'the edge has tongues');
+/** areaOf returns the area inside a ring, under 0 when it runs the other way round. */
+const areaOf = (r: [number, number][]) => r.reduce((a, p, i) => { const q = r[(i + r.length - 1) % r.length]; return a + (q[0] * p[1] - p[0] * q[1]) / 2; }, 0);
+
+/** whole returns a body with its outline, for each of eight shapes. */
+const whole = Array.from({ length: 8 }, (_, k) => {
+  const p = body(), st = pieceAt(f, ch, p, 8000);
+  return { k, o: massPoints(ch, p, st, massAt(f, p, st, 8000), 8000, k) };
 });
 
-/** reach returns how far apart the ends of a piece stand and how deep it is on average, as shares of
- * the length and depth of the body it is left from. */
-function reach(o: { front: [number, number][]; rear: [number, number][] }): [number, number] {
-  const ring = [...o.front, ...o.rear.slice().reverse()], ys = ring.map((p) => p[1]), wide = Math.max(...ys) - Math.min(...ys);
-  let area = 0;
-  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) area += ring[j][0] * ring[i][1] - ring[i][0] * ring[j][1];
-  return [wide / LEN, Math.abs(area) / 2 / wide / DEPTH];
-}
+test('a body frays from the side it faces, and its rear middle goes last', () => {
+  for (const { k } of whole) {
+    const row = (v: number, from = 0.1, to = 0.9) => { let a = 0; for (let i = 0; i <= 40; i++) a += goneAt(from + ((to - from) * i) / 40, v, k) / 41; return a; };
+    assert.ok(row(0.95) < 0.5 * row(0.5) && row(0.5) < row(0.15), `seed ${k}: ${row(0.95).toFixed(2)} ${row(0.5).toFixed(2)} ${row(0.15).toFixed(2)}`);
+    assert.ok(row(0.2, 0.4, 0.6) > row(0.2, 0, 0.2) && row(0.2, 0.4, 0.6) > row(0.2, 0.8, 1), `seed ${k}: an end outlasts the middle`);
+  }
+});
 
-test('a body closes in from its ends as it frays, and never leaves a ribbon along its rear', () => {
-  const p = body(), st = pieceAt(f, ch, p, 8000), m = massAt(f, p, st, 8000);
-  for (let k = 0; k < 8; k++) {
-    const o = massPoints(ch, p, st, m, 8000, k);
-    assert.deepEqual(leftOf(o, 0, k), [o], 'a whole body is left as it is');
+test('what is left of a body gets smaller by even steps, from all of it to nothing', () => {
+  for (const { k, o } of whole) {
+    const all = (l: number) => leftOf(o, l, k).reduce((a, q) => a + Math.abs(areaOf(q.ring)), 0), full = all(0), step = 0.004;
+    assert.deepEqual(leftOf(o, 0, k).map((q) => q.ring), [[...o.front, ...o.rear.slice().reverse()]], 'a whole body is left as it is');
     assert.deepEqual(leftOf(o, FRAYED, k), [], 'nothing is left of it in the end');
-    assert.ok(leftOf(o, 0.97 * FRAYED, k).length > 0, 'it takes all the time it is given');
-    for (let l = 0.02; l < FRAYED; l += 0.01) for (const part of leftOf(o, l, k)) {
-      // The thinner it gets, the shorter it is.
-      const [wide, deep] = reach(part);
-      assert.ok(wide < 0.35 + 2 * deep, `seed ${k} loose ${l.toFixed(2)}: ${wide.toFixed(2)} of its length, ${deep.toFixed(2)} of its depth`);
+    assert.ok(all(1e-6) > 0.99 * full && all(0.98 * FRAYED) > 0, 'it takes all the time it is given');
+    for (let l = 0; l < FRAYED; l += step) {
+      const went = (all(l) - all(l + step)) / full;
+      assert.ok(went > -1e-6 && went < 0.025, `seed ${k} loose ${l.toFixed(3)}: ${went.toFixed(3)} went at once`);
+      assert.ok(Math.abs(all(l) / full - (1 - l / FRAYED)) < 0.08, `seed ${k} loose ${l.toFixed(3)}: ${(all(l) / full).toFixed(2)} left`);
     }
   }
 });
 
-test('the pieces left of a body change a little at a time, and each comes to a point', () => {
-  const p = body(), st = pieceAt(f, ch, p, 8000), m = massAt(f, p, st, 8000), step = 0.004;
-  for (let k = 0; k < 8; k++) {
-    const o = massPoints(ch, p, st, m, 8000, k), all = (l: number) => leftOf(o, l, k).reduce((a, q) => a + reach(q)[0] * reach(q)[1], 0);
-    for (let l = 0; l < FRAYED; l += step) assert.ok(Math.abs(all(l + step) - all(l)) < 0.03, `seed ${k} loose ${l.toFixed(3)}`);
-    for (const part of leftOf(o, 0.4, k)) for (const i of [0, part.front.length - 1]) assert.deepEqual(part.front[i], part.rear[i]);
+test('a fraying body breaks into pieces with no hole in them and no side cut straight', () => {
+  for (const { k, o } of whole) assert.ok([0.1, 0.2, 0.3, 0.4, 0.5, 0.55].some((l) => leftOf(o, l, k).length > 1), `seed ${k} never breaks up`);
+  for (const { k, o } of whole) for (let l = 0.03; l < FRAYED; l += 0.03) for (const { ring, front } of leftOf(o, l, k)) {
+    // A hole's ring would run the other way round from a piece's.
+    assert.ok(areaOf(ring) * areaOf(leftOf(o, 1e-6, k)[0].ring) > 0, `seed ${k} loose ${l.toFixed(2)}: a hole`);
+    for (const run of front) for (let i = 0; i < run.length; i++) {
+      const j = run.findIndex((p, n) => n > i && Math.hypot(p[0] - run[i][0], p[1] - run[i][1]) > LEN / 3);
+      if (j < 0) break;
+      const [ax, ay] = run[i], dx = run[j][0] - ax, dy = run[j][1] - ay, long = Math.hypot(dx, dy);
+      const off = Math.max(...run.slice(i, j).map(([x, y]) => Math.abs((x - ax) * dy - (y - ay) * dx) / long));
+      assert.ok(off > long / 100, `seed ${k} loose ${l.toFixed(2)}: straight for ${long.toFixed(0)} m`);
+    }
   }
 });
 

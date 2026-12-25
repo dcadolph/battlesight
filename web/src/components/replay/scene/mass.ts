@@ -67,15 +67,15 @@ const SIDES = 60;
 export const ROUND = 2.4;
 const FULL = 1 / Math.sqrt(0.8353);
 
-/** shareAt returns the share across a mass, -0.5 to 0.5, at step i of its outline. The steps crowd
- * at the ends, where the outline turns. */
-const shareAt = (i: number): number => 0.5 * Math.sin((i / SIDES - 0.5) * Math.PI);
+/** shareAt returns the share across a mass, -0.5 to 0.5, at share s of its outline's steps. The steps
+ * crowd at the ends, where the outline turns. */
+export const shareAt = (s: number): number => 0.5 * Math.sin((s - 0.5) * Math.PI);
 
-/** stepAt is the inverse of shareAt: the step, with its fraction, at share u. */
+/** stepAt returns the step of a mass's outline, with its fraction, at share u across it. */
 export const stepAt = (u: number): number => SIDES * (Math.asin(Math.max(-1, Math.min(1, 2 * u))) / Math.PI + 0.5);
 
 /** thickAt returns how deep a mass is at share u, as a share of its depth at the middle. */
-const thickAt = (u: number): number => Math.pow(Math.max(0, 1 - Math.pow(Math.abs(2 * u), ROUND)), 1 / ROUND);
+export const thickAt = (u: number): number => Math.pow(Math.max(0, 1 - Math.pow(Math.abs(2 * u), ROUND)), 1 / ROUND);
 
 /** WAVES holds each wave's length as a share of the front, its share of the height, and how long it
  * takes to pass, in ms: seconds, so the outline changes slowly however fast the body comes. */
@@ -154,7 +154,7 @@ export function massPoints(ch: Chapter, p: Piece, st: PieceAt, m: MassAt, t: num
   const front: Pt[] = [], rear: Pt[] = [], loose = Math.max(st.waver, st.broken ? 1 : 0);
   const rough = Math.min(st.depth, st.len / 2), all = lobesOf(k), now = liftAt(k, t), lift = lifts ? now : { ...now, up: 0 };
   for (let i = 0; i <= SIDES; i++) {
-    const u = shareAt(i), x = u * hl, thick = thickAt(u), body = hd * thick, ends = 1 - Math.pow(Math.abs(2 * u), 4);
+    const u = shareAt(i / SIDES), x = u * hl, thick = thickAt(u), body = hd * thick, ends = 1 - Math.pow(Math.abs(2 * u), 4);
     const still = wave(u, k * 2 + 1), run = wave(u, k * 2 + 9, t);
     // On the move the middle runs out ahead and the ends hang back, so the shape itself points the way.
     const point = m.go * (0.2 * Math.cos(Math.PI * u) - 0.06), hang = m.go * 0.3 * Math.pow(Math.abs(2 * u), 3);

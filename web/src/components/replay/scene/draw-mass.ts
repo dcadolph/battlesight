@@ -10,7 +10,7 @@ import { drawLoose, person } from './draw-loose';
 import { clamp, hash, lerp, seg } from './engine';
 import type { PieceAt } from './engine';
 import { inPoly } from './leads';
-import { crowdOf, type Foe, FRAYED, frayAt, leftOf } from './loose';
+import { crowdOf, type Foe, FRAYED, goneAt, leftOf } from './loose';
 import { figuresGrow, figuresOf, FLECKS_MOST, flecksOf, heldAt, liftAt, type MassAt, ROUND, runnersOf, stepAt } from './mass';
 import { cutSeam, type LaidMass } from './seam';
 
@@ -75,24 +75,23 @@ export function drawMass(d: Drawer, body: Outline, st: PieceAt, m: MassAt, look:
   drawLoose(d, crowdOf(body, st, m, look.loose, t, look.seed, Math.ceil(count), look.foes), { ink: look.ink, edge: MASS_EDGE, alpha: lerp(look.alpha, Math.min(1, look.alpha * 6), look.loose), count });
 }
 
-/** THIN is how much of a fraying body is left, 0 to 1, when the last of it starts to fade. */
-const THIN = 0.5;
+/** CRUMB_PX is how wide a piece of a fraying body is on screen when its soft edge starts to narrow, so
+ * the edge goes with the piece. */
+const CRUMB_PX = 26;
 
-/** drawClose draws a mass as one close body, or what is left of it as it frays. */
+/** LINE_GONE is how far a body has come apart when the dark line of its front and its runners are gone. */
+const LINE_GONE = 0.15;
+
+/** drawClose draws a mass as one close body, or what is left of it as it frays. What is left keeps its
+ * full strength to the end, and goes by getting smaller. */
 function drawClose(d: Drawer, body: Outline, st: PieceAt, m: MassAt, look: MassLook, t: number): void {
-  const g = d.g, { ink, seed } = look, desk = d.phone ? 1 : 0, last = body.front.length - 1;
-  const alpha = look.alpha * (1 - seg(look.loose / FRAYED, 1 - THIN, 1));
-  // The front as it was, and where it has frayed back to.
-  const back = (s: number) => (look.loose > 0 ? frayAt(look.loose, s, seed) : 0);
-  const onScreen = (pts: Pt[]) => pts.map(([x, y]) => d.P(x, y)), around = (o: Outline) => [...o.front, ...o.rear.slice().reverse()];
-  const first = onScreen(body.front), rear = onScreen(body.rear);
-  const front = onScreen(body.front.map((p, i): Pt => { const u = back(i / last), q = body.rear[i]; return [lerp(p[0], q[0], u), lerp(p[1], q[1], u)]; }));
-  const whole = [...first, ...rear].every((p) => inView(p, d.H)), left = leftOf(body, look.loose, seed);
-  const parts = left.map((o) => ({ front: onScreen(o.front), rear: onScreen(o.rear) }));
-  const rings = (whole ? parts.map(around) : left.map((o) => d.ring(around(o)))).filter((r) => r.length > 2);
+  const g = d.g, { ink, seed, loose } = look, desk = d.phone ? 1 : 0;
+  const onScreen = (pts: Pt[]) => pts.map(([x, y]) => d.P(x, y));
+  const front = onScreen(body.front), rear = onScreen(body.rear), whole = [...front, ...rear].every((p) => inView(p, d.H));
+  const left = leftOf(body, loose, seed), rings = left.map((o) => (whole ? onScreen(o.ring) : d.ring(o.ring))).filter((r) => r.length > 2);
   if (!rings.length) return;
   const tint = (k: number, a: number) => `rgba(${ink.map((c) => Math.round(c * k)).join(',')},${a})`;
-  const mid = first.length >> 1, [fx, fy] = first[mid], [rx, ry] = rear[mid];
+  const mid = front.length >> 1, [fx, fy] = front[mid], [rx, ry] = rear[mid];
   let fill: string | CanvasGradient = tint(0.98, 0.95);
   if (whole) {
     // Thick at the front and thin behind.
@@ -102,11 +101,14 @@ function drawClose(d: Drawer, body: Outline, st: PieceAt, m: MassAt, look: MassL
     fill.addColorStop(1, tint(1, 1));
   }
   g.save();
-  g.globalAlpha = alpha; g.lineJoin = 'round'; g.lineCap = 'round';
+  g.globalAlpha = look.alpha; g.lineJoin = 'round'; g.lineCap = 'round';
   if (look.soft) {
     // A place known from words alone has no hard edge: the body fades out over a few px.
-    d.trace(rings, true);
-    for (const [w, a] of [[15, 0.13], [10, 0.17], [5, 0.24]]) { g.lineWidth = w * (d.phone ? 0.65 : 1); g.strokeStyle = tint(0.94, a); g.stroke(); }
+    for (const ring of rings) {
+      const k = (d.phone ? 0.65 : 1) * (loose > 0 ? Math.min(1, Math.sqrt(areaOf(ring)) / CRUMB_PX) : 1);
+      d.trace([ring], true);
+      for (const [w, a] of [[15, 0.13], [10, 0.17], [5, 0.24]]) { g.lineWidth = w * k; g.strokeStyle = tint(0.94, a); g.stroke(); }
+    }
   } else {
     d.trace(rings, true);
     g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 7; g.shadowOffsetX = 3; g.shadowOffsetY = 3.5;
@@ -117,13 +119,13 @@ function drawClose(d: Drawer, body: Outline, st: PieceAt, m: MassAt, look: MassL
   look.over.push(...rings.map((ring) => ({ ring, soft: look.soft })));
   d.trace(rings, true); g.fillStyle = fill; g.fill();
   if (whole) {
-    const way = wayOf(d, st, m), fronts = parts.map((o) => o.front), rears = parts.map((o) => o.rear);
-    drawGrain(d, first, rear, back, way, m, seed, t);
+    const way = wayOf(d, st, m), fronts = left.flatMap((o) => o.front.map(onScreen)), rears = left.flatMap((o) => o.rear.map(onScreen)), line = 1 - seg(loose, 0, LINE_GONE);
+    drawGrain(d, front, rear, loose, way, m, seed, t);
     if (!look.soft) {
       d.trace(rears); g.lineWidth = 1.3; g.strokeStyle = `rgba(${MASS_EDGE},${lerp(0.85, 0.5, m.go)})`; g.stroke();
       d.trace(fronts); g.lineWidth = 2; g.strokeStyle = `rgba(${MASS_EDGE},0.95)`; g.stroke();
-    } else {
-      d.trace(fronts); g.setLineDash([2.5, 5]); g.lineWidth = 1.5; g.strokeStyle = `rgba(${MASS_EDGE},0.6)`; g.stroke(); g.setLineDash([]);
+    } else if (line > 0) {
+      d.trace(fronts); g.setLineDash([2.5, 5]); g.lineWidth = 1.5; g.strokeStyle = `rgba(${MASS_EDGE},${0.6 * line})`; g.stroke(); g.setLineDash([]);
     }
     drawRunners(d, front, rear, st, way, m, look, desk);
   } else if (!look.soft) {
@@ -147,16 +149,16 @@ function within(front: Pt[], rear: Pt[], u: number, v: number): Pt {
 
 /** drawGrain fills a mass with its people, in one dark path and one pale. Each stands at a fixed
  * share of the body, so they move as it does, and each draws longer the faster it goes. At a held front
- * half of them go down out of sight and the rest lie every way. back is how far the front has frayed
- * at a share along it, and those it has passed are out of the body. */
-function drawGrain(d: Drawer, front: Pt[], rear: Pt[], back: (s: number) => number, way: Pt, m: MassAt, seed: number, t: number): void {
+ * half of them go down out of sight and the rest lie every way. Those the fray has passed when the body
+ * has come apart by loose are out of it. */
+function drawGrain(d: Drawer, front: Pt[], rear: Pt[], loose: number, way: Pt, m: MassAt, seed: number, t: number): void {
   const g = d.g, i = d.phone ? 1 : 0, last = front.length - 1;
   const n = clamp(areaOf([...front, ...rear.slice().reverse()]) / FLECK_AREA_PX[i], FLECKS_LEAST, FLECKS_MOST);
   const lift = liftAt(seed, t), flecks = flecksOf(seed), long = FLECK_PX[i] * lerp(0.5, 1, m.go);
   const turn = lerp(0.6, 0.22, m.go), dark = new Path2D(), pale = new Path2D();
   for (let k = 0; k < Math.min(Math.ceil(n), flecks.length); k++) {
     // The last one grows in, so none pops as the camera nears.
-    const f = flecks[k], held = heldAt(f, m.pin, lift), show = Math.min(1, n - k) * (f.gap < 0.5 ? 1 - held : 1) * (f.v < 1 - back(stepAt(f.u) / last) ? 1 : 0);
+    const f = flecks[k], held = heldAt(f, m.pin, lift), show = Math.min(1, n - k) * (f.gap < 0.5 ? 1 - held : 1) * (loose <= goneAt(stepAt(f.u) / last, f.v, seed) ? 1 : 0);
     if (show < 0.05) continue;
     const [x, y] = within(front, rear, f.u, f.v), off = f.turn * lerp(turn, Math.PI, held);
     const c = Math.cos(off), z = Math.sin(off), to: Pt = [way[0] * c - way[1] * z, way[0] * z + way[1] * c];
@@ -170,7 +172,7 @@ function drawGrain(d: Drawer, front: Pt[], rear: Pt[], back: (s: number) => numb
  * color on a dark casing. None shows while it stands, held by fire the ones in front stay there, and
  * once it frays they are part of the crowd. */
 function drawRunners(d: Drawer, front: Pt[], rear: Pt[], st: PieceAt, way: Pt, m: MassAt, look: MassLook, i: number): void {
-  const out = Math.max(m.go, m.pin) * (1 - seg(look.loose, 0, 0.15)), trail = Math.max(m.go, st.broken ? 1 : st.waver);
+  const near = 1 - seg(look.loose, 0, LINE_GONE), out = Math.max(m.go, m.pin) * near, trail = Math.max(m.go, st.broken ? 1 : st.waver) * near;
   if (Math.max(out, trail) < 0.05) return;
   const g = d.g, last = front.length - 1, wide = Math.hypot(front[last][0] - front[0][0], front[last][1] - front[0][1]);
   const n = Math.round(clamp(wide / RUNNER_EVERY_PX[i], 3, 16)), at: [Pt, number][] = [];

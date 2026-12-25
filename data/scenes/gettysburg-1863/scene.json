@@ -14874,7 +14874,8 @@
           "person": {
             "name": "Edward E. Cross",
             "link": "https://en.wikipedia.org/wiki/Edward_E._Cross"
-          }
+          },
+          "badgeEnds": true
         },
         {
           "id": "zook",
@@ -14895,7 +14896,8 @@
           "person": {
             "name": "Samuel K. Zook",
             "link": "https://en.wikipedia.org/wiki/Samuel_K._Zook"
-          }
+          },
+          "badgeEnds": true
         },
         {
           "id": "sickles",
@@ -15490,7 +15492,7 @@
               29400
             ],
             [
-              51800,
+              52400,
               55300
             ]
           ]

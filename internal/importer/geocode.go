@@ -13,8 +13,9 @@ import (
 	"time"
 )
 
-// geocodeUserAgent identifies the backfill tool per Wikimedia API etiquette.
-const geocodeUserAgent = "BattleSight/1.0 (https://github.com/dcadolph/battlesight)"
+// clientUserAgent names the importer to every site it asks. It is a plain client name and carries
+// no project name or address.
+const clientUserAgent = "Mozilla/5.0 (compatible; importer/1.0)"
 
 // geocodeBatchSize is the MediaWiki title cap per query for unauthenticated clients.
 const geocodeBatchSize = 50
@@ -274,7 +275,7 @@ func doGeocodeRequest(ctx context.Context, api string, titles []string) (*geocod
 	if err != nil {
 		return nil, 0, fmt.Errorf("build geocode request: %w", err)
 	}
-	req.Header.Set("User-Agent", geocodeUserAgent)
+	req.Header.Set("User-Agent", clientUserAgent)
 
 	resp, err := wikiHTTPDo(req)
 	if err != nil {

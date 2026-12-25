@@ -222,7 +222,7 @@ func doTitleQuery(ctx context.Context, api string, titles []string) (*titleQuery
 		return nil, 0, fmt.Errorf("build titles request: %w", err)
 	}
 	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
-	req.Header.Set("User-Agent", geocodeUserAgent)
+	req.Header.Set("User-Agent", clientUserAgent)
 	resp, err := wikiHTTPDo(req)
 	if err != nil {
 		return nil, 0, fmt.Errorf("titles request: %w", err)

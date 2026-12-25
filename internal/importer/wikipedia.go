@@ -164,7 +164,7 @@ func fetchExtracts(ctx context.Context, titles []string) (map[string]string, err
 	if err != nil {
 		return nil, fmt.Errorf("create request: %w", err)
 	}
-	req.Header.Set("User-Agent", "BattleSight/1.0 (https://github.com/dcadolph/battlesight)")
+	req.Header.Set("User-Agent", clientUserAgent)
 
 	resp, err := wikiHTTPDo(req)
 	if err != nil {

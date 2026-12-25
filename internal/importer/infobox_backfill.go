@@ -21,9 +21,6 @@ import (
 // nominatimEndpoint is the public Nominatim search API used for place text.
 const nominatimEndpoint = "https://nominatim.openstreetmap.org/search"
 
-// nominatimUserAgent identifies the backfill tool per the Nominatim usage policy.
-const nominatimUserAgent = "battlesight-importer/1.0 (personal project; contact via github)"
-
 // nominatimInterval enforces the absolute one-request-per-second budget the
 // shared Nominatim service requires of bulk users.
 const nominatimInterval = time.Second
@@ -562,7 +559,7 @@ func doBackfillRequest(ctx context.Context, titles []string) (*backfillRevisions
 	if err != nil {
 		return nil, 0, fmt.Errorf("build revisions request: %w", err)
 	}
-	req.Header.Set("User-Agent", geocodeUserAgent)
+	req.Header.Set("User-Agent", clientUserAgent)
 
 	resp, err := wikiHTTPDo(req)
 	if err != nil {
@@ -1266,7 +1263,7 @@ func (n *nominatimClient) do(ctx context.Context, query string) ([]byte, error) 
 	if err != nil {
 		return nil, fmt.Errorf("build nominatim request: %w", err)
 	}
-	req.Header.Set("User-Agent", nominatimUserAgent)
+	req.Header.Set("User-Agent", clientUserAgent)
 
 	n.requests++
 	resp, err := http.DefaultClient.Do(req)

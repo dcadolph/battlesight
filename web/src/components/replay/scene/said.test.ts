@@ -47,6 +47,12 @@ test('a route says its unit too', () => {
   assert.deepEqual([...saidIn(ch)[0]], ["Ewell's corps"]);
 });
 
+test('a name in plain words is said without its first capital', () => {
+  const stage = ['Two guns', 'Right horn', 'Zulu army', 'Natal Native Horse'].map((name) => ({ name, kind: 'foot' as const }));
+  assert.deepEqual([...saidNames("The line's rifles and two guns fire.", stage)], ['Two guns']);
+  assert.deepEqual([...saidNames('The right horn runs past the natal native horse.', stage)], ['Right horn']);
+});
+
 test('the morning of July first says these units, sentence by sentence', () => {
   const scene = JSON.parse(readFileSync(new URL('../../../../../data/scenes/gettysburg-1863/scene.json', import.meta.url), 'utf8')) as { chapters: Chapter[] };
   const ch = scene.chapters.find((c) => c.id === 'july1-morning')!;

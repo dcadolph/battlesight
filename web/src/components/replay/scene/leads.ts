@@ -368,6 +368,16 @@ export function boxSpots(b: Box, out = 0): [number, number, number][] {
   return [[0, h, 0], [0, -h, 0], [side, 0, 1], [-side, 0, -1], [w, h, 0], [-w, h, 0], [w, -h, 0], [-w, -h, 0]];
 }
 
+/** CORNER_DROP_PX is how far past a box's top or bottom the middle line of a name off its corner is. */
+const CORNER_DROP_PX = 12;
+
+/** cornerSpots lists the spots of a name off each corner of a box, close in: past its sides under it and
+ * then over it. They serve where units fill the room straight under, over, and beside it. */
+export function cornerSpots(b: Box): [number, number, number][] {
+  const w = (b[2] - b[0]) / 2 + BOX_ROOM_PX / 2, h = (b[3] - b[1]) / 2 + CORNER_DROP_PX;
+  return [[-w, h, -1], [w, h, 1], [-w, -h, -1], [w, -h, 1]];
+}
+
 /** BAND_AT are the places along a body that its name's far spots stand off from, as parts of its
  * length from the middle. */
 const BAND_AT = [0, -0.35, 0.35];

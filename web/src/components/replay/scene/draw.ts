@@ -20,7 +20,7 @@ import type { KitFrame } from './draw-kit';
 import { alphaAt, clamp, frameOf, gunNow, hash, io, keepsName, lerp, litAt, pieceAt, seg, sentenceAt, spring, toLatLon, toXY, windowAlpha } from './engine';
 import type { Frame, PieceAt } from './engine';
 import { isKit, kitSize } from './kit';
-import { bandSpots, boxSpots, coveredShare, inFrame, inPoly, labelTries, LEAD_HOLD_MS, leadLine, leadSpots, lineGap, type NameSpot, nearestOn, OWN_SHARE, OWN_SHARE_LIVE, PLACE_SPOTS, placeSpots, ptsBox, readsOwn, RETURN_MS, sameSpot, segHitsBox, segHitsPoly, segsCross, shownShift, type Stand, STAND_PX, standOf, struck, takeSpot, trimLine, type UnitMark, wholeNames } from './leads';
+import { bandSpots, boxSpots, cornerSpots, coveredShare, inFrame, inPoly, labelTries, LEAD_HOLD_MS, leadLine, leadSpots, lineGap, type NameSpot, nearestOn, OWN_SHARE, OWN_SHARE_LIVE, PLACE_SPOTS, placeSpots, ptsBox, readsOwn, RETURN_MS, sameSpot, segHitsBox, segHitsPoly, segsCross, shownShift, type Stand, STAND_PX, standOf, struck, takeSpot, trimLine, type UnitMark, wholeNames } from './leads';
 import { massAt, massPoints } from './mass';
 import { musketDots } from './musket';
 import type { TitleLines } from './acts';
@@ -1659,7 +1659,11 @@ function nameGroups(d: Drawer, L: LabelLayer, ch: Chapter, t: number, said: Set<
     const arms = (gr.guns ?? []).flatMap((q) => own.filter((_, i) => at[i] === GUN_MARK + q)).map((m): Pt => [(m.box[0] + m.box[2]) / 2, (m.box[1] + m.box[3]) / 2]);
     // Beside them comes first, where the lines do not run into each other.
     const near = arms.length ? boxSpots(b, ARM_ROOM_PX) : boxSpots(b), spots = arms.length ? [near[2], near[3], ...near.filter((_, i) => i !== 2 && i !== 3)] : near;
-    L.add(d, gr.name, x, y, { id, alpha, avoid: true, gone: !seen, arms: arms.length ? arms : undefined, spots, lead: { spots: boxSpots(b, GROUP_FAR_PX), from: 0, body: true } }, said?.has(gr.name) ? SAID_RANK : UNIT_RANK);
+    // The sentence is about these guns, so their name shows even where it must take a corner or lie on
+    // a tent.
+    const spoken = !!said?.has(gr.name), sure = spoken && arms.length > 0;
+    if (sure) spots.push(...cornerSpots(b));
+    L.add(d, gr.name, x, y, { id, alpha, avoid: true, soft: sure, gone: !seen, arms: arms.length ? arms : undefined, spots, lead: { spots: boxSpots(b, GROUP_FAR_PX), from: 0, body: true } }, spoken ? SAID_RANK : UNIT_RANK);
   }
 }
 

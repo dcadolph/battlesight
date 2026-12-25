@@ -4965,6 +4965,21 @@
      ]
     },
     {
+     "id": "line24-wide",
+     "name": "24th Regiment",
+     "pieces": [
+      "co-north",
+      "co-south"
+     ],
+     "wideLabel": true,
+     "named": [
+      [
+       89900,
+       121600
+      ]
+     ]
+    },
+    {
      "id": "line24",
      "name": "24th Regiment",
      "pieces": [
@@ -4973,7 +4988,7 @@
      ],
      "named": [
       [
-       89900,
+       97900,
        121600
       ]
      ]

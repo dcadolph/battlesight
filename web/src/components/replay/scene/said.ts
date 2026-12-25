@@ -95,6 +95,8 @@ function says(ws: Word[], { name, kind }: Named, stage: Named[]): boolean {
     });
   }
   const run = wordsOf(name).map((x) => x.w);
+  // A name in plain words, as in Two guns, has its capital only because it starts there.
+  if (run.length > 1 && run.slice(1).every((r) => r === r.toLowerCase()) && !/#$/.test(run[0]) && runAt(ws, [run[0].toLowerCase(), ...run.slice(1)]).length > 0) return true;
   if (kind === 'strongpoint' && run.length === 2) {
     const noun = run.find((r) => WORKS.has(r.toLowerCase())), place = run.find((r) => r !== noun);
     if (noun && place) return runAt(ws, [noun], true).some((i) => runAt(ws, [place]).some((k) => Math.abs(k - i) <= WORK_NEAR && !ws.slice(Math.min(i, k), Math.max(i, k)).some((x) => x.stop)));

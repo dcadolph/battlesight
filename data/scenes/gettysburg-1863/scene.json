@@ -12677,7 +12677,7 @@
               "row": "wf-humphreys-tablet"
             },
             {
-              "t": 67800,
+              "t": 62800,
               "lat": 39.8058,
               "lon": -77.246,
               "face": 135,
@@ -12686,7 +12686,7 @@
               "row": "wf-humphreys-tablet"
             },
             {
-              "t": 69300,
+              "t": 64300,
               "lat": 39.8058,
               "lon": -77.246,
               "face": 190,
@@ -12694,6 +12694,15 @@
               "depth": 40,
               "row": "wf-humphreys-tablet",
               "ease": "stop"
+            },
+            {
+              "t": 69300,
+              "lat": 39.8058,
+              "lon": -77.246,
+              "face": 190,
+              "len": 420,
+              "depth": 40,
+              "row": "wf-humphreys-tablet"
             },
             {
               "t": 78500,
@@ -12729,8 +12738,8 @@
           "states": [
             {
               "kind": "fight",
-              "from": 67300,
-              "to": 74500,
+              "from": 64300,
+              "to": 69300,
               "row": "wf-humphreys-tablet"
             },
             {
@@ -12748,7 +12757,7 @@
               18100
             ],
             [
-              67300,
+              64300,
               76500
             ],
             [
@@ -14834,8 +14843,8 @@
           "weapon": "musket",
           "piece": "humphreys",
           "target": "barksdale",
-          "from": 69300,
-          "ms": 5200,
+          "from": 64300,
+          "ms": 5000,
           "row": "fire-humphreys-barksdale"
         },
         {

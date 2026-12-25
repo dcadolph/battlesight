@@ -24,7 +24,7 @@ import { musketDots } from './musket';
 import type { TitleLines } from './acts';
 import { nameParts, personInView } from './people';
 import type { Project } from './project';
-import { gravesPerStone, isPlot, plotAt, plotScaleAlpha, raisedStones, stoneRows, wedgeOutline } from './plots';
+import { gravesPerStone, isPlot, plotAt, plotFarAlpha, plotGrowth, plotScaleAlpha, raisedStones, stoneRows, wedgeOutline } from './plots';
 import { placePlotNames, turnAlpha } from './plotnames';
 import type { PlotNames } from './plotnames';
 import { rallyAt, routColors } from './rout';
@@ -1194,7 +1194,8 @@ const PLOT_NAME_FADE_MS = 300;
 const PLOT_NAME_RANK = 1.2;
 
 /** drawPlots draws a cemetery's sections: each one's ground, its graves as faint outlines, a pale
- * headstone where one is raised, and the names, clear of the other places named. */
+ * headstone where one is raised, and the names, clear of the other places named. From too far off to
+ * tell the rows apart, each is a pale shape, whiter over the rows that have their stones. */
 function drawPlots(d: Drawer, L: LabelLayer, ch: Chapter, t: number, chrome: Box[], fs: FrameState): void {
   const plots = (ch.fixtures ?? []).filter(isPlot).filter((fx) => plotAt(fx, t).laid > 0);
   if (!plots.length) return;
@@ -1202,15 +1203,27 @@ function drawPlots(d: Drawer, L: LabelLayer, ch: Chapter, t: number, chrome: Box
   const [clat, clon] = plots[0].wedge.center, step = 20, [x, y] = d.PG([clat, clon]);
   const [ex, ey] = d.PG([clat, clon + step / (111320 * Math.cos((clat * Math.PI) / 180))]), [nx, ny] = d.PG([clat + step / 111320, clon]);
   const ppm = Math.max(Math.hypot(ex - x, ey - y), Math.hypot(nx - x, ny - y)) / step;
-  const show = plotScaleAlpha(ppm);
-  if (show <= 0) return;
+  const show = plotScaleAlpha(ppm), far = plotFarAlpha(ppm), grow = plotGrowth(Math.max(...plots.map((fx) => fx.wedge.r[1])), ppm);
   const g = d.g, per = gravesPerStone(ppm);
   // A stone for several graves takes the room of about two, so it still reads as a stone.
   const w = Math.max(1, (per > 1 ? 1.35 : 0.5) * ppm), h = Math.max(1.6, (per > 1 ? 2.1 : 1.15) * ppm);
-  g.save();
-  for (const fx of plots) {
-    const st = plotAt(fx, t), rings = d.cutG(wedgeOutline(fx.wedge), true);
+  const lots = plots.map((fx) => {
+    const wedge = { ...fx.wedge, r: fx.wedge.r.map((r) => r * grow) as [number, number] };
+    return { fx, wedge, st: plotAt(fx, t), rings: d.cutG(wedgeOutline(wedge), true) };
+  });
+  g.save(); g.lineJoin = 'round';
+  // The dark edge of every section goes down before any fill, so none darkens the one beside it.
+  if (far > 0) {
+    for (const { st, rings } of lots) { g.globalAlpha = st.laid * far; d.trace(rings, true); g.strokeStyle = 'rgba(18,24,14,0.85)'; g.lineWidth = 3; g.stroke(); }
+    for (const { st, wedge, rings } of lots) {
+      g.globalAlpha = st.laid * far;
+      d.trace(rings, true); g.fillStyle = '#b9b294'; g.fill();
+      if (st.share > 0) { d.trace(d.cutG(wedgeOutline(wedge, st.share), true), true); g.fillStyle = '#f8f3e4'; g.fill(); }
+    }
+  }
+  for (const { fx, st, rings } of lots) {
     d.outlines.push(...rings);
+    if (show <= 0) continue;
     g.globalAlpha = st.laid * show;
     d.trace(rings, true); g.fillStyle = 'rgba(38,52,30,0.5)'; g.fill();
     g.strokeStyle = 'rgba(236,226,198,0.5)'; g.lineWidth = 1; g.stroke();

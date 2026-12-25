@@ -10,7 +10,7 @@ import { test } from 'node:test';
 import { flatProject } from './card.ts';
 import { camAt, stageFit } from './engine.ts';
 import { crossedPlots, placePlotNames, turnAlpha } from './plotnames.ts';
-import { GRAVES_PER_STONE, gravesPerStone, isPlot, PLOT_FADE_PPM, plotAt, plotScaleAlpha, raisedStones, SINGLE_STONE_PPM, stoneRows, wedgeOutline } from './plots.ts';
+import { GRAVES_PER_STONE, gravesPerStone, isPlot, PLOT_FADE_PPM, PLOT_LEAST_PX, plotAt, plotFarAlpha, plotGrowth, plotScaleAlpha, raisedStones, SINGLE_STONE_PPM, stoneRows, wedgeOutline } from './plots.ts';
 import type { Fixture, PlotWedge, Rig, Scene } from './types.ts';
 
 const plot: Fixture & { wedge: PlotWedge } = {
@@ -42,9 +42,23 @@ test('a plot fills in steps and holds between them', () => {
   }
 });
 
-test('plots fade out in a shot too wide to tell them apart', () => {
-  assert.equal(plotScaleAlpha(PLOT_FADE_PPM[0]), 0);
-  assert.equal(plotScaleAlpha(PLOT_FADE_PPM[1]), 1);
+test('stones fade out in a shot too wide to tell them apart, and the pale sections take over', () => {
+  const [none, whole] = PLOT_FADE_PPM;
+  assert.equal(plotScaleAlpha(none), 0);
+  assert.equal(plotScaleAlpha(whole), 1);
+  assert.equal(plotFarAlpha(whole), 0);
+  for (let ppm = 0.02; ppm < 4; ppm += 0.01) assert.ok(Math.max(plotScaleAlpha(ppm), plotFarAlpha(ppm)) >= 0.66, `the graves show at ${ppm}`);
+});
+
+test('the sections never draw smaller than their least size, and at their true size once wider', () => {
+  assert.equal(plotGrowth(96, 1), 1);
+  assert.ok(Math.abs(plotGrowth(96, 0.05) * 96 * 0.05 - PLOT_LEAST_PX) < 1e-9);
+});
+
+test('the rows that have their stones are the inner share of a section', () => {
+  const far = (ring: [number, number][]) => Math.max(...ring.map(([lat]) => lat)), w = plot.wedge;
+  const inner = far(wedgeOutline(w, 0.25) as [number, number][]), all = far(wedgeOutline(w) as [number, number][]), least = far(wedgeOutline(w, 0) as [number, number][]);
+  assert.ok(least < inner && inner < all);
 });
 
 test('every grave has one stone up close, and one stone stands for four from farther out', () => {

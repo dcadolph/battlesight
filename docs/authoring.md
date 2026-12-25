@@ -239,6 +239,10 @@ A sentence's `refs` link words of its text to a mark about a person, so the pers
 from the caption: `{ "text": "John Reynolds", "mark": "reynolds" }`. The text itself is not
 changed, so its clip and hash hold.
 
+A sentence that gives a person's words takes a `credit`, whose words they are and who wrote them
+down: `"credit": "Uguku, through an interpreter"`. It stands in the caption box, small and muted under
+the sentence, while the sentence runs. Keep it to 56 characters, one line on a phone.
+
 A sentence's `say` is the words sent to the voice when they differ from the caption. A voice reads
 `1863` as a quantity, so any sentence with a year or a date in digits needs one with the year
 spelled out: `"text": "June third, 1863."` with `"say": "June third, eighteen sixty-three."`. The

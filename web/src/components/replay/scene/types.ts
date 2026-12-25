@@ -194,6 +194,8 @@ export interface Sentence {
   /** The words sent to the voice when they differ from the caption, such as a year spelled out. */
   say?: string;
   clip?: string;
+  /** Whose words the sentence gives, shown small under it in the caption while it runs. */
+  credit?: string;
   /** Words of the text that link to a mark about a person, or to a person with no mark, so a
    * named person can be opened from the caption. */
   refs?: { text: string; mark?: string; person?: { name: string; link: string } }[];

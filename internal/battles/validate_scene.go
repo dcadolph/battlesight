@@ -917,6 +917,10 @@ func checkPersons(ch Chapter, add adder) {
 }
 
 // checkLabels applies S11: labels stay at four words or fewer, piece ids are unique, and a mark
+// sceneCreditRunes is the most characters a sentence's credit holds, so it stays on one line of a
+// phone's caption.
+const sceneCreditRunes = 56
+
 // that rides a piece names one that exists.
 func checkLabels(ch Chapter, add adder) {
 	long := func(where, label string) {
@@ -942,6 +946,12 @@ func checkLabels(ch Chapter, add adder) {
 		long(f.ID, f.Label)
 	}
 	for _, g := range ch.Groups {
+	for i, s := range ch.Sentences {
+		if n := len([]rune(s.Credit)); n > sceneCreditRunes {
+			add("S11", fmt.Sprintf("%s/sentence %d", ch.ID, i), "the credit has %d characters, over %d",
+				n, sceneCreditRunes)
+		}
+	}
 		if ids[g.ID] {
 			add("S11", ch.ID+"/"+g.ID, "a group shares its id with another group or a piece")
 		}

@@ -309,6 +309,9 @@ function textWidth(text: string, font: string): number {
 // lines of the phone caption, its padding, and its margin.
 const CAPTION_ROOM = 104;
 
+// CREDIT_ROOM is the height a sentence's credit adds to the caption on a phone, in px.
+const CREDIT_ROOM = 17;
+
 // SCALE_STEPS are the lengths the scale bar may show, in meters.
 const SCALE_STEPS = [10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000];
 
@@ -629,7 +632,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
     // The views were framed for a stage that ran to the screen's top on phone and tablet. The top
     // bar and the strip now take that height, so every view pulls back to fit what is left.
     const strip = root.querySelector('[data-strip]');
-    loop.current.fit = strip ? stageFit(c.height, c.top - root.getBoundingClientRect().top, CAPTION_ROOM) : 0;
+    loop.current.fit = strip ? stageFit(c.height, c.top - root.getBoundingClientRect().top, CAPTION_ROOM + (chRef.current?.sentences.some((s) => s.credit) ? CREDIT_ROOM : 0)) : 0;
     // Bands just past the top and bottom edges, so no label is cut there either.
     boxes.push([-1e4, -1e4, 1e4, 0], [-1e4, c.height, 1e4, c.height + 1e4]);
     root.querySelectorAll('[data-chrome]').forEach((el) => {

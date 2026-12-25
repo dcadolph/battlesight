@@ -14,6 +14,7 @@ import (
 	"regexp"
 	"slices"
 	"strconv"
+	"strings"
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
@@ -477,6 +478,10 @@ func TestValidateScene(t *testing.T) { //nolint:funlen // Test function.
 			g.Pieces = g.Pieces[1:]
 			p := in.Scene.Chapters[0].Pieces
 			p[len(p)-1].Name, p[len(p)-1].Named = "Reserve", [][]int{{4000, 6000}}
+		},
+	}, { // Test 82: S11 a credit too long for one line of a phone.
+		WantRules: []string{"S11"}, Change: func(in *SceneCheck) {
+			in.Scene.Chapters[0].Sentences[0].Credit = strings.Repeat("a", sceneCreditRunes+1)
 		},
 	}}
 	for testNum, test := range tests {

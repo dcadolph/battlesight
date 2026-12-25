@@ -191,6 +191,8 @@ type Sentence struct {
 	Say string `json:"say,omitempty"`
 	// Clip is the narration clip's file name in the battle's public folder.
 	Clip string `json:"clip,omitempty"`
+	// Credit names whose words the sentence gives, shown small under it in the caption while it runs.
+	Credit string `json:"credit,omitempty"`
 	// Refs links words of the text to marks, so a named person can be opened from the caption.
 	Refs []SentenceRef `json:"refs,omitempty"`
 }

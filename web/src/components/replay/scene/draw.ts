@@ -34,7 +34,7 @@ import { inWindows, nameSide, routeAt, routeTowns, sideOrder } from './route';
 import type { NameSide } from './route';
 import { placesIn, saidIn } from './said';
 import { linePart, trackRing } from './track';
-import type { Chapter, Fixture, LatLon, Mark, Piece, Rig, Scene } from './types';
+import type { Chapter, Fixture, LatLon, Mark, Piece, Rig, Scene, Sentence } from './types';
 
 /** A tappable spot on the overlay: a person link on a mark or in the caption. */
 export interface Hotspot {
@@ -1462,15 +1462,23 @@ function drawPersonBadge(d: Drawer, x: number, y: number, alpha: number, m: Mark
   return { x0: x - hit, y0: y - hit, x1: x + hit, y1: y + hit, name: m.person!.name, link: m.person!.link };
 }
 
-/** Caption is a sentence laid out in its panel: its lines, type size, and the panel's box. */
+/** CREDIT_FS is the type size of a caption's credit on a desk and on a phone, and CREDIT_INK its muted
+ * gray. CREDIT_LEAD is the room it takes over its own type. */
+const CREDIT_FS: [number, number] = [13, 11];
+const CREDIT_INK = '#a3abb8';
+const CREDIT_LEAD = 6;
+
+/** Caption is a sentence laid out in its panel: its lines, type size, the credit's type size or 0 with
+ * no credit, and the panel's box. */
 interface Caption {
   lines: string[];
   fs: number;
   box: Box;
 }
 
-/** layoutCaption breaks a sentence into the caption panel's lines. */
-function layoutCaption(d: Drawer, text: string): Caption {
+/** layoutCaption breaks a sentence into the caption panel's lines, with room under them for its
+ * credit. */
+function layoutCaption(d: Drawer, { text, credit }: Pick<Sentence, 'text' | 'credit'>): Caption {
   const g = d.g, fs = d.phone ? 14 : 18, maxW = Math.min(d.W - 24, 780);
   g.font = `${fs}px ${SANS}`; g.letterSpacing = '0px';
   const lines: string[] = [];
@@ -1479,16 +1487,18 @@ function layoutCaption(d: Drawer, text: string): Caption {
     if (g.measureText(line + ' ' + w).width > maxW - 36 && line) { lines.push(line); line = w; } else line = line ? line + ' ' + w : w;
   }
   lines.push(line);
-  const bh = lines.length * (fs + 6) + 20, by = d.H - bh - 16;
-  return { lines, fs, box: [(d.W - maxW) / 2, by, (d.W + maxW) / 2, by + bh] };
+  const small = credit ? CREDIT_FS[d.phone ? 1 : 0] : 0;
+  const bh = lines.length * (fs + 6) + 20 + (small ? small + CREDIT_LEAD : 0), by = d.H - bh - 16;
+  return { lines, fs, credit: small, box: [(d.W - maxW) / 2, by, (d.W + maxW) / 2, by + bh] };
 }
 
-/** drawCaption draws the sentence in a panel at the foot of the stage. Words a sentence ref
- * names are underlined and returned as hotspots. */
+/** drawCaption draws the sentence in a panel at the foot of the stage, and under it, small, whose
+ * words it gives. Words a sentence ref names are underlined and returned as hotspots. */
 function drawCaption(d: Drawer, ch: Chapter, t: number, marks: Map<string, Mark>): { box: Box | null; hot: Hotspot[] } {
   const i = sentenceAt(ch.sentences, t);
+  credit: number;
   if (i < 0 || t >= ch.endMs - 1500) return { box: null, hot: [] };
-  const s = ch.sentences[i], g = d.g, { lines, fs, box } = layoutCaption(d, s.text), [bx, by] = box, bh = box[3] - by;
+  const s = ch.sentences[i], g = d.g, { lines, fs, credit, box } = layoutCaption(d, s), [bx, by] = box, bh = box[3] - by;
   g.fillStyle = 'rgba(10,14,26,0.84)'; g.beginPath(); g.roundRect(bx, by, box[2] - bx, bh, 10); g.fill();
   g.fillStyle = '#efe4c8'; g.fillRect(bx, by + 8, 3, bh - 16);
   g.fillStyle = '#fff'; g.textAlign = 'center';
@@ -1526,6 +1536,10 @@ export interface FrameState {
   /** edgeSpots holds where each edge word stood last frame, by word and edge, and edgeClock when
    * that frame drew. */
   edgeSpots: Map<string, EdgeSpot>;
+  if (s.credit) {
+    g.font = `${credit}px ${SANS}`; g.fillStyle = CREDIT_INK;
+    g.fillText(s.credit, d.W / 2, by + 10 + lines.length * (fs + 6) + credit + CREDIT_LEAD / 2);
+  }
   edgeClock: number;
 }
 
@@ -2017,7 +2031,7 @@ function layoutTitleCard(d: Drawer, input: DrawInput, fs: FrameState): TitleCard
     // The foot of the card's room is the top of the tallest caption said while it shows, or any
     // chrome over its span above that.
     const end = cardEnd(ch), foot = Math.min(H, ...over.filter((b) => b[1] >= H * 0.5).map((b) => b[1]),
-      ...ch.sentences.filter((s) => s.at < end).map((s) => layoutCaption(d, s.text).box[1])) - TITLE_GAP;
+      ...ch.sentences.filter((s) => s.at < end).map((s) => layoutCaption(d, s).box[1])) - TITLE_GAP;
     const key = [W, H, usual, up, down, half, clear, foot, input.views.key].join('|');
     if (fs.cardShift?.ch !== ch || fs.cardShift.key !== key) {
       const shift = cardShift(boxAt(usual), clear + TITLE_GAP - CARD_PAD, foot, cardFrames(ch, d.f, input.views.at, W, H, d.phone));

@@ -864,6 +864,23 @@
           }
         },
         {
+          "id": "early-winchester",
+          "kind": "post",
+          "at": [
+            39.1852184,
+            -78.1652404
+          ],
+          "t": 37000,
+          "label": "Early's assault",
+          "labels": [
+            [
+              37000,
+              41200
+            ]
+          ],
+          "row": "p-winchester"
+        },
+        {
           "id": "meade",
           "kind": "post",
           "at": [
@@ -8798,7 +8815,7 @@
           ],
           "labels": [
             [
-              71000,
+              73600,
               78100
             ]
           ],
@@ -10767,10 +10784,10 @@
           "labels": [
             [
               63400,
-              84200
+              73400
             ],
             [
-              93300,
+              107500,
               123001
             ]
           ],
@@ -11027,7 +11044,17 @@
             39.7946,
             -77.2402
           ],
-          "text": "Plum Run"
+          "text": "Plum Run",
+          "labels": [
+            [
+              0,
+              50400
+            ],
+            [
+              62400,
+              123001
+            ]
+          ]
         },
         {
           "kind": "ridge",
@@ -13589,8 +13616,8 @@
           ],
           "kind": "label",
           "at": [
-            39.7962,
-            -77.242
+            39.79568,
+            -77.24153
           ],
           "label": "The Wheatfield",
           "labels": [
@@ -13669,7 +13696,13 @@
             39.8056,
             -77.2482
           ],
-          "text": "Emmitsburg Road"
+          "text": "Emmitsburg Road",
+          "labels": [
+            [
+              0,
+              104300
+            ]
+          ]
         },
         {
           "kind": "road",
@@ -14857,10 +14890,6 @@
           ],
           "named": [
             [
-              2700,
-              7300
-            ],
-            [
               31700,
               37200
             ]
@@ -14938,10 +14967,6 @@
           ],
           "named": [
             [
-              2700,
-              7300
-            ],
-            [
               31700,
               37200
             ]
@@ -15011,10 +15036,6 @@
             }
           ],
           "named": [
-            [
-              2700,
-              7300
-            ],
             [
               31700,
               37200
@@ -15343,7 +15364,7 @@
           ],
           "named": [
             [
-              78500,
+                82000,
               86400
             ]
           ]
@@ -15653,7 +15674,7 @@
           "text": "Baltimore Pike"
         }
       ],
-      "groups": [{"id": "johnson", "name": "Johnson's division", "pieces": ["nicholls", "jones", "steuart"], "named": [[24900, 31200]]}],
+      "groups": [{"id": "johnson", "name": "Johnson's division", "pieces": ["nicholls", "jones", "steuart"], "named": [[2700, 7300], [24900, 31200]]}],
       "guns": [
         {
           "id": "wiedrich",
@@ -17799,7 +17820,7 @@
       "title": "The Cannonade",
       "kicker": "Gettysburg \u00b7 July 3, 1863 \u00b7 About one in the afternoon",
       "endMs": 106952,
-      "note": "Alexander's account has the batteries in the cemetery limber up and withdraw. Major Thomas Osborn, who commanded the guns on Cemetery Hill, reported that none of his batteries showed a disposition to retire, so they stay on the map. Alexander later wrote that he had confused Cemetery Hill with Cemetery Ridge, and that the clump of trees given him as the point of attack was wrongly called the town's cemetery. Brown's battery did leave the line near those trees before the cannonade ended, as Hancock reported. No source says which guns he saw. Hunt names four fresh batteries, and Fitzhugh's is not drawn because its monument and Arnold's guns share the same ground.",
+      "note": "Alexander's account has the batteries in the cemetery limber up and withdraw. Major Thomas Osborn, who commanded the guns on Cemetery Hill, reported that none of his batteries showed a disposition to retire, so they stay on the map. Alexander later wrote that he had confused Cemetery Hill with Cemetery Ridge, and that the clump of trees given him as the point of attack was wrongly called the town's cemetery. Brown's battery did leave the line near those trees before the cannonade ended, as Hancock reported. No source says which guns he saw. Hunt names four fresh batteries, and Fitzhugh's is not drawn because its monument and Arnold's guns share the same ground. Weir's battery, the fourth, comes up in the next chapter.",
       "sentences": [
         {
           "at": 2400,
@@ -20294,7 +20315,8 @@
             -77.2262
           ],
           "text": "Cemetery Hill",
-          "size": 12.5
+          "size": 12.5,
+          "edge": true
         },
         {
           "at": [
@@ -20310,7 +20332,8 @@
             -77.233
           ],
           "text": "Little Round Top",
-          "size": 12.5
+          "size": 12.5,
+          "edge": true
         },
         {
           "at": [

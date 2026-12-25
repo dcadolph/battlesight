@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { EDGE_IN_MS, EDGE_OUT_MS, edgesFor, edgeWordAlpha, eastOf, namesDirection, nextEdgeSpot } from './compass.ts';
+import { EDGE_IN_MS, EDGE_OUT_MS, edgesFor, edgeToward, edgeWordAlpha, eastOf, namesDirection, nextEdgeSpot } from './compass.ts';
 
 test('east and west lie on the edges a camera at each bearing puts them', () => {
   const cases: [string, number, string, string][] = [
@@ -50,4 +50,18 @@ test('an edge word holds its spot, goes whole when covered, and only then moves'
   assert.deepEqual(at, { spot: 1, show: 0.5 });
   // With no clear spot the word is gone.
   assert.deepEqual(nextEdgeSpot({ spot: 1, show: 0.4 }, [false, false], 0.5), { spot: -1, show: 0 });
+});
+
+test('a place out of view points past the edge it lies toward, and one in view past none', () => {
+  assert.equal(edgeToward([100, 100], 390, 844), null);
+  assert.equal(edgeToward([700, 300], 390, 844), 'right');
+  assert.equal(edgeToward([-50, 500], 390, 844), 'left');
+  assert.equal(edgeToward([200, 1400], 390, 844), 'bottom');
+  assert.equal(edgeToward([200, -300], 390, 844), 'top');
+});
+
+test('an edge word follows the sentences it is asked for', () => {
+  const ss = [{ at: 1000, text: 'Guns on the hill fire.' }, { at: 5000, text: 'They go east.' }];
+  assert.equal(edgeWordAlpha(ss, 3000, (i) => i === 0), 1);
+  assert.equal(edgeWordAlpha(ss, 9000, (i) => i === 0), 0);
 });

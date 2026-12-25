@@ -115,6 +115,12 @@ func ShiftScene(sc Scene, sh Shift) (Scene, error) {
 			mv(&ch.Groups[i].Named[k][1])
 		}
 	}
+	for i := range ch.Names {
+		for k := range ch.Names[i].Labels {
+			mv(&ch.Names[i].Labels[k][0])
+			mv(&ch.Names[i].Labels[k][1])
+		}
+	}
 	for i := range ch.Places {
 		for k := range ch.Places[i].Labels {
 			mv(&ch.Places[i].Labels[k][0])

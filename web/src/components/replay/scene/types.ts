@@ -352,6 +352,8 @@ export interface GroundName {
   b: LatLon;
   at?: LatLon;
   text: string;
+  /** The windows when the name shows. None means it always shows. */
+  labels?: [number, number][];
 }
 
 /** A battery. */
@@ -495,6 +497,9 @@ export interface Place {
   size?: number;
   /** The windows when the name shows. None means it always shows. */
   labels?: [number, number][];
+  /** True when the name stands at the screen edge nearest the place, with an arrow, while a
+   * sentence says it and the place is out of view. */
+  edge?: boolean;
 }
 
 /** A camera position. */

@@ -8,8 +8,8 @@ import { cutLine, inView } from './behind';
 import { bodyPoints, firingAt, firingGap, frontPoint } from './body';
 import type { Outline } from './body';
 import { cardAlpha, cardEnd, cardFrames, cardShift } from './card';
-import { EDGE_COVER_MS, edgesFor, edgeWordAlpha, nextEdgeSpot } from './compass';
-import type { EdgeSpot } from './compass';
+import { EDGE_COVER_MS, edgesFor, edgeToward, edgeWordAlpha, nextEdgeSpot } from './compass';
+import type { Edge, EdgeSpot } from './compass';
 import { drawHeldLines } from './draw-held';
 import { heldInk, type HeldRun, heldView } from './held';
 import { HIDDEN, isSaid, SAID_PLACE_RANK, SAID_RANK, SAID_TOWN_RANK, UNIT_RANK, WORKS_RANK } from './lookahead';
@@ -1047,13 +1047,15 @@ export function drawGround(d: Drawer, L: LabelLayer, ch: Chapter, t: number, f: 
     const alpha = windowAlpha(p.labels, t, PLACE_FADE_MS, ch.endMs);
     if (alpha <= 0 || !(x > -80 && x < d.W + 80 && y > -20 && y < d.H + 20)) continue;
     const o: LabelOpts = { serif: true, caps: true, size: p.size, alpha, tie: p.words && at }, spoken = !!said?.has(p.text);
-    if (!p.words && (spoken || L.view)) Object.assign(o, placeRoom(d, p.text, o, spoken));
+    if (spoken || (!p.words && L.view)) Object.assign(o, placeRoom(d, p.text, o, spoken));
     L.add(d, p.text, x, y, o, spoken ? SAID_PLACE_RANK : PLACE_RANK);
   }
   for (const n of ch.names ?? []) {
+    const alpha = windowAlpha(n.labels, t, PLACE_FADE_MS, ch.endMs);
+    if (alpha <= 0) continue;
     const a = d.PG(n.a), b = d.PG(n.b), [x, y] = d.PG(n.at ?? [(n.a[0] + n.b[0]) / 2, (n.a[1] + n.b[1]) / 2]);
     const road = n.kind !== 'ridge', fill = n.kind === 'river' ? 'rgba(178,210,228,0.9)' : road ? 'rgba(232,214,170,0.82)' : undefined;
-    L.add(d, n.text, x, y, { serif: true, italic: true, size: road ? 12 : 15, rot: upright(Math.atan2(b[1] - a[1], b[0] - a[0])), fill }, L.view ? LONG_NAME_RANK : PLACE_RANK);
+    L.add(d, n.text, x, y, { serif: true, italic: true, size: road ? 12 : 15, alpha, rot: upright(Math.atan2(b[1] - a[1], b[0] - a[0])), fill }, L.view ? LONG_NAME_RANK : PLACE_RANK);
   }
   const contact = ch.holds?.[0]?.t;
   for (const fx of ch.fixtures ?? []) {
@@ -1844,8 +1846,10 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
       d.signs.push(boxAround(mx, my, m.kind === 'fell' ? FELL_RING_PX : BADGE_PX[d.phone ? 1 : 0]));
       if (m.label && la > 0) {
         const hwm = m.kind === 'highwater';
-        const lx = hwm && !d.phone ? mx + 70 : mx, ly = hwm ? (d.phone ? my - 22 : my) : my - 24;
-        L.add(d, m.label, lx, ly, { serif: true, caps: true, size: 11.5, alpha: la * seg(t - m.t, 300, 600), gone: unseen(m, [mx, my]), keep }, EVENT_RANK);
+        const o: LabelOpts = { serif: true, caps: true, size: 11.5, alpha: la * seg(t - m.t, 300, 600), gone: unseen(m, [mx, my]), keep };
+        const ly = hwm ? (d.phone ? my - 22 : my) : my - 24;
+        const lx = hwm ? (d.phone ? mx : mx + 70) : mx + offBadges(d, d.labelBox(m.label, mx, ly, o), (ch.marks ?? []).filter((k) => k !== m && k.person && !k.piece));
+        L.add(d, m.label, lx, ly, o, EVENT_RANK);
       }
     } else if (m.label && la > 0) {
       // What a mark says goes beside its spot and off every unit, on a line back to it if need be.
@@ -2008,26 +2012,51 @@ function drawTitleCard(d: Drawer, card: TitleCard, alpha: number): void {
  * one reaches it. */
 const EDGE_CLEAR_PX = 8;
 
-/** drawEdgeWords writes a faint WEST and EAST at the screen edges they lie toward while a
- * sentence names either, in the caption's type at low emphasis. Each tries spots along its edge
- * and stands at the first clear of the chrome, every label, and every unit and work in bodies. The
- * two share a row wherever one is clear for both. The whole word goes while anything covers part
- * of it. */
+/** NOT_HIS_PX is the room kept between another person's badge and the start of a label, which would
+ * else read as that person's. */
+const NOT_HIS_PX = 18;
+
+/** offBadges returns how far right a mark's label in box b moves so it does not start at the badge
+ * of any of others, by up to half its width. */
+function offBadges(d: Drawer, b: Box, others: Mark[]): number {
+  let by = 0;
+  for (const m of others) {
+    const [x, y] = d.PG(m.at), r = BADGE_PX[d.phone ? 1 : 0], c = boxAround(x + (d.phone ? 14 : 12), y - 12, r);
+    if (c[1] < b[3] && c[3] > b[1] && c[0] < b[0] && c[2] + NOT_HIS_PX > b[0]) by = Math.max(by, c[2] + NOT_HIS_PX - b[0]);
+  }
+  return Math.min(by, (b[2] - b[0]) / 2);
+}
+
+/** EDGE_ARROWS point an edge word at a place past that edge. */
+const EDGE_ARROWS: Record<Edge, string> = { left: '\u2190', right: '\u2192', top: '\u2191', bottom: '\u2193' };
+
+/** drawEdgeWords writes a faint WEST and EAST at the screen edges they lie toward while a sentence
+ * names either, and the name of a place that asks for it while a sentence says it and it is out of
+ * view, in the caption's type at low emphasis. Each tries spots along its edge and stands at the
+ * first clear of the chrome, every label, and every unit and work in bodies. West and east share a
+ * row wherever one is clear for both. The whole word goes while anything covers part of it. */
 function drawEdgeWords(d: Drawer, ch: Chapter, t: number, bearing: number, keep: Box[], bodies: Pt[][], fs: FrameState): void {
-  const a = edgeWordAlpha(ch.sentences, t), now = performance.now();
+  const now = performance.now(), sides = edgesFor(bearing), said = placesIn(ch), dirs = edgeWordAlpha(ch.sentences, t);
+  const list: { word: string; edge: Edge; a: number }[] = dirs > 0.01 ? [{ word: 'WEST', edge: sides.west, a: dirs }, { word: 'EAST', edge: sides.east, a: dirs }] : [];
+  for (const p of ch.places ?? []) {
+    const a = p.edge ? edgeWordAlpha(ch.sentences, t, (i) => said[i].has(p.text)) : 0, edge = a > 0.01 ? edgeToward(d.PG(p.at), d.W, d.H) : null;
+    if (!edge) continue;
+    const name = p.text.toUpperCase();
+    list.push({ word: edge === 'left' ? `${EDGE_ARROWS.left} ${name}` : `${name} ${EDGE_ARROWS[edge]}`, edge, a });
+  }
   const step = fs.labels.snap || !fs.edgeClock ? 1 : Math.min(1, (now - fs.edgeClock) / EDGE_COVER_MS);
   fs.edgeClock = now;
-  if (a <= 0.01) {
+  if (!list.length) {
     fs.edgeSpots.clear();
     return;
   }
-  const g = d.g, sides = edgesFor(bearing), px = d.phone ? 11 : 12, pad = d.phone ? 10 : 16;
+  const g = d.g, px = d.phone ? 11 : 12, pad = d.phone ? 10 : 16;
   g.save();
   g.font = `600 ${px}px ${SANS}`;
   g.letterSpacing = '0.32em';
   g.textAlign = 'center';
   g.textBaseline = 'middle';
-  const words = ([['WEST', sides.west], ['EAST', sides.east]] as const).map(([word, edge]) => {
+  const words = list.map(({ word, edge, a }) => {
     const w = g.measureText(word).width, h = px + 6;
     const steps = [0, -1, 1, -2, 2, -3, 3].map((k) => k * (h + 10));
     const spots: Pt[] = edge === 'left' || edge === 'right'
@@ -2038,13 +2067,13 @@ function drawEdgeWords(d: Drawer, ch: Chapter, t: number, bearing: number, keep:
       return b[0] >= 0 && b[2] <= d.W && b[1] >= 0 && b[3] <= d.H && !keep.some((c) => Math.min(b[2], c[2]) > Math.max(b[0], c[0]) && Math.min(b[3], c[3]) > Math.max(b[1], c[1])) &&
         !bodies.some((p) => rectHitsPoly(r, p)) && !d.strokes.some((p) => p.some((q, i) => i > 0 && segHitsBox(p[i - 1], q, r)));
     });
-    return { word, key: `${word}|${edge}`, spots, clear };
+    return { word, a, key: `${word}|${edge}`, spots, clear };
   });
-  const both = words[0].clear.map((c, i) => c && words[1].clear[i]);
+  const both = dirs > 0.01 ? words[0].clear.map((c, i) => c && words[1].clear[i]) : [];
   // A jump lays the words out afresh.
   if (fs.labels.snap) fs.edgeSpots.clear();
-  for (const { word, key, spots, clear } of words) {
-    const at = nextEdgeSpot(fs.edgeSpots.get(key) ?? { spot: -1, show: 0 }, both.includes(true) ? both : clear, step);
+  for (const [i, { word, a, key, spots, clear }] of words.entries()) {
+    const at = nextEdgeSpot(fs.edgeSpots.get(key) ?? { spot: -1, show: 0 }, i < 2 && both.includes(true) ? both : clear, step);
     fs.edgeSpots.set(key, at);
     if (at.spot < 0 || at.show <= 0) continue;
     g.globalAlpha = a * at.show * EDGE_WORD_A;

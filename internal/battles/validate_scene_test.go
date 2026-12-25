@@ -462,6 +462,8 @@ func TestValidateScene(t *testing.T) { //nolint:funlen // Test function.
 			m := &in.Scene.Chapters[0].Marks[0]
 			m.LabelOver, m.Label = true, ""
 		},
+	}, { // Test 79: S1 a ground name whose window runs backward.
+		WantRules: []string{"S1"}, Change: func(in *SceneCheck) { in.Scene.Chapters[0].Names[0].Labels = [][2]int{{16000, 12000}} },
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {

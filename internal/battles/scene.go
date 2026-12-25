@@ -388,6 +388,8 @@ type GroundName struct {
 	At *LatLon `json:"at,omitempty"`
 	// Text is the name.
 	Text string `json:"text"`
+	// Labels holds the windows when the name shows. None means it always shows.
+	Labels [][2]int `json:"labels,omitempty"`
 }
 
 // Gun is a battery.
@@ -578,6 +580,9 @@ type Place struct {
 	Size float64 `json:"size,omitempty"`
 	// Labels holds the windows when the name shows. None means it always shows.
 	Labels [][2]int `json:"labels,omitempty"`
+	// Edge reports that the name stands at the screen edge nearest the place, with an arrow, while a
+	// sentence says it and the place is out of view.
+	Edge bool `json:"edge,omitempty"`
 }
 
 // GroupName is one name for several pieces of one side. It shows beside them at full strength while

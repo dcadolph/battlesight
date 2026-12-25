@@ -40,12 +40,20 @@ export function namesDirection(text: string): boolean {
   return DIRECTION_WORDS.test(text);
 }
 
-/** edgeWordAlpha returns how strongly the edge words show at scene time t: in over EDGE_IN_MS as a
- * sentence that names east or west starts, and out over EDGE_OUT_MS once the next one starts. */
-export function edgeWordAlpha(sentences: Sentence[], t: number): number {
+/** edgeToward returns the screen edge a point off a w by h screen lies past, or null for a point in
+ * view. */
+export function edgeToward([x, y]: Pt, w: number, h: number): Edge | null {
+  if (x >= 0 && x <= w && y >= 0 && y <= h) return null;
+  return edgeOf([(x - w / 2) / w, (y - h / 2) / h]);
+}
+
+/** edgeWordAlpha returns how strongly an edge word shows at scene time t: in over EDGE_IN_MS as a
+ * sentence that says it starts, and out over EDGE_OUT_MS once the next one starts. says picks those
+ * sentences, by default the ones that name east or west. */
+export function edgeWordAlpha(sentences: Sentence[], t: number, says: (i: number) => boolean = (i) => namesDirection(sentences[i].text)): number {
   let a = 0;
   sentences.forEach((s, i) => {
-    if (!namesDirection(s.text) || t < s.at) return;
+    if (t < s.at || !says(i)) return;
     const next = sentences[i + 1]?.at ?? Infinity;
     const inA = Math.min(1, (t - s.at) / EDGE_IN_MS), outA = t < next ? 1 : 1 - (t - next) / EDGE_OUT_MS;
     a = Math.max(a, Math.max(0, Math.min(inA, outA)));

@@ -168,6 +168,13 @@ test('a ground name has a wider, darker halo in a quiet far view alone', () => {
   assert.ok(wide > half && half > NAME_HALO[0] && dark > dim && dim > NAME_HALO[1] && dark <= 1);
 });
 
+test('a river in its own valley band is left out of a view as wide as a country', () => {
+  const g = { low: 1, high: 60, rivers: 'rivers.geojson', valley: { url: 'valley.png', corners } } as Parameters<typeof groundStyle>[0];
+  const shown = (valley?: string) => groundStyle(g, undefined, 'http://x/rivers.geojson', 0, valley).layers.filter((l) => l.id.startsWith('river')).map((l) => (l.paint as Record<string, unknown>)['line-opacity']);
+  for (const at of shown('http://x/valley.png')) assert.deepEqual((at as unknown[]).slice(3), [8, 0, 10, 1]);
+  assert.deepEqual(shown(), [undefined, undefined]);
+});
+
 test('a quiet far view has fainter relief and rivers a third thinner, back to the field\'s by its zoom', () => {
   const g = { low: 1130, high: 1330, wide: { low: 125, high: 1455 } } as Parameters<typeof groundStyle>[0], quiet = { ...g, quietFar: true };
   const paint = (of: typeof g, id: string) => (groundStyle(of, undefined, 'http://x/rivers.geojson').layers.find((l) => l.id === id) as unknown as { paint: Record<string, unknown> }).paint;

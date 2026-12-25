@@ -82,8 +82,8 @@ type SceneGround struct {
 	Heights string `json:"heights,omitempty"`
 	// Credit is the ground and placement credit line shown on the stage.
 	Credit string `json:"credit"`
-	// Scale is field, county, or region: how wide the ground is, which sets how far from the
-	// frame a place may lie and how fast a piece may move. Absent, it is field.
+	// Scale is field, county, region, or continent: how wide the ground is, which sets how far from
+	// the frame a place may lie and how fast a piece may move. Absent, it is field.
 	Scale string `json:"scale,omitempty"`
 	// Rivers names a GeoJSON file of river lines in the battle's public folder, cut from a modern
 	// physical dataset that the credit names.

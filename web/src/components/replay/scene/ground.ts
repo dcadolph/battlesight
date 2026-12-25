@@ -128,6 +128,10 @@ export function nameHalo(quietFar: boolean, ppm: number): [number, number] {
  * down, about as wide as its water. */
 const FIELD_RIVER: [number, number, number][] = [[12, 4, 2], [13.5, 7, 4], [15, 13, 5], [17, 40, 6]];
 
+/** FIELD_RIVER_Z are the zooms between which such a river comes in. From farther off it would be the one
+ * river of a whole country. */
+const FIELD_RIVER_Z: [number, number] = [8, 10];
+
 /** riverWidth returns a river line's width by zoom, the main stems wider than their branches, and
  * the casing wider again by case px. A quiet far view thins them all. */
 function riverWidth(caseless: boolean, quiet: boolean, field: boolean): ExpressionSpecification {
@@ -137,12 +141,14 @@ function riverWidth(caseless: boolean, quiet: boolean, field: boolean): Expressi
 }
 
 /** riverLayers draws a region ground's rivers over the hillshade: a dark casing, then the water.
- * They carry no names. The chapter names the rivers its story needs. field widens them near the ground. */
+ * They carry no names. The chapter names the rivers its story needs. field widens them near the ground,
+ * and leaves them out of a view as wide as a country. */
 function riverLayers(quiet: boolean, field: boolean): LayerSpecification[] {
   const line = { type: 'line', source: 'rivers', layout: { 'line-cap': 'round', 'line-join': 'round' } } as const;
+  const near = field ? { 'line-opacity': ['interpolate', ['linear'], ['zoom'], FIELD_RIVER_Z[0], 0, FIELD_RIVER_Z[1], 1] } : {};
   return [
-    { ...line, id: 'river-case', paint: { 'line-color': RIVER_CASE, 'line-width': riverWidth(false, quiet, field) } },
-    { ...line, id: 'river', paint: { 'line-color': RIVER, 'line-width': riverWidth(true, quiet, field) } },
+    { ...line, id: 'river-case', paint: { 'line-color': RIVER_CASE, 'line-width': riverWidth(false, quiet, field), ...near } },
+    { ...line, id: 'river', paint: { 'line-color': RIVER, 'line-width': riverWidth(true, quiet, field), ...near } },
   ] as LayerSpecification[];
 }
 

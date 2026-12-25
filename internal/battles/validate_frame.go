@@ -20,7 +20,7 @@ func checkGround(rows map[string]SourceRow, where string, g SceneGround, chapter
 	if w := g.Wide; w != nil && w.High <= w.Low {
 		add("S12", where, "the wide ramp runs from %.0f to %.0f m; it must rise", w.Low, w.High)
 	}
-	if g.Wide != nil && g.Scale != "region" && g.Scale != "county" {
+	if g.Wide != nil && (g.Scale == "" || g.Scale == "field") {
 		add("S12", where, "a wide ramp is for a far view, and this ground is a field")
 	}
 	if g.QuietFar && g.Wide == nil {

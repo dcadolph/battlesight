@@ -189,7 +189,7 @@ func TestValidateChapterFrame(t *testing.T) { //nolint:funlen // Test function.
 			field(in).Ground = &g
 		},
 	}, { // Test 8: S12 a scale outside the vocabulary fails, and S2 as it takes the field's box.
-		WantRules: []string{"S12", "S2"}, Change: func(in *SceneCheck) { region(in).Ground.Scale = "continent" },
+		WantRules: []string{"S12", "S2"}, Change: func(in *SceneCheck) { region(in).Ground.Scale = "planet" },
 	}, { // Test 9: S12 a chapter ground with no credit fails.
 		WantRules: []string{"S12"}, Change: func(in *SceneCheck) { region(in).Ground.Credit = "" },
 	}, { // Test 10: S12 a wide ramp that does not rise fails, and one that rises passes on a region.

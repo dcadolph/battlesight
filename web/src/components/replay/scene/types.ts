@@ -59,8 +59,8 @@ export interface SceneGround {
    * read in place of the shared terrain tiles. */
   heights?: string;
   credit: string;
-  /** How wide the ground is: field, county (about 60 km), or region (about 300 km). Absent, a
-   * field. */
+  /** How wide the ground is: field, county (about 60 km), region (about 300 km), or continent (about
+   * 1,000 km). Absent, a field. */
   scale?: GroundScale;
   /** A GeoJSON file of river lines in the battle's public folder, cut from a modern physical
    * dataset that the credit names. */
@@ -110,7 +110,7 @@ export interface HeightRamp {
 }
 
 /** The scales a ground is drawn at. */
-export type GroundScale = 'field' | 'county' | 'region';
+export type GroundScale = 'field' | 'county' | 'region' | 'continent';
 
 /** One playable chapter. */
 export interface Chapter {

@@ -258,7 +258,8 @@ type SceneReport struct {
 	Problems []SceneProblem
 }
 
-// CheckScenes checks every scene under dir against S1 to S11 and its rows against R1 to R4.
+// CheckScenes checks every scene under dir against S1 to S11 and its rows against R1 to R4, and one
+// drawn from a plan.json beside it against P1 to P3.
 // publicDir holds each battle's audio manifest. A battle without a manifest skips S6. A nil
 // catalog skips the catalog distance check.
 func CheckScenes(dir, publicDir string, catalog CatalogFunc) ([]SceneReport, error) {
@@ -293,6 +294,13 @@ func CheckScenes(dir, publicDir string, catalog CatalogFunc) ([]SceneReport, err
 				return nil, err
 			}
 			rep.Problems = append(rep.Problems, ValidateScene(in)...)
+			plan, ok, err := ReadPlan(filepath.Join(dir, id, planFileName))
+			if err != nil {
+				return nil, err
+			}
+			if ok {
+				rep.Problems = append(rep.Problems, ValidatePlan(plan, sc)...)
+			}
 		}
 		out = append(out, rep)
 	}

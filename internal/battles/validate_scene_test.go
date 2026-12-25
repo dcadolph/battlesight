@@ -671,17 +671,17 @@ func TestValidateMass(t *testing.T) {
 		},
 	}, { // Test 16: A mass that waits close together and then opens out passes.
 		Change: func(p *Piece) { p.Keys[0].Len, p.Keys[0].Depth = 200, 150 },
-	}}
-	for testNum, test := range tests {
-		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
-			t.Parallel()
-			in := testCheck()
 	}, { // Test 17: S12 a symbol with a strength.
 		WantRules: []string{"S12"}, Change: func(p *Piece) { p.Symbol = true },
 	}, { // Test 18: S12 a line that is a symbol.
 		WantRules: []string{"S12"}, Change: func(p *Piece) { p.Kind, p.Strength, p.Symbol = "foot", 0, true },
 	}, { // Test 19: S12 a symbol on a field's ground.
 		WantRules: []string{"S12"}, Change: func(p *Piece) { p.Strength, p.Symbol = 0, true },
+	}}
+	for testNum, test := range tests {
+		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
+			t.Parallel()
+			in := testCheck()
 			p := &in.Scene.Chapters[0].Pieces[1]
 			makeMass(p)
 			test.Change(p)
@@ -732,11 +732,6 @@ func TestValidateMassScale(t *testing.T) {
 	}
 }
 
-// TestValidateRows checks the good rows pass and each row rule's control fails by that rule.
-func TestValidateRows(t *testing.T) { //nolint:funlen // Test function.
-	t.Parallel()
-	north := func(r *SourceRow, m float64) { r.Lat = floatPtr(39.820 + m/metersPerDegLat) }
-	tests := []struct {
 // TestValidateSymbols checks that a symbol stands on a region's ground and alone, never while a mass
 // sized by its people shows.
 func TestValidateSymbols(t *testing.T) {
@@ -773,6 +768,11 @@ func TestValidateSymbols(t *testing.T) {
 	}
 }
 
+// TestValidateRows checks the good rows pass and each row rule's control fails by that rule.
+func TestValidateRows(t *testing.T) { //nolint:funlen // Test function.
+	t.Parallel()
+	north := func(r *SourceRow, m float64) { r.Lat = floatPtr(39.820 + m/metersPerDegLat) }
+	tests := []struct {
 		WantRules []string
 		Row       string
 		Change    func(r *SourceRow)

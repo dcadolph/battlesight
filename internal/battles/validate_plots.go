@@ -20,19 +20,23 @@ const sceneLitMs = 2000
 // roadKind is the fixture kind of a road of the day lit over the ground's own roads.
 const roadKind = "road"
 
+// tentsKind is the fixture kind of a camp's rows of tents.
+const tentsKind = "tents"
+
 // drawnLine reports whether a fixture kind is a line that draws on across a laid window.
 func drawnLine(kind string) bool { return kind == trackKind || kind == roadKind }
 
 // checkPlots applies S20 to the chapter's burial plots. A plot is a single place with a label, a
 // wedge of ground on its cemetery's plan, and a count of graves. Its laid window runs forward. Each fill runs forward, starts once the plot is
 // laid and the fill before it is done, and reaches a share above the last, no more than 1. Only a
-// plot takes a wedge, graves, or fills, and only a plot, a track, or a road a laid window.
+// plot takes a wedge, graves, or fills, and only a plot, a track, a road, or tents a
+// laid window.
 func checkPlots(ch Chapter, add adder) {
 	for _, f := range ch.Fixtures {
 		where := ch.ID + "/" + f.ID
 		if f.Kind != plotKind {
-			if f.Wedge != nil || f.Graves != 0 || f.Laid != nil && !drawnLine(f.Kind) || len(f.Fills) > 0 {
-				add("S20", where, "only a plot takes a wedge, graves, or fills, and only a plot, a track, or a road laid")
+			if f.Wedge != nil || f.Graves != 0 || f.Laid != nil && !drawnLine(f.Kind) && f.Kind != tentsKind || len(f.Fills) > 0 {
+				add("S20", where, "only a plot takes a wedge, graves, or fills, and only a plot, a track, a road, or tents laid")
 			}
 			continue
 		}
@@ -86,6 +90,26 @@ func checkTracks(ch Chapter, add adder) {
 		}
 		if strings.TrimSpace(f.Ruling) == "" {
 			add("S12", where, "no ruling says where the %s's line comes from", f.Kind)
+		}
+		if f.Laid != nil && f.Laid[1] <= f.Laid[0] {
+			add("S12", where, "laid from %d to %d does not run forward", f.Laid[0], f.Laid[1])
+		}
+	}
+}
+
+// checkTents applies S12 to a camp's tents: they stand at a place a source gives, with no name, line,
+// or side of their own, and a window in which they go up runs forward.
+func checkTents(ch Chapter, add adder) {
+	for _, f := range ch.Fixtures {
+		if f.Kind != tentsKind {
+			continue
+		}
+		where := ch.ID + "/" + f.ID
+		if f.At == nil || f.Row == "" {
+			add("S12", where, "tents stand at a place a row gives")
+		}
+		if len(f.Line) > 0 || f.Label != "" || f.Side != "" {
+			add("S12", where, "tents take no line, label, or side")
 		}
 		if f.Laid != nil && f.Laid[1] <= f.Laid[0] {
 			add("S12", where, "laid from %d to %d does not run forward", f.Laid[0], f.Laid[1])

@@ -245,11 +245,11 @@ type Piece struct {
 	// Strength is how many people a mass holds, which sets the ground each of its keys covers. No
 	// other piece has one.
 	Strength int `json:"strength,omitempty"`
-	// Soft reports that a mass's place comes from words alone, so its edge draws soft.
-	Soft bool `json:"soft,omitempty"`
 	// Symbol reports that a mass is a sign on a far view's map: its size is ours and covers no
 	// measured ground, so it has no strength.
 	Symbol bool `json:"symbol,omitempty"`
+	// Soft reports that a mass's place comes from words alone, so its edge draws soft.
+	Soft bool `json:"soft,omitempty"`
 }
 
 // Key is a piece's place at one time.
@@ -318,7 +318,7 @@ type Fixture struct {
 	// ID is the fixture id, unique within the chapter.
 	ID string `json:"id"`
 	// Kind is the fixture kind, such as trench, wall, copse, house, or a side's fire-trench,
-	// antitank-wall, or wire, or a track cut into the ground.
+	// antitank-wall, or wire, or a track cut into the ground, or the tents of a camp.
 	Kind string `json:"kind"`
 	// Line holds the fixture's points when it is a line or an area.
 	Line []LatLon `json:"line,omitempty"`
@@ -350,8 +350,8 @@ type Fixture struct {
 	Wedge *PlotWedge `json:"wedge,omitempty"`
 	// Graves is how many a burial plot holds when it is full: one headstone each.
 	Graves int `json:"graves,omitempty"`
-	// Laid is the window in which a burial plot's outline draws on or a track is cut. Absent, it is
-	// there from the chapter's start.
+	// Laid is the window in which a burial plot's outline draws on, a track is cut, or a camp's tents
+	// go up. Absent, it is there from the chapter's start.
 	Laid *[2]int `json:"laid,omitempty"`
 	// Fills holds a burial plot's rises in rising time. Between them the plot holds its share.
 	Fills []PlotFill `json:"fills,omitempty"`

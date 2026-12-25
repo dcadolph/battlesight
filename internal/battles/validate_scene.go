@@ -210,6 +210,7 @@ func ValidateScene(in SceneCheck) []SceneProblem {
 		checkFar(frame, boxKm, ch, add)
 		checkPlots(ch, add)
 		checkTracks(ch, add)
+		checkTents(ch, add)
 		checkTrenches(ch, add)
 		checkDocument(in.Audio, ch, add)
 	}
@@ -916,11 +917,11 @@ func checkPersons(ch Chapter, add adder) {
 	}
 }
 
-// checkLabels applies S11: labels stay at four words or fewer, piece ids are unique, and a mark
 // sceneCreditRunes is the most characters a sentence's credit holds, so it stays on one line of a
 // phone's caption.
 const sceneCreditRunes = 56
 
+// checkLabels applies S11: labels stay at four words or fewer, piece ids are unique, and a mark
 // that rides a piece names one that exists.
 func checkLabels(ch Chapter, add adder) {
 	long := func(where, label string) {
@@ -945,13 +946,13 @@ func checkLabels(ch Chapter, add adder) {
 	for _, f := range ch.Fixtures {
 		long(f.ID, f.Label)
 	}
-	for _, g := range ch.Groups {
 	for i, s := range ch.Sentences {
 		if n := len([]rune(s.Credit)); n > sceneCreditRunes {
 			add("S11", fmt.Sprintf("%s/sentence %d", ch.ID, i), "the credit has %d characters, over %d",
 				n, sceneCreditRunes)
 		}
 	}
+	for _, g := range ch.Groups {
 		if ids[g.ID] {
 			add("S11", ch.ID+"/"+g.ID, "a group shares its id with another group or a piece")
 		}
@@ -1144,6 +1145,9 @@ func checkMass(where string, p Piece, add adder) {
 		return
 	}
 	for i, k := range p.Keys {
+		if p.Symbol {
+			break
+		}
 		got := k.Len * k.Depth / float64(p.Strength)
 		if !slices.ContainsFunc(sceneMassPersonM2, func(want float64) bool {
 			return math.Abs(got-want) <= sceneMassSlack*want
@@ -1155,9 +1159,6 @@ func checkMass(where string, p Piece, add adder) {
 		if st.Sway != 0 || st.Shards != 0 || st.Firing != nil {
 			add("S12", where, "state %s of a mass has sway, shards, or a firing part, which a line has",
 				st.Kind)
-		if p.Symbol {
-			break
-		}
 		}
 	}
 }
@@ -1195,17 +1196,6 @@ func checkMassScale(ch Chapter, add adder) {
 	}
 }
 
-// checkCraftCourse applies S12 to one leg of a landing craft or a tank: one that moves between two
-// keys faces along its track at both, within sceneCraftYawDeg, so it never runs in broadside.
-func checkCraftCourse(where string, i int, a, b Key, add adder) {
-	if distanceM(LatLon{a.Lat, a.Lon}, LatLon{b.Lat, b.Lon}) < sceneCraftMoveM {
-		return
-	}
-	dy := (b.Lat - a.Lat) * metersPerDegLat
-	dx := (b.Lon - a.Lon) * metersPerDegLon * math.Cos((a.Lat+b.Lat)/2*math.Pi/180)
-	track := math.Atan2(dy, dx) * 180 / math.Pi
-	for _, face := range []float64{a.Face, b.Face} {
-		if off := math.Abs(math.Remainder(face-track, 360)); off > sceneCraftYawDeg {
 // checkSymbols applies S12 to a chapter's symbols: they stand only on a region's ground, and never
 // beside a mass sized by its people, whose size a viewer would then compare with theirs.
 func checkSymbols(ch Chapter, scale string, add adder) {
@@ -1230,6 +1220,17 @@ func checkSymbols(ch Chapter, scale string, add adder) {
 	}
 }
 
+// checkCraftCourse applies S12 to one leg of a landing craft or a tank: one that moves between two
+// keys faces along its track at both, within sceneCraftYawDeg, so it never runs in broadside.
+func checkCraftCourse(where string, i int, a, b Key, add adder) {
+	if distanceM(LatLon{a.Lat, a.Lon}, LatLon{b.Lat, b.Lon}) < sceneCraftMoveM {
+		return
+	}
+	dy := (b.Lat - a.Lat) * metersPerDegLat
+	dx := (b.Lon - a.Lon) * metersPerDegLon * math.Cos((a.Lat+b.Lat)/2*math.Pi/180)
+	track := math.Atan2(dy, dx) * 180 / math.Pi
+	for _, face := range []float64{a.Face, b.Face} {
+		if off := math.Abs(math.Remainder(face-track, 360)); off > sceneCraftYawDeg {
 			add("S12", where, "key %d runs on a track of %.0f degrees facing %.0f, %.0f off", i, track, face, off)
 		}
 	}

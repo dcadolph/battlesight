@@ -416,12 +416,12 @@ A battle's prologue and its retreat happen far from the field. A chapter there t
 | Chapter `ground`              | The ground the chapter is drawn on, every field of the scene's `ground`. It carries its own `credit`, which the stage shows while the chapter plays.                                                                                                                                                                                                                            |
 | Ground `scale`                | `field`, `county`, or `region`. A ground with none is a field. The scale sets the checker's box around the frame and its speed limit, below.                                                                                                                                                                                                                                    |
 | Ground `low`, `high`          | The tint's height ramp. Set it for the chapter's own ground: a region with mountains needs a ramp that reaches them, or every ridge is the top color. The stage counts a height more than 1,000 m below `low` or above `high` as missing and fills it from the heights around it, so a corrupt patch in the public terrain tiles draws as ground and not as a checkered square. A patch that reaches sea level gets past that rule, so `scripts/mend_heights.py` cuts a mended copy of each such tile and the stage loads that one. |
+| Ground `wide`                 | A second height ramp, `low` and `high`, for a county or region ground whose chapter opens on the whole country and then falls to one field. The far views take it, and it fades out from zoom 10 to 12, where the ground's own `low` and `high` take over. |
+| Ground `crag`                 | A steep hill the battle turns on, drawn so it reads as a shape. `foot` is the height of its foot in meters, `line` the closed contour the heights draw there, from `scripts/trace_crag.py`, and `row` the row that places the hill. The slopes inside are shaded twice, and the height is not raised. |
 | Ground `rivers`               | A GeoJSON file of river lines in the battle's public folder. The stage draws them over the hillshade with no names.                                                                                                                                                                                                                                                             |
 
 | Scale    | Box around the frame | Speed limit for a piece | Sized for                                   |
 |----------|----------------------|-------------------------|---------------------------------------------|
-| Ground `wide`                 | A second height ramp, `low` and `high`, for a county or region ground whose chapter opens on the whole country and then falls to one field. The far views take it, and it fades out from zoom 10 to 12, where the ground's own `low` and `high` take over. |
-| Ground `crag`                 | A steep hill the battle turns on, drawn so it reads as a shape. `foot` is the height of its foot in meters, `line` the closed contour the heights draw there, from `scripts/trace_crag.py`, and `row` the row that places the hill. The slopes inside are shaded twice, and the height is not raised. |
 | `field`  | 15 km                | 300 m a scene second    | The battlefield itself                      |
 | `county` | 60 km                | 1,200 m a scene second  | Chambersburg to York, Carlisle to Taneytown |
 | `region` | 300 km               | 6,000 m a scene second  | Fredericksburg to Harrisburg                |
@@ -453,6 +453,9 @@ python3 scripts/cut_rivers.py -79.6 38.6 -75.6 41.0 web/public/scenes/<battle id
   ne_10m_rivers_lake_centerlines.geojson ne_10m_rivers_north_america.geojson
 ```
 
+It also reads a saved Overpass answer, asked for with `out geom`. A river mapped as a relation draws as
+a main stem and one mapped as a single way as a branch, and points under 15 m off the line are dropped.
+
 #### March routes
 
 A column's march at county or region scale is a route in the chapter's `routes`: a headed
@@ -463,9 +466,6 @@ head moves evenly in scene time along a straight leg from one town to the next, 
 town's name lies on the ground from the start, beside its dot on the side away from its legs.
 
 ```json
-It also reads a saved Overpass answer, asked for with `out geom`. A river mapped as a relation draws as
-a main stem and one mapped as a single way as a branch, and points under 15 m off the line are dropped.
-
 "routes": [{
   "id": "ewell", "name": "Ewell's corps", "side": "c",
   "towns": [
@@ -520,6 +520,14 @@ A fixture of kind `road` lights one road of the day over the ground's own, in th
 which the night look does not dim. Its `line` runs from its far end in, its `laid` window lights it
 that way, and its `ruling` says what it was traced from. Ten Roads lights ten at once as the
 sentence says they met.
+
+#### Tents
+
+A fixture of kind `tents` is one camp: small pale marks in strict rows, `at` the place its `row` gives.
+The marks keep their size on the screen, 6 px on a desk and 4 on a phone, so a wide view draws fewer
+of them and a far view none. One mark is not one tent, and the chapter's `note` must say so. A `laid`
+window puts them up row by row. They never move and carry no name: a name for the camp is a place, set
+off the marks.
 
 #### Earthworks
 

@@ -246,11 +246,11 @@ export interface Piece {
   margin?: number;
   /** strength is how many people a mass holds, which sets the ground each of its keys covers. */
   strength?: number;
-  /** soft is true when a mass's place comes from words alone, so its edge draws soft. */
-  soft?: boolean;
   /** symbol is true for a mass that is a sign on a far view's map: its size is ours and covers no
    * measured ground, so it has no strength. */
   symbol?: boolean;
+  /** soft is true when a mass's place comes from words alone, so its edge draws soft. */
+  soft?: boolean;
 }
 
 /** A window in which a piece fights, wavers, breaks, surrenders, burns, or is pinned. States overlap: fight
@@ -323,8 +323,8 @@ export interface Fixture extends Cited {
   wedge?: PlotWedge;
   /** How many a burial plot holds when full: one headstone each. */
   graves?: number;
-  /** When a burial plot's outline draws on, a track is cut, or a road lights from its first point to
-   * its last, as [from, to]. Absent, it is there from the start. */
+  /** When a burial plot's outline draws on, a track is cut, a road lights from its first point to its
+   * last, or a camp's tents go up, as [from, to]. Absent, it is there from the start. */
   laid?: [number, number];
   /** A burial plot's rises in rising time. Between them the plot holds its share. */
   fills?: PlotFill[];

@@ -167,6 +167,39 @@ func TestValidateTracks(t *testing.T) {
 	}
 }
 
+// TestValidateTents checks that a camp's tents pass, and that each broken one fails.
+func TestValidateTents(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		Change    func(f *Fixture)
+		WantRules []string
+	}{{ // Test 0: Tents that go up across a window pass.
+		Change: func(*Fixture) {},
+	}, { // Test 1: Tents there from the start pass.
+		Change: func(f *Fixture) { f.Laid = nil },
+	}, { // Test 2: S12 tents placed by a ruling alone fail.
+		WantRules: []string{"S12"}, Change: func(f *Fixture) { f.Row, f.Ruling = "", "test" },
+	}, { // Test 3: S12 tents with a name fail.
+		WantRules: []string{"S12"}, Change: func(f *Fixture) { f.Label = "The camp" },
+	}, { // Test 4: S12 tents that go up backward fail.
+		WantRules: []string{"S12"}, Change: func(f *Fixture) { f.Laid = &[2]int{3000, 1000} },
+	}, { // Test 5: S12 tents along a line fail.
+		WantRules: []string{"S12"}, Change: func(f *Fixture) { f.Line = []LatLon{*f.At} },
+	}}
+	for testNum, test := range tests {
+		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
+			t.Parallel()
+			in := plotDrill(t)
+			f := Fixture{ID: "camp", Kind: tentsKind, At: &LatLon{39.83, -77.24}, Laid: &[2]int{1000, 3000}, Row: "d-carlisle"}
+			test.Change(&f)
+			field(&in).Fixtures = append(field(&in).Fixtures, f)
+			if diff := cmp.Diff(test.WantRules, rulesOf(in), cmpopts.EquateEmpty()); diff != "" {
+				t.Errorf("rules mismatch (-want +got):\n%s\nproblems: %v", diff, ValidateScene(in))
+			}
+		})
+	}
+}
+
 // TestValidateTrenches checks a trench that lights up with its name set apart passes, and that each
 // broken one fails.
 func TestValidateTrenches(t *testing.T) {

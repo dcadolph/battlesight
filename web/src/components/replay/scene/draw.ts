@@ -33,6 +33,7 @@ import { rallyAt, routColors } from './rout';
 import { inWindows, nameSide, routeAt, routeTowns, sideOrder } from './route';
 import type { NameSide } from './route';
 import { placesIn, saidIn } from './said';
+import { TENT, TENT_PX, tentsAlpha, TENTS_KIND, tentSpots } from './tents';
 import { linePart, trackRing } from './track';
 import type { Chapter, Fixture, LatLon, Mark, Piece, Rig, Scene, Sentence } from './types';
 
@@ -1058,6 +1059,25 @@ function drawRoads(d: Drawer, ch: Chapter, t: number, f: Frame): void {
   d.trace(runs); g.stroke(); g.restore();
 }
 
+/** drawTents draws each camp's tents, the first share of them while they go up. A name on the ground
+ * keeps off them. */
+function drawTents(d: Drawer, ch: Chapter, t: number, f: Frame): void {
+  const show = tentsAlpha(d.ppm), px = TENT_PX[d.phone ? 1 : 0], g = d.g;
+  if (show <= 0) return;
+  g.save(); g.globalAlpha = show; g.fillStyle = TENT;
+  for (const fx of ch.fixtures ?? []) {
+    if (fx.kind !== TENTS_KIND || !fx.at) continue;
+    const c = toXY(f, fx.at), all = tentSpots(d.ppm, px);
+    const up = Math.ceil(all.length * (fx.laid ? seg(t, fx.laid[0], fx.laid[1]) : 1));
+    for (const [e, n] of all.slice(0, up)) {
+      const [x, y] = d.P(c[0] + e, c[1] + n);
+      g.beginPath(); g.moveTo(x, y - px / 2); g.lineTo(x + px / 2, y + px / 2); g.lineTo(x - px / 2, y + px / 2); g.closePath(); g.fill();
+      d.outlines.push([[x - px / 2, y - px / 2], [x + px / 2, y - px / 2], [x + px / 2, y + px / 2], [x - px / 2, y + px / 2]]);
+    }
+  }
+  g.restore();
+}
+
 /** drawGround draws place names, ground names, and fixtures. Its labels lay out a frame behind. */
 export function drawGround(d: Drawer, L: LabelLayer, ch: Chapter, t: number, f: Frame): void {
   const g = d.g;
@@ -1066,6 +1086,7 @@ export function drawGround(d: Drawer, L: LabelLayer, ch: Chapter, t: number, f: 
   // A track goes down first, so every name on the ground reads over it.
   for (const fx of ch.fixtures ?? []) if (fx.kind === TRACK) drawTrack(d, (fx.line ?? []).map((p) => toXY(f, p)), fx.laid ? seg(t, fx.laid[0], fx.laid[1]) : 1);
   drawRoads(d, ch, t, f);
+  drawTents(d, ch, t, f);
   for (const p of ch.places ?? []) {
     const at = d.PG(p.at), [x, y] = p.words ? d.PG(p.words) : at;
     const alpha = windowAlpha(p.labels, t, PLACE_FADE_MS, ch.endMs);
@@ -1473,6 +1494,7 @@ const CREDIT_LEAD = 6;
 interface Caption {
   lines: string[];
   fs: number;
+  credit: number;
   box: Box;
 }
 
@@ -1496,7 +1518,6 @@ function layoutCaption(d: Drawer, { text, credit }: Pick<Sentence, 'text' | 'cre
  * words it gives. Words a sentence ref names are underlined and returned as hotspots. */
 function drawCaption(d: Drawer, ch: Chapter, t: number, marks: Map<string, Mark>): { box: Box | null; hot: Hotspot[] } {
   const i = sentenceAt(ch.sentences, t);
-  credit: number;
   if (i < 0 || t >= ch.endMs - 1500) return { box: null, hot: [] };
   const s = ch.sentences[i], g = d.g, { lines, fs, credit, box } = layoutCaption(d, s), [bx, by] = box, bh = box[3] - by;
   g.fillStyle = 'rgba(10,14,26,0.84)'; g.beginPath(); g.roundRect(bx, by, box[2] - bx, bh, 10); g.fill();
@@ -1515,6 +1536,10 @@ function drawCaption(d: Drawer, ch: Chapter, t: number, marks: Map<string, Mark>
       hot.push({ x0, y0: y - fs, x1, y1: y + 6, name: p.name, link: p.link });
     }
   });
+  if (s.credit) {
+    g.font = `${credit}px ${SANS}`; g.fillStyle = CREDIT_INK;
+    g.fillText(s.credit, d.W / 2, by + 10 + lines.length * (fs + 6) + credit + CREDIT_LEAD / 2);
+  }
   return { box, hot };
 }
 
@@ -1536,10 +1561,6 @@ export interface FrameState {
   /** edgeSpots holds where each edge word stood last frame, by word and edge, and edgeClock when
    * that frame drew. */
   edgeSpots: Map<string, EdgeSpot>;
-  if (s.credit) {
-    g.font = `${credit}px ${SANS}`; g.fillStyle = CREDIT_INK;
-    g.fillText(s.credit, d.W / 2, by + 10 + lines.length * (fs + 6) + credit + CREDIT_LEAD / 2);
-  }
   edgeClock: number;
 }
 

@@ -184,6 +184,24 @@ test('a playing title that could show less than half its text is left off', () =
   assert.deepEqual(railLabels(groups, segs, actW, () => 93, shownW, 0, 200), { acts, titles: [{ i: 1, x: 103 }] });
 });
 
+test("a battle of one day leaves the day's label off where it would hide a chapter's name", () => {
+  const actW = (t: string) => t.length * 5;
+  const names = [{ i: 0, x: 0 }, { i: 1, x: 123 }, { i: 2, x: 246 }];
+  const groups = [{ day: 'January 22', x0: 0, x1: 366 }];
+  const segs = [{ i: 0, day: 'January 22', x0: 0, x1: 120 }, { i: 1, day: 'January 22', x0: 123, x1: 243 }, { i: 2, day: 'January 22', x0: 246, x1: 366 }];
+  // The label takes 56 px of the first chapter's 120, so a name of 70 px has room only without it.
+  for (const playing of [-1, 0, 1, 2]) assert.deepEqual(railLabels(groups, segs, actW, () => 70, shownW, playing, 366), { acts: [], titles: names }, `chapter ${playing}`);
+  // With room for both, the label stays.
+  assert.deepEqual(railLabels(groups, segs, actW, () => 60, shownW, 0, 366), { acts: [{ text: 'January 22', x: 0 }], titles: [{ i: 0, x: 56 }, ...names.slice(1)] });
+  // A name with no room even without the label leaves it alone.
+  assert.deepEqual(railLabels(groups, segs, actW, () => 130, shownW, 2, 366), { acts: [{ text: 'January 22', x: 0 }], titles: [{ i: 2, x: 236 }] });
+  // A second day keeps the first one's label, whatever it hides.
+  const two = [{ day: 'January 22', x0: 0, x1: 243 }, { day: 'January 23', x0: 246, x1: 366 }];
+  assert.deepEqual(railLabels(two, segs.map((s) => (s.i === 2 ? { ...s, day: 'January 23' } : s)), actW, () => 70, shownW, 1, 366), {
+    acts: [{ text: 'January 22', x: 0 }, { text: 'January 23', x: 246 }], titles: [{ i: 1, x: 123 }],
+  });
+});
+
 test('a cut title is measured by the text left before its ellipsis', () => {
   const measure = (t: string) => t.length * 6;
   assert.equal(shownWidth('The Invasion', 51, measure), 42);
@@ -197,9 +215,12 @@ const WIDTHS: Record<string, number> = {
   'Sickles and the Round Tops': 150.3, 'The Wheatfield and the Peach Orchard': 211.2, 'Dusk at Culp\'s Hill': 100.3,
   'Culp\'s Hill, Morning': 107.7, 'The Cannonade': 85.4, 'Pickett\'s Charge': 90.7, 'The Road South': 86.5, 'The Cemetery': 77.1,
   'The first wave': 77, 'The shingle': 63.3, 'Up the bluffs': 71.1,
-  Before: 40.3, 'Day 1': 28.5, 'Day 2': 29.9, 'Day 3': 30.1, After: 33.1, 'D-Day': 33.1,
+  'The Camp': 53.2, 'The Horns': 54.4, 'The Neck': 48.9,
+  Before: 40.3, 'Day 1': 28.5, 'Day 2': 29.9, 'Day 3': 30.1, After: 33.1, 'D-Day': 33.1, 'January 22': 61.9,
 };
-for (const id of ['gettysburg-1863', 'omaha-1944']) {
+// PHONE_RAIL_PX is the rail's width on a phone 360 px wide.
+const PHONE_RAIL_PX = 336;
+for (const id of ['gettysburg-1863', 'omaha-1944', 'battle-of-isandlwana']) {
   test(`no rail label touches another and no name is cut below half, at any width: ${id}`, () => {
     const scene = JSON.parse(readFileSync(new URL(`../../../../../data/scenes/${id}/scene.json`, import.meta.url), 'utf8')) as Scene;
     const chapters = scene.chapters.map((c) => ({ id: c.id, day: actOf(c), ms: c.endMs }));
@@ -215,6 +236,8 @@ for (const id of ['gettysburg-1863', 'omaha-1944']) {
         // room between the labels that keep their place cannot hold half.
         const own = got.titles.find((l) => l.i === i), full = titleW(i);
         if (own) assert.ok(own.w === undefined || own.w - CUT_LOSS >= full / 2, `${at}: less than half the name shows`);
+        // A battle of one day names every chapter from a phone's width up.
+        if (L.days.length === 1 && width >= PHONE_RAIL_PX) assert.equal(got.titles.length, chapters.length, `${at}: a chapter is not named`);
         // The other days' labels all show.
         const kept = L.days.filter((d) => actW(d.day) <= d.x1 - d.x0 && d.day !== c.day && d.day !== 'Before' && d.day !== 'After').map((d) => ({ text: d.day, x: d.x0 }));
         for (const a of kept) assert.ok(got.acts.some((g) => g.text === a.text), `${at}: ${a.text} gave way`);

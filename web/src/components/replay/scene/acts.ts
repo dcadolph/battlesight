@@ -112,9 +112,10 @@ function playingTitle(base: number, w: number, lo: number, next: number | undefi
  * whenever the group is wide enough even when no chapter title fits. A title shows only inside its
  * own chapter's span, after its act's label. The playing chapter's title may leave its span, as
  * playingTitle places it. Its own act's label, the labels of Before and After, and the other titles
- * give way to it. The other days' labels never do. actW and titleW measure a label's width in px,
- * shownW measures the text a title keeps when cut to some room, and playing is the playing chapter's
- * index, -1 for none. */
+ * give way to it. The other days' labels never do. When every chapter is on one day, that day's label
+ * tells none apart, and it is left off where it would keep a chapter's name from showing. actW and
+ * titleW measure a label's width in px, shownW measures the text a title keeps when cut to some room,
+ * and playing is the playing chapter's index, -1 for none. */
 export function railLabels(groups: RailGroup[], segs: RailSpan[], actW: (text: string) => number, titleW: (i: number) => number, shownW: (i: number, room: number) => number, playing = -1, width = Infinity): RailLabels {
   const out: RailLabels = { acts: [], titles: [] };
   const clear = new Map<string, number>();
@@ -127,6 +128,13 @@ export function railLabels(groups: RailGroup[], segs: RailSpan[], actW: (text: s
     }
   }
   const spot = (s: RailSpan) => Math.max(s.x0, clear.get(s.day) ?? s.x0);
+  // Where a title must end to stay in its span and clear of the next chapter's title.
+  const end = (s: RailSpan, k: number) => Math.min(s.x1, (segs[k + 1]?.x0 ?? Infinity) - RAIL_LABEL_GAP);
+  const crowded = (s: RailSpan, k: number) => s.x0 + titleW(s.i) <= end(s, k) && spot(s) + titleW(s.i) > end(s, k);
+  if (groups.length === 1 && segs.some(crowded)) {
+    acts.length = 0;
+    clear.clear();
+  }
   // The playing title's place and the room it takes, so every other label keeps clear of it.
   const ps = segs.find((s) => s.i === playing);
   const keeps = (a: { text: string }) => a.text !== ps?.day && !FRAME_ACTS.has(a.text);

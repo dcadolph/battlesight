@@ -44,8 +44,8 @@ const LONG = 2;
 /** DRIFT_MPS is how fast a patch goes on the wind, and SPREAD_MPS how fast the first dust opens the ground
  * ahead of it. SPREAD_EDGE_M is how deep that first edge is. */
 const DRIFT_MPS = 13;
-const SPREAD_MPS = 100;
-const SPREAD_EDGE_M = 200;
+const SPREAD_MPS = 360;
+const SPREAD_EDGE_M = 620;
 /** RISE and THIN are the shares of its way over which a patch comes up and is lost, and FAR_THICK how thick
  * one is at the end of its way beside its start. */
 const RISE = 0.07;

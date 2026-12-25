@@ -18,9 +18,9 @@ test('dust rises along its line and opens the ground ahead of it in turn', () =>
   assert.deepEqual([patchesAt(RUN, 9999).length, patchesAt(RUN, 50001).length], [0, 0]);
   assert.equal(seen(patchesAt(RUN, 10000)), 0);
   const reach = (t: number) => Math.max(...patchesAt(RUN, t).filter((p) => p.thick > 0.05).map((p) => p.y));
-  assert.ok(reach(13000) < 400, `it stands ${reach(13000)} m on after 3 s`);
-  assert.ok(reach(13000) < reach(17000) && reach(17000) < reach(22000));
-  assert.ok(reach(26000) > 600);
+  assert.ok(reach(10800) < 400, `it stands ${reach(10800)} m on after 0.8 s`);
+  assert.ok(reach(10800) < reach(11600) && reach(11600) < reach(12600));
+  assert.ok(reach(13000) > 600);
 });
 
 test('dust settles before its end, and not at the chapter\'s end', () => {

@@ -291,25 +291,6 @@
      {"t": 13500, "at": [1245, -1160], "wide": 12, "deep": 10}
     ]
    }
-  },
-  "hannibal": {
-   "name": "Hannibal",
-   "side": "c",
-   "kind": "staff",
-   "behind": "down",
-   "basis": "In the center (Polybius 3.114, Livy 22.46). How far behind the line is ours, and he keeps that distance",
-   "keys": {
-    "2": [
-     {"t": 0, "at": [810, -790], "wide": 12, "deep": 10},
-     {"t": 6000, "at": [1245, -640], "wide": 12, "deep": 10},
-     {"t": 35800, "at": [1245, -640], "wide": 12, "deep": 10},
-     {"t": 42900, "at": [1245, -390], "wide": 12, "deep": 10},
-     {"t": 78400, "at": [1245, -390], "wide": 12, "deep": 10},
-     {"t": 86900, "at": [1245, -655], "wide": 12, "deep": 10},
-     {"t": 91100, "at": [1245, -1010], "wide": 12, "deep": 10},
-     {"t": 97500, "at": [1245, -1135], "wide": 12, "deep": 10}
-    ]
-   }
   }
  }
 }

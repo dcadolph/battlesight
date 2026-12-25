@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { bandSpots, besideShift, boxSpots, cornerSpots, coveredShare, GLIDE_MS, groupLead, handedFrom, inFrame, inPoly, labelTries, LEAD_GAP, LEAD_RINGS, leadLine, leadSpots, lineGap, namedOn, nearestOn, markGap, markSpots, pathHitsBox, PLACE_SPOTS, placeSpots, ptsBox, readsOwn, segHitsBox, segHitsPoly, segsCross, shownShift, standOf, struck, takeSpot, wholeNames, wideOr } from './leads.ts';
+import { bandSpots, behindSpots, besideShift, boxSpots, cornerSpots, coveredShare, GLIDE_MS, groupLead, handedFrom, inFrame, inPoly, labelTries, LEAD_GAP, LEAD_RINGS, leadLine, leadSpots, lineGap, markGap, markSpots, namedOn, nearestOn, pathHitsBox, PLACE_SPOTS, placeSpots, ptsBox, readsOwn, segHitsBox, segHitsPoly, segsCross, shownShift, standOf, struck, takeSpot, tipLine, wholeNames, wideOr } from './leads.ts';
 import type { Box, LabelTry, NameSpot, Pt, UnitMark } from './leads.ts';
 import type { GroupName } from './types.ts';
 
@@ -288,4 +288,21 @@ test('handedFrom keeps one label for a mass that changes its name, and for no ot
     { Group: said, At: 2500, Others: [{ ...horn, named: [[1000, 1999]] }], Want: 'said', Why: 'there is a gap between them' },
   ];
   for (const c of cases) assert.equal(handedFrom([c.Group, ...c.Others], c.Group, c.At).id, c.Want, c.Why);
+});
+
+test('behindSpots stand straight behind the middle of a bent body and slide along to stay on the screen', () => {
+  const far = behindSpots([200, 100], [200, 140], 80, 390, [200, 120]);
+  assert.deepEqual(far.map(([x]) => x), [0, 0, 0]);
+  assert.ok(far.every(([, y], i) => y >= 20 + 34 && (i === 0 || y > far[i - 1][1])));
+  const edge = behindSpots([20, 100], [20, 140], 80, 390, [20, 120]);
+  assert.ok(edge.every(([x]) => 20 + x - 40 === 5), 'the name keeps 5 px off the left side');
+});
+
+test('tipLine starts at the middle of a long side unless the name stands far from it', () => {
+  const tips: Pt[] = [[200, 100], [200, 140]], near: [Pt, Pt] = [[150, 150], [170, 176]], b: Box = [160, 180, 240, 196];
+  const l = tipLine(tips, b, near);
+  assert.deepEqual([l[0][0], l[1][0]], [200, 200]);
+  assert.ok(l[0][1] >= 140 && l[1][1] <= 180);
+  assert.equal(tipLine(tips, [600, 180, 680, 196], [[580, 180], [595, 185]])[0][0], 580);
+  assert.equal(tipLine([], b, near), near);
 });

@@ -43,7 +43,7 @@ const MONTH_DAYS = [1, 32, 60, 91, 121, 152, 182, 213, 244, 274, 305, 335];
 const WORDS: [RegExp, Light][] = [
   [/\bnightfall\b/, 'nightfall'],
   [/\bafter dark\b|\bnight\b|\bdarkness\b/, 'night'],
-  [/\bdusk\b|\bsunset\b|\bsundown\b|\btwilight\b|\bfirst light\b|\bdawn\b|\bdaybreak\b/, 'dusk'],
+  [/\bdusk\b|\bsunset\b|\bsundown\b|\btwilight\b|\btoward evening\b|\bfirst light\b|\bdawn\b|\bdaybreak\b|\bsunrise\b/, 'dusk'],
 ];
 
 /** HOUR reads a clock hour such as "7 p.m.", "10:30 p.m.", or "8 to 9 a.m.", whose first hour it

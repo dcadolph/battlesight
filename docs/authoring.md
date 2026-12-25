@@ -168,6 +168,49 @@ thickest in the middle. They move about, go round whoever of the other side stil
 and turn on them, and they close in as those go. A loose mass thins out rather than fades. Give the
 fray from 0 to 0.6 at least 2.5 seconds, or it reads as a switch.
 
+A piece of kind `ribbon` is a body that fights shoulder to shoulder and whose front bends. Every key
+gives its `front` as seven points, each `[along, ahead]` in meters from the key's own place: along from
+its right end to its left as it faces, and ahead the way it faces. It gives seven `depths` too, how deep
+the body is behind each point. So a key's place and facing move the whole plan, and its points bend it. A
+smooth curve runs through the points, the far edge stands straight back from it, and all of it eases
+from key to key as the place does. `len` is the span of the points and `depth` the greatest depth. A body
+too thin to see on a wide view is thickened at the back, so its front never leaves its place.
+
+Its `grain` is what it shows inside its edge. `files` is a close body, in three lines of companies with
+gaps once the camera is near. `companies` is a row of companies in two tones, the second its side's
+`second` color, and on a wide view it draws thinner than a close body does. `parts` is a solid body in
+three parts. A side may give its ribbons an `edge`, a `light`, and a `second` color, each `#rrggbb`, or
+they are shades of its `color`.
+
+A light line runs along the side a ribbon meets the enemy with. A key's `faces` names it: `front`, the
+default, `left`, or `right`. To turn a column onto its long side, write a key with the new side and
+nothing else changed, at least 1.5 seconds after the last. The line goes out on the old side and comes
+up on the new over that time, and the next key steps the body off. The body keeps its shape and its
+facing, so its points still run as they did. In a `fight` its faced side trembles, and only back from its
+line. No two enemy fronts may cross at any moment, in a fight or out of one. Two that fight share one
+line, so give both the same points along it and leave them a meter or two apart.
+
+On a phone, where a bent body's name must move between a far view and a near one, end its `named` window
+before the camera goes and start another after, so the name comes up in its new place.
+
+A piece of kind `horse` with a `look` of `troops` is a body of horse that fights hand to hand. It draws as a
+bar in its side's colors with a light zigzag of wedges along it, whose points lie at its front and show the
+way it rides. As the camera comes near there are more of them, up to one for each troop of 16 m. How many
+there are is ours. It takes its side's `edge` and `light`, is lit and leaves a wake as any body does, and in a `fight` its
+front trembles back from its line. It gives no smoke and no musket fire, and it only fights, breaks, or
+surrenders. Without a `look`, a body of horse draws as it always has.
+
+A `look` of `riders` is a body of horse that keeps no order. It draws as 30 to 40 loose riders on a soft pale
+patch, each drifting about its own place and changing places with a neighbor now and then. The nearer the
+camera, the wider apart they stand. In a `fight` the front ones ride out ahead, up to 60 m, and come back, so
+leave it at least that much room from the body it fights. Far off, its ground is kept deep enough for them.
+How many show is ours. The rest is as for `troops`.
+
+A piece of kind `foot` with a `look` of `skirmishers` is light troops in the open. It draws as a thin uneven
+row of dots on a soft tint of its side's color, with more of them up close. In a `fight` each steps out,
+throws, and steps back, and up close what is thrown shows as short pale streaks that cross to the nearest
+enemy ahead within 220 m. How many show and how often they throw are ours. The rest is as for `troops`.
+
 A `sized` of `class` says no row gives a piece's frontage, and `row` that one does. `figure` is one
 person: the piece draws as one figure, twice the size of a person in a loose mass, going the way it
 faces. The figure keeps its size on the screen, so it can be seen and followed on a wide view. Only a
@@ -328,6 +371,28 @@ fire is one way: `"oneWay": true` sends dots from `piece` to `target` and none b
 Its window runs while both bodies show, lie within 1,000 m of each other, the fight reach of S5,
 and at least one of them fights. S19 holds all of this in the checker.
 
+#### Dust
+
+Dust is pale patches that rise along a line and drift on the wind. `route` is the line it rises along,
+behind the side the wind comes from, and `at` is the point the middle of that line's dust drifts to, 100 m
+or more away. It blows from `from` for `ms`, and cites the `row` that says there was dust or wind.
+
+```json
+{ "kind": "dust", "route": [[41.2931, 16.1302], [41.2952, 16.1461]], "at": [41.3032, 16.1367],
+  "from": 49000, "ms": 57000, "row": "c-livy-dust" }
+```
+
+It comes up along the line first and opens the ground ahead of it at 100 m a second, while each patch goes
+on at 13 m a second, so the first dust crosses a field in some ten seconds and then drifts slowly. It
+settles over its last 3.5 s. Dust with a `from` of 0 lies over its whole way from the first frame, and dust
+that lasts to the chapter's `endMs` does not settle, so two chapters in a row can share it. Its color,
+speeds, and the size of its patches are ours.
+
+It lies on the ground under every body, line, and name, and covers at most 25 percent of it. A veil of the
+same dust goes over the bodies that hide the ground, at most 10 percent of them. Riders and light troops
+are marks on open ground, so it stays under theirs. No name ever has dust over it. S13 holds the line, the
+point, and the time in the checker.
+
 ### The held line
 
 A held line is the position a side holds: a line in the side's color on a dark casing. It is a
@@ -411,6 +476,23 @@ A kicker writes the month before the day: `Gettysburg · July 1, 1863 · Morning
 
 A shift moves a chapter's clock labels with its other times.
 
+A battle whose sources give no hours tells the time of day in words. Each clock label then carries a
+`fromSunrise`, the minutes from the battle day's sunrise to the time its words stand for, under 0 before
+that sunrise. It keeps the labels in order and never shows, so it claims no hour.
+
+```json
+"day": "216 BC",
+"clock": [
+  { "at": 0, "text": "216 BC · Sunrise", "row": "c-sunrise", "fromSunrise": 0 },
+  { "at": 78000, "text": "216 BC · Morning", "row": "c-second-hour", "fromSunrise": 140 }
+]
+```
+
+Once one label of a scene has a `fromSunrise`, S15 asks it of all of them. The numbers rise inside a
+chapter, and a chapter opens no earlier than the one before it closed. A label holds no digit but those of
+its chapter's `day`, and no caption, voice line, title, name, or note in the scene names an hour, whether
+as `7 a.m.`, `10:30`, `0630`, `2nd hour`, `o'clock`, or `noon`.
+
 #### Night
 
 The clock chip also sets the light. Past sundown the ground and its water dim, and the pieces,
@@ -420,12 +502,12 @@ it always has.
 
 Each label gives one of four steps.
 
-| Step      | Dimming | A label with an hour                  | A label with words and no hour                                             |
-|-----------|---------|---------------------------------------|----------------------------------------------------------------------------|
-| Day       | none    | the sun 6° up or higher               | any words not below, such as `evening`, `morning`, or a date               |
-| Dusk      | 35%     | the sun under 6° up                   | `dusk`, `sunset`, `sundown`, `twilight`, `first light`, `dawn`, `daybreak` |
-| Nightfall | 70%     | the sun down, to 6° under the horizon | `nightfall`                                                                |
-| Night     | 100%    | the sun more than 6° down             | `night`, `after dark`, `darkness`                                          |
+| Step      | Dimming | A label with an hour                  | A label with words and no hour                                                                          |
+|-----------|---------|---------------------------------------|---------------------------------------------------------------------------------------------------------|
+| Day       | none    | the sun 6° up or higher               | any words not below, such as `evening`, `morning`, or a date                                            |
+| Dusk      | 35%     | the sun under 6° up                   | `dusk`, `sunset`, `sundown`, `twilight`, `toward evening`, `first light`, `dawn`, `daybreak`, `sunrise` |
+| Nightfall | 70%     | the sun down, to 6° under the horizon | `nightfall`                                                                                             |
+| Night     | 100%    | the sun more than 6° down             | `night`, `after dark`, `darkness`                                                                       |
 
 An hour is read as `7 p.m.`, `10:30 p.m.`, `8 to 9 a.m.` (its first hour), `noon`, or `midnight`,
 and wins over any words beside it. The sun's height comes from NOAA's general solar position
@@ -763,7 +845,7 @@ the build.
 | S1   | A piece's keys do not rise in time, a time is outside 0 to `endMs`, or a window runs backward                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | S2   | A place is farther from the chapter's frame, its own or the scene's, than its ground's scale allows (field 15 km, county 60 km, region 300 km, continent 1,000 km), or over 6 degrees from the catalog point, 9 on a continent. A far place is not checked here                                                                                                                                                                                                                                                                   |
 | S3   | A placement has no `row` and no `ruling`, its row does not resolve, or its row is grade 3                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| S4   | A piece covers over 300 m in one scene second on a field, 1,200 m on a county, or 6,000 m on a region. A march route is not a piece and is bounded by S16 instead                                                                                                                                                                                                                                                                                                                                                                 |
+| S4   | A piece covers over 300 m in one scene second on a field, 1,200 m on a county, or 6,000 m on a region, or a point of a ribbon's front does while its place holds. A march route is not a piece and is bounded by S16 instead                                                                                                                                                                                                                                                                                                      |
 | S5   | Two enemy pieces overlap by over a fifth of the smaller one for over a second outside a fight, or a fight has no enemy within 1,000 m at any moment                                                                                                                                                                                                                                                                                                                                                                               |
 | S6   | A clip ends later than 400 ms before the next sentence, its text hash does not match, or its word times, when it has them, run out of order or past its end                                                                                                                                                                                                                                                                                                                                                                       |
 | S7   | Nothing starts in a sentence's window                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
@@ -771,9 +853,9 @@ the build.
 | S9   | A beat names a missing view, beats overlap, pitch passes 60, or a tilt window leaves the chapter                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | S10  | A person mark has no clean https link or no row, a ref is not found once in its sentence or names no person mark, a sentence names a person in their mark's window without a ref, or one name carries two links. A clean link has every space, parenthesis, quote, and bracket percent-encoded, or a mark that ends its badge with its label has no person or no label windows                                                                                                                                                    |
 | S11  | A label is over four words, or two pieces or chapters share an id; or a group has no name or no window, shares an id, names under two pieces and not one with a name of its own or one on a wide screen, one that does not exist, or pieces of two sides, or shows while one of its pieces shows its own name or one of its batteries is not in place                                                                                                                                                                                                                                             |
-| S12  | An ease, state, piece kind, or sizing is not in the vocabulary, a key has a via and a pivot, a pivot key misses its turn by over 1 m, a march leg is under 800 ms, a stop leg under 520 ms, a non-waver has ramp, sway, or stragglers, a non-broken state has shards, a state other than a fight has a firing part or fires both ways, a firing part is not two shares at least 0.1 apart from -0.5 to 0.5 or goes with fire both ways, a piece other than armor, a craft, a warship, or a strongpoint burns, or a fire trench, antitank wall, or wire is not a line or names no side of the scene; a mass gives no strength, does not cover 15 or 50 square meters a person within 5 percent, covers more or less for each person than another mass that shows with it, has a loose key outside 0 to 1, or has sway, shards, a firing part, or fire both ways, or a piece that is not a mass has a strength, a soft edge, a loose key, figures, or a pinned state; a mass's figures are not 3 to 20, or it has a strength, a soft edge, or is a symbol as well; a track or a road has no line or no ruling, takes a place, label, or side, or its laid window does not run forward; a fixture other than a trench is lit, or a piece other than foot or horse, a trench or a piece is lit for under 2 s, or has a place for a name it does not have, or for a wide screen only; a ground's scale is not `field`, `county`, or `region`, a quiet far view has no wide ramp, or a chapter's own ground has no credit |
+| S12  | An ease, state, piece kind, or sizing is not in the vocabulary, a key has a via and a pivot, a pivot key misses its turn by over 1 m, a march leg is under 800 ms, a stop leg under 520 ms, a `look` is not one the engine has, is on a piece of another kind or on one person, or has a state other than a plain fight, break, or surrender, a non-waver has ramp, sway, or stragglers, a non-broken state has shards, a state other than a fight has a firing part or fires both ways, a firing part is not two shares at least 0.1 apart from -0.5 to 0.5 or goes with fire both ways, a piece other than armor, a craft, a warship, or a strongpoint burns, or a fire trench, antitank wall, or wire is not a line or names no side of the scene; a mass gives no strength, does not cover 15 or 50 square meters a person within 5 percent, covers more or less for each person than another mass that shows with it, has a loose key outside 0 to 1, or has sway, shards, a firing part, or fire both ways, or a piece that is not a mass has a strength, a soft edge, a loose key, figures, or a pinned state; a mass's figures are not 3 to 20, or it has a strength, a soft edge, or is a symbol as well; a track or a road has no line or no ruling, takes a place, label, or side, or its laid window does not run forward; a fixture other than a trench, or a piece other than foot, horse, or ribbon, is lit, or either for under 2 s, or has a place for a name it does not have, or for a wide screen only; a ground's scale is not `field`, `county`, or `region`, a quiet far view has no wide ramp, or a chapter's own ground has no credit |
 | S14  | Two landing craft come within 20 m of each other or their tracks cross while both show, or a tank that fires faces over 20 degrees off its target                                                                                                                                                                                                                                                                                                                                                                                 |
-| S15  | A clock label has no words, no row, a row that does not resolve, or a grade 3 row, or its time does not follow the label before it or is outside 0 to `endMs`; a scene that names acts leaves a chapter without one, or an act's chapters do not sit together; a scene of more than one act has no `span`; or a day card has no words or names an act the chapters do not reach in that order                                                                                                                                     |
+| S15  | A clock label has no words, no row, a row that does not resolve, or a grade 3 row, or its time does not follow the label before it or is outside 0 to `endMs`; in a scene with a clock told in words, a label has no `fromSunrise`, one that does not follow the label before it, or a digit that is not its day's, or any words of the scene name an hour; a scene that names acts leaves a chapter without one, or an act's chapters do not sit together; a scene of more than one act has no `span`; or a day card has no words or names an act the chapters do not reach in that order                                                                                                                                     |
 | S16  | A march route has no id of its own, no name, a side the scene lacks, or under two towns; its towns are unnamed or not in rising time; a town has no row, or its row does not resolve, is grade 3, gives no day as `YYYY-MM-DD`, gives no point or one over 1 km from the town's, or is about the other side; a later town's day comes before an earlier's; or the chip reads another day at a town's time                                                                                                                         |
 | S17  | A far place has no text or no date, its window does not run forward, its point is not on the globe, or it lies inside the chapter's box                                                                                                                                                                                                                                                                                                                                                                                           |
 | S18  | Works have states, a role is not `held`, or a held line has a kind, is not a line, or names no side of the scene; a state is not `forming`, `bent`, `broken`, or `fading`, does not run forward, or starts before the last ends; a line forms after another change or changes after a fade; a bend has another count of points or moves none; a gap is missing, not two rising shares from 0 to 1, or over an earlier one; or an enemy piece crosses the drawn line outside an open gap                                           |
@@ -781,6 +863,7 @@ the build.
 | S20  | A plot is not a single place, has no label, no wedge that runs outward between two sides, no rows, or no graves; its laid window or a fill does not run forward, a fill starts before the plot is laid or the fill before it is done, or reaches a share not above the last or over 1; or a fixture other than a plot has a wedge, graves, or fills, or one other than a plot, a track, or a road is laid                                                                                                                                                                                                                                   |
 | S21  | A document has no link or button words, no text, no clip, or a window that does not run forward, its link is not a clean https link, or its clip is not in the audio manifest or speaks other text                                                                                                                                                                                                                                                                                                                                |
 | S22  | A sentence's spoken words, or a document's text, hold a year or a date in digits, or a sentence's `say` leaves out a word of its caption                                                                                                                                                                                                                                                                                                                                                                                          |
+| S23  | A ribbon's key does not give seven points that run from its right end to its left and seven depths over 0, its `len` or `depth` is over 1 m off what they give, its grain is not `files`, `companies`, or `parts`, it faces a side other than `front`, `left`, or `right`, or it has a state other than a plain fight, break, or surrender; a key that turns it to another side also moves or bends it, or comes under 1,500 ms after the last; a piece that is not a ribbon has any of these; or, at any quarter second while two enemy ribbons both show, in a fight or out of one, their fronts cross or one stands in the other |
 | R1   | A row has no source title, no place in the source, or (unless grade 3) no address                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | R2   | A row quotes nothing, or says it was placed from memory                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | R3   | A row's grade is not 1, 2, R, C, T, or 3                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |

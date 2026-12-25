@@ -88,17 +88,18 @@ var (
 	sceneStateKinds = []string{"fight", "waver", "broken", "surrendered", "burning", "pinned"}
 	// sceneBurnKinds lists the piece kinds that may burn: the kit's vehicles, ships, and works.
 	sceneBurnKinds  = []string{"armor", "craft", "warship", "strongpoint"}
-	scenePieceKinds = []string{"foot", "horse", "guns", "staff", "mass", "company", "armor", "craft",
-		"warship", "strongpoint", "obstacles"}
+	scenePieceKinds = []string{"foot", "horse", "guns", "staff", "mass", ribbonKind, "company", "armor",
+		"craft", "warship", "strongpoint", "obstacles"}
 	sceneSized = []string{"class", "row", figureSize}
 	// sceneFigureKinds lists the piece kinds that may draw as one figure for one person.
 	sceneFigureKinds = []string{"foot", "horse", "staff"}
-	sceneEffectKinds = []string{"gunfire", "salvo", "naval", "sortie", "smoke", "fire", "surf"}
+	sceneEffectKinds = []string{"gunfire", "salvo", "naval", "sortie", "smoke", "dust", "fire", "surf"}
 	// sceneFireWeapons lists how fire may reach its target.
 	sceneFireWeapons = []string{"mg", "gun", "indirect", "musket"}
+	// sceneLitKinds lists the bodies with an edge to light.
+	sceneLitKinds = []string{"foot", "horse", ribbonKind}
 	// sceneMusketKinds lists the bodies that trade small-arms fire on the musket engine: the line
 	// era's foot and horse, a mass, and the kit's rifle companies and the works they fight.
-	sceneLitKinds    = []string{"foot", "horse"}
 	sceneMusketKinds = []string{"foot", "horse", "mass", "company", "strongpoint"}
 	// sceneMassPersonM2 is the ground each person in a mass may cover, in square meters: 15 where
 	// it sits and waits, and 50, about 7 m from the next, where it comes on or is held by fire.
@@ -191,7 +192,7 @@ func TextHash(text string) string {
 	return hex.EncodeToString(sum[:])
 }
 
-// ValidateScene checks a scene against rules S1 to S22 and returns every problem found. A chapter
+// ValidateScene checks a scene against rules S1 to S23 and returns every problem found. A chapter
 // with its own frame or ground is checked against them, and the box and the speed limit grow with
 // the ground's scale.
 func ValidateScene(in SceneCheck) []SceneProblem {
@@ -212,6 +213,7 @@ func ValidateScene(in SceneCheck) []SceneProblem {
 		checkRows(in.Rows, ch, add)
 		checkSpeed(ch, speedBoxKm(sc.ChapterGround(ch).Scale), add)
 		checkOverlap(frame, ch, add)
+		checkRibbons(frame, ch, add)
 		if in.Audio != nil {
 			checkClips(in.Audio, ch, add)
 		}
@@ -245,6 +247,7 @@ func ValidateScene(in SceneCheck) []SceneProblem {
 	checkGround(in.Rows, "scene ground", sc.Ground, false, add)
 	checkSides(sc, add)
 	checkActs(in.Rows, sc, add)
+	checkWordClock(sc, add)
 	if sc.Decisive != "" && !chapterIDs[sc.Decisive] {
 		add("S9", "scene", "decisive chapter %q does not exist", sc.Decisive)
 	}
@@ -309,7 +312,7 @@ func checkTimes(ch Chapter, add adder) {
 		switch e.Kind {
 		case "naval":
 			in("effect naval last shot", e.From+max(0, e.Count-1)*e.Every)
-		case "sortie", "smoke", "fire", "surf":
+		case "sortie", "smoke", "dust", "fire", "surf":
 			in("effect "+e.Kind+" end", e.From+e.Ms)
 		}
 	}
@@ -583,15 +586,17 @@ func checkRows(rows map[string]SourceRow, ch Chapter, add adder) {
 		cite("far place", ch.Far.Row, ch.Far.Ruling)
 	}
 	for i, e := range ch.Effects {
-		if e.Kind == "naval" || e.Kind == "sortie" || e.Kind == "smoke" || e.Kind == "fire" || e.Kind == "surf" {
+		switch e.Kind {
+		case "naval", "sortie", "smoke", "dust", "fire", "surf":
 			cite(fmt.Sprintf("effect %d %s", i, e.Kind), e.Row, e.Ruling)
 		}
 	}
 }
 
-// checkSpeed applies S4: no piece covers more than the speed limit between two keys. The limit
-// grows with the ground's box, so a region chapter's pieces may move twenty times as fast as a
-// field's. A march route is not a piece: S16 bounds each of its legs by its towns' rows instead.
+// checkSpeed applies S4: no piece, nor any point of a ribbon's front, covers more than the speed
+// limit between two keys. The limit grows with the ground's box, so a region chapter's pieces may
+// move twenty times as fast as a field's. A march route is not a piece: S16 bounds each of its legs
+// by its towns' rows instead.
 func checkSpeed(ch Chapter, boxKm float64, add adder) {
 	limit := sceneMaxSpeedMps * boxKm / sceneScaleKm[""]
 	for _, p := range ch.Pieces {
@@ -606,6 +611,7 @@ func checkSpeed(ch Chapter, boxKm float64, add adder) {
 				add("S4", ch.ID+"/"+p.ID, "moves %.0f m in %.1f s between keys %d and %d", d, dt, i-1, i)
 			}
 		}
+		checkRibbonSpeed(ch.ID+"/"+p.ID, p, limit, add)
 	}
 }
 
@@ -660,12 +666,12 @@ func checkFightReach(frame LatLon, ch Chapter, add adder) {
 // fight window st.
 func fightHasEnemy(frame LatLon, ch Chapter, p Piece, st PieceState) bool {
 	for t := st.From; t <= st.To; t += sceneSampleMs {
-		pr := pieceRect(frame, keyAt(p, t))
+		pr := bodyParts(frame, p, t)
 		for _, e := range ch.Pieces {
 			if e.Side == p.Side || len(e.Keys) == 0 || alphaAt(e, t) < scenePresentAlpha {
 				continue
 			}
-			if polygonGap(pr, pieceRect(frame, keyAt(e, t))) <= sceneFightReachM {
+			if partsGap(pr, bodyParts(frame, e, t)) <= sceneFightReachM {
 				return true
 			}
 		}
@@ -682,9 +688,9 @@ func overlapsAt(frame LatLon, a, b Piece, t int) bool {
 	if inState(a, "fight", t) || inState(b, "fight", t) {
 		return false
 	}
-	pa, pb := pieceRect(frame, keyAt(a, t)), pieceRect(frame, keyAt(b, t))
-	small := math.Min(polygonArea(pa), polygonArea(pb))
-	return small > 0 && polygonArea(clipPolygon(pa, pb)) > sceneOverlapShare*small
+	pa, pb := bodyParts(frame, a, t), bodyParts(frame, b, t)
+	small := math.Min(partsArea(pa), partsArea(pb))
+	return small > 0 && partsShared(pa, pb) > sceneOverlapShare*small
 }
 
 // checkClips applies S6: each clip ends 400 ms before the next sentence and speaks the text the
@@ -1099,8 +1105,8 @@ func checkGroup(ch Chapter, g GroupName, add adder) {
 // vocabularies, a kit piece draws a picture from its kind's set and no other piece draws one, a
 // key turns about a pivot or bends toward a via but not both, a pivot key lands where the turn
 // puts it, a march leg lasts at least its start, ramp, sway, and stragglers belong to a waver,
-// shards belong to a broken state, a mass covers the ground its strength takes, and a stop lasts its
-// squash and spring.
+// shards belong to a broken state, a mass covers the ground its strength takes, a ribbon gives the
+// points of its front, a look goes with its piece's kind, and a stop lasts its squash and spring.
 func checkShape(ch Chapter, add adder) {
 	for _, p := range ch.Pieces {
 		where := ch.ID + "/" + p.ID
@@ -1118,6 +1124,8 @@ func checkShape(ch Chapter, add adder) {
 			add("S12", where, "a %s has a margin; only a company placed by sector does", p.Kind)
 		}
 		checkMass(where, p, add)
+		checkRibbon(where, p, add)
+		checkLook(where, p, add)
 		if p.Post != "" && p.Kind != "strongpoint" {
 			add("S12", where, "a %s is a part of strongpoint %q; only a work is", p.Kind, p.Post)
 		}
@@ -1261,8 +1269,8 @@ func checkMass(where string, p Piece, add adder) {
 	}
 }
 
-// checkLit applies S12 to a piece's bright edge: only a foot or horse body has an edge to light, and
-// each window is long enough to brighten and settle back.
+// checkLit applies S12 to a piece's bright edge: only a foot, horse, or ribbon has an edge to
+// light, and each window is long enough to brighten and settle back.
 func checkLit(where string, p Piece, add adder) {
 	if len(p.Lit) > 0 && !slices.Contains(sceneLitKinds, p.Kind) {
 		add("S12", where, "a %s is lit; only %s is", p.Kind, strings.Join(sceneLitKinds, " or "))
@@ -1467,7 +1475,7 @@ func checkWorkLines(sc Scene, ch Chapter, add adder) {
 	}
 }
 
-// checkSides applies S12 to the sides: a side's color is written as #rrggbb.
+// checkSides applies S12 to the sides: each of a side's colors is written as #rrggbb.
 func checkSides(sc Scene, add adder) {
 	keys := make([]string, 0, len(sc.Sides))
 	for k := range sc.Sides {
@@ -1475,8 +1483,11 @@ func checkSides(sc Scene, add adder) {
 	}
 	sort.Strings(keys)
 	for _, k := range keys {
-		if c := sc.Sides[k].Color; c != "" && !sceneSideColor.MatchString(c) {
-			add("S12", "side "+k, "color %q is not written as #rrggbb", c)
+		side := sc.Sides[k]
+		for _, c := range []string{side.Color, side.Edge, side.Light, side.Second} {
+			if c != "" && !sceneSideColor.MatchString(c) {
+				add("S12", "side "+k, "color %q is not written as #rrggbb", c)
+			}
 		}
 	}
 }
@@ -1587,6 +1598,9 @@ func checkEffects(sc Scene, ch Chapter, add adder) {
 			}
 		case "fire":
 			checkFire(where, e, pieces, add)
+		case "dust":
+			checkDust(where, e, add)
+			checkRise(where, e, add)
 		case "smoke", "surf":
 			if len(e.Route) < 2 {
 				add("S13", where, "%s lies along %d points, under 2", e.Kind, len(e.Route))
@@ -1693,6 +1707,9 @@ func checkMusket(frame LatLon, rows map[string]SourceRow, ch Chapter, add adder)
 		case !slices.Contains(sceneMusketKinds, a.Kind) || !slices.Contains(sceneMusketKinds, b.Kind):
 			add("S19", where, "musket fire between a %s and a %s, not foot, horse, mass, company, or strongpoint",
 				a.Kind, b.Kind)
+		case a.Look != "" || b.Look != "":
+			add("S19", where, "musket fire between %s and %s, and a body with a look of its own has none",
+				a.ID, b.ID)
 		}
 		checkMusketRow(where, rows, e, add)
 		checkOneWay(where, rows, e, a, add)
@@ -1993,24 +2010,33 @@ func toXY(frame LatLon, p LatLon) [2]float64 {
 	}
 }
 
-// keyAt returns a piece's place, facing, and size at t, eased between its keys.
-func keyAt(p Piece, t int) Key {
-	ks := p.Keys
-	if t <= ks[0].T {
-		return ks[0]
-	}
+// legAt returns the keys around t and how far a piece has gone from a to b, eased as b asks. Before
+// the first key and after the last, a and b are that one key.
+func legAt(ks []Key, t int) (a, b Key, u float64) {
 	last := ks[len(ks)-1]
-	if t >= last.T {
-		return last
+	switch {
+	case t <= ks[0].T:
+		return ks[0], ks[0], 0
+	case t >= last.T:
+		return last, last, 0
 	}
 	i := sort.Search(len(ks), func(i int) bool { return ks[i].T >= t })
-	a, b := ks[i-1], ks[i]
-	u := float64(t-a.T) / float64(b.T-a.T)
+	a, b = ks[i-1], ks[i]
+	u = float64(t-a.T) / float64(b.T-a.T)
 	switch b.Ease {
 	case "", "inout":
 		u = easeInOut(u)
 	case "march":
 		u = math.Min(1, u*(marchStartShare+(1-marchStartShare)*math.Min(1, float64(t-a.T)/marchStartMs)))
+	}
+	return a, b, u
+}
+
+// keyAt returns a piece's place, facing, and size at t, eased between its keys.
+func keyAt(p Piece, t int) Key {
+	a, b, u := legAt(p.Keys, t)
+	if a.T == b.T {
+		return a
 	}
 	lat, lon := lerp(a.Lat, b.Lat, u), lerp(a.Lon, b.Lon, u)
 	face := lerp(a.Face, b.Face, u)

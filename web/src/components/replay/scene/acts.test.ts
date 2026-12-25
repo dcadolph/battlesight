@@ -40,6 +40,7 @@ test('the chip reads the latest clock label at scene time', () => {
     ['the next label at its start', ch, 5000, 'July 1 · about 10 a.m.'],
     ['the last label to the end', ch, 60000, 'July 1 · about 10 a.m.'],
     ['the day before the first label', { day: 'July 1', clock: [{ at: 2000, text: 'July 1 · noon', row: 'r' }] }, 1000, 'July 1'],
+    ['only the words of a clock told in words', { day: '216 BC', clock: [{ at: 0, text: '216 BC · Morning', row: 'r', fromSunrise: 137 }] }, 1000, '216 BC · Morning'],
     ['the day with no clock', { day: 'June 6' }, 1000, 'June 6'],
   ];
   for (const [name, c, t, want] of cases) assert.equal(chipText(c, t), want, name);

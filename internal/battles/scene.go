@@ -57,6 +57,10 @@ type ClockLabel struct {
 	Text string `json:"text"`
 	// Row is the source row the day and hour are read from.
 	Row string `json:"row"`
+	// FromSunrise is how many minutes after the battle day's sunrise the label starts, under 0
+	// before it, for a battle whose sources give no hours and whose chip says the time of day in
+	// words. It keeps the labels in order and never shows.
+	FromSunrise *int `json:"fromSunrise,omitempty"`
 }
 
 // LatLon is a point as latitude then longitude.
@@ -140,6 +144,12 @@ type SceneSide struct {
 	Name string `json:"name"`
 	// Color is the side's color as #rrggbb, which tints its era kit pieces.
 	Color string `json:"color,omitempty"`
+	// Edge is the dark edge of the side's ribbons as #rrggbb, or empty for a dark shade of its color.
+	Edge string `json:"edge,omitempty"`
+	// Light is the line on the side its ribbons face as #rrggbb, or empty for a pale shade.
+	Light string `json:"light,omitempty"`
+	// Second is the second tone of a ribbon of companies as #rrggbb, or empty for a lighter shade.
+	Second string `json:"second,omitempty"`
 }
 
 // Chapter is one playable chapter of a scene.
@@ -239,8 +249,8 @@ type Piece struct {
 	// Side is the side key.
 	Side string `json:"side"`
 	// Kind is foot, horse, guns, or staff for the line era, mass for an army that fights as one
-	// loose body with no ranks, or company, armor, craft, warship, strongpoint, or obstacles for
-	// the 1914 kit.
+	// loose body with no ranks, ribbon for a body that fights shoulder to shoulder and whose front
+	// bends, or company, armor, craft, warship, strongpoint, or obstacles for the 1914 kit.
 	Kind string `json:"kind"`
 	// Sized is class when no row gives a frontage, row when one does, or figure for one person drawn
 	// as one figure at a fixed size on the screen.
@@ -254,7 +264,7 @@ type Piece struct {
 	// Named holds the windows when the piece's name shows: [from, to], or [from, to, in, out]
 	// with its own fade lengths in ms. A window without them fades 500 ms each way.
 	Named [][]int `json:"named,omitempty"`
-	// Lit holds the windows as [from, to] when a foot or horse body's edge draws bright, while the
+	// Lit holds the windows as [from, to] when a foot, horse, or ribbon's edge draws bright, while the
 	// words speak of it among others.
 	Lit [][2]int `json:"lit,omitempty"`
 	// Wake reports that the piece trails a wake from its first key to its body.
@@ -282,6 +292,14 @@ type Piece struct {
 	// Figures is how many people a mass draws one by one, for a few seen far off. The number and the
 	// room they stand in are ours, so it has no strength.
 	Figures int `json:"figures,omitempty"`
+	// Grain is what a ribbon shows inside its edge: files for a close body, companies for companies
+	// in two tones, or parts for a solid body in three.
+	Grain string `json:"grain,omitempty"`
+	// Look is how a body draws in place of its kind's plain bar: troops for a body of horse as a bar
+	// with a zigzag along it, whose points become a wedge for each troop up close, riders for loose
+	// ones that keep no order, or skirmishers for a body of foot as a thin row of dots that throws
+	// as it fights. Empty is the bar.
+	Look string `json:"look,omitempty"`
 }
 
 // Key is a piece's place at one time.
@@ -308,6 +326,13 @@ type Key struct {
 	// Loose is how far a mass has come apart, from 0, one close body, to 1, people spread over the
 	// ground round whoever still holds out among them.
 	Loose float64 `json:"loose,omitempty"`
+	// Front holds the seven points of a ribbon's front from its right end to its left as it faces,
+	// each as meters along the front and meters ahead of the key's place.
+	Front [][2]float64 `json:"front,omitempty"`
+	// Depths holds how deep a ribbon is behind each of those points, in meters.
+	Depths []float64 `json:"depths,omitempty"`
+	// Faces is the side a ribbon meets the enemy with: front, left, or right. It is front when empty.
+	Faces string `json:"faces,omitempty"`
 	// Row is the source row the key is read from.
 	Row string `json:"row,omitempty"`
 	// Ruling is the owner ruling that set the key when no row does.
@@ -550,7 +575,7 @@ type Person struct {
 // warship at a point, an air sortie that flies a route to a target, fire from a piece or a point
 // into a piece or onto open ground, or surf breaking along the water's edge.
 type Effect struct {
-	// Kind is gunfire, salvo, naval, sortie, smoke, fire, or surf.
+	// Kind is gunfire, salvo, naval, sortie, smoke, dust, fire, or surf.
 	Kind string `json:"kind"`
 	// Weapon is how fire reaches its target: mg as tracer from its source, gun as a shell from
 	// its source, indirect as mortar or artillery bursts that fall with no line from a source, or
@@ -574,11 +599,12 @@ type Effect struct {
 	Side string `json:"side,omitempty"`
 	// Art is the picture a sortie's aircraft draw, p47 or b26.
 	Art string `json:"art,omitempty"`
-	// At is the point naval gunfire falls on, or the point fire comes from when no piece stands
-	// there.
+	// At is the point naval gunfire falls on, the point fire comes from when no piece stands
+	// there, or the point the middle of a line of dust drifts to.
 	At *LatLon `json:"at,omitempty"`
 	// Route holds a sortie's track from its origin through any turn points to its target, the
-	// line smoke lies along, in the order it drifts, or the water's edge surf breaks along.
+	// line smoke lies along, in the order it drifts, the line dust rises along, or the water's
+	// edge surf breaks along.
 	Route []LatLon `json:"route,omitempty"`
 	// Rise holds, for surf on a rising tide, the water's edge at later times, each point for point
 	// with Route, which is the edge at From. The edge moves evenly from one to the next and holds
@@ -588,7 +614,7 @@ type Effect struct {
 	// moving edge, over the sand the period ground draws there.
 	Flood []LatLon `json:"flood,omitempty"`
 	// Ms is how long a sortie flies, out and, unless Returns is false, home, how long smoke
-	// hangs, how long fire lasts, or how long surf breaks.
+	// hangs, how long dust blows, how long fire lasts, or how long surf breaks.
 	Ms int `json:"ms,omitempty"`
 	// Returns is false for a sortie that does not come home. Absent, it comes home.
 	Returns *bool `json:"returns,omitempty"`
@@ -597,7 +623,7 @@ type Effect struct {
 	// U is where along the struck piece's line a salvo lands, from 0 to 1.
 	U float64 `json:"u,omitempty"`
 	// From is when gunfire, naval gunfire, or fire starts, when a sortie takes off, when smoke
-	// rises, or when surf starts to break.
+	// or dust rises, or when surf starts to break.
 	From int `json:"from,omitempty"`
 	// Every is the interval between shots of gunfire, naval gunfire, or fire. Musket fire sets
 	// none: the engine fixes its rate.
@@ -605,10 +631,10 @@ type Effect struct {
 	// Count is how many times gunfire or naval gunfire repeats, or how many aircraft a sortie
 	// flies.
 	Count int `json:"count,omitempty"`
-	// Row is the source row naval gunfire, a sortie, smoke, fire, or surf is read from.
+	// Row is the source row naval gunfire, a sortie, smoke, dust, fire, or surf is read from.
 	Row string `json:"row,omitempty"`
-	// Ruling is the owner ruling that set naval gunfire, a sortie, smoke, fire, or surf when no row
-	// does.
+	// Ruling is the owner ruling that set naval gunfire, a sortie, smoke, dust, fire, or surf when
+	// no row does.
 	Ruling string `json:"ruling,omitempty"`
 }
 

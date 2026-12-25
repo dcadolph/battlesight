@@ -16472,13 +16472,13 @@
      },
      {
       "view": "to-easyred",
-      "from": 18700,
-      "to": 20400
+      "from": 18900,
+      "to": 20150
      },
      {
       "view": "easyred",
-      "from": 20400,
-      "to": 22100
+      "from": 20150,
+      "to": 21390
      },
      {
       "view": "to-white",

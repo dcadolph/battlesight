@@ -62,8 +62,8 @@ import (
 
 // Fetch and compare settings.
 const (
-	userAgent      = "battlesight-rowcheck/1 (+https://battlesight.dev)"
-	agentToken     = "battlesight-rowcheck"
+	userAgent      = "Mozilla/5.0 (compatible; rowcheck/1.0)"
+	agentToken     = "rowcheck"
 	siteGap        = 3 * time.Second
 	coordTolerance = 0.0001
 	maxBody        = 64 << 20

@@ -181,6 +181,99 @@
     }
    ],
    "pieces": [],
+   "fixtures": [
+    {
+     "id": "cannae-ruin",
+     "kind": "ruin",
+     "at": [
+      41.296607,
+      16.151285
+     ],
+     "row": "g-hill",
+     "ruling": "The town was in ruins, by row c1-03-ruined. The mark is ours, and it is not to scale."
+    },
+    {
+     "id": "camp-r-main",
+     "kind": "camp",
+     "at": [
+      41.335653,
+      16.18306
+     ],
+     "size": [
+      640,
+      480
+     ],
+     "facing": 232.5,
+     "side": "r",
+     "label": "Roman camp",
+     "labels": [
+      [
+       56200,
+       80000
+      ]
+     ],
+     "laid": [
+      55000,
+      56400
+     ],
+     "row": "c1-08-roman-camps",
+     "ruling": "The place and the size are ours, from the plan."
+    },
+    {
+     "id": "camp-r-small",
+     "kind": "camp",
+     "at": [
+      41.321012,
+      16.19074
+     ],
+     "size": [
+      450,
+      345
+     ],
+     "facing": 232.5,
+     "side": "r",
+     "label": "Small Roman camp",
+     "labels": [
+      [
+       57200,
+       80000
+      ]
+     ],
+     "laid": [
+      56200,
+      57400
+     ],
+     "row": "c1-08-small-camp",
+     "ruling": "The place and the size are ours, from the plan."
+    },
+    {
+     "id": "camp-c",
+     "kind": "camp",
+     "at": [
+      41.319111,
+      16.163777
+     ],
+     "size": [
+      590,
+      450
+     ],
+     "facing": 52.5,
+     "side": "c",
+     "label": "Hannibal's camp",
+     "labels": [
+      [
+       58400,
+       68500
+      ]
+     ],
+     "laid": [
+      57200,
+      58600
+     ],
+     "row": "c1-08-hannibal-camp",
+     "ruling": "The place and the size are ours, from the plan."
+    }
+   ],
    "places": [
     {
      "at": [
@@ -236,49 +329,8 @@
        18200,
        67000
       ]
-     ]
-    },
-    {
-     "at": [
-      41.335653,
-      16.18306
      ],
-     "text": "Roman camp",
-     "size": 13,
-     "labels": [
-      [
-       56000,
-       80000
-      ]
-     ]
-    },
-    {
-     "at": [
-      41.321012,
-      16.19074
-     ],
-     "text": "Small Roman camp",
-     "size": 13,
-     "labels": [
-      [
-       56000,
-       80000
-      ]
-     ]
-    },
-    {
-     "at": [
-      41.319782,
-      16.165366
-     ],
-     "text": "Hannibal's camp",
-     "size": 13,
-     "labels": [
-      [
-       56000,
-       68500
-      ]
-     ]
+     "beside": true
     }
    ],
    "names": [

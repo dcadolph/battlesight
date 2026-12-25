@@ -1,7 +1,7 @@
 {
  "note": "Meters about the point where the battle line meets the right bank of the river. x runs along the line away from the river, and y up behind the Romans. Times are ms of the chapter at the planned voice speed, hung again on the sentences once the voice is recorded. Shapes and places are ours unless a basis says otherwise. The placing is one slide along the bank and one turn, from scripts/fit_plan.py, and every body takes it.",
  "placing": {"start": [41.31382, 16.17221], "startUp": 25, "slideM": 140, "turnDeg": 12.5, "bankM": 90, "origin": [41.31359, 16.174126], "up": 37.5, "steepest": {"foot": 2.96, "river horse": 9.62, "open horse": 2.9}},
- "camps": {"roman-main": [-900, 2400], "roman-small": [600, 1500], "hannibal": [-1000, 100]},
+ "camps": {"roman-main": [-900, 2400], "roman-small": [600, 1500], "hannibal": [-1060, -40]},
  "crossings": {"roman": [[-115, 1840]], "hannibal": [[-248, -342], [-365, -499]]},
  "units": {
   "legions": {

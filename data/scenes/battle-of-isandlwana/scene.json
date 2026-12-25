@@ -10,7 +10,130 @@
   "high": 1330,
   "exaggeration": 1.8,
   "modern": true,
-  "credit": "Ground: modern relief from Mapzen terrain tiles. Line as surveyed in 1879, placed to about 140 meters. Zulu positions are drawn from the words of the accounts. Motion between them is ours."
+  "period": "period-1879.json",
+  "crag": {
+   "foot": 1235.0,
+   "line": [
+    [
+     -28.34995,
+     30.65207
+    ],
+    [
+     -28.35006,
+     30.65166
+    ],
+    [
+     -28.35015,
+     30.65146
+    ],
+    [
+     -28.35042,
+     30.65118
+    ],
+    [
+     -28.35105,
+     30.65079
+    ],
+    [
+     -28.35141,
+     30.65051
+    ],
+    [
+     -28.35195,
+     30.65043
+    ],
+    [
+     -28.3524,
+     30.65026
+    ],
+    [
+     -28.35258,
+     30.65024
+    ],
+    [
+     -28.35312,
+     30.65032
+    ],
+    [
+     -28.35366,
+     30.65055
+    ],
+    [
+     -28.35384,
+     30.65074
+    ],
+    [
+     -28.35412,
+     30.65115
+    ],
+    [
+     -28.35431,
+     30.65176
+    ],
+    [
+     -28.35432,
+     30.65197
+    ],
+    [
+     -28.35425,
+     30.65217
+    ],
+    [
+     -28.35401,
+     30.65248
+    ],
+    [
+     -28.3538,
+     30.65288
+    ],
+    [
+     -28.35366,
+     30.65301
+    ],
+    [
+     -28.35294,
+     30.65316
+    ],
+    [
+     -28.3524,
+     30.65335
+    ],
+    [
+     -28.3515,
+     30.6534
+    ],
+    [
+     -28.35069,
+     30.65353
+    ],
+    [
+     -28.35051,
+     30.65352
+    ],
+    [
+     -28.35033,
+     30.65345
+    ],
+    [
+     -28.35015,
+     30.6533
+    ],
+    [
+     -28.35002,
+     30.65309
+    ],
+    [
+     -28.34996,
+     30.65288
+    ],
+    [
+     -28.34995,
+     30.65207
+    ]
+   ],
+   "row": "f-isandlwana-survey"
+  },
+  "credit": "Ground: modern relief from Mapzen terrain tiles. Line from the army's 1879 survey map, placed to about 140 meters. Streams, track and camp from the same map. Zulu positions are drawn from the words of the accounts. Motion between them is ours."
  },
  "sides": {
   "b": {
@@ -42,6 +165,16 @@
      "row": "t-retire-heights"
     },
     {
+     "at": 53000,
+     "text": "January 22 · about 12:45 p.m.",
+     "row": "t-new-line-1245"
+    },
+    {
+     "at": 55100,
+     "text": "January 22 · after 12:45 p.m.",
+     "row": "t-new-line-1245"
+    },
+    {
      "at": 97900,
      "text": "January 22 · about 1 p.m.",
      "row": "s-plate-iv-line"
@@ -67,11 +200,13 @@
     },
     {
      "at": 33000,
-     "text": "\"We worked round behind Isandlwana, under cover of the long grass,\" said a warrior of the uNokhenke."
+     "text": "\"We worked round behind Isandlwana, under cover of the long grass,\" said a warrior of the uNokhenke.",
+     "credit": "A warrior of the uNokhenke, told to Bertram Mitford"
     },
     {
      "at": 40800,
-     "text": "They mean to come out on the Neck, behind the camp."
+     "text": "They mean to come out on the Neck, behind the camp.",
+     "credit": "A warrior of the uNokhenke, told to Bertram Mitford"
     },
     {
      "at": 46200,
@@ -96,15 +231,17 @@
     },
     {
      "at": 70500,
-     "text": "\"The colonel rode up and down our line,\" said Jabez Molife, one of his African soldiers, \"encouraging us all.\""
+     "text": "\"The colonel rode up and down our line,\" said Jabez Molife, one of his African soldiers, \"encouraging us all.\"",
+     "credit": "Jabez Molife, quoted by Ian Knight"
     },
     {
      "at": 79400,
-     "text": "The left horn stops. \"We kept lying down and rising again,\" said Mehlokazulu, who fought there with the iNgobamakhosi."
+     "text": "The left horn stops. \"We kept lying down and rising again,\" said Mehlokazulu, who fought there with the iNgobamakhosi.",
+     "credit": "Mehlokazulu, as a captive after the war"
     },
     {
      "at": 89900,
-     "text": "Between the horns the rest of the army meets rifles and two guns, and goes to ground."
+     "text": "The line's rifles and two guns fire on the middle of the army, and the Zulu waver and lie down."
     },
     {
      "at": 97900,
@@ -116,7 +253,7 @@
     },
     {
      "at": 111400,
-     "text": "This is the line as it was surveyed later that year. It is still holding."
+     "text": "This is the line as the army's survey map draws it. It is still holding."
     }
    ],
    "pieces": [
@@ -317,7 +454,7 @@
     },
     {
      "id": "khandempemvu",
-     "name": "Khandempemvu",
+     "name": "uKhandempemvu",
      "side": "z",
      "kind": "mass",
      "sized": "class",
@@ -1502,10 +1639,6 @@
        30.66156
       ],
       [
-       -28.34953,
-       30.66051
-      ],
-      [
        -28.3505,
        30.66173
       ],
@@ -1527,13 +1660,67 @@
        "row": "s-plate-iv-line"
       }
      ]
+    },
+    {
+     "id": "tents-nnc2",
+     "kind": "tents",
+     "at": [
+      -28.35098,
+      30.65544
+     ],
+     "row": "p4-camp-nnc2"
+    },
+    {
+     "id": "tents-nnc1",
+     "kind": "tents",
+     "at": [
+      -28.35209,
+      30.65522
+     ],
+     "row": "p4-camp-nnc1"
+    },
+    {
+     "id": "tents-24-2",
+     "kind": "tents",
+     "at": [
+      -28.35319,
+      30.65492
+     ],
+     "row": "p4-camp-24-2"
+    },
+    {
+     "id": "tents-ra",
+     "kind": "tents",
+     "at": [
+      -28.35424,
+      30.65475
+     ],
+     "row": "p4-camp-ra"
+    },
+    {
+     "id": "tents-mounted",
+     "kind": "tents",
+     "at": [
+      -28.35535,
+      30.65454
+     ],
+     "row": "p4-camp-mounted"
+    },
+    {
+     "id": "tents-24-1",
+     "kind": "tents",
+     "at": [
+      -28.35685,
+      30.65418
+     ],
+     "row": "p4-camp-24-1"
     }
    ],
    "places": [
     {
      "at": [
-      -28.352688,
-      30.651321
+      -28.356115,
+      30.64969
      ],
      "text": "Isandlwana",
      "size": 15,
@@ -1544,8 +1731,33 @@
       ],
       [
        24300,
+       39600
+      ]
+     ]
+    },
+    {
+     "at": [
+      -28.356115,
+      30.64969
+     ],
+     "text": "Isandlwana",
+     "size": 15,
+     "wideLabel": true,
+     "labels": [
+      [
+       40600,
        53700
-      ],
+      ]
+     ]
+    },
+    {
+     "at": [
+      -28.351031,
+      30.646424
+     ],
+     "text": "Isandlwana",
+     "size": 15,
+     "labels": [
       [
        89500,
        121600
@@ -1554,10 +1766,11 @@
     },
     {
      "at": [
-      -28.35424,
-      30.65475
+      -28.358679,
+      30.652855
      ],
      "text": "The camp",
+     "wideLabel": true,
      "size": 13,
      "labels": [
       [
@@ -1581,6 +1794,7 @@
      ],
      "text": "The Neck",
      "size": 13,
+     "wideLabel": true,
      "labels": [
       [
        1000,
@@ -1588,11 +1802,25 @@
       ],
       [
        24300,
-       53700
+       39600
       ],
       [
        89500,
        121600
+      ]
+     ]
+    },
+    {
+     "at": [
+      -28.35667,
+      30.65211
+     ],
+     "text": "The Neck",
+     "size": 13,
+     "labels": [
+      [
+       40600,
+       53700
       ]
      ]
     },
@@ -1612,8 +1840,8 @@
     },
     {
      "at": [
-      -28.365029,
-      30.669972
+      -28.364168,
+      30.670055
      ],
      "text": "The donga",
      "size": 12.5,
@@ -1693,6 +1921,19 @@
     }
    ],
    "groups": [
+    {
+     "id": "two-guns",
+     "name": "Two guns",
+     "guns": [
+      "guns-one"
+     ],
+     "named": [
+      [
+       94900,
+       97400
+      ]
+     ]
+    },
     {
      "id": "durnford-line",
      "name": "Durnford",
@@ -1868,7 +2109,7 @@
      "row": "u-line-engaged"
     }
    ],
-   "note": "Sources disagree. The survey sets Durnford farther out than the official account, which has him at the watercourse in front of the camp. The uNokhenke warrior spoke to Bertram Mitford. Mehlokazulu spoke as a captive after the war. Jabez Molife rode with Durnford and is quoted by Ian Knight. Each Zulu body is sized by a round count for its regiment, 50 square meters a person, which is our figure.",
+   "note": "The sizes show which regiments were bigger, by one Zulu deserter's list. They do not add up to a count. The official account says about 10,000 attacked. The ground was surveyed in November 1879. The places of the units were presumably put in from reports. Streams and track as sketched on the 1879 survey. Some streams on the survey do not fit the ground as measured today and are left out. One tent mark is not one tent. Sources disagree. One account has the Zulu waver and lie down under the fire. The official account and Lieutenant Curling have them come on without a halt. The survey sets Durnford farther out than the official account, which has him at the watercourse in front of the camp. The uNokhenke warrior spoke to Bertram Mitford. Mehlokazulu spoke as a captive after the war. Jabez Molife rode with Durnford and is quoted by Ian Knight.",
    "camera": {
     "views": {
      "open": {

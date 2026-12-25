@@ -3778,7 +3778,7 @@
     },
     "read": "all the Samnite cantons with the exception of the Pentri, all the Bruttii and the Lucanians. In addition to these, the Uzentini and almost the whole of the coast of Magna Graecia, the people of Tarentum Crotona and Locri, as well as all Cisalpine Gaul",
     "grade": 2,
-    "note": "Sentence 3.15. Livy lists in one breath towns that went over across several years. The Latin list opens with \"Campani\", which Roberts leaves out. The quote starts partway through the list. Before it Roberts has the Atellani, the Calatini, the Hirpini, and a section of the Apulians. It ends with Cisalpine Gaul, which is northern Italy, not the south.",
+    "note": "Sentence 3.15. Livy lists in one breath towns that went over across several years. The Latin list opens with \"Campani\", which Roberts leaves out. The quote starts partway through the list. Before it Roberts has the Atellani, the Calatini, the Hirpini, and a section of the Apulians. It ends with Cisalpine Gaul, which is northern Italy, not the south. The wash on the map covers the lands of these peoples south of the Volturno and the Aufidus. No source draws the line, so its outline is ours.",
     "claim_group": "who-went-over",
     "role": "claim",
     "side": "c"
@@ -3897,6 +3897,28 @@
     "role": "person",
     "pieceId": "scipio",
     "side": "r"
+  },
+  {
+    "id": "c3-17-zama-town",
+    "battle": "cannae-216bc",
+    "chapter": 3,
+    "piece": "Hannibal comes to Zama",
+    "kind": "Text",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": null,
+    "source": {
+      "title": "Livy, From the Founding of the City, Book 30, translated by Canon Roberts (1905)",
+      "part": "Book 30, ch. 29",
+      "page": "web text, no section numbers in this edition",
+      "url": "https://en.wikisource.org/wiki/From_the_Founding_of_the_City/Book_30"
+    },
+    "read": "He at once hurried by forced marches to Zama. Zama is a five days' march from Carthage.",
+    "grade": 2,
+    "note": "Sentence 3.17, \"in Africa\". Hannibal is at Zama before the two generals meet. Livy does not say that they fought there. The mark's place is row g-zama.",
+    "role": "claim",
+    "side": "c"
   },
   {
     "id": "c3-17-zama-eve",
@@ -4161,6 +4183,50 @@
     "read": "OpenStreetMap node 1136727225, place=city, name:en 'Carthage'",
     "grade": 1,
     "note": "The name's point on the far view that opens chapter 1. The town of today stands on the old city's site. The read field is our description of the map object, not words from a source.",
+    "role": "ground",
+    "derive": "map-element"
+  },
+  {
+    "id": "g-canusium",
+    "battle": "cannae-216bc",
+    "chapter": 3,
+    "piece": "Canusium",
+    "kind": "Ground",
+    "lat": 41.219631,
+    "lon": 16.067466,
+    "latlon_derivation": "OpenStreetMap node 68528723, version 5 (API, 2026-12-25).",
+    "time": null,
+    "source": {
+      "title": "OpenStreetMap (ODbL)",
+      "part": "node 68528723, place=town, name 'Canosa di Puglia'",
+      "page": "map object",
+      "url": "https://www.openstreetmap.org/node/68528723"
+    },
+    "read": "OpenStreetMap node 68528723, place=town, name 'Canosa di Puglia'",
+    "grade": 1,
+    "note": "The mark and the name on the far view that ends chapter 3. Canosa di Puglia stands on the site of Canusium. The read field is our description of the map object, not words from a source.",
+    "role": "ground",
+    "derive": "map-element"
+  },
+  {
+    "id": "g-zama",
+    "battle": "cannae-216bc",
+    "chapter": 3,
+    "piece": "Zama",
+    "kind": "Ground",
+    "lat": 36.1121194,
+    "lon": 9.2858705,
+    "latlon_derivation": "OpenStreetMap node 2878202381, version 2 (API, 2026-12-25).",
+    "time": null,
+    "source": {
+      "title": "OpenStreetMap (ODbL)",
+      "part": "node 2878202381, historic=archaeological_site, name 'Zama Regia'",
+      "page": "map object",
+      "url": "https://www.openstreetmap.org/node/2878202381"
+    },
+    "read": "OpenStreetMap node 2878202381, historic=archaeological_site, name 'Zama Regia'",
+    "grade": 1,
+    "note": "The mark in Africa on the far view that ends chapter 3. It stands at the ruins of one of the towns called Zama. Nobody has found the field of Scipio and Hannibal's battle, so the mark is unnamed, and its place is ours. The read field is our description of the map object, not words from a source.",
     "role": "ground",
     "derive": "map-element"
   },

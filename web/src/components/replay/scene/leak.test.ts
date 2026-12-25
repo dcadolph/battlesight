@@ -34,10 +34,14 @@ test('they start inside, go out through the seam, and fade to nothing by the end
       assert.ok(y >= 70 - 1e-6 && y <= 330, `${y}`);
       assert.ok(Math.abs(way[0]) < 1e-9 && Math.abs(way[1] - 1) < 1e-9);
       // In the seam they keep to a file a few pixels wide.
-      if (y > 100 && y < 180) assert.ok(Math.abs(x) * v.ppm < 2, `${x * v.ppm}`);
+      if (y > 100 && y < 180) assert.ok(Math.abs(x) * v.ppm < 3, `${x * v.ppm}`);
       if (y > 325) assert.ok(alpha < 0.05);
     }
   }
+});
+
+test('they show at full strength until they are well clear of the ring', () => {
+  for (const v of [desk, phone]) for (let t = 5600; t < 8600; t += 130) for (const { at: [, y], alpha } of runnersAt(ring, at, leak, t, v)) if (y > 130 && y < 230) assert.ok(alpha > 0.99, `${y} ${alpha}`);
 });
 
 test('one man never turns back', () => {

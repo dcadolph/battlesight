@@ -19,7 +19,7 @@ export const GAP_PX = 2;
 const EDGE_ROOM_PX = 2;
 /** OPEN_PX is how much wider a seam stands while men run through it, and OPEN_MS how long it takes to open
  * and to close. */
-export const OPEN_PX = 5;
+export const OPEN_PX = 9;
 const OPEN_MS = 700;
 /** LEAST_PX is how thin an arc may draw, on a desk and on a phone. */
 const LEAST_PX: Pt = [9, 7];

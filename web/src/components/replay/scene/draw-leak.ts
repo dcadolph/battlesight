@@ -10,7 +10,7 @@ import type { Ring } from './types';
 
 /** MARK_PX is how long and how wide one runner's mark is, on a desk and on a phone, and EDGE_PX how wide its
  * dark edge is. */
-const MARK_PX = [[5.6, 3.4], [4.4, 2.8]];
+const MARK_PX = [[8.4, 5.2], [6.4, 4.2]];
 const EDGE_PX = 0.8;
 
 /** drawLeaks draws every leak of a ring at scene time t, in the ink of the body in its middle. */

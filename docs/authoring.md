@@ -428,7 +428,7 @@ settles over its last 3.5 s. Dust with a `from` of 0 lies over its whole way fro
 that lasts to the chapter's `endMs` does not settle, so two chapters in a row can share it. Its color,
 speeds, and the size of its patches are ours.
 
-It lies on the ground under every body, line, and name, and covers at most 25 percent of it. A veil of the
+It lies on the ground under every body, line, and name, and covers at most 35 percent of it. A veil of the
 same dust goes over the bodies that hide the ground, at most 10 percent of them. Riders and light troops
 are marks on open ground, so it stays under theirs. No name ever has dust over it. S13 holds the line, the
 point, and the time in the checker.
@@ -609,6 +609,7 @@ A battle's prologue and its retreat happen far from the field. A chapter there t
 | Ground `rivers`               | A GeoJSON file of river lines in the battle's public folder. The stage draws them over the hillshade with no names. On a ground with a `valley` the river widens as the view comes down, about as wide as its water.                                                                                                                                                            |
 | Ground `valley`               | A soft pale band over a river's flat valley floor, for a river whose old course is unknown: `url`, a picture in the battle's public folder, and its `corners`, `[lon, lat]` from the top left round by the top right, both from `scripts/cut_valley.py`. It is 12 percent strong with no edge line. S12 fails one with no `rivers`, no picture, or corners that are not a box.  |
 | Ground `dry`                  | Draws the ground in dry summer colors, stubble and straw, in place of green. Say in the `credit` that the colors are ours.                                                                                                                                                                                                                                                      |
+| Ground `warmSun`              | Set to lay a little warm color over the ground while a low sun dims it, at dawn, sunrise, and dusk. Only the ground takes it, so the sides' colors stay as far apart as by day. Say in the chapter's note or `credit` that colors are ours.                                                                                                                                     |
 | Ground `heights`              | A folder of the ground's own height tiles, to zoom 14, in the battle's public folder, for a place where the shared tiles are wrong. `scripts/mend_heights.py` and `scripts/calm_heights.py` write one. Its `tiles.json` lists the tiles it holds, and the stage asks for no other. Say in the `credit` what was changed.                                                        |
 
 | Scale    | Box around the frame | Speed limit for a piece | Sized for                                   |
@@ -841,6 +842,20 @@ row read from the plate in the 1865 Revised Report and sized by that report's sy
 burials. The plate is laid on the map from the monument, its north arrow, and its scale bar,
 and each row's note gives how far the plate's roads land from today's.
 
+#### The size chart
+
+`chart` sets two armies' sizes side by side while the map dims. From `from` to `to` the bodies stand in two
+rows, foot above and horse below, each side in its own column. `personM2` is the ground every person
+covers, the same for all, so the areas can be compared by eye. Each entry of `bodies` has a `name`, a
+`side`, a `kind` (`foot` or `horse`), its `people`, how many meters `deep` it is drawn, the time `at` which
+it comes in, a `row`, and a `ruling` where the drawing is ours. Fade the bodies on the map before the chart
+comes in, so nobody takes one for the other. S25 checks it.
+
+#### A bigger ground name
+
+An entry of `names` may give a `size` in px, 10 to 24, when its name must stand out, e.g. the river a battle
+is fought beside. A river's name with its own size is also drawn lighter. Lay it along a straight stretch.
+
 #### The document a chapter quotes
 
 A chapter that quotes a text, such as a speech, may offer it whole. Its `document` gives the
@@ -945,6 +960,7 @@ the build.
 | S22  | A sentence's spoken words, or a document's text, hold a year or a date in digits, or a sentence's `say` leaves out a word of its caption                                                                                                                                                                                                                                                                                                                                                                                          |
 | S23 | A ribbon's key does not give seven points that run from its right end to its left and seven depths over 0, its `len` or `depth` is over 1 m off what they give, its grain is not `files`, `companies`, or `parts`, it faces a side other than `front`, `left`, or `right`, it gives a `gap` outside 0.1 to 0.8 or on a body of `parts`, or it has a state other than a plain fight, break, or surrender; a key that turns it to another side also moves or bends it, or comes under 1,500 ms after the last; a piece that is not a ribbon has any of these; or, at any quarter second while two enemy ribbons both show, in a fight or out of one, their fronts cross or one stands in the other; or a piece breaks that is not a ribbon of `files`, or a break takes a part of the front that is not two rising shares from 0 to 1|
 | S24  | A ring has no id or a piece's, its middle is not a ribbon of `files`, it has under two arcs, an arc is under 15 degrees, out of order, of the middle's own side, in it twice, or neither a ribbon nor a bar of `troops`; a body of it has a key after the ring has formed; it has no key by then; a key is not an oval with a size, or gives more than a place, a size, and an ease; its middle thins or a seam leaks before it has formed; or a leak goes through a seam it does not have or one that already leaks, or reaches nowhere. Its windows, keys, and leaks fall under S1 to S4 as a piece's do |
+| S25  | A size chart gives a person no ground, has a body on a side that is not in the scene, of a kind other than `foot` or `horse`, with no name, or with nobody in it, two bodies of one kind on one side, one side alone, or bodies of one kind that are not equally deep                                                                                                                                                                                                                                                                                                                                      |
 | R1   | A row has no source title, no place in the source, or (unless grade 3) no address                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | R2   | A row quotes nothing, or says it was placed from memory                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | R3   | A row's grade is not 1, 2, R, C, T, or 3                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |

@@ -453,7 +453,7 @@ export interface Mark extends Cited {
   /** When the event happens and the symbol appears. */
   t: number;
   label?: string;
-  /** Windows as [from, to] when the label shows. */
+  /** Windows as [from, to] when the label shows. A mark with windows and no label ends with the last. */
   labels?: [number, number][];
   person?: { name: string; link: string };
   /** A person mark's badge ends with its label's last window, rather than staying to the

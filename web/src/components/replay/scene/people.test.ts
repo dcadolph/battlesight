@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { badgeAt, namedPeople, nameParts, PERSON_ROOM_PX, personInView, scrollToShow, spokenAt } from './people.ts';
+import { badgeAt, markStands, namedPeople, nameParts, PERSON_ROOM_PX, personInView, scrollToShow, spokenAt } from './people.ts';
 import type { PieceAt } from './engine';
 import type { Chapter, Mark } from './types';
 
@@ -109,6 +109,17 @@ test('a name that breaks across caption lines keeps a part on each line', () => 
   for (const { name, lines, want } of cases) {
     assert.deepEqual(nameParts(lines, name).map((p) => `${p.line}:${lines[p.line].slice(p.from, p.to)}`), want, name);
   }
+});
+
+test('a symbol stands to the end, but one with windows and no label goes with the last', () => {
+  const cases: [string, Pick<Mark, 'label' | 'labels'>, number, number][] = [
+    ['no windows', {}, 99000, 1],
+    ['a label with windows', { label: 'Cross falls', labels: [[1000, 5000]] }, 99000, 1],
+    ['before the last window ends', { labels: [[1000, 2000], [3000, 5000]] }, 4600, 1],
+    ['half gone', { labels: [[1000, 2000], [3000, 5000]] }, 4800, 0.5],
+    ['after the last window', { labels: [[1000, 5000]] }, 5000, 0],
+  ];
+  for (const [name, m, t, want] of cases) assert.equal(markStands(m, t), want, name);
 });
 
 test('a badge goes with a commander who rides a piece, and stays where a man fell', () => {

@@ -27,7 +27,7 @@ import { FRAYED, looseAt } from './loose';
 import { massAt, massPoints } from './mass';
 import { musketDots } from './musket';
 import type { TitleLines } from './acts';
-import { badgeAt, nameParts, personInView } from './people';
+import { badgeAt, markStands, nameParts, personInView } from './people';
 import type { Project } from './project';
 import { gravesPerStone, isPlot, plotAt, plotFarAlpha, plotGrowth, plotScaleAlpha, raisedStones, stoneRows, wedgeOutline } from './plots';
 import { placePlotNames, turnAlpha } from './plotnames';
@@ -1610,16 +1610,17 @@ const BADGE_PX = [7, 8];
 
 /** drawMarkSymbol draws a standing mark: a bar with a ring that pulses once as it appears. A fall's
  * mark keeps a ring after the pulse, so the bar reads as a mark long after its label goes. */
-function drawMarkSymbol(d: Drawer, x: number, y: number, age: number, ring: boolean): void {
+function drawMarkSymbol(d: Drawer, x: number, y: number, age: number, ring: boolean, alpha = 1): void {
   const g = d.g;
+  g.save(); g.globalAlpha = alpha;
   if (age < 420) { g.strokeStyle = `rgba(255,255,255,${1 - age / 420})`; g.lineWidth = 2; g.beginPath(); g.arc(x, y, 6 + age / 14, 0, 7); g.stroke(); }
   const held = ring ? seg(age, 200, 600) : 0;
   if (held > 0) {
-    g.save(); g.globalAlpha = held; g.beginPath(); g.arc(x, y, FELL_RING_PX, 0, 7);
+    g.save(); g.globalAlpha = held * alpha; g.beginPath(); g.arc(x, y, FELL_RING_PX, 0, 7);
     g.strokeStyle = 'rgba(21,23,28,0.55)'; g.lineWidth = 3.6; g.stroke();
     g.strokeStyle = '#f4f1e8'; g.lineWidth = 1.6; g.stroke(); g.restore();
   }
-  g.save(); g.translate(x, y); g.lineCap = 'round'; g.strokeStyle = '#15171c'; g.lineWidth = 5; g.beginPath(); g.moveTo(0, -9); g.lineTo(0, 9); g.stroke();
+  g.translate(x, y); g.lineCap = 'round'; g.strokeStyle = '#15171c'; g.lineWidth = 5; g.beginPath(); g.moveTo(0, -9); g.lineTo(0, 9); g.stroke();
   g.strokeStyle = '#f4f1e8'; g.lineWidth = 2.4; g.stroke(); g.restore();
 }
 
@@ -2105,8 +2106,8 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
       // His name keeps off his own badge wherever the layout moves it.
       const fits = badge && ((b: Box) => !boxesMeet(b, boxAround(badge[0], badge[1], BADGE_PX[d.phone ? 1 : 0])));
       if (m.label && la > 0) L.add(d, m.label, sx, sy, { alpha: la * (m.kind === 'captured' || (m.kind === 'fell' && t >= m.t) ? 1 : st.alpha), gone: unseen(m, [sx, sy]), ...besideMark(m, sx, m.kind === 'fell' ? 30 : 34, true), keep, fits }, EVENT_RANK);
-    } else if (t >= m.t && (m.kind === 'fell' || m.kind === 'highwater')) {
-      drawMarkSymbol(d, mx, my, t - m.t, m.kind === 'fell');
+    } else if (t >= m.t && (m.kind === 'fell' || m.kind === 'highwater') && markStands(m, t) > 0) {
+      drawMarkSymbol(d, mx, my, t - m.t, m.kind === 'fell', markStands(m, t));
       d.signs.push(boxAround(mx, my, m.kind === 'fell' ? FELL_RING_PX : BADGE_PX[d.phone ? 1 : 0]));
       if (m.label && la > 0) {
         const hwm = m.kind === 'highwater';

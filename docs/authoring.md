@@ -219,7 +219,8 @@ too, so a commander moves with it. `labels` holds the windows when a mark's or a
 shows. A fixture label with no windows always shows. A mark about a `person` carries a badge that
 opens the person's page, from `t` to the chapter's end. With `"badgeEnds": true` the badge fades out
 with the label's last window instead, so a fall told early does not leave a lone badge on the ground
-for the rest of the chapter.
+for the rest of the chapter. A `fell` or `highwater` symbol stands to the chapter's end too. One with
+`labels` windows and no `label` goes out with the last window.
 
 A foot or horse body takes `lit`, the windows when its whole edge draws bright, `[[62800, 66600]]`:
 it brightens over a second and settles back over the last. Light the bodies the words pick out from

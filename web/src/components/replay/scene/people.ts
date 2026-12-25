@@ -108,6 +108,14 @@ export function nameParts(lines: string[], name: string): NamePart[] {
   return parts;
 }
 
+/** markStands returns how strongly a mark's symbol shows at t. A symbol stands to the chapter's end, but
+ * one with windows and no label goes out over the last 400 ms of its last window. */
+export function markStands(m: Pick<Mark, 'label' | 'labels'>, t: number): number {
+  if (m.label || !m.labels?.length) return 1;
+  const last = Math.max(...m.labels.map((w) => w[1]));
+  return Math.min(1, Math.max(0, (last - t) / 400));
+}
+
 /** badgeAt returns the point a person's badge is drawn at. A commander's post that rides a piece is
  * the badge itself, over the piece, so it goes where he goes. Any other badge stands beside its
  * mark's own place by the offset, and a fall keeps its badge on the place it happened. */

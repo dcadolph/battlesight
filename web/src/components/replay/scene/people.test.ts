@@ -4,8 +4,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { namedPeople, nameParts, PERSON_ROOM_PX, personInView, scrollToShow, spokenAt } from './people.ts';
-import type { Chapter } from './types';
+import { badgeAt, namedPeople, nameParts, PERSON_ROOM_PX, personInView, scrollToShow, spokenAt } from './people.ts';
+import type { PieceAt } from './engine';
+import type { Chapter, Mark } from './types';
 
 test('a chapter names each person once, from the first time it names them', () => {
   const blue = { name: 'Colonel Blue', link: 'https://example.org/b' };
@@ -108,4 +109,14 @@ test('a name that breaks across caption lines keeps a part on each line', () => 
   for (const { name, lines, want } of cases) {
     assert.deepEqual(nameParts(lines, name).map((p) => `${p.line}:${lines[p.line].slice(p.from, p.to)}`), want, name);
   }
+});
+
+test('a badge goes with a commander who rides a piece, and stays where a man fell', () => {
+  const rider = { x: 300, y: -40 } as PieceAt, project = (x: number, y: number): [number, number] => [x / 10, -y / 10];
+  const cases: [string, Mark['kind'], PieceAt | undefined, [number, number]][] = [
+    ['a post that rides', 'post', rider, [30, 4]],
+    ['a post that stands', 'post', undefined, [19, -4]],
+    ['a fall on the ground', 'fell', rider, [19, -4]],
+  ];
+  for (const [name, kind, at, want] of cases) assert.deepEqual(badgeAt({ kind } as Mark, [7, 8], [12, -12], at, project), want, name);
 });

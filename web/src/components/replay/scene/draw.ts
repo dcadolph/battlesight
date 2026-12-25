@@ -24,7 +24,7 @@ import { bandSpots, boxSpots, coveredShare, inFrame, inPoly, labelTries, LEAD_HO
 import { massAt, massPoints } from './mass';
 import { musketDots } from './musket';
 import type { TitleLines } from './acts';
-import { nameParts, personInView } from './people';
+import { badgeAt, nameParts, personInView } from './people';
 import type { Project } from './project';
 import { gravesPerStone, isPlot, plotAt, plotScaleAlpha, raisedStones, stoneRows, wedgeOutline } from './plots';
 import { placePlotNames, turnAlpha } from './plotnames';
@@ -1893,7 +1893,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
     // A badge that ends with its label fades out over the last 400 ms of the last window.
     const last = m.badgeEnds && m.labels?.length ? Math.max(...m.labels.map((w) => w[1])) : Infinity;
     if (m.person && t >= m.t && t < last) {
-      const bx = mx + (d.phone ? 14 : 12), by = my - 12;
+      const [bx, by] = badgeAt(m, [mx, my], [d.phone ? 14 : 12, -12], rider && states.get(rider.id), (x, y) => d.P(x, y));
       hot.push(drawPersonBadge(d, bx, by, seg(t, m.t, m.t + 400) * (1 - seg(t, last - 400, last)), m));
       d.signs.push(boxAround(bx, by, BADGE_PX[d.phone ? 1 : 0]));
     }

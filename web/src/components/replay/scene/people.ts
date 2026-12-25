@@ -1,6 +1,7 @@
 // The people a chapter names, for the people panel. Pure, so the stage and its tests share it.
 
-import type { Chapter } from './types';
+import type { PieceAt } from './engine';
+import type { Chapter, Mark } from './types';
 
 /** Named is a person a chapter names, with the time they are first named. */
 export interface Named {
@@ -105,4 +106,11 @@ export function nameParts(lines: string[], name: string): NamePart[] {
     start += l.length + 1;
   });
   return parts;
+}
+
+/** badgeAt returns the point a person's badge is drawn at. A commander's post that rides a piece is
+ * the badge itself, over the piece, so it goes where he goes. Any other badge stands beside its
+ * mark's own place by the offset, and a fall keeps its badge on the place it happened. */
+export function badgeAt(m: Mark, own: [number, number], off: [number, number], rider: PieceAt | undefined, project: (x: number, y: number) => [number, number]): [number, number] {
+  return m.kind === 'post' && rider ? project(rider.x, rider.y) : [own[0] + off[0], own[1] + off[1]];
 }

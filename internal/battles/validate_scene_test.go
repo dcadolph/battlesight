@@ -464,6 +464,20 @@ func TestValidateScene(t *testing.T) { //nolint:funlen // Test function.
 		},
 	}, { // Test 79: S1 a ground name whose window runs backward.
 		WantRules: []string{"S1"}, Change: func(in *SceneCheck) { in.Scene.Chapters[0].Names[0].Labels = [][2]int{{16000, 12000}} },
+	}, { // Test 80: A group of one gives a named piece another name for a while.
+		WantRules: nil, Change: func(in *SceneCheck) {
+			g := testGroup(in)
+			g.Pieces = g.Pieces[1:]
+			p := in.Scene.Chapters[0].Pieces
+			p[len(p)-1].Name, p[len(p)-1].Named = "Reserve", [][]int{{10000, 12000}}
+		},
+	}, { // Test 81: S11 a group of one whose piece shows its own name at the same time.
+		WantRules: []string{"S11"}, Change: func(in *SceneCheck) {
+			g := testGroup(in)
+			g.Pieces = g.Pieces[1:]
+			p := in.Scene.Chapters[0].Pieces
+			p[len(p)-1].Name, p[len(p)-1].Named = "Reserve", [][]int{{4000, 6000}}
+		},
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {

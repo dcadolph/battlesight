@@ -950,16 +950,27 @@ func checkLabels(ch Chapter, add adder) {
 	}
 }
 
+// renames reports whether a group gives one piece another name for a while: the piece has a name of
+// its own that shows at some other time.
+func renames(ch Chapter, g GroupName) bool {
+	if len(g.Pieces) != 1 || len(g.Guns) > 0 {
+		return false
+	}
+	return slices.ContainsFunc(ch.Pieces, func(p Piece) bool {
+		return p.ID == g.Pieces[0] && p.Name != "" && len(p.Named) > 0
+	})
+}
+
 // checkGroup applies S11 to a name for several pieces or batteries: it has words and windows, it
-// stands for two or more of one side, no piece of it shows a name of its own while it shows, and
-// every battery of it is in place while it shows.
+// stands for two or more of one side or gives one named piece another name for a while, no piece of
+// it shows a name of its own while it shows, and every battery of it is in place while it shows.
 func checkGroup(ch Chapter, g GroupName, add adder) {
 	where := ch.ID + "/" + g.ID
 	if strings.TrimSpace(g.Name) == "" || len(g.Named) == 0 {
 		add("S11", where, "the group has no name or no window")
 	}
-	if n := len(g.Pieces) + len(g.Guns); n < 2 {
-		add("S11", where, "the group names %d pieces, not two or more", n)
+	if n := len(g.Pieces) + len(g.Guns); n < 2 && !renames(ch, g) {
+		add("S11", where, "the group names %d pieces, not two or more, or one with a name of its own", n)
 	}
 	side := ""
 	for _, id := range g.Pieces {

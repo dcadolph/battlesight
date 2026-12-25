@@ -64,17 +64,20 @@
     {
      "at": 0,
      "text": "216 BC · Summer",
-     "row": "c1-03-harvest"
+     "row": "c1-03-harvest",
+     "fromSunrise": -43200
     },
     {
      "at": 69000,
      "text": "216 BC · Sunrise",
-     "row": "c1-10-varro-day"
+     "row": "c1-10-varro-day",
+     "fromSunrise": 0
     },
     {
      "at": 80200,
      "text": "216 BC · Morning",
-     "row": "c1-10-crossing"
+     "row": "c1-10-crossing",
+     "fromSunrise": 60
     }
    ],
    "endMs": 106000,
@@ -4691,7 +4694,8 @@
     {
      "at": 0,
      "text": "216 BC · Morning",
-     "row": "c2-01-livy-daybreak"
+     "row": "c2-01-livy-daybreak",
+     "fromSunrise": 140
     }
    ],
    "endMs": 106000,
@@ -6998,17 +7002,20 @@
     {
      "at": 0,
      "text": "216 BC · Later that day",
-     "row": "c3-12-hours"
+     "row": "c3-12-hours",
+     "fromSunrise": 300
     },
     {
      "at": 86800,
      "text": "216 BC · Toward evening",
-     "row": "c3-12-hours"
+     "row": "c3-12-hours",
+     "fromSunrise": 710
     },
     {
      "at": 92800,
      "text": "216 BC · After",
-     "row": "c3-13-dead-polybius"
+     "row": "c3-13-dead-polybius",
+     "fromSunrise": 1440
     }
    ],
    "endMs": 131000,
@@ -7430,6 +7437,15 @@
        "row": "c3-04-singly"
       },
       {
+       "from": 19500,
+       "to": 25500,
+       "part": [
+        0.7,
+        1
+       ],
+       "row": "c3-04-singly"
+      },
+      {
        "from": 60900,
        "to": 69500,
        "part": [
@@ -7647,7 +7663,7 @@
      "grain": "companies",
      "named": [
       [
-       62300,
+       63300,
        80000
       ]
      ],
@@ -7883,7 +7899,7 @@
        14700
       ],
       [
-       62300,
+       63300,
        80000
       ]
      ],
@@ -8125,7 +8141,7 @@
        14700
       ],
       [
-       62300,
+       63300,
        80000
       ]
      ],
@@ -8701,7 +8717,7 @@
      "look": "troops",
      "named": [
       [
-       36800,
+       34900,
        49800
       ],
       [
@@ -8709,7 +8725,7 @@
        59600
       ],
       [
-       62300,
+       63300,
        80000
       ]
      ],
@@ -8871,8 +8887,12 @@
       16.16621
      ],
      "b": [
-      41.32619,
-      16.18281
+      41.3155,
+      16.17585
+     ],
+     "at": [
+      41.31416,
+      16.17043
      ],
      "text": "Aufidus",
      "labels": [
@@ -9642,12 +9662,12 @@
    "ring": {
     "id": "ring",
     "come": [
-     60500,
-     62200
+     59100,
+     63000
     ],
     "keys": [
      {
-      "t": 62200,
+      "t": 63000,
       "lat": 41.3007735,
       "lon": 16.1798232,
       "face": 52.5,
@@ -9722,8 +9742,8 @@
     "middle": {
      "piece": "legions",
      "thins": [
-      81500,
-      86500
+      82500,
+      87500
      ]
     },
     "arcs": [
@@ -9747,25 +9767,25 @@
     "leaks": [
      {
       "seam": 1,
-      "from": 80600,
-      "ms": 4800,
-      "reach": 190,
+      "from": 80300,
+      "ms": 6600,
+      "reach": 300,
       "row": "n-breakout-appian",
       "ruling": "That some broke out is in the row. Which seams, when, and how many show are ours."
      },
      {
       "seam": 0,
-      "from": 81300,
-      "ms": 4600,
-      "reach": 160,
+      "from": 80900,
+      "ms": 6600,
+      "reach": 270,
       "row": "n-breakout-appian",
       "ruling": "That some broke out is in the row. Which seams, when, and how many show are ours."
      },
      {
       "seam": 2,
-      "from": 82100,
-      "ms": 4400,
-      "reach": 170,
+      "from": 81500,
+      "ms": 6400,
+      "reach": 280,
       "row": "n-breakout-appian",
       "ruling": "That some broke out is in the row. Which seams, when, and how many show are ours."
      }

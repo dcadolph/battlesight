@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import { frameOf, legAt, pieceAt } from './engine.ts';
-import { companiesOf, curveOf, facesAt, middleOf, outlineOf, RIBBON_POINTS, ribbonAt, SLICES, stirAt, trembleAt, TURN_MS } from './ribbon.ts';
+import { companiesOf, curveOf, facesAt, keepCompanies, middleOf, outlineOf, RIBBON_POINTS, ribbonAt, SLICES, stirAt, trembleAt, TURN_MS } from './ribbon.ts';
 import type { View } from './ribbon.ts';
 import type { Chapter, Key, Piece, RibbonFace, RibbonGrain } from './types.ts';
 
@@ -114,6 +114,16 @@ test('companiesOf holds while a body opens out, bends and narrows', () => {
   assert.equal(companiesOf(body('companies', [key(0, BOW, 50)])) % 2, 0);
   assert.equal(companiesOf(body('files', [key(0, BOW)])) % 8, 0);
   assert.equal(companiesOf(body('parts', [key(0, FLAT)])), 1);
+});
+
+test('keepCompanies gives a body the most companies it has in any chapter, and leaves other kinds alone', () => {
+  const wide = body('files', [key(0, FLAT, 220, { len: 1650 })]), narrow = body('files', [key(0, FLAT, 240, { len: 1340 })]), other = { ...body('files', [key(0, FLAT)]), id: 'other' };
+  const horse = { ...wide, kind: 'horse' } as Piece, most = companiesOf(wide);
+  assert.notEqual(companiesOf(narrow), most);
+  const own = companiesOf(other);
+  keepCompanies([{ pieces: [wide, horse] }, { pieces: [narrow, other] }]);
+  assert.deepEqual([wide, narrow, other].map((p) => companiesOf(p)), [most, most, own]);
+  assert.equal(horse.companies, undefined);
 });
 
 test('the front trembles only in a fight, and only back from its line', () => {

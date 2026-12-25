@@ -333,6 +333,9 @@ export interface Piece {
   /** Opacity keys as [time, opacity], linear between. */
   alpha?: [number, number][];
   states?: PieceState[];
+  /** companies is how many companies a ribbon stands in, the same in every chapter. It is worked out when the
+   * scene loads and is never in the file. */
+  companies?: number;
   /** Windows when the name shows: [from, to], or [from, to, in, out] with its own fades in ms. */
   named?: ([number, number] | [number, number, number, number])[];
   /** Windows as [from, to] when a foot or horse body's edge draws bright, while the words speak of it

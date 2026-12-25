@@ -7,7 +7,7 @@ import type { Outline } from './body';
 import type { Drawer } from './draw';
 import { clamp, io, legAt, lerp, placeAt, seg, toLatLon } from './engine.ts';
 import type { Frame, PieceAt } from './engine';
-import type { Key, Piece, RibbonFace, RibbonGrain } from './types';
+import type { Chapter, Key, Piece, RibbonFace, RibbonGrain } from './types';
 
 type Pt = [number, number];
 
@@ -173,12 +173,21 @@ const FILES: Pt = [8, 160];
  * they stand longest for the body's depth, so it never changes while the body opens out, bends or narrows.
  * A body with room between its companies counts the companies and not the room, so it keeps its number as
  * it closes up. A close body's is a multiple of eight, so its grain can thin by halves. */
-export function companiesOf(p: Pick<Piece, 'keys' | 'grain'>): number {
+export function companiesOf(p: Pick<Piece, 'keys' | 'grain' | 'companies'>): number {
+  if (p.companies) return p.companies;
   const own = (k: Key) => (k.len * (1 - gapOf(p, k))) / (1 - ROOM[p.grain ?? 'files']);
   const k = p.keys.reduce((a, b) => (own(b) * a.depth > own(a) * b.depth ? b : a)), len = own(k), { depth } = k;
   if (p.grain === 'companies') return clamp(2 * Math.round(len / (COMPANY_WIDE * depth) / 2), ...COMPANIES);
   if (p.grain === 'parts') return 1;
   return clamp(8 * Math.round(len / (FILE_WIDE * depth) / 8), ...FILES);
+}
+
+/** keepCompanies gives each ribbon the most companies it stands in over all the chapters, so a body that is
+ * narrower in the next one does not lose any at the cut. */
+export function keepCompanies(chapters: Pick<Chapter, 'pieces'>[]): void {
+  const ribbons = chapters.flatMap((c) => c.pieces.filter((p) => p.kind === 'ribbon')), most = new Map<string, number>();
+  for (const p of ribbons) most.set(p.id, Math.max(most.get(p.id) ?? 0, companiesOf(p)));
+  for (const p of ribbons) p.companies = most.get(p.id);
 }
 
 /** STIR_MS is how long the tremble of a fight takes to come up or die down. */

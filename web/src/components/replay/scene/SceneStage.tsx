@@ -57,6 +57,7 @@ import { CreditLine, PauseGlyph, PlayGlyph, SpeakerGlyph } from './chrome';
 import { escapeCloses } from './keys';
 import { clock, railLayout, railPlace, railX } from './rail';
 import type { RailLayout } from './rail';
+import { keepCompanies } from './ribbon';
 import { routeNote } from './route';
 import { Narration } from './sound';
 import { docHearable, docLink, docShown } from './document';
@@ -597,6 +598,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
         const sc = (await r.json()) as Scene;
         // The server leaves an effect's start out when it is 0, so a missing start is 0.
         for (const c of sc.chapters) for (const e of c.effects ?? []) (e as { from?: number }).from ??= 0;
+        keepCompanies(sc.chapters);
         const base = `/scenes/${battleId}`;
         const files = periodFiles(sc);
         const [m, ...ps] = await Promise.all([

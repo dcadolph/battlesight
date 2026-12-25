@@ -20,7 +20,7 @@ import type { KitFrame } from './draw-kit';
 import { alphaAt, clamp, frameOf, gunNow, hash, io, keepsName, lerp, litAt, pieceAt, seg, sentenceAt, spring, toLatLon, toXY, windowAlpha } from './engine';
 import type { Frame, PieceAt } from './engine';
 import { isKit, kitSize } from './kit';
-import { bandSpots, boxSpots, cornerSpots, coveredShare, inFrame, inPoly, labelTries, LEAD_HOLD_MS, leadLine, leadSpots, lineGap, type NameSpot, nearestOn, OWN_SHARE, OWN_SHARE_LIVE, PLACE_SPOTS, placeSpots, ptsBox, readsOwn, RETURN_MS, sameSpot, segHitsBox, segHitsPoly, segsCross, shownShift, type Stand, STAND_PX, standOf, struck, takeSpot, trimLine, type UnitMark, wholeNames } from './leads';
+import { bandSpots, besideShift, boxSpots, cornerSpots, coveredShare, inFrame, inPoly, labelTries, LEAD_HOLD_MS, leadLine, leadSpots, lineGap, type NameSpot, nearestOn, OWN_SHARE, OWN_SHARE_LIVE, PLACE_SPOTS, placeSpots, ptsBox, readsOwn, RETURN_MS, sameSpot, segHitsBox, segHitsPoly, segsCross, shownShift, type Stand, STAND_PX, standOf, struck, takeSpot, trimLine, type UnitMark, wholeNames } from './leads';
 import { massAt, massPoints } from './mass';
 import { musketDots } from './musket';
 import type { TitleLines } from './acts';
@@ -30,7 +30,7 @@ import { gravesPerStone, isPlot, plotAt, plotScaleAlpha, raisedStones, stoneRows
 import { placePlotNames, turnAlpha } from './plotnames';
 import type { PlotNames } from './plotnames';
 import { rallyAt, routColors } from './rout';
-import { inWindows, nameSide, ownsName, routeAt, routeTowns, sideOrder } from './route';
+import { inWindows, nameSide, ownsName, routeAt, routeShown, routeTowns, sideOrder } from './route';
 import type { NameSide } from './route';
 import { placesIn, saidIn } from './said';
 import { TENT, TENT_PX, tentsAlpha, TENTS_KIND, tentSpots, tentsUp } from './tents';
@@ -1113,7 +1113,7 @@ export function drawGround(d: Drawer, L: LabelLayer, ch: Chapter, t: number, f: 
     if (p.edge && edgeToward(at, d.W, d.H)) continue;
     const o: LabelOpts = { serif: true, caps: true, size: p.size, alpha, tie: p.words && at }, spoken = !!said?.has(p.text);
     if (spoken || (!p.words && L.view)) Object.assign(o, placeRoom(d, p.text, o, spoken));
-    L.add(d, p.text, x, y, o, spoken ? SAID_PLACE_RANK : PLACE_RANK);
+    L.add(d, p.text, p.beside ? x + besideShift(d.labelBox(p.text, 0, 0, o), d.phone) : x, y, o, spoken ? SAID_PLACE_RANK : PLACE_RANK);
   }
   for (const n of ch.names ?? []) {
     const alpha = windowAlpha(n.labels, t, PLACE_FADE_MS, ch.endMs);
@@ -1355,7 +1355,7 @@ const RENAME_MS = 700;
  * and lighter, since it is ours, each reached town a solid dot, since a row places it, and a
  * solid head whose tip is the column's place, pointing the way it goes, with the route's name
  * beside it. Every town's name lies on the ground from the start, once however many routes meet
- * it and however often one comes back to it. */
+ * it and however often one comes back to it. A bare route has no town names and no dots. */
 function drawRoutes(d: Drawer, L: LabelLayer, scene: Scene, ch: Chapter, t: number): void {
   const g = d.g, wide = d.phone ? 4 : 5, routes = ch.routes ?? [], now = sentenceAt(ch.sentences, t);
   const said = saidIn(ch)[now], saidTowns = placesIn(ch)[now];
@@ -1385,7 +1385,7 @@ function drawRoutes(d: Drawer, L: LabelLayer, scene: Scene, ch: Chapter, t: numb
   }
   routes.forEach((r, ri) => {
     const at = ats[ri];
-    if (!at.head) return;
+    if (!at.head || (r.bare && !routeShown(r, t))) return;
     const [cr, cg, cb] = sideInk(scene, r.side), light = (k: number) => Math.round(k + (255 - k) * 0.35);
     const ra = alphaAt(r, t);
     g.save(); g.globalAlpha = ra; g.lineCap = 'butt'; g.lineJoin = 'round'; g.setLineDash(ROUTE_DASH);
@@ -1410,7 +1410,7 @@ function drawRoutes(d: Drawer, L: LabelLayer, scene: Scene, ch: Chapter, t: numb
     const tip: Pt[] = [[bx - s * 0.7, by - s * 0.7], [bx + s * 0.7, by - s * 0.7], [bx + s * 0.7, by + s * 0.7], [bx - s * 0.7, by + s * 0.7]];
     d.outlines.push(tip);
     d.mark('route-' + r.id, r.side, tip, 1);
-    for (let i = 0; i < at.reached; i++) {
+    for (let i = 0; i < at.reached && !r.bare; i++) {
       const [x, y] = d.PG(r.towns[i].at);
       g.fillStyle = `rgb(${cr},${cg},${cb})`; g.strokeStyle = '#0a0e1a'; g.lineWidth = 1.6;
       g.beginPath(); g.arc(x, y, d.phone ? 4.5 : 5.5, 0, 7); g.fill(); g.stroke();
@@ -1430,7 +1430,9 @@ function drawRoutes(d: Drawer, L: LabelLayer, scene: Scene, ch: Chapter, t: numb
       // The name keeps off every town's dot and arrowhead, its own too, so it never hides the column
       // it names or seems to name another. A route that changes its name is one label from the start, so the change never moves it.
       const to = r.renamed, was = to && { text: r.name, u: io(seg(t, to.t, to.t + RENAME_MS)) }, spoken = [r.name, to?.name].some((n) => n && said?.has(n));
-      L.add(d, to?.name ?? r.name, bx, by, { id: 'route-' + r.id, alpha: na, spots, lead: { spots: [...leadSpots(gap), ...near], from: s }, was, avoid: true, soft: spoken }, spoken ? SAID_RANK : UNIT_RANK);
+      // With no town names round it, a bare route's name has room to keep off its own dashes.
+      const fits = r.bare ? (b: Box) => !path.some((run) => run.some((c, i) => i > 0 && segHitsBox(run[i - 1], c, b))) : undefined;
+      L.add(d, to?.name ?? r.name, bx, by, { id: 'route-' + r.id, alpha: na, spots, fits, lead: { spots: [...leadSpots(gap), ...near], from: s }, was, avoid: true, soft: spoken }, spoken ? SAID_RANK : UNIT_RANK);
     }
   });
 }

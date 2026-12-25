@@ -790,6 +790,9 @@ func checkNamedPlaces(ch Chapter, add adder) {
 		if r.Renamed != nil {
 			keep(r.Renamed.Name)
 		}
+		if r.Bare {
+			continue
+		}
 		for _, tw := range r.Towns {
 			keep(tw.Name)
 		}

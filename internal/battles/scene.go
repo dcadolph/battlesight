@@ -633,6 +633,9 @@ type Place struct {
 	// WideLabel is true when the name shows only on a screen wider than a phone, which has no room
 	// for it.
 	WideLabel bool `json:"wideLabel,omitempty"`
+	// Beside is true when the name stands just right of its point at every screen size, such as where
+	// a route leaves to the left.
+	Beside bool `json:"beside,omitempty"`
 }
 
 // GroupName is one name for several pieces of one side. It shows beside them at full strength while
@@ -673,6 +676,9 @@ type MarchRoute struct {
 	// Alpha holds the ribbon's opacity as [time, opacity] keys, linear between. Its town dots and its
 	// name stay at full strength. None means it is always opaque.
 	Alpha [][2]float64 `json:"alpha,omitempty"`
+	// Bare draws the route with no names and no dots for its towns, where the chapter's places
+	// name what the voice says. Its note shows only while the route does.
+	Bare bool `json:"bare,omitempty"`
 }
 
 // RouteName is the name a march route takes from a moment of scene time on.

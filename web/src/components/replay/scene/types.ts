@@ -163,6 +163,9 @@ export interface MarchRoute {
   /** The ribbon's opacity as [time, opacity] keys, linear between. Its town dots and its name stay
    * at full strength. */
   alpha?: [number, number][];
+  /** Set, the route draws no names and no dots for its towns, since the chapter's places name what
+   * the voice says, and its note shows only while the route does. */
+  bare?: boolean;
 }
 
 /** A town a march route reaches when its head gets there. */
@@ -546,6 +549,8 @@ export interface Place {
   edge?: boolean;
   /** True when the name shows only on a screen wider than a phone, which has no room for it. */
   wideLabel?: boolean;
+  /** True when the name stands just right of its point at every screen size. */
+  beside?: boolean;
 }
 
 /** A camera position. */

@@ -222,7 +222,9 @@ later. With `"wideLabel": true` it may hold a single piece that has none, which 
 desk and not on a phone.
 
 A phone has room for about five names at once and a desk for nine. A place or a group with
-`"wideLabel": true` shows its name only on a screen wider than a phone, as a held line's does.
+`"wideLabel": true` shows its name only on a screen wider than a phone, as a held line's does. A
+place with `"beside": true` has its name just right of its point at every screen size, such as where
+a route leaves to the left.
 
 A gun may be `taken`: `{ "t": 51300, "side": "c", "row": "rt-benning-report" }` turns the
 battery to the taking side's color over 600 ms at `t`. The taking cites its own row or ruling,
@@ -531,6 +533,13 @@ Gettysburg.
 A route may have `alpha`, opacity keys as a piece has: `[[101300, 1], [102800, 0.35]]` leaves a
 faint ribbon and head. Its town dots and its name keep their strength, so a name that should go
 with it ends by `named`.
+
+A route with `"bare": true` draws only its dashed line, its head, and its own name, for a far view of
+a field chapter where a few names must lead. Its towns show no names and no dots, so a town the
+sentence says needs a name in `places`. Its towns keep every rule of a route's, rows and days. A bare
+route is gone before its first town's time and once its `alpha` ends at 0, and in a chapter whose
+routes are all bare the stage says "Route drawn by us." only while one shows. The first chapter of
+Isandlwana draws the British over the Buffalo River and the king's army toward the hill this way.
 
 #### Lit roads
 

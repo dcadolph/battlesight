@@ -1442,6 +1442,93 @@
     }
   },
   {
+    "id": "p-british-helpmekaar",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "The column leaves Helpmekaar for the river",
+    "kind": "Text",
+    "lat": -28.4461111,
+    "lon": 30.4202778,
+    "latlon_derivation": "The place the source names, at its OpenStreetMap point (row f-helpmekaar).",
+    "time": "January 9",
+    "source": {
+      "title": "Charles L. Norris-Newman, In Zululand with the British Throughout the War of 1879 (London, W. H. Allen, 1880)",
+      "part": "The march to the Buffalo River",
+      "page": "p. 33",
+      "url": "https://archive.org/details/inzululandwithb00newmgoog"
+    },
+    "read": "The day following, the whole of the Head-quarters Column was moved down from Helpmakaar, including a large commissariat convoy,",
+    "grade": 2,
+    "note": "The day is worked out from the page: the paragraph before is Wednesday, after Tuesday, January 7, and the next day is Friday, the last allowed in the ultimatum. Part of the column was at the river before. Read in the archive.org OCR text of the scan.",
+    "role": "position",
+    "pieceId": "b-column",
+    "side": "b",
+    "when": {
+      "day": "1879-01-09",
+      "precision": "day"
+    },
+    "derive": "named-ground",
+    "at": "f-helpmekaar"
+  },
+  {
+    "id": "p-british-rorkes-drift",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "The column crosses the Buffalo River at Rorke's Drift",
+    "kind": "Text",
+    "lat": -28.3579293,
+    "lon": 30.536453,
+    "latlon_derivation": "The place the source names, at its OpenStreetMap point (row f-rorkes-drift).",
+    "time": "daybreak, January 11",
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, the centre column, January 11 to 23, 1879",
+      "page": "p. 26",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "the centre column, under Colonel Glyn, was encamped on Friday, the 10th January, on the right bank of the Buffalo river at Rorke's Drift. ... At daybreak on the 11th January the mounted men and natives began to cross by the ford, while the British infantry were taken over in the ponts which had been prepared.",
+    "grade": 2,
+    "note": "OCR 'moynted' read as 'mounted'. Read in the archive.org OCR text of the scan.",
+    "role": "position",
+    "pieceId": "b-column",
+    "side": "b",
+    "when": {
+      "day": "1879-01-11",
+      "precision": "day"
+    },
+    "derive": "named-ground",
+    "at": "f-rorkes-drift"
+  },
+  {
+    "id": "p-british-isandlwana",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "The column moves on to Isandlwana",
+    "kind": "Text",
+    "lat": -28.3516815,
+    "lon": 30.6516588,
+    "latlon_derivation": "The place the source names, at its OpenStreetMap point (row f-isandlwana-peak).",
+    "time": "January 20",
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, the centre column, January 11 to 23, 1879",
+      "page": "p. 27",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "the centre column advanced on Monday the 20th January. The troops marching from the Buffalo were preceded by those who had been encamped on the Bashee, and the whole column moved on the Isandhlwana hill accompanied by about a hundred wagons for regimental transport.",
+    "grade": 2,
+    "note": "Read in the archive.org OCR text of the scan.",
+    "role": "position",
+    "pieceId": "b-column",
+    "side": "b",
+    "when": {
+      "day": "1879-01-20",
+      "precision": "day"
+    },
+    "derive": "named-ground",
+    "at": "f-isandlwana-peak"
+  },
+  {
     "id": "t-camp-laid",
     "battle": "battle-of-isandlwana",
     "chapter": 1,
@@ -2307,6 +2394,64 @@
       "day": "1879-01-21",
       "precision": "day"
     }
+  },
+  {
+    "id": "p-zulu-ulundi",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "The army leaves the king's homesteads near Ulundi",
+    "kind": "Text",
+    "lat": -28.3252778,
+    "lon": 31.4602778,
+    "latlon_derivation": "The place the source names, at its OpenStreetMap point (row f-ulundi).",
+    "time": "the afternoon of January 17",
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, from Zulu statements",
+      "page": "p. 48",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "Ketchwayo's army, 13,700 strong, and commanded by Tshingwayo, left the military kraal of Nodwengu, near Ulundi, 'on the afternoon of the 17th January, and marched to the White Umvolosi.",
+    "grade": 2,
+    "note": "The march as a whole is row u-zulu-route. The point is Ulundi's, since the source puts Nodwengu near it.",
+    "role": "position",
+    "pieceId": "z-army",
+    "side": "z",
+    "when": {
+      "day": "1879-01-17",
+      "precision": "day"
+    },
+    "derive": "named-ground",
+    "at": "f-ulundi"
+  },
+  {
+    "id": "p-zulu-siphezi",
+    "battle": "battle-of-isandlwana",
+    "chapter": 1,
+    "piece": "The army reaches Siphezi hill",
+    "kind": "Text",
+    "lat": -28.3917,
+    "lon": 30.8567,
+    "latlon_derivation": "The place the source names, at its OpenStreetMap point (row f-siphezi).",
+    "time": "January 20",
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, from Zulu statements",
+      "page": "p. 48",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "On the 20th the army had reached the Isipezi hill,",
+    "grade": 2,
+    "note": "The march as a whole is row u-zulu-route.",
+    "role": "position",
+    "pieceId": "z-army",
+    "side": "z",
+    "when": {
+      "day": "1879-01-20",
+      "precision": "day"
+    },
+    "derive": "named-ground",
+    "at": "f-siphezi"
   },
   {
     "id": "u-valley-deserter",
@@ -3382,6 +3527,64 @@
       "day": "1879-01-22",
       "precision": "order"
     }
+  },
+  {
+    "id": "p-reserve-isandlwana",
+    "battle": "battle-of-isandlwana",
+    "chapter": 3,
+    "piece": "The reserve passes west of Isandlwana",
+    "kind": "Text",
+    "lat": -28.3516815,
+    "lon": 30.6516588,
+    "latlon_derivation": "The place the source names, at its OpenStreetMap point (row f-isandlwana-peak).",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, from Zulu statements",
+      "page": "p. 49",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "sent these two regiments forward, directing them to move to the extreme right by the west of the Isandhlwana hill.",
+    "grade": 2,
+    "note": "The Tulwana and Qikazi. The road as a whole is row u-reserve-road. The point is the hill's, and they passed west of it. OCR 'gent these' read as 'sent these'.",
+    "role": "position",
+    "pieceId": "z-undi",
+    "side": "z",
+    "when": {
+      "day": "1879-01-22",
+      "precision": "order"
+    },
+    "derive": "named-ground",
+    "at": "f-isandlwana-peak"
+  },
+  {
+    "id": "p-reserve-rorkes-drift",
+    "battle": "battle-of-isandlwana",
+    "chapter": 3,
+    "piece": "The reserve attacks the post at Rorke's Drift",
+    "kind": "Text",
+    "lat": -28.3579293,
+    "lon": 30.536453,
+    "latlon_derivation": "The place the source names, at its OpenStreetMap point (row f-rorkes-drift).",
+    "time": null,
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, from Zulu statements",
+      "page": "p. 49",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "seized the road to Rorke's Drift, and, when the camp had been captured, moved off to that place and formed the force which attacked the post.",
+    "grade": 2,
+    "note": "The road as a whole is row u-reserve-road. OCR 'formed the hove which' read as 'formed the force which'.",
+    "role": "position",
+    "pieceId": "z-undi",
+    "side": "z",
+    "when": {
+      "day": "1879-01-22",
+      "precision": "order"
+    },
+    "derive": "named-ground",
+    "at": "f-rorkes-drift"
   },
   {
     "id": "c-wings-meet-mitford",
@@ -4989,6 +5192,64 @@
       "day": "1879-07-04",
       "precision": "day"
     }
+  },
+  {
+    "id": "p-british-fort-evelyn",
+    "battle": "battle-of-isandlwana",
+    "chapter": 3,
+    "piece": "The army camps at Fort Evelyn on its way to Ulundi",
+    "kind": "Text",
+    "lat": -28.378048,
+    "lon": 31.075462,
+    "latlon_derivation": "The place the source names, at its OpenStreetMap point (row f-fort-evelyn).",
+    "time": "June 23, 1879",
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, the advance on Ulundi, June 1879",
+      "page": "p. 110",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "The Flying Column remained halted on the 23rd, engaged in building Fort Evelyn, and the IInd Division marched up and encamped close by.",
+    "grade": 2,
+    "note": "The two bodies that fought at Ulundi, both here on this day. Read in the archive.org OCR text of the scan.",
+    "role": "position",
+    "pieceId": "b-army",
+    "side": "b",
+    "when": {
+      "day": "1879-06-23",
+      "precision": "day"
+    },
+    "derive": "named-ground",
+    "at": "f-fort-evelyn"
+  },
+  {
+    "id": "p-british-ulundi",
+    "battle": "battle-of-isandlwana",
+    "chapter": 3,
+    "piece": "The army at Ulundi",
+    "kind": "Text",
+    "lat": -28.3252778,
+    "lon": 31.4602778,
+    "latlon_derivation": "The place the source names, at its OpenStreetMap point (row f-ulundi).",
+    "time": "July 4, 1879",
+    "source": {
+      "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
+      "part": "Chapter text, the battle of Ulundi, July 4, 1879",
+      "page": "pp. 116-117",
+      "url": "https://archive.org/details/zuluwar1879"
+    },
+    "read": "Shells were also thrown into the great kraal of Ulundi, and this, as well as the other military kraals in the neighbourhood, was burnt by the mounted men. After the wounded had been cared for, the troops of the Flying Column and IInd Division, still in the rectangular formation, moved about a mile nearer Ulundi and halted on the banks of the Mbilane stream.",
+    "grade": 2,
+    "note": "The square fought a little short of Ulundi, and the mounted men went on into it. Read in the archive.org OCR text of the scan.",
+    "role": "position",
+    "pieceId": "b-army",
+    "side": "b",
+    "when": {
+      "day": "1879-07-04",
+      "precision": "day"
+    },
+    "derive": "named-ground",
+    "at": "f-ulundi"
   },
   {
     "id": "u-ulundi-burnt",
@@ -6932,6 +7193,50 @@
     "read": "OpenStreetMap node 6255289042, natural=peak, name 'Siphezi'.",
     "grade": 1,
     "note": "The official account has the army reach Isipezi hill on January 20 (row u-zulu-route). Read by one reader only.",
+    "role": "ground",
+    "derive": "map-element"
+  },
+  {
+    "id": "f-helpmekaar",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "Helpmekaar, in Natal",
+    "kind": "Ground",
+    "lat": -28.4461111,
+    "lon": 30.4202778,
+    "latlon_derivation": "OpenStreetMap node 262706980, read from an Overpass answer on 2026-12-25 (base 2026-12-25T08:26:00Z).",
+    "time": null,
+    "source": {
+      "title": "OpenStreetMap (ODbL)",
+      "part": "node 262706980, name tag 'Helpmekaar'",
+      "page": "map object",
+      "url": "https://www.openstreetmap.org/node/262706980"
+    },
+    "read": "OpenStreetMap node 262706980, place=suburb, name 'Helpmekaar'.",
+    "grade": 1,
+    "note": "It places Helpmekaar on a far view. It is not a survey of the camp. Read by one reader only.",
+    "role": "ground",
+    "derive": "map-element"
+  },
+  {
+    "id": "f-fort-evelyn",
+    "battle": "battle-of-isandlwana",
+    "chapter": 0,
+    "piece": "Fort Evelyn, on the road to Ulundi",
+    "kind": "Ground",
+    "lat": -28.378048,
+    "lon": 31.075462,
+    "latlon_derivation": "OpenStreetMap node 7208644580, read from an Overpass answer on 2026-12-25 (base 2026-12-25T08:26:00Z).",
+    "time": null,
+    "source": {
+      "title": "OpenStreetMap (ODbL)",
+      "part": "node 7208644580, name tag 'FORT EVELYN'",
+      "page": "map object",
+      "url": "https://www.openstreetmap.org/node/7208644580"
+    },
+    "read": "OpenStreetMap node 7208644580, man_made=survey_point, name 'FORT EVELYN'.",
+    "grade": 1,
+    "note": "A survey point that carries the fort's name. Read by one reader only.",
     "role": "ground",
     "derive": "map-element"
   }

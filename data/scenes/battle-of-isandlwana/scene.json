@@ -710,7 +710,7 @@
      "named": [
       [
        93506,
-       103900
+       97600
       ]
      ],
      "alpha": [
@@ -2359,9 +2359,29 @@
        "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
       },
       {
-       "t": 66601,
+       "t": 60400,
        "lat": -28.358769,
        "lon": 30.658469,
+       "face": 0,
+       "len": 34,
+       "depth": 26,
+       "row": "u-durnford-arrives",
+       "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
+      },
+      {
+       "t": 62200,
+       "lat": -28.3614,
+       "lon": 30.659,
+       "face": 0,
+       "len": 34,
+       "depth": 26,
+       "row": "u-durnford-arrives",
+       "ruling": "The hour and the coming are in the row. The track is the survey's, and the spot in the camp is ours."
+      },
+      {
+       "t": 66601,
+       "lat": -28.3614,
+       "lon": 30.659,
        "face": 0,
        "len": 34,
        "depth": 26,
@@ -2520,14 +2540,14 @@
      "size": 14,
      "labels": [
       [
-       1200,
+       6100,
        15410
       ]
      ]
     },
     {
      "at": [
-      -28.3549,
+      -28.3515,
       30.650507
      ],
      "text": "Isandlwana",
@@ -2598,21 +2618,18 @@
     },
     {
      "at": [
-      -28.35667,
+      -28.3555,
       30.65211
      ],
      "text": "The Neck",
      "size": 13,
      "labels": [
       [
-       24500,
-       27619
-      ],
-      [
        45631,
        60408
       ]
-     ]
+     ],
+     "wideLabel": true
     },
     {
      "at": [

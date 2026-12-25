@@ -9,7 +9,7 @@ import type maplibregl from 'maplibre-gl';
 
 import { transformAt } from './project';
 import type { Transform } from './project';
-import { coarseOf, heldIn, holdAhead, tilesFor } from './tiles';
+import { COARSE_LEVELS, coarseOf, heldIn, holdAhead, tilesFor } from './tiles';
 import type { TileId, Tiles } from './tiles';
 import type { Rig } from './types';
 
@@ -56,6 +56,7 @@ export class GroundAhead {
   private rim: Reading = new Map();
   private rimAt = '';
   private still = '';
+  private clear = false;
 
   /** drop lets go of every tile held ahead. */
   drop(map: maplibregl.Map): void {
@@ -66,8 +67,10 @@ export class GroundAhead {
   /** step reads the ground one more moment of the path needs, soonest first, then the coarse ground
    * under the rest of the chapter, then the ground past the edges of a still view. key names the
    * chapter, the camera mode, and the stage's size: a change of any starts over. A null path is a
-   * camera the viewer moves by hand. */
-  step(map: maplibregl.Map, key: string, path: Path | null): void {
+   * camera the viewer moves by hand. clear keeps the coarse ground of the close views out of a far wider
+   * one, where its hills show as specks. */
+  step(map: maplibregl.Map, key: string, path: Path | null, clear = false): void {
+    this.clear = clear;
     const inner = map as unknown as Inner, all = managersOf(map);
     if (!all.length) return;
     if (key !== this.key) this.reset(key);
@@ -126,12 +129,12 @@ export class GroundAhead {
   }
 
   /** hold asks each manager to hold everything read so far for its kind. The coarse height tiles are
-   * drawn under the sharp ones at all times, since the map can miss an edge tile for a frame. */
+   * drawn under the sharp ones, since the map can miss an edge tile for a frame. */
   private hold(all: Tiles[]): void {
     for (const m of all) {
       const kind = kindOf(m), want = new Map<string, TileId>();
       for (const r of [this.coarse, ...this.near.values(), this.rim]) for (const id of r.get(kind) ?? []) want.set(id.key, id);
-      holdAhead(m, want, new Set(m._source.type === 'raster-dem' ? this.coarse.get(kind)?.map((id) => id.key) : []));
+      holdAhead(m, want, new Set(m._source.type === 'raster-dem' ? this.coarse.get(kind)?.map((id) => id.key) : []), this.clear ? COARSE_LEVELS : Infinity);
     }
   }
 

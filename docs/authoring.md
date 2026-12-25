@@ -175,8 +175,8 @@ piece of kind `foot`, `horse`, or `staff` takes it. Use it for a person the voic
 who stand for many, and say in the chapter's `note` that one figure is not one person.
 
 A mass with `symbol` set is a sign on a far view's map, where an army at its true size would be a few
-pixels. Its size is ours, so it has no `strength`. It stands only on a region's ground, and never while
-a mass sized by its people shows.
+pixels. Its size is ours, so it has no `strength`. It stands only on a region's or a continent's ground,
+and never while a mass sized by its people shows.
 
 A mass with `figures` set, from 3 to 20, is a few people seen far off, and draws that many one by one
 in a loose group. The number and the room they stand in are ours, so it has no `strength`, no `soft`
@@ -461,13 +461,16 @@ A battle's prologue and its retreat happen far from the field. A chapter there t
 |-------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Chapter `frame`               | The origin of the chapter's meter frame, `[lat, lon]`. Put it at the middle of what the chapter shows. The overlay projects the chapter about it, so a flat frame's drift stays small at a region's edges.                                                                                                                                                                      |
 | Chapter `ground`              | The ground the chapter is drawn on, every field of the scene's `ground`. It carries its own `credit`, which the stage shows while the chapter plays.                                                                                                                                                                                                                            |
-| Ground `scale`                | `field`, `county`, or `region`. A ground with none is a field. The scale sets the checker's box around the frame and its speed limit, below.                                                                                                                                                                                                                                    |
+| Ground `scale`                | `field`, `county`, `region`, or `continent`. A ground with none is a field. The scale sets the checker's box around the frame and its speed limit, below. A continent's names and signs reach across a sea, and its bodies keep a field's speed limit.                                                                                                                          |
 | Ground `low`, `high`          | The tint's height ramp. Set it for the chapter's own ground: a region with mountains needs a ramp that reaches them, or every ridge is the top color. The stage counts a height more than 1,000 m below `low` or above `high` as missing and fills it from the heights around it, so a corrupt patch in the public terrain tiles draws as ground and not as a checkered square. A patch that reaches sea level gets past that rule, so `scripts/mend_heights.py` cuts a mended copy of each such tile and the stage loads that one. |
-| Ground `wide`                 | A second height ramp, `low` and `high`, for a county or region ground whose chapter opens on the whole country and then falls to one field. The far views take it, and it fades out from zoom 10 to 12, where the ground's own `low` and `high` take over. |
+| Ground `wide`                 | A second height ramp, `low` and `high`, for a ground wider than a field whose chapter opens on the whole country and then falls to one field. The far views take it, and it fades out from zoom 10 to 12, where the ground's own `low` and `high` take over. |
 | Ground `quietFar`             | Set on a ground with a `wide` ramp to draw the far view quietly, so its names and signs lead: about half the relief contrast, rivers a third thinner, and a darker halo round place names. It gives way to the field's look from zoom 10 to 12. |
 | Ground `grass`                | Set on open grassland the camera comes close to. Closer than about 200 meters on the scale bar the height data has no detail left and its slopes read as blurred cloth, so the stage softens the relief there and lays a fine, even grass grain over it. The grain comes in from zoom 14.4 to 15 and is ours, not a record of what grew. |
 | Ground `crag`                 | A steep hill the battle turns on, shaded so it reads as a hill. `foot` is its foot's height in meters, `line` the closed contour there, and `crest` the high line, all from `scripts/trace_crag.py`. `row` is the row that places the hill. The ridge is sharpened in the shading alone, never in the heights, so the ground's `credit` says that is ours.                      |
-| Ground `rivers`               | A GeoJSON file of river lines in the battle's public folder. The stage draws them over the hillshade with no names.                                                                                                                                                                                                                                                             |
+| Ground `rivers`               | A GeoJSON file of river lines in the battle's public folder. The stage draws them over the hillshade with no names. On a ground with a `valley` the river widens as the view comes down, about as wide as its water.                                                                                                                                                            |
+| Ground `valley`               | A soft pale band over a river's flat valley floor, for a river whose old course is unknown: `url`, a picture in the battle's public folder, and its `corners`, `[lon, lat]` from the top left round by the top right, both from `scripts/cut_valley.py`. It is 12 percent strong with no edge line. S12 fails one with no `rivers`, no picture, or corners that are not a box.  |
+| Ground `dry`                  | Draws the ground in dry summer colors, stubble and straw, in place of green. Say in the `credit` that the colors are ours.                                                                                                                                                                                                                                                      |
+| Ground `heights`              | A folder of the ground's own height tiles, to zoom 14, in the battle's public folder, for a place where the shared tiles are wrong. `scripts/mend_heights.py` and `scripts/calm_heights.py` write one. Say in the `credit` what was changed.                                                                                                                                    |
 
 | Scale    | Box around the frame | Speed limit for a piece | Sized for                                   |
 |----------|----------------------|-------------------------|---------------------------------------------|
@@ -504,6 +507,48 @@ python3 scripts/cut_rivers.py -79.6 38.6 -75.6 41.0 web/public/scenes/<battle id
 
 It also reads a saved Overpass answer, asked for with `out geom`. A river mapped as a relation draws as
 a main stem and one mapped as a single way as a branch, and points under 15 m off the line are dropped.
+For a river the camera comes close to, put `--near` before the box: it drops only points under 3 m off
+the line.
+
+#### A field beside a river
+
+Nobody knows where a small river ran in an ancient battle. Draw today's river, from a map with a credit,
+and never a guessed one. Lay the `valley` band over the floor it could have run on, and say in the
+`credit` that the ground is today's:
+
+```bash
+python3 scripts/cut_valley.py 15.98 41.22 16.30 41.385 \
+  web/public/scenes/<battle id>/rivers.geojson web/public/scenes/<battle id>/valley.png
+```
+
+The shared height tiles are good to a few meters, and on a plain that noise draws as patches. Even it out
+on the flat ground, and leave the hills at their own height. A field by the sea gives a point of open
+water last, so the shore draws clean:
+
+```bash
+python3 scripts/calm_heights.py 16.10 41.265 16.25 41.36 \
+  web/public/scenes/<battle id>/heights 41.372 16.235
+```
+
+#### A plan laid on the ground
+
+When no one has found the exact field, draw the battle as a plan in meters and lay the whole plan on the
+real ground. It is `plan.json`, beside the scene. In it `x` runs along the battle line away from the
+river and `y` up behind the side at the top. `units` holds each body's keys by chapter, as a `front` of
+seven points with their `depths` or as a rectangle `at` a point, `wide` and `deep`. `camps` and
+`crossings` are points. `placing` is where the plan's point lies and which way its up points.
+
+`scripts/fit_plan.py` finds the placing. It slides the plan along the bank by up to 1 km and turns it by
+up to 15 degrees until the main lines lie on slopes under 3 percent, takes the smallest move that does,
+and writes that one slide and one turn. `--look` prints the numbers and writes nothing:
+
+```bash
+python3 scripts/fit_plan.py data/scenes/<battle id>/plan.json web/public/scenes/<battle id>/rivers.geojson
+go run ./cmd/planput -plan data/scenes/<battle id>/plan.json
+```
+
+`planput` prints every body as scene keys. Take each body's place from it. A body moved on its own fails
+rule P3.
 
 #### March routes
 
@@ -716,7 +761,7 @@ the build.
 | Rule | It fails when                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 |------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | S1   | A piece's keys do not rise in time, a time is outside 0 to `endMs`, or a window runs backward                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| S2   | A place is farther from the chapter's frame, its own or the scene's, than its ground's scale allows (field 15 km, county 60 km, region 300 km), or over 6 degrees from the catalog point. A far place is not checked here                                                                                                                                                                                                                                                                                                         |
+| S2   | A place is farther from the chapter's frame, its own or the scene's, than its ground's scale allows (field 15 km, county 60 km, region 300 km, continent 1,000 km), or over 6 degrees from the catalog point, 9 on a continent. A far place is not checked here                                                                                                                                                                                                                                                                   |
 | S3   | A placement has no `row` and no `ruling`, its row does not resolve, or its row is grade 3                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | S4   | A piece covers over 300 m in one scene second on a field, 1,200 m on a county, or 6,000 m on a region. A march route is not a piece and is bounded by S16 instead                                                                                                                                                                                                                                                                                                                                                                 |
 | S5   | Two enemy pieces overlap by over a fifth of the smaller one for over a second outside a fight, or a fight has no enemy within 1,000 m at any moment                                                                                                                                                                                                                                                                                                                                                                               |
@@ -745,6 +790,9 @@ the build.
 | R7   | A `named-ground` coordinate names no ground row with a coordinate, or lies over 800 m from it                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | R8   | A grade R row has no scholar or work, or a grade C row has no claimant or no claim date (`undated` counts as one)                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | R9   | A grade T row quotes nothing, its address is not an https en.wikipedia.org article with `oldid=`, its `claimed` is not a `YYYY-MM-DD` date, or it has a coordinate, points, or a `position`, `path`, `gun`, or `site` role                                                                                                                                                                                                                                                                                                        |
+| P1   | A plan's placing slides it over 1 km or turns it over 15 degrees, its up is not the start's with the turn, or its point lies farther from the start than the slide and the bank allow                                                                                                                                                                                                                                                                                                                                             |
+| P2   | A plan's front does not have seven points along the line with as many depths, its times do not rise, or a body's side is not one of the scene's                                                                                                                                                                                                                                                                                                                                                                                   |
+| P3   | A scene with a plan has a body the plan lacks, or a key that stands over 1 m from every key the plan gives that body in that chapter, or faces another way                                                                                                                                                                                                                                                                                                                                                                        |
 
 A chapter may have no pieces, as Gettysburg's The Cemetery does. S7 then counts its marks,
 effects, and the camera beats that ease, so the camera moves under each sentence.

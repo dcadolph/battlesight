@@ -43,11 +43,18 @@ const (
 
 // sceneScaleKm maps each ground scale to how far from its frame a place may lie, in km. The
 // field box is Gettysburg's. A county reaches about from Chambersburg to York, and a region about
-// from Fredericksburg to Harrisburg. A ground with no scale is a field.
-var sceneScaleKm = map[string]float64{"": 15, "field": 15, "county": 60, "region": 300}
+// from Fredericksburg to Harrisburg. A continent reaches from Rome past Carthage. A ground with no
+// scale is a field.
+var sceneScaleKm = map[string]float64{
+	"": 15, "field": 15, "county": 60, "region": 300, continentScale: 1000,
+}
+
+// continentScale is the ground scale of a far view over several countries. Only its names and signs
+// reach out. Its bodies stand on the field the view falls to.
+const continentScale = "continent"
 
 // sceneScales lists the ground scales an author writes.
-var sceneScales = []string{"field", "county", "region"}
+var sceneScales = []string{"field", "county", "region", continentScale}
 
 // routeTownReachM is how far a route town's point may lie from the point its row gives, in
 // meters. At region scale a pixel is about 500 m, so a dot within 1 km sits on its row's town.
@@ -60,6 +67,15 @@ func scaleBoxKm(scale string) float64 {
 		return km
 	}
 	return sceneScaleKm[""]
+}
+
+// speedBoxKm returns the box a ground's speed limit grows with, in km: the scale's own, or a field's
+// on a continent, whose bodies all stand on a field.
+func speedBoxKm(scale string) float64 {
+	if scale == continentScale {
+		return sceneScaleKm[""]
+	}
+	return scaleBoxKm(scale)
 }
 
 // figureSize is the sizing of a piece that is one person, drawn as one figure at a fixed size on the
@@ -194,7 +210,7 @@ func ValidateScene(in SceneCheck) []SceneProblem {
 		checkTimes(ch, add)
 		checkPlaces(frame, boxKm, ch.Frame != nil, in.Catalog, ch, add)
 		checkRows(in.Rows, ch, add)
-		checkSpeed(ch, boxKm, add)
+		checkSpeed(ch, speedBoxKm(sc.ChapterGround(ch).Scale), add)
 		checkOverlap(frame, ch, add)
 		if in.Audio != nil {
 			checkClips(in.Audio, ch, add)
@@ -405,14 +421,15 @@ func checkPlaces(frame LatLon, boxKm float64, own bool, catalog *LatLon, ch Chap
 	if own {
 		whose = "chapter's"
 	}
+	deg := max(sceneCatalogDeg, boxKm*1000/metersPerDegLat)
 	at := func(where string, p LatLon) {
 		if km := distanceM(frame, p) / 1000; km > boxKm {
 			add("S2", ch.ID+"/"+where, "%.5f, %.5f is %.1f km from the %s frame, over %.0f km", p[0], p[1], km,
 				whose, boxKm)
 		}
-		if catalog != nil && math.Hypot(p[0]-catalog[0], p[1]-catalog[1]) > sceneCatalogDeg {
+		if catalog != nil && math.Hypot(p[0]-catalog[0], p[1]-catalog[1]) > deg {
 			add("S2", ch.ID+"/"+where, "%.5f, %.5f is over %.0f degrees from the catalog point",
-				p[0], p[1], sceneCatalogDeg)
+				p[0], p[1], deg)
 		}
 	}
 	for _, p := range ch.Pieces {
@@ -1298,8 +1315,8 @@ func checkSymbols(ch Chapter, scale string, add adder) {
 			continue
 		}
 		where := ch.ID + "/" + p.ID
-		if scale != "region" {
-			add("S12", where, "a symbol is for a far view, and this ground is not a region")
+		if scale != "region" && scale != continentScale {
+			add("S12", where, "a symbol is for a far view, and this ground is not a region or a continent")
 		}
 		for t := 0; t <= ch.EndMs; t += sceneSampleMs {
 			i := slices.IndexFunc(ch.Pieces, func(q Piece) bool {

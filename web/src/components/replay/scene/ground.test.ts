@@ -99,6 +99,46 @@ test('a ground with rivers draws them from its file over the hillshade, and one 
   assert.ok(!groundStyle(g).layers.some((l) => l.id.startsWith('river')));
 });
 
+test('a valley band lies over the ground and under the river, and a ground without one has none', () => {
+  const g = { low: 1, high: 60, rivers: 'rivers.geojson', valley: { url: 'valley.png', corners } } as Parameters<typeof groundStyle>[0];
+  const url = 'http://x/scenes/b/valley.png';
+  const style = groundStyle(g, undefined, 'r', 0, url), ids = style.layers.map((l) => l.id);
+  assert.deepEqual(style.sources.valley, { type: 'image', url, coordinates: corners });
+  assert.deepEqual(ids, ['bg', 'tint', 'shade', 'valley', 'river-case', 'river']);
+  const paint = style.layers[3].paint as Record<string, number>;
+  assert.ok(paint['raster-opacity'] >= 0.1 && paint['raster-opacity'] <= 0.14);
+  const bare = groundStyle({ ...g, valley: undefined }, undefined, 'r');
+  assert.equal(bare.sources.valley, undefined);
+  assert.ok(!bare.layers.some((l) => l.id === 'valley'));
+  assert.notEqual(groundKey(g), groundKey({ ...g, valley: undefined }));
+  assert.notEqual(groundKey(g), groundKey({ ...g, valley: { url: 'other.png', corners } }));
+});
+
+test('a river in its own valley band widens as the view comes down, and any other keeps its width', () => {
+  const g = { low: 1, high: 60, rivers: 'rivers.geojson', valley: { url: 'valley.png', corners } } as Parameters<typeof groundStyle>[0];
+  const width = (id: string, valley?: string, ground = g) => (groundStyle(ground, undefined, 'r', 0, valley).layers.find((l) => l.id === id) as unknown as { paint: { 'line-width': unknown[] } }).paint['line-width'];
+  const last = (e: unknown[]) => e.slice(-2) as number[];
+  const [z, water] = last(width('river', 'valley.png')), [, edge] = last(width('river-case', 'valley.png'));
+  assert.ok(z >= 16 && water >= 30 && edge > water);
+  const stops = width('river', 'valley.png').slice(3).filter((_, i) => i % 2 === 0) as number[];
+  assert.ok(stops.every((v, i) => i === 0 || v > stops[i - 1]), 'the zooms rise');
+  assert.deepEqual(width('river'), width('river', undefined, { ...g, valley: undefined }));
+  assert.ok((last(width('river'))[0] as number) < 12);
+});
+
+test('dry ground takes straw in place of green over the same heights, and a green field keeps its own', () => {
+  const g = { low: 1, high: 60 } as Parameters<typeof groundStyle>[0];
+  const color = (ground: typeof g) => (groundStyle(ground).layers.find((l) => l.id === 'tint') as unknown as { paint: { 'color-relief-color': (string | number)[] } }).paint['color-relief-color'].slice(3);
+  const green = color(g), dry = color({ ...g, dry: true }), heights = (v: (string | number)[]) => v.filter((x) => typeof x === 'number');
+  assert.deepEqual(heights(dry), heights(green));
+  assert.equal(green[1], '#1c2e24');
+  for (const c of dry.filter((x) => typeof x === 'string') as string[]) {
+    const [r, gr, b] = [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
+    assert.ok(b < 0.65 * r && Math.abs(r - gr) < 0.15 * r, `${c} is a straw color`);
+  }
+  assert.notEqual(groundKey(g), groundKey({ ...g, dry: true }));
+});
+
 test("a region ground stretches its tint over its own range, not the field's", () => {
   const stops = (g: Parameters<typeof groundStyle>[0]) => {
     const e = (groundStyle(g).layers.find((l) => l.id === 'tint') as unknown as { paint: { 'color-relief-color': unknown[] } }).paint['color-relief-color'];
@@ -126,6 +166,13 @@ test('a ground name has a wider, darker halo in a quiet far view alone', () => {
   assert.deepEqual(nameHalo(true, 0.2), NAME_HALO);
   const [wide, dark] = nameHalo(true, 0.01), [half, dim] = nameHalo(true, 0.03);
   assert.ok(wide > half && half > NAME_HALO[0] && dark > dim && dim > NAME_HALO[1] && dark <= 1);
+});
+
+test('a river in its own valley band is left out of a view as wide as a country', () => {
+  const g = { low: 1, high: 60, rivers: 'rivers.geojson', valley: { url: 'valley.png', corners } } as Parameters<typeof groundStyle>[0];
+  const shown = (valley?: string) => groundStyle(g, undefined, 'http://x/rivers.geojson', 0, valley).layers.filter((l) => l.id.startsWith('river')).map((l) => (l.paint as Record<string, unknown>)['line-opacity']);
+  for (const at of shown('http://x/valley.png')) assert.deepEqual((at as unknown[]).slice(3), [8, 0, 10, 1]);
+  assert.deepEqual(shown(), [undefined, undefined]);
 });
 
 test('a quiet far view has fainter relief and rivers a third thinner, back to the field\'s by its zoom', () => {

@@ -15,6 +15,9 @@ too, for a country whose rivers Natural Earth leaves out. Credit OpenStreetMap c
 is used. A river mapped as a relation is a main stem and one mapped as a single way a branch, and its
 points are thinned to those that lie more than 15 m off the line without them.
 
+A river that a field is fought beside is seen from close by, where 15 m shows as a corner. Put --near
+before the box to thin to 3 m and to round to five decimals (about 1 m).
+
 Only rivers are kept. Lake centerlines, which run through modern reservoirs, are dropped. Each
 line is cut to the box, points are rounded to four decimals (about 10 m), and every feature
 keeps only its name and how heavy a river it is: main for the rivers Natural Earth draws at
@@ -27,8 +30,15 @@ import sys
 NATURAL_EARTH = 'Natural Earth 1:10m rivers and its North America supplement, public domain'
 OPEN_STREET_MAP = 'OpenStreetMap contributors, Open Database License'
 
-# THIN_M is how far off the line a dropped point of an OpenStreetMap river may lie, in meters.
+# THIN_M is how far off the line a dropped point of an OpenStreetMap river may lie, in meters, and
+# NEAR_THIN_M the same for a river seen from close by.
 THIN_M = 15
+NEAR_THIN_M = 3
+
+# PLACES is how many decimals a point is rounded to, and NEAR_PLACES the same for a river seen from
+# close by.
+PLACES = 4
+NEAR_PLACES = 5
 
 
 def inside(box, p):
@@ -64,8 +74,8 @@ def lines_of(geometry):
     return []
 
 
-def thin(line):
-    """Drops the points of a line that lie within THIN_M of the line without them."""
+def thin(line, slack):
+    """Drops the points of a line that lie within slack meters of the line without them."""
     keep, stack = {0, len(line) - 1}, [(0, len(line) - 1)]
     wide = 111320 * math.cos(math.radians(line[0][1]))
     while stack:
@@ -79,7 +89,7 @@ def thin(line):
             off = abs(dx * py - dy * px) / far if far else math.hypot(px, py)
             if off > best:
                 best, at = off, i
-        if best > THIN_M:
+        if best > slack:
             keep.add(at)
             stack += [(a, at), (at, b)]
     return [line[i] for i in sorted(keep)]
@@ -110,7 +120,7 @@ def joined(lines):
     return out
 
 
-def rivers_of(data, weight):
+def rivers_of(data, weight, slack):
     """Yields each river in a source file as its name, its weight, and its lines."""
     for ft in data.get('features', []):
         props = ft['properties'] or {}
@@ -124,13 +134,16 @@ def rivers_of(data, weight):
         lines = [[(p['lon'], p['lat']) for p in m['geometry']] for m in parts
                  if m.get('geometry') and m.get('role', '') in ('', 'main_stream')]
         name = tags.get('name:en') or tags.get('name') or ''
-        yield name, 'main' if el['type'] == 'relation' else 'branch', [thin(p) for p in joined(lines)]
+        yield name, 'main' if el['type'] == 'relation' else 'branch', [thin(p, slack) for p in joined(lines)]
 
 
 def main(argv):
     """Cuts the rivers in the box from each source file and writes them as one file."""
+    near = '--near' in argv
+    argv = [a for a in argv if a != '--near']
     if len(argv) < 7:
         sys.exit(__doc__)
+    slack, places = (NEAR_THIN_M, NEAR_PLACES) if near else (THIN_M, PLACES)
     box = [float(v) for v in argv[1:5]]
     out, sources = argv[5], argv[6:]
     features, credits = [], []
@@ -141,11 +154,11 @@ def main(argv):
         credit = OPEN_STREET_MAP if 'elements' in data else NATURAL_EARTH
         if credit not in credits:
             credits.append(credit)
-        for name, weight, lines in rivers_of(data, weight):
+        for name, weight, lines in rivers_of(data, weight, slack):
             runs = [r for line in lines for r in cut(box, line)]
             if not runs:
                 continue
-            coords = [[[round(x, 4), round(y, 4)] for x, y, *_ in r] for r in runs]
+            coords = [[[round(x, places), round(y, places)] for x, y, *_ in r] for r in runs]
             features.append({
                 'type': 'Feature',
                 'properties': {'name': name, 'weight': weight},

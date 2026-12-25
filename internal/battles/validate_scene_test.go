@@ -962,6 +962,8 @@ func TestValidateSymbols(t *testing.T) {
 		Want: []string{"c/sign"}, Scale: "region", Chapter: with(nil),
 	}, { // Test 2: A symbol on a field's ground fails.
 		Want: []string{"c/sign"}, Scale: "", Chapter: with([][2]float64{{500, 0}, {600, 1}}),
+	}, { // Test 3: A symbol passes on a continent too.
+		Scale: continentScale, Chapter: with([][2]float64{{500, 0}, {600, 1}}),
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
@@ -2134,5 +2136,42 @@ func TestKitDrillCoversKit(t *testing.T) {
 	slices.Sort(missing)
 	if len(missing) > 0 {
 		t.Errorf("the drill lacks %v", missing)
+	}
+}
+
+// TestContinentScale checks that a continent lets a far name in and keeps a field's speed limit, and
+// that the same name past a region's reach fails.
+func TestContinentScale(t *testing.T) {
+	t.Parallel()
+	catalog, carthage := LatLon{41.3064, 16.1325}, LatLon{36.8548, 10.331}
+	tests := []struct {
+		Want    []string
+		Scale   string
+		At      LatLon
+		SpeedKm float64
+	}{{ // Test 0: A city 700 km off passes on a continent.
+		Scale: continentScale, At: carthage, SpeedKm: 15,
+	}, { // Test 1: It fails on a region, by its distance and by the catalog point.
+		Want: []string{"S2", "S2"}, Scale: "region", At: carthage, SpeedKm: 300,
+	}, { // Test 2: A name past a continent's reach fails by both.
+		Want: []string{"S2", "S2"}, Scale: continentScale, At: LatLon{51.5, 0.1}, SpeedKm: 15,
+	}, { // Test 3: A field keeps its own limit.
+		Scale: "field", At: catalog, SpeedKm: 15,
+	}}
+	for testNum, test := range tests {
+		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
+			t.Parallel()
+			var got []string
+			ch := Chapter{ID: "c", Places: []Place{{Text: "City", At: test.At}}}
+			checkPlaces(catalog, scaleBoxKm(test.Scale), false, &catalog, ch, func(rule, _, _ string, _ ...any) {
+				got = append(got, rule)
+			})
+			if diff := cmp.Diff(test.Want, got); diff != "" {
+				t.Errorf("rules mismatch (-want +got):\n%s", diff)
+			}
+			if got := speedBoxKm(test.Scale); got != test.SpeedKm {
+				t.Errorf("speed box = %v km, want %v", got, test.SpeedKm)
+			}
+		})
 	}
 }

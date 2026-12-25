@@ -205,7 +205,7 @@ function groundURL(battleId: string, file: string | undefined): string | undefin
 /** styleFor returns the map style a ground is drawn with, its lights turned by turn degrees. Its
  * height tiles load through the mender, so a height outside the ground's range counts as missing. */
 function styleFor(battleId: string, g: SceneGround, turn: number): maplibregl.StyleSpecification {
-  const style = groundStyle(g, g.heights ? `${groundURL(battleId, g.heights)}/{z}/{x}/{y}.png` : undefined, groundURL(battleId, g.rivers), turn);
+  const style = groundStyle(g, g.heights ? `${groundURL(battleId, g.heights)}/{z}/{x}/{y}.png` : undefined, groundURL(battleId, g.rivers), turn, groundURL(battleId, g.valley?.url));
   for (const [id, src] of Object.entries(style.sources)) {
     if (src.type === 'raster-dem' && src.tiles) src.tiles = src.tiles.map((t) => (g.crag && id === CRAG_SOURCE ? cragURL(t, g, g.crag) : mendedURL(t, g)));
   }
@@ -964,7 +964,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
       L.groundStep = redrawGround(map, L.groundStep);
       if (L.ready && !L.swapping && !off.has('ahead')) {
         const el = map.getContainer(), w = el.clientWidth;
-        L.ahead.step(map, [ch.id, camMode(L), L.fit, w, el.clientHeight, !!map.getTerrain(), L.ground].join('|'), L.follow ? { at: (t) => viewAt(ch, { ...L, t }, w), t: L.t, end: ch.endMs } : null);
+        L.ahead.step(map, [ch.id, camMode(L), L.fit, w, el.clientHeight, !!map.getTerrain(), L.ground].join('|'), L.follow ? { at: (t) => viewAt(ch, { ...L, t }, w), t: L.t, end: ch.endMs } : null, ch.ground?.scale === 'continent');
       }
       if (L.ready) map.triggerRepaint();
       const n = narrRef.current;

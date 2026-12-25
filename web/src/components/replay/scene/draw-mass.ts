@@ -6,9 +6,11 @@ import { inView } from './behind';
 import type { Outline } from './body';
 import type { Drawer } from './draw';
 import { noPaint } from './draw-kit';
-import { clamp, hash, lerp } from './engine';
+import { drawLoose, person } from './draw-loose';
+import { clamp, hash, lerp, seg } from './engine';
 import type { PieceAt } from './engine';
 import { inPoly, ptsBox } from './leads';
+import { crowdOf, type Foe, FRAYED, frayAt } from './loose';
 import { FLECKS_MOST, flecksOf, heldAt, liftAt, type MassAt, ROUND, runnersOf, stepAt } from './mass';
 
 type Pt = [number, number];
@@ -43,16 +45,6 @@ const FLECK_HALF_PX: [number, number] = [1.25, 0.95];
 const RUN_OUT_PX: [number, number] = [12, 7];
 const TRAIL_PX: [number, number] = [26, 13];
 const RUNNER_EVERY_PX: [number, number] = [14, 11];
-
-/** tear adds a person on the move to a path: a round head at the leading end and a tail to a point. */
-function tear(g: CanvasPath, x: number, y: number, [dx, dy]: Pt, long: number, half: number): void {
-  const hx = x + dx * long * 0.4, hy = y + dy * long * 0.4, nx = -dy * half, ny = dx * half, ex = dx * half * 1.3, ey = dy * half * 1.3;
-  g.moveTo(x - dx * long * 0.6, y - dy * long * 0.6);
-  g.lineTo(hx + nx, hy + ny);
-  g.quadraticCurveTo(hx + nx + ex, hy + ny + ey, hx + ex, hy + ey);
-  g.quadraticCurveTo(hx - nx + ex, hy - ny + ey, hx - nx, hy - ny);
-  g.closePath();
-}
 
 /** areaOf returns the area of a screen outline in square px. */
 function areaOf(o: Pt[]): number {
@@ -99,26 +91,49 @@ function cutSeam(g: CanvasRenderingContext2D, d: Drawer, ring: Pt[], look: MassL
 }
 
 /** MassLook is what a mass is drawn with: its color, its strength on screen, whether its place comes
- * from words alone, its seed, and the masses already drawn, which its own outline joins. */
+ * from words alone, its seed, the masses already drawn, which its own outline joins, how far it has
+ * come apart, and the bodies of the other side its people go round. */
 export interface MassLook {
   ink: Ink;
   alpha: number;
   soft: boolean;
   seed: number;
   over: Pt[][];
+  loose: number;
+  foes: Foe[];
 }
 
-/** drawMass draws one mass at scene time t. The caller notes its outline for the labels first. */
+/** LOOSE_SHARE is the share of its figures a mass still draws once it has come apart, so the ground
+ * shows between them. */
+const LOOSE_SHARE = 0.62;
+
+/** drawMass draws one mass at scene time t. The caller notes its outline for the labels first. As it
+ * comes apart its one body frays from the side it faces and its people show as the edge passes them,
+ * and when a loose mass goes they thin out rather than fade. */
 export function drawMass(d: Drawer, body: Outline, st: PieceAt, m: MassAt, look: MassLook, t: number): void {
-  const g = d.g, { ink, alpha, seed } = look, desk = d.phone ? 1 : 0;
-  if (noPaint.has(g)) return;
-  const front = body.front.map(([x, y]) => d.P(x, y)), rear = body.rear.map(([x, y]) => d.P(x, y));
-  const whole = [...front, ...rear].every((p) => inView(p, d.H));
-  const ring = whole ? [...front, ...rear.slice().reverse()] : d.ring([...body.front, ...body.rear.slice().reverse()]);
+  if (noPaint.has(d.g)) return;
+  if (look.loose < FRAYED) drawClose(d, body, st, m, look, t);
+  if (look.loose <= 0) return;
+  const most = clamp((st.len * st.depth * d.ppm * d.ppm) / FLECK_AREA_PX[d.phone ? 1 : 0], FLECKS_LEAST, FLECKS_MOST), count = most * lerp(1, LOOSE_SHARE, look.loose) * lerp(1, look.alpha, seg(look.loose, 0, 0.3));
+  drawLoose(d, crowdOf(body, st, m, look.loose, t, look.seed, Math.ceil(count), look.foes), { ink: look.ink, edge: MASS_EDGE, alpha: lerp(look.alpha, Math.min(1, look.alpha * 6), look.loose), count });
+}
+
+/** THIN is how much of a fraying body is left, 0 to 1, when the last of it starts to fade. */
+const THIN = 0.3;
+
+/** drawClose draws a mass as one close body, or what is left of it as it frays. */
+function drawClose(d: Drawer, body: Outline, st: PieceAt, m: MassAt, look: MassLook, t: number): void {
+  const g = d.g, { ink, seed } = look, desk = d.phone ? 1 : 0, last = body.front.length - 1;
+  const alpha = look.alpha * (1 - seg(look.loose / FRAYED, 1 - THIN, 1));
+  // The front as it was, and where it has frayed back to.
+  const back = (s: number) => (look.loose > 0 ? frayAt(look.loose, s, seed) : 0);
+  const frayed = body.front.map((p, i): Pt => { const u = back(i / last), q = body.rear[i]; return [lerp(p[0], q[0], u), lerp(p[1], q[1], u)]; });
+  const first = body.front.map(([x, y]) => d.P(x, y)), front = frayed.map(([x, y]) => d.P(x, y)), rear = body.rear.map(([x, y]) => d.P(x, y));
+  const whole = [...first, ...rear].every((p) => inView(p, d.H));
+  const ring = whole ? [...front, ...rear.slice().reverse()] : d.ring([...frayed, ...body.rear.slice().reverse()]);
   if (ring.length < 3) return;
-  
   const tint = (k: number, a: number) => `rgba(${ink.map((c) => Math.round(c * k)).join(',')},${a})`;
-  const mid = front.length >> 1, [fx, fy] = front[mid], [rx, ry] = rear[mid];
+  const mid = first.length >> 1, [fx, fy] = first[mid], [rx, ry] = rear[mid];
   let fill: string | CanvasGradient = tint(0.98, 0.95);
   if (whole) {
     // Thick at the front and thin behind.
@@ -144,7 +159,7 @@ export function drawMass(d: Drawer, body: Outline, st: PieceAt, m: MassAt, look:
   d.trace([ring], true); g.fillStyle = fill; g.fill();
   if (whole) {
     const way = wayOf(d, st, m);
-    drawGrain(d, front, rear, areaOf(ring), way, m, seed, t);
+    drawGrain(d, first, rear, back, way, m, seed, t);
     if (!look.soft) {
       d.trace([rear]); g.lineWidth = 1.3; g.strokeStyle = `rgba(${MASS_EDGE},${lerp(0.85, 0.5, m.go)})`; g.stroke();
       d.trace([front]); g.lineWidth = 2; g.strokeStyle = `rgba(${MASS_EDGE},0.95)`; g.stroke();
@@ -173,27 +188,30 @@ function within(front: Pt[], rear: Pt[], u: number, v: number): Pt {
 
 /** drawGrain fills a mass with its people, in one dark path and one pale. Each stands at a fixed
  * share of the body, so they move as it does, and each draws longer the faster it goes. At a held front
- * half of them go down out of sight and the rest lie every way. */
-function drawGrain(d: Drawer, front: Pt[], rear: Pt[], area: number, way: Pt, m: MassAt, seed: number, t: number): void {
-  const g = d.g, i = d.phone ? 1 : 0, n = clamp(area / FLECK_AREA_PX[i], FLECKS_LEAST, FLECKS_MOST);
+ * half of them go down out of sight and the rest lie every way. back is how far the front has frayed
+ * at a share along it, and those it has passed are out of the body. */
+function drawGrain(d: Drawer, front: Pt[], rear: Pt[], back: (s: number) => number, way: Pt, m: MassAt, seed: number, t: number): void {
+  const g = d.g, i = d.phone ? 1 : 0, last = front.length - 1;
+  const n = clamp(areaOf([...front, ...rear.slice().reverse()]) / FLECK_AREA_PX[i], FLECKS_LEAST, FLECKS_MOST);
   const lift = liftAt(seed, t), flecks = flecksOf(seed), long = FLECK_PX[i] * lerp(0.5, 1, m.go);
   const turn = lerp(0.6, 0.22, m.go), dark = new Path2D(), pale = new Path2D();
   for (let k = 0; k < Math.min(Math.ceil(n), flecks.length); k++) {
     // The last one grows in, so none pops as the camera nears.
-    const f = flecks[k], held = heldAt(f, m.pin, lift), show = Math.min(1, n - k) * (f.gap < 0.5 ? 1 - held : 1);
+    const f = flecks[k], held = heldAt(f, m.pin, lift), show = Math.min(1, n - k) * (f.gap < 0.5 ? 1 - held : 1) * (f.v < 1 - back(stepAt(f.u) / last) ? 1 : 0);
     if (show < 0.05) continue;
     const [x, y] = within(front, rear, f.u, f.v), off = f.turn * lerp(turn, Math.PI, held);
     const c = Math.cos(off), z = Math.sin(off), to: Pt = [way[0] * c - way[1] * z, way[0] * z + way[1] * c];
-    tear(k % 3 ? dark : pale, x, y, to, long * f.size * show, FLECK_HALF_PX[i] * f.size * show);
+    person(k % 3 ? dark : pale, x, y, to, long * f.size * show, FLECK_HALF_PX[i] * f.size * show);
   }
   g.fillStyle = `rgba(${MASS_EDGE},0.36)`; g.fill(pale);
   g.fillStyle = `rgba(${MASS_EDGE},0.7)`; g.fill(dark);
 }
 
 /** drawRunners draws the few people out ahead of a mass on the move and the few who trail it, in its
- * color on a dark casing. None shows while it stands, and held by fire the ones in front stay there. */
+ * color on a dark casing. None shows while it stands, held by fire the ones in front stay there, and
+ * once it frays they are part of the crowd. */
 function drawRunners(d: Drawer, front: Pt[], rear: Pt[], st: PieceAt, way: Pt, m: MassAt, look: MassLook, i: number): void {
-  const out = Math.max(m.go, m.pin), trail = Math.max(m.go, st.broken ? 1 : st.waver);
+  const out = Math.max(m.go, m.pin) * (1 - seg(look.loose, 0, 0.15)), trail = Math.max(m.go, st.broken ? 1 : st.waver);
   if (Math.max(out, trail) < 0.05) return;
   const g = d.g, last = front.length - 1, wide = Math.hypot(front[last][0] - front[0][0], front[last][1] - front[0][1]);
   const n = Math.round(clamp(wide / RUNNER_EVERY_PX[i], 3, 16)), at: [Pt, number][] = [];
@@ -207,7 +225,7 @@ function drawRunners(d: Drawer, front: Pt[], rear: Pt[], st: PieceAt, way: Pt, m
   const long = FLECK_PX[i] * 0.85, half = FLECK_HALF_PX[i] * 1.1;
   for (const [grow, style] of [[1.1, `rgba(${MASS_EDGE},0.85)`], [0, `rgb(${look.ink.join(',')})`]] as const) {
     g.beginPath();
-    at.forEach(([[x, y], show], k) => tear(g, x, y, way, ((k % 3 ? 1 : 0.75) * long + grow * 2) * show, (half + grow) * show));
+    at.forEach(([[x, y], show], k) => person(g, x, y, way, ((k % 3 ? 1 : 0.75) * long + grow * 2) * show, (half + grow) * show));
     g.fillStyle = style; g.fill();
   }
 }

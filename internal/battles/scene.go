@@ -273,6 +273,9 @@ type Key struct {
 	Pivot *LatLon `json:"pivot,omitempty"`
 	// Ease is how the piece arrives: inout, march, stop, or linear.
 	Ease string `json:"ease,omitempty"`
+	// Loose is how far a mass has come apart, from 0, one close body, to 1, people spread over the
+	// ground round whoever still holds out among them.
+	Loose float64 `json:"loose,omitempty"`
 	// Row is the source row the key is read from.
 	Row string `json:"row,omitempty"`
 	// Ruling is the owner ruling that set the key when no row does.
@@ -307,6 +310,9 @@ type PieceState struct {
 	// Firing is the part of a fighting line's front that fires, as two shares from -0.5 at its right
 	// end to 0.5 at its left, facing its front, or nil when the whole front fires.
 	Firing []float64 `json:"firing,omitempty"`
+	// Both reports that a fighting body fires from its rear as well as its front, as people back to
+	// back do.
+	Both bool `json:"both,omitempty"`
 	// Row is the source row the state is read from.
 	Row string `json:"row,omitempty"`
 	// Ruling is the owner ruling that set the state.

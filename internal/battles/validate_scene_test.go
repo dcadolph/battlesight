@@ -704,6 +704,30 @@ func TestValidateMass(t *testing.T) {
 		WantRules: []string{"S12"}, Change: func(p *Piece) { p.Kind, p.Strength, p.Symbol = "foot", 0, true },
 	}, { // Test 19: S12 a symbol on a field's ground.
 		WantRules: []string{"S12"}, Change: func(p *Piece) { p.Strength, p.Symbol = 0, true },
+	}, { // Test 20: A mass that comes apart passes.
+		Change: func(p *Piece) { p.Keys[1].Loose, p.Keys[2].Loose = 0.5, 1 },
+	}, { // Test 21: S12 a mass that comes apart by more than the whole.
+		WantRules: []string{"S12"}, Change: func(p *Piece) { p.Keys[1].Loose = 1.2 },
+	}, { // Test 22: S12 a mass that comes apart by less than nothing.
+		WantRules: []string{"S12"}, Change: func(p *Piece) { p.Keys[1].Loose = -0.1 },
+	}, { // Test 23: S12 a line with a loose key.
+		WantRules: []string{"S12"}, Change: func(p *Piece) {
+			p.Kind, p.Strength, p.Keys[1].Loose = "foot", 0, 0.5
+		},
+	}, { // Test 24: S12 a mass that fires both ways.
+		WantRules: []string{"S12"}, Change: func(p *Piece) { p.States[0].Both = true },
+	}, { // Test 25: A line that fires both ways passes.
+		Change: func(p *Piece) { p.Kind, p.Strength, p.States[0].Both = "foot", 0, true },
+	}, { // Test 26: S12 a line that fires both ways from part of its front.
+		WantRules: []string{"S12"}, Change: func(p *Piece) {
+			p.Kind, p.Strength = "foot", 0
+			p.States[0].Both, p.States[0].Firing = true, []float64{-0.5, 0}
+		},
+	}, { // Test 27: S12 a wavering line that fires both ways.
+		WantRules: []string{"S12"}, Change: func(p *Piece) {
+			p.Kind, p.Strength = "foot", 0
+			p.States = append(p.States, PieceState{Kind: "waver", From: 11000, To: 14000, Both: true})
+		},
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {

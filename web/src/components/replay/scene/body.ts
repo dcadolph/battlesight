@@ -60,6 +60,12 @@ export function firingAt(s: PieceState, h: number): number {
   return (a + b) / 2 + (h - 0.5) * 0.9 * (b - a);
 }
 
+/** firesBack reports whether a fighting body's nth puff leaves its rear: every other one does when it
+ * fires both ways. */
+export function firesBack(s: PieceState, n: number): boolean {
+  return !!s.both && n % 2 === 1;
+}
+
 /** firingGap returns the time between a fighting line's puffs, longer as less of its front fires. */
 export function firingGap(s: PieceState, gap: number): number {
   const [a, b] = s.firing ?? [-0.5, 0.5];

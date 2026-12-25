@@ -5,7 +5,7 @@
 // keyed only to the scene's data and its times, so the same code draws any curated scene.
 
 import { cutLine, inView } from './behind';
-import { bodyPoints, firingAt, firingGap, frontPoint } from './body';
+import { bodyPoints, firesBack, firingAt, firingGap, frontPoint } from './body';
 import type { Outline } from './body';
 import { cardAlpha, cardEnd, cardFrames, cardShift } from './card';
 import { EDGE_COVER_MS, edgesFor, edgeToward, edgeWordAlpha, nextEdgeSpot } from './compass';
@@ -21,6 +21,7 @@ import { alphaAt, clamp, frameOf, gunNow, hash, io, keepsName, lerp, pieceAt, se
 import type { Frame, PieceAt } from './engine';
 import { isKit, kitSize } from './kit';
 import { bandSpots, boxSpots, coveredShare, inFrame, inPoly, labelTries, LEAD_HOLD_MS, leadLine, leadSpots, lineGap, type NameSpot, nearestOn, OWN_SHARE, OWN_SHARE_LIVE, PLACE_SPOTS, placeSpots, ptsBox, readsOwn, RETURN_MS, sameSpot, segHitsBox, segHitsPoly, segsCross, shownShift, type Stand, STAND_PX, standOf, struck, takeSpot, trimLine, type UnitMark, wholeNames } from './leads';
+import { FRAYED, looseAt } from './loose';
 import { massAt, massPoints } from './mass';
 import { musketDots } from './musket';
 import type { TitleLines } from './acts';
@@ -1803,9 +1804,11 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
     // A body that has re-formed after breaking flashes its front once: the rally.
     const rally = rallyAt(p, ch.endMs, t);
     if (p.kind === 'mass') {
-      const m = massAt(f, p, st, t), pts = massPoints(ch, p, st, m, t, k);
-      d.note([...pts.front, ...pts.rear.slice().reverse()], p.side, al);
-      drawMass(d, pts, st, m, { ink: st.surrendered ? [196, 190, 182] : sideInk(scene, p.side), alpha: st.broken ? al * 0.85 : al, soft: !!p.soft, seed: k, over: masses }, t);
+      const m = massAt(f, p, st, t), pts = massPoints(ch, p, st, m, t, k), loose = looseAt(p, t);
+      // People spread over the ground leave room for a name among them, so they do not keep it off.
+      if (loose < FRAYED) d.note([...pts.front, ...pts.rear.slice().reverse()], p.side, al);
+      const foes = loose > 0 ? line.filter((q) => q.side !== p.side && q.kind !== 'mass').map((q) => { const s = states.get(q.id)!; return { ...s, hold: s.alpha }; }) : [];
+      drawMass(d, pts, st, m, { ink: st.surrendered ? [196, 190, 182] : sideInk(scene, p.side), alpha: st.broken ? al * 0.85 : al, soft: !!p.soft, seed: k, over: masses, loose, foes }, t);
       if (rally > 0) d.edge(pts.front, `rgba(255,255,255,${al * rally})`, 3);
       continue;
     }
@@ -1836,6 +1839,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
       d.fillBody({ front: pts.front, rear: pts.rear }, horse ? 'rgba(120,160,240,0.9)' : BLUE, al, horse, 'u');
       d.edge(pts.front, `rgba(207,224,255,${0.85 * al})`, horse ? 1 : 1.4);
       if (fight) d.edge(fight.firing ? bodyPoints(ch, p, st, t, k, ...fight.firing).front : pts.front, `rgba(255,232,170,${al * (0.5 + 0.3 * Math.sin(t / 60 + k))})`, 2.2);
+      if (fight?.both) d.edge(pts.rear, `rgba(255,232,170,${al * (0.5 + 0.3 * Math.sin(t / 60 + k + 2))})`, 2.2);
       if (snap > 0) d.edge(pts.front, `rgba(255,255,255,${snap})`, 3);
       if (rally > 0) d.edge(pts.front, `rgba(255,255,255,${al * rally})`, 3);
       continue;
@@ -1862,6 +1866,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
       d.fillBody(pts, fill, al, false, 'c');
       d.edge(pts.front, `rgba(255,217,210,${0.8 * al})`, 1.2);
       if (fight) d.edge(fight.firing ? bodyPoints(ch, p, st, t, k, ...fight.firing).front : pts.front, `rgba(255,232,170,${al * (0.5 + 0.3 * Math.sin(t / 60 + k))})`, 2.2);
+      if (fight?.both) d.edge(pts.rear, `rgba(255,232,170,${al * (0.5 + 0.3 * Math.sin(t / 60 + k + 2))})`, 2.2);
       if (rally > 0) d.edge(pts.front, `rgba(255,255,255,${al * rally})`, 3);
     }
   }
@@ -1904,7 +1909,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
         // stands ARMOR_SMOKE_CLEAR_PX off the picture, so the smoke does not bury it.
         const rM = (horse ? 10 : 16) + u * (horse ? 16 : 26);
         const edge = p.kind === 'armor' ? Math.max(0, kitSize('armor', st.len, st.depth, d.ppm, d.phone).px / 2 / d.ppm - st.depth / 2) + Math.max(rM, 6 / d.ppm) + ARMOR_SMOKE_CLEAR_PX / d.ppm : 0;
-        const pt = frontPoint(st, firingAt(s, hash(i * 3 + n * 17)), 8 + u * 14 + edge);
+        const pt = frontPoint(firesBack(s, i) ? { ...st, face: st.face + 180 } : st, firingAt(s, hash(i * 3 + n * 17)), 8 + u * 14 + edge);
         d.smoke(pt[0], pt[1], rM, (horse ? 0.3 : 0.42) * (1 - u) * states.get(p.id)!.alpha);
       }
     }

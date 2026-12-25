@@ -282,6 +282,8 @@ export interface PieceState extends Cited {
   /** Fight only: the part of the front that fires, as two shares from -0.5 at the line's right end
    * to 0.5 at its left, facing its front. Absent, the whole front fires. */
   firing?: [number, number];
+  /** Fight only: the body fires from its rear as well as its front, as people back to back do. */
+  both?: boolean;
 }
 
 /** A piece's place at one time. */
@@ -299,6 +301,9 @@ export interface Key extends Cited {
   pivot?: LatLon;
   /** How the piece arrives at this key. Defaults to inout. */
   ease?: Ease;
+  /** Mass only: how far the body has come apart, from 0, one close body, to 1, people spread over the
+   * ground round whoever still holds out among them. */
+  loose?: number;
 }
 
 /** A fixed work on the ground. */

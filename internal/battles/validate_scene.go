@@ -1119,6 +1119,9 @@ func checkShape(ch Chapter, add adder) {
 			if st.Firing != nil && st.Kind != "fight" {
 				add("S12", where, "state %s has a firing part, which belongs to a fight", st.Kind)
 			}
+			if st.Both && (st.Kind != "fight" || st.Firing != nil) {
+				add("S12", where, "state %s fires both ways; only a fight of a whole front does", st.Kind)
+			}
 			if st.Firing != nil && (len(st.Firing) != 2 || st.Firing[0] < -0.5 || st.Firing[1] > 0.5 ||
 				st.Firing[1]-st.Firing[0] < sceneFiringMin) {
 				add("S12", where, "firing part %v is not two shares from -0.5 to 0.5, at least %.1f apart",
@@ -1130,12 +1133,15 @@ func checkShape(ch Chapter, add adder) {
 
 // checkMass applies S12 to a mass: it says how many people it holds, each key covers the ground they
 // take waiting or in the open, and it has no line to rock or to split. Only a mass has a strength,
-// a soft edge, or a pinned state, or stands as a symbol: a sign on a far view's map, which has no
-// strength to size it by.
+// a soft edge, a loose key, or a pinned state, or stands as a symbol: a sign on a far view's map,
+// which has no strength to size it by.
 func checkMass(where string, p Piece, add adder) {
 	if p.Kind != "mass" {
 		if p.Strength != 0 || p.Soft || p.Symbol {
 			add("S12", where, "a %s has a strength or a soft edge, or is a symbol; only a mass is", p.Kind)
+		}
+		if slices.ContainsFunc(p.Keys, func(k Key) bool { return k.Loose != 0 }) {
+			add("S12", where, "a %s has a loose key; only a mass comes apart", p.Kind)
 		}
 		for _, st := range p.States {
 			if st.Kind == "pinned" {
@@ -1153,8 +1159,11 @@ func checkMass(where string, p Piece, add adder) {
 		return
 	}
 	for i, k := range p.Keys {
+		if k.Loose < 0 || k.Loose > 1 {
+			add("S12", where, "key %d is loose by %.2f, outside 0 to 1", i, k.Loose)
+		}
 		if p.Symbol {
-			break
+			continue
 		}
 		got := k.Len * k.Depth / float64(p.Strength)
 		if !slices.ContainsFunc(sceneMassPersonM2, func(want float64) bool {
@@ -1164,8 +1173,9 @@ func checkMass(where string, p Piece, add adder) {
 		}
 	}
 	for _, st := range p.States {
-		if st.Sway != 0 || st.Shards != 0 || st.Firing != nil {
-			add("S12", where, "state %s of a mass has sway, shards, or a firing part, which a line has",
+		if st.Sway != 0 || st.Shards != 0 || st.Firing != nil || st.Both {
+			add("S12", where,
+				"state %s of a mass has sway, shards, a firing part, or fire both ways, which a line has",
 				st.Kind)
 		}
 	}

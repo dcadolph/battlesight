@@ -6,7 +6,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { firingAt, firingGap, frontPoint } from './body.ts';
+import { firesBack, firingAt, firingGap, frontPoint } from './body.ts';
 import type { PieceAt } from './engine.ts';
 import type { PieceState } from './types.ts';
 
@@ -28,4 +28,9 @@ test('the left half of a line that faces west is its south half', () => {
   const st = { x: 0, y: 0, face: 180, len: 120, depth: 45 } as PieceAt;
   const half: PieceState = { ...fight, firing: [0, 0.5] };
   for (const h of [0, 0.5, 1]) assert.ok(frontPoint(st, firingAt(half, h), 8)[1] < 0);
+});
+
+test('a body back to back sends every other puff from its rear, and a plain front sends none', () => {
+  assert.deepEqual([0, 1, 2, 3].map((n) => firesBack({ ...fight, both: true }, n)), [false, true, false, true]);
+  assert.deepEqual([0, 1, 2, 3].map((n) => firesBack(fight, n)), [false, false, false, false]);
 });

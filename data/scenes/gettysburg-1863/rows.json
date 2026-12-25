@@ -14592,9 +14592,9 @@
       "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
       "part": "Part 2, Report of Col. Edward A. O'Neal",
       "page": "p. 593",
-      "url": "https://ehistory.osu.edu/books/official-records/044/0593"
+      "url": "https://archive.org/details/warofrebellionco272unit/page/593/mode/1up"
     },
-    "read": "About 2 a. m. on July 3, I was ordered to move to the left of our lines, to re-enforce General Edward Johnson, and arrived there at daylight, and was soon under a severe fire of artillery and infantry, but did not actively engage the foe until 8 a. m., when I was ordered to attack the works of the enemy, strongly posted in a long fort on the spur of the mountain ... gained a hill near the enemy's works, which it held for three hours, exposed to a murderous fire.",
+    "read": "About 2 a. m. on July 3, I was ordered to move to the left of our lines, to re-enforce General Edward Johnson, and arrived there at daylight, and was soon under a severe fire of artillery and infantry, but did not actively engage the foe until 8 a. m., when I was ordered to attack the works of the enemy, strongly posted in a log fort on the spur of the mountain ... gained a hill near the enemy's works, which it held for three hours, exposed to a murderous fire.",
     "grade": 2,
     "note": "The report gives the hours and the wait. It does not name the brigade he waited behind.",
     "role": "time",
@@ -20978,5 +20978,704 @@
     "grade": 2,
     "note": "The Library's transcription of the manuscript it holds, read whole. The full reading speaks it word for word. It differs in its punctuation from the Abraham Lincoln Online transcription the narration quotes (row cem-address-nicolay): it sets 'all men are created equal' in quotation marks and has no commas in 'of the people by the people for the people'. The words are the same.",
     "role": "claim"
+  },
+  {
+    "id": "fire-carroll-hays",
+    "battle": "gettysburg-1863",
+    "chapter": 8,
+    "piece": "Carroll's brigade and Hays's Louisiana brigade at the guns on East Cemetery Hill",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 2, about 8.30 p. m. (approximate) to about 10.20 p. m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Col. Samuel S. Carroll, commanding First Brigade, Third Division, Second Corps",
+      "page": "p. 457",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/457/mode/1up"
+    },
+    "read": "About dark, I received orders ... We found the enemy up to and some of them in among the front guns of the batteries on the road. ... it being perfectly dark, and with no guide, I had to find the enemy's line entirely by their fire. ... The firing continued until about 10.20, when they fell back out of range",
+    "grade": 2,
+    "note": "Start bracketed: 8.30 is picked, after the charge at about 8 (Ricketts p. 894; Hays, part 2, p. 480) and before Howard's 'At 9.30 p. m. the old position was resumed by the regiments of my corps'. End stated. The heavy fire was over by 9.30, then it thinned. Opponent read from both reports: Hays (part 2, p. 480-482) tells of a line that fired within 100 yards, then 'I then gave the order to fire'. Carroll does not name the brigade. Place: Ricketts's guns, then a stone wall down the slope. Hours differ: Carpenter p. 460 has the order at 7.30, Lockwood p. 463 about 8, Steinwehr p. 722 the charge at about 9, Hays back in line at about 10. Three regiments fired: 14th Indiana, 7th West Virginia, 4th Ohio. See row dk-carroll-tablet and claim group east-cemetery-time.",
+    "role": "fire",
+    "when": {
+      "day": "1863-07-02",
+      "from": "20:30",
+      "to": "22:20",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "fire-carroll-hoke",
+    "battle": "gettysburg-1863",
+    "chapter": 8,
+    "piece": "Carroll's brigade and Hoke's North Carolina brigade at the guns on East Cemetery Hill",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 2, about 8.30 p. m. (approximate) to about 10.20 p. m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Lieut. Col. Jonathan H. Lockwood, Seventh West Virginia Infantry",
+      "page": "p. 463-464",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/463/mode/1up"
+    },
+    "read": "until about 8 o'clock, at which time ... we were ordered to the right of Cemetery Hill, in support of Battery L, First New York Artillery ... charged upon the enemy, and succeeded in completely routing the entire force and driving them beyond their lines ... colonel and major of the Twenty-first North Carolina",
+    "grade": 2,
+    "note": "Opponent named: the 21st North Carolina was in Hoke's brigade. The hour of the start is picked as in row fire-carroll-hays, and Carroll (p. 457) gives the end: 'The firing continued until about 10.20'. Lockwood calls the battery L, First New York; Ricketts (p. 894) tells of the same charge on another battery there. Hoke's brigade reports (part 2, p. 484-485) say Major Tate, with part of the 6th North Carolina, took a battery and had to retire. Lockwood also names a colonel of a Seventh Virginia regiment among the prisoners, which no other report read supports.",
+    "role": "fire",
+    "when": {
+      "day": "1863-07-02",
+      "from": "20:30",
+      "to": "22:20",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "fire-weed-texans",
+    "battle": "gettysburg-1863",
+    "chapter": 6,
+    "piece": "The 140th New York of Weed's brigade and the 4th and 5th Texas on the west slope of Little Round Top",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 2, about 5 p. m. (approximate) until dark",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Brig. Gen. Kenner Garrard, Third Brigade, Second Division, Fifth Corps",
+      "page": "p. 651",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/651/mode/1up"
+    },
+    "read": "until about 4 p. m. ... came under the fire of the enemy's musketry. ... was immediately closely engaged with the enemy at short musket-range on the left slope of the ridge.",
+    "grade": 2,
+    "note": "Start bracketed: 5 is picked, after Hazlett's battery moved at about 4.30 (Hunt p. 236-237; Martin p. 659, whose page prints the 3d for the 2d) and before dark. End has no clock hour. Opponent inferred: no Union report names it. Bane, 4th Texas (part 2, p. 411), attacked there with the 5th Texas: 'Being joined by the Fifth Texas on my right, I again attempted to drive the enemy from the heights'. Rice p. 617: 'the line became again firm and unbroken' once the 140th came up. The other three regiments came later, hour unknown, and fought 'during the rest of that day' (Garrard p. 652). Law's 4th, 15th and 47th Alabama faced Vincent, not Weed.",
+    "role": "fire",
+    "when": {
+      "day": "1863-07-02",
+      "from": "17:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "fire-weed-48al",
+    "battle": "gettysburg-1863",
+    "chapter": 6,
+    "piece": "The 140th New York of Weed's brigade and the 48th Alabama of Law's brigade on Little Round Top",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 2, about 5 p. m. (approximate) until dark",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Col. James L. Sheffield, Forty-eighth Alabama Infantry",
+      "page": "p. 396",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/396/mode/1up"
+    },
+    "read": "until within about 20 paces of their line. ... Here the men opened fire on the enemy ... to a fire from the front and from the mountain on the right ... After the contest had continued for an hour and a half",
+    "grade": 2,
+    "note": "This is the row for a target drawn as Law's brigade: it stands for the 48th Alabama only. Hour picked as in row fire-weed-texans. Opponent inferred. Bane (part 2, p. 411) has the 48th Alabama join the Texans: 'being re-enforced by the Forty-eighth Alabama'. Bane also puts the 44th Alabama there. Its colonel, Perry (part 2, p. 393-394), puts it at the battery at Devil's Den. Sheffield does not name the hill or the Union regiments.",
+    "role": "fire",
+    "when": {
+      "day": "1863-07-02",
+      "from": "17:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "fire-stone-daniel",
+    "battle": "gettysburg-1863",
+    "chapter": 4,
+    "piece": "Stone's 143d and 149th Pennsylvania and Daniel's North Carolina brigade at the railroad cut by the McPherson farm",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 1, about 1.30 p. m. to about 4 p. m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Col. Roy Stone, commanding Second Brigade, Third Division, First Corps",
+      "page": "p. 329-330",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/329/mode/1up"
+    },
+    "read": "At about 1.30 p. m. the ... grand advance of the enemy's infantry began. ... Though at the longest range of our pieces, we poured a most destructive fire upon their flanks ... A heavy force was then formed in two lines parallel to the Chambersburg road, and pressed forward to ... he gave them a staggering volley",
+    "grade": 2,
+    "note": "Start stated. From 1.30 the fire is at long range, north of the road; the direct attack came after it, with no hour given. End disputed: Dana p. 335 'until about 4 p. m.', Rowley p. 313 'until nearly 4 o'clock in the afternoon', Wister p. 333 'did not retire until after 3 p. m.'. Opponent matched from both sides: Daniel (part 2, p. 566) 'engaged the enemy, very strongly posted along a railroad cut', with guns near a stone barn, and Daniel's tablet (row c-daniel-tablet) names this brigade. Not Pettigrew: Jones (part 2, p. 643) puts Brockenbrough between. The 150th Pennsylvania faced west against an unnamed brigade of Hill's corps (Dwight p. 341-342); that is not this row.",
+    "role": "fire",
+    "when": {
+      "day": "1863-07-01",
+      "from": "13:30",
+      "to": "16:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "fire-45ny-oneal",
+    "battle": "gettysburg-1863",
+    "chapter": 4,
+    "piece": "The 45th New York of Schimmelfennig's brigade (von Amsberg) and a Confederate line passing its left, read as O'Neal's",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 1, about 1.30 p. m., for up to half an hour (approximate end)",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Lieut. Col. Adolphus Dobke, Forty-fifth New York Infantry",
+      "page": "p. 734",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/734/mode/1up"
+    },
+    "read": "At about 1.30 p. m. a long line of the enemy moved on the extreme right of the First Corps, passing the left of the Forty-fifth ... at once gave fire at very short distance (50 or 100 yards) ... the whole of the enemy's line halted, gradually disappeared on the same spot where they stood",
+    "grade": 2,
+    "note": "Start stated, end picked. Opponent not named by Dobke. The name O'Neal rests on the regiment's 1902 history as design read it; that book was not opened for this row, so mark the opponent as inferred. Clock disputed: Schurz p. 728 has the deployment of the two divisions done at about 2, so Dobke's early hours run fast. Keep the order, not the minute. Dobke p. 735: under fire 'until about 4p.m.'. Only the left wing of one regiment fired, not the brigade.",
+    "role": "fire",
+    "when": {
+      "day": "1863-07-01",
+      "from": "13:30",
+      "to": "14:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "fire-doles-flank",
+    "battle": "gettysburg-1863",
+    "chapter": 4,
+    "piece": "Doles's Georgia brigade and a Union force on its right flank north of the town",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 1, about 3.45 to 4.10 p. m. (approximate)",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Brig. Gen. George Doles, commanding brigade",
+      "page": "p. 581-582",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/581/mode/1up"
+    },
+    "read": "a strong force of the enemy appeared on my right flank and rear. We changed our front to meet this force. ... We met the force on our right, attacked and routed him",
+    "grade": 2,
+    "note": "Bracketed: after a hill on Doles's left was taken at about 3.30 (p. 581) and before Howard's order to fall back, 'At 4.10 p. m.' (p. 704). Both sides fired: Peebles, 44th Georgia (part 2, p. 586), 'and began to fire upon him ... opened a severe fire upon us', at 30 or 40 yards. The Union force is NOT named in any report read. The 157th New York is the usual reading, with no report found. Mercer (part 2, p. 584) has the line drawn up only at about 4. The scene breaks the Eleventh Corps line at about three. Row fire-krzyzanowski-doles covers a different brigade of the corps, from its tablet.",
+    "role": "fire",
+    "when": {
+      "day": "1863-07-01",
+      "from": "15:45",
+      "to": "16:10",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "fire-ramseur-paul",
+    "battle": "gettysburg-1863",
+    "chapter": 4,
+    "piece": "Ramseur's brigade and Paul's brigade on Oak Ridge",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 1, about 3.30 to 4 p. m. (approximate)",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Brig. Gen. Stephen D. Ramseur, commanding brigade",
+      "page": "p. 587",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/587/mode/1up"
+    },
+    "read": "I turned the enemy's strong position in a body of woods, surrounded by a stone fence, by attacking ... on his right flank, driving him back, and getting in his rear. ... but ran off the field in confusion",
+    "grade": 2,
+    "note": "Bracketed: after Baxter was relieved, 'until after 3 p. m., at which time, the ammunition being exhausted, we were' relieved (Coulter p. 292), and before the ridge was given up. End disputed: Howard p. 704 orders the retreat at 4.10, Robinson p. 290 holds 'until nearly 5 p. m.', Paul's tablet (row u-paul-tablet) says 4. Opponent inferred: Ramseur does not name it, and Paul's brigade had taken Baxter's place. Not Baxter: that report (p. 307) says the men had 'expended our ammunition' and had gone to support a battery. Union fire: Grimes, 4th North Carolina (part 2, p. 589), met 'enfilading fire from a woods to our right'. Regiments of the brigade give 1, 2 and after 4 for going in.",
+    "role": "fire",
+    "when": {
+      "day": "1863-07-01",
+      "from": "15:30",
+      "to": "16:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "fire-tilton-kershaw",
+    "battle": "gettysburg-1863",
+    "chapter": 7,
+    "piece": "Tilton's brigade and Kershaw's 3d and 7th South Carolina at the stony hill",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 2, 4.30 p. m. to about 5.15 p. m. (approximate end)",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Col. William S. Tilton, commanding First Brigade, First Division, Fifth Corps",
+      "page": "p. 607",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/607/mode/1up"
+    },
+    "read": "At 4. 30 p. m. on July 2, the brigade, under my command, advanced to the front ... No sooner was the line formed than the foe attacked our front. ... my men behaved nobly, and twice repulsed the assailants. ... with the evident design of outflanking me.",
+    "grade": 2,
+    "note": "Start stated. End bracketed: before Byrnes, 28th Massachusetts, met the enemy on a rocky hill at 'about 5. 30 o'clock' (p. 387), if that is the same hill. Opponent inferred: no report names it. Tilton's tablet says Kershaw, and Kershaw (part 2, p. 368) sent two regiments 'so as to occupy the rocky hill and wood, and opened fire on the battery', with no word of Union infantry there. The first attack on Tilton may have been G. T. Anderson's Georgians. De Trobriand p. 520 says two Fifth Corps regiments fell back 'without engaging the enemy'; Tilton's loss of 109 (p. 608, dated the 3d on the page) says otherwise. See row wf-tilton.",
+    "role": "fire",
+    "when": {
+      "day": "1863-07-02",
+      "from": "16:30",
+      "to": "17:15",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "fire-humphreys-barksdale",
+    "battle": "gettysburg-1863",
+    "chapter": 7,
+    "piece": "Humphreys's left and Barksdale's Mississippi brigade at the Emmitsburg Road",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 2, about 5.45 p. m. (approximate)",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Col. William R. Brewster, commanding Second Brigade, Second Division, Third Corps",
+      "page": "p. 559-560",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/559/mode/1up"
+    },
+    "read": "At about 5. 30 o'clock, the Fourth Excelsior ... Up to this time we had not been engaged at all, but now the troops on our left being obliged to fall back, the enemy advanced upon us in great force, pouring into us a most terrific fire of artillery and musketry, both upon our front and left flank. Our men returned it with great effect",
+    "grade": 2,
+    "note": "Start bracketed: 5.45 is picked, after 5.30 (Brewster; R. H. Anderson, part 2, p. 614) and before Lang moved at 6 (part 2, p. 631). End: near dusk, no clock hour. Opponent named by one regiment of the division: Tripp, 11th Massachusetts of Carr's brigade (p. 549), formed to withstand 'a charge made by the enemy, led by General Barksdale, of Mississippi'. Tripp's hour for that, 3 p. m., does not fit any other report. Otherwise the match is by place. From 4 to 5.30 this line met cannon fire only: Humphreys p. 532 says the infantry 'merely made demonstrations'. Hancock p. 371 names Barksdale beside Willard's fight, which is row fire-willard-barksdale.",
+    "role": "fire",
+    "when": {
+      "day": "1863-07-02",
+      "from": "17:45",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "fire-humphreys-wilcox",
+    "battle": "gettysburg-1863",
+    "chapter": 7,
+    "piece": "Carr's brigade of Humphreys's division and Wilcox's Alabama brigade at the Emmitsburg Road",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 2, about 6 p. m. (approximate) to dusk",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Brig. Gen. Cadmus M. Wilcox, commanding brigade",
+      "page": "p. 618",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/618/mode/1up"
+    },
+    "read": "This cannonading continued until 6.20 p. m., when McLaws' troops advanced to the attack. ... my men advanced to the road, in which ... infantry in line of battle were formed. A brisk musketry fight for a few minutes followed",
+    "grade": 2,
+    "note": "Hours differ: Lang (part 2, p. 631) has Wilcox moving at 6, Wilcox after 6.20, R. H. Anderson (part 2, p. 614) has McLaws at 5.30. 6 is used. End: Humphreys p. 533, 'It was now near dusk'; no clock hour. Opponent by place: Wilcox does not name Carr, and Humphreys p. 533 says only that the enemy 'now advanced on my whole front'. Both sides fired: Humphreys p. 533, 'My infantry now engaged the enemy's'.",
+    "role": "fire",
+    "when": {
+      "day": "1863-07-02",
+      "from": "18:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "fire-humphreys-lang",
+    "battle": "gettysburg-1863",
+    "chapter": 7,
+    "piece": "Brewster's brigade of Humphreys's division and Perry's Florida brigade under Lang",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 2, 6 p. m. to dusk",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Col. David Lang, commanding Perry's brigade",
+      "page": "p. 631",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/631/mode/1up"
+    },
+    "read": "At 6 p. m., General Wilcox having begun to advance, I moved forward, being met at the crest of the first hill with a murderous fire of grape, canister, and musketry. ... the men opened a galling fire upon them",
+    "grade": 2,
+    "note": "Start stated. End: dusk, no clock hour; Brewster was relieved soon after sunset (p. 559-560). Opponent named: Brewster took 'the colors of the Eighth Florida Regiment', and Humphreys p. 533 names the same flag. The Florida regiments were Perry's brigade, led by Lang that day.",
+    "role": "fire",
+    "when": {
+      "day": "1863-07-02",
+      "from": "18:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "fire-detrobriand-anderson-wall",
+    "battle": "gettysburg-1863",
+    "chapter": 7,
+    "piece": "The 17th Maine of De Trobriand's brigade and G. T. Anderson's Georgia brigade at the stone wall by the Wheatfield",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 2, about 4 p. m., end unknown",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Lieut. Col. Charles B. Merrill, Seventeenth Maine Infantry",
+      "page": "p. 522",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/522/mode/1up"
+    },
+    "read": "About 4 p. m. ... our line was formed behind a stone wall, which afforded a strong position. We opened fire upon the enemy, then within 100 yards of us. ... The ground was hotly contested",
+    "grade": 2,
+    "note": "Start stated, end unknown. Opponent inferred: neither side names the other. White, for G. T. Anderson's brigade (part 2, p. 397), drove the enemy 'from a stone fence running diagonally with the line of battle', and Hillyer, 9th Georgia (part 2, p. 399), was in at about 4 with 'for nearly an hour and a half no support on its left'. The 3d Arkansas may have been at the wall too. Not Kershaw, who describes no fight with these regiments. This hour is in the span of the chapter before this one (sickles-round-tops).",
+    "role": "fire",
+    "when": {
+      "day": "1863-07-02",
+      "from": "16:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "fire-detrobriand-anderson",
+    "battle": "gettysburg-1863",
+    "chapter": 7,
+    "piece": "De Trobriand's 110th Pennsylvania and 5th Michigan and G. T. Anderson's Georgia brigade at the ravine by the Wheatfield",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 2, 4 p. m. to 6 p. m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Maj. Isaac Rogers, One hundred and tenth Pennsylvania Infantry",
+      "page": "p. 528",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/528/mode/1up"
+    },
+    "read": "the general engagement commenced at 4 p. m. ... The battle continued with a determination on both sides to conquer or die until 6 p. m., when the enemy in our front fell back",
+    "grade": 2,
+    "note": "Start and end stated. Pulford, 5th Michigan (p. 525): 'I opened fire from the battalion reserve about 4. 30 p. m. ... We continued firing until 6. 30 p. m.'. Place: De Trobriand p. 520, 'in a wood commanding a narrow ravine, which the enemy attempted in vain to cross under our fire'. Opponent inferred from the ravine and the hour: White, for G. T. Anderson's brigade (part 2, p. 397), tells of a severe conflict of half an hour in the ravine. Not Kershaw. The 40th New York was at the gorge by Devil's Den, and the 3d Michigan met skirmishers near the orchard: neither belongs to this row. The scene sends the brigade off before 6.",
+    "role": "fire",
+    "when": {
+      "day": "1863-07-02",
+      "from": "16:00",
+      "to": "18:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "fire-steuart-kane-first",
+    "battle": "gettysburg-1863",
+    "chapter": 8,
+    "piece": "Steuart's brigade fires on Kane's brigade coming back to the works on Culp's Hill",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 2, after 9 p. m. and before about 11 p. m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Brig. Gen. John W. Geary, commanding Second Division, Twelfth Corps",
+      "page": "p. 827",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/827/mode/1up"
+    },
+    "read": "At 9 p. m. I ordered Kane's brigade to return ... when within 200 yards of the breastworks, Kane's brigade was met by a sharp fire ... the brigade was withdrawn to the turnpike",
+    "grade": 2,
+    "note": "One volley, one way. Bracketed: after Geary's order at 9 and before the last volley at about 11 (row fire-steuart-kane-second). Kane did not answer: Kane p. 847, 'ordered not to reply', and Rickards p. 851, 'I gave the order for my men not to fire'. Rickards has the fire come 'from behind a stone wall, at a distance of 25 paces', and more of it when he called out. Shooter inferred by place: the reports say the enemy, or thought it was Greene. Steuart (part 2, p. 510) stood between the captured breastwork and a stone wall. The 10th Virginia is the likeliest regiment. Steuart's report of two regiments that came out of the woods and fired is not to be given to Kane. Other clocks for the return: rows dk-geary-kane-back and dk-greene-kane.",
+    "role": "fire",
+    "side": "c",
+    "when": {
+      "day": "1863-07-02",
+      "from": "21:00",
+      "to": "23:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "fire-steuart-kane-second",
+    "battle": "gettysburg-1863",
+    "chapter": 8,
+    "piece": "Steuart's brigade fires on the 111th Pennsylvania of Kane's brigade in the trenches on Culp's Hill",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 2, about 11 p. m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Lieut. Col. Thomas M. Walker, One hundred and eleventh Pennsylvania Infantry",
+      "page": "p. 854",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/854/mode/1up"
+    },
+    "read": "At about 11 o'clock ... we received a volley from the hill, not over 6 rods from our flank and rear. ... ascertained positively that the hill and works on the right were occupied by the rebels",
+    "grade": 2,
+    "note": "One volley, one way. Hour stated. No reply is reported. Shooter inferred by place, as in row fire-steuart-kane-first. Geary p. 827 has a second volley as the brigade passed Greene's right, 'again met with a volley', and Kane p. 847 has the same: it may be this one or one more. The only Union fire in the brigade that night is in Gimber, 109th Pennsylvania (p. 853): 'exchanging occasional shots with the enemy'. Steuart (part 2, p. 511) rested from about 11 p. m. till about daylight.",
+    "role": "fire",
+    "side": "c",
+    "when": {
+      "day": "1863-07-02",
+      "from": "23:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "fire-kane-steuart-three",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Kane's brigade and Steuart's brigade exchange fire before daylight on Culp's Hill",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 3, 3 a. m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Col. William Rickards, jr., Twenty-ninth Pennsylvania Infantry",
+      "page": "p. 852",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/852/mode/1up"
+    },
+    "read": "At 3 a. m. of the 3d ... they opened fire on us, extending entirely across our front ... The fire was returned with spirit by our brigade, and the enemy soon ceased firing",
+    "grade": 2,
+    "note": "A short exchange both ways. Hour stated. Opponent by place, and Rickards names Steuart's brigade in the last charge the same morning. The scene opens at first light, after this hour.",
+    "role": "fire",
+    "when": {
+      "day": "1863-07-03",
+      "from": "03:00",
+      "to": "03:30",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "fire-kane-steuart-morning",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Kane's brigade and Steuart's brigade on the lower hill, Culp's Hill",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 3, 3.30 a. m. to about 10.30 a. m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Brig. Gen. Thomas L. Kane, Second Brigade, Second Division, Twelfth Corps",
+      "page": "p. 847",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/847/mode/1up"
+    },
+    "read": "The attack in force upon us commenced at 3.30 a. m., July 3. ... kept up a fire of unintermitting strength for seven hours, until about 10.30 o'clock ... Their advance was Steuart's brigade, of Johnson's division.",
+    "grade": 2,
+    "note": "Start, end and opponent stated. Rickards p. 852 also names Steuart: 'About 10.30 a. m. the enemy advanced to charge us, Steuart's brigade leading.' Kane says the front was Johnson's division followed by Rodes's, so Steuart was not the only brigade firing. Geary (row cul-kane-line) has the last charge at 10.25. See claim groups culps-morning-start and culps-morning-end.",
+    "role": "fire",
+    "when": {
+      "day": "1863-07-03",
+      "from": "03:30",
+      "to": "10:30",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "fire-smith-guns",
+    "battle": "gettysburg-1863",
+    "chapter": 6,
+    "piece": "Smith's 4th New York battery above Devil's Den and the Confederate guns to its right and front",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 2, about 2.30 p. m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Capt. James E. Smith, Fourth New York Battery",
+      "page": "p. 588",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/588/mode/1up"
+    },
+    "read": "the enemy opened fire on my right and front from several guns ... to return their fire, which order I complied with. ... about 1,400 yards distant. A spirited duel immediately began between this battery and my own, lasting nearly twenty minutes",
+    "grade": 2,
+    "note": "Hour stated on the same page: 'About 2.30 p. m.'. The enemy battery is not named and has no sourced point: six light 12-pounders in a field near the Emmitsburg Road. It is not Reilly, whose guns were mixed and whose tablet says 4. Randolph p. 582 has a rebel battery placed at about 2 near the Fairfield and Emmitsburg roads and says Smith's fire 'silenced them for a time'. Birney p. 483 has Smith open '(say at 3.30 p. m.)'. See rows rt-smith-battery and rt-smith-report.",
+    "role": "fire",
+    "side": "u",
+    "when": {
+      "day": "1863-07-02",
+      "from": "14:30",
+      "to": "15:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "fire-smith-infantry",
+    "battle": "gettysburg-1863",
+    "chapter": 6,
+    "piece": "Smith's 4th New York battery above Devil's Den and Hood's infantry",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 2, from the advance of the infantry to just after 5 p. m. (approximate)",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Capt. James E. Smith, Fourth New York Battery",
+      "page": "p. 588",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/588/mode/1up"
+    },
+    "read": "I directed my fire upon the infantry. ... I used case shot upon the advancing column until it entered the woods, when I fired shell until they emerged from the woods on my left flank, in line of battle 300 yards distant; then I used canister with little effect",
+    "grade": 2,
+    "note": "Start: the scene's own hour for Hood's advance, about 4. Randolph p. 583 has it earlier, 'Shortly after 3 p. m.'. End bracketed: 5.15 is picked, just after Waddell, 20th Georgia (part 2, p. 426), 'About 5 p. m.' went in, with the hill carried in fifteen minutes. Smith names Anderson's brigade. The men who claim the hill or its guns are the 1st Texas, 20th Georgia and 44th Alabama, so the target is Robertson and Benning, not Anderson. Smith stopped the hill guns when the 4th Maine moved in front of them.",
+    "role": "fire",
+    "side": "u",
+    "when": {
+      "day": "1863-07-02",
+      "from": "16:00",
+      "to": "17:15",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "fire-smith-rear",
+    "battle": "gettysburg-1863",
+    "chapter": 6,
+    "piece": "The rear section of Smith's battery fires down the gorge below Devil's Den",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 2, after the guns on the hill stopped, hour unknown",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Capt. James E. Smith, Fourth New York Battery",
+      "page": "p. 589",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/589/mode/1up"
+    },
+    "read": "I then went to the rear, and opened that section of guns, firing obliquely through the gully, doing good execution.",
+    "grade": 2,
+    "note": "No hour, so this row cannot carry musket fire, and a gun beat drawn from it is approximate. Order is certain: after the hill guns stopped, before the 40th New York and 6th New Jersey fell back. Section marker in row rt-smith-battery.",
+    "role": "fire",
+    "side": "u",
+    "when": {
+      "day": "1863-07-02",
+      "part": "afternoon",
+      "precision": "part"
+    }
+  },
+  {
+    "id": "fire-reilly-guns",
+    "battle": "gettysburg-1863",
+    "chapter": 6,
+    "piece": "Reilly's battery and the Union guns on the far left",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 2, afternoon and evening",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Maj. M. W. Henry, commanding artillery battalion",
+      "page": "p. 428",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/428/mode/1up"
+    },
+    "read": "took position in the afternoon on the right of our line, and engaged the enemy's artillery with two batteries, Captains [James] Reilly and [A. C.] Latham. ... During the evening, one 3-inch rifle belonging to Captain Reilly's battery burst.",
+    "grade": 2,
+    "note": "The clock hour, 4 p. m. until night, comes only from the battery's tablet (row rt-reilly). Target inferred: no report names the Union battery. Smith's is the nearest, and Henry's battalion brought off three 10-pounder Parrott rifles that night, the kind and number Smith left. Ward p. 493 has the guns above Devil's Den answered 'from a battery near the Emmitsburg road', not named.",
+    "role": "fire",
+    "side": "c",
+    "when": {
+      "day": "1863-07-02",
+      "from": "16:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "fire-calef-north-column",
+    "battle": "gettysburg-1863",
+    "chapter": 3,
+    "piece": "Calef's right section, north of the Chambersburg Pike, and the head of the Confederate column on the pike",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 1, about 8.30 a. m. (approximate)",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Lieut. John H. Calef, Battery A, Second U. S. Artillery",
+      "page": "p. 1031",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/1031/mode/1up"
+    },
+    "read": "Lieutenant Roder now fired the first gun ... on the head of a column of rebel ... cavalry advancing on the right of the road.",
+    "grade": 2,
+    "note": "Bracketed between 8 and 9: Gamble p. 934 had word of the column at 'About 8 o'clock on the morning of the 1st instant', and Buford p. 927 has the attack between 8 and 9. Target inferred: no Confederate report has cavalry there. It was the front of Heth's division. Gamble p. 934: 'our artillery opened on the enemy's advancing column'. Do not aim it at Davis's infantry before Davis is in line. South of the road is row fire-calef-guns.",
+    "role": "fire",
+    "side": "u",
+    "when": {
+      "day": "1863-07-01",
+      "from": "08:30",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "fire-calef-north-pegram",
+    "battle": "gettysburg-1863",
+    "chapter": 3,
+    "piece": "Calef's right section and the Confederate guns on both sides of the Chambersburg Pike",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 1, after 8.30 a. m. to about 10.15 a. m. (approximate)",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Lieut. John H. Calef, Battery A, Second U. S. Artillery",
+      "page": "p. 1031",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/1031/mode/1up"
+    },
+    "read": "Two of the enemy's batteries, one on each side of the road, now opened on my guns near the road. ... held our position until the arrival of the ... First Corps.",
+    "grade": 2,
+    "note": "Bracketed: the end is after the First Corps came up, 'at about 10 a. m.' (Wadsworth p. 265), and before Hall, who took this spot, opened 'We opened upon this battery with shot and shell at 10.45' (p. 359). Opponent matched by place: Brunson, for Pegram's battalion (part 2, p. 677-678), was 'on the right and left of the pike, a mile distant from Gettysburg' and fired on the Union batteries. Calef does not name it.",
+    "role": "fire",
+    "when": {
+      "day": "1863-07-01",
+      "from": "08:30",
+      "to": "10:15",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "fire-calef-canister",
+    "battle": "gettysburg-1863",
+    "chapter": 3,
+    "piece": "One gun of Calef's battery fires canister along a ditch held by Confederate infantry",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 1, about 11 a. m. (approximate)",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Lieut. John H. Calef, Battery A, Second U. S. Artillery",
+      "page": "p. 1031",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/1031/mode/1up"
+    },
+    "read": "General Buford sent for a piece to enfilade a ditch occupied by the enemy. ... took his right piece to the spot, and opened with canister, which had the effect of driving the enemy in great confusion.",
+    "grade": 2,
+    "note": "No hour in the report. 11 is picked: it came after the battery had pulled out and refilled its chests, so after row fire-calef-north-pegram. The ditch is taken to be the unfinished railroad cut and the men to be Davis's. Both are inferred.",
+    "role": "fire",
+    "side": "u",
+    "when": {
+      "day": "1863-07-01",
+      "from": "11:00",
+      "precision": "hour"
+    }
+  },
+  {
+    "id": "fire-oneal-greene",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "O'Neal's Alabama brigade and Greene's line on the upper hill, Culp's Hill",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 3, 8 a. m. to about 11 a. m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 2, Report of Col. Edward A. O'Neal, commanding Rodes' brigade",
+      "page": "p. 593",
+      "url": "https://archive.org/details/warofrebellionco272unit/page/593/mode/1up"
+    },
+    "read": "did not actively engage the foe until 8 a. m. , when I was ordered to attack the works of the enemy, strongly posted in a log fort on the spur of the mountain. ... near the enemy's works, which it held for three hours ... Officers and men fought bravely, and held their ground",
+    "grade": 2,
+    "note": "Start stated, and Pickens, 12th Alabama (part 2, p. 601), gives the same hours. End is 8 plus three hours. Battle, 3d Alabama (part 2, p. 595), differs: 'At 4.30 a. m. I advanced, and attacked the enemy in strong position. A furious combat continued until 11 o'clock'. Greene p. 857 has the enemy gone at 10.30. Geary p. 829 fits: 'About 8 a. m. the enemy redoubled their efforts'. Opponent inferred: Greene's line and the regiments that relieved it in turn. Greene p. 858 has Johnson 're-enforced by Rodes' division on the 3d'. Before 8 the brigade is under fire and does not fire back. Exact place unknown, see row cul-oneal-wait.",
+    "role": "fire",
+    "when": {
+      "day": "1863-07-03",
+      "from": "08:00",
+      "to": "11:00",
+      "precision": "hour"
+    }
   }
 ]

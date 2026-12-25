@@ -12945,7 +12945,7 @@
               "row": "wf-humphreys-tablet"
             },
             {
-              "t": 78500,
+              "t": 75000,
               "lat": 39.8074,
               "lon": -77.2418,
               "face": 120,
@@ -12955,7 +12955,7 @@
               "ease": "linear"
             },
             {
-              "t": 86900,
+              "t": 82400,
               "lat": 39.8043,
               "lon": -77.2358,
               "face": 180,
@@ -12965,7 +12965,7 @@
               "ease": "linear"
             },
             {
-              "t": 87600,
+              "t": 83100,
               "lat": 39.8043,
               "lon": -77.2358,
               "face": 180,
@@ -13542,7 +13542,7 @@
               "row": "wf-hancock-gap"
             },
             {
-              "t": 78000,
+              "t": 76800,
               "lat": 39.8058,
               "lon": -77.2394,
               "face": 200,
@@ -13552,7 +13552,7 @@
               "ease": "march"
             },
             {
-              "t": 81000,
+              "t": 78700,
               "lat": 39.8053,
               "lon": -77.2424,
               "face": 195,
@@ -13562,7 +13562,7 @@
               "ease": "march"
             },
             {
-              "t": 85900,
+              "t": 79000,
               "lat": 39.8053,
               "lon": -77.2424,
               "face": 195,
@@ -13571,7 +13571,7 @@
               "row": "wf-willard-swale"
             },
             {
-              "t": 88900,
+              "t": 80900,
               "lat": 39.806,
               "lon": -77.2396,
               "face": 195,
@@ -13613,7 +13613,7 @@
           "states": [
             {
               "kind": "fight",
-              "from": 77500,
+              "from": 76300,
               "to": 85900,
               "row": "wf-willard-tablet"
             }
@@ -14061,7 +14061,7 @@
               "ease": "march"
             },
             {
-              "t": 78000,
+              "t": 76800,
               "lat": 39.8046,
               "lon": -77.2412,
               "face": 28,
@@ -14070,7 +14070,7 @@
               "row": "wf-barksdale-monument"
             },
             {
-              "t": 81000,
+              "t": 78800,
               "lat": 39.8043,
               "lon": -77.2446,
               "face": 28,
@@ -14109,12 +14109,12 @@
             {
               "kind": "fight",
               "from": 69300,
-              "to": 81000,
+              "to": 78800,
               "row": "wf-willard-tablet"
             },
             {
               "kind": "waver",
-              "from": 81000,
+              "from": 78800,
               "to": 109100,
               "ramp": 1000,
               "stragglers": true,
@@ -14128,7 +14128,7 @@
             ],
             [
               66300,
-              80500
+              81500
             ]
           ]
         },
@@ -14900,11 +14900,11 @@
             39.8064073,
             -77.2390972
           ],
-          "t": 79500,
+          "t": 80600,
           "label": "Willard killed",
           "labels": [
             [
-              79500,
+              80600,
               85900
             ]
           ],
@@ -14921,11 +14921,11 @@
             39.8049,
             -77.2416
           ],
-          "t": 80700,
+          "t": 81700,
           "label": "Barksdale falls",
           "labels": [
             [
-              80700,
+              81700,
               86900
             ]
           ],
@@ -15056,7 +15056,7 @@
           "weapon": "musket",
           "piece": "willard",
           "target": "barksdale",
-          "from": 77500,
+          "from": 76300,
           "ms": 3500,
           "row": "fire-willard-barksdale"
         },
@@ -15093,7 +15093,16 @@
           "piece": "humphreys",
           "target": "wilcox",
           "from": 78500,
-          "ms": 8400,
+          "ms": 1900,
+          "row": "fire-humphreys-wilcox"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "humphreys",
+          "target": "wilcox",
+          "from": 85500,
+          "ms": 1400,
           "row": "fire-humphreys-wilcox"
         },
         {

@@ -183,7 +183,7 @@
    "id": "the-camp",
    "day": "January 22",
    "title": "The Camp",
-   "kicker": "Isandlwana · January 11 to 22, 1879",
+   "kicker": "Isandlwana · January 9 to 22, 1879",
    "frame": [
     -28.354,
     30.66
@@ -2773,7 +2773,7 @@
      ]
     }
    ],
-   "note": "The routes on the far view join places the accounts name, and the lines between them are ours. The bodies in the near views are drawn by size. The two troops of horsemen near the Zulu army are drawn deeper, so that they show. The Zulus on the hills at nine are ten figures, and the number is ours. The account says a small number. The sizes show which regiments were bigger, by one Zulu deserter's list. They do not add up to a count. The ground was surveyed in November 1879. The places of the units were presumably put in from reports. Streams and track as sketched on the 1879 survey. Some streams on the survey do not fit the ground as measured today and are left out. One tent mark is not one tent. The British sums are ours: about 1,170 men were left in camp and about 508 came with Durnford, by one historian's list. By the same list rather more than half were African. Where the companies stood that morning, and the way Chelmsford left, are ours. Durnford's fifth troop, which went back to his wagons, and his rockets are not drawn, nor are the cattle. The uMbonambi warrior spoke to Bertram Mitford through an interpreter. Another Zulu account and the official account also give the moon as the reason.",
+   "note": "The routes on the far view join places the accounts name, and the lines between them are ours. The Zulu army moved again on January 21, into the valley where it was found. The bodies in the near views are drawn by size. The two troops of horsemen near the Zulu army are drawn deeper, so that they show. The Zulus on the hills at nine are ten figures, and the number is ours. The account says a small number. The sizes show which regiments were bigger, by one Zulu deserter's list. They do not add up to a count. The ground was surveyed in November 1879. The places of the units were presumably put in from reports. Streams and track as sketched on the 1879 survey. Some streams on the survey do not fit the ground as measured today and are left out. One tent mark is not one tent. The British sums are ours: about 1,170 men were left in camp and about 508 came with Durnford, by one historian's list. By the same list rather more than half were African. Where the companies stood that morning, and the way Chelmsford left, are ours. Durnford's fifth troop, which went back to his wagons, and his rockets are not drawn, nor are the cattle. The uMbonambi warrior spoke to Bertram Mitford through an interpreter. Another Zulu account and the official account also give the moon as the reason.",
    "camera": {
     "views": {
      "open": {
@@ -3122,6 +3122,15 @@
        ],
        "t": 6169,
        "row": "p-british-rorkes-drift"
+      },
+      {
+       "name": "Rorke's Drift",
+       "at": [
+        -28.3579293,
+        30.536453
+       ],
+       "t": 12355,
+       "row": "p-british-halt"
       },
       {
        "name": "Isandlwana",
@@ -10797,7 +10806,7 @@
      "ruling": "The row has smoke over the camp. Where it lies is ours."
     }
    ],
-   "note": "Sources disagree. The official account has the Native Contingent run and leave a gap. A later study has the whole line overrun as it was ordered back, and the chapter follows the witness who heard the order. That they stepped back toward the tents is ours, and so are the gaps. The sun was partly covered from 1:13 to 3:54 p.m., and most of all, a little over half, at 2:39 p.m., after the camp had fallen by the official times. Ian Knight names the chief who was shot as Mkhosana Biyela. That it was Captain Younghusband's men who shouted and charged is Bertram Mitford's reading of the warrior's words. The counts of the dead are estimates. The British took the king captive in August. How each regiment moved through the camp is drawn by us from the accounts. Where each knot of men stood and the way down to the river after the ravine are ours. The routes on the far view join places the accounts name, and the lines between them are ours. The official account has the reserve go to Rorke's Drift by the west of the hill. The sizes show which regiments were bigger, by one Zulu deserter's list. They do not add up to a count. The ground was surveyed in November 1879. The places of the units were presumably put in from reports. Durnford's line is moved 46 meters from its place on the survey, into the gully where the accounts put it. Streams and track as sketched on the 1879 survey. Some streams on the survey do not fit the ground as measured today and are left out. One tent mark is not one tent. On the way to the river, one figure is not one person. ",
+   "note": "Sources disagree. The official account has the Native Contingent run and leave a gap. A later study has the whole line overrun as it was ordered back, and the chapter follows the witness who heard the order. That they stepped back toward the tents is ours, and so are the gaps. The sun was partly covered from 1:13 to 3:54 p.m., and most of all, a little over half, at 2:39 p.m., after the camp had fallen by the official times. Ian Knight names the chief who was shot as Mkhosana Biyela. That it was Captain Younghusband's men who shouted and charged is Bertram Mitford's reading of the warrior's words. The counts of the dead are estimates. The British took the king captive in August. How each regiment moved through the camp is drawn by us from the accounts. Where each knot of men stood and the way down to the river after the ravine are ours. The routes on the far view join places the accounts name, and the lines between them are ours. The July line starts at Fort Evelyn, a camp on the march and not its beginning. The official account has the reserve go to Rorke's Drift by the west of the hill. The sizes show which regiments were bigger, by one Zulu deserter's list. They do not add up to a count. The ground was surveyed in November 1879. The places of the units were presumably put in from reports. Durnford's line is moved 46 meters from its place on the survey, into the gully where the accounts put it. Streams and track as sketched on the 1879 survey. Some streams on the survey do not fit the ground as measured today and are left out. One tent mark is not one tent. On the way to the river, one figure is not one person. ",
    "camera": {
     "views": {
      "open": {

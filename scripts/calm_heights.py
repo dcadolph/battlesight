@@ -10,7 +10,8 @@ within NOISE_M, the slope is the ground. Where they leave it by more, on a hill 
 stay. The map keeps a slope in coarse steps, and ground that is nearly level flips between two of them in
 hard-edged patches, so the evened ground takes a fine grain, which blends the steps. A scene names the
 folder in its heights field, and its credit says the flat ground was evened. The folder holds every zoom
-the stage reads: the field at zoom 14, and a wider and wider ground above it.
+the stage reads: the field at zoom 14, and a wider and wider ground above it. Its tiles.json lists them, so
+the stage never asks for one that is not there.
 
 A field by the sea takes the place of open water too. The sea stays level, and every low place behind
 the shore, a marsh or a modern salt pan, stands just over it, so the shore draws as one clean line. The
@@ -21,6 +22,7 @@ It needs numpy and Pillow, and prints how far the ground moved:
     python3 scripts/calm_heights.py WEST SOUTH EAST NORTH web/public/scenes/<battle id>/heights \\
         [SEA_LAT SEA_LON]
 """
+import json
 import math
 import sys
 from pathlib import Path
@@ -135,8 +137,19 @@ def tiles(box, zoom):
     return max(left - out, 0), max(top - up, 0), min(right + over, last), min(foot + down, last)
 
 
+def list_tiles(out):
+    """Writes the list of the tiles a folder holds: for each zoom the first and last column and row, as west,
+    north, east, and south."""
+    boxes = {}
+    for zoom in sorted(int(p.name) for p in out.iterdir() if p.is_dir()):
+        held = [(int(p.parent.name), int(p.stem)) for p in (out / str(zoom)).glob('*/*.png')]
+        across, down = zip(*held)
+        boxes[zoom] = [min(across), min(down), max(across), max(down)]
+    (out / 'tiles.json').write_text(json.dumps(boxes) + '\n')
+
+
 def main(argv):
-    """Writes the folder's tiles and prints how far the ground moved."""
+    """Writes the folder's tiles and their list, and prints how far the ground moved."""
     if len(argv) not in (6, 8):
         sys.exit(__doc__)
     box, out, sea = tuple(map(float, argv[1:5])), Path(argv[5]), tuple(map(float, argv[6:]))
@@ -158,6 +171,7 @@ def main(argv):
                 path.parent.mkdir(parents=True, exist_ok=True)
                 encode(kept[r:r + 256, c:c + 256]).save(path, optimize=True)
                 wrote += 1
+    list_tiles(out)
     moved = np.abs(evened - ground.grid)[ground.grid > SHORE_M]
     print(f'{wrote} tiles; at zoom {DEEPEST} the ground moved {np.median(moved):.2f} m or less over half of it, '
           f'{np.percentile(moved, 99):.2f} m or less over 99 parts in 100, and {moved.max():.2f} m at most')

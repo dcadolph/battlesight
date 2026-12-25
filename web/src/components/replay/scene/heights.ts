@@ -4,6 +4,9 @@
 // missing height takes the mean of the good heights beside it, spreading in from the patch's edge.
 // A patch that reaches sea level looks like ground to that rule, so the few such tiles load from the
 // site's own mended copies. The mending is pure, so the checks run it on bare pixels.
+//
+// A battle with its own height tiles holds only the ones near its field, and lists them. A tile it does
+// not hold is turned down here with no request, and the map keeps drawing the wider tile over it.
 
 import type maplibregl from 'maplibre-gl';
 
@@ -36,6 +39,23 @@ export const MENDED_TILES: ReadonlySet<string> = new Set([
 export function ownTile(url: string): string | null {
   const m = /\/elevation-tiles-prod\/terrarium\/(\d+\/\d+\/\d+)\.png$/.exec(url);
   return m && MENDED_TILES.has(m[1]) ? `/heights/${m[1]}.png` : null;
+}
+
+/** TileBoxes lists the tiles a battle's own folder holds, by zoom: the first and last column and row, as
+ * west, north, east, south. */
+export type TileBoxes = Record<string, [number, number, number, number]>;
+
+/** ownFolder returns the folder a battle's own height tile lies in, or null when the address is not one of
+ * a battle's own. */
+export function ownFolder(url: string): string | null {
+  const m = /^(.*\/scenes\/[^/]+\/.+)\/\d+\/\d+\/\d+\.png$/.exec(url);
+  return m && m[1];
+}
+
+/** holds reports whether a folder with these boxes has a tile, given as its zoom, column, and row. */
+export function holds(boxes: TileBoxes, [z, x, y]: [number, number, number]): boolean {
+  const b = boxes[z];
+  return !!b && x >= b[0] && y >= b[1] && x <= b[2] && y <= b[3];
 }
 
 /** heightRange returns the heights that count on a ground, lowest and highest, in meters. */
@@ -233,13 +253,34 @@ export function mendHeights(px: Uint8ClampedArray, w: number, h: number, lo: num
 /** registered is true once the mender's protocol is added to the map library. */
 let registered = false;
 
+/** NoTile is the error for a tile the folder does not hold. The map takes its status as a tile that is
+ * not there, draws the wider one in its place, and reports nothing. */
+class NoTile extends Error {
+  readonly status = 404;
+}
+
+/** folders holds the tile list of each folder read so far. */
+const folders = new Map<string, Promise<TileBoxes | null>>();
+
+/** boxesOf returns a folder's tile list, read once. It is null when the list does not load, and then every
+ * tile is asked for. */
+function boxesOf(folder: string): Promise<TileBoxes | null> {
+  const known = folders.get(folder);
+  if (known) return known;
+  const read = fetch(`${folder}/tiles.json`).then((r) => (r.ok ? (r.json() as Promise<TileBoxes>) : null)).catch(() => null);
+  folders.set(folder, read);
+  return read;
+}
+
 /** loadTile loads a height tile through the mender. It comes back as it was when every height counts,
  * and mended otherwise, a patch with no good height beside it at the ground's low. With after, the
  * pixels pass through that too, which reports whether it changed them. */
 async function loadTile(address: string, signal: AbortSignal, after?: (px: Uint8ClampedArray, w: number, h: number) => boolean): Promise<{ data: ImageBitmap }> {
   const at = parseMendedURL(address);
   if (!at) throw new Error(`not a mended tile address: ${address}`);
-  const url = ownTile(at.url) ?? at.url;
+  const url = ownTile(at.url) ?? at.url, folder = ownFolder(url), tile = tileAt(url);
+  const boxes = folder && (await boxesOf(folder));
+  if (boxes && tile && !holds(boxes, tile)) throw new NoTile(`no height tile: ${url}`);
   const r = await fetch(url, { signal });
   if (!r.ok) throw new Error(`height tile ${r.status}: ${url}`);
   const img = await createImageBitmap(await r.blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });

@@ -2,10 +2,11 @@
 // a corrupt patch is filled from the good heights around it.
 
 import assert from 'node:assert/strict';
-import { readdirSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { cragBox, cragURL, HEIGHT_SLACK_M, heightRange, mendedURL, mendHeights, MENDED_TILES, ownTile, parseCragURL, parseMendedURL, SKIRT_M, standAlone } from './heights.ts';
+import { cragBox, cragURL, HEIGHT_SLACK_M, heightRange, holds, mendedURL, mendHeights, MENDED_TILES, ownFolder, ownTile, parseCragURL, parseMendedURL, SKIRT_M, standAlone } from './heights.ts';
+import type { TileBoxes } from './heights.ts';
 import type { Crag } from './types';
 
 /** tile returns Terrarium RGBA bytes for rows of heights. */
@@ -88,6 +89,34 @@ test('every mended tile listed is on the site, and every one on the site is list
   const dir = new URL('../../../../public/heights/', import.meta.url);
   const files = readdirSync(dir, { recursive: true }).map(String).filter((f) => f.endsWith('.png')).map((f) => f.slice(0, -4));
   assert.deepEqual(files.sort(), [...MENDED_TILES].sort());
+});
+
+test("a battle's own tile names its folder, and a shared or a mended one does not", () => {
+  assert.equal(ownFolder('https://example.com/scenes/omaha-1944/heights/13/2322/3111.png'), 'https://example.com/scenes/omaha-1944/heights');
+  assert.equal(ownFolder('https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2322/3111.png'), null);
+  assert.equal(ownFolder('/heights/13/2322/3111.png'), null);
+});
+
+test('a folder holds the tiles inside its boxes and no other', () => {
+  const boxes: TileBoxes = { 9: [277, 190, 280, 192] };
+  for (const at of [[9, 277, 190], [9, 280, 192], [9, 278, 191]] as const) assert.ok(holds(boxes, [...at]), `${at}`);
+  for (const at of [[9, 276, 190], [9, 281, 191], [9, 278, 189], [9, 278, 193], [10, 278, 191]] as const) assert.ok(!holds(boxes, [...at]), `${at}`);
+});
+
+test("every battle's own height tiles are the ones its folder lists", () => {
+  const scenes = new URL('../../../../public/scenes/', import.meta.url);
+  const dirs = readdirSync(scenes).map((b) => new URL(`${b}/heights/`, scenes)).filter((d) => existsSync(d));
+  assert.ok(dirs.length >= 2);
+  for (const dir of dirs) {
+    const boxes = JSON.parse(readFileSync(new URL('tiles.json', dir), 'utf8')) as TileBoxes;
+    const listed = Object.entries(boxes).flatMap(([z, [west, north, east, south]]) => {
+      const out: string[] = [];
+      for (let x = west; x <= east; x++) for (let y = north; y <= south; y++) out.push(`${z}/${x}/${y}`);
+      return out;
+    });
+    const files = readdirSync(dir, { recursive: true }).map(String).filter((f) => f.endsWith('.png')).map((f) => f.slice(0, -4));
+    assert.deepEqual(files.sort(), listed.sort(), dir.pathname);
+  }
 });
 
 test('a crag stands alone on flat ground at its foot', () => {

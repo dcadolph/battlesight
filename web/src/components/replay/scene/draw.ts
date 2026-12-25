@@ -160,6 +160,8 @@ const EVENT_RANK = 3;
 const FALLEN_ROOM_PX = 12;
 /** PLACE_RANK is a place name's rank while no sentence says it, under every other name's. */
 const PLACE_RANK = 1;
+/** PLACE_FADE_MS is how long a place name takes to come or go at the ends of its windows. */
+const PLACE_FADE_MS = 300;
 /** isPlace reports whether a rank is a place name's, which keeps off every unit. */
 const isPlace = (rank: number): boolean => rank <= PLACE_RANK || rank === SAID_PLACE_RANK;
 /** LOST_MS is how long a planned name waits for its spot before it looks for another. */
@@ -631,6 +633,10 @@ const struckCost = (share: number): number => (share > 0 ? STRUCK_COST + STRUCK_
  * another line costs a held line's name, and OVER_PLACE_COST what one over a place name does. All cost
  * less than hiding. */
 const FOE_COST = 0.4;
+/** FOE_TOUCH_COST is what one within FOE_TOUCH_PX of that unit costs over FOE_COST, or of another's
+ * guns, since it reads as their own name. */
+const FOE_TOUCH_COST = 0.6;
+const FOE_TOUCH_PX = 6;
 const FOE_MOST = 0.9;
 const FAR_LINE_COST = 0.4;
 const OVER_PLACE_COST = 0.5;
@@ -680,6 +686,7 @@ export class PlanLayer extends LabelLayer {
       if (!planned(q) || q.o.gone || (q.o.alpha ?? 1) <= 0.02) continue;
       const cands: Cand[] = [], owner = q.o.owner, near = isPlace(q.rank) || !!q.o.avoid;
       const mineOwn = owner === undefined ? [] : bodies.filter((p) => d.ownerOf.get(p) === owner);
+      const otherGuns = owner === undefined ? [] : bodies.filter((p) => d.guns.has(p) && d.ownerOf.get(p) !== owner);
       const unit = unitOf(q), side = unit === undefined ? undefined : d.marks.find((m) => m.id === unit)?.side;
       const foeLines = side === undefined ? [] : d.heldBy.filter((l) => l.side !== side).map((l) => l.pts);
       const tries = q.o.spots ? 0 : labelTries(q.o.alts ?? [], 1, owner !== undefined).filter((x) => !x.strict).length;
@@ -704,11 +711,12 @@ export class PlanLayer extends LabelLayer {
           if (!c.line && s && s.own > 0) c.gap = s.gap;
           const shaky = c.line ? !!s?.onEnemy : !readsOwn(s, STAND_PX - PLAN_ROOM_PX) && s!.other < Infinity;
           const own = mineOwn.some((p) => rectHitsPoly(b, p));
+          const byGuns = (x: Box) => owner !== undefined && otherGuns.some((p) => rectHitsPoly(grown(x, FOE_TOUCH_PX), p));
           const gun = owner !== undefined && bodies.some((p) => d.guns.has(p) && rectHitsPoly(b, p));
           const cost = order * 0.002 + (q.o.usual !== undefined && order >= q.o.usual ? LAST_COST : 0) + (gun ? GUN_COST : 0) + (q.o.clear ? struckCost(struck(ownBox(d, q), b, d.held, d.heldGap)) : 0) + (q.ground && d.signs.some((k) => boxesMeet(b, k)) ? SIGN_COST : 0) + (over || (c.line && shaky) ? 0.5 : tight || shaky ? TIGHT_COST : 0) + (own ? 0.15 : 0) + (c.line ? 0.12 : 0) + (q.o.names && !nearestLine(b, q.o.names) ? FAR_LINE_COST : 0) + (q.o.names && (q.o.names.rest.some((l) => lineGap(b, l) === 0) || !nearestLine(b, { own: q.o.names.own, rest: q.o.names.foes })) ? CROSS_LINE_COST : 0) + (q.o.names && places.some((k) => boxesMeet(b, k)) ? OVER_PLACE_COST : 0) + (slid ? 0.05 : 0);
           // Standing by the other side, on its line, or on a ring never costs a name more than hiding
           // it would.
-          const bad = (s && s.foe < Infinity ? FOE_COST : 0) + (foeLines.some((l) => lineGap(b, l) === 0 || (!!c.line && crosses(c.line, l))) ? FOE_LINE_COST : 0) + (unit !== undefined && d.signs.some((k) => boxesMeet(b, k)) ? SIGN_COST : 0);
+          const bad = (s && s.foe < Infinity ? FOE_COST + (s.foe < FOE_TOUCH_PX ? FOE_TOUCH_COST : 0) : 0) + (foeLines.some((l) => lineGap(b, l) === 0 || (!!c.line && crosses(c.line, l))) ? FOE_LINE_COST : 0) + (unit !== undefined && d.signs.some((k) => boxesMeet(b, k)) ? SIGN_COST : 0) + (byGuns(b) ? FOE_TOUCH_COST : 0);
           const most = isSaid(q.rank) ? SAID_FOE_MOST : FOE_MOST;
           cands.push({ ...c, cost: cost + Math.min(bad, Math.max(0, most - cost)), room: q.o.keep ? grown(b, q.o.keep) : undefined });
         }
@@ -1036,8 +1044,9 @@ export function drawGround(d: Drawer, L: LabelLayer, ch: Chapter, t: number, f: 
   drawRoads(d, ch, t, f);
   for (const p of ch.places ?? []) {
     const at = d.PG(p.at), [x, y] = p.words ? d.PG(p.words) : at;
-    if (!(x > -80 && x < d.W + 80 && y > -20 && y < d.H + 20)) continue;
-    const o: LabelOpts = { serif: true, caps: true, size: p.size, tie: p.words && at }, spoken = !!said?.has(p.text);
+    const alpha = windowAlpha(p.labels, t, PLACE_FADE_MS, ch.endMs);
+    if (alpha <= 0 || !(x > -80 && x < d.W + 80 && y > -20 && y < d.H + 20)) continue;
+    const o: LabelOpts = { serif: true, caps: true, size: p.size, alpha, tie: p.words && at }, spoken = !!said?.has(p.text);
     if (!p.words && (spoken || L.view)) Object.assign(o, placeRoom(d, p.text, o, spoken));
     L.add(d, p.text, x, y, o, spoken ? SAID_PLACE_RANK : PLACE_RANK);
   }

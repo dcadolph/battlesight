@@ -491,6 +491,8 @@ export interface Place {
   words?: LatLon;
   text: string;
   size?: number;
+  /** The windows when the name shows. None means it always shows. */
+  labels?: [number, number][];
 }
 
 /** A camera position. */

@@ -573,6 +573,8 @@ type Place struct {
 	Text string `json:"text"`
 	// Size is the label's font size, when it is not the default.
 	Size float64 `json:"size,omitempty"`
+	// Labels holds the windows when the name shows. None means it always shows.
+	Labels [][2]int `json:"labels,omitempty"`
 }
 
 // GroupName is one name for several pieces of one side. It shows beside them at full strength while

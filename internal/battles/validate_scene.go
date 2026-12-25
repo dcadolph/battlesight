@@ -294,6 +294,9 @@ func checkTimes(ch Chapter, add adder) {
 			windows(g.ID+" gone", [][2]int{*g.Gone})
 		}
 	}
+	for _, p := range ch.Places {
+		windows("place "+p.Text+" labels", p.Labels)
+	}
 	for _, f := range ch.Fixtures {
 		windows(f.ID+" labels", f.Labels)
 		windows(f.ID+" lit", f.Lit)

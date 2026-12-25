@@ -91,6 +91,9 @@ type SceneGround struct {
 	// Wide is the height ramp the tint takes in a far view, for a chapter that opens on a whole
 	// country and then falls to one field. Absent, Low and High hold at every zoom.
 	Wide *HeightRamp `json:"wide,omitempty"`
+	// QuietFar draws the far view with fainter relief, thinner rivers, and a darker halo round place
+	// names, so the names and signs lead.
+	QuietFar bool `json:"quietFar,omitempty"`
 	// Crag is the steep hill the battle turns on, drawn so it reads as a shape.
 	Crag *Crag `json:"crag,omitempty"`
 }

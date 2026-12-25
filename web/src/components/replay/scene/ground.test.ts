@@ -6,7 +6,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { FLOOR_SLACK_M, addPeriodLayers, applyTerrain, floorBounds, groundKey, groundStyle, levelAltitude, nearOnly, redrawGround } from './ground.ts';
+import { FLOOR_SLACK_M, addPeriodLayers, applyTerrain, floorBounds, groundKey, groundStyle, levelAltitude, NAME_HALO, nameHalo, nearOnly, redrawGround } from './ground.ts';
 import type { MinMax, PeriodBundle } from './ground.ts';
 import { cragBox } from './heights.ts';
 import type { Crag } from './types';
@@ -118,6 +118,28 @@ test('a wide ramp tints the far view over the field tint and is gone by the zoom
   assert.ok(!groundStyle({ ...g, wide: undefined }).layers.some((l) => l.id === 'tint-wide'));
   assert.notEqual(groundKey(g), groundKey({ ...g, wide: undefined }));
   assert.notEqual(groundKey(g), groundKey({ ...g, wide: { low: 125, high: 1500 } }));
+});
+
+test('a ground name has a wider, darker halo in a quiet far view alone', () => {
+  assert.deepEqual(nameHalo(false, 0.01), NAME_HALO);
+  assert.deepEqual(nameHalo(true, 0.2), NAME_HALO);
+  const [wide, dark] = nameHalo(true, 0.01), [half, dim] = nameHalo(true, 0.03);
+  assert.ok(wide > half && half > NAME_HALO[0] && dark > dim && dim > NAME_HALO[1] && dark <= 1);
+});
+
+test('a quiet far view has fainter relief and rivers a third thinner, back to the field\'s by its zoom', () => {
+  const g = { low: 1130, high: 1330, wide: { low: 125, high: 1455 } } as Parameters<typeof groundStyle>[0], quiet = { ...g, quietFar: true };
+  const paint = (of: typeof g, id: string) => (groundStyle(of, undefined, 'http://x/rivers.geojson').layers.find((l) => l.id === id) as unknown as { paint: Record<string, unknown> }).paint;
+  assert.equal(paint(g, 'shade')['hillshade-exaggeration'], 1);
+  const relief = paint(quiet, 'shade')['hillshade-exaggeration'] as unknown[];
+  assert.deepEqual([relief[3], relief[5], relief[6]], [10, 12, 1]);
+  assert.ok((relief[4] as number) < 0.5);
+  for (const id of ['river', 'river-case']) {
+    const full = paint(g, id)['line-width'] as unknown[][], thin = paint(quiet, id)['line-width'] as unknown[][];
+    for (const at of [4, 6]) for (const k of [3, 4]) assert.ok(Math.abs((thin[at][k] as number) - ((full[at][k] as number) * 2) / 3) < 1e-9);
+    assert.deepEqual([thin[7], thin[8]], [12, full[6]]);
+  }
+  assert.notEqual(groundKey(g), groundKey(quiet));
 });
 
 test('a crag takes a grass cover, bare rock, its own shade, and a lit crest, and no line around its foot', () => {

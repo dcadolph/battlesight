@@ -23,6 +23,9 @@ func checkGround(rows map[string]SourceRow, where string, g SceneGround, chapter
 	if g.Wide != nil && g.Scale != "region" && g.Scale != "county" {
 		add("S12", where, "a wide ramp is for a far view, and this ground is a field")
 	}
+	if g.QuietFar && g.Wide == nil {
+		add("S12", where, "a quiet far view needs a wide ramp, and this ground has none")
+	}
 	if g.Crag != nil {
 		checkCrag(rows, where+"/crag", g, add)
 	}

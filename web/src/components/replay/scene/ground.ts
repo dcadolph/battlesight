@@ -5,6 +5,7 @@
 import type maplibregl from 'maplibre-gl';
 import type { ExpressionSpecification, LayerSpecification, StyleSpecification } from 'maplibre-gl';
 
+import { clamp, lerp } from './engine.ts';
 import { cragBox, SKIRT_M } from './heights.ts';
 import type { Crag, HeightRamp, SceneGround } from './types';
 
@@ -89,28 +90,48 @@ function shoreLayer(): LayerSpecification {
 const RIVER = '#5d93ad';
 const RIVER_CASE = 'rgba(8,18,28,0.75)';
 
+/** WIDE_FADE_Z are the zooms between which a ground's far look, its tint and its quiet, gives way to the
+ * field's own. */
+const WIDE_FADE_Z: [number, number] = [10, 12];
+
+/** QUIET_RIVER is the share of its width a river keeps in a quiet far view, and QUIET_SHADE the strength of
+ * the relief there, against 1 for a field's. */
+const QUIET_RIVER = 2 / 3;
+const QUIET_SHADE = 0.3;
+
+/** NAME_HALO is the width in px and the strength of the dark round a ground name, and FAR_HALO the same in a
+ * quiet far view, where the names lie over a whole country's relief. */
+export const NAME_HALO: [number, number] = [3.4, 0.8];
+const FAR_HALO: [number, number] = [5, 0.96];
+
+/** FAR_PPM are the pixels per meter between which a quiet far view gives way to the field's own look. They
+ * are the scales at the zooms where its relief and rivers do. */
+const FAR_PPM: [number, number] = [0.015, 0.06];
+
+/** nameHalo returns the dark round a ground name at a scale. */
+export function nameHalo(quietFar: boolean, ppm: number): [number, number] {
+  if (!quietFar) return NAME_HALO;
+  const near = clamp(Math.log(ppm / FAR_PPM[0]) / Math.log(FAR_PPM[1] / FAR_PPM[0]), 0, 1);
+  return [lerp(FAR_HALO[0], NAME_HALO[0], near), lerp(FAR_HALO[1], NAME_HALO[1], near)];
+}
+
 /** riverWidth returns a river line's width by zoom, the main stems wider than their branches, and
- * the casing wider again by case px. */
-function riverWidth(caseless: boolean): ExpressionSpecification {
-  const add = caseless ? 0 : 1.6;
-  return ['interpolate', ['linear'], ['zoom'],
-    6, ['match', ['get', 'weight'], 'main', 1.4 + add, 0.8 + add],
-    10, ['match', ['get', 'weight'], 'main', 3 + add, 1.8 + add],
-  ] as unknown as ExpressionSpecification;
+ * the casing wider again by case px. A quiet far view thins them all. */
+function riverWidth(caseless: boolean, quiet: boolean): ExpressionSpecification {
+  const add = caseless ? 0 : 1.6, share = quiet ? QUIET_RIVER : 1;
+  const wide = (main: number, branch: number, k: number) => ['match', ['get', 'weight'], 'main', (main + add) * k, (branch + add) * k];
+  return ['interpolate', ['linear'], ['zoom'], 6, wide(1.4, 0.8, share), WIDE_FADE_Z[0], wide(3, 1.8, share), ...(quiet ? [WIDE_FADE_Z[1], wide(3, 1.8, 1)] : [])] as unknown as ExpressionSpecification;
 }
 
 /** riverLayers draws a region ground's rivers over the hillshade: a dark casing, then the water.
  * They carry no names. The chapter names the rivers its story needs. */
-function riverLayers(): LayerSpecification[] {
+function riverLayers(quiet: boolean): LayerSpecification[] {
   const line = { type: 'line', source: 'rivers', layout: { 'line-cap': 'round', 'line-join': 'round' } } as const;
   return [
-    { ...line, id: 'river-case', paint: { 'line-color': RIVER_CASE, 'line-width': riverWidth(false) } },
-    { ...line, id: 'river', paint: { 'line-color': RIVER, 'line-width': riverWidth(true) } },
+    { ...line, id: 'river-case', paint: { 'line-color': RIVER_CASE, 'line-width': riverWidth(false, quiet) } },
+    { ...line, id: 'river', paint: { 'line-color': RIVER, 'line-width': riverWidth(true, quiet) } },
   ] as LayerSpecification[];
 }
-
-/** WIDE_FADE_Z are the zooms between which a ground's far tint gives way to the field's own. */
-const WIDE_FADE_Z: [number, number] = [10, 12];
 
 /** tintOf returns the color ramp stretched over a height range. */
 function tintOf(r: HeightRamp): ExpressionSpecification {
@@ -130,6 +151,12 @@ function wideLayer(r: HeightRamp): LayerSpecification {
       'color-relief-opacity': ['interpolate', ['linear'], ['zoom'], far, 1, near, 0],
     },
   } as LayerSpecification;
+}
+
+/** groundShade is a ground's own hillshade, fainter in a quiet far view. */
+function groundShade(g: SceneGround, turn: number): LayerSpecification {
+  const shade = shadeLayer(turn), stops = g.quietFar ? [WIDE_FADE_Z[0], QUIET_SHADE, WIDE_FADE_Z[1], 1] : [];
+  return stops.length ? { ...shade, paint: { ...shade.paint, 'hillshade-exaggeration': ['interpolate', ['linear'], ['zoom'], ...stops] } } as LayerSpecification : shade;
 }
 
 /** CRAG_SOURCE is the height source that holds a ground's crag alone, and CRAG_FADE_Z the zooms between
@@ -222,7 +249,7 @@ function cragLayers(c: Crag, ground: HeightRamp, turn: number): LayerSpecificati
  * share a map and a change of key swaps the style. turn is how far its lights are turned. The credit
  * is not part of it. */
 export function groundKey(g: SceneGround, turn = 0): string {
-  return JSON.stringify([turn, g.low, g.high, g.exaggeration, g.period ?? '', !!g.modern, g.heights ?? '', g.scale ?? 'field', g.rivers ?? '', g.wide ? [g.wide.low, g.wide.high] : 0, g.crag ? [g.crag.foot, ...g.crag.line.flat(), ...g.crag.crest.flat()] : 0]);
+  return JSON.stringify([turn, g.low, g.high, g.exaggeration, g.period ?? '', !!g.modern, g.heights ?? '', g.scale ?? 'field', g.rivers ?? '', g.wide ? [g.wide.low, g.wide.high] : 0, g.crag ? [g.crag.foot, ...g.crag.line.flat(), ...g.crag.crest.flat()] : 0, !!g.quietFar]);
 }
 
 /** groundStyle returns the map style: background, height tint, and hillshade. A coastal ground,
@@ -232,8 +259,8 @@ export function groundKey(g: SceneGround, turn = 0): string {
  * draws the river lines read from that address over the hillshade. The tint's ramp runs from the
  * ground's own low to its high, so a region ground sets one for its mountains and a field for its
  * ridges. A ground with a wide ramp takes that one in its far views and its own up close. A
- * ground with a crag draws it as a hill of its own. turn turns the hillshade's lights, in
- * degrees. */
+ * ground with a crag draws it as a hill of its own. One with a quiet far view takes fainter relief and thinner rivers
+ * there. turn turns the hillshade's lights, in degrees. */
 export function groundStyle(ground: SceneGround, heights?: string, rivers?: string, turn = 0): StyleSpecification {
   const coast = ground.low <= 0;
   return {
@@ -249,10 +276,10 @@ export function groundStyle(ground: SceneGround, heights?: string, rivers?: stri
       { id: 'bg', type: 'background', paint: { 'background-color': '#33452a' } },
       { id: 'tint', type: 'color-relief', source: coast ? 'dem2' : 'dem', paint: { 'color-relief-color': tintOf(ground), 'color-relief-opacity': 1 } },
       ...(ground.wide ? [wideLayer(ground.wide)] : []),
-      shadeLayer(turn),
+      groundShade(ground, turn),
       ...(ground.crag ? cragLayers(ground.crag, ground, turn) : []),
       ...(coast ? [shoreLayer()] : []),
-      ...(rivers ? riverLayers() : []),
+      ...(rivers ? riverLayers(!!ground.quietFar) : []),
     ] as LayerSpecification[],
   };
 }

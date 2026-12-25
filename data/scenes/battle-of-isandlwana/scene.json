@@ -196,6 +196,7 @@
      "low": 125,
      "high": 1455
     },
+    "quietFar": true,
     "rivers": "zululand-rivers.geojson",
     "period": "period-1879.json",
     "crag": {
@@ -5466,6 +5467,7 @@
      "low": 125,
      "high": 1455
     },
+    "quietFar": true,
     "rivers": "zululand-rivers.geojson",
     "period": "period-1879.json",
     "crag": {

@@ -17,8 +17,9 @@ import type { Cand, PlanItem } from './lookahead';
 import { drawMass, holdsName, MASS_NAME_INK, nameBehind } from './draw-mass';
 import { clipLine, drawKitEffects, drawKitMovers, drawKitWorks } from './draw-kit';
 import type { KitFrame } from './draw-kit';
-import { alphaAt, clamp, frameOf, gunNow, hash, io, keepsName, lerp, pieceAt, seg, sentenceAt, spring, toLatLon, toXY, windowAlpha } from './engine';
+import { alphaAt, clamp, frameOf, groundOf, gunNow, hash, io, keepsName, lerp, pieceAt, seg, sentenceAt, spring, toLatLon, toXY, windowAlpha } from './engine';
 import type { Frame, PieceAt } from './engine';
+import { NAME_HALO, nameHalo } from './ground';
 import { isKit, kitSize } from './kit';
 import { bandSpots, boxSpots, coveredShare, inFrame, inPoly, labelTries, LEAD_HOLD_MS, leadLine, leadSpots, lineGap, type NameSpot, nearestOn, OWN_SHARE, OWN_SHARE_LIVE, PLACE_SPOTS, placeSpots, ptsBox, readsOwn, RETURN_MS, sameSpot, segHitsBox, segHitsPoly, segsCross, shownShift, type Stand, STAND_PX, standOf, struck, takeSpot, trimLine, type UnitMark, wholeNames } from './leads';
 import { massAt, massPoints } from './mass';
@@ -793,6 +794,8 @@ export class Drawer {
   readonly phone: boolean;
   /** Pixels per meter near the middle of the screen. */
   ppm = 0.2;
+  /** halo is the width in px and the strength of the dark round a ground name. */
+  halo: [number, number] = NAME_HALO;
   readonly outlines: Pt[][] = [];
   /** owner names the unit whose body is being drawn, and ownerOf the unit each body outline
    * belongs to, so a unit's name keeps off every body but its own. */
@@ -956,7 +959,8 @@ export class Drawer {
     if (o.rot) g.rotate(o.rot);
     const [s, fs] = this.labelFont(text, o);
     if (o.serif) {
-      g.textAlign = 'center'; g.lineWidth = 3.4; g.strokeStyle = 'rgba(14,20,13,0.8)'; g.fillStyle = o.fill ?? 'rgba(239,228,200,0.92)';
+      const [wide, dark] = this.halo;
+      g.textAlign = 'center'; g.lineWidth = wide; g.strokeStyle = `rgba(14,20,13,${dark})`; g.fillStyle = o.fill ?? 'rgba(239,228,200,0.92)';
       g.lineJoin = 'round'; g.strokeText(s, 0, 0); g.fillText(s, 0, 0);
     } else if (o.inside) {
       g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
@@ -1674,6 +1678,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   const shown = ch.pieces.filter((p) => states.get(p.id)!.alpha > 0.01);
   const centre = shown.length ? shown.reduce<Pt>((a, p) => [a[0] + states.get(p.id)!.x / shown.length, a[1] + states.get(p.id)!.y / shown.length], [0, 0]) : ([0, 0] as Pt);
   d.measure(centre);
+  d.halo = nameHalo(!!groundOf(scene, ch).quietFar, d.ppm);
   const view = heldView(f, ch, t);
   L.view = view;
   d.heldBy = (view?.lines ?? []).flatMap((l) => d.cut(l.pts).map((pts) => ({ side: l.side, pts })));

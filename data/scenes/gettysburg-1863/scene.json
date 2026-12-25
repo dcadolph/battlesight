@@ -909,7 +909,8 @@
           "person": {
             "name": "George Meade",
             "link": "https://en.wikipedia.org/wiki/George_Meade"
-          }
+          },
+          "badgeEnds": true
         },
         {
           "id": "rodes-williamsport",
@@ -1340,13 +1341,7 @@
                 -77.4127562
               ],
               "t": 90500,
-              "row": "u-hq-frederick",
-              "priority": [
-                [
-                  103000,
-                  115680
-                ]
-              ]
+              "row": "u-hq-frederick"
             }
           ]
         }

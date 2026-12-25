@@ -3211,11 +3211,6 @@
      "row": "t-retire-heights"
     },
     {
-     "at": 43800,
-     "text": "January 22 · about 12:45 p.m.",
-     "row": "t-new-line-1245"
-    },
-    {
      "at": 46200,
      "text": "January 22 · after 12:45 p.m.",
      "row": "t-new-line-1245"
@@ -3320,7 +3315,7 @@
    "pieces": [
     {
      "id": "nokhenke",
-     "name": "uNokhenke",
+     "name": "Right horn",
      "side": "z",
      "kind": "mass",
      "sized": "class",
@@ -3404,9 +3399,9 @@
       },
       {
        "t": 35716,
-       "lat": -28.349681,
-       "lon": 30.64132,
-       "face": 295,
+       "lat": -28.3478,
+       "lon": 30.6413,
+       "face": 292,
        "len": 500,
        "depth": 200,
        "row": "u-nokenke-behind",
@@ -3414,30 +3409,21 @@
        "ease": "linear"
       },
       {
-       "t": 38061,
-       "lat": -28.35328,
-       "lon": 30.64428,
-       "face": 318,
+       "t": 40600,
+       "lat": -28.3492,
+       "lon": 30.6445,
+       "face": 305,
        "len": 500,
        "depth": 200,
        "row": "u-nokenke-behind",
-       "ruling": "The row gives the way and the order. The point is ours."
-      },
-      {
-       "t": 49257,
-       "lat": -28.35517,
-       "lon": 30.647444,
-       "face": 340,
-       "len": 500,
-       "depth": 200,
-       "row": "u-nokenke-behind",
-       "ruling": "The row gives the way and the order. The point is ours."
+       "ruling": "The row gives the way and the order. The point is ours.",
+       "ease": "stop"
       }
      ],
      "named": [
       [
-       32846,
-       44613
+       13332,
+       19728
       ]
      ]
     },
@@ -4558,12 +4544,7 @@
        "ruling": "Moved 46 meters from the row's place, into the gully where the accounts put him. The move is ours."
       }
      ],
-     "named": [
-      [
-       56424,
-       75320
-      ]
-     ],
+     "named": [],
      "states": [
       {
        "kind": "fight",
@@ -4603,7 +4584,7 @@
       {
        "t": 45252,
        "lat": -28.360839,
-       "lon": 30.680518,
+       "lon": 30.6815,
        "face": 0,
        "len": 34,
        "depth": 26,
@@ -4611,14 +4592,26 @@
        "ruling": "Behind his line, up and down it. The spots are ours."
       },
       {
-       "t": 54274,
+       "t": 54400,
+       "lat": -28.360839,
+       "lon": 30.6693,
+       "face": 0,
+       "len": 34,
+       "depth": 26,
+       "row": "c-durnford-rides-line",
+       "ruling": "Behind his line, up and down it. The spots are ours.",
+       "ease": "linear"
+      },
+      {
+       "t": 55700,
        "lat": -28.3608,
        "lon": 30.667566,
        "face": 0,
        "len": 34,
        "depth": 26,
        "row": "c-durnford-rides-line",
-       "ruling": "Behind his line, up and down it. The spots are ours."
+       "ruling": "Behind his line, up and down it. The spots are ours.",
+       "ease": "stop"
       },
       {
        "t": 59000,
@@ -4642,7 +4635,7 @@
       },
       {
        "t": 64753,
-       "lat": -28.36269,
+       "lat": -28.3616,
        "lon": 30.667566,
        "face": 0,
        "len": 34,
@@ -4653,6 +4646,26 @@
       {
        "t": 67600,
        "lat": -28.3608,
+       "lon": 30.667566,
+       "face": 0,
+       "len": 34,
+       "depth": 26,
+       "row": "c-durnford-rides-line",
+       "ruling": "Behind his line, up and down it. The spots are ours."
+      },
+      {
+       "t": 74900,
+       "lat": -28.3608,
+       "lon": 30.667566,
+       "face": 0,
+       "len": 34,
+       "depth": 26,
+       "row": "c-durnford-rides-line",
+       "ruling": "Behind his line, up and down it. The spots are ours."
+      },
+      {
+       "t": 77500,
+       "lat": -28.3622,
        "lon": 30.667566,
        "face": 0,
        "len": 34,
@@ -4777,8 +4790,8 @@
    "places": [
     {
      "at": [
-      -28.356115,
-      30.64969
+      -28.3538,
+      30.648
      ],
      "text": "Isandlwana",
      "size": 15,
@@ -4789,21 +4802,6 @@
       ],
       [
        20851,
-       32846
-      ]
-     ]
-    },
-    {
-     "at": [
-      -28.356115,
-      30.64969
-     ],
-     "text": "Isandlwana",
-     "size": 15,
-     "wideLabel": true,
-     "labels": [
-      [
-       34812,
        44613
       ]
      ]
@@ -4855,10 +4853,6 @@
      "wideLabel": true,
      "labels": [
       [
-       1500,
-       19728
-      ],
-      [
        77104,
        104400
       ]
@@ -4894,15 +4888,15 @@
     },
     {
      "at": [
-      -28.364168,
-      30.670055
+      -28.3658,
+      30.6708
      ],
      "text": "The donga",
      "size": 12.5,
      "labels": [
       [
-       54408,
-       75320
+       53900,
+       58200
       ]
      ]
     }
@@ -4983,8 +4977,8 @@
      ],
      "named": [
       [
-       80340,
-       82115
+       78500,
+       84500
       ]
      ]
     },
@@ -4992,7 +4986,8 @@
      "id": "durnford-line",
      "name": "Durnford",
      "pieces": [
-      "donga-men"
+      "donga-men",
+      "durnford"
      ],
      "named": [
       [
@@ -5097,12 +5092,54 @@
      ],
      "named": [
       [
-       13332,
-       19728
-      ],
-      [
        21300,
-       26170
+       27801,
+       500,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "right-horn-said",
+     "name": "uNokhenke, right horn",
+     "pieces": [
+      "nokhenke"
+     ],
+     "named": [
+      [
+       27800,
+       35301,
+       1,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "right-horn-after",
+     "name": "Right horn",
+     "pieces": [
+      "nokhenke"
+     ],
+     "named": [
+      [
+       35300,
+       44613,
+       1,
+       500
+      ]
+     ]
+    },
+    {
+     "id": "right-horn-wide",
+     "name": "Right horn",
+     "pieces": [
+      "nokhenke"
+     ],
+     "wideLabel": true,
+     "named": [
+      [
+       77500,
+       104400
       ]
      ]
     },
@@ -5128,12 +5165,13 @@
      "name": "Natal Native Horse",
      "pieces": [
       "troop-a",
-      "troop-b"
+      "troop-b",
+      "donga-men"
      ],
      "named": [
       [
        48933,
-       55338
+       75320
       ]
      ]
     },
@@ -5755,23 +5793,34 @@
      "keys": [
       {
        "t": 0,
-       "lat": -28.35517,
-       "lon": 30.647444,
-       "face": 340,
+       "lat": -28.3492,
+       "lon": 30.6445,
+       "face": 305,
        "len": 500,
        "depth": 200,
        "row": "u-nokenke-behind",
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 38127,
-       "lat": -28.35535,
-       "lon": 30.647751,
-       "face": 345,
+       "t": 32600,
+       "lat": -28.3492,
+       "lon": 30.6445,
+       "face": 305,
+       "len": 500,
+       "depth": 200,
+       "row": "u-nokenke-behind",
+       "ruling": "The row gives the way and not the point. The point is ours."
+      },
+      {
+       "t": 37300,
+       "lat": -28.3517,
+       "lon": 30.6455,
+       "face": 318,
        "len": 500,
        "depth": 200,
        "row": "c-nokenke-circle-jail",
-       "ruling": "The row gives the way and not the point. The point is ours."
+       "ruling": "The row gives the way and not the point. The point is ours.",
+       "ease": "march"
       },
       {
        "t": 41432,
@@ -5928,7 +5977,7 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 38675,
+       "t": 39300,
        "lat": -28.349681,
        "lon": 30.645403,
        "face": 300,

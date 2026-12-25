@@ -22,7 +22,7 @@ import { alphaAt, clamp, frameOf, groundOf, gunNow, hash, io, keepsName, lerp, l
 import type { Frame, PieceAt } from './engine';
 import { NAME_HALO, nameHalo } from './ground';
 import { isKit, kitSize } from './kit';
-import { bandSpots, besideShift, boxSpots, cornerSpots, coveredShare, inFrame, inPoly, labelTries, LEAD_HOLD_MS, leadLine, leadSpots, lineGap, markSpots, type NameSpot, nearestOn, OWN_SHARE, OWN_SHARE_LIVE, pathHitsBox, PLACE_SPOTS, placeSpots, ptsBox, readsOwn, RETURN_MS, sameSpot, segHitsBox, segHitsPoly, segsCross, shownShift, type Stand, STAND_PX, standOf, struck, takeSpot, trimLine, type UnitMark, wholeNames } from './leads';
+import { bandSpots, besideShift, boxSpots, cornerSpots, coveredShare, handedFrom, inFrame, inPoly, labelTries, LEAD_HOLD_MS, leadLine, leadSpots, lineGap, markSpots, type NameSpot, nearestOn, OWN_SHARE, OWN_SHARE_LIVE, pathHitsBox, PLACE_SPOTS, placeSpots, ptsBox, readsOwn, RETURN_MS, sameSpot, segHitsBox, segHitsPoly, segsCross, shownShift, type Stand, STAND_PX, standOf, struck, takeSpot, trimLine, type UnitMark, wholeNames } from './leads';
 import { FRAYED, looseAt } from './loose';
 import { massAt, massPoints } from './mass';
 import { musketDots } from './musket';
@@ -120,6 +120,8 @@ interface LabelOpts {
   slides?: Pt[];
   /** id names what the label belongs to, so a label with no room is listed in unplaced. */
   id?: string;
+  /** as is the label this one takes over from, as its id and words, so it keeps that one's place. */
+  as?: string;
   /** group ties the lines of one name together: each keeps its own place, and they show or fade
    * as one, so half a name never shows. */
   group?: string;
@@ -249,7 +251,7 @@ export class LabelLayer {
   add(d: Drawer, text: string, x: number, y: number, o: LabelOpts, rank: number): void {
     // Two labels may read the same, as a company's craft and the company do, so each is known by
     // what it belongs to and holds its own spot.
-    const name = `${o.id ?? o.owner ?? ''}|${text}`, n = this.queue.filter((q) => q.key.startsWith(`${name}#`)).length, key = `${name}#${n}`;
+    const name = o.as ?? `${o.id ?? o.owner ?? ''}|${text}`, n = this.queue.filter((q) => q.key.startsWith(`${name}#`)).length, key = `${name}#${n}`;
     this.queue.push({ key, text, x, y, o, ground: this.ground, i: this.queue.length, rank });
     if (this.ground) {
       // A label faded out keeps its last offset, so it is not drawn at all, as in flush.
@@ -1758,7 +1760,7 @@ function nameIntent(d: Drawer, L: LabelLayer, text: string, [a, z]: [Pt, Pt], al
 function nameGroups(d: Drawer, L: LabelLayer, ch: Chapter, t: number, said: Set<string> | undefined, panels: Box[]): void {
   for (const gr of ch.groups ?? []) {
     if (gr.wideLabel && d.phone) continue;
-    const alpha = windowAlpha(gr.named, t, 500, ch.endMs), id = 'group-' + gr.id;
+    const alpha = windowAlpha(gr.named, t, 500, ch.endMs), id = 'group-' + gr.id, was = handedFrom(ch.groups ?? [], gr, t);
     const ids = new Set([...(gr.pieces ?? []), ...(gr.guns ?? []).map((x) => GUN_MARK + x)]);
     const own = alpha > 0.02 ? d.marks.filter((m) => ids.has(m.id)) : [];
     if (!own.length) continue;
@@ -1774,7 +1776,7 @@ function nameGroups(d: Drawer, L: LabelLayer, ch: Chapter, t: number, said: Set<
     // a tent.
     const spoken = !!said?.has(gr.name), sure = spoken && arms.length > 0;
     if (sure) spots.push(...cornerSpots(b));
-    L.add(d, gr.name, x, y, { id, alpha, avoid: true, soft: sure, gone: !seen, arms: arms.length ? arms : undefined, spots, lead: { spots: boxSpots(b, GROUP_FAR_PX), from: 0, body: true } }, spoken ? SAID_RANK : UNIT_RANK);
+    L.add(d, gr.name, x, y, { id, as: `group-${was.id}|${was.name}`, alpha, avoid: true, soft: sure, gone: !seen, arms: arms.length ? arms : undefined, spots, lead: { spots: boxSpots(b, GROUP_FAR_PX), from: 0, body: true } }, spoken ? SAID_RANK : UNIT_RANK);
   }
 }
 

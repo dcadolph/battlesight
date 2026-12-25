@@ -2,6 +2,8 @@
 // with a thin line back to the piece. The order a label tries its spots in lives here too. The
 // geometry here is pure so the checks can test it.
 
+import type { GroupName } from './types.ts';
+
 export type Pt = [number, number];
 export type Box = [number, number, number, number];
 
@@ -376,6 +378,20 @@ export const STAND_PX = 0.5;
  * the nearest and it is off the other side's. */
 export function readsOwn(s: Stand | null, slack = STAND_PX): boolean {
   return !s || (!s.onEnemy && s.own <= s.other + slack);
+}
+
+/** HAND_MS is the most two groups' windows may share where one hands its name to the other. */
+const HAND_MS = 1;
+
+/** handedFrom returns the group whose label a group's name takes over at t. A group whose window opens
+ * as the window of another group of the same pieces closes has only changed the words, so its name
+ * keeps the first one's place. Any other group is its own. */
+export function handedFrom(groups: GroupName[], gr: GroupName, t: number): GroupName {
+  const who = (g: GroupName) => [g.pieces, g.guns].map((ids) => [...(ids ?? [])].sort().join()).join('|');
+  const from = gr.named.find(([a, z]) => a <= t && t <= z)?.[0];
+  if (from === undefined) return gr;
+  const was = groups.find((g) => g !== gr && who(g) === who(gr) && g.named.some(([a, z]) => a < from && z >= from && z - from <= HAND_MS));
+  return was ? handedFrom(groups, was, from) : gr;
 }
 
 /** BOX_ROOM_PX is the room from a box around several bodies to the middle line of their name, above

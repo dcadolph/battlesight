@@ -72,6 +72,8 @@ export interface SceneGround {
   /** Whether the far view is drawn quietly, so its names and signs lead: fainter relief, thinner
    * rivers, and a darker halo round place names. It gives way from zoom 10 to 12. */
   quietFar?: boolean;
+  /** Whether close ground takes a fine, even grass grain over softer relief, from zoom 14.4 to 15. */
+  grass?: boolean;
   /** The crag the battle turns on, drawn so it reads as a hill: a lit side and a shaded side that meet
    * at its crest. */
   crag?: Crag;

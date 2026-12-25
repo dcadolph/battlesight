@@ -6,6 +6,7 @@ import type maplibregl from 'maplibre-gl';
 import type { ExpressionSpecification, LayerSpecification, StyleSpecification } from 'maplibre-gl';
 
 import { clamp, lerp } from './engine.ts';
+import { GRASS_PROTOCOL } from './grass.ts';
 import { cragBox, SKIRT_M } from './heights.ts';
 import type { Crag, HeightRamp, SceneGround } from './types';
 
@@ -153,9 +154,27 @@ function wideLayer(r: HeightRamp): LayerSpecification {
   } as LayerSpecification;
 }
 
-/** groundShade is a ground's own hillshade, fainter in a quiet far view. */
+/** GRASS_Z are the zooms between which a ground's grass comes in, and GRASS_SHADE the strength of the
+ * relief under it, against 1 for a field's. Closer than that the height data has no detail left, and
+ * full relief turns its smoothing into folds. */
+const GRASS_Z: [number, number] = [14.4, 15];
+const GRASS_SHADE = 0.6;
+
+/** GRASS_TILE_Z is the one tile level the grain is laid at, so a tuft keeps its size on the ground. */
+const GRASS_TILE_Z = 15;
+
+/** grassLayer lays the grain over close ground. */
+function grassLayer(): LayerSpecification {
+  return {
+    id: 'grass', type: 'raster', source: 'grass', minzoom: GRASS_Z[0],
+    paint: { 'raster-fade-duration': 0, 'raster-opacity': ['interpolate', ['linear'], ['zoom'], GRASS_Z[0], 0, GRASS_Z[1], 1] },
+  };
+}
+
+/** groundShade is a ground's own hillshade, fainter in a quiet far view and under close grass. */
 function groundShade(g: SceneGround, turn: number): LayerSpecification {
-  const shade = shadeLayer(turn), stops = g.quietFar ? [WIDE_FADE_Z[0], QUIET_SHADE, WIDE_FADE_Z[1], 1] : [];
+  const shade = shadeLayer(turn);
+  const stops = [...(g.quietFar ? [WIDE_FADE_Z[0], QUIET_SHADE, WIDE_FADE_Z[1], 1] : []), ...(g.grass ? [GRASS_Z[0], 1, GRASS_Z[1], GRASS_SHADE] : [])];
   return stops.length ? { ...shade, paint: { ...shade.paint, 'hillshade-exaggeration': ['interpolate', ['linear'], ['zoom'], ...stops] } } as LayerSpecification : shade;
 }
 
@@ -172,8 +191,10 @@ const CRAG_GRASS: [number, number][] = [[0, 0], [SKIRT_M, 0.5], [SKIRT_M + 5, 0.
 const CRAG_ROCK: [number, string][] = [[24, 'rgba(118,113,96,0)'], [46, 'rgba(118,113,96,0.55)'], [70, 'rgba(134,128,108,0.65)']];
 
 /** CRAG_SHADOW is the shade on a crag's dark face, which lets the ground color show through, and
- * CRAG_LIGHT how much of the ground's own light its lit face takes, as a hex alpha. */
+ * CRAG_GRASS_SHADOW the same under close grass, whose softer relief leaves the field round it lighter.
+ * CRAG_LIGHT is how much of the ground's own light its lit face takes, as a hex alpha. */
 const CRAG_SHADOW = 'rgba(14,20,20,0.36)';
+const CRAG_GRASS_SHADOW = 'rgba(14,20,20,0.24)';
 const CRAG_LIGHT = 'c0';
 
 /** CRAG_CREST is the lit edge along a crag's top, faint, and faded out at both ends. */
@@ -217,25 +238,28 @@ function cragCover(c: Crag, ground: HeightRamp): LayerSpecification[] {
 }
 
 /** cragShade is the crag's own hillshade. The crag's heights are flat around it, so its lights
- * stand at the heights that leave the flat part of each tile clear. */
-function cragShade(c: Crag, turn: number): LayerSpecification {
+ * stand at the heights that leave the flat part of each tile clear. Under grass its shade lightens as
+ * the grass comes in. */
+function cragShade(c: Crag, turn: number, grass: boolean): LayerSpecification {
   const shade = shadeLayer(turn, 'crag-shade', CRAG_SOURCE), paint = shade.paint as { 'hillshade-illumination-direction': number[]; 'hillshade-highlight-color': string[]; 'hillshade-shadow-color': string[] };
+  const all = (color: string) => ['literal', paint['hillshade-shadow-color'].map(() => color)];
   return {
     ...shade, minzoom: CRAG_FADE_Z[0], paint: {
       ...paint, 'hillshade-illumination-altitude': paint['hillshade-illumination-direction'].map((d) => levelAltitude(d, c.line[0][0])),
       'hillshade-highlight-color': paint['hillshade-highlight-color'].map((color) => color + CRAG_LIGHT),
-      'hillshade-shadow-color': paint['hillshade-shadow-color'].map(() => CRAG_SHADOW),
+      'hillshade-shadow-color': grass ? ['interpolate', ['linear'], ['zoom'], GRASS_Z[0], all(CRAG_SHADOW), GRASS_Z[1], all(CRAG_GRASS_SHADOW)] : all(CRAG_SHADOW)[1],
     },
-  } as LayerSpecification;
+  } as unknown as LayerSpecification;
 }
 
 /** cragLayers draws the crag by light and shade on its own ground color, with a soft lit edge along the
- * crest. */
-function cragLayers(c: Crag, ground: HeightRamp, turn: number): LayerSpecification[] {
+ * crest. The ground's grass, over, lies between the two. */
+function cragLayers(c: Crag, ground: HeightRamp, turn: number, over: LayerSpecification[]): LayerSpecification[] {
   const [far, near] = CRAG_FADE_Z;
   return [
     ...cragCover(c, ground),
-    cragShade(c, turn),
+    cragShade(c, turn, over.length > 0),
+    ...over,
     {
       id: 'crag-crest', type: 'line', source: 'crag-crest', minzoom: far, layout: { 'line-join': 'round' }, paint: {
         'line-gradient': ['interpolate', ['linear'], ['line-progress'], ...CRAG_CREST.flat()], 'line-blur': 0.8,
@@ -249,7 +273,7 @@ function cragLayers(c: Crag, ground: HeightRamp, turn: number): LayerSpecificati
  * share a map and a change of key swaps the style. turn is how far its lights are turned. The credit
  * is not part of it. */
 export function groundKey(g: SceneGround, turn = 0): string {
-  return JSON.stringify([turn, g.low, g.high, g.exaggeration, g.period ?? '', !!g.modern, g.heights ?? '', g.scale ?? 'field', g.rivers ?? '', g.wide ? [g.wide.low, g.wide.high] : 0, g.crag ? [g.crag.foot, ...g.crag.line.flat(), ...g.crag.crest.flat()] : 0, !!g.quietFar]);
+  return JSON.stringify([turn, g.low, g.high, g.exaggeration, g.period ?? '', !!g.modern, g.heights ?? '', g.scale ?? 'field', g.rivers ?? '', g.wide ? [g.wide.low, g.wide.high] : 0, g.crag ? [g.crag.foot, ...g.crag.line.flat(), ...g.crag.crest.flat()] : 0, !!g.quietFar, !!g.grass]);
 }
 
 /** groundStyle returns the map style: background, height tint, and hillshade. A coastal ground,
@@ -260,9 +284,9 @@ export function groundKey(g: SceneGround, turn = 0): string {
  * ground's own low to its high, so a region ground sets one for its mountains and a field for its
  * ridges. A ground with a wide ramp takes that one in its far views and its own up close. A
  * ground with a crag draws it as a hill of its own. One with a quiet far view takes fainter relief and thinner rivers
- * there. turn turns the hillshade's lights, in degrees. */
+ * there, and one with grass takes its grain up close. turn turns the hillshade's lights, in degrees. */
 export function groundStyle(ground: SceneGround, heights?: string, rivers?: string, turn = 0): StyleSpecification {
-  const coast = ground.low <= 0;
+  const coast = ground.low <= 0, grass = ground.grass ? [grassLayer()] : [];
   return {
     version: 8,
     sources: {
@@ -271,13 +295,14 @@ export function groundStyle(ground: SceneGround, heights?: string, rivers?: stri
         : { dem: dem(), dem2: dem(coast ? COAST_MAXZOOM : 15), [TERRAIN_SOURCE]: dem() }),
       ...(rivers ? { rivers: { type: 'geojson', data: rivers } as const } : {}),
       ...(ground.crag ? cragSources(ground.crag, heights ? HEIGHTS_MAXZOOM : 15, heights) : {}),
+      ...(ground.grass ? { grass: { type: 'raster', tiles: [`${GRASS_PROTOCOL}://{z}/{x}/{y}`], tileSize: 256, minzoom: GRASS_TILE_Z, maxzoom: GRASS_TILE_Z } as const } : {}),
     },
     layers: [
       { id: 'bg', type: 'background', paint: { 'background-color': '#33452a' } },
       { id: 'tint', type: 'color-relief', source: coast ? 'dem2' : 'dem', paint: { 'color-relief-color': tintOf(ground), 'color-relief-opacity': 1 } },
       ...(ground.wide ? [wideLayer(ground.wide)] : []),
       groundShade(ground, turn),
-      ...(ground.crag ? cragLayers(ground.crag, ground, turn) : []),
+      ...(ground.crag ? cragLayers(ground.crag, ground, turn, grass) : grass),
       ...(coast ? [shoreLayer()] : []),
       ...(rivers ? riverLayers(!!ground.quietFar) : []),
     ] as LayerSpecification[],

@@ -44,6 +44,7 @@ import { reachStop, seek } from './seek';
 import FarCard from './FarCard';
 import { addPeriodLayers, applyTerrain, CRAG_SOURCE, groundKey, groundStyle, redrawGround, TERRAIN_EXAGGERATION, WARM_WASH } from './ground';
 import type { PeriodBundle } from './ground';
+import { registerGrass } from './grass';
 import { cragURL, registerMender, mendedURL } from './heights';
 import { makeProjector } from './project';
 import { Rehearsal } from './rehearse';
@@ -682,6 +683,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
     L.shown = ch0.id;
     const v0 = viewAt(ch0, L, mapEl.current.clientWidth);
     registerMender(maplibregl.addProtocol);
+    registerGrass(maplibregl.addProtocol);
     const map = new maplibregl.Map({
       container: mapEl.current,
       center: v0.c,

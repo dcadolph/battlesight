@@ -94,6 +94,8 @@ type SceneGround struct {
 	// QuietFar draws the far view with fainter relief, thinner rivers, and a darker halo round place
 	// names, so the names and signs lead.
 	QuietFar bool `json:"quietFar,omitempty"`
+	// Grass lays a fine, even grass grain over close ground, on softer relief.
+	Grass bool `json:"grass,omitempty"`
 	// Crag is the steep hill the battle turns on, drawn so it reads as a shape.
 	Crag *Crag `json:"crag,omitempty"`
 }

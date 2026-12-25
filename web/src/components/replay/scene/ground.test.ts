@@ -142,8 +142,26 @@ test('a quiet far view has fainter relief and rivers a third thinner, back to th
   assert.notEqual(groundKey(g), groundKey(quiet));
 });
 
+/** CRAG is a small hill the checks draw. */
+const CRAG = { foot: 1235, line: [[-28.35, 30.65], [-28.35, 30.654], [-28.354, 30.652], [-28.35, 30.65]], crest: [[-28.353, 30.652], [-28.351, 30.652]], row: 'hill' } as Crag;
+
+test('close grass softens the relief and lies over the hill, under its crest and the rivers', () => {
+  const g = { low: 1130, high: 1330, exaggeration: 1.8, credit: '', crag: CRAG }, grass = { ...g, grass: true };
+  const style = groundStyle(grass, undefined, 'http://x/rivers.geojson'), ids = style.layers.map((l) => l.id), at = ids.indexOf('grass');
+  assert.ok(at > ids.indexOf('crag-shade') && at < ids.indexOf('crag-crest') && at < ids.indexOf('river-case'));
+  const relief = (style.layers.find((l) => l.id === 'shade') as unknown as { paint: Record<string, unknown[]> }).paint['hillshade-exaggeration'];
+  assert.deepEqual([relief[3], relief[4], relief[5]], [14.4, 1, 15]);
+  assert.ok((relief[6] as number) < 1);
+  // The hill's own shade lightens over the same zooms, since the field round it does.
+  const shade = (style.layers.find((l) => l.id === 'crag-shade') as unknown as { paint: Record<string, unknown[]> }).paint['hillshade-shadow-color'], alpha = (k: number) => Number(/([\d.]+)\)$/.exec((shade[k] as [string, string[]])[1][0])?.[1]);
+  assert.deepEqual([shade[3], shade[5]], [14.4, 15]);
+  assert.ok(alpha(6) < alpha(4));
+  assert.ok(!groundStyle(g).layers.some((l) => l.id === 'grass') && !groundStyle(g).sources.grass);
+  assert.notEqual(groundKey(g), groundKey(grass));
+});
+
 test('a crag takes a grass cover, bare rock, its own shade, and a lit crest, and no line around its foot', () => {
-  const crag = { foot: 1235, line: [[-28.35, 30.65], [-28.35, 30.654], [-28.354, 30.652], [-28.35, 30.65]], crest: [[-28.353, 30.652], [-28.351, 30.652]], row: 'hill' } as Crag;
+  const crag = CRAG;
   const g = { low: 1130, high: 1330, exaggeration: 1.8, credit: '', crag };
   const style = groundStyle(g);
   assert.deepEqual(style.layers.map((l) => l.id), ['bg', 'tint', 'shade', 'crag-grass', 'crag-rock', 'crag-shade', 'crag-crest']);

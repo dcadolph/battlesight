@@ -1851,6 +1851,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
       // What a mark says goes beside its spot and off every unit, on a line back to it if need be.
       const wide = 2 * d.labelBox(m.label, 0, 0, {})[2], spots: [number, number, number][] = [[-12, 0, -1], [0, -34, 0], [0, 26, 0]];
       if (mx + 26 + wide <= W - 4) spots.unshift([26, 0, 1]);
+      if (m.labelOver) spots.sort((a, b) => a[1] - b[1]);
       L.add(d, m.label, mx, my, { alpha: la, gone: unseen(m, [mx, my]), avoid: true, soft: true, spots, id: m.id, lead: { spots: leadSpots(14), from: 12 }, keep }, EVENT_RANK);
     }
     // A badge that ends with its label fades out over the last 400 ms of the last window.

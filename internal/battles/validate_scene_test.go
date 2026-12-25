@@ -455,6 +455,13 @@ func TestValidateScene(t *testing.T) { //nolint:funlen // Test function.
 		},
 	}, { // Test 76: S1 a place name whose window runs backward.
 		WantRules: []string{"S1"}, Change: func(in *SceneCheck) { in.Scene.Chapters[0].Places[0].Labels = [][2]int{{16000, 12000}} },
+	}, { // Test 77: A mark whose label goes over it passes.
+		WantRules: nil, Change: func(in *SceneCheck) { in.Scene.Chapters[0].Marks[0].LabelOver = true },
+	}, { // Test 78: S10 a label over a mark that has none.
+		WantRules: []string{"S10"}, Change: func(in *SceneCheck) {
+			m := &in.Scene.Chapters[0].Marks[0]
+			m.LabelOver, m.Label = true, ""
+		},
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {

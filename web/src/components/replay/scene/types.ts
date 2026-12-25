@@ -391,6 +391,8 @@ export interface Mark extends Cited {
   /** A person mark's badge ends with its label's last window, rather than staying to the
    * chapter's end. */
   badgeEnds?: boolean;
+  /** True when the label tries the spot over the mark first, where a unit's name wants the side. */
+  labelOver?: boolean;
 }
 
 /** Smoke at a gun on a schedule, one shot that bites a piece's front, a warship's fire on a

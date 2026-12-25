@@ -11292,7 +11292,17 @@
             -77.2479
           ],
           "text": "Peach Orchard",
-          "size": 11
+          "size": 11,
+          "labels": [
+            [
+              0,
+              42600
+            ],
+            [
+              46200,
+              123001
+            ]
+          ]
         }
       ],
       "camera": {
@@ -13622,7 +13632,7 @@
           "labels": [
             [
               18100,
-              26400
+              25600
             ]
           ],
           "row": "wf-rose-farm"
@@ -15695,7 +15705,7 @@
           "label": "Avery mortally wounded",
           "labels": [
             [
-              62000,
+              66200,
               71200
             ]
           ],
@@ -15704,7 +15714,8 @@
             "name": "Isaac E. Avery",
             "link": "https://en.wikipedia.org/wiki/Isaac_E._Avery"
           },
-          "badgeEnds": true
+          "badgeEnds": true,
+          "labelOver": true
         }
       ],
       "effects": [

@@ -455,6 +455,9 @@ type Mark struct {
 	// BadgeEnds reports that a person mark's badge ends with its label's last window, rather
 	// than staying to the chapter's end.
 	BadgeEnds bool `json:"badgeEnds,omitempty"`
+	// LabelOver reports that the label tries the spot over the mark first, where a unit's name
+	// wants the side.
+	LabelOver bool `json:"labelOver,omitempty"`
 }
 
 // Person is a named person a mark is about.

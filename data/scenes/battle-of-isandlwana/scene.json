@@ -2609,7 +2609,8 @@
        6100,
        15410
       ]
-     ]
+     ],
+     "beside": true
     },
     {
      "at": [
@@ -3210,14 +3211,23 @@
         -28.3579293,
         30.536453
        ],
-       "t": 6169,
+       "t": 2400,
        "row": "p-british-rorkes-drift"
       },
       {
-       "name": "Rorke's Drift",
+       "name": "Bashee Valley",
        "at": [
-        -28.3579293,
-        30.536453
+        -28.3247493,
+        30.5902183
+       ],
+       "t": 10700,
+       "row": "p-british-halt"
+      },
+      {
+       "name": "Bashee Valley",
+       "at": [
+        -28.3247493,
+        30.5902183
        ],
        "t": 12355,
        "row": "p-british-halt"

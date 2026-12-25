@@ -1503,11 +1503,11 @@
     "id": "p-british-halt",
     "battle": "battle-of-isandlwana",
     "chapter": 1,
-    "piece": "The column waits at Rorke's Drift",
+    "piece": "The column waits at Rorke's Drift and in the Bashee valley",
     "kind": "Text",
-    "lat": -28.3579293,
-    "lon": 30.536453,
-    "latlon_derivation": "The place the source names, at its OpenStreetMap point (row f-rorkes-drift).",
+    "lat": -28.3247493,
+    "lon": 30.5902183,
+    "latlon_derivation": "Page 27 puts the front of the column in the Bashee valley, some 4 miles from Rorke's Drift. The point is on OpenStreetMap way 775888982, a stream that runs into the Buffalo below the drift, where it is 4 miles in a straight line from row f-rorkes-drift. The map file gives the stream no name. That it is the Bashee is our reading.",
     "time": "January 14 to 19",
     "source": {
       "title": "Narrative of the Field Operations Connected with the Zulu War of 1879. Prepared in the Intelligence Branch of the Quartermaster-General's Department, Horse Guards, War Office (London, HMSO, 1881)",
@@ -1515,9 +1515,9 @@
       "page": "p. 27",
       "url": "https://archive.org/details/zuluwar1879"
     },
-    "read": "From the 14th to the 19th January the two portions of the column remained in the same positions,",
+    "read": "On the 14th January a force consisting of four companies ... moved to the Bashee Valley, some 4 miles from Rorke's Drift. From the 14th to the 19th January the two portions of the column remained in the same positions,",
     "grade": 2,
-    "note": "Part of the column was at Rorke's Drift and part in the Bashee valley, some 4 miles on. The stored day is one inside the six, for the clock on the map, and not a day the page singles out. Checked against the page image.",
+    "note": "Part of the column was at Rorke's Drift and part in the Bashee valley, some 4 miles on. The arrow's head stands for the part in front. The stored day is one inside the six, for the clock on the map, and not a day the page singles out. The second sentence was checked against the page image, the first against the saved scan text.",
     "role": "position",
     "pieceId": "b-column",
     "side": "b",
@@ -1525,8 +1525,7 @@
       "day": "1879-01-17",
       "precision": "day"
     },
-    "derive": "named-ground",
-    "at": "f-rorkes-drift"
+    "derive": "map-element"
   },
   {
     "id": "p-british-isandlwana",

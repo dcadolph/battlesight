@@ -4121,6 +4121,50 @@
     "derive": "map-element"
   },
   {
+    "id": "g-rome",
+    "battle": "cannae-216bc",
+    "chapter": 1,
+    "piece": "Rome",
+    "kind": "Ground",
+    "lat": 41.8933203,
+    "lon": 12.4829321,
+    "latlon_derivation": "OpenStreetMap node 72959652, version 131 (API, 2026-12-25).",
+    "time": null,
+    "source": {
+      "title": "OpenStreetMap (ODbL)",
+      "part": "node 72959652, place=city, name:en 'Rome'",
+      "page": "map object",
+      "url": "https://www.openstreetmap.org/node/72959652"
+    },
+    "read": "OpenStreetMap node 72959652, place=city, name:en 'Rome'",
+    "grade": 1,
+    "note": "The name's point on the far view that opens chapter 1. The read field is our description of the map object, not words from a source.",
+    "role": "ground",
+    "derive": "map-element"
+  },
+  {
+    "id": "g-carthage",
+    "battle": "cannae-216bc",
+    "chapter": 1,
+    "piece": "Carthage",
+    "kind": "Ground",
+    "lat": 36.8548083,
+    "lon": 10.3309924,
+    "latlon_derivation": "OpenStreetMap node 1136727225, version 27 (API, 2026-12-25).",
+    "time": null,
+    "source": {
+      "title": "OpenStreetMap (ODbL)",
+      "part": "node 1136727225, place=city, name:en 'Carthage'",
+      "page": "map object",
+      "url": "https://www.openstreetmap.org/node/1136727225"
+    },
+    "read": "OpenStreetMap node 1136727225, place=city, name:en 'Carthage'",
+    "grade": 1,
+    "note": "The name's point on the far view that opens chapter 1. The town of today stands on the old city's site. The read field is our description of the map object, not words from a source.",
+    "role": "ground",
+    "derive": "map-element"
+  },
+  {
     "id": "g-height",
     "battle": "cannae-216bc",
     "chapter": 0,

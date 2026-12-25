@@ -184,6 +184,48 @@
    "places": [
     {
      "at": [
+      42.75,
+      12.75
+     ],
+     "text": "Italy",
+     "size": 19,
+     "labels": [
+      [
+       1500,
+       15900
+      ]
+     ]
+    },
+    {
+     "at": [
+      41.8933203,
+      12.4829321
+     ],
+     "text": "Rome",
+     "size": 15,
+     "labels": [
+      [
+       1500,
+       15900
+      ]
+     ]
+    },
+    {
+     "at": [
+      36.8548083,
+      10.3309924
+     ],
+     "text": "Carthage",
+     "size": 15,
+     "labels": [
+      [
+       1500,
+       15900
+      ]
+     ]
+    },
+    {
+     "at": [
       41.296607,
       16.151285
      ],
@@ -191,7 +233,7 @@
      "size": 15,
      "labels": [
       [
-       16700,
+       18200,
        67000
       ]
      ]
@@ -280,51 +322,51 @@
    "note": "Where was this fought? Most follow Polybius to the south bank, below the hill, where Johannes Kromayer placed it in 1912. Peter Connolly and Adrian Goldsworthy think the river ran farther north then, and put the fight closer under the hill. Earlier writers chose the other bank. Nobody has found the field. The river on this map is today's Ofanto. The pale band is the flat ground it could have run on, drawn by us from the heights. How many Romans? Livy found that the writers before him disagreed so much that he would not swear to any figure. The highest was 87,200. Ten thousand of the Roman foot were left in camp. Where the camps and crossings lay is ours, by the words of Polybius and Livy. The day comes from Quadrigarius and Rome's own calendar, which had drifted from the sun's year. The open side is our name for the wing away from the river. Was it Varro's fault? Polybius and Livy both blame him. Yozan Mosig argues that Paullus may have held command, and that Polybius had reason to protect the family. Polybius has both consuls of the year before die in the center. Livy says that one of them had already gone home to Rome, for his age.",
    "camera": {
     "views": {
-     "valley": {
+     "far": {
       "top": {
        "c": [
-        16.165,
-        41.318
+        12.9,
+        39.7
        ],
-       "z": 12.28,
+       "z": 5.55,
        "p": 0,
        "b": 0,
-       "n": 0.9,
+       "n": 0.85,
        "m": 1
       },
       "tilt": {
        "c": [
-        16.165,
-        41.318
+        12.9,
+        39.7
        ],
-       "z": 12.28,
+       "z": 5.55,
        "p": 0,
        "b": 0,
-       "n": 0.9,
+       "n": 0.85,
        "m": 1
       }
      },
-     "valley-near": {
+     "far-heel": {
       "top": {
        "c": [
-        16.163,
-        41.313
+        13.6,
+        39.75
        ],
-       "z": 12.44,
+       "z": 5.68,
        "p": 0,
        "b": 0,
-       "n": 0.9,
+       "n": 0.85,
        "m": 1
       },
       "tilt": {
        "c": [
-        16.163,
-        41.313
+        13.6,
+        39.75
        ],
-       "z": 12.44,
+       "z": 5.68,
        "p": 0,
        "b": 0,
-       "n": 0.9,
+       "n": 0.85,
        "m": 1
       }
      },
@@ -570,6 +612,190 @@
        "n": 0.8
       }
      },
+     "hill-1": {
+      "top": {
+       "c": [
+        15.054726,
+        40.63037
+       ],
+       "z": 6.881,
+       "p": 0.0,
+       "b": 5.625,
+       "n": 0.82,
+       "m": 0.85,
+       "nc": [
+        15.056934,
+        40.632955
+       ]
+      },
+      "tilt": {
+       "c": [
+        15.054726,
+        40.63037
+       ],
+       "z": 6.881,
+       "p": 6.75,
+       "b": 5.625,
+       "n": 0.82,
+       "m": 0.85,
+       "nc": [
+        15.056934,
+        40.632955
+       ]
+      }
+     },
+     "hill-2": {
+      "top": {
+       "c": [
+        15.68783,
+        41.013512
+       ],
+       "z": 8.083,
+       "p": 0.0,
+       "b": 11.25,
+       "n": 0.79,
+       "m": 0.7,
+       "nc": [
+        15.691001,
+        41.017222
+       ]
+      },
+      "tilt": {
+       "c": [
+        15.68783,
+        41.013512
+       ],
+       "z": 8.083,
+       "p": 13.5,
+       "b": 11.25,
+       "n": 0.79,
+       "m": 0.7,
+       "nc": [
+        15.691001,
+        41.017222
+       ]
+      }
+     },
+     "hill-3": {
+      "top": {
+       "c": [
+        15.962877,
+        41.179964
+       ],
+       "z": 9.284,
+       "p": 0.0,
+       "b": 16.875,
+       "n": 0.76,
+       "m": 0.55,
+       "nc": [
+        15.966465,
+        41.184163
+       ]
+      },
+      "tilt": {
+       "c": [
+        15.962877,
+        41.179964
+       ],
+       "z": 9.284,
+       "p": 20.25,
+       "b": 16.875,
+       "n": 0.76,
+       "m": 0.55,
+       "nc": [
+        15.966465,
+        41.184163
+       ]
+      }
+     },
+     "hill-4": {
+      "top": {
+       "c": [
+        16.082579,
+        41.252405
+       ],
+       "z": 10.486,
+       "p": 0.0,
+       "b": 22.5,
+       "n": 0.73,
+       "m": 0.4,
+       "nc": [
+        16.086348,
+        41.256817
+       ]
+      },
+      "tilt": {
+       "c": [
+        16.082579,
+        41.252405
+       ],
+       "z": 10.486,
+       "p": 27.0,
+       "b": 22.5,
+       "n": 0.73,
+       "m": 0.4,
+       "nc": [
+        16.086348,
+        41.256817
+       ]
+      }
+     },
+     "hill-5": {
+      "top": {
+       "c": [
+        16.134582,
+        41.283877
+       ],
+       "z": 11.687,
+       "p": 0.0,
+       "b": 28.125,
+       "n": 0.7,
+       "m": 0.25,
+       "nc": [
+        16.13843,
+        41.28838
+       ]
+      },
+      "tilt": {
+       "c": [
+        16.134582,
+        41.283877
+       ],
+       "z": 11.687,
+       "p": 33.75,
+       "b": 28.125,
+       "n": 0.7,
+       "m": 0.25,
+       "nc": [
+        16.13843,
+        41.28838
+       ]
+      }
+     },
+     "far-heel-1": {
+      "top": {
+       "c": [
+        13.343165,
+        39.731655
+       ],
+       "z": 5.632,
+       "p": 0.0,
+       "b": 0.0,
+       "n": 0.85,
+       "m": 1.0
+      },
+      "tilt": {
+       "c": [
+        13.343165,
+        39.731655
+       ],
+       "z": 5.632,
+       "p": 0.0,
+       "b": 0.0,
+       "n": 0.85,
+       "m": 1.0
+      }
+     },
      "hill-near-1": {
       "top": {
        "c": [
@@ -633,18 +859,48 @@
     },
     "beats": [
      {
-      "view": "valley",
+      "view": "far",
       "t": 0
      },
      {
-      "view": "valley-near",
+      "view": "far-heel-1",
       "from": 1500,
       "to": 10300
      },
      {
+      "view": "far-heel",
+      "from": 10300,
+      "to": 15400
+     },
+     {
+      "view": "hill-1",
+      "from": 15400,
+      "to": 16000
+     },
+     {
+      "view": "hill-2",
+      "from": 16000,
+      "to": 16600
+     },
+     {
+      "view": "hill-3",
+      "from": 16600,
+      "to": 17200
+     },
+     {
+      "view": "hill-4",
+      "from": 17200,
+      "to": 17800
+     },
+     {
+      "view": "hill-5",
+      "from": 17800,
+      "to": 18400
+     },
+     {
       "view": "hill",
-      "from": 13600,
-      "to": 16900
+      "from": 18400,
+      "to": 19400
      },
      {
       "view": "hill-near-1",
@@ -715,6 +971,44 @@
      }
     ],
     "narrow": 0.8
+   },
+   "ground": {
+    "low": 0,
+    "high": 80,
+    "exaggeration": 1.8,
+    "modern": true,
+    "heights": "heights",
+    "grass": true,
+    "rivers": "rivers.geojson",
+    "dry": true,
+    "valley": {
+     "url": "valley.png",
+     "corners": [
+      [
+       15.979958,
+       41.385052
+      ],
+      [
+       16.299934,
+       41.385052
+      ],
+      [
+       16.299934,
+       41.220244
+      ],
+      [
+       15.979958,
+       41.220244
+      ]
+     ]
+    },
+    "credit": "Ground as it is today. Armies placed from Polybius and Livy. The exact field is not known. Relief from Mapzen terrain tiles, with Copernicus EU-DEM data funded by the European Union. The survey's noise is evened out on the flat ground, and the modern salt pans by the shore are drawn as plain land. River from OpenStreetMap contributors, Open Database License. The dry summer colors are ours.",
+    "scale": "continent",
+    "wide": {
+     "low": 0,
+     "high": 2000
+    },
+    "quietFar": true
    }
   },
   {

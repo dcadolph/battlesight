@@ -332,10 +332,11 @@ export interface Fixture extends Cited {
   wedge?: PlotWedge;
   /** How many a burial plot holds when full: one headstone each. */
   graves?: number;
-  /** When a burial plot's outline draws on, a track is cut, a road lights from its first point to its
-   * last, or a camp's tents go up, as [from, to]. Absent, it is there from the start. */
+  /** When a burial plot's outline draws on, a track is cut, a road lights or a trail is traced from
+   * its first point to its last, or a camp's tents go up, as [from, to]. Absent, it is there from the
+   * start. */
   laid?: [number, number];
-  /** When a camp's tents come down, as [from, to], after which the ground is bare. */
+  /** When a camp's tents come down or a trail fades, as [from, to], after which the ground is bare. */
   gone?: [number, number];
   /** A burial plot's rises in rising time. Between them the plot holds its share. */
   fills?: PlotFill[];

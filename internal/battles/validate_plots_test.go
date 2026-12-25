@@ -151,6 +151,15 @@ func TestValidateTracks(t *testing.T) {
 		Change: func(f *Fixture) { f.Kind = roadKind },
 	}, { // Test 9: S12 a lit road whose line no ruling explains fails.
 		WantRules: []string{"S12"}, Change: func(f *Fixture) { f.Kind, f.Ruling = roadKind, "" },
+	}, { // Test 10: A trail that is traced and then fades passes.
+		Change: func(f *Fixture) { f.Kind, f.Gone = trailKind, &[2]int{4000, 5000} },
+	}, { // Test 11: S12 a trail whose line no ruling explains fails.
+		WantRules: []string{"S12"}, Change: func(f *Fixture) { f.Kind, f.Ruling = trailKind, "" },
+	}, { // Test 12: S12 a trail that fades before it is traced fails.
+		WantRules: []string{"S12"},
+		Change:    func(f *Fixture) { f.Kind, f.Gone = trailKind, &[2]int{2000, 5000} },
+	}, { // Test 13: S12 a cut track that fades fails.
+		WantRules: []string{"S12"}, Change: func(f *Fixture) { f.Gone = &[2]int{4000, 5000} },
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {

@@ -543,6 +543,12 @@ which the night look does not dim. Its `line` runs from its far end in, its `lai
 that way, and its `ruling` says what it was traced from. Ten Roads lights ten at once as the
 sentence says they met.
 
+#### Trails
+
+A fixture of kind `trail` is the way people took over open ground where no road ran: a pale dashed line
+with a dark edge. Its `laid` window traces it from its first point to its last, a `gone` window fades
+it, and its `ruling` says what it was traced from and which part of it is ours.
+
 #### Tents
 
 A fixture of kind `tents` is one camp: small pale marks in strict rows, `at` the place its `row` gives.

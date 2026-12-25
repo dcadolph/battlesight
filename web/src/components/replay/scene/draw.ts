@@ -1064,6 +1064,29 @@ function drawRoads(d: Drawer, ch: Chapter, t: number, f: Frame): void {
   d.trace(runs); g.stroke(); g.restore();
 }
 
+/** TRAIL is the fixture kind of a way people took over open ground, TRAIL_PX how wide its dashes draw,
+ * and TRAIL_DASH_PX their length and the ground between them. */
+const TRAIL = 'trail';
+const TRAIL_PX = 2;
+const TRAIL_DASH_PX = [9, 7];
+
+/** drawTrails traces each trail from its first point to its last as a pale dashed line with a dark
+ * edge, which fades once it is gone. */
+function drawTrails(d: Drawer, ch: Chapter, t: number, f: Frame): void {
+  const g = d.g;
+  for (const fx of ch.fixtures ?? []) {
+    const alpha = fx.gone ? 1 - seg(t, fx.gone[0], fx.gone[1]) : 1;
+    if (fx.kind !== TRAIL || alpha <= 0) continue;
+    const part = linePart((fx.line ?? []).map((p) => toXY(f, p)), fx.laid ? seg(t, fx.laid[0], fx.laid[1]) : 1);
+    if (!part.length) continue;
+    g.save(); g.globalAlpha = alpha; g.lineCap = 'round'; g.lineJoin = 'round'; g.setLineDash(TRAIL_DASH_PX);
+    for (const [more, style] of [[2, 'rgba(20,14,8,0.6)'], [0, 'rgba(250,236,214,0.92)']] as [number, string][]) {
+      g.lineWidth = TRAIL_PX + more; g.strokeStyle = style; d.trace(d.cut(part)); g.stroke();
+    }
+    g.restore();
+  }
+}
+
 /** drawTents draws each camp's tents, the first share of them while they go up. A name on the ground
  * keeps off them. */
 function drawTents(d: Drawer, ch: Chapter, t: number, f: Frame): void {
@@ -1091,6 +1114,7 @@ export function drawGround(d: Drawer, L: LabelLayer, ch: Chapter, t: number, f: 
   // A track goes down first, so every name on the ground reads over it.
   for (const fx of ch.fixtures ?? []) if (fx.kind === TRACK) drawTrack(d, (fx.line ?? []).map((p) => toXY(f, p)), fx.laid ? seg(t, fx.laid[0], fx.laid[1]) : 1);
   drawRoads(d, ch, t, f);
+  drawTrails(d, ch, t, f);
   drawTents(d, ch, t, f);
   for (const p of ch.places ?? []) {
     if (p.wideLabel && d.phone) continue;

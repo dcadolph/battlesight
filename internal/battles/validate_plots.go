@@ -23,20 +23,23 @@ const roadKind = "road"
 // tentsKind is the fixture kind of a camp's rows of tents.
 const tentsKind = "tents"
 
+// trailKind is the fixture kind of a way people took over open ground, drawn as a dashed line.
+const trailKind = "trail"
+
 // drawnLine reports whether a fixture kind is a line that draws on across a laid window.
-func drawnLine(kind string) bool { return kind == trackKind || kind == roadKind }
+func drawnLine(kind string) bool { return kind == trackKind || kind == roadKind || kind == trailKind }
 
 // checkPlots applies S20 to the chapter's burial plots. A plot is a single place with a label, a
 // wedge of ground on its cemetery's plan, and a count of graves. Its laid window runs forward. Each fill runs forward, starts once the plot is
 // laid and the fill before it is done, and reaches a share above the last, no more than 1. Only a
-// plot takes a wedge, graves, or fills, and only a plot, a track, a road, or tents a
-// laid window.
+// plot takes a wedge, graves, or fills, and only a plot, a track, a road, a trail, or tents a laid
+// window.
 func checkPlots(ch Chapter, add adder) {
 	for _, f := range ch.Fixtures {
 		where := ch.ID + "/" + f.ID
 		if f.Kind != plotKind {
 			if f.Wedge != nil || f.Graves != 0 || f.Laid != nil && !drawnLine(f.Kind) && f.Kind != tentsKind || len(f.Fills) > 0 {
-				add("S20", where, "only a plot takes a wedge, graves, or fills, and only a plot, a track, a road, or tents laid")
+				add("S20", where, "only a plot takes a wedge, graves, or fills, and only a plot, a track, a road, a trail, or tents laid")
 			}
 			continue
 		}
@@ -74,8 +77,9 @@ func checkPlots(ch Chapter, add adder) {
 	}
 }
 
-// checkTracks applies S12 to a track cut into the ground and to a lit road: it is a line of two or more points with no
-// place, label, or side, a ruling says where its line comes from, and its laid window runs forward.
+// checkTracks applies S12 to a track cut into the ground, a lit road, and a trail: it is a line of two
+// or more points with no place, label, or side, a ruling says where its line comes from, and its laid
+// window runs forward. checkGone holds a trail's end.
 func checkTracks(ch Chapter, add adder) {
 	for _, f := range ch.Fixtures {
 		if !drawnLine(f.Kind) {
@@ -98,15 +102,11 @@ func checkTracks(ch Chapter, add adder) {
 }
 
 // checkTents applies S12 to a camp's tents: they stand at a place a source gives, with no name, line,
-// or side of their own, and the windows in which they go up and come down run forward, in that order.
-// Nothing else comes down.
+// or side of their own, and the window in which they go up runs forward.
 func checkTents(ch Chapter, add adder) {
 	for _, f := range ch.Fixtures {
 		where := ch.ID + "/" + f.ID
 		if f.Kind != tentsKind {
-			if f.Gone != nil {
-				add("S12", where, "a %s is gone, which only tents are", f.Kind)
-			}
 			continue
 		}
 		if f.At == nil || f.Row == "" {
@@ -118,14 +118,25 @@ func checkTents(ch Chapter, add adder) {
 		if f.Laid != nil && f.Laid[1] <= f.Laid[0] {
 			add("S12", where, "laid from %d to %d does not run forward", f.Laid[0], f.Laid[1])
 		}
+	}
+}
+
+// checkGone applies S12 to a fixture that goes: only tents come down and only a trail fades, and the
+// window runs forward and starts once the fixture is all there.
+func checkGone(ch Chapter, add adder) {
+	for _, f := range ch.Fixtures {
 		if f.Gone == nil {
 			continue
+		}
+		where := ch.ID + "/" + f.ID
+		if f.Kind != tentsKind && f.Kind != trailKind {
+			add("S12", where, "a %s is gone, which only tents and a trail are", f.Kind)
 		}
 		if f.Gone[1] <= f.Gone[0] {
 			add("S12", where, "gone from %d to %d does not run forward", f.Gone[0], f.Gone[1])
 		}
 		if f.Laid != nil && f.Gone[0] < f.Laid[1] {
-			add("S12", where, "gone from %d, before the tents are up at %d", f.Gone[0], f.Laid[1])
+			add("S12", where, "gone from %d, before it is all there at %d", f.Gone[0], f.Laid[1])
 		}
 	}
 }

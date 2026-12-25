@@ -217,6 +217,7 @@ func ValidateScene(in SceneCheck) []SceneProblem {
 		checkPlots(ch, add)
 		checkTracks(ch, add)
 		checkTents(ch, add)
+		checkGone(ch, add)
 		checkTrenches(ch, add)
 		checkDocument(in.Audio, ch, add)
 	}

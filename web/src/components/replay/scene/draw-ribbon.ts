@@ -12,7 +12,7 @@ import { drawBlocks, roughRing } from './draw-broken';
 import type { Broken } from './draw-broken';
 import { lerp, seg } from './engine';
 import type { PieceAt } from './engine';
-import { companiesOf, RANKS, type RibbonAt, SLICES, stirAt, trembleAt } from './ribbon';
+import { companiesOf, edgesAt, RANKS, type RibbonAt, SLICES, stirAt, trembleAt } from './ribbon';
 import type { Piece, RibbonFace, SceneSide } from './types';
 
 type Pt = [number, number];
@@ -164,15 +164,24 @@ export function drawRibbon(d: Drawer, p: Piece, r: RibbonAt, body: Outline, look
   g.lineCap = 'butt';
   drawGrain(d, p, at, ink, 1 - open, b, look.turned);
   if (b) drawBlocks(d, b);
-  // The light line lies inside the edge, on the side each company faces.
-  const rows = cells.length / (open > 0 ? companiesOf(p) : 1);
+  // The light line lies inside the edge, on the side each company faces. The ones inside the body come in
+  // with the companies' own edges.
+  const [own, around] = edgesAt(open);
   for (const face of ['front', 'left', 'right'] as RibbonFace[]) {
     if (r.faces[face] <= 0.01) continue;
-    const lines = cells.filter((_, i) => face !== 'front' || p.grain !== 'parts' || i < cells.length / rows).map((c) => (face === 'front' ? acrossOf(at, c, c[2]) : sideOf(at, c, face === 'left' ? c[1] : c[0])));
-    d.trace(lines); g.strokeStyle = tint(ink.light, r.faces[face]); g.lineWidth = 2 * (LIGHT_PX[desk] + EDGE_PX[desk] / 2); g.stroke();
+    const outer = (c: Cell) => (face === 'front' ? c[2] <= 0 : face === 'left' ? c[1] >= 1 - 1e-6 : c[0] <= 0);
+    const line = (c: Cell) => (face === 'front' ? acrossOf(at, c, c[2]) : sideOf(at, c, face === 'left' ? c[1] : c[0]));
+    const inner = face === 'front' && p.grain === 'parts' ? [] : cells.filter((c) => !outer(c));
+    g.lineWidth = 2 * (LIGHT_PX[desk] + EDGE_PX[desk] / 2);
+    for (const [run, a] of (own < 1 ? [[cells.filter(outer), 1], [inner, own]] : [[cells.filter((c) => outer(c) || inner.includes(c)), 1]]) as [Cell[], number][]) {
+      if (!run.length || a <= 0) continue;
+      d.trace(run.map(line)); g.strokeStyle = tint(ink.light, r.faces[face] * a); g.stroke();
+    }
   }
   g.restore();
-  d.trace(rings, true); g.strokeStyle = tint(ink.edge); g.lineWidth = lerp(EDGE_PX[desk], EDGE_PX[desk] * 0.7, open); g.stroke();
+  g.lineWidth = lerp(EDGE_PX[desk], EDGE_PX[desk] * 0.7, open);
+  if (own > 0) { d.trace(rings, true); g.strokeStyle = tint(ink.edge, own); g.stroke(); }
+  if (around > 0) { d.trace(open > 0 ? [ringOf(at, WHOLE)] : rings, true); g.strokeStyle = tint(ink.edge, around); g.stroke(); }
   g.restore();
 }
 

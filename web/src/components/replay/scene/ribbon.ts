@@ -206,3 +206,10 @@ export function trembleAt(s: number, t: number, seed: number): number {
   const a = Math.sin(2 * Math.PI * (s * 5 + t / 1900) + seed), b = Math.sin(2 * Math.PI * (s * 9 - t / 1300) + seed * 2);
   return 0.5 + 0.3 * a + 0.2 * b;
 }
+
+/** edgesAt returns how strongly each company's own edge draws once open of its room is there, and the edge
+ * around the whole body. The companies' edges come in as they part, and the body's own goes once they are
+ * full, so the bricks never turn dark in one frame as the camera passes. */
+export function edgesAt(open: number): Pt {
+  return [seg(open, 0, 0.5), 1 - seg(open, 0.5, 1)];
+}

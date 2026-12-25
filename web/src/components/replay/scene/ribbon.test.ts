@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import { frameOf, legAt, pieceAt } from './engine.ts';
-import { companiesOf, curveOf, facesAt, keepCompanies, middleOf, outlineOf, RIBBON_POINTS, ribbonAt, SLICES, stirAt, trembleAt, TURN_MS } from './ribbon.ts';
+import { companiesOf, curveOf, edgesAt, facesAt, keepCompanies, middleOf, outlineOf, RIBBON_POINTS, ribbonAt, SLICES, stirAt, trembleAt, TURN_MS } from './ribbon.ts';
 import type { View } from './ribbon.ts';
 import type { Chapter, Key, Piece, RibbonFace, RibbonGrain } from './types.ts';
 
@@ -143,4 +143,19 @@ test('legAt gives the keys around a time and the eased share between them', () =
   assert.deepEqual(leg(1500), [1000, 3000, 0.25]);
   assert.equal(leg(-1)[2], 0);
   assert.equal(keys[0].front!.length, RIBBON_POINTS);
+});
+
+test('edgesAt brings the edges of the companies in as they part, and some edge is always full', () => {
+  const cases: { Open: number; Want: [number, number]; Why: string }[] = [
+    { Open: 0, Want: [0, 1], Why: 'a close body has the edge around it alone' },
+    { Open: 0.05, Want: [0.1, 1], Why: 'companies that barely part show a faint edge, not a dark one' },
+    { Open: 0.5, Want: [1, 1], Why: 'half open, both are full' },
+    { Open: 1, Want: [1, 0], Why: 'a body stood open has no line across the room between its companies' },
+  ];
+  for (const { Open, Want, Why } of cases) assert.deepEqual(edgesAt(Open).map((v) => +v.toFixed(6)), Want, Why);
+  for (let k = 0; k < 100; k++) {
+    const a = edgesAt(k / 100), b = edgesAt((k + 1) / 100);
+    assert.equal(Math.max(...a), 1);
+    assert.ok(Math.abs(a[0] - b[0]) < 0.03 && Math.abs(a[1] - b[1]) < 0.03, `no step at ${k}`);
+  }
 });

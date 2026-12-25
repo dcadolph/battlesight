@@ -10760,7 +10760,7 @@
           "named": [
             [
               59500,
-              63400
+              60000
             ]
           ]
         },
@@ -12009,7 +12009,7 @@
           "labels": [
             [
               84200,
-              93300
+              91900
             ]
           ],
           "row": "rt-vincent-wounded",
@@ -12476,7 +12476,11 @@
               "z": 16,
               "p": 45,
               "b": -150,
-              "n": 0.3
+              "n": 0.3,
+              "nc": [
+                -77.237058,
+                39.789912
+              ]
             }
           },
           "spur-2": {
@@ -12646,7 +12650,22 @@
         ],
         "narrow": 0.8
       },
-      "note": "The 4th and 5th Texas of Robertson's brigade went up Little Round Top with Law's brigade. They are not drawn on the hill by themselves."
+      "note": "The 4th and 5th Texas of Robertson's brigade went up Little Round Top with Law's brigade. They are not drawn on the hill by themselves.",
+      "groups": [
+        {
+          "id": "vincent-climb",
+          "name": "Vincent's brigade",
+          "pieces": [
+            "vincent"
+          ],
+          "named": [
+            [
+              60000,
+              63400
+            ]
+          ]
+        }
+      ]
     },
     {
       "id": "wheatfield-peach-orchard",

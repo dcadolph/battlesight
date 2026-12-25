@@ -95,8 +95,9 @@ test('facesAt goes from one side to the other over the time before the key that 
   assert.ok(at(12000 - TURN_MS / 2, 'front') < 0.2 && at(12000 - TURN_MS / 2, 'left') < 0.2, 'the two never light together');
 });
 
-test('companiesOf holds while a body bends and narrows', () => {
+test('companiesOf holds while a body opens out, bends and narrows', () => {
   assert.equal(companiesOf(body('companies', [key(0, BOW, 50), key(1000, FLAT, 50, { len: 400 })])), companiesOf(body('companies', [key(0, FLAT, 50)])));
+  assert.equal(companiesOf(body('companies', [key(0, FLAT, 130, { len: 500 }), key(1000, FLAT, 50)])), companiesOf(body('companies', [key(0, FLAT, 50)])));
   assert.equal(companiesOf(body('companies', [key(0, BOW, 50)])) % 2, 0);
   assert.equal(companiesOf(body('files', [key(0, BOW)])) % 8, 0);
   assert.equal(companiesOf(body('parts', [key(0, FLAT)])), 1);

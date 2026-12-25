@@ -160,11 +160,11 @@ export const RANKS = 3;
 const FILE_WIDE = 0.0885;
 const FILES: Pt = [8, 160];
 
-/** companiesOf returns how many companies stand along a ribbon's front. It is read from the first key,
- * so it never changes while the body bends or narrows. A close body's is a multiple of eight, so its
- * grain can thin by halves. */
+/** companiesOf returns how many companies stand along a ribbon's front. It is read from the key
+ * where the body stands longest for its depth, so it never changes while the body opens out, bends or
+ * narrows. A close body's is a multiple of eight, so its grain can thin by halves. */
 export function companiesOf(p: Pick<Piece, 'keys' | 'grain'>): number {
-  const { len, depth } = p.keys[0];
+  const { len, depth } = p.keys.reduce((a, b) => (b.len * a.depth > a.len * b.depth ? b : a));
   if (p.grain === 'companies') return clamp(2 * Math.round(len / (COMPANY_WIDE * depth) / 2), ...COMPANIES);
   if (p.grain === 'parts') return 1;
   return clamp(8 * Math.round(len / (FILE_WIDE * depth) / 8), ...FILES);

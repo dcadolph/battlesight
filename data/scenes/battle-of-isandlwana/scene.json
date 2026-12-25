@@ -6516,23 +6516,23 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 38560,
-       "lat": -28.361919,
-       "lon": 30.659898,
+       "t": 38200,
+       "lat": -28.3614,
+       "lon": 30.6584,
        "face": 102,
-       "len": 940,
-       "depth": 266,
+       "len": 870,
+       "depth": 287,
        "ease": "linear",
        "row": "c-wings-meet-mitford",
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
        "t": 40168,
-       "lat": -28.361469,
-       "lon": 30.658795,
+       "lat": -28.36115,
+       "lon": 30.6579,
        "face": 99,
-       "len": 885,
-       "depth": 282,
+       "len": 850,
+       "depth": 294,
        "ease": "linear",
        "row": "c-wings-meet-mitford",
        "ruling": "The row gives the way and not the point. The point is ours."
@@ -6612,6 +6612,10 @@
       [
        11010,
        16894
+      ],
+      [
+       31500,
+       43500
       ]
      ],
      "states": [
@@ -10961,9 +10965,9 @@
        "b": 0,
        "nc": [
         30.654028,
-        -28.35607
+        -28.3578
        ],
-       "n": -0.597,
+       "n": -0.35,
        "m": 0.08
       },
       "tilt": {
@@ -10975,10 +10979,10 @@
        "p": 40,
        "b": 0,
        "nc": [
-        30.654028,
-        -28.35607
+        30.6538,
+        -28.3579
        ],
-       "n": 0.041,
+       "n": 0.29,
        "m": 1
       }
      },

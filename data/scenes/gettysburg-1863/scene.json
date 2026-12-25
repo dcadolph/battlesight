@@ -9163,6 +9163,22 @@
               115864
             ]
           ]
+        },
+        {
+          "id": "third-corps",
+          "name": "Third Corps",
+          "pieces": [
+            "humphreys",
+            "graham",
+            "detrobriand",
+            "ward"
+          ],
+          "named": [
+            [
+              48300,
+              57000
+            ]
+          ]
         }
       ],
       "fixtures": [
@@ -9379,7 +9395,7 @@
           ],
           "labels": [
             [
-              52300,
+              50600,
               56800
             ]
           ],
@@ -9387,8 +9403,8 @@
           "states": [
             {
               "kind": "forming",
-              "from": 52100,
-              "to": 54800,
+              "from": 48800,
+              "to": 51500,
               "row": "fh-2corps-tablet"
             }
           ],
@@ -9430,10 +9446,6 @@
             ]
           ],
           "labels": [
-            [
-              54800,
-              58800
-            ],
             [
               104700,
               115864

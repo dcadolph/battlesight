@@ -221,3 +221,20 @@ export interface Runner {
 export function runnersOf(n: number, seed: number): Runner[] {
   return Array.from({ length: n }, (_, i) => ({ u: 0.84 * (hash(seed * 5 + i * 11) - 0.5), off: Math.pow(hash(seed * 3 + i * 7), 1.8) }));
 }
+
+/** FIGURES_WIDE_PX is the least width on screen of a group drawn one by one, however far off it is. */
+export const FIGURES_WIDE_PX = 44;
+
+/** figuresOf returns where n people of a loose group stand: the share across it, -0.5 to 0.5, and the
+ * share from its rear, 0, to its front, 1. The outer two stand at its ends, so it is as wide as it
+ * says, and the rest are uneven and in no rank. */
+export function figuresOf(n: number, seed: number): Pt[] {
+  return Array.from({ length: n }, (_, i) => {
+    const off = i === 0 || i === n - 1 ? 0 : (0.7 * (hash(seed * 5 + i * 11) - 0.5)) / (n - 1);
+    return [i / Math.max(1, n - 1) - 0.5 + off, clamp((i * 0.618034 + 0.3 * hash(seed * 3 + i * 7)) % 1)] as Pt;
+  });
+}
+
+/** figuresGrow returns how much larger a group wide px across draws, so it never gets under its least
+ * width. */
+export const figuresGrow = (wide: number): number => Math.max(1, FIGURES_WIDE_PX / Math.max(wide, 1e-6));

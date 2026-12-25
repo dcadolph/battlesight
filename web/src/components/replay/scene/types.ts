@@ -256,6 +256,9 @@ export interface Piece {
   symbol?: boolean;
   /** soft is true when a mass's place comes from words alone, so its edge draws soft. */
   soft?: boolean;
+  /** figures is how many people a mass draws one by one, for a few seen far off. The number and the
+   * room they stand in are ours, so it has no strength. */
+  figures?: number;
 }
 
 /** A window in which a piece fights, wavers, breaks, surrenders, burns, or is pinned. States overlap: fight

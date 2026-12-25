@@ -253,6 +253,9 @@ type Piece struct {
 	Symbol bool `json:"symbol,omitempty"`
 	// Soft reports that a mass's place comes from words alone, so its edge draws soft.
 	Soft bool `json:"soft,omitempty"`
+	// Figures is how many people a mass draws one by one, for a few seen far off. The number and the
+	// room they stand in are ours, so it has no strength.
+	Figures int `json:"figures,omitempty"`
 }
 
 // Key is a piece's place at one time.

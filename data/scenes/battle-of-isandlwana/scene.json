@@ -1435,68 +1435,11 @@
      ]
     },
     {
-     "id": "crest-1",
-     "name": "",
+     "id": "crest",
+     "name": "Zulus",
      "side": "z",
-     "kind": "foot",
-     "sized": "class",
-     "keys": [
-      {
-       "t": 45400,
-       "lat": -28.337893,
-       "lon": 30.665104,
-       "face": 235,
-       "len": 90,
-       "depth": 24,
-       "row": "t-nine-crest",
-       "ruling": "The row puts them on the crest and has them gone again almost at once. The spots are ours."
-      },
-      {
-       "t": 47200,
-       "lat": -28.337893,
-       "lon": 30.665104,
-       "face": 235,
-       "len": 90,
-       "depth": 24,
-       "row": "t-nine-crest",
-       "ruling": "The row puts them on the crest and has them gone again almost at once. The spots are ours."
-      },
-      {
-       "t": 48600,
-       "lat": -28.336453,
-       "lon": 30.665104,
-       "face": 235,
-       "len": 90,
-       "depth": 24,
-       "row": "t-nine-crest",
-       "ruling": "The row puts them on the crest and has them gone again almost at once. The spots are ours."
-      }
-     ],
-     "named": [],
-     "alpha": [
-      [
-       45400,
-       0
-      ],
-      [
-       46000,
-       1
-      ],
-      [
-       47400,
-       1
-      ],
-      [
-       48500,
-       0
-      ]
-     ]
-    },
-    {
-     "id": "crest-2",
-     "name": "",
-     "side": "z",
-     "kind": "foot",
+     "kind": "mass",
+     "figures": 10,
      "sized": "class",
      "keys": [
       {
@@ -1504,91 +1447,38 @@
        "lat": -28.337551,
        "lon": 30.667503,
        "face": 235,
-       "len": 90,
-       "depth": 24,
+       "len": 110,
+       "depth": 60,
        "row": "t-nine-crest",
-       "ruling": "The row puts them on the crest and has them gone again almost at once. The spots are ours."
+       "ruling": "The row puts them on the crest and has them gone again almost at once. The spot is ours."
       },
       {
        "t": 47200,
        "lat": -28.337551,
        "lon": 30.667503,
        "face": 235,
-       "len": 90,
-       "depth": 24,
+       "len": 110,
+       "depth": 60,
        "row": "t-nine-crest",
-       "ruling": "The row puts them on the crest and has them gone again almost at once. The spots are ours."
+       "ruling": "The row puts them on the crest and has them gone again almost at once. The spot is ours."
       },
       {
        "t": 48600,
        "lat": -28.336111,
-       "lon": 30.667503,
+       "lon": 30.668303,
        "face": 235,
-       "len": 90,
-       "depth": 24,
+       "len": 110,
+       "depth": 60,
        "row": "t-nine-crest",
-       "ruling": "The row puts them on the crest and has them gone again almost at once. The spots are ours."
+       "ruling": "The row puts them on the crest and has them gone again almost at once. The spot is ours."
       }
      ],
-     "named": [],
-     "alpha": [
+     "named": [
       [
        45400,
-       0
-      ],
-      [
-       46000,
-       1
-      ],
-      [
-       47400,
-       1
-      ],
-      [
-       48500,
-       0
+       48400
       ]
-     ]
-    },
-    {
-     "id": "crest-3",
-     "name": "",
-     "side": "z",
-     "kind": "foot",
-     "sized": "class",
-     "keys": [
-      {
-       "t": 45400,
-       "lat": -28.337083,
-       "lon": 30.670004,
-       "face": 235,
-       "len": 90,
-       "depth": 24,
-       "row": "t-nine-crest",
-       "ruling": "The row puts them on the crest and has them gone again almost at once. The spots are ours."
-      },
-      {
-       "t": 47200,
-       "lat": -28.337083,
-       "lon": 30.670004,
-       "face": 235,
-       "len": 90,
-       "depth": 24,
-       "row": "t-nine-crest",
-       "ruling": "The row puts them on the crest and has them gone again almost at once. The spots are ours."
-      },
-      {
-       "t": 48600,
-       "lat": -28.335643,
-       "lon": 30.670004,
-       "face": 235,
-       "len": 90,
-       "depth": 24,
-       "row": "t-nine-crest",
-       "ruling": "The row puts them on the crest and has them gone again almost at once. The spots are ours."
-      }
      ],
-     "named": [],
      "alpha": [
       [
        45400,
@@ -2914,7 +2804,7 @@
      ]
     }
    ],
-   "note": "The marks on the far view are signs, and their sizes and ways are ours. Later the bodies are drawn by size. The two troops of horsemen near the Zulu army are drawn deeper, so that they show. The sizes show which regiments were bigger, by one Zulu deserter's list. They do not add up to a count. The ground was surveyed in November 1879. The places of the units were presumably put in from reports. Streams and track as sketched on the 1879 survey. Some streams on the survey do not fit the ground as measured today and are left out. One tent mark is not one tent. The British sums are ours: about 1,170 men were left in camp and about 508 came with Durnford, by one historian's list. By the same list rather more than half were African. Where the companies stood that morning, and the way Chelmsford left, are ours. Durnford's fifth troop, which went back to his wagons, and his rockets are not drawn, nor are the cattle. The uMbonambi warrior spoke to Bertram Mitford through an interpreter. Another Zulu account and the official account also give the moon as the reason.",
+   "note": "The marks on the far view are signs, and their sizes and ways are ours. Later the bodies are drawn by size. The two troops of horsemen near the Zulu army are drawn deeper, so that they show. The Zulus on the hills at nine are ten figures, and the number is ours. The account says a small number. The sizes show which regiments were bigger, by one Zulu deserter's list. They do not add up to a count. The ground was surveyed in November 1879. The places of the units were presumably put in from reports. Streams and track as sketched on the 1879 survey. Some streams on the survey do not fit the ground as measured today and are left out. One tent mark is not one tent. The British sums are ours: about 1,170 men were left in camp and about 508 came with Durnford, by one historian's list. By the same list rather more than half were African. Where the companies stood that morning, and the way Chelmsford left, are ours. Durnford's fifth troop, which went back to his wagons, and his rockets are not drawn, nor are the cattle. The uMbonambi warrior spoke to Bertram Mitford through an interpreter. Another Zulu account and the official account also give the moon as the reason.",
    "camera": {
     "views": {
      "open": {

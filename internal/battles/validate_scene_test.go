@@ -704,6 +704,18 @@ func TestValidateMass(t *testing.T) {
 		WantRules: []string{"S12"}, Change: func(p *Piece) { p.Kind, p.Strength, p.Symbol = "foot", 0, true },
 	}, { // Test 19: S12 a symbol on a field's ground.
 		WantRules: []string{"S12"}, Change: func(p *Piece) { p.Strength, p.Symbol = 0, true },
+	}, { // Test 20: A few people drawn one by one pass.
+		Change: func(p *Piece) { p.Strength, p.Figures = 0, 10 },
+	}, { // Test 21: S12 too few people to be a group.
+		WantRules: []string{"S12"}, Change: func(p *Piece) { p.Strength, p.Figures = 0, 2 },
+	}, { // Test 22: S12 too many people to draw one by one.
+		WantRules: []string{"S12"}, Change: func(p *Piece) { p.Strength, p.Figures = 0, 21 },
+	}, { // Test 23: S12 people drawn one by one with a strength.
+		WantRules: []string{"S12"}, Change: func(p *Piece) { p.Figures = 10 },
+	}, { // Test 24: S12 a line drawn one by one.
+		WantRules: []string{"S12"}, Change: func(p *Piece) {
+			p.Kind, p.Strength, p.Figures = "foot", 0, 10
+		},
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {

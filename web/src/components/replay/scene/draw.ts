@@ -14,7 +14,7 @@ import { drawHeldLines } from './draw-held';
 import { heldInk, type HeldRun, heldView } from './held';
 import { HIDDEN, isSaid, SAID_PLACE_RANK, SAID_RANK, SAID_TOWN_RANK, UNIT_RANK, WORKS_RANK } from './lookahead';
 import type { Cand, PlanItem } from './lookahead';
-import { drawMass, holdsName, MASS_NAME_INK, nameBehind } from './draw-mass';
+import { drawFigures, drawMass, figuresAt, holdsName, MASS_NAME_INK, nameBehind } from './draw-mass';
 import { clipLine, drawKitEffects, drawKitMovers, drawKitWorks } from './draw-kit';
 import type { KitFrame } from './draw-kit';
 import { alphaAt, clamp, frameOf, gunNow, hash, io, keepsName, lerp, litAt, pieceAt, seg, sentenceAt, spring, toLatLon, toXY, windowAlpha } from './engine';
@@ -1693,6 +1693,8 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   d.heldBy = (view?.lines ?? []).flatMap((l) => d.cut(l.pts).map((pts) => ({ side: l.side, pts })));
   d.held = d.heldBy.map((l) => l.pts);
   d.heldGap = heldInk(d.ppm).casing / 2 + 1;
+  // A loose group far off stands wider than its ground, and its name and its box go by that.
+  for (const p of ch.pieces) if (p.figures) states.set(p.id, figuresAt(d, states.get(p.id)!));
   drawHeldLines(d, L, ch, t, f, states, (side) => sideInk(scene, side));
   drawGround(d, L, ch, t, f);
   // Edge light: dim the ground a little away from the middle, under every piece and
@@ -1816,6 +1818,13 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
     const fight = p.states?.find((s) => s.kind === 'fight' && t >= s.from && t < s.to);
     // A body that has re-formed after breaking flashes its front once: the rally.
     const rally = rallyAt(p, ch.endMs, t), lit = litAt(p.lit, t, ch.endMs);
+    if (p.figures) {
+      const c = Math.cos((st.face * Math.PI) / 180), s = Math.sin((st.face * Math.PI) / 180);
+      const at = (u: number, v: number): Pt => [st.x + v * st.depth * c - u * st.len * s, st.y + v * st.depth * s + u * st.len * c];
+      d.note([at(-0.5, 0.5), at(0.5, 0.5), at(0.5, -0.5), at(-0.5, -0.5)], p.side, al);
+      drawFigures(d, st, massAt(f, p, st, t), p.figures, { ink: sideInk(scene, p.side), alpha: al, soft: false, seed: k, over: masses });
+      continue;
+    }
     if (p.kind === 'mass') {
       const m = massAt(f, p, st, t), pts = massPoints(ch, p, st, m, t, k);
       d.note([...pts.front, ...pts.rear.slice().reverse()], p.side, al);
@@ -2001,7 +2010,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
     // With no room behind the body, or another unit nearer, it stands farther off on a short line.
     const mid = d.P(st.x, st.y);
     // A mass big enough on screen holds its name in its middle. A smaller one is named as a line is.
-    if (p.kind === 'mass' && holdsName(d, st, d.labelBox(p.name, mid[0], mid[1], {}))) {
+    if (p.kind === 'mass' && !p.figures && holdsName(d, st, d.labelBox(p.name, mid[0], mid[1], {}))) {
       const ink = `rgba(${(st.surrendered ? [196, 190, 182] : sideInk(scene, p.side)).join(',')},1)`;
       L.add(d, p.name, mid[0], mid[1], { alpha: al, owner: p.id, id: `${p.id}-inside`, gone: !inFrame(mid, W, H, panels), inside: ink }, said?.has(p.name) ? SAID_RANK : UNIT_RANK);
       continue;

@@ -85,6 +85,10 @@ var (
 	// sceneMassSlack is how far a mass's key may be from the ground its strength covers, as a share
 	// of that ground, so a key may be written in round meters.
 	sceneMassSlack = 0.05
+	// sceneFiguresLeast and sceneFiguresMost bound the people a mass draws one by one. Under the
+	// least they are not a group, and over the most they are a body with a strength.
+	sceneFiguresLeast = 3
+	sceneFiguresMost  = 20
 	// sceneMassApart is how far apart the ground a person covers in two masses may be at one
 	// moment, as a share of the larger. It leaves room for both to be written in round meters and
 	// to open out at once in two shapes.
@@ -1139,16 +1143,27 @@ func checkShape(ch Chapter, add adder) {
 // checkMass applies S12 to a mass: it says how many people it holds, each key covers the ground they
 // take waiting or in the open, and it has no line to rock or to split. Only a mass has a strength,
 // a soft edge, or a pinned state, or stands as a symbol: a sign on a far view's map, which has no
-// strength to size it by.
+// strength to size it by. Only a mass draws its people one by one, and those have none either.
 func checkMass(where string, p Piece, add adder) {
 	if p.Kind != "mass" {
-		if p.Strength != 0 || p.Soft || p.Symbol {
-			add("S12", where, "a %s has a strength or a soft edge, or is a symbol; only a mass is", p.Kind)
+		if p.Strength != 0 || p.Soft || p.Symbol || p.Figures != 0 {
+			add("S12", where,
+				"a %s has a strength, a soft edge, or figures, or is a symbol; only a mass is", p.Kind)
 		}
 		for _, st := range p.States {
 			if st.Kind == "pinned" {
 				add("S12", where, "a %s is pinned; only a mass is", p.Kind)
 			}
+		}
+		return
+	}
+	if p.Figures != 0 {
+		if p.Figures < sceneFiguresLeast || p.Figures > sceneFiguresMost {
+			add("S12", where, "%d figures; a group seen one by one has %d to %d", p.Figures,
+				sceneFiguresLeast, sceneFiguresMost)
+		}
+		if p.Strength != 0 || p.Soft || p.Symbol {
+			add("S12", where, "a group of figures has a strength or a soft edge, or is a symbol")
 		}
 		return
 	}

@@ -9,7 +9,7 @@ import { noPaint } from './draw-kit';
 import { clamp, hash, lerp } from './engine';
 import type { PieceAt } from './engine';
 import { inPoly, ptsBox } from './leads';
-import { FLECKS_MOST, flecksOf, heldAt, liftAt, type MassAt, ROUND, runnersOf, stepAt } from './mass';
+import { figuresGrow, figuresOf, FLECKS_MOST, flecksOf, heldAt, liftAt, type MassAt, ROUND, runnersOf, stepAt } from './mass';
 
 type Pt = [number, number];
 type Box = [number, number, number, number];
@@ -210,6 +210,44 @@ function drawRunners(d: Drawer, front: Pt[], rear: Pt[], st: PieceAt, way: Pt, m
     at.forEach(([[x, y], show], k) => tear(g, x, y, way, ((k % 3 ? 1 : 0.75) * long + grow * 2) * show, (half + grow) * show));
     g.fillStyle = style; g.fill();
   }
+}
+
+/** FIGURE_PX and FIGURE_HALF_PX are the length and half the width of one person of a loose group, on a
+ * desk and on a phone. FIGURE_CASE_PX is the dark casing round each. */
+const FIGURE_PX: [number, number] = [11, 9];
+const FIGURE_HALF_PX: [number, number] = [2.1, 1.8];
+const FIGURE_CASE_PX = 1.2;
+/** FIGURE_TURN is the most a person of a loose group faces off the group's way, in radians. */
+const FIGURE_TURN = 0.5;
+
+/** figuresAt returns where a loose group stands, grown to its least width on screen when it is far
+ * off, and as deep as it is loose. */
+export function figuresAt(d: Drawer, st: PieceAt): PieceAt {
+  const r = (st.face * Math.PI) / 180, hx = (Math.sin(r) * st.len) / 2, hy = (Math.cos(r) * st.len) / 2;
+  const a = d.P(st.x + hx, st.y - hy), b = d.P(st.x - hx, st.y + hy), k = figuresGrow(Math.hypot(b[0] - a[0], b[1] - a[1]));
+  return { ...st, len: st.len * k, depth: st.depth * k };
+}
+
+/** drawFigures draws a loose group one person at a time, in its color on a dark casing. st is where
+ * figuresAt puts it. */
+export function drawFigures(d: Drawer, st: PieceAt, m: MassAt, n: number, look: MassLook): void {
+  const g = d.g, i = d.phone ? 1 : 0, r = (st.face * Math.PI) / 180, ca = Math.cos(r), sa = Math.sin(r);
+  if (noPaint.has(g)) return;
+  const way = wayOf(d, st, m), long = FIGURE_PX[i], half = FIGURE_HALF_PX[i];
+  const at = figuresOf(n, look.seed).map(([u, v]) => d.P(st.x + (v - 0.5) * st.depth * ca - u * st.len * sa, st.y + (v - 0.5) * st.depth * sa + u * st.len * ca));
+  g.save();
+  for (const [grow, style] of [[FIGURE_CASE_PX, `rgba(${MASS_EDGE},0.95)`], [0, `rgb(${look.ink.join(',')})`]] as const) {
+    // The casing goes first as the group fades, so no dark outlines are left behind.
+    g.globalAlpha = grow ? look.alpha ** 3 : look.alpha;
+    g.beginPath();
+    at.forEach((p, k) => {
+      if (!inView(p, d.H)) return;
+      const a = FIGURE_TURN * (2 * hash(look.seed * 7 + k * 13) - 1), c = Math.cos(a), s = Math.sin(a);
+      tear(g, p[0], p[1], [way[0] * c - way[1] * s, way[0] * s + way[1] * c], long + grow * 2.4, half + grow);
+    });
+    g.fillStyle = style; g.fill();
+  }
+  g.restore();
 }
 
 /** NAME_ROOM_PX is the room a name keeps from the edge of the mass it is set in. */

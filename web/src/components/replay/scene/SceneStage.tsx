@@ -44,8 +44,9 @@ import { reachStop, seek } from './seek';
 import FarCard from './FarCard';
 import { addPeriodLayers, applyTerrain, groundKey, groundStyle, redrawGround, TERRAIN_EXAGGERATION, WARM_WASH } from './ground';
 import type { PeriodBundle } from './ground';
+import { GroundAhead } from './groundahead';
 import { registerMender, mendedURL } from './heights';
-import { makeProjector } from './project';
+import { makeProjector, seatCamera } from './project';
 import { Rehearsal } from './rehearse';
 import type { Project } from './project';
 import { actOf, chipText, nextLabel, railLabels, shownWidth, titleLines } from './acts';
@@ -154,6 +155,8 @@ interface Loop {
   ground: string;
   /** groundStep is the zoom step the map's kept ground tiles were last drawn at. */
   groundStep: number;
+  /** ahead loads the ground the camera is about to show. */
+  ahead: GroundAhead;
   /** swapping is true from a change of chapter until the new view's tiles are in. Scene time
    * holds and the veil covers the map while it is. */
   swapping: boolean;
@@ -393,6 +396,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
     rate: 1,
     mode: mode0,
     follow: true,
+    ahead: new GroundAhead(),
     last: 0,
     holdUntil: 0,
     ready: false,
@@ -693,6 +697,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
     });
     mapRef.current = map;
     L.dark = -1;
+    L.ahead = new GroundAhead();
     // The readout times the map's whole render each frame, the overlay inside it. MapLibre 5.24
     // renders through its own _render, called on the map, so wrapping it on the map times it.
     if (measuring) {
@@ -834,6 +839,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
     window.clearTimeout(L.hold);
     L.hold = window.setTimeout(lift, SWAP_HOLD_MS);
     const v = viewAt(chapter, L, map.getContainer().clientWidth);
+    L.ahead.drop(map);
     map.jumpTo({ center: v.c, zoom: v.z, pitch: v.p, bearing: v.b });
     if (key === L.ground) {
       map.once('idle', lift);
@@ -946,8 +952,13 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
       if (L.follow) {
         const v = viewAt(ch, L, map.getContainer().clientWidth);
         map.jumpTo({ center: v.c, zoom: v.z, pitch: v.p, bearing: v.b });
+        seatCamera(map);
       }
       L.groundStep = redrawGround(map, L.groundStep);
+      if (L.ready && !L.swapping && !off.has('ahead')) {
+        const el = map.getContainer(), w = el.clientWidth;
+        L.ahead.step(map, [ch.id, camMode(L), L.fit, w, el.clientHeight, !!map.getTerrain(), L.ground].join('|'), L.follow ? { at: (t) => viewAt(ch, { ...L, t }, w), t: L.t, end: ch.endMs } : null);
+      }
       if (L.ready) map.triggerRepaint();
       const n = narrRef.current;
       if (n) L.t = n.sync(ch.sentences, L.t, moving ? dt * L.rate : 0, L.playing && !L.swapping, L.rate, ch.endMs);

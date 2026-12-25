@@ -13,8 +13,11 @@ import type { Rig } from './types';
 const GRID = 0.0001;
 
 /** The parts of MapLibre's internals the projection reads. Present in 5.24. */
-interface Transform {
+export interface Transform {
+  center: maplibregl.LngLat;
   zoom: number;
+  pitch: number;
+  bearing: number;
   tileZoom: number;
   width: number;
   height: number;
@@ -26,6 +29,7 @@ interface Transform {
   setPitch: (p: number) => void;
   setBearing: (b: number) => void;
   setElevation: (e: number) => void;
+  resize: (width: number, height: number) => void;
 }
 interface Internals {
   transform: Transform;
@@ -33,6 +37,31 @@ interface Internals {
     getElevationForLngLatZoom: (ll: maplibregl.LngLat, z: number) => number;
     tileManager: { maxzoom: number };
   } | null;
+}
+
+/** transformAt returns the map's camera as it will be once it stands at v, with the camera's middle
+ * set on the ground as the map sets it. */
+export function transformAt(map: maplibregl.Map, v: Rig): Transform {
+  const m = map as unknown as Internals, tr = m.transform.clone(), c = new maplibregl.LngLat(v.c[0], v.c[1]);
+  tr.setCenter(c);
+  tr.setZoom(v.z);
+  tr.setPitch(v.p);
+  tr.setBearing(v.b);
+  tr.setElevation(groundUnder(m, tr));
+  return tr;
+}
+
+/** groundUnder returns the height of the ground at the middle of a camera, 0 with no terrain. */
+function groundUnder(m: Internals, tr: Transform): number {
+  return m.terrain ? m.terrain.getElevationForLngLatZoom(tr.center, tr.tileZoom) : 0;
+}
+
+/** seatCamera sets the map's camera on the ground under its middle. The map does this itself, after it
+ * has picked the tiles to draw, so without it a frame whose ground steps up or down is drawn from
+ * tiles picked for the old height, and shows past their edge. */
+export function seatCamera(map: maplibregl.Map): void {
+  const m = map as unknown as Internals;
+  if (m.terrain) m.transform.setElevation(groundUnder(m, m.transform));
 }
 
 /** A projection from longitude and latitude to screen pixels. */
@@ -76,15 +105,9 @@ export function makeProjector(map: maplibregl.Map, heightScale = 1): { project: 
     const p = map.project([lon, lat]);
     return [p.x, p.y];
   };
-  // ahead projects as the map will once its camera stands at v, with the camera's middle set on the
-  // ground as the map sets it.
+  // ahead projects as the map will once its camera stands at v.
   const ahead = (v: Rig): Project => {
-    const tr = m.transform.clone(), c = new maplibregl.LngLat(v.c[0], v.c[1]);
-    tr.setCenter(c);
-    tr.setZoom(v.z);
-    tr.setPitch(v.p);
-    tr.setBearing(v.b);
-    tr.setElevation(m.terrain ? m.terrain.getElevationForLngLatZoom(c, tr.tileZoom) : 0);
+    const tr = transformAt(map, v);
     return (lon, lat) => through(tr, lon, lat);
   };
   return { project, ahead, stop: () => map.off('data', onData) };

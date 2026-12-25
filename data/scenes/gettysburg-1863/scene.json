@@ -15237,14 +15237,6 @@
               1
             ]
           ],
-          "states": [
-            {
-              "kind": "fight",
-              "from": 88400,
-              "to": 89400,
-              "row": "dk-geary-kane-back"
-            }
-          ],
           "named": [
             [
               7300,
@@ -15519,6 +15511,12 @@
               "from": 47200,
               "to": 90400,
               "row": "dk-steuart-report"
+            },
+            {
+              "kind": "fight",
+              "from": 94900,
+              "to": 96900,
+              "row": "fire-steuart-kane-second"
             }
           ],
           "named": [
@@ -16310,6 +16308,26 @@
           "from": 81500,
           "ms": 4900,
           "row": "fire-carroll-hoke"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "oneWay": true,
+          "piece": "steuart",
+          "target": "kane",
+          "from": 87700,
+          "ms": 2700,
+          "row": "fire-steuart-kane-first"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "oneWay": true,
+          "piece": "steuart",
+          "target": "kane",
+          "from": 94900,
+          "ms": 2000,
+          "row": "fire-steuart-kane-second"
         }
       ],
       "places": [

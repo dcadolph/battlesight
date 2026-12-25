@@ -530,6 +530,19 @@
      {"t": 78900, "at": [1221.6, 1143.2], "wide": 110, "deep": 330, "turn": 46}
     ]
    }
+  },
+  "varro": {
+   "name": "Varro",
+   "side": "r",
+   "kind": "staff",
+   "behind": "up",
+   "basis": "He leads the army over at sunrise (Polybius 3.113). His place ahead of the first column is ours",
+   "keys": {
+    "1": [
+     {"t": 70500, "at": [-516.9, 2336.3], "wide": 12, "deep": 10, "turn": 46},
+     {"t": 79100, "at": [1029.6, 842.7], "wide": 12, "deep": 10, "turn": 46}
+    ]
+   }
   }
  }
 }

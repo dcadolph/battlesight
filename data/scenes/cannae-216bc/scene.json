@@ -153,7 +153,7 @@
      "refs": [
       {
        "text": "Varro",
-       "mark": "varro-mark"
+       "mark": "varro-rides"
       }
      ]
     },
@@ -3123,6 +3123,54 @@
      ]
     },
     {
+     "id": "varro",
+     "name": "",
+     "side": "r",
+     "kind": "staff",
+     "sized": "class",
+     "alpha": [
+      [
+       70500,
+       0
+      ],
+      [
+       71100,
+       1
+      ],
+      [
+       79300,
+       1
+      ],
+      [
+       80300,
+       0
+      ]
+     ],
+     "keys": [
+      {
+       "t": 70500,
+       "lat": 41.3330999,
+       "lon": 16.1862313,
+       "face": 278.5,
+       "len": 12,
+       "depth": 10,
+       "row": "c1-10-crossing",
+       "ruling": "That he leads the army over is in the row. Where he rides, ahead of the first column, is ours."
+      },
+      {
+       "t": 79100,
+       "lat": 41.3139659,
+       "lon": 16.1900306,
+       "face": 278.5,
+       "len": 12,
+       "depth": 10,
+       "ease": "march",
+       "row": "c1-10-crossing",
+       "ruling": "That he leads the army over is in the row. Where he rides, ahead of the first column, is ours."
+      }
+     ]
+    },
+    {
      "id": "hannibal",
      "name": "",
      "side": "c",
@@ -3252,14 +3300,34 @@
       [
        65800,
        68200
-      ],
-      [
-       72300,
-       78900
       ]
      ],
      "row": "c1-09-varro-fights",
      "ruling": "The badge stands by the main camp. Which camp he was in is not in the row, so the place is ours.",
+     "person": {
+      "name": "Gaius Terentius Varro",
+      "link": "https://en.wikipedia.org/wiki/Gaius_Terentius_Varro"
+     },
+     "badgeEnds": true
+    },
+    {
+     "id": "varro-rides",
+     "kind": "post",
+     "at": [
+      41.3331,
+      16.186231
+     ],
+     "piece": "varro",
+     "t": 70500,
+     "label": "Varro",
+     "labels": [
+      [
+       71000,
+       78900
+      ]
+     ],
+     "row": "c1-10-crossing",
+     "ruling": "That he leads the army over is in the row. Where he rides, ahead of the first column, is ours.",
      "person": {
       "name": "Gaius Terentius Varro",
       "link": "https://en.wikipedia.org/wiki/Gaius_Terentius_Varro"
@@ -3779,38 +3847,6 @@
        ]
       }
      },
-     "south": {
-      "top": {
-       "c": [
-        16.184656,
-        41.304091
-       ],
-       "z": 13.87,
-       "p": 0,
-       "b": 217.5,
-       "n": 1.08,
-       "nc": [
-        16.184513,
-        41.305464
-       ],
-       "m": 1.0
-      },
-      "tilt": {
-       "c": [
-        16.184656,
-        41.304091
-       ],
-       "z": 13.87,
-       "p": 50,
-       "b": 217.5,
-       "n": 1.08,
-       "nc": [
-        16.184513,
-        41.305464
-       ],
-       "m": 1.0
-      }
-     },
      "hill-1": {
       "top": {
        "c": [
@@ -4018,6 +4054,30 @@
        "n": 0.36,
        "m": 0.5
       }
+     },
+     "both": {
+      "top": {
+       "c": [
+        16.187255,
+        41.306804
+       ],
+       "z": 14.08,
+       "p": 0,
+       "b": 37.5,
+       "n": 1.05,
+       "m": 1
+      },
+      "tilt": {
+       "c": [
+        16.187255,
+        41.306804
+       ],
+       "z": 14.08,
+       "p": 0,
+       "b": 37.5,
+       "n": 1.05,
+       "m": 1
+      }
      }
     },
     "beats": [
@@ -4106,7 +4166,7 @@
       "to": 94500
      },
      {
-      "view": "south",
+      "view": "both",
       "from": 95700,
       "to": 99700
      }

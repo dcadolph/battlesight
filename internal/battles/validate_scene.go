@@ -1074,6 +1074,9 @@ func checkShape(ch Chapter, add adder) {
 			add("S12", where, "a %s has a margin; only a company placed by sector does", p.Kind)
 		}
 		checkMass(where, p, add)
+		if p.Post != "" && p.Kind != "strongpoint" {
+			add("S12", where, "a %s is a part of strongpoint %q; only a work is", p.Kind, p.Post)
+		}
 		if !slices.Contains(sceneSized, p.Sized) {
 			add("S12", where, "sized %q is not class, row, or figure", p.Sized)
 		}

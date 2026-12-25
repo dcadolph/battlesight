@@ -431,7 +431,7 @@ func doWikidataEntities(ctx context.Context, api string, qids []string, props st
 	if err != nil {
 		return nil, 0, fmt.Errorf("build wbgetentities request: %w", err)
 	}
-	req.Header.Set("User-Agent", geocodeUserAgent)
+	req.Header.Set("User-Agent", clientUserAgent)
 	resp, err := wikiHTTPDo(req)
 	if err != nil {
 		return nil, 0, fmt.Errorf("wbgetentities request: %w", err)

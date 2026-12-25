@@ -1,4 +1,4 @@
-"""Cut mended copies of the public height tiles that carry a corrupt patch.
+"""Cut mended copies of the public height tiles that carry a corrupt patch or a modern quarry.
 
 The public Terrarium tiles repeat one fault in several places: a small checkered square of heights
 at the format's ends, with two solid squares at sea level beside it. The stage's own mender catches
@@ -13,6 +13,10 @@ web/src/components/replay/scene/heights.ts. It needs numpy and Pillow:
     python3 scripts/mend_heights.py web/public/heights
 
 To mend a new patch, add its middle to PATCHES.
+
+A modern quarry on a period ground is filled the same way: every height inside its outline goes, and
+the ground is carried smoothly across from the heights round it. To fill a new one, add its outline
+to QUARRIES.
 """
 import io
 import math
@@ -22,14 +26,25 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 SHARED = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{}/{}/{}.png"
 
 # PATCHES holds the middle of each checkered square, as latitude and longitude.
 PATCHES = [(39.6514, -77.9399), (39.5715, -77.1167), (39.8402, -78.6209)]
 
-# ZOOMS are the zooms the fault shows at.
+# QUARRIES holds the outline of each modern quarry on a period ground, yard and spoil included, as
+# latitudes and longitudes. The first is the pit east of Powers Hill, west of Rock Creek, at
+# Gettysburg.
+QUARRIES = [
+    [(39.80326, -77.21569), (39.80354, -77.21275), (39.80303, -77.21140), (39.80206, -77.21088),
+     (39.80148, -77.21011), (39.80074, -77.20942), (39.79983, -77.20874), (39.79884, -77.20844),
+     (39.79772, -77.20840), (39.79752, -77.20964), (39.79706, -77.21243), (39.79729, -77.21404),
+     (39.79789, -77.21616), (39.79893, -77.21681), (39.80049, -77.21685), (39.80140, -77.21698),
+     (39.80254, -77.21633)],
+]
+
+# ZOOMS are the zooms the fault and the quarry show at.
 ZOOMS = range(11, 16)
 
 # REACH_PX is how far from the middle a patch reaches at zoom 15. It is wider than the checkered
@@ -86,16 +101,33 @@ def encode(h):
     return Image.fromarray(np.stack([v >> 16, v >> 8 & 255, v & 255], -1).astype(np.uint8))
 
 
-def mend(job):
-    """Mends one patch at one zoom and returns the changed tiles as addresses and pictures."""
-    (lat, lon), z = job
+def place(lat, lon, z):
+    """Returns where a point lies at a zoom, in tiles from the top left of the world."""
     n = 2**z
-    fx = (lon + 180) / 360 * n
-    fy = (1 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2 * n
+    return (lon + 180) / 360 * n, (1 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2 * n
+
+
+def inside(ring, z, x, y):
+    """Marks the heights inside an outline on the nine tiles round tile x, y."""
+    pic = Image.new("1", (768, 768))
+    pts = [((fx - x + 1) * 256, (fy - y + 1) * 256) for fx, fy in (place(*p, z) for p in ring)]
+    ImageDraw.Draw(pic).polygon(pts, fill=1, outline=1)
+    return np.asarray(pic).copy()
+
+
+def mend(job):
+    """Mends one patch or fills one quarry at one zoom, and returns the changed tiles as addresses
+    and pictures. A patch is a point and a quarry a list of them."""
+    at, z = job
+    ring = at if isinstance(at, list) else None
+    fx, fy = place(*(np.mean(ring, 0) if ring else at), z)
     x, y = int(fx), int(fy)
     h = np.block([[fetch((z, x + i, y + j)) for i in (-1, 0, 1)] for j in (-1, 0, 1)])
-    reach = max(REACH_MIN_PX, REACH_PX >> (15 - z))
-    bad = missing(h, int((fy - y + 1) * 256), int((fx - x + 1) * 256), reach)
+    if ring:
+        bad = inside(ring, z, x, y)
+    else:
+        reach = max(REACH_MIN_PX, REACH_PX >> (15 - z))
+        bad = missing(h, int((fy - y + 1) * 256), int((fx - x + 1) * 256), reach)
     if not bad.any():
         return []
     good, out = fill(h, bad), []
@@ -113,7 +145,7 @@ def main():
         sys.exit(__doc__)
     out = Path(sys.argv[1])
     with ThreadPoolExecutor(8) as pool:
-        tiles = [t for ts in pool.map(mend, [(p, z) for p in PATCHES for z in ZOOMS]) for t in ts]
+        tiles = [t for ts in pool.map(mend, [(p, z) for p in PATCHES + QUARRIES for z in ZOOMS]) for t in ts]
     for (z, x, y), picture, count in sorted(tiles, key=lambda t: t[0]):
         path = out / str(z) / str(x) / f"{y}.png"
         path.parent.mkdir(parents=True, exist_ok=True)

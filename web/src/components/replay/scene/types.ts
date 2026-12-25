@@ -258,6 +258,9 @@ export interface Piece {
   symbol?: boolean;
   /** soft is true when a mass's place comes from words alone, so its edge draws soft. */
   soft?: boolean;
+  /** post names the strongpoint a work is a part of. On a phone the works of one post that cover
+   * each other draw as one mark. */
+  post?: string;
 }
 
 /** A window in which a piece fights, wavers, breaks, surrenders, burns, or is pinned. States overlap: fight

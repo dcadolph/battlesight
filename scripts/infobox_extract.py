@@ -22,7 +22,7 @@ import requests
 import mwparserfromhell as mw
 
 DB = '/Users/douglasadolph/src/dcadolph/battlesight/data/battlesight.db'
-UA = 'BattleSight/1.0 (history visualization; https://github.com/dcadolph/battlesight)'
+UA = 'Mozilla/5.0 (compatible; importer/1.0)'
 ENDPOINT = 'https://en.wikipedia.org/w/api.php'
 BATCH = 50  # action=query supports up to 50 titles per request for anonymous
 SLEEP_S = 1.0

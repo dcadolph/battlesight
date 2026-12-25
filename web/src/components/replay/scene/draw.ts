@@ -8,8 +8,8 @@ import { cutLine, inView } from './behind';
 import { bodyPoints, firesBack, firingAt, firingGap, frontPoint } from './body';
 import type { Outline } from './body';
 import { cardAlpha, cardEnd, cardFrames, cardShift } from './card';
-import { EDGE_COVER_MS, edgesFor, edgeToward, edgeWordAlpha, nextEdgeSpot } from './compass';
-import type { Edge, EdgeSpot } from './compass';
+import { EDGE_COVER_MS, edgesFor, edgeToward, edgeWordAlpha, nextEdgeSpot, shareEdges } from './compass';
+import type { Edge, EdgeName, EdgeSpot } from './compass';
 import { drawHeldLines } from './draw-held';
 import { heldInk, type HeldRun, heldView } from './held';
 import { HIDDEN, isSaid, SAID_PLACE_RANK, SAID_RANK, SAID_TOWN_RANK, UNIT_RANK, WORKS_RANK } from './lookahead';
@@ -17,7 +17,7 @@ import type { Cand, PlanItem } from './lookahead';
 import { drawFigure } from './draw-loose';
 import { drawMass, holdsName, MASS_EDGE, MASS_NAME_INK, nameBehind } from './draw-mass';
 import { clipLine, drawKitEffects, drawKitMovers, drawKitWorks } from './draw-kit';
-import type { KitFrame } from './draw-kit';
+import type { JoinedMarks, KitFrame } from './draw-kit';
 import { alphaAt, clamp, frameOf, gunNow, hash, io, keepsName, lerp, pieceAt, seg, sentenceAt, spring, toLatLon, toXY, windowAlpha } from './engine';
 import type { Frame, PieceAt } from './engine';
 import { isKit, kitSize } from './kit';
@@ -28,7 +28,7 @@ import { musketDots } from './musket';
 import type { TitleLines } from './acts';
 import { badgeAt, nameParts, personInView } from './people';
 import type { Project } from './project';
-import { gravesPerStone, isPlot, plotAt, plotScaleAlpha, raisedStones, stoneRows, wedgeOutline } from './plots';
+import { gravesPerStone, isPlot, plotAt, plotFarAlpha, plotGrowth, plotScaleAlpha, raisedStones, stoneRows, wedgeOutline } from './plots';
 import { placePlotNames, turnAlpha } from './plotnames';
 import type { PlotNames } from './plotnames';
 import { rallyAt, routColors } from './rout';
@@ -37,7 +37,7 @@ import type { NameSide } from './route';
 import { placesIn, saidIn } from './said';
 import { TENT, TENT_PX, tentsAlpha, TENTS_KIND, tentSpots, tentsUp } from './tents';
 import { linePart, trackRing } from './track';
-import type { Chapter, Fixture, LatLon, Mark, Piece, Rig, Scene, Sentence } from './types';
+import type { Chapter, Fixture, GroundName, LatLon, Mark, Piece, Rig, Scene, Sentence } from './types';
 
 /** A tappable spot on the overlay: a person link on a mark or in the caption. */
 export interface Hotspot {
@@ -111,6 +111,9 @@ interface LabelOpts {
   keep?: number;
   /** gone fades the label out where it last stood and gives its room to others. */
   gone?: boolean;
+  /** slides holds the spots a name set along a line may take, best first, as shifts from x and y.
+   * A name with them keeps off the units too, and holds the one it has while that stays clear. */
+  slides?: Pt[];
   /** id names what the label belongs to, so a label with no room is listed in unplaced. */
   id?: string;
   /** group ties the lines of one name together: each keeps its own place, and they show or fade
@@ -158,11 +161,20 @@ interface Shown extends NameSpot {
   view?: number;
   /** lost is since when a planned name has not had its planned spot. */
   lost?: number;
+  /** slide is which of its slides a name set along a line holds. */
+  slide?: number;
 }
 
 /** LONG_NAME_RANK is the rank of a name set along a ridge, road, or stream in a chapter with held
  * lines, under the lines' own names, since the lines are what the words are about. */
 const LONG_NAME_RANK = 0.8;
+/** LEAD_LONG_NAME_RANK is the rank of such a name while a sentence says it or the chapter is called by
+ * it: over every place name no sentence says, and under the units. */
+const LEAD_LONG_NAME_RANK = 1.9;
+/** SLIDE_SHARES are how far along its line a leading long name may stand, 0 to 1, and SLIDE_OFFS_PX how
+ * far to either side of it. */
+const SLIDE_SHARES = [0.5, 0.35, 0.65, 0.2, 0.8, 0.08, 0.92];
+const SLIDE_OFFS_PX = [0, 15, -15, 28, -28];
 /** EVENT_RANK is the rank of what a mark says, over every name. */
 const EVENT_RANK = 3;
 /** FALLEN_ROOM_PX is the room round the words for an officer killed or wounded, which ordinary names
@@ -239,7 +251,7 @@ export class LabelLayer {
       // A label faded out keeps its last offset, so it is not drawn at all, as in flush.
       const s = this.seen.get(key), a = (o.alpha ?? 1) * (s ? s.v : 1);
       const [sx, sy] = s ? shownShift(s, performance.now()) : [0, 0];
-      const lx = x + (o.spots ? sx : 0);
+      const lx = x + (o.spots || o.slides ? sx : 0);
       if (a > 0.01 && o.tie) drawTie(d, o.tie, d.labelBox(text, lx, y + sy, o), a);
       if (a > 0.01) d.drawLabel(text, lx, y + sy, { ...o, alpha: a });
     }
@@ -259,7 +271,7 @@ export class LabelLayer {
     const found: Laid[] = [];
     const hit = (b: Box) => placed.some((c) => Math.min(b[2], c[2]) - Math.max(b[0], c[0]) > 0 && Math.min(b[3], c[3]) - Math.max(b[1], c[1]) > 0);
     for (const q of items) {
-      let dy = 0, dx = 0, ok = true, lead = false;
+      let dy = 0, dx = 0, ok = true, lead = false, slid: number | undefined;
       const before = placed.length;
       if (q.o.gone) {
         ok = false;
@@ -272,10 +284,25 @@ export class LabelLayer {
       } else if (q.o.rot !== undefined && (q.o.alpha ?? 1) > 0.02) {
         const r = d.labelBox(q.text, q.x, q.y, q.o), hw = (r[2] - r[0]) / 2, hh = (r[3] - r[1]) / 2;
         const cs = Math.cos(q.o.rot), sn = Math.sin(q.o.rot);
-        const poly = [[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]].map(([u, v]) => [q.x + u * cs - v * sn, q.y + u * sn + v * cs] as Pt);
-        ok = poly.every(([x]) => x >= 0 && x <= d.W) && !placed.some((c) => rectHitsPoly(c, poly));
+        const polyAt = (mx: number, my: number) => [[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]].map(([u, v]) => [q.x + mx + u * cs - v * sn, q.y + my + u * sn + v * cs] as Pt);
+        const fits = (p: Pt[]) => p.every(([x]) => x >= 0 && x <= d.W) && !placed.some((c) => rectHitsPoly(c, p));
+        const slides = q.o.slides, had = this.seen.get(q.key);
+        if (slides) {
+          // Seen from along the name, its own room is an upright box and the units are what turns.
+          const onUnit = ([mx, my]: Pt) => [...bodies, ...bands].some((p) => rectHitsPoly([-hw, -hh, hw, hh], p.map(([x, y]) => {
+            const u = x - q.x - mx, v = y - q.y - my;
+            return [u * cs + v * sn, v * cs - u * sn] as Pt;
+          })));
+          const free = (i: number) => { const p = polyAt(...slides[i]); return p.every(([, y]) => y >= 0 && y <= d.H) && fits(p) && !onUnit(slides[i]); };
+          const held = !this.snap && had && had.v > 0.01 ? had.slide : undefined;
+          const at = held !== undefined && held < slides.length && free(held) ? held : slides.findIndex((_, i) => free(i));
+          ok = at >= 0;
+          if (ok) [dx, dy] = slides[slid = at];
+        } else {
+          ok = fits(polyAt(0, 0));
+        }
         // Its upright bounds hold the room, so nothing laid after it lands on it.
-        if (ok) placed.push([Math.min(...poly.map((p) => p[0])), Math.min(...poly.map((p) => p[1])), Math.max(...poly.map((p) => p[0])), Math.max(...poly.map((p) => p[1]))]);
+        if (ok) placed.push(ptsBox(polyAt(dx, dy)));
       } else if ((q.o.alpha ?? 1) > 0.02) {
         const raw = d.labelBox(q.text, q.x, q.y, q.o), lh = raw[3] - raw[1] + 3;
         if (!q.o.serif) dx = raw[0] < 4 ? 4 - raw[0] : raw[2] > d.W - 4 ? d.W - 4 - raw[2] : 0;
@@ -467,10 +494,10 @@ export class LabelLayer {
           else s.out = false;
         }
       } else if (s) s.out = false;
-      found.push({ q, ok, dy, dx, lead, box: q.o.clear && placed.length > before ? placed[placed.length - 1] : undefined });
+      found.push({ q, ok, dy, dx, lead, slid, box: q.o.clear && placed.length > before ? placed[placed.length - 1] : undefined });
     }
     const whole = wholeNames(found.map((l) => ({ ok: l.ok, group: l.q.o.group })));
-    for (const [i, { q, dy, dx, lead }] of found.entries()) {
+    for (const [i, { q, dy, dx, lead, slid }] of found.entries()) {
       const ok = whole[i];
       const s: Shown = this.seen.get(q.key) ?? { v: ok ? 1 : 0, dy, dx, at: -Infinity, gx: 0, gy: 0 }, showing = !this.snap && s.v > 0.01;
       s.v = this.snap ? (ok ? 1 : 0) : s.v + Math.max(-step, Math.min(step, (ok ? 1 : 0) - s.v));
@@ -478,6 +505,7 @@ export class LabelLayer {
         takeSpot(s, dx, dy, now, showing);
         if (this.snap) s.gx = s.gy = 0;
         s.lead = lead;
+        s.slide = slid;
         if (this.view && !this.view.moving) s.view = this.view.i;
       }
       this.seen.set(q.key, s);
@@ -525,6 +553,8 @@ interface Laid {
   dy: number;
   dx: number;
   lead?: boolean;
+  /** slid is which of its slides a name set along a line took. */
+  slid?: number;
   box?: Box;
 }
 
@@ -1131,8 +1161,9 @@ export function drawGround(d: Drawer, L: LabelLayer, ch: Chapter, t: number, f: 
     const alpha = windowAlpha(n.labels, t, PLACE_FADE_MS, ch.endMs);
     if (alpha <= 0) continue;
     const a = d.PG(n.a), b = d.PG(n.b), [x, y] = d.PG(n.at ?? [(n.a[0] + n.b[0]) / 2, (n.a[1] + n.b[1]) / 2]);
+    const lead = n.text === ch.title || !!said?.has(n.text), rot = upright(Math.atan2(b[1] - a[1], b[0] - a[0]));
     const road = n.kind !== 'ridge', fill = n.kind === 'river' ? 'rgba(178,210,228,0.9)' : road ? 'rgba(232,214,170,0.82)' : undefined;
-    L.add(d, n.text, x, y, { serif: true, italic: true, size: road ? 12 : 15, alpha, rot: upright(Math.atan2(b[1] - a[1], b[0] - a[0])), fill }, L.view ? LONG_NAME_RANK : PLACE_RANK);
+    L.add(d, n.text, x, y, { serif: true, italic: true, size: road ? 12 : 15, alpha, rot, fill, slides: lead ? slidesOf(d, n, [x, y], rot) : undefined }, lead ? LEAD_LONG_NAME_RANK : L.view ? LONG_NAME_RANK : PLACE_RANK);
   }
   const contact = ch.holds?.[0]?.t;
   for (const fx of ch.fixtures ?? []) {
@@ -1200,6 +1231,16 @@ export function drawGround(d: Drawer, L: LabelLayer, ch: Chapter, t: number, f: 
   L.ground = false;
 }
 
+/** slidesOf returns the shifts from its own place a name set along a ridge, road, or stream may take:
+ * its own place first, then places on and beside the line, best first. */
+function slidesOf(d: Drawer, n: GroundName, [x, y]: Pt, rot: number): Pt[] {
+  const nx = -Math.sin(rot), ny = Math.cos(rot), beside = (px: number, py: number) => SLIDE_OFFS_PX.map((o): Pt => [px + nx * o, py + ny * o]);
+  return [...beside(0, 0), ...SLIDE_SHARES.flatMap((u) => {
+    const [px, py] = d.PG([lerp(n.a[0], n.b[0], u), lerp(n.a[1], n.b[1], u)]);
+    return beside(px - x, py - y);
+  })];
+}
+
 /** placeRoom returns the spots a place name may take. One the sentence says takes any of them. Any
  * other takes its usual ones, and those beside it only to stand clear of a held line. */
 function placeRoom(d: Drawer, text: string, o: LabelOpts, spoken: boolean): Pick<LabelOpts, 'spots' | 'usual' | 'clear'> {
@@ -1225,7 +1266,8 @@ const PLOT_NAME_FADE_MS = 300;
 const PLOT_NAME_RANK = 1.2;
 
 /** drawPlots draws a cemetery's sections: each one's ground, its graves as faint outlines, a pale
- * headstone where one is raised, and the names, clear of the other places named. */
+ * headstone where one is raised, and the names, clear of the other places named. From too far off to
+ * tell the rows apart, each is a pale shape, whiter over the rows that have their stones. */
 function drawPlots(d: Drawer, L: LabelLayer, ch: Chapter, t: number, chrome: Box[], fs: FrameState): void {
   const plots = (ch.fixtures ?? []).filter(isPlot).filter((fx) => plotAt(fx, t).laid > 0);
   if (!plots.length) return;
@@ -1233,15 +1275,27 @@ function drawPlots(d: Drawer, L: LabelLayer, ch: Chapter, t: number, chrome: Box
   const [clat, clon] = plots[0].wedge.center, step = 20, [x, y] = d.PG([clat, clon]);
   const [ex, ey] = d.PG([clat, clon + step / (111320 * Math.cos((clat * Math.PI) / 180))]), [nx, ny] = d.PG([clat + step / 111320, clon]);
   const ppm = Math.max(Math.hypot(ex - x, ey - y), Math.hypot(nx - x, ny - y)) / step;
-  const show = plotScaleAlpha(ppm);
-  if (show <= 0) return;
+  const show = plotScaleAlpha(ppm), far = plotFarAlpha(ppm), grow = plotGrowth(Math.max(...plots.map((fx) => fx.wedge.r[1])), ppm);
   const g = d.g, per = gravesPerStone(ppm);
   // A stone for several graves takes the room of about two, so it still reads as a stone.
   const w = Math.max(1, (per > 1 ? 1.35 : 0.5) * ppm), h = Math.max(1.6, (per > 1 ? 2.1 : 1.15) * ppm);
-  g.save();
-  for (const fx of plots) {
-    const st = plotAt(fx, t), rings = d.cutG(wedgeOutline(fx.wedge), true);
+  const lots = plots.map((fx) => {
+    const wedge = { ...fx.wedge, r: fx.wedge.r.map((r) => r * grow) as [number, number] };
+    return { fx, wedge, st: plotAt(fx, t), rings: d.cutG(wedgeOutline(wedge), true) };
+  });
+  g.save(); g.lineJoin = 'round';
+  // The dark edge of every section goes down before any fill, so none darkens the one beside it.
+  if (far > 0) {
+    for (const { st, rings } of lots) { g.globalAlpha = st.laid * far; d.trace(rings, true); g.strokeStyle = 'rgba(18,24,14,0.85)'; g.lineWidth = 3; g.stroke(); }
+    for (const { st, wedge, rings } of lots) {
+      g.globalAlpha = st.laid * far;
+      d.trace(rings, true); g.fillStyle = '#b9b294'; g.fill();
+      if (st.share > 0) { d.trace(d.cutG(wedgeOutline(wedge, st.share), true), true); g.fillStyle = '#f8f3e4'; g.fill(); }
+    }
+  }
+  for (const { fx, st, rings } of lots) {
     d.outlines.push(...rings);
+    if (show <= 0) continue;
     g.globalAlpha = st.laid * show;
     d.trace(rings, true); g.fillStyle = 'rgba(38,52,30,0.5)'; g.fill();
     g.strokeStyle = 'rgba(236,226,198,0.5)'; g.lineWidth = 1; g.stroke();
@@ -1356,6 +1410,10 @@ const TOWN_ROOM_PX = 7;
 
 /** ROUTE_LINE_PX is how far a route's name moves for a line of room. */
 const ROUTE_LINE_PX = 24;
+
+/** ROUTE_NUDGE_PX is how far down or up a route's name moves beside its head, to clear a town's name
+ * just over or under it. */
+const ROUTE_NUDGE_PX = 6;
 /** ROUTE_NEAR are the short lines a route's name tries last: how far past the head's own spots the name
  * stands, and how far above level, in px. */
 const ROUTE_NEAR = [[8, 20], [20, 15], [20, 12], [20, 9]];
@@ -1430,13 +1488,13 @@ function drawRoutes(d: Drawer, L: LabelLayer, scene: Scene, ch: Chapter, t: numb
     }
     // The route's name lies below the head, and below the dot when the head rests on a town, so
     // it clears a town name set beside the dot. With no room there it goes above or beside the
-    // head, and last farther out on a short line, so columns that meet each keep a name. A head off the stage gets no name, so none is
-    // pinned to the edge away from its column. A route with name windows shows it only inside
-    // them.
+    // head, then beside it and a little down or up, and last farther out on a short line, so
+    // columns that meet each keep a name. A head off the stage gets no name, so none is pinned to
+    // the edge away from its column. A route with name windows shows it only inside them.
     const na = windowAlpha(r.named, t, 500, ch.endMs);
     if (r.name && na > 0.02 && hx >= 0 && hx <= d.W && hy >= 0 && hy <= d.H) {
       const gap = s + 8, low = (rests[ri] >= 0 ? Math.max(0, hy - by) : 0) + gap, side = s + 6;
-      const spots: [number, number, number][] = [[0, low, 0], [0, -gap, 0], [side, 0, 1], [-side, 0, -1], [0, low + ROUTE_LINE_PX, 0], [0, -gap - ROUTE_LINE_PX, 0]];
+      const spots: [number, number, number][] = [[0, low, 0], [0, -gap, 0], [side, 0, 1], [-side, 0, -1], [0, low + ROUTE_LINE_PX, 0], [0, -gap - ROUTE_LINE_PX, 0], ...[ROUTE_NUDGE_PX, -ROUTE_NUDGE_PX].flatMap((v): [number, number, number][] => [[side, v, 1], [-side, v, -1]])];
       // Towns can box a head in, so last a short line runs a little above level between their names.
       const near = ROUTE_NEAR.flatMap(([out, up]) => [1, -1].map((h): [number, number, number] => [h * (gap + out), -up, h]));
       // The name keeps off every town's dot and arrowhead, its own too, so it never hides the column
@@ -1622,11 +1680,13 @@ export interface FrameState {
    * that frame drew. */
   edgeSpots: Map<string, EdgeSpot>;
   edgeClock: number;
+  /** joined keeps how strongly each mark that stands for several works shows. */
+  joined: JoinedMarks;
 }
 
 /** newFrameState returns the state a stage keeps between frames. */
 export function newFrameState(): FrameState {
-  return { labels: new LabelLayer(), captionBox: null, card: null, cardShift: null, keepCard: true, plotNames: null, edgeSpots: new Map(), edgeClock: 0 };
+  return { labels: new LabelLayer(), captionBox: null, card: null, cardShift: null, keepCard: true, plotNames: null, edgeSpots: new Map(), edgeClock: 0, joined: { shown: new Map(), clock: 0 } };
 }
 
 /** ARM_FROM_PX is how far from a battery's middle its line to a shared name starts, and ARM_ROOM_PX
@@ -1713,7 +1773,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   vg.addColorStop(0, 'rgba(10,14,26,0)'); vg.addColorStop(1, 'rgba(10,14,26,0.5)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
   drawPlots(d, L, ch, t, [...(input.chrome ?? []), ...(fs.captionBox ? [fs.captionBox] : [])], fs);
   drawRoutes(d, L, scene, ch, t);
-  const kit: KitFrame = { d, L, scene, ch, f, t, states, chrome: input.chrome ?? [] };
+  const kit: KitFrame = { d, L, scene, ch, f, t, states, chrome: input.chrome ?? [], joined: fs.joined };
   drawKitWorks(kit);
 
   const brokenAt = (p: Piece) => p.states?.find((s) => s.kind === 'broken')?.from;
@@ -2184,16 +2244,18 @@ const EDGE_ARROWS: Record<Edge, string> = { left: '\u2190', right: '\u2192', top
 
 /** drawEdgeWords writes a faint WEST and EAST at the screen edges they lie toward while a sentence
  * names either, and the name of a place that asks for it while a sentence says it and it is out of
- * view, in the caption's type at low emphasis. Each tries spots along its edge and stands at the
- * first clear of the chrome, every label, each other, and every unit and work in bodies. West and east share a
- * row wherever one is clear for both. The whole word goes while anything covers part of it. */
+ * view, in the caption's type at low emphasis. On a phone, places past one edge share one word. Each
+ * tries spots along its edge, at the bottom in three rows down toward it, and stands at the first
+ * clear of the chrome, every label, each other, and every unit and work in bodies. West and east
+ * share a row wherever one is clear for both. The whole word goes while anything covers part of it. */
 function drawEdgeWords(d: Drawer, ch: Chapter, t: number, bearing: number, keep: Box[], bodies: Pt[][], fs: FrameState): void {
   const now = performance.now(), sides = edgesFor(bearing), said = placesIn(ch), dirs = edgeWordAlpha(ch.sentences, t);
   const list: { word: string; edge: Edge; a: number }[] = dirs > 0.01 ? [{ word: 'WEST', edge: sides.west, a: dirs }, { word: 'EAST', edge: sides.east, a: dirs }] : [];
-  for (const p of ch.places ?? []) {
+  const out = (ch.places ?? []).flatMap((p): EdgeName[] => {
     const a = p.edge ? edgeWordAlpha(ch.sentences, t, (i) => said[i].has(p.text)) : 0, edge = a > 0.01 ? edgeToward(d.PG(p.at), d.W, d.H) : null;
-    if (!edge) continue;
-    const name = p.text.toUpperCase();
+    return edge ? [{ name: p.text.toUpperCase(), edge, a }] : [];
+  });
+  for (const { name, edge, a } of d.phone ? shareEdges(out) : out) {
     list.push({ word: edge === 'left' ? `${EDGE_ARROWS.left} ${name}` : `${name} ${EDGE_ARROWS[edge]}`, edge, a });
   }
   const step = fs.labels.snap || !fs.edgeClock ? 1 : Math.min(1, (now - fs.edgeClock) / EDGE_COVER_MS);
@@ -2213,7 +2275,7 @@ function drawEdgeWords(d: Drawer, ch: Chapter, t: number, bearing: number, keep:
     const steps = [0, -1, 1, -2, 2, -3, 3].map((k) => k * (h + 10));
     const spots: Pt[] = edge === 'left' || edge === 'right'
       ? steps.map((s) => [edge === 'left' ? pad + w / 2 : d.W - pad - w / 2, d.H * 0.42 + s])
-      : steps.map((s) => [d.W / 2 + s * 2.5, edge === 'top' ? d.H * 0.2 : d.H * 0.66]);
+      : (edge === 'top' ? [0] : [0, 1, 2]).flatMap((row) => steps.map((s): Pt => [d.W / 2 + s * 2.5, edge === 'top' ? d.H * 0.2 : d.H * 0.66 + row * (h + 10)]));
     const boxes = spots.map(([x, y]): Box => [x - w / 2 - 4, y - h / 2, x + w / 2 + 4, y + h / 2]);
     const clear = boxes.map((b) => {
       const e = EDGE_CLEAR_PX, r: Box = [b[0] - e, b[1] - e, b[2] + e, b[3] + e];

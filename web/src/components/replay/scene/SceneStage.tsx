@@ -44,8 +44,9 @@ import { reachStop, seek } from './seek';
 import FarCard from './FarCard';
 import { addPeriodLayers, applyTerrain, CRAG_SOURCE, groundKey, groundStyle, redrawGround, TERRAIN_EXAGGERATION, WARM_WASH } from './ground';
 import type { PeriodBundle } from './ground';
+import { GroundAhead } from './groundahead';
 import { cragURL, registerMender, mendedURL } from './heights';
-import { makeProjector } from './project';
+import { makeProjector, seatCamera } from './project';
 import { Rehearsal } from './rehearse';
 import type { Project } from './project';
 import { actOf, chipText, nextLabel, railLabels, shownWidth, titleLines } from './acts';
@@ -154,6 +155,8 @@ interface Loop {
   ground: string;
   /** groundStep is the zoom step the map's kept ground tiles were last drawn at. */
   groundStep: number;
+  /** ahead loads the ground the camera is about to show. */
+  ahead: GroundAhead;
   /** swapping is true from a change of chapter until the new view's tiles are in. Scene time
    * holds and the veil covers the map while it is. */
   swapping: boolean;
@@ -396,6 +399,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
     rate: 1,
     mode: mode0,
     follow: true,
+    ahead: new GroundAhead(),
     last: 0,
     holdUntil: 0,
     ready: false,
@@ -696,6 +700,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
     });
     mapRef.current = map;
     L.dark = -1;
+    L.ahead = new GroundAhead();
     // The readout times the map's whole render each frame, the overlay inside it. MapLibre 5.24
     // renders through its own _render, called on the map, so wrapping it on the map times it.
     if (measuring) {
@@ -837,6 +842,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
     window.clearTimeout(L.hold);
     L.hold = window.setTimeout(lift, SWAP_HOLD_MS);
     const v = viewAt(chapter, L, map.getContainer().clientWidth);
+    L.ahead.drop(map);
     map.jumpTo({ center: v.c, zoom: v.z, pitch: v.p, bearing: v.b });
     if (key === L.ground) {
       map.once('idle', lift);
@@ -949,8 +955,13 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
       if (L.follow) {
         const v = viewAt(ch, L, map.getContainer().clientWidth);
         map.jumpTo({ center: v.c, zoom: v.z, pitch: v.p, bearing: v.b });
+        seatCamera(map);
       }
       L.groundStep = redrawGround(map, L.groundStep);
+      if (L.ready && !L.swapping && !off.has('ahead')) {
+        const el = map.getContainer(), w = el.clientWidth;
+        L.ahead.step(map, [ch.id, camMode(L), L.fit, w, el.clientHeight, !!map.getTerrain(), L.ground].join('|'), L.follow ? { at: (t) => viewAt(ch, { ...L, t }, w), t: L.t, end: ch.endMs } : null);
+      }
       if (L.ready) map.triggerRepaint();
       const n = narrRef.current;
       if (n) L.t = n.sync(ch.sentences, L.t, moving ? dt * L.rate : 0, L.playing && !L.swapping, L.rate, ch.endMs);
@@ -1165,6 +1176,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
       )}
     </div>
   );
+  const docUp = docOn && !ended && !!docLinks;
   const forceRow = off.has('rows');
   const phoneBar = `calc(${SCENE_BAR_PHONE}px + env(safe-area-inset-bottom))`;
   const railFont = `600 11px ${SANS}`, dayFont = `600 10px ${SANS}`;
@@ -1259,8 +1271,9 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
                 {/* The scale bar and compass hold the stage's top left. */}
                 <div data-scale-row className={`flex items-start justify-between gap-4 ${!wide && panelOpen ? 'invisible' : ''}`} style={{ textShadow: '0 1px 2px rgba(0,0,0,0.85)' }}>
                   <div data-ui data-chrome="" data-scale className="flex shrink-0 flex-col items-start gap-0.5 pt-0.5" aria-label="Scale">
-                    <span ref={scaleTextEl} className="text-[10px] font-semibold text-[#efe4c8]/85 sm:text-[11px]" />
-                    <div ref={scaleBarEl} className="h-[5px] border-x-2 border-b-2 border-[#efe4c8]/85 shadow-[0_1px_2px_rgba(0,0,0,0.6)]" style={{ width: 0 }} />
+                    {/* On a phone the document's buttons lie over the scale, so it goes while they are up. */}
+                    <span ref={scaleTextEl} className={`text-[10px] font-semibold text-[#efe4c8]/85 sm:text-[11px] ${docUp && !wide ? 'invisible' : ''}`} />
+                    <div ref={scaleBarEl} data-scale-bar className={`${docUp && !wide ? 'invisible' : ''} h-[5px] border-x-2 border-b-2 border-[#efe4c8]/85 shadow-[0_1px_2px_rgba(0,0,0,0.6)]`} style={{ width: 0 }} />
                     {/* The compass: a needle and its N, turned with the camera so the N marks north. */}
                     <svg width="32" height="32" viewBox="-16 -16 32 32" className="mt-1 opacity-85 drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]" role="img" aria-label="Compass">
                       <circle r="15" fill="rgba(10,14,26,0.45)" stroke="rgba(239,228,200,0.35)" strokeWidth="1" />
@@ -1272,7 +1285,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
                     </svg>
                   </div>
                 </div>
-                {chapter && (routeNote(chapter.routes) || (chapter.far && farOn) || (docOn && !ended && docLinks)) && (
+                {chapter && (routeNote(chapter.routes) || (chapter.far && farOn) || docUp) && (
                   <div className={`absolute right-0 top-0 flex flex-col items-end gap-2 ${!wide && panelOpen ? 'invisible' : ''}`}>
                     {routeNote(chapter.routes) && (
                       <div data-ui data-chrome="" data-route-note className="rounded-full border border-[#39404d] bg-[#0a0c10]/80 px-2.5 py-1 text-[11px] font-semibold text-[#efe4c8]/85">
@@ -1280,7 +1293,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
                       </div>
                     )}
                     {chapter.far && farOn && <FarCard key={chapter.id} far={chapter.far} here={chapter.frame ?? scene.frame} compact={!wide} />}
-                    {docOn && !ended && docLinks}
+                    {docUp && docLinks}
                   </div>
                 )}
                 {!wide && panelOpen && (

@@ -11,7 +11,8 @@ import { bodyPoints, bodyRing, faceVector, markRing } from './body';
 import type { Drawer, LabelLayer } from './draw';
 import { hash, io, pieceAt, seg, sentenceAt, toXY, windowAlpha } from './engine';
 import type { Frame, PieceAt } from './engine';
-import { artTurn, BLOCK_CASE_PX, BLOCK_HALO_PX, blockDepthPx, blockHalf, burnAt, CASE_DARK, CASE_LIGHT, craftYaw, DECK_LIFT, fadeRuns, flameTongues, grazeAt, groundShot, hullTurn, isKit, KIT_ART, KIT_MARK_DEPTH_PX, KIT_PLAN, KIT_TWO_TONE, kitSize, LOSS_PARTS, looseAlpha, lostParts, noise, shotsAt, smokeAt, SORTIE_PX, sortieAt, spanRing, tankUnder, tideEdge, wakeFoam, zigzag } from './kit';
+import { artTurn, BLOCK_CASE_PX, BLOCK_HALO_PX, blockDepthPx, blockHalf, burnAt, CASE_DARK, CASE_LIGHT, craftYaw, DECK_LIFT, fadeRuns, flameTongues, grazeAt, groundShot, hullTurn, isKit, joinPosts, KIT_ART, KIT_MARK_DEPTH_PX, KIT_PLAN, KIT_TWO_TONE, kitSize, LOSS_PARTS, looseAlpha, lostParts, noise, shotsAt, smokeAt, SORTIE_PX, sortieAt, spanRing, tankUnder, tideEdge, wakeFoam, zigzag } from './kit';
+import type { PostGroup, PostMark } from './kit';
 import { inFrame, leadSpots } from './leads';
 import { SAID_RANK, UNIT_RANK } from './lookahead';
 import { saidIn } from './said';
@@ -32,6 +33,15 @@ export interface KitFrame {
   states: Map<string, PieceAt>;
   /** chrome holds the screen boxes laid over the stage. A piece under one is out of frame. */
   chrome: Box[];
+  /** joined keeps how strongly each joined mark shows, from frame to frame. */
+  joined: JoinedMarks;
+}
+
+/** JoinedMarks is how strongly each mark that stands for several works shows, 0 to 1, by the works
+ * it stands for, and when that was. */
+export interface JoinedMarks {
+  shown: Map<string, number>;
+  clock: number;
 }
 
 /** One kit item as drawn last frame, for the gates. */
@@ -146,6 +156,8 @@ const LOST_SHOW = 0.3;
 // A craft's travel is read over TRAVEL_SAMPLE_MS, and one slower than TRAVEL_MIN_MPS has stopped.
 const TRAVEL_SAMPLE_MS = 300;
 const TRAVEL_MIN_MPS = 0.3;
+/** JOIN_MS is how long works that come to cover each other take to turn into one mark. */
+const JOIN_MS = 200;
 // A craft's wake is soft foam dropped every WAKE_STEP_MS and living WAKE_LIFE_MS: puffs WAKE_R_PX
 // across when dropped and when they die, the V's arms WAKE_START_PX out from the keel and
 // spreading WAKE_SPREAD_PX a second, at WAKE_A opacity. A grounded craft's bow shows SURF_PUFFS
@@ -961,31 +973,63 @@ export function drawKitWorks(k: KitFrame): void {
   });
   // A side's works share one outer ring where they stand close, and never the other side's.
   const works = new Map<string, Layers[]>(), noted: (() => void)[] = [];
-  for (const p of kitPieces(k, ['strongpoint'])) {
-    const st = k.states.get(p.id)!, fill = fillOf(scene, p, st), at = d.P(st.x, st.y);
+  const drawWork = (p: Piece, st: PieceAt, at: Pt) => {
+    const fill = fillOf(scene, p, st), sz = kitSize('strongpoint', st.len, st.depth, d.ppm, d.phone, p.art);
+    let m: Layers | null;
     if (p.art) {
       // A casemate or a machine-gun pit: its picture, its embrasure or gun turned to its field of fire.
-      const sz = kitSize('strongpoint', st.len, st.depth, d.ppm, d.phone, p.art), [fx, fy] = faceVector(d, st, at);
-      const m = pictureLayers(g, p.art, fill, at[0], at[1], sz.px, artTurn(p.art, fx, fy), st.alpha * (st.broken ? BROKEN_ALPHA : 1), WORK_PART_PX, WORK_RING_PX);
-      if (!m) continue;
-      group(works, p.side).push(m);
-      noted.push(() => {
-        record(k, { id: p.id, kind: 'strongpoint', art: p.art!, side: p.side, mark: sz.mark, box: m.box, px: sz.px }, st.alpha);
-        nameKit(k, p, st, at, Math.max(m.box[2] - m.box[0], m.box[3] - m.box[1]) / 2);
-      });
-      continue;
+      const [fx, fy] = faceVector(d, st, at);
+      m = pictureLayers(g, p.art, fill, at[0], at[1], sz.px, artTurn(p.art, fx, fy), st.alpha * (st.broken ? BROKEN_ALPHA : 1), WORK_PART_PX, WORK_RING_PX);
+    } else {
+      m = workLayers(g, sz.mark ? markRing(d, st, at, sz.px, sz.px) : bodyRing(d, st), fill, st.alpha, st.broken);
     }
-    const sz = kitSize('strongpoint', st.len, st.depth, d.ppm, d.phone);
-    const ring = sz.mark ? markRing(d, st, at, sz.px, sz.px) : bodyRing(d, st);
-    const m = workLayers(g, ring, fill, st.alpha, st.broken);
+    if (!m) return;
+    const { box } = m;
     group(works, p.side).push(m);
     noted.push(() => {
-      record(k, { id: p.id, kind: 'strongpoint', art: 'work', side: p.side, mark: sz.mark, box: m.box, px: sz.px }, st.alpha);
-      nameKit(k, p, st, at, Math.max(m.box[2] - m.box[0], m.box[3] - m.box[1]) / 2);
+      record(k, { id: p.id, kind: 'strongpoint', art: p.art ?? 'work', side: p.side, mark: sz.mark, box, px: sz.px }, st.alpha);
+      nameKit(k, p, st, at, Math.max(box[2] - box[0], box[3] - box[1]) / 2);
     });
+  };
+  const posts = kitPieces(k, ['strongpoint']), one = joinWorks(k, posts);
+  for (const p of posts) {
+    const st = k.states.get(p.id)!, alone = 1 - Math.min(1, one.reduce((s, j) => s + (j.ids.includes(p.id) ? j.show : 0), 0));
+    if (alone > 0.01) drawWork(p, { ...st, alpha: st.alpha * alone }, d.P(st.x, st.y));
+  }
+  for (const j of one) {
+    const st = k.states.get(j.lead)!;
+    drawWork(posts.find((p) => p.id === j.lead)!, { ...st, alpha: st.alpha * j.show }, j.at);
   }
   for (const side of works.values()) drawLayers(side);
   for (const note of noted) note();
+}
+
+/** joinWorks returns the marks that stand for several works of one strongpoint, on a phone, where the
+ * works' own marks would cover each other, with how strongly each shows. One comes and goes over
+ * JOIN_MS as the camera nears, and the works' own marks go and come under it. */
+function joinWorks(k: KitFrame, works: Piece[]): (PostGroup & { show: number })[] {
+  const { d, joined } = k, now = performance.now(), step = k.L.snap || !joined.clock ? 1 : Math.min(1, (now - joined.clock) / JOIN_MS);
+  joined.clock = now;
+  const marks = new Map(works.map((p): [string, PostMark] => {
+    const st = k.states.get(p.id)!;
+    return [p.id, { id: p.id, post: p.post, art: p.art, at: d.P(st.x, st.y), px: kitSize('strongpoint', st.len, st.depth, d.ppm, d.phone, p.art).px }];
+  }));
+  const groups = new Map((d.phone ? joinPosts([...marks.values()]) : []).map((j) => [j.ids.join('+'), j]));
+  for (const key of groups.keys()) if (!joined.shown.has(key)) joined.shown.set(key, 0);
+  const out: (PostGroup & { show: number })[] = [];
+  for (const [key, was] of joined.shown) {
+    const show = was + Math.max(-step, Math.min(step, (groups.has(key) ? 1 : 0) - was)), ids = key.split('+');
+    // One on its way out stands on for the works it stood for, wherever they are now.
+    const j = groups.get(key) ?? joinPosts(ids.flatMap((id) => marks.get(id) ?? []).map((m) => ({ ...m, at: [0, 0] })))[0];
+    if (show <= 0 || !j || ids.some((id) => !marks.has(id))) {
+      joined.shown.delete(key);
+      continue;
+    }
+    joined.shown.set(key, show);
+    const at = ids.map((id) => marks.get(id)!.at);
+    out.push({ ...j, at: [at.reduce((s, p) => s + p[0], 0) / at.length, at.reduce((s, p) => s + p[1], 0) / at.length], show });
+  }
+  return out;
 }
 
 /** group returns the list a map holds under a key, made empty the first time. */

@@ -6,9 +6,13 @@
 import { clamp, io, lerp, seg } from './engine.ts';
 import type { Fixture, LatLon, PlotWedge } from './types.ts';
 
-/** PLOT_FADE_PPM bounds the scale, in px per meter at the plot, over which plots fade in: gone
- * at or under the first, whole at or over the second. Under it the rows would merge into a blot. */
+/** PLOT_FADE_PPM bounds the scale, in px per meter at the plot, over which the stones and the section
+ * names fade in: gone at or under the first, whole at or over the second. Under it the rows would
+ * merge into a blot, so each section draws as one pale shape instead. */
 export const PLOT_FADE_PPM: [number, number] = [0.4, 0.8];
+/** PLOT_LEAST_PX is the least radius on screen the sections draw at, so the half circles still read
+ * from far off. */
+export const PLOT_LEAST_PX = 13;
 /** SINGLE_STONE_PPM is the least scale, in px per meter, at which each grave has its own stone. */
 export const SINGLE_STONE_PPM = 3;
 /** GRAVES_PER_STONE is how many graves one stone stands for under SINGLE_STONE_PPM. The chapter's
@@ -50,9 +54,21 @@ export function plotAt(fx: Fixture, t: number): PlotState {
   return { laid, share: clamp(share) };
 }
 
-/** plotScaleAlpha returns how strongly plots show at ppm px per meter, 0 to 1. */
+/** plotScaleAlpha returns how strongly the stones and section names show at ppm px per meter, 0 to 1. */
 export function plotScaleAlpha(ppm: number): number {
   return seg(ppm, PLOT_FADE_PPM[0], PLOT_FADE_PPM[1]);
+}
+
+/** plotFarAlpha returns how strongly the pale shapes that stand for the sections show at ppm px per
+ * meter, 0 to 1. They are whole until the stones are half in, so the graves never dim between. */
+export function plotFarAlpha(ppm: number): number {
+  return Math.min(1, 2 * (1 - plotScaleAlpha(ppm)));
+}
+
+/** plotGrowth returns how many times their true size sections reaching reach meters from their center
+ * draw at ppm px per meter, so they are never smaller than PLOT_LEAST_PX. */
+export function plotGrowth(reach: number, ppm: number): number {
+  return Math.max(1, PLOT_LEAST_PX / (reach * ppm));
 }
 
 /** gravesPerStone returns how many graves one stone stands for at ppm px per meter. */
@@ -83,9 +99,10 @@ function arc(w: PlotWedge, u: number, inset: number): LatLon[] {
   return Array.from({ length: n + 1 }, (_, i) => wedgePoint(w, r, lerp(from, to, i / n)));
 }
 
-/** wedgeOutline returns the ring of ground points around a wedge. */
-export function wedgeOutline(w: PlotWedge): LatLon[] {
-  return [...arc(w, 0, 0), ...arc(w, 1, 0).reverse()];
+/** wedgeOutline returns the ring of ground points around a wedge, or around its inner rows alone, up
+ * to the share of its depth in upTo. */
+export function wedgeOutline(w: PlotWedge, upTo = 1): LatLon[] {
+  return [...arc(w, 0, 0), ...arc(w, upTo, 0).reverse()];
 }
 
 /** SIDE_CLEAR_M keeps a row's end stones off the section's edge, in meters. */

@@ -10,7 +10,7 @@ import json
 import time
 
 DB = '/Users/douglasadolph/src/dcadolph/battlesight/data/battlesight.db'
-UA = 'BattleSight/1.0 (history visualization; https://github.com/dcadolph/battlesight)'
+UA = 'Mozilla/5.0 (compatible; importer/1.0)'
 ACTION = 'https://en.wikipedia.org/w/api.php'
 BATCH = 50  # action API maximum is 50 for anonymous clients
 SLEEP_S = 1.2  # ~40 titles/s effective; well under any rate limit

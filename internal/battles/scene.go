@@ -253,6 +253,9 @@ type Piece struct {
 	Symbol bool `json:"symbol,omitempty"`
 	// Soft reports that a mass's place comes from words alone, so its edge draws soft.
 	Soft bool `json:"soft,omitempty"`
+	// Post names the strongpoint a work is a part of. On a phone the works of one post that cover
+	// each other draw as one mark.
+	Post string `json:"post,omitempty"`
 }
 
 // Key is a piece's place at one time.

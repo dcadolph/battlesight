@@ -1210,7 +1210,13 @@
                 -77.2311
               ],
               "t": 86500,
-              "row": "p-early-gettysburg"
+              "row": "p-early-gettysburg",
+              "priority": [
+                [
+                  100640,
+                  115680
+                ]
+              ]
             },
             {
               "name": "York",
@@ -4507,17 +4513,7 @@
             39.8306,
             -77.2502
           ],
-          "text": "McPherson's Ridge",
-          "labels": [
-            [
-              0,
-              7000
-            ],
-            [
-              21000,
-              74500
-            ]
-          ]
+          "text": "McPherson's Ridge"
         },
         {
           "kind": "ridge",
@@ -4640,28 +4636,6 @@
             [
               0,
               23000
-            ]
-          ]
-        },
-        {
-          "kind": "ridge",
-          "a": [
-            39.8295,
-            -77.2503
-          ],
-          "b": [
-            39.843,
-            -77.249
-          ],
-          "at": [
-            39.8404,
-            -77.2493
-          ],
-          "text": "McPherson's Ridge",
-          "labels": [
-            [
-              7000,
-              21000
             ]
           ]
         }

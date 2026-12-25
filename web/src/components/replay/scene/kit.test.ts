@@ -7,8 +7,8 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import { luminance } from '../look.ts';
-import { artTurn, BLOCK_CASE_PX, BLOCK_HALO_PX, blockDepthPx, blockHalf, BURN_IN_MS, burnAt, CASE_DARK, CASE_LIGHT, COMPANY_BLOCK_PX, craftYaw, fadeRuns, flameTongues, flightPath, GRAZE_DEPTH, GRAZE_REACH, grazeAt, groundShot, hullTurn, isKit, KIT_ART, KIT_ART_MARK_PX, KIT_PLAN, KIT_TWO_TONE, wakeFoam, YAW_DEG, YAW_SWAY_DEG, KIT_MARK_DEPTH_PX, KIT_MARK_PX, KIT_MIN_PX, KIT_SETS, kitSize, looseAlpha, lostParts, shotsAt, smokeAt, SMOKE_PUFFS, SORTIE_ART, SORTIE_PX, sortieAt, spanRing, tankUnder, tideEdge, zigzag } from './kit.ts';
-import type { SortiePath } from './kit.ts';
+import { artTurn, BLOCK_CASE_PX, BLOCK_HALO_PX, blockDepthPx, blockHalf, BURN_IN_MS, burnAt, CASE_DARK, CASE_LIGHT, COMPANY_BLOCK_PX, coverOf, craftYaw, fadeRuns, flameTongues, flightPath, GRAZE_DEPTH, GRAZE_REACH, grazeAt, groundShot, hullTurn, isKit, joinPosts, KIT_ART, KIT_ART_MARK_PX, KIT_PLAN, KIT_TWO_TONE, wakeFoam, YAW_DEG, YAW_SWAY_DEG, KIT_MARK_DEPTH_PX, KIT_MARK_PX, KIT_MIN_PX, KIT_SETS, kitSize, looseAlpha, lostParts, shotsAt, smokeAt, SMOKE_PUFFS, SORTIE_ART, SORTIE_PX, sortieAt, spanRing, tankUnder, tideEdge, zigzag } from './kit.ts';
+import type { PostMark, SortiePath } from './kit.ts';
 
 type Pt = [number, number];
 
@@ -385,4 +385,28 @@ test('a shot from no placed gun comes up from nothing over the first half of its
   assert.equal(looseAlpha(0.25), 0.5);
   assert.equal(looseAlpha(0.5), 1);
   assert.equal(looseAlpha(0.9), 1);
+});
+
+test('two marks cover each other by the share of the smaller one', () => {
+  const at = (x: number, y: number, px: number) => ({ at: [x, y] as Pt, px });
+  assert.equal(coverOf(at(0, 0, 20), at(0, 0, 20)), 1);
+  assert.equal(coverOf(at(0, 0, 20), at(10, 0, 20)), 0.5);
+  assert.equal(coverOf(at(0, 0, 20), at(10, 10, 20)), 0.25);
+  assert.equal(coverOf(at(0, 0, 20), at(30, 0, 20)), 0);
+  assert.equal(coverOf(at(0, 0, 40), at(4, 4, 10)), 1, 'a small mark inside a large one');
+  assert.equal(coverOf(at(0, 0, 0), at(0, 0, 20)), 0);
+});
+
+test('works of one strongpoint that cover each other by more than a third join, and no others', () => {
+  const work = (id: string, x: number, art = 'mg-pit', post: string | undefined = 'west'): PostMark => ({ id, post, art, at: [x, 0], px: 20 });
+  // 13 px apart is a cover of 0.35, and 14 px one of 0.3.
+  assert.deepEqual(joinPosts([work('a', 0), work('b', 14)]), []);
+  assert.deepEqual(joinPosts([work('a', 0), work('b', 13)]), [{ lead: 'a', ids: ['a', 'b'], at: [6.5, 0] }]);
+  assert.deepEqual(joinPosts([work('a', 0), work('b', 4, 'mg-pit', 'east')]), [], 'works of two strongpoints');
+  assert.deepEqual(joinPosts([work('a', 0, 'mg-pit', ''), work('b', 4, 'mg-pit', '')]), [], 'works of no strongpoint');
+  assert.deepEqual(joinPosts([]), []);
+  // The picture that stands for them all is the heaviest work's, and the whole strongpoint joins.
+  assert.deepEqual(joinPosts([work('mg', 0), work('gun', 6, 'gun-pit'), work('pill', 12, 'pillbox'), work('far', 62)]), [{ lead: 'gun', ids: ['far', 'gun', 'mg', 'pill'], at: [20, 0] }]);
+  // Each strongpoint is judged on its own.
+  assert.deepEqual(joinPosts([work('a', 0), work('b', 4), work('c', 0, 'mg-pit', 'east'), work('d', 40, 'mg-pit', 'east')]).map((j) => j.ids), [['a', 'b']]);
 });

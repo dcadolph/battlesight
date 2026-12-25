@@ -4589,7 +4589,7 @@
       {
        "t": 45252,
        "lat": -28.360839,
-       "lon": 30.680518,
+       "lon": 30.6815,
        "face": 0,
        "len": 34,
        "depth": 26,
@@ -4597,14 +4597,26 @@
        "ruling": "Behind his line, up and down it. The spots are ours."
       },
       {
-       "t": 54274,
+       "t": 54400,
+       "lat": -28.360839,
+       "lon": 30.6693,
+       "face": 0,
+       "len": 34,
+       "depth": 26,
+       "row": "c-durnford-rides-line",
+       "ruling": "Behind his line, up and down it. The spots are ours.",
+       "ease": "linear"
+      },
+      {
+       "t": 55700,
        "lat": -28.3608,
        "lon": 30.667566,
        "face": 0,
        "len": 34,
        "depth": 26,
        "row": "c-durnford-rides-line",
-       "ruling": "Behind his line, up and down it. The spots are ours."
+       "ruling": "Behind his line, up and down it. The spots are ours.",
+       "ease": "stop"
       },
       {
        "t": 59000,
@@ -4628,7 +4640,7 @@
       },
       {
        "t": 64753,
-       "lat": -28.36269,
+       "lat": -28.3616,
        "lon": 30.667566,
        "face": 0,
        "len": 34,
@@ -4639,6 +4651,26 @@
       {
        "t": 67600,
        "lat": -28.3608,
+       "lon": 30.667566,
+       "face": 0,
+       "len": 34,
+       "depth": 26,
+       "row": "c-durnford-rides-line",
+       "ruling": "Behind his line, up and down it. The spots are ours."
+      },
+      {
+       "t": 74900,
+       "lat": -28.3608,
+       "lon": 30.667566,
+       "face": 0,
+       "len": 34,
+       "depth": 26,
+       "row": "c-durnford-rides-line",
+       "ruling": "Behind his line, up and down it. The spots are ours."
+      },
+      {
+       "t": 77500,
+       "lat": -28.3622,
        "lon": 30.667566,
        "face": 0,
        "len": 34,

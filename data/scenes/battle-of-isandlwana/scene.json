@@ -6076,9 +6076,9 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 21975,
-       "lat": -28.341942,
-       "lon": 30.661939,
+       "t": 22300,
+       "lat": -28.3402,
+       "lon": 30.6623,
        "face": 262,
        "len": 1000,
        "depth": 200,
@@ -6087,8 +6087,8 @@
       },
       {
        "t": 26501,
-       "lat": -28.341942,
-       "lon": 30.661939,
+       "lat": -28.3402,
+       "lon": 30.6623,
        "face": 262,
        "len": 1000,
        "depth": 200,
@@ -6652,54 +6652,54 @@
      "sized": "figure",
      "keys": [
       {
-       "t": 21976,
-       "lat": -28.339963,
-       "lon": 30.665,
-       "face": 243,
+       "t": 21600,
+       "lat": -28.3385,
+       "lon": 30.6683,
+       "face": 250,
        "len": 64,
        "depth": 46,
        "row": "u-biyela",
        "ruling": "The row has him run down from the hill to his men. The way is ours."
       },
       {
-       "t": 24451,
-       "lat": -28.344012,
-       "lon": 30.660919,
-       "face": 180,
+       "t": 24600,
+       "lat": -28.3431,
+       "lon": 30.6648,
+       "face": 200,
        "len": 64,
        "depth": 46,
        "row": "u-biyela",
        "ruling": "The row has him run down from the hill to his men. The way is ours.",
        "via": [
-        -28.344,
-        30.6652
+        -28.3425,
+        30.6695
        ]
       },
       {
        "t": 26501,
-       "lat": -28.344012,
-       "lon": 30.660919,
-       "face": 243,
+       "lat": -28.3431,
+       "lon": 30.6648,
+       "face": 250,
        "len": 64,
        "depth": 46,
        "row": "u-biyela",
        "ruling": "The row has him run down from the hill to his men. The way is ours."
       },
       {
-       "t": 27701,
-       "lat": -28.345542,
-       "lon": 30.660633,
-       "face": 243,
+       "t": 27500,
+       "lat": -28.3443,
+       "lon": 30.6636,
+       "face": 250,
        "len": 64,
        "depth": 46,
        "row": "u-biyela",
        "ruling": "The row has him run down from the hill to his men. The way is ours."
       },
       {
-       "t": 28161,
-       "lat": -28.345542,
-       "lon": 30.660633,
-       "face": 243,
+       "t": 29000,
+       "lat": -28.3443,
+       "lon": 30.6636,
+       "face": 250,
        "len": 64,
        "depth": 46,
        "row": "u-biyela",
@@ -6708,25 +6708,25 @@
      ],
      "named": [
       [
-       22125,
-       27665
+       21800,
+       28700
       ]
      ],
      "alpha": [
       [
-       21976,
+       21600,
        0
       ],
       [
-       22535,
+       22000,
        1
       ],
       [
-       27474,
+       28500,
        1
       ],
       [
-       28161,
+       29000,
        0
       ]
      ]
@@ -10685,6 +10685,17 @@
       "name": "Anthony Durnford",
       "link": "https://en.wikipedia.org/wiki/Anthony_Durnford"
      }
+    },
+    {
+     "id": "chief-fell",
+     "kind": "fell",
+     "at": [
+      -28.3443,
+      30.6636
+     ],
+     "t": 27460,
+     "row": "c-kandampemvu-rally",
+     "ruling": "The row has him shot dead and his men go over his body. The point is ours."
     }
    ],
    "groups": [
@@ -10895,9 +10906,9 @@
       "tilt": {
        "c": [
         30.660612,
-        -28.3573
+        -28.3563
        ],
-       "z": 14.16,
+       "z": 14.05,
        "p": 40,
        "b": 0,
        "nc": [

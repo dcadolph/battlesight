@@ -7632,7 +7632,7 @@
               47000
             ],
             [
-              53000,
+              58500,
               98000
             ]
           ]
@@ -7646,6 +7646,26 @@
           ],
           "label": "Iverson's Pits",
           "row": "f-iverson-pits"
+        },
+        {
+          "id": "seminary-name",
+          "kind": "label",
+          "at": [
+            39.832611,
+            -77.240931
+          ],
+          "wideAt": [
+            39.831548,
+            -77.243846
+          ],
+          "label": "Lutheran Seminary",
+          "row": "f-seminary",
+          "labels": [
+            [
+              53000,
+              57700
+            ]
+          ]
         }
       ],
       "names": [

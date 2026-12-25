@@ -220,6 +220,9 @@ export interface Piece {
    * front the row allows it to be, in meters. Such a company draws as a soft span of that reach,
    * not as a bar at one point. */
   margin?: number;
+  /** post names the strongpoint a work is a part of. On a phone the works of one post that cover
+   * each other draw as one mark. */
+  post?: string;
 }
 
 /** A window in which a piece fights, wavers, breaks, surrenders, or burns. States overlap: fight

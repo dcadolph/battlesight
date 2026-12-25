@@ -155,6 +155,49 @@ export function blockDepthPx(depth: number, ppm: number, phone: boolean): number
   return Math.max(depth * ppm, COMPANY_BLOCK_PX.depth[phone ? 1 : 0]);
 }
 
+/** POST_COVER is the share of a mark another of its strongpoint may cover before the strongpoint
+ * draws as one mark. */
+export const POST_COVER = 1 / 3;
+
+/** POST_LEADS orders the pictures of a strongpoint's parts by which one stands for the rest. */
+const POST_LEADS = ['casemate', 'h677', 'gun-pit', 'mortar-pit', 'pillbox', 'mg-pit', 'tobruk', 'shelter'];
+
+/** PostMark is one work's mark on screen: the strongpoint it is a part of, its picture, its middle,
+ * and its size in px. */
+export interface PostMark {
+  id: string;
+  post?: string;
+  art?: string;
+  at: Pt;
+  px: number;
+}
+
+/** PostGroup is a strongpoint's works drawn as one mark: lead is the work whose picture draws, and at
+ * the middle of them all. */
+export interface PostGroup {
+  lead: string;
+  ids: string[];
+  at: Pt;
+}
+
+/** coverOf returns the share of the smaller of two square marks that the other covers. */
+export function coverOf(a: { at: Pt; px: number }, b: { at: Pt; px: number }): number {
+  const least = Math.min(a.px, b.px);
+  const over = [0, 1].map((i) => Math.min(least, Math.max(0, (a.px + b.px) / 2 - Math.abs(a.at[i] - b.at[i]))));
+  return least > 0 ? (over[0] * over[1]) / (least * least) : 0;
+}
+
+/** joinPosts returns the strongpoints that draw as one mark: those with any two works that cover each
+ * other by more than POST_COVER. The one mark stands in the middle of them all. */
+export function joinPosts(marks: PostMark[]): PostGroup[] {
+  const rank = (m: PostMark) => { const i = POST_LEADS.indexOf(m.art ?? ''); return i < 0 ? POST_LEADS.length : i; };
+  const posts = [...new Set(marks.flatMap((m) => m.post || []))].map((post) => marks.filter((m) => m.post === post));
+  return posts.filter((all) => all.some((a, i) => all.slice(i + 1).some((b) => coverOf(a, b) > POST_COVER))).map((all) => {
+    const mid = (i: 0 | 1) => all.reduce((s, m) => s + m.at[i], 0) / all.length;
+    return { lead: all.reduce((x, y) => (rank(y) < rank(x) ? y : x)).id, ids: all.map((m) => m.id).sort(), at: [mid(0), mid(1)] };
+  });
+}
+
 /** SORTIE_PX is a flight's picture size in px, on a desk and on a phone. */
 export const SORTIE_PX: [number, number] = [30, 24];
 

@@ -1591,6 +1591,10 @@ func TestValidateKit(t *testing.T) { //nolint:funlen // Test function.
 			p := kitPiece(t, in, "us-sec")
 			p.States[len(p.States)-1].Firing = []float64{0, 0.5}
 		},
+	}, { // Test 81: S12 a tank named as a part of a strongpoint.
+		WantRules: []string{"S12"}, Change: func(t *testing.T, in *SceneCheck) { kitPiece(t, in, "us-tank").Post = "west" },
+	}, { // Test 82: A work named as a part of a strongpoint passes.
+		Change: func(t *testing.T, in *SceneCheck) { kitPiece(t, in, "de-sp").Post = "west" },
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {

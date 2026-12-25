@@ -1012,6 +1012,9 @@ func checkShape(ch Chapter, add adder) {
 		} else if p.Margin > 0 && p.Kind != "company" {
 			add("S12", where, "a %s has a margin; only a company placed by sector does", p.Kind)
 		}
+		if p.Post != "" && p.Kind != "strongpoint" {
+			add("S12", where, "a %s is a part of strongpoint %q; only a work is", p.Kind, p.Post)
+		}
 		if !slices.Contains(sceneSized, p.Sized) {
 			add("S12", where, "sized %q is not class or row", p.Sized)
 		}

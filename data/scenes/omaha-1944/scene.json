@@ -1559,7 +1559,8 @@
        "row": "g-m2-lm-w-pill",
        "ruling": "The map draws a pillbox with a fire arrow here; it is drawn with the kit's pillbox picture, its firing slit along the arrow, 8 m square, a small pillbox's footprint; the map gives no size or gun."
       }
-     ]
+     ],
+     "post": "lm-w"
     },
     {
      "id": "lm-w-mg1",
@@ -1579,7 +1580,8 @@
        "row": "g-m2-lm-w-mg1",
        "ruling": "The map draws a fire arrow from the fire trench here. A machine-gun position is drawn at the arrow's foot with the kit's machine-gun pit, its gun along the arrow: machine guns were the basic weapon of every emplacement and trench systems usually held machine-gun positions (row g-ob-mg-basic). The map draws no pit of its own."
       }
-     ]
+     ],
+     "post": "lm-w"
     },
     {
      "id": "lm-w-mg2",
@@ -1599,7 +1601,8 @@
        "row": "g-m2-lm-w-mg2",
        "ruling": "The map draws a fire arrow from the fire trench here. A machine-gun position is drawn at the arrow's foot with the kit's machine-gun pit, its gun along the arrow: machine guns were the basic weapon of every emplacement and trench systems usually held machine-gun positions (row g-ob-mg-basic). The map draws no pit of its own."
       }
-     ]
+     ],
+     "post": "lm-w"
     },
     {
      "id": "lm-e-pill1",
@@ -1619,7 +1622,8 @@
        "row": "g-m2-lm-e-pill1",
        "ruling": "The map draws a pillbox with a fire arrow here; it is drawn with the kit's pillbox picture, its firing slit along the arrow, 8 m square, a small pillbox's footprint; the map gives no size or gun."
       }
-     ]
+     ],
+     "post": "lm-e"
     },
     {
      "id": "lm-e-pill2",
@@ -1639,7 +1643,8 @@
        "row": "g-m2-lm-e-pill2",
        "ruling": "The map draws a pillbox with a fire arrow here; it is drawn with the kit's pillbox picture, its firing slit along the arrow, 8 m square, a small pillbox's footprint; the map gives no size or gun."
       }
-     ]
+     ],
+     "post": "lm-e"
     },
     {
      "id": "lm-wb-pill1",
@@ -1659,7 +1664,8 @@
        "row": "g-m2-lm-wb-pill1",
        "ruling": "The map draws a pillbox with a fire arrow here; it is drawn with the kit's pillbox picture, its firing slit along the arrow, 8 m square, a small pillbox's footprint; the map gives no size or gun."
       }
-     ]
+     ],
+     "post": "lm-wb"
     },
     {
      "id": "lm-wb-pill2",
@@ -1679,7 +1685,8 @@
        "row": "g-m2-lm-wb-pill2",
        "ruling": "The map draws a pillbox with a fire arrow here; it is drawn with the kit's pillbox picture, its firing slit along the arrow, 8 m square, a small pillbox's footprint; the map gives no size or gun."
       }
-     ]
+     ],
+     "post": "lm-wb"
     },
     {
      "id": "lm-wb-mg1",
@@ -1699,7 +1706,8 @@
        "row": "g-m2-lm-wb-mg1",
        "ruling": "The map draws a fire arrow from the fire trench here. A machine-gun position is drawn at the arrow's foot with the kit's machine-gun pit, its gun along the arrow: machine guns were the basic weapon of every emplacement and trench systems usually held machine-gun positions (row g-ob-mg-basic). The map draws no pit of its own."
       }
-     ]
+     ],
+     "post": "lm-wb"
     },
     {
      "id": "lm-wb-mg2",
@@ -1719,7 +1727,8 @@
        "row": "g-m2-lm-wb-mg2",
        "ruling": "The map draws a fire arrow from the fire trench here. A machine-gun position is drawn at the arrow's foot with the kit's machine-gun pit, its gun along the arrow: machine guns were the basic weapon of every emplacement and trench systems usually held machine-gun positions (row g-ob-mg-basic). The map draws no pit of its own."
       }
-     ]
+     ],
+     "post": "lm-wb"
     },
     {
      "id": "lm-eb-mg1",
@@ -1739,7 +1748,8 @@
        "row": "g-m2-lm-eb-mg1",
        "ruling": "The map draws a fire arrow from the fire trench here. A machine-gun position is drawn at the arrow's foot with the kit's machine-gun pit, its gun along the arrow: machine guns were the basic weapon of every emplacement and trench systems usually held machine-gun positions (row g-ob-mg-basic). The map draws no pit of its own."
       }
-     ]
+     ],
+     "post": "lm-eb-mg"
     },
     {
      "id": "lm-eb-mg2",
@@ -1759,7 +1769,8 @@
        "row": "g-m2-lm-eb-mg2",
        "ruling": "The map draws a fire arrow from the fire trench here. A machine-gun position is drawn at the arrow's foot with the kit's machine-gun pit, its gun along the arrow: machine guns were the basic weapon of every emplacement and trench systems usually held machine-gun positions (row g-ob-mg-basic). The map draws no pit of its own."
       }
-     ]
+     ],
+     "post": "lm-eb-mg"
     },
     {
      "id": "lm-eb-gun1",
@@ -1779,7 +1790,8 @@
        "row": "g-m2-lm-eb-gun1",
        "ruling": "The map draws a gun emplacement here with no fire arrow; it is drawn with the kit's open gun pit, 9 m across, its gun toward the side the map's arched parapet faces, read as its front. The map names no gun."
       }
-     ]
+     ],
+     "post": "lm-eb-gun"
     },
     {
      "id": "lm-eb-gun2",
@@ -1799,7 +1811,8 @@
        "row": "g-m2-lm-eb-gun2",
        "ruling": "The map draws a gun emplacement here with no fire arrow; it is drawn with the kit's open gun pit, 9 m across, its gun toward the side the map's arched parapet faces, read as its front. The map names no gun."
       }
-     ]
+     ],
+     "post": "lm-eb-gun"
     },
     {
      "id": "lm-eb-gun3",
@@ -1819,7 +1832,8 @@
        "row": "g-m2-lm-eb-gun3",
        "ruling": "The map draws a gun emplacement here with no fire arrow; it is drawn with the kit's open gun pit, 9 m across, its gun toward the side the map's arched parapet faces, read as its front. The map names no gun."
       }
-     ]
+     ],
+     "post": "lm-eb-gun"
     },
     {
      "id": "lm-eb-gun4",
@@ -1839,7 +1853,8 @@
        "row": "g-m2-lm-eb-gun4",
        "ruling": "The map draws a gun emplacement here with no fire arrow; it is drawn with the kit's open gun pit, 9 m across, its gun toward the side the map's arched parapet faces, read as its front. The map names no gun."
       }
-     ]
+     ],
+     "post": "lm-eb-gun"
     },
     {
      "id": "e3-west",
@@ -5872,7 +5887,8 @@
        "row": "g-m2-lm-w-pill",
        "ruling": "The map draws a pillbox with a fire arrow here; it is drawn with the kit's pillbox picture, its firing slit along the arrow, 8 m square, a small pillbox's footprint; the map gives no size or gun."
       }
-     ]
+     ],
+     "post": "lm-w"
     },
     {
      "id": "lm-w-mg1",
@@ -5892,7 +5908,8 @@
        "row": "g-m2-lm-w-mg1",
        "ruling": "The map draws a fire arrow from the fire trench here. A machine-gun position is drawn at the arrow's foot with the kit's machine-gun pit, its gun along the arrow: machine guns were the basic weapon of every emplacement and trench systems usually held machine-gun positions (row g-ob-mg-basic). The map draws no pit of its own."
       }
-     ]
+     ],
+     "post": "lm-w"
     },
     {
      "id": "lm-w-mg2",
@@ -5912,7 +5929,8 @@
        "row": "g-m2-lm-w-mg2",
        "ruling": "The map draws a fire arrow from the fire trench here. A machine-gun position is drawn at the arrow's foot with the kit's machine-gun pit, its gun along the arrow: machine guns were the basic weapon of every emplacement and trench systems usually held machine-gun positions (row g-ob-mg-basic). The map draws no pit of its own."
       }
-     ]
+     ],
+     "post": "lm-w"
     },
     {
      "id": "lm-e-pill1",
@@ -5932,7 +5950,8 @@
        "row": "g-m2-lm-e-pill1",
        "ruling": "The map draws a pillbox with a fire arrow here; it is drawn with the kit's pillbox picture, its firing slit along the arrow, 8 m square, a small pillbox's footprint; the map gives no size or gun."
       }
-     ]
+     ],
+     "post": "lm-e"
     },
     {
      "id": "lm-e-pill2",
@@ -5952,7 +5971,8 @@
        "row": "g-m2-lm-e-pill2",
        "ruling": "The map draws a pillbox with a fire arrow here; it is drawn with the kit's pillbox picture, its firing slit along the arrow, 8 m square, a small pillbox's footprint; the map gives no size or gun."
       }
-     ]
+     ],
+     "post": "lm-e"
     },
     {
      "id": "lm-wb-pill1",
@@ -5972,7 +5992,8 @@
        "row": "g-m2-lm-wb-pill1",
        "ruling": "The map draws a pillbox with a fire arrow here; it is drawn with the kit's pillbox picture, its firing slit along the arrow, 8 m square, a small pillbox's footprint; the map gives no size or gun."
       }
-     ]
+     ],
+     "post": "lm-wb"
     },
     {
      "id": "lm-wb-pill2",
@@ -5992,7 +6013,8 @@
        "row": "g-m2-lm-wb-pill2",
        "ruling": "The map draws a pillbox with a fire arrow here; it is drawn with the kit's pillbox picture, its firing slit along the arrow, 8 m square, a small pillbox's footprint; the map gives no size or gun."
       }
-     ]
+     ],
+     "post": "lm-wb"
     },
     {
      "id": "lm-wb-mg1",
@@ -6012,7 +6034,8 @@
        "row": "g-m2-lm-wb-mg1",
        "ruling": "The map draws a fire arrow from the fire trench here. A machine-gun position is drawn at the arrow's foot with the kit's machine-gun pit, its gun along the arrow: machine guns were the basic weapon of every emplacement and trench systems usually held machine-gun positions (row g-ob-mg-basic). The map draws no pit of its own."
       }
-     ]
+     ],
+     "post": "lm-wb"
     },
     {
      "id": "lm-wb-mg2",
@@ -6032,7 +6055,8 @@
        "row": "g-m2-lm-wb-mg2",
        "ruling": "The map draws a fire arrow from the fire trench here. A machine-gun position is drawn at the arrow's foot with the kit's machine-gun pit, its gun along the arrow: machine guns were the basic weapon of every emplacement and trench systems usually held machine-gun positions (row g-ob-mg-basic). The map draws no pit of its own."
       }
-     ]
+     ],
+     "post": "lm-wb"
     },
     {
      "id": "lm-eb-mg1",
@@ -6052,7 +6076,8 @@
        "row": "g-m2-lm-eb-mg1",
        "ruling": "The map draws a fire arrow from the fire trench here. A machine-gun position is drawn at the arrow's foot with the kit's machine-gun pit, its gun along the arrow: machine guns were the basic weapon of every emplacement and trench systems usually held machine-gun positions (row g-ob-mg-basic). The map draws no pit of its own."
       }
-     ]
+     ],
+     "post": "lm-eb-mg"
     },
     {
      "id": "lm-eb-mg2",
@@ -6072,7 +6097,8 @@
        "row": "g-m2-lm-eb-mg2",
        "ruling": "The map draws a fire arrow from the fire trench here. A machine-gun position is drawn at the arrow's foot with the kit's machine-gun pit, its gun along the arrow: machine guns were the basic weapon of every emplacement and trench systems usually held machine-gun positions (row g-ob-mg-basic). The map draws no pit of its own."
       }
-     ]
+     ],
+     "post": "lm-eb-mg"
     },
     {
      "id": "lm-eb-gun1",
@@ -6092,7 +6118,8 @@
        "row": "g-m2-lm-eb-gun1",
        "ruling": "The map draws a gun emplacement here with no fire arrow; it is drawn with the kit's open gun pit, 9 m across, its gun toward the side the map's arched parapet faces, read as its front. The map names no gun."
       }
-     ]
+     ],
+     "post": "lm-eb-gun"
     },
     {
      "id": "lm-eb-gun2",
@@ -6112,7 +6139,8 @@
        "row": "g-m2-lm-eb-gun2",
        "ruling": "The map draws a gun emplacement here with no fire arrow; it is drawn with the kit's open gun pit, 9 m across, its gun toward the side the map's arched parapet faces, read as its front. The map names no gun."
       }
-     ]
+     ],
+     "post": "lm-eb-gun"
     },
     {
      "id": "lm-eb-gun3",
@@ -6132,7 +6160,8 @@
        "row": "g-m2-lm-eb-gun3",
        "ruling": "The map draws a gun emplacement here with no fire arrow; it is drawn with the kit's open gun pit, 9 m across, its gun toward the side the map's arched parapet faces, read as its front. The map names no gun."
       }
-     ]
+     ],
+     "post": "lm-eb-gun"
     },
     {
      "id": "lm-eb-gun4",
@@ -6152,7 +6181,8 @@
        "row": "g-m2-lm-eb-gun4",
        "ruling": "The map draws a gun emplacement here with no fire arrow; it is drawn with the kit's open gun pit, 9 m across, its gun toward the side the map's arched parapet faces, read as its front. The map names no gun."
       }
-     ]
+     ],
+     "post": "lm-eb-gun"
     },
     {
      "id": "e3-west",
@@ -16846,7 +16876,8 @@
        "row": "g-m2-lm-w-pill",
        "ruling": "The map draws a pillbox with a fire arrow here; it is drawn with the kit's pillbox picture, its firing slit along the arrow, 8 m square, a small pillbox's footprint; the map gives no size or gun."
       }
-     ]
+     ],
+     "post": "lm-w"
     },
     {
      "id": "lm-w-mg1",
@@ -16866,7 +16897,8 @@
        "row": "g-m2-lm-w-mg1",
        "ruling": "The map draws a fire arrow from the fire trench here. A machine-gun position is drawn at the arrow's foot with the kit's machine-gun pit, its gun along the arrow: machine guns were the basic weapon of every emplacement and trench systems usually held machine-gun positions (row g-ob-mg-basic). The map draws no pit of its own."
       }
-     ]
+     ],
+     "post": "lm-w"
     },
     {
      "id": "lm-w-mg2",
@@ -16886,7 +16918,8 @@
        "row": "g-m2-lm-w-mg2",
        "ruling": "The map draws a fire arrow from the fire trench here. A machine-gun position is drawn at the arrow's foot with the kit's machine-gun pit, its gun along the arrow: machine guns were the basic weapon of every emplacement and trench systems usually held machine-gun positions (row g-ob-mg-basic). The map draws no pit of its own."
       }
-     ]
+     ],
+     "post": "lm-w"
     },
     {
      "id": "lm-e-pill1",
@@ -16915,7 +16948,8 @@
        "row": "f-destroyers",
        "ruling": "The strongpoints from les Moulins eastward under heavy, effective fire, the row's words: drawn as fire on the works east of the les Moulins draw from the destroyers' arrival to 1100, since no salvo is placed."
       }
-     ]
+     ],
+     "post": "lm-e"
     },
     {
      "id": "lm-e-pill2",
@@ -16944,7 +16978,8 @@
        "row": "f-destroyers",
        "ruling": "The strongpoints from les Moulins eastward under heavy, effective fire, the row's words: drawn as fire on the works east of the les Moulins draw from the destroyers' arrival to 1100, since no salvo is placed."
       }
-     ]
+     ],
+     "post": "lm-e"
     },
     {
      "id": "lm-wb-pill1",
@@ -16964,7 +16999,8 @@
        "row": "g-m2-lm-wb-pill1",
        "ruling": "The map draws a pillbox with a fire arrow here; it is drawn with the kit's pillbox picture, its firing slit along the arrow, 8 m square, a small pillbox's footprint; the map gives no size or gun."
       }
-     ]
+     ],
+     "post": "lm-wb"
     },
     {
      "id": "lm-wb-pill2",
@@ -16984,7 +17020,8 @@
        "row": "g-m2-lm-wb-pill2",
        "ruling": "The map draws a pillbox with a fire arrow here; it is drawn with the kit's pillbox picture, its firing slit along the arrow, 8 m square, a small pillbox's footprint; the map gives no size or gun."
       }
-     ]
+     ],
+     "post": "lm-wb"
     },
     {
      "id": "lm-wb-mg1",
@@ -17004,7 +17041,8 @@
        "row": "g-m2-lm-wb-mg1",
        "ruling": "The map draws a fire arrow from the fire trench here. A machine-gun position is drawn at the arrow's foot with the kit's machine-gun pit, its gun along the arrow: machine guns were the basic weapon of every emplacement and trench systems usually held machine-gun positions (row g-ob-mg-basic). The map draws no pit of its own."
       }
-     ]
+     ],
+     "post": "lm-wb"
     },
     {
      "id": "lm-wb-mg2",
@@ -17024,7 +17062,8 @@
        "row": "g-m2-lm-wb-mg2",
        "ruling": "The map draws a fire arrow from the fire trench here. A machine-gun position is drawn at the arrow's foot with the kit's machine-gun pit, its gun along the arrow: machine guns were the basic weapon of every emplacement and trench systems usually held machine-gun positions (row g-ob-mg-basic). The map draws no pit of its own."
       }
-     ]
+     ],
+     "post": "lm-wb"
     },
     {
      "id": "lm-eb-mg1",
@@ -17053,7 +17092,8 @@
        "row": "f-destroyers",
        "ruling": "The strongpoints from les Moulins eastward under heavy, effective fire, the row's words: drawn as fire on the works east of the les Moulins draw from the destroyers' arrival to 1100, since no salvo is placed."
       }
-     ]
+     ],
+     "post": "lm-eb-mg"
     },
     {
      "id": "lm-eb-mg2",
@@ -17082,7 +17122,8 @@
        "row": "f-destroyers",
        "ruling": "The strongpoints from les Moulins eastward under heavy, effective fire, the row's words: drawn as fire on the works east of the les Moulins draw from the destroyers' arrival to 1100, since no salvo is placed."
       }
-     ]
+     ],
+     "post": "lm-eb-mg"
     },
     {
      "id": "lm-eb-gun1",
@@ -17102,7 +17143,8 @@
        "row": "g-m2-lm-eb-gun1",
        "ruling": "The map draws a gun emplacement here with no fire arrow; it is drawn with the kit's open gun pit, 9 m across, its gun toward the side the map's arched parapet faces, read as its front. The map names no gun."
       }
-     ]
+     ],
+     "post": "lm-eb-gun"
     },
     {
      "id": "lm-eb-gun2",
@@ -17122,7 +17164,8 @@
        "row": "g-m2-lm-eb-gun2",
        "ruling": "The map draws a gun emplacement here with no fire arrow; it is drawn with the kit's open gun pit, 9 m across, its gun toward the side the map's arched parapet faces, read as its front. The map names no gun."
       }
-     ]
+     ],
+     "post": "lm-eb-gun"
     },
     {
      "id": "lm-eb-gun3",
@@ -17142,7 +17185,8 @@
        "row": "g-m2-lm-eb-gun3",
        "ruling": "The map draws a gun emplacement here with no fire arrow; it is drawn with the kit's open gun pit, 9 m across, its gun toward the side the map's arched parapet faces, read as its front. The map names no gun."
       }
-     ]
+     ],
+     "post": "lm-eb-gun"
     },
     {
      "id": "lm-eb-gun4",
@@ -17162,7 +17206,8 @@
        "row": "g-m2-lm-eb-gun4",
        "ruling": "The map draws a gun emplacement here with no fire arrow; it is drawn with the kit's open gun pit, 9 m across, its gun toward the side the map's arched parapet faces, read as its front. The map names no gun."
       }
-     ]
+     ],
+     "post": "lm-eb-gun"
     },
     {
      "id": "c116",

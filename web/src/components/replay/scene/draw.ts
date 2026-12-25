@@ -15,7 +15,7 @@ import { heldInk, type HeldRun, heldView } from './held';
 import { HIDDEN, isSaid, SAID_PLACE_RANK, SAID_RANK, SAID_TOWN_RANK, UNIT_RANK, WORKS_RANK } from './lookahead';
 import type { Cand, PlanItem } from './lookahead';
 import { clipLine, drawKitEffects, drawKitMovers, drawKitWorks } from './draw-kit';
-import type { KitFrame } from './draw-kit';
+import type { JoinedMarks, KitFrame } from './draw-kit';
 import { alphaAt, clamp, frameOf, gunNow, hash, io, keepsName, lerp, pieceAt, seg, sentenceAt, spring, toLatLon, toXY, windowAlpha } from './engine';
 import type { Frame, PieceAt } from './engine';
 import { isKit, kitSize } from './kit';
@@ -1584,11 +1584,13 @@ export interface FrameState {
    * that frame drew. */
   edgeSpots: Map<string, EdgeSpot>;
   edgeClock: number;
+  /** joined keeps how strongly each mark that stands for several works shows. */
+  joined: JoinedMarks;
 }
 
 /** newFrameState returns the state a stage keeps between frames. */
 export function newFrameState(): FrameState {
-  return { labels: new LabelLayer(), captionBox: null, card: null, cardShift: null, keepCard: true, plotNames: null, edgeSpots: new Map(), edgeClock: 0 };
+  return { labels: new LabelLayer(), captionBox: null, card: null, cardShift: null, keepCard: true, plotNames: null, edgeSpots: new Map(), edgeClock: 0, joined: { shown: new Map(), clock: 0 } };
 }
 
 /** ARM_FROM_PX is how far from a battery's middle its line to a shared name starts, and ARM_ROOM_PX
@@ -1674,7 +1676,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   vg.addColorStop(0, 'rgba(10,14,26,0)'); vg.addColorStop(1, 'rgba(10,14,26,0.5)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
   drawPlots(d, L, ch, t, [...(input.chrome ?? []), ...(fs.captionBox ? [fs.captionBox] : [])], fs);
   drawRoutes(d, L, scene, ch, t);
-  const kit: KitFrame = { d, L, scene, ch, f, t, states, chrome: input.chrome ?? [] };
+  const kit: KitFrame = { d, L, scene, ch, f, t, states, chrome: input.chrome ?? [], joined: fs.joined };
   drawKitWorks(kit);
 
   const brokenAt = (p: Piece) => p.states?.find((s) => s.kind === 'broken')?.from;

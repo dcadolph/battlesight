@@ -38,6 +38,9 @@ export interface ClockLabel {
   at: number;
   text: string;
   row: string;
+  /** Minutes after the battle day's sunrise, on a clock told in words. It orders the labels and is never
+   * shown. */
+  fromSunrise?: number;
 }
 
 /** One side's display data. */

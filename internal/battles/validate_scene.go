@@ -231,6 +231,7 @@ func ValidateScene(in SceneCheck) []SceneProblem {
 	checkGround(in.Rows, "scene ground", sc.Ground, false, add)
 	checkSides(sc, add)
 	checkActs(in.Rows, sc, add)
+	checkWordClock(sc, add)
 	if sc.Decisive != "" && !chapterIDs[sc.Decisive] {
 		add("S9", "scene", "decisive chapter %q does not exist", sc.Decisive)
 	}

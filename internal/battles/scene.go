@@ -57,6 +57,10 @@ type ClockLabel struct {
 	Text string `json:"text"`
 	// Row is the source row the day and hour are read from.
 	Row string `json:"row"`
+	// FromSunrise is how many minutes after the battle day's sunrise the label starts, under 0
+	// before it, for a battle whose sources give no hours and whose chip says the time of day in
+	// words. It keeps the labels in order and never shows.
+	FromSunrise *int `json:"fromSunrise,omitempty"`
 }
 
 // LatLon is a point as latitude then longitude.

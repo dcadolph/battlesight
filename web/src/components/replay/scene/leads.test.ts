@@ -5,8 +5,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { bandSpots, besideShift, boxSpots, cornerSpots, coveredShare, GLIDE_MS, inFrame, inPoly, labelTries, LEAD_GAP, LEAD_RINGS, leadLine, leadSpots, lineGap, nearestOn, markGap, markSpots, pathHitsBox, PLACE_SPOTS, placeSpots, ptsBox, readsOwn, segHitsBox, segHitsPoly, segsCross, shownShift, standOf, struck, takeSpot, wholeNames } from './leads.ts';
+import { bandSpots, besideShift, boxSpots, cornerSpots, coveredShare, GLIDE_MS, handedFrom, inFrame, inPoly, labelTries, LEAD_GAP, LEAD_RINGS, leadLine, leadSpots, lineGap, nearestOn, markGap, markSpots, pathHitsBox, PLACE_SPOTS, placeSpots, ptsBox, readsOwn, segHitsBox, segHitsPoly, segsCross, shownShift, standOf, struck, takeSpot, wholeNames } from './leads.ts';
 import type { Box, LabelTry, NameSpot, Pt, UnitMark } from './leads.ts';
+import type { GroupName } from './types.ts';
 
 test('leadSpots tries the near ring first, below before above, aligned away from the piece', () => {
   const s = leadSpots(10);
@@ -248,4 +249,22 @@ test('standOf tells how near the other side is when it is nearer than the unit i
   const marks = [mark('a', 'c', 0), mark('friend', 'c', 70), mark('foe', 'u', 75)];
   assert.equal(standOf([40, 0, 60, 10], 'a', marks)!.foe, 15);
   assert.equal(standOf([12, 0, 32, 10], 'a', marks)!.foe, Infinity);
+});
+
+test('handedFrom keeps one label for a mass that changes its name, and for no other group', () => {
+  const horn: GroupName = { id: 'horn', name: 'Right horn', pieces: ['a', 'b'], named: [[0, 500], [1000, 2001, 500, 1]] };
+  const said: GroupName = { id: 'said', name: 'uNokhenke, right horn', pieces: ['b', 'a'], named: [[2000, 3001, 1, 1]] };
+  const after: GroupName = { id: 'after', name: 'Right horn', pieces: ['a', 'b'], named: [[3000, 4000, 1, 500], [6000, 7000]] };
+  const cases: { Group: GroupName; At: number; Others: GroupName[]; Want: string; Why: string }[] = [
+    { Group: horn, At: 1500, Others: [said, after], Want: 'horn', Why: 'the first name is its own' },
+    { Group: said, At: 2500, Others: [horn, after], Want: 'horn', Why: 'the second takes over from the first' },
+    { Group: after, At: 3500, Others: [horn, said], Want: 'horn', Why: 'the third takes over through the second' },
+    { Group: after, At: 6500, Others: [horn, said], Want: 'after', Why: 'a window after a gap starts afresh' },
+    { Group: said, At: 5000, Others: [horn, after], Want: 'said', Why: 'no window is open' },
+    { Group: said, At: 2500, Others: [{ ...horn, pieces: ['a'] }], Want: 'said', Why: 'the other names other pieces' },
+    { Group: said, At: 2500, Others: [{ ...horn, guns: ['g'] }], Want: 'said', Why: 'the other names a battery too' },
+    { Group: said, At: 2500, Others: [{ ...horn, named: [[1000, 2500]] }], Want: 'said', Why: 'the two show together for a while' },
+    { Group: said, At: 2500, Others: [{ ...horn, named: [[1000, 1999]] }], Want: 'said', Why: 'there is a gap between them' },
+  ];
+  for (const c of cases) assert.equal(handedFrom([c.Group, ...c.Others], c.Group, c.At).id, c.Want, c.Why);
 });

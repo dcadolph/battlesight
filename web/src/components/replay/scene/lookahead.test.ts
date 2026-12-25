@@ -104,3 +104,10 @@ test('a name makes room for part of a sentence and takes it back when it must', 
   assert.deepEqual(new Set(town.slice(0, 20)), new Set([0]));
   assert.deepEqual(new Set(town.slice(20)), new Set([HIDDEN]));
 });
+
+test('an ordinary name keeps out of the room round an event, and one the sentence says keeps off its words', () => {
+  const near = at(0, 0, 30), event: Cand = { ...at(0, 0, 5), room: [-32, -17, 32, 27] };
+  const plan = (rank: number) => new Set(spots(planNames(Array(10).fill(step({ event: [event], a: [near] }, { event: 3, a: rank }))), 'a'));
+  assert.deepEqual(plan(UNIT_RANK), new Set([HIDDEN]));
+  assert.deepEqual(plan(SAID_RANK), new Set([0]));
+});

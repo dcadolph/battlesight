@@ -276,6 +276,8 @@ export interface Fixture extends Cited {
   label?: string;
   /** Where the label stands on a screen wider than a phone, when the ground at at is taken. */
   wideAt?: LatLon;
+  /** True when a held line's label shows only on a screen wider than a phone, which has no room for it. */
+  wideLabel?: boolean;
   /** Windows as [from, to] when the label shows. Absent, it always shows. */
   labels?: [number, number][];
   /** The side whose work a fire trench, antitank wall, or wire is, or whose held line it is,

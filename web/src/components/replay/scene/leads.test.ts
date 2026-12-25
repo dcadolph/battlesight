@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { bandSpots, boxSpots, GLIDE_MS, inFrame, inPoly, labelTries, LEAD_GAP, LEAD_RINGS, leadLine, leadSpots, lineGap, nearestOn, markGap, PLACE_SPOTS, placeSpots, ptsBox, readsOwn, segHitsBox, segHitsPoly, segsCross, shownShift, standOf, struck, takeSpot, wholeNames } from './leads.ts';
+import { bandSpots, boxSpots, coveredShare, GLIDE_MS, inFrame, inPoly, labelTries, LEAD_GAP, LEAD_RINGS, leadLine, leadSpots, lineGap, nearestOn, markGap, PLACE_SPOTS, placeSpots, ptsBox, readsOwn, segHitsBox, segHitsPoly, segsCross, shownShift, standOf, struck, takeSpot, wholeNames } from './leads.ts';
 import type { Box, LabelTry, NameSpot, Pt, UnitMark } from './leads.ts';
 
 test('leadSpots tries the near ring first, below before above, aligned away from the piece', () => {
@@ -200,4 +200,25 @@ test('bandSpots stand off a body behind it first, then before it, clear of its d
   const up = bandSpots([0, 0], [0, 100], [20, 50], 5, [0, 50]);
   assert.deepEqual(up[0], [5 + LEAD_RINGS[0], 0, 1]);
   assert.deepEqual(up[3], [-(5 + LEAD_RINGS[0]), 0, -1]);
+});
+
+test('coveredShare returns the part of a unit a name covers, over all its pieces', () => {
+  const bar: Pt[] = [[0, 0], [100, 0], [100, 20], [0, 20]], far: Pt[] = [[300, 0], [400, 0], [400, 20], [300, 20]];
+  const cases: [Box, Pt[][], number][] = [
+    [[-10, -10, 110, 30], [bar], 1],
+    [[0, 0, 25, 40], [bar], 0.25],
+    [[-50, 0, 25, 40], [bar, far], 0.125],
+    [[0, 30, 100, 50], [bar], 0],
+    [[0, 0, 10, 10], [], 0],
+    // A bar at a slant is measured by its own shape, not by the box around it.
+    [[0, 0, 10, 20], [[[0, 0], [20, 0], [0, 20]]], 0.75],
+  ];
+  for (const [b, polys, want] of cases) assert.ok(Math.abs(coveredShare(b, polys) - want) < 1e-9);
+});
+
+test('standOf tells how near the other side is when it is nearer than the unit itself', () => {
+  const mark = (id: string, side: string, x: number): UnitMark => { const pts: Pt[] = [[x, 0], [x + 10, 0], [x + 10, 10], [x, 10]]; return { id, side, pts, box: ptsBox(pts) }; };
+  const marks = [mark('a', 'c', 0), mark('friend', 'c', 70), mark('foe', 'u', 75)];
+  assert.equal(standOf([40, 0, 60, 10], 'a', marks)!.foe, 15);
+  assert.equal(standOf([12, 0, 32, 10], 'a', marks)!.foe, Infinity);
 });

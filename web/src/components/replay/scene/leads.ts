@@ -264,18 +264,64 @@ export function markGap(b: Box, m: Pick<UnitMark, 'pts' | 'open'>): { d: number;
   return { d, line };
 }
 
+/** OWN_SHARE is the most of its own unit a name may cover, and OWN_SHARE_LIVE the same for a name
+ * already standing, so one does not leave its spot for a hair between two planned steps. */
+export const OWN_SHARE = 0.25;
+export const OWN_SHARE_LIVE = 0.3;
+
+/** coveredShare returns how much of some outlines, by area, lies under a box. */
+export function coveredShare(b: Box, polys: Pt[][]): number {
+  let under = 0, all = 0;
+  for (const p of polys) {
+    all += areaOf(p);
+    under += areaOf(cutToBox(p, b));
+  }
+  return all > 0 ? under / all : 0;
+}
+
+/** areaOf returns the area inside an outline. */
+function areaOf(pts: Pt[]): number {
+  let a = 0;
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) a += pts[j][0] * pts[i][1] - pts[i][0] * pts[j][1];
+  return Math.abs(a) / 2;
+}
+
+/** cutToBox returns the part of an outline inside a box, cut at one edge of the box after another. */
+function cutToBox(pts: Pt[], b: Box): Pt[] {
+  let out = pts;
+  for (const [k, edge, sign] of [[0, b[0], 1], [0, b[2], -1], [1, b[1], 1], [1, b[3], -1]] as const) {
+    const from = out;
+    out = [];
+    for (let i = 0, j = from.length - 1; i < from.length; j = i++) {
+      const p = from[j], q = from[i], pIn = sign * (p[k] - edge) >= 0, qIn = sign * (q[k] - edge) >= 0;
+      if (pIn !== qIn) {
+        const u = (edge - p[k]) / (q[k] - p[k]);
+        out.push([p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u]);
+      }
+      if (qIn) out.push(q);
+    }
+  }
+  return out;
+}
+
 /** Stand is how a label's box stands to the units: how far its own mark and the nearest other unit's
- * are, whether it lies on the other side's mark, and the way from its own mark to it. */
+ * are, how far the other side's nearest is, whether it lies on that one, and the way from its own mark
+ * to it. */
 export interface Stand {
   own: number;
   other: number;
+  foe: number;
   onEnemy: boolean;
   gap: [Pt, Pt];
 }
 
+/** FOE_NEAR_PX is how near the other side's mark may be to a name before it counts, however near the
+ * name's own unit is. */
+const FOE_NEAR_PX = 14;
+
 /** standOf reads a box that names unit id against every mark, or returns null when the unit draws no
- * mark. Another unit is measured only as far out as the box's own unit, so other is Infinity when
- * none is nearer than that. */
+ * mark. Another unit is measured only as far out as the box's own unit, and one of the other side
+ * to FOE_NEAR_PX at least, so other and foe are Infinity when none is nearer than that. */
 export function standOf(b: Box, id: string, marks: UnitMark[]): Stand | null {
   let own = Infinity, gap: [Pt, Pt] | null = null, name: string | undefined, side = '';
   for (const m of marks) {
@@ -286,17 +332,18 @@ export function standOf(b: Box, id: string, marks: UnitMark[]): Stand | null {
     side = m.side;
   }
   if (!gap) return null;
-  let other = Infinity, onEnemy = false;
+  let other = Infinity, foe = Infinity, onEnemy = false;
   for (const m of marks) {
     if (m.id === id || m.faint || m.thing || (name !== undefined && m.name === name)) continue;
     const far = Math.hypot(Math.max(0, m.box[0] - b[2], b[0] - m.box[2]), Math.max(0, m.box[1] - b[3], b[1] - m.box[3]));
     // A mark the box may lie on is always read, since a friend's under it does not hide a foe's.
-    if (far > own || (far > 0 && far >= other)) continue;
+    if (far > (m.side === side ? own : Math.max(own, FOE_NEAR_PX)) || (far > 0 && far >= (m.side === side ? other : foe))) continue;
     const { d } = markGap(b, m);
     if (d <= own) other = Math.min(other, d);
+    if (m.side !== side && d <= Math.max(own, FOE_NEAR_PX)) foe = Math.min(foe, d);
     if (d === 0 && m.side !== side) onEnemy = true;
   }
-  return { own, other, onEnemy, gap };
+  return { own, other, foe, onEnemy, gap };
 }
 
 /** STAND_PX is how much nearer another unit may be before a name reads as that unit's, so two

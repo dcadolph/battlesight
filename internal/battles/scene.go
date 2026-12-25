@@ -293,6 +293,9 @@ type Fixture struct {
 	// WideAt is where the label stands on a screen wider than a phone, when the ground at At is
 	// taken by other names.
 	WideAt *LatLon `json:"wideAt,omitempty"`
+	// WideLabel is true when a held line's label shows only on a screen wider than a phone, which
+	// has no room for it.
+	WideLabel bool `json:"wideLabel,omitempty"`
 	// Labels holds the windows when the label shows. None means it always shows.
 	Labels [][2]int `json:"labels,omitempty"`
 	// Row is the source row the fixture is read from.

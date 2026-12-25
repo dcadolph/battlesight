@@ -99,7 +99,7 @@ export function drawHeldLines(d: Drawer, L: LabelLayer, ch: Chapter, t: number, 
   for (const [i, [fx, stretches]] of named.entries()) {
     const la = windowAlpha(fx.labels, t, 1, ch.endMs) * heldFade(fx, t);
     const longest = stretches.reduce<Pt[] | null>((m, s) => (!m || length(s) > length(m) ? s : m), null);
-    if (!fx.label || la <= 0 || !longest) continue;
+    if (!fx.label || la <= 0 || !longest || (fx.wideLabel && d.phone)) continue;
     const style = { serif: true, caps: true, size: 10.5 }, [x, y] = spotOn(d, longest, 0.5);
     L.ground = true;
     L.add(d, fx.label, x, y, { ...style, alpha: la * ink.alpha, avoid: true, names: { own: shown[i], rest: shown.filter((_, k) => k !== i).flat() }, spots: nameSpots(d, longest, d.labelBox(fx.label, 0, 0, style), ink.casing / 2 + NAME_GAP_PX) }, LINE_NAME_RANK);

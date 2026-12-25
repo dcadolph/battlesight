@@ -19,7 +19,7 @@ import type { KitFrame } from './draw-kit';
 import { alphaAt, clamp, frameOf, gunNow, hash, io, keepsName, lerp, pieceAt, seg, sentenceAt, spring, toLatLon, toXY, windowAlpha } from './engine';
 import type { Frame, PieceAt } from './engine';
 import { isKit, kitSize } from './kit';
-import { bandSpots, boxSpots, inFrame, inPoly, labelTries, LEAD_HOLD_MS, leadLine, leadSpots, lineGap, type NameSpot, nearestOn, PLACE_SPOTS, placeSpots, ptsBox, readsOwn, RETURN_MS, sameSpot, segHitsBox, segHitsPoly, segsCross, shownShift, type Stand, STAND_PX, standOf, struck, takeSpot, trimLine, type UnitMark, wholeNames } from './leads';
+import { bandSpots, boxSpots, coveredShare, inFrame, inPoly, labelTries, LEAD_HOLD_MS, leadLine, leadSpots, lineGap, type NameSpot, nearestOn, OWN_SHARE, OWN_SHARE_LIVE, PLACE_SPOTS, placeSpots, ptsBox, readsOwn, RETURN_MS, sameSpot, segHitsBox, segHitsPoly, segsCross, shownShift, type Stand, STAND_PX, standOf, struck, takeSpot, trimLine, type UnitMark, wholeNames } from './leads';
 import { musketDots } from './musket';
 import type { TitleLines } from './acts';
 import { nameParts, personInView } from './people';
@@ -99,6 +99,8 @@ interface LabelOpts {
   /** soft lets the label lie on a unit in the first of its spots clear of the chrome and every
    * other label, when no spot or line keeps it off them all, so it is never dropped for units. */
   soft?: boolean;
+  /** keep is the room in px round the label that an ordinary name stays out of. */
+  keep?: number;
   /** gone fades the label out where it last stood and gives its room to others. */
   gone?: boolean;
   /** id names what the label belongs to, so a label with no room is listed in unplaced. */
@@ -150,6 +152,11 @@ interface Shown extends NameSpot {
 /** LONG_NAME_RANK is the rank of a name set along a ridge, road, or stream in a chapter with held
  * lines, under the lines' own names, since the lines are what the words are about. */
 const LONG_NAME_RANK = 0.8;
+/** EVENT_RANK is the rank of what a mark says, over every name. */
+const EVENT_RANK = 3;
+/** FALLEN_ROOM_PX is the room round the words for an officer killed or wounded, which ordinary names
+ * stay out of while the words show. */
+const FALLEN_ROOM_PX = 12;
 /** PLACE_RANK is a place name's rank while no sentence says it, under every other name's. */
 const PLACE_RANK = 1;
 /** isPlace reports whether a rank is a place name's, which keeps off every unit. */
@@ -235,7 +242,7 @@ export class LabelLayer {
     const sure = (q: Queued) => ((plans.get(q)?.[0] ?? HIDDEN) >= 0 ? 0 : 1);
     const items = this.queue.splice(0).sort((a, b) => b.rank - a.rank || sure(a) - sure(b) || a.i - b.i);
     // gaps holds the way from each unit to its name where no line shows it, which no other name may cut.
-    const placed: Box[] = [...chrome], lines: [Pt, Pt][] = [], gaps: [Pt, Pt][] = [];
+    const placed: Box[] = [...chrome], lines: [Pt, Pt][] = [], gaps: [Pt, Pt][] = [], rooms: Box[] = [];
     const found: Laid[] = [];
     const hit = (b: Box) => placed.some((c) => Math.min(b[2], c[2]) - Math.max(b[0], c[0]) > 0 && Math.min(b[3], c[3]) - Math.max(b[1], c[1]) > 0);
     for (const q of items) {
@@ -273,7 +280,10 @@ export class LabelLayer {
         ok = false;
         const owner = this.owned ? q.o.owner : undefined;
         const onOther = (b: Box) => owner !== undefined && bodies.some((p) => { const o = d.ownerOf.get(p); return o !== undefined && o !== owner && rectHitsPoly(b, p); });
-        const open = (b: Box) => !edgeCut(b) && !hit(b) && !lines.some(([a, c]) => segHitsBox(a, c, b));
+        const mineOwn = owner === undefined ? [] : bodies.filter((p) => d.ownerOf.get(p) === owner);
+        const hides = (b: Box) => mineOwn.length > 0 && coveredShare(b, mineOwn) > OWN_SHARE_LIVE;
+        const ordinary = q.rank < EVENT_RANK && !isSaid(q.rank);
+        const open = (b: Box) => !edgeCut(b) && !hit(b) && !(ordinary && rooms.some((c) => boxesMeet(b, c))) && !lines.some(([a, c]) => segHitsBox(a, c, b));
         // A name with no line stands nearest its own unit, off the other side's marks, and with no
         // other name between. On a line it need only keep off the other side's marks.
         const unit = unitOf(q), names = placed.length > chrome.length;
@@ -282,7 +292,7 @@ export class LabelLayer {
           !(q.rank >= UNIT_RANK && gaps.some(([a, c]) => segHitsBox(a, c, b))) &&
           !(s && names && s.own > 0 && placed.slice(chrome.length).some((c) => segHitsBox(s.gap[0], s.gap[1], c)));
         let signs = q.ground ? d.signs : [];
-        const free = (b: Box) => open(b) && !onOther(b) && !signs.some((c) => boxesMeet(b, c)) && !((isPlace(q.rank) || q.o.avoid) && (bodies.some((p) => rectHitsPoly(b, p)) || bands.some((p) => rectHitsPoly(b, p))));
+        const free = (b: Box) => open(b) && !onOther(b) && !hides(b) && !signs.some((c) => boxesMeet(b, c)) && !((isPlace(q.rank) || q.o.avoid) && (bodies.some((p) => rectHitsPoly(b, p)) || bands.some((p) => rectHitsPoly(b, p)))) && !(q.o.names && d.works.some((p) => rectHitsPoly(b, p)));
         // The spot the label holds is tried first, so it moves only when that spot is taken. One on a
         // leader line goes back beside its piece once the line has stood a while.
         const was = this.snap ? undefined : this.seen.get(q.key), held = was && was.v > 0.01 && !was.out ? was : undefined;
@@ -337,7 +347,9 @@ export class LabelLayer {
         const plan = plans.get(q);
         // A place name clear of the lines keeps its spot when the sentence comes to say it.
         if (tidy && firm) trySpots(tidy, holds);
-        for (const id of plan ?? []) {
+        const lined = q.o.names;
+        const mine = (b: Box) => !lined || nearestLine(b, lined);
+        const tryPlan = () => { for (const id of plan ?? []) {
           const c = plan![0] !== HIDDEN && id >= 0 && !ok ? spotAt(d, q, id, chrome) : null;
           if (!c || edgeCut(c.box) || !(q.o.soft ? open(c.box) : free(c.box))) continue;
           const s = stand(c.box);
@@ -347,7 +359,20 @@ export class LabelLayer {
           if (c.line) lines.push(c.line);
           else if (s && s.own > 0) gaps.push(s.gap);
           dx = c.dx; dy = c.dy; lead = !!c.line; ok = true;
-        }
+        } };
+        // A line's name with no spot takes one from a place name no sentence says, which gives way
+        // while it shows.
+        const overPlaces = (place: () => void) => {
+          const soft = found.filter((l) => l.box && l.q.rank <= PLACE_RANK), kept = placed.slice();
+          placed.splice(0, placed.length, ...kept.filter((b) => !soft.some((l) => l.box === b)));
+          place();
+          const own = ok ? placed[placed.length - 1] : null;
+          const gone = soft.filter((l) => own && boxesMeet(l.box!, own));
+          for (const l of gone) giveWay(l, this.seen.get(l.q.key));
+          placed.splice(0, placed.length, ...kept.filter((b) => !gone.some((l) => l.box === b)), ...(own ? [own] : []));
+        };
+        tryPlan();
+        if (!ok && lined && plan) overPlaces(tryPlan);
         const seenAs = this.seen.get(q.key);
         if (seenAs) seenAs.lost = plan && !ok ? seenAs.lost ?? now : undefined;
         // A name the plan lets go stays only while its last spot does. One whose planned spot is taken
@@ -358,20 +383,9 @@ export class LabelLayer {
         if (!ok && held && !held.lead && (!tidy || firm)) trySpots(free, holds, firm ? undefined : plain);
         if (!ok && tidy && !wait) trySpots(tidy, any, near);
         if (!ok && tidy && held) trySpots(free, holds, plain);
-        // A line's name stands nearest its own line. With no such spot free, it takes one from a place
-        // name no sentence says, which gives way while it shows.
-        const lined = q.o.names, gapTo = (b: Box, ls: Pt[][]) => Math.min(...ls.map((l) => lineGap(b, l)));
-        const mine = (b: Box) => !lined || !lined.rest.length || gapTo(b, lined.own) < gapTo(b, lined.rest);
-        if (!ok && lined) trySpots((b) => free(b) && mine(b), any);
-        if (!ok && lined) {
-          const soft = found.filter((l) => l.box && l.q.rank <= PLACE_RANK), kept = placed.slice();
-          placed.splice(0, placed.length, ...kept.filter((b) => !soft.some((l) => l.box === b)));
-          trySpots((b) => free(b) && mine(b), any);
-          const own = ok ? placed[placed.length - 1] : null, cuts = (b: Box) => !!own && Math.min(b[2], own[2]) > Math.max(b[0], own[0]) && Math.min(b[3], own[3]) > Math.max(b[1], own[1]);
-          const gone = soft.filter((l) => cuts(l.box!));
-          for (const l of gone) giveWay(l, this.seen.get(l.q.key));
-          placed.splice(0, placed.length, ...kept.filter((b) => !gone.some((l) => l.box === b)), ...(own ? [own] : []));
-        }
+        // A line's name stands nearest its own line.
+        if (!ok && lined && !wait) trySpots((b) => free(b) && mine(b), any);
+        if (!ok && lined && !wait) overPlaces(() => trySpots((b) => free(b) && mine(b), any));
         if (!ok && !wait) trySpots(free, any, plain);
         // A unit's name first looks for a spot off its own body; labelTries gives the order.
         const onOwn = (b: Box) => owner !== undefined && bodies.some((p) => d.ownerOf.get(p) === owner && rectHitsPoly(b, p));
@@ -422,6 +436,7 @@ export class LabelLayer {
           });
         }
       }
+      if (ok && q.o.keep && placed.length > before) rooms.push(grown(placed[placed.length - 1], q.o.keep));
       // A place name that gave way comes back only once its room has stayed clear, so it does not
       // blink as units pass over it.
       const s = this.seen.get(q.key);
@@ -466,18 +481,21 @@ export class LabelLayer {
       // again, over the unit.
       const tie = q.ground && la > 0.01 ? q.o.tie : undefined, e = TIE_DOT_PX + 1;
       if (tie && bodies.some((p) => rectHitsPoly([tie[0] - e, tie[1] - e, tie[0] + e, tie[1] + e], p))) drawTie(d, tie, d.labelBox(q.text, x, y, q.o), la);
-      const nb = d.labelBox(q.text, x, y, q.o), line = !q.ground && !q.o.arms && q.s?.lead && q.o.lead && la > 0.01 ? leadOf(d, q, nb) : null;
+      const nb = d.labelBox(q.text, x, y, q.o), placedLine = !!q.s?.lead, own = !q.ground && !q.o.arms && q.o.lead && la > 0.01 && (placedLine || q.o.lead.body) ? leadOf(d, q, nb) : null;
+      // A name beside its unit but well off it gets a line too, which comes in as the gap grows.
+      const reach = placedLine || !own ? 1 : seg(Math.hypot(own[1][0] - own[0][0], own[1][1] - own[0][1]), FAR_NAME_PX, FAR_NAME_PX + 6);
+      const line = own && reach > 0 && (placedLine || !bodies.some((p) => d.ownerOf.get(p) !== q.o.owner && segHitsPoly(own[0], own[1], p))) ? own : null;
       for (const l of line ? [line] : la > 0.01 ? (q.arms ?? []).map((p) => leadLine(p, nb, ARM_FROM_PX)) : []) {
         if (!l) continue;
         const [[ax, ay], [bx, by]] = l, g = d.g;
-        g.save(); g.globalAlpha = la; g.lineCap = 'round'; g.beginPath(); g.moveTo(ax, ay); g.lineTo(bx, by);
+        g.save(); g.globalAlpha = la * reach; g.lineCap = 'round'; g.beginPath(); g.moveTo(ax, ay); g.lineTo(bx, by);
         g.lineWidth = 3; g.strokeStyle = 'rgba(10,14,26,0.6)'; g.stroke(); g.lineWidth = 1.2; g.strokeStyle = 'rgba(255,255,255,0.85)'; g.stroke(); g.restore();
         const id = q.o.id ?? q.o.owner;
-        if (la > 0.5 && id) this.leads.push({ id, line: l, box: nb });
+        if (la * reach > 0.5 && id) this.leads.push({ id, line: l, box: nb });
       }
       if (!q.ground && q.s && q.s.v > 0.01) d.drawLabel(q.text, x, y, { ...q.o, alpha: (q.o.alpha ?? 1) * q.s.v });
       if (q.s && q.o.rot === undefined && (q.o.alpha ?? 1) * q.s.v > 0.5) this.drawn.push({ text: wordsNow(q), box: d.labelBox(q.text, x, y, q.o) });
-      if (q.s && q.o.rot === undefined && (q.o.alpha ?? 1) * q.s.v > 0.16) this.visible.push({ text: wordsNow(q), box: d.labelBox(q.text, x, y, q.o), owner: q.o.owner, id: q.o.id, rank: q.rank, line: !!line });
+      if (q.s && q.o.rot === undefined && (q.o.alpha ?? 1) * q.s.v > 0.16) this.visible.push({ text: wordsNow(q), box: d.labelBox(q.text, x, y, q.o), owner: q.o.owner, id: q.o.id, rank: q.rank, line: placedLine && !!line });
     }
   }
 }
@@ -507,15 +525,25 @@ function wordsNow(q: Queued): string {
   return q.o.was && q.o.was.u < 0.5 ? q.o.was.text : q.text;
 }
 
-/** planned reports whether the look ahead sets a label's spot: an upright event or unit name, or a
- * route town's or a spoken place's while it ranks with them. */
+/** planned reports whether the look ahead sets a label's spot: an upright event or unit name, a held
+ * line's name, or a route town's or a spoken place's while it ranks with them. */
 function planned(q: Queued): boolean {
-  return q.rank >= UNIT_RANK && (!q.ground || !!q.o.spots || q.rank === SAID_PLACE_RANK) && q.o.rot === undefined && q.o.group === undefined;
+  return (q.rank >= UNIT_RANK || !!q.o.names) && (!q.ground || !!q.o.spots || q.rank === SAID_PLACE_RANK) && q.o.rot === undefined && q.o.group === undefined;
 }
 
 /** LIVE_STAND_PX is the slack a shown name has before it reads as a nearer unit's. It is over the
  * plan's, so a name does not leave its planned spot for a hair between two steps. */
 const LIVE_STAND_PX = 2;
+
+/** FAR_NAME_PX is how long the line from a unit to a name beside it would be before it is drawn, so a
+ * name well off its unit still reads as its own. */
+const FAR_NAME_PX = 18;
+
+/** nearestLine reports whether a line's name in a box stands nearer its own line than any other. */
+function nearestLine(b: Box, { own, rest }: { own: Pt[][]; rest: Pt[][] }): boolean {
+  const gap = (ls: Pt[][]) => Math.min(...ls.map((l) => lineGap(b, l)));
+  return !rest.length || gap(own) < gap(rest);
+}
 
 /** unitOf returns the unit a label names, or undefined for an event's or a place's. */
 function unitOf(q: Queued): string | undefined {
@@ -592,6 +620,15 @@ const STRUCK_MORE = 0.2;
 /** struckCost returns what a spot costs for how much of it a held line runs through. */
 const struckCost = (share: number): number => (share > 0 ? STRUCK_COST + STRUCK_MORE * share : 0);
 
+/** FOE_COST is what a second costs a name that stands close to the other side's unit, or nearer it
+ * than its own on a line, up to FOE_MOST with its other costs. FAR_LINE_COST is what one nearer
+ * another line costs a held line's name, and OVER_PLACE_COST what one over a place name does. All cost
+ * less than hiding. */
+const FOE_COST = 0.4;
+const FOE_MOST = 0.9;
+const FAR_LINE_COST = 0.4;
+const OVER_PLACE_COST = 0.5;
+
 /** SIGN_COST is what a second under a ring or a badge costs a name in the look ahead: over a move
  * within a few seconds, and under hiding it. */
 const SIGN_COST = 0.5;
@@ -604,6 +641,11 @@ function boxesMeet(b: Box, c: Box): boolean {
 /** boxAround returns the box r px around a point. */
 function boxAround(x: number, y: number, r: number): Box {
   return [x - r, y - r, x + r, y + r];
+}
+
+/** grown returns a box r px wider on every side. */
+function grown(b: Box, r: number): Box {
+  return [b[0] - r, b[1] - r, b[2] + r, b[3] + r];
 }
 
 /** ownBox returns the box a label has at its own point. */
@@ -619,9 +661,11 @@ export class PlanLayer extends LabelLayer {
   override flush(d: Drawer, chrome: Box[], bodies: Pt[][], bands: Pt[][] = []): void {
     this.open = new Map();
     const e = PLAN_ROOM_PX, hits = (b: Box, c: Box) => Math.min(b[2], c[2]) > Math.max(b[0], c[0]) && Math.min(b[3], c[3]) > Math.max(b[1], c[1]);
-    for (const q of this.queue.splice(0)) {
+    const queue = this.queue.splice(0), places = queue.filter((q) => q.rank === PLACE_RANK && q.o.rot === undefined && (q.o.alpha ?? 1) > 0.02).map((q) => ownBox(d, q));
+    for (const q of queue) {
       if (!planned(q) || q.o.gone || (q.o.alpha ?? 1) <= 0.02) continue;
       const cands: Cand[] = [], owner = q.o.owner, near = isPlace(q.rank) || !!q.o.avoid;
+      const mineOwn = owner === undefined ? [] : bodies.filter((p) => d.ownerOf.get(p) === owner);
       const tries = q.o.spots ? 0 : labelTries(q.o.alts ?? [], 1, owner !== undefined).filter((x) => !x.strict).length;
       const ids = [...(q.o.spots ?? []).map((_, k) => k), ...(q.o.lead?.spots ?? []).map((_, k) => LEAD_ID + k), ...Array.from({ length: tries }, (_, k) => TRY_ID + k)];
       ids.forEach((id, order) => {
@@ -633,8 +677,9 @@ export class PlanLayer extends LabelLayer {
           const b = c.box, r: Box = [b[0] - e, b[1] - e, b[2] + e, b[3] + e];
           if (q.o.serif && (b[0] < 0 || b[2] > d.W)) continue;
           if (chrome.some((k) => hits(b, k))) continue;
+          if (mineOwn.length && coveredShare(b, mineOwn) > OWN_SHARE) continue;
           const onAny = (x: Box) => (owner !== undefined && bodies.some((p) => { const o = d.ownerOf.get(p); return o !== undefined && o !== owner && rectHitsPoly(x, p); })) ||
-            (near && (bodies.some((p) => rectHitsPoly(x, p)) || bands.some((p) => rectHitsPoly(x, p))));
+            (near && (bodies.some((p) => rectHitsPoly(x, p)) || bands.some((p) => rectHitsPoly(x, p)))) || (!!q.o.names && d.works.some((p) => rectHitsPoly(x, p)));
           const tight = onAny(r), over = tight && onAny(b);
           if (over && (!q.o.soft || c.line)) continue;
           if (c.line && !leadClear(d, [q.x, q.y], c.line, chrome, [], bodies, owner)) continue;
@@ -642,9 +687,12 @@ export class PlanLayer extends LabelLayer {
           if (c.line ? s?.onEnemy && q.rank !== SAID_RANK : !readsOwn(s)) continue;
           if (!c.line && s && s.own > 0) c.gap = s.gap;
           const shaky = c.line ? !!s?.onEnemy : !readsOwn(s, STAND_PX - PLAN_ROOM_PX) && s!.other < Infinity;
-          const own = owner !== undefined && bodies.some((p) => d.ownerOf.get(p) === owner && rectHitsPoly(b, p));
+          const own = mineOwn.some((p) => rectHitsPoly(b, p));
           const gun = owner !== undefined && bodies.some((p) => d.guns.has(p) && rectHitsPoly(b, p));
-          cands.push({ ...c, cost: order * 0.002 + (q.o.usual !== undefined && order >= q.o.usual ? LAST_COST : 0) + (gun ? GUN_COST : 0) + (q.o.clear ? struckCost(struck(ownBox(d, q), b, d.held, d.heldGap)) : 0) + (q.ground && d.signs.some((k) => boxesMeet(b, k)) ? SIGN_COST : 0) + (over || (c.line && shaky) ? 0.5 : tight || shaky ? TIGHT_COST : 0) + (own ? 0.15 : 0) + (c.line ? 0.12 : 0) + (slid ? 0.05 : 0) });
+          const cost = order * 0.002 + (q.o.usual !== undefined && order >= q.o.usual ? LAST_COST : 0) + (gun ? GUN_COST : 0) + (q.o.clear ? struckCost(struck(ownBox(d, q), b, d.held, d.heldGap)) : 0) + (q.ground && d.signs.some((k) => boxesMeet(b, k)) ? SIGN_COST : 0) + (over || (c.line && shaky) ? 0.5 : tight || shaky ? TIGHT_COST : 0) + (own ? 0.15 : 0) + (c.line ? 0.12 : 0) + (q.o.names && !nearestLine(b, q.o.names) ? FAR_LINE_COST : 0) + (q.o.names && places.some((k) => boxesMeet(b, k)) ? OVER_PLACE_COST : 0) + (slid ? 0.05 : 0);
+          // Standing by the other side never costs a name more than hiding it would.
+          const foe = s && s.foe < Infinity ? Math.min(FOE_COST, Math.max(0, FOE_MOST - cost)) : 0;
+          cands.push({ ...c, cost: cost + foe, room: q.o.keep ? grown(b, q.o.keep) : undefined });
         }
       });
       this.open.set(q.key, { rank: q.rank, i: q.i, cands });
@@ -716,6 +764,8 @@ export class Drawer {
   /** lines holds the outlines of long thin marks, such as obstacle bands, that labels keep off
    * but leader lines may cross. */
   readonly lines: Pt[][] = [];
+  /** works holds the outlines of breastworks, which draw over a held line's name, so it keeps off them. */
+  readonly works: Pt[][] = [];
   /** held holds the held lines of the camera's whole view, on the screen now, and heldGap the room in
    * px a place name keeps from the middle of one. */
   held: Pt[][] = [];
@@ -994,6 +1044,11 @@ export function drawGround(d: Drawer, L: LabelLayer, ch: Chapter, t: number, f: 
       g.strokeStyle = `rgb(${TRENCH_INK.map((c) => Math.round(c * (1 + lit))).join(',')})`; g.lineWidth = Math.max(3, 12 * d.ppm); d.poly(line, false); g.stroke();
       g.strokeStyle = `rgba(226,211,168,${lerp(0.55, 1, lit)})`; g.lineWidth = lerp(1, 1.6, lit); g.setLineDash([2, 4]); d.poly(line, false); g.stroke();
       g.restore();
+      const half = Math.max(3, 11 * d.ppm);
+      for (const run of d.cut(line)) for (let i = 1; i < run.length; i++) {
+        const [ax, ay] = run[i - 1], [bx, by] = run[i], n = Math.hypot(bx - ax, by - ay) || 1, nx = (-(by - ay) / n) * half, ny = ((bx - ax) / n) * half;
+        d.works.push([[ax + nx, ay + ny], [bx + nx, by + ny], [bx - nx, by - ny], [ax - nx, ay - ny]]);
+      }
       const apart = placeNameLines(d, fx)[0];
       if (apart && la > 0) {
         const tie = nearestOn([apart.x, apart.y], line.map((p) => d.P(p[0], p[1])));
@@ -1745,7 +1800,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   for (const m of ch.marks ?? []) {
     const rider = m.piece ? ch.pieces.find((p) => p.id === m.piece) : undefined;
     const [mx, my] = d.PG(m.at);
-    const la = windowAlpha(m.labels, t, 300, ch.endMs);
+    const la = windowAlpha(m.labels, t, 300, ch.endMs), keep = m.person && (m.kind === 'fell' || m.kind === 'wounded') ? FALLEN_ROOM_PX : undefined;
     if (rider) {
       const st = states.get(rider.id)!, [sx, sy] = d.P(st.x, st.y);
       if (st.alpha > 0.01 && (m.kind === 'fell' || m.kind === 'surrendered')) {
@@ -1753,22 +1808,20 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
         const red = m.kind === 'surrendered';
         drawFlag(d, sx, sy, seg(t, at, at + 600), st.alpha, red ? '#c8473a' : '#f4f1e8', red ? '#f4f1e8' : '#15171c');
       }
-      if (m.label && la > 0) L.add(d, m.label, sx, sy - (m.kind === 'fell' ? 30 : 34), { alpha: la * Math.max(st.alpha, m.kind === 'captured' ? 1 : 0), gone: unseen(m, [sx, sy]) }, 3);
+      if (m.label && la > 0) L.add(d, m.label, sx, sy - (m.kind === 'fell' ? 30 : 34), { alpha: la * Math.max(st.alpha, m.kind === 'captured' ? 1 : 0), gone: unseen(m, [sx, sy]), keep }, EVENT_RANK);
     } else if (t >= m.t && (m.kind === 'fell' || m.kind === 'highwater')) {
       drawMarkSymbol(d, mx, my, t - m.t, m.kind === 'fell');
       d.signs.push(boxAround(mx, my, m.kind === 'fell' ? FELL_RING_PX : BADGE_PX[d.phone ? 1 : 0]));
       if (m.label && la > 0) {
         const hwm = m.kind === 'highwater';
         const lx = hwm && !d.phone ? mx + 70 : mx, ly = hwm ? (d.phone ? my - 22 : my) : my - 24;
-        L.add(d, m.label, lx, ly, { serif: true, caps: true, size: 11.5, alpha: la * seg(t - m.t, 300, 600), gone: unseen(m, [mx, my]) }, 3);
+        L.add(d, m.label, lx, ly, { serif: true, caps: true, size: 11.5, alpha: la * seg(t - m.t, 300, 600), gone: unseen(m, [mx, my]), keep }, EVENT_RANK);
       }
-    } else if (m.label && la > 0 && m.person) {
-      // A person's name goes beside their spot and off every unit, on a line back to it if need be.
+    } else if (m.label && la > 0) {
+      // What a mark says goes beside its spot and off every unit, on a line back to it if need be.
       const wide = 2 * d.labelBox(m.label, 0, 0, {})[2], spots: [number, number, number][] = [[-12, 0, -1], [0, -34, 0], [0, 26, 0]];
       if (mx + 26 + wide <= W - 4) spots.unshift([26, 0, 1]);
-      L.add(d, m.label, mx, my, { alpha: la, gone: unseen(m, [mx, my]), avoid: true, soft: true, spots, id: m.id, lead: { spots: leadSpots(14), from: 12 } }, 3);
-    } else if (m.label && la > 0) {
-      L.add(d, m.label, mx + 60, my, { alpha: la }, 3);
+      L.add(d, m.label, mx, my, { alpha: la, gone: unseen(m, [mx, my]), avoid: true, soft: true, spots, id: m.id, lead: { spots: leadSpots(14), from: 12 }, keep }, EVENT_RANK);
     }
     // A badge that ends with its label fades out over the last 400 ms of the last window.
     const last = m.badgeEnds && m.labels?.length ? Math.max(...m.labels.map((w) => w[1])) : Infinity;

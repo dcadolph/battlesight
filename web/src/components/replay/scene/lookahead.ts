@@ -16,6 +16,8 @@ export interface Cand {
   line?: [Pt, Pt];
   /** gap is the way from the unit to a name with no line, which no other name may stand in. */
   gap?: [Pt, Pt];
+  /** room is the box an ordinary name keeps out of, where it is wider than the name's own. */
+  room?: Box;
   cost: number;
 }
 
@@ -60,7 +62,7 @@ const cross = (a: Box, b: Box) => Math.min(a[2], b[2]) > Math.max(a[0], b[0]) &&
 
 /** clash reports whether two names' spots, or their leader lines, touch. */
 export function clash(a: Cand, b: Cand): boolean {
-  return cross(a.box, b.box) || (!!a.line && segHitsBox(a.line[0], a.line[1], b.box)) || (!!b.line && segHitsBox(b.line[0], b.line[1], a.box)) ||
+  return cross(a.room ?? a.box, b.box) || cross(a.box, b.room ?? b.box) || (!!a.line && segHitsBox(a.line[0], a.line[1], b.box)) || (!!b.line && segHitsBox(b.line[0], b.line[1], a.box)) ||
     (!!a.gap && segHitsBox(a.gap[0], a.gap[1], b.box)) || (!!b.gap && segHitsBox(b.gap[0], b.gap[1], a.box)) ||
     (!!a.line && !!b.line && segsCross(a.line[0], a.line[1], b.line[0], b.line[1]));
 }
@@ -150,10 +152,12 @@ export function* planBits(steps: Map<string, PlanItem>[], stepMs = PLAN_STEP_MS)
       const start = s, run: Cand[][] = [];
       while (s < steps.length && steps[s].has(key)) run.push(steps[s++].get(key)!.cands);
       const taken = run.map((_, n) => {
-        const mine = steps[start + n].get(key)!.rank, out: { c: Cand; fee: number }[] = [];
+        const mine = steps[start + n].get(key)!.rank, near = isSaid(mine), out: { c: Cand; fee: number }[] = [];
         for (const [k, p] of others) {
-          const c = k !== key ? p.at.get(start + n) : null;
-          if (!c) continue;
+          const o = k !== key ? p.at.get(start + n) : null;
+          if (!o) continue;
+          // A name the sentence says keeps off the words alone.
+          const c = near && o.room ? { ...o, room: undefined } : o;
           const rank = steps[start + n].get(k)!.rank;
           if (how !== 'rank' || rank >= mine) out.push({ c, fee: how === 'ask' ? ASK_COST : k === yields && rank < mine ? Math.min(hides(rank), hides(mine) * YIELD) : Infinity });
         }

@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { bandSpots, boxSpots, GLIDE_MS, inFrame, inPoly, labelTries, LEAD_GAP, LEAD_RINGS, leadLine, leadSpots, nearestOn, markGap, PLACE_SPOTS, placeSpots, ptsBox, readsOwn, segHitsBox, segHitsPoly, segsCross, shownShift, standOf, takeSpot, wholeNames } from './leads.ts';
+import { bandSpots, boxSpots, GLIDE_MS, inFrame, inPoly, labelTries, LEAD_GAP, LEAD_RINGS, leadLine, leadSpots, lineGap, nearestOn, markGap, PLACE_SPOTS, placeSpots, ptsBox, readsOwn, segHitsBox, segHitsPoly, segsCross, shownShift, standOf, struck, takeSpot, wholeNames } from './leads.ts';
 import type { Box, LabelTry, NameSpot, Pt, UnitMark } from './leads.ts';
 
 test('leadSpots tries the near ring first, below before above, aligned away from the piece', () => {
@@ -72,6 +72,24 @@ test('placeSpots tries a place name where labelTries does first, and around its 
   const lines = last.map(([, y]) => Math.abs(y + 4) / 20);
   assert.deepEqual(lines, [...lines].sort((a, b) => a - b), 'level with the point first, then its corners, then two lines off');
   assert.equal(new Set(spots.map(String)).size, spots.length, 'no spot is tried twice');
+});
+
+test('struck is a held line through a name, or between the name and its own place', () => {
+  const own: Box = [0, 0, 100, 20], line: Pt[][] = [[[90, -200], [90, 200]]];
+  assert.equal(struck(own, own, [], 4), 0);
+  assert.ok(struck(own, own, line, 4) > 0, 'the line runs through the last letter');
+  assert.equal(struck(own, [-60, 0, 40, 20], line, 4), 0, 'clear on its own side');
+  assert.equal(struck(own, [100, 0, 200, 20], line, 4), 1, 'clear, but on the far side');
+  assert.ok(struck(own, [-16, 0, 84, 20], line, 8) > 0, 'nearer than the gap');
+  assert.equal(struck(own, [60, 0, 160, 20], [[[55, -200], [55, 200]]], 4), 0, 'a place on the line may have its name on either side');
+  assert.ok(struck(own, own, line, 0) < struck(own, own, [[[-50, 10], [150, 10]]], 0), 'a line along the word strikes more of it than one across');
+});
+
+test('lineGap is how far a box stands from a line, by its nearest edge or corner', () => {
+  const b: Box = [0, 0, 100, 20];
+  assert.equal(lineGap(b, [[50, -10], [50, 30]]), 0);
+  assert.equal(lineGap(b, [[-20, 50], [120, 50]]), 30, 'a line under the box');
+  assert.equal(lineGap(b, [[103, 24], [203, 24]]), 5, 'the end of a line off its corner');
 });
 
 test('wholeNames shows a name in lines whole or not at all, and leaves other labels alone', () => {

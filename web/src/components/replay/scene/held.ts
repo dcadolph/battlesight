@@ -5,7 +5,7 @@
 
 import { io, lerp, seg, toXY } from './engine.ts';
 import type { Frame } from './engine.ts';
-import type { Fixture } from './types.ts';
+import type { Chapter, Fixture } from './types.ts';
 
 type Pt = [number, number];
 
@@ -48,6 +48,39 @@ export interface HeldAt {
   seams: { line: Pt[]; a: number; toward: Pt }[];
   /** ends are the frayed ends at every open gap. */
   ends: HeldEnd[];
+}
+
+/** HeldView is the camera's view at one moment, as held lines matter to it: which view of the chapter
+ * it is, whether the camera is moving, and every held line drawn at some time while the view lasts,
+ * in frame meters. */
+export interface HeldView {
+  i: number;
+  moving: boolean;
+  lines: Pt[][];
+}
+
+/** HELD_LOOKS are the shares of a view's time its held lines are read at, so one that forms, bends,
+ * or fades in it counts from the start of the view. */
+const HELD_LOOKS = [0, 0.5, 1];
+/** heldLines keeps the held lines of each view of a chapter, which do not change. */
+const heldLines = new WeakMap<Chapter, Map<number, Pt[][]>>();
+
+/** heldView returns the view at t and its held lines, or null in a chapter with none. A view starts
+ * as the camera leaves the one before it. */
+export function heldView(f: Frame, ch: Chapter, t: number): HeldView | null {
+  const held = (ch.fixtures ?? []).filter(isHeld);
+  if (!held.length) return null;
+  const moves = ch.camera.beats.map((b): [number, number] => ('t' in b ? [b.t, b.t] : [b.from, b.to])).sort((a, b) => a[0] - b[0]);
+  const i = moves.reduce((n, m, k) => (t >= m[0] ? k : n), 0), from = moves[i][0], to = moves[i + 1]?.[0] ?? ch.endMs;
+  const tilts = (ch.camera.tilt ?? []).flatMap((w) => [w.in, w.out]);
+  let kept = heldLines.get(ch);
+  if (!kept) heldLines.set(ch, (kept = new Map()));
+  let lines = kept.get(i);
+  if (!lines) {
+    const all = HELD_LOOKS.flatMap((u) => held.flatMap((fx) => heldAt(f, fx, lerp(from, to, u)).stretches));
+    kept.set(i, (lines = [...new Map(all.map((s) => [JSON.stringify(s), s])).values()]));
+  }
+  return { i, moving: [...moves, ...tilts].some(([a, b]) => t >= a && t < b), lines };
 }
 
 /** isHeld reports whether a fixture is a held line that can be drawn. */

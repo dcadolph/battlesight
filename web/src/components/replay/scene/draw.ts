@@ -11,6 +11,7 @@ import { cardAlpha, cardEnd, cardFrames, cardShift } from './card';
 import { EDGE_COVER_MS, edgesFor, edgeWordAlpha, nextEdgeSpot } from './compass';
 import type { EdgeSpot } from './compass';
 import { drawHeldLines } from './draw-held';
+import { heldInk, heldView } from './held';
 import { HIDDEN, isSaid, SAID_PLACE_RANK, SAID_RANK, SAID_TOWN_RANK, UNIT_RANK, WORKS_RANK } from './lookahead';
 import type { Cand, PlanItem } from './lookahead';
 import { clipLine, drawKitEffects, drawKitMovers, drawKitWorks } from './draw-kit';
@@ -18,7 +19,7 @@ import type { KitFrame } from './draw-kit';
 import { alphaAt, clamp, frameOf, gunNow, hash, io, keepsName, lerp, pieceAt, seg, sentenceAt, spring, toLatLon, toXY, windowAlpha } from './engine';
 import type { Frame, PieceAt } from './engine';
 import { isKit, kitSize } from './kit';
-import { bandSpots, boxSpots, inFrame, inPoly, labelTries, LEAD_HOLD_MS, leadLine, leadSpots, type NameSpot, nearestOn, PLACE_SPOTS, placeSpots, ptsBox, readsOwn, RETURN_MS, sameSpot, segHitsBox, segHitsPoly, segsCross, shownShift, type Stand, STAND_PX, standOf, takeSpot, trimLine, type UnitMark, wholeNames } from './leads';
+import { bandSpots, boxSpots, inFrame, inPoly, labelTries, LEAD_HOLD_MS, leadLine, leadSpots, lineGap, type NameSpot, nearestOn, PLACE_SPOTS, placeSpots, ptsBox, readsOwn, RETURN_MS, sameSpot, segHitsBox, segHitsPoly, segsCross, shownShift, type Stand, STAND_PX, standOf, struck, takeSpot, trimLine, type UnitMark, wholeNames } from './leads';
 import { musketDots } from './musket';
 import type { TitleLines } from './acts';
 import { nameParts, personInView } from './people';
@@ -88,6 +89,13 @@ interface LabelOpts {
   /** usual is how many of the spots are the label's usual ones. The look ahead takes one past them
    * only over hiding the name. */
   usual?: number;
+  /** clear keeps a place name off the held lines while it has a spot off them on its own side, and
+   * lets it lie under one when it has none. plain is how many of its spots it may take while no held
+   * line runs through its own, which opens the rest. */
+  clear?: { plain: number };
+  /** names holds the held line a line's name belongs to and every other one drawn. The name stands
+   * nearest its own, and a place name in the way of its only such spot gives way. */
+  names?: { own: Pt[][]; rest: Pt[][] };
   /** soft lets the label lie on a unit in the first of its spots clear of the chrome and every
    * other label, when no spot or line keeps it off them all, so it is never dropped for units. */
   soft?: boolean;
@@ -133,10 +141,15 @@ interface Shown extends NameSpot {
   lead?: boolean;
   out?: boolean;
   room?: number;
+  /** view is the camera's view the name settled in, which it keeps its spot for. */
+  view?: number;
   /** lost is since when a planned name has not had its planned spot. */
   lost?: number;
 }
 
+/** LONG_NAME_RANK is the rank of a name set along a ridge, road, or stream in a chapter with held
+ * lines, under the lines' own names, since the lines are what the words are about. */
+const LONG_NAME_RANK = 0.8;
 /** PLACE_RANK is a place name's rank while no sentence says it, under every other name's. */
 const PLACE_RANK = 1;
 /** isPlace reports whether a rank is a place name's, which keeps off every unit. */
@@ -167,6 +180,9 @@ export class LabelLayer {
   /** guide returns the spots the look ahead planned for a name now, best first, or nothing for a
    * name it did not plan. */
   guide: ((key: string) => number[] | undefined) | null = null;
+  /** view is the camera's view now, in a chapter with held lines. A name keeps its spot while the
+   * view lasts, and looks for one clear of the held lines as the camera moves. */
+  view: { i: number; moving: boolean } | null = null;
   private seen = new Map<string, Shown>();
   private clock = 0;
   /** snap shows the final layout at once, for a jump or a still. */
@@ -220,10 +236,11 @@ export class LabelLayer {
     const items = this.queue.splice(0).sort((a, b) => b.rank - a.rank || sure(a) - sure(b) || a.i - b.i);
     // gaps holds the way from each unit to its name where no line shows it, which no other name may cut.
     const placed: Box[] = [...chrome], lines: [Pt, Pt][] = [], gaps: [Pt, Pt][] = [];
-    const found: { q: Queued; ok: boolean; dy: number; dx: number; lead?: boolean }[] = [];
+    const found: Laid[] = [];
     const hit = (b: Box) => placed.some((c) => Math.min(b[2], c[2]) - Math.max(b[0], c[0]) > 0 && Math.min(b[3], c[3]) - Math.max(b[1], c[1]) > 0);
     for (const q of items) {
       let dy = 0, dx = 0, ok = true, lead = false;
+      const before = placed.length;
       if (q.o.gone) {
         ok = false;
       } else if (!this.layout) {
@@ -269,10 +286,14 @@ export class LabelLayer {
         // leader line goes back beside its piece once the line has stood a while.
         const was = this.snap ? undefined : this.seen.get(q.key), held = was && was.v > 0.01 && !was.out ? was : undefined;
         const holds = (mx: number, my: number) => !!held && sameSpot(held, mx, my);
+        // firm is a place name that settled in this view, which holds its spot, line or no line.
+        const tidy = q.o.clear && d.held.length ? (b: Box) => free(b) && !struck(raw, b, d.held, d.heldGap) : null;
+        const firm = !!held && !!this.view && !this.view.moving && held.view === this.view.i;
+        const plain = q.o.clear?.plain, near = tidy && struck(raw, raw, d.held, d.heldGap) ? undefined : plain;
         const any = () => true;
-        const trySpots = (fits: (b: Box) => boolean, may: (mx: number, my: number) => boolean) => {
+        const trySpots = (fits: (b: Box) => boolean, may: (mx: number, my: number) => boolean, count?: number) => {
           const w = raw[2] - raw[0], cx = (raw[0] + raw[2]) / 2, cy = (raw[1] + raw[3]) / 2;
-          for (const [sx, sy, al] of q.o.spots ?? []) {
+          for (const [sx, sy, al] of (q.o.spots ?? []).slice(0, count)) {
             const mx = q.x + sx + (al * w) / 2 - cx, my = q.y + sy - cy;
             const b1: Box = [raw[0] + mx, raw[1] + my, raw[2] + mx, raw[3] + my];
             const ex = q.o.serif ? 0 : b1[0] < 4 ? 4 - b1[0] : b1[2] > d.W - 4 ? d.W - 4 - b1[2] : 0;
@@ -313,6 +334,8 @@ export class LabelLayer {
           }
         };
         const plan = plans.get(q);
+        // A place name clear of the lines keeps its spot when the sentence comes to say it.
+        if (tidy && firm) trySpots(tidy, holds);
         for (const id of plan ?? []) {
           const c = plan![0] !== HIDDEN && id >= 0 && !ok ? spotAt(d, q, id, chrome) : null;
           if (!c || edgeCut(c.box) || !(q.o.soft ? open(c.box) : free(c.box))) continue;
@@ -330,8 +353,25 @@ export class LabelLayer {
         // waits a little before it looks for another by itself. One the sentence says never waits.
         const wait = !!plan && !ok && !isSaid(q.rank) && (plan[0] === HIDDEN || (!this.snap && !!seenAs && now - seenAs.lost! < LOST_MS));
         if (!ok && held?.lead && now - held.at < LEAD_HOLD_MS) tryLeads(holds);
-        if (!ok && held && !held.lead) trySpots(free, holds);
-        if (!ok && !wait) trySpots(free, any);
+        if (!ok && tidy && held && !firm) trySpots(tidy, holds, near);
+        if (!ok && held && !held.lead && (!tidy || firm)) trySpots(free, holds, firm ? undefined : plain);
+        if (!ok && tidy && !wait) trySpots(tidy, any, near);
+        if (!ok && tidy && held) trySpots(free, holds, plain);
+        // A line's name stands nearest its own line. With no such spot free, it takes one from a place
+        // name no sentence says, which gives way while it shows.
+        const lined = q.o.names, gapTo = (b: Box, ls: Pt[][]) => Math.min(...ls.map((l) => lineGap(b, l)));
+        const mine = (b: Box) => !lined || !lined.rest.length || gapTo(b, lined.own) < gapTo(b, lined.rest);
+        if (!ok && lined) trySpots((b) => free(b) && mine(b), any);
+        if (!ok && lined) {
+          const soft = found.filter((l) => l.box && l.q.rank <= PLACE_RANK), kept = placed.slice();
+          placed.splice(0, placed.length, ...kept.filter((b) => !soft.some((l) => l.box === b)));
+          trySpots((b) => free(b) && mine(b), any);
+          const own = ok ? placed[placed.length - 1] : null, cuts = (b: Box) => !!own && Math.min(b[2], own[2]) > Math.max(b[0], own[0]) && Math.min(b[3], own[3]) > Math.max(b[1], own[1]);
+          const gone = soft.filter((l) => cuts(l.box!));
+          for (const l of gone) giveWay(l, this.seen.get(l.q.key));
+          placed.splice(0, placed.length, ...kept.filter((b) => !gone.some((l) => l.box === b)), ...(own ? [own] : []));
+        }
+        if (!ok && !wait) trySpots(free, any, plain);
         // A unit's name first looks for a spot off its own body; labelTries gives the order.
         const onOwn = (b: Box) => owner !== undefined && bodies.some((p) => d.ownerOf.get(p) === owner && rectHitsPoly(b, p));
         const tries = q.o.spots ? [] : q.o.group ? [{ dy: 0, strict: false }] : labelTries(q.o.alts ?? [], lh, owner !== undefined);
@@ -386,7 +426,7 @@ export class LabelLayer {
           else s.out = false;
         }
       } else if (s) s.out = false;
-      found.push({ q, ok, dy, dx, lead });
+      found.push({ q, ok, dy, dx, lead, box: q.o.clear && placed.length > before ? placed[placed.length - 1] : undefined });
     }
     const whole = wholeNames(found.map((l) => ({ ok: l.ok, group: l.q.o.group })));
     for (const [i, { q, dy, dx, lead }] of found.entries()) {
@@ -397,6 +437,7 @@ export class LabelLayer {
         takeSpot(s, dx, dy, now, showing);
         if (this.snap) s.gx = s.gy = 0;
         s.lead = lead;
+        if (this.view && !this.view.moving) s.view = this.view.i;
       }
       this.seen.set(q.key, s);
       q.s = s;
@@ -429,6 +470,26 @@ export class LabelLayer {
       if (q.s && q.o.rot === undefined && (q.o.alpha ?? 1) * q.s.v > 0.5) this.drawn.push({ text: wordsNow(q), box: d.labelBox(q.text, x, y, q.o) });
       if (q.s && q.o.rot === undefined && (q.o.alpha ?? 1) * q.s.v > 0.16) this.visible.push({ text: wordsNow(q), box: d.labelBox(q.text, x, y, q.o), owner: q.o.owner, id: q.o.id, rank: q.rank, line: !!line });
     }
+  }
+}
+
+/** Laid is a label as one frame's layout leaves it: whether it found room, how far it is shifted, and,
+ * for a place name, the box it took or waits to come back to. */
+interface Laid {
+  q: Queued;
+  ok: boolean;
+  dy: number;
+  dx: number;
+  lead?: boolean;
+  box?: Box;
+}
+
+/** giveWay takes a laid place name off, to come back once its room has stayed clear. */
+function giveWay(l: Laid, s?: Shown): void {
+  l.ok = false;
+  if (s) {
+    s.out = true;
+    s.room = undefined;
   }
 }
 
@@ -513,6 +574,20 @@ const GUN_COST = 0.5;
 /** LAST_COST is what a spot past a name's usual ones costs, more than a spot with less room does. */
 const LAST_COST = 0.3;
 
+/** STRUCK_COST is what a place name's spot under a held line costs, more than any clear one does and
+ * less than hiding, so the name shows either way. STRUCK_MORE is what one lined end to end costs over
+ * that, so with no clear spot the name takes the one a line runs through least. */
+const STRUCK_COST = 0.6;
+const STRUCK_MORE = 0.2;
+
+/** struckCost returns what a spot costs for how much of it a held line runs through. */
+const struckCost = (share: number): number => (share > 0 ? STRUCK_COST + STRUCK_MORE * share : 0);
+
+/** ownBox returns the box a label has at its own point. */
+function ownBox(d: Drawer, q: Queued): Box {
+  return d.labelBox(q.text, q.x, q.y, q.o);
+}
+
 /** PlanLayer lists each name's open spots in place of laying the names out, for the look ahead. */
 export class PlanLayer extends LabelLayer {
   /** open holds the last frame's names and the spots open to each. */
@@ -546,7 +621,7 @@ export class PlanLayer extends LabelLayer {
           const shaky = c.line ? !!s?.onEnemy : !readsOwn(s, STAND_PX - PLAN_ROOM_PX) && s!.other < Infinity;
           const own = owner !== undefined && bodies.some((p) => d.ownerOf.get(p) === owner && rectHitsPoly(b, p));
           const gun = owner !== undefined && bodies.some((p) => d.guns.has(p) && rectHitsPoly(b, p));
-          cands.push({ ...c, cost: order * 0.002 + (q.o.usual !== undefined && order >= q.o.usual ? LAST_COST : 0) + (gun ? GUN_COST : 0) + (over || (c.line && shaky) ? 0.5 : tight || shaky ? TIGHT_COST : 0) + (own ? 0.15 : 0) + (c.line ? 0.12 : 0) + (slid ? 0.05 : 0) });
+          cands.push({ ...c, cost: order * 0.002 + (q.o.usual !== undefined && order >= q.o.usual ? LAST_COST : 0) + (gun ? GUN_COST : 0) + (q.o.clear ? struckCost(struck(ownBox(d, q), b, d.held, d.heldGap)) : 0) + (over || (c.line && shaky) ? 0.5 : tight || shaky ? TIGHT_COST : 0) + (own ? 0.15 : 0) + (c.line ? 0.12 : 0) + (slid ? 0.05 : 0) });
         }
       });
       this.open.set(q.key, { rank: q.rank, i: q.i, cands });
@@ -618,6 +693,10 @@ export class Drawer {
   /** lines holds the outlines of long thin marks, such as obstacle bands, that labels keep off
    * but leader lines may cross. */
   readonly lines: Pt[][] = [];
+  /** held holds the held lines of the camera's whole view, on the screen now, and heldGap the room in
+   * px a place name keeps from the middle of one. */
+  held: Pt[][] = [];
+  heldGap = 0;
   /** marks holds what each unit draws, and names each unit's name by its id. */
   readonly marks: UnitMark[] = [];
   names = new Map<string, string | undefined>();
@@ -863,13 +942,13 @@ export function drawGround(d: Drawer, L: LabelLayer, ch: Chapter, t: number, f: 
     const at = d.PG(p.at), [x, y] = p.words ? d.PG(p.words) : at;
     if (!(x > -80 && x < d.W + 80 && y > -20 && y < d.H + 20)) continue;
     const o: LabelOpts = { serif: true, caps: true, size: p.size, tie: p.words && at }, spoken = !!said?.has(p.text);
-    if (spoken && !p.words) Object.assign(o, saidPlace(d, p.text, o));
+    if (!p.words && (spoken || L.view)) Object.assign(o, placeRoom(d, p.text, o, spoken));
     L.add(d, p.text, x, y, o, spoken ? SAID_PLACE_RANK : PLACE_RANK);
   }
   for (const n of ch.names ?? []) {
     const a = d.PG(n.a), b = d.PG(n.b), [x, y] = d.PG(n.at ?? [(n.a[0] + n.b[0]) / 2, (n.a[1] + n.b[1]) / 2]);
     const road = n.kind !== 'ridge', fill = n.kind === 'river' ? 'rgba(178,210,228,0.9)' : road ? 'rgba(232,214,170,0.82)' : undefined;
-    L.add(d, n.text, x, y, { serif: true, italic: true, size: road ? 12 : 15, rot: upright(Math.atan2(b[1] - a[1], b[0] - a[0])), fill }, 1);
+    L.add(d, n.text, x, y, { serif: true, italic: true, size: road ? 12 : 15, rot: upright(Math.atan2(b[1] - a[1], b[0] - a[0])), fill }, L.view ? LONG_NAME_RANK : PLACE_RANK);
   }
   const contact = ch.holds?.[0]?.t;
   for (const fx of ch.fixtures ?? []) {
@@ -925,17 +1004,18 @@ export function drawGround(d: Drawer, L: LabelLayer, ch: Chapter, t: number, f: 
       const lines = placeNameLines(d, fx);
       const o: LabelOpts = { ...PLACE_NAME, alpha: la, group: lines.length > 1 ? fx.id : undefined };
       const spoken = fx.kind === 'label' && lines.length === 1 && !!said?.has(fx.label);
-      if (spoken) Object.assign(o, saidPlace(d, fx.label, o));
+      if (spoken || (L.view && fx.kind === 'label' && lines.length === 1)) Object.assign(o, placeRoom(d, fx.label, o, spoken));
       for (const l of lines) L.add(d, l.text, l.x, l.y, o, spoken ? SAID_PLACE_RANK : PLACE_RANK);
     }
   }
   L.ground = false;
 }
 
-/** saidPlace returns the spots a place name tries while the sentence says it. */
-function saidPlace(d: Drawer, text: string, o: LabelOpts): Pick<LabelOpts, 'spots' | 'usual'> {
-  const b = d.labelBox(text, 0, 0, o);
-  return { spots: placeSpots((b[1] + b[3]) / 2, b[3] - b[1] + 3), usual: PLACE_SPOTS };
+/** placeRoom returns the spots a place name may take. One the sentence says takes any of them. Any
+ * other takes its usual ones, and those beside it only to stand clear of a held line. */
+function placeRoom(d: Drawer, text: string, o: LabelOpts, spoken: boolean): Pick<LabelOpts, 'spots' | 'usual' | 'clear'> {
+  const b = d.labelBox(text, 0, 0, o), spots = placeSpots((b[1] + b[3]) / 2, b[3] - b[1] + 3);
+  return { spots, usual: PLACE_SPOTS, clear: { plain: spoken ? spots.length : PLACE_SPOTS } };
 }
 
 /** PLACE_NAME is how a labeled place's name is set. */
@@ -1386,6 +1466,10 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   const shown = ch.pieces.filter((p) => states.get(p.id)!.alpha > 0.01);
   const centre = shown.length ? shown.reduce<Pt>((a, p) => [a[0] + states.get(p.id)!.x / shown.length, a[1] + states.get(p.id)!.y / shown.length], [0, 0]) : ([0, 0] as Pt);
   d.measure(centre);
+  const view = heldView(f, ch, t);
+  L.view = view;
+  d.held = (view?.lines ?? []).flatMap((l) => d.cut(l));
+  d.heldGap = heldInk(d.ppm).casing / 2 + 1;
   drawHeldLines(d, L, ch, t, f, states, (side) => sideInk(scene, side));
   drawGround(d, L, ch, t, f);
   // Edge light: dim the ground a little away from the middle, under every piece and

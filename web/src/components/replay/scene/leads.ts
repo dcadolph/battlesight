@@ -122,6 +122,55 @@ export function placeSpots(mid: number, lh: number): [number, number, number][] 
   ];
 }
 
+/** STRUCK_LEAST is the least struck returns for a line that touches a name at all. */
+const STRUCK_LEAST = 0.05;
+/** ON_LINE_PX is how near a line a place may lie and still count as on it, so its name may stand on
+ * either side. */
+const ON_LINE_PX = 10;
+
+/** struck returns how much of a name's box a held line runs through, from 0 for a box clear of every
+ * line by gap to 1 for one lined from end to end. A box with a line between it and the name's own
+ * spot is wholly struck, since the name would stand on the line's far side from its place, unless
+ * the place lies on the line. */
+export function struck(own: Box, b: Box, lines: Pt[][], gap: number): number {
+  const wide: Box = [b[0] - gap, b[1] - gap, b[2] + gap, b[3] + gap], mid = (x: Box): Pt => [(x[0] + x[2]) / 2, (x[1] + x[3]) / 2];
+  const from = mid(own), to = mid(b);
+  let through = 0, hit = false;
+  for (const l of lines) {
+    const apart = lineGap([...from, ...from], l) > ON_LINE_PX;
+    for (let i = 1; i < l.length; i++) {
+      if (apart && segsCross(from, to, l[i - 1], l[i])) return 1;
+      if (!segHitsBox(l[i - 1], l[i], wide)) continue;
+      hit = true;
+      through += runIn(l[i - 1], l[i], wide);
+    }
+  }
+  return hit ? Math.max(STRUCK_LEAST, Math.min(1, through / (wide[2] - wide[0]))) : 0;
+}
+
+/** runIn returns how many px of a segment lie inside a box. */
+function runIn(a: Pt, b: Pt, x: Box): number {
+  let t0 = 0, t1 = 1;
+  for (const [p, q] of [[a[0] - b[0], a[0] - x[0]], [b[0] - a[0], x[2] - a[0]], [a[1] - b[1], a[1] - x[1]], [b[1] - a[1], x[3] - a[1]]]) {
+    if (p === 0) { if (q < 0) return 0; } else if (p < 0) t0 = Math.max(t0, q / p); else t1 = Math.min(t1, q / p);
+  }
+  return Math.max(0, t1 - t0) * Math.hypot(b[0] - a[0], b[1] - a[1]);
+}
+
+/** lineGap returns how far a box stands from a line, 0 when the line runs through it. */
+export function lineGap(b: Box, l: Pt[]): number {
+  let least = Infinity;
+  for (let i = 1; i < l.length; i++) {
+    if (segHitsBox(l[i - 1], l[i], b)) return 0;
+    for (const [x, y] of [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]]) {
+      const [px, py] = nearestOn([x, y], [l[i - 1], l[i]]);
+      least = Math.min(least, Math.hypot(px - x, py - y));
+    }
+    for (const [x, y] of [l[i - 1], l[i]]) least = Math.min(least, Math.hypot(Math.max(b[0] - x, 0, x - b[2]), Math.max(b[1] - y, 0, y - b[3])));
+  }
+  return least;
+}
+
 /** HOLD_PX is how far a name's spot may shift in one frame and still count as the same spot. */
 export const HOLD_PX = 8;
 /** LEAD_HOLD_MS is how long a name keeps its leader line before it may go back beside its piece. */

@@ -10,8 +10,8 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 import { frameOf, pieceAt } from './engine.ts';
-import { CLOSE_PPM, FIELD_PPM, FRAY_INK, heldAt, heldFade, heldInk, isHeld, SEAM_FADE_MS } from './held.ts';
-import type { Fixture, LatLon, Scene } from './types.ts';
+import { CLOSE_PPM, FIELD_PPM, FRAY_INK, heldAt, heldFade, heldInk, heldView, isHeld, SEAM_FADE_MS } from './held.ts';
+import type { Chapter, Fixture, LatLon, Scene } from './types.ts';
 
 type Pt = [number, number];
 
@@ -179,4 +179,15 @@ test('in the drill the gray brigade goes through the gap and crosses the blue li
     for (let i = 1; i < whole.length; i++) if (cross(leg[0], leg[1], whole[i - 1], whole[i])) throughGap = t;
   }
   assert.ok(throughGap > 24000, `the gray brigade passes the line at ${throughGap}, after the gap opens`);
+});
+
+test('a view knows every line it will hold from its start, and says while the camera moves', () => {
+  const ch = { id: 'c', endMs: 12000, pieces: [], fixtures: [line], camera: { views: {}, beats: [{ view: 'a', t: 0 }, { view: 'b', from: 500, to: 900 }, { view: 'c', from: 3500, to: 3900 }] } } as unknown as Chapter;
+  assert.equal(heldView(f, { ...ch, fixtures: [] }, 0), null);
+  const at = (t: number) => heldView(f, ch, t)!;
+  assert.deepEqual([at(0).i, at(499).i, at(500).i, at(3499).i, at(3500).i], [0, 0, 1, 1, 2]);
+  assert.deepEqual([at(499).moving, at(500).moving, at(899).moving, at(900).moving], [false, true, true, false]);
+  assert.deepEqual(at(0).lines, [], 'the line forms after the first view ends');
+  assert.ok(at(500).lines.some((l) => Math.round(l[l.length - 1][0]) === 1000), 'the whole line counts before it forms');
+  assert.equal(at(500).lines, at(3400).lines, 'the lines do not change in a view');
 });

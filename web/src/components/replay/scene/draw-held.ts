@@ -36,6 +36,9 @@ const NORMAL_M = 20;
 const NAME_GAP_PX = 5;
 const NAME_STEPS_PX = [0, 12, 24];
 const NAME_SHARES = [0.5, 0.3, 0.7, 0.4, 0.6];
+/** LINE_NAME_RANK sets a held line's name under the place names, which have fewer spots clear of the
+ * lines than a line has places along it. */
+const LINE_NAME_RANK = 0.9;
 
 /** stroke strokes an open line of frame points. */
 function stroke(d: Drawer, pts: Pt[], color: string, w: number): void {
@@ -92,13 +95,14 @@ export function drawHeldLines(d: Drawer, L: LabelLayer, ch: Chapter, t: number, 
   }
   // Each line's name lies beside its longest stretch, clear of the line by its own size, so a line
   // running up the screen never strikes through its name.
-  for (const [fx, stretches] of named) {
+  const shown = named.map(([fx, stretches]) => (heldFade(fx, t) > 0 ? stretches.flatMap((s) => d.cut(s)) : []));
+  for (const [i, [fx, stretches]] of named.entries()) {
     const la = windowAlpha(fx.labels, t, 1, ch.endMs) * heldFade(fx, t);
     const longest = stretches.reduce<Pt[] | null>((m, s) => (!m || length(s) > length(m) ? s : m), null);
     if (!fx.label || la <= 0 || !longest) continue;
     const style = { serif: true, caps: true, size: 10.5 }, [x, y] = spotOn(d, longest, 0.5);
     L.ground = true;
-    L.add(d, fx.label, x, y, { ...style, alpha: la * ink.alpha, avoid: true, spots: nameSpots(d, longest, d.labelBox(fx.label, 0, 0, style), ink.casing / 2 + NAME_GAP_PX) }, 1);
+    L.add(d, fx.label, x, y, { ...style, alpha: la * ink.alpha, avoid: true, names: { own: shown[i], rest: shown.filter((_, k) => k !== i).flat() }, spots: nameSpots(d, longest, d.labelBox(fx.label, 0, 0, style), ink.casing / 2 + NAME_GAP_PX) }, LINE_NAME_RANK);
     L.ground = false;
   }
 }

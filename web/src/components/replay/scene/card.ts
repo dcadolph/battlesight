@@ -8,6 +8,7 @@ import { lerp, pieceAt, seg, toLatLon } from './engine.ts';
 import type { Frame } from './engine.ts';
 import { blockDepthPx, blockHalf, isKit, KIT_MARK_DEPTH_PX, kitSize, spanRing } from './kit.ts';
 import type { Project } from './project.ts';
+import { outlineOf, ribbonAt } from './ribbon.ts';
 import type { Chapter, Rig } from './types.ts';
 
 type Pt = [number, number];
@@ -72,11 +73,16 @@ export function unitRings(ch: Chapter, f: Frame, t: number, project: Project, ph
       const o = bodyPoints(ch, p, st, t, i);
       return [...o.front, ...o.rear.slice().reverse()].map((q) => P(q[0], q[1]));
     };
+    const a = P(st.x - 100, st.y), b = P(st.x + 100, st.y), ppm = Math.hypot(b[0] - a[0], b[1] - a[1]) / 200;
+    if (p.kind === 'ribbon') {
+      const o = outlineOf(p, ribbonAt(f, p, t), { P, ppm, phone });
+      out.push([...o.front, ...o.rear.slice().reverse()].map((q) => P(q[0], q[1])));
+      return;
+    }
     if (!isKit(p.kind) || p.kind === 'obstacles') {
       out.push(body());
       return;
     }
-    const a = P(st.x - 100, st.y), b = P(st.x + 100, st.y), ppm = Math.hypot(b[0] - a[0], b[1] - a[1]) / 200;
     const sz = kitSize(p.kind, st.len, st.depth, ppm, phone, p.art);
     if (p.kind === 'company') {
       if ((p.margin ?? 0) > 0) out.push(spanRing(P, st.x, st.y, st.face, blockHalf(st.len, ppm, phone), blockDepthPx(st.depth, ppm, phone)));

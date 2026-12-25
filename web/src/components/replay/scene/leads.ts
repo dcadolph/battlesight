@@ -446,6 +446,30 @@ export function bandSpots(a: Pt, b: Pt, back: Pt, half: number, at: Pt): [number
   return out;
 }
 
+/** BEHIND_RINGS are how far in px behind a bent body its name's far spots stand. */
+const BEHIND_RINGS = [34, 62, 90];
+
+/** behindSpots lists the far spots of a bent body's name straight behind the middle of its far edge, and
+ * slid along to stay on a screen of the given width. mid is the middle of its front, rear of its far edge,
+ * and wide the name's box. Each is a shift from at, as leadSpots gives. */
+export function behindSpots(mid: Pt, rear: Pt, wide: number, width: number, at: Pt): [number, number, number][] {
+  const dx = rear[0] - mid[0], dy = rear[1] - mid[1], n = Math.hypot(dx, dy) || 1, edge = wide / 2 + 5;
+  return BEHIND_RINGS.map((ring) => [Math.max(edge, Math.min(width - edge, rear[0] + (dx / n) * ring)) - at[0], rear[1] + (dy / n) * ring - at[1], 0]);
+}
+
+/** TIP_MORE_PX is how much longer than the nearest way a name's line may run to end at the middle of its
+ * body. */
+const TIP_MORE_PX = 60;
+
+/** tipLine returns the line from the nearest of a bent body's tips, the middles of its two long sides, to
+ * its name's box. near is the line from the body's nearest point, which leans toward an end where the body
+ * curves round the name, and stays where the name stands too far from the middle. */
+export function tipLine(tips: Pt[], b: Box, near: [Pt, Pt]): [Pt, Pt] {
+  const long = ([p, q]: [Pt, Pt]) => Math.hypot(q[0] - p[0], q[1] - p[1]);
+  const lines = tips.map((p) => leadLine(p, b, 0)).filter((l) => l !== null).sort((x, y) => long(x) - long(y));
+  return lines.length && long(lines[0]) <= long(near) + TIP_MORE_PX ? lines[0] : near;
+}
+
 /** trimLine returns a line with LEAD_GAP left at both ends, or null when it is too short to draw. */
 export function trimLine([p, q]: [Pt, Pt]): [Pt, Pt] | null {
   return leadLine(p, [q[0], q[1], q[0], q[1]], 0);

@@ -45,6 +45,11 @@ export interface SceneSide {
   name: string;
   /** The side's color as #rrggbb, which tints its era kit pieces. */
   color?: string;
+  /** Ribbon only, each as #rrggbb: the dark edge of its bodies, the light line on the side they face,
+   * and the second tone of a body of companies. Each has a shade of color without one. */
+  edge?: string;
+  light?: string;
+  second?: string;
 }
 
 /** The terrain a scene is drawn on. */
@@ -223,9 +228,14 @@ export interface Cited {
   ruling?: string;
 }
 
-/** The line era's kinds, which Gettysburg proved, and mass: an army that fights as one loose body
- * with no ranks. */
-export type LineKind = 'foot' | 'horse' | 'guns' | 'staff' | 'mass';
+/** The line era's kinds, which Gettysburg proved, mass: an army that fights as one loose body with no
+ * ranks, and ribbon: one that fights shoulder to shoulder and whose front bends. */
+export type LineKind = 'foot' | 'horse' | 'guns' | 'staff' | 'mass' | 'ribbon';
+/** What a ribbon shows inside its edge: the files of a close body, companies in two tones, or a solid
+ * body in three parts. */
+export type RibbonGrain = 'files' | 'companies' | 'parts';
+/** The side of a ribbon that its light line shows on, as it faces. */
+export type RibbonFace = 'front' | 'left' | 'right';
 /** The 1914 kit's kinds: companies as small bars, armor and trucks, landing craft, warships, strongpoints
  * as their casemates, pillboxes, and pits, and obstacle belts as rows of obstacles. */
 export type KitKind = 'company' | 'armor' | 'craft' | 'warship' | 'strongpoint' | 'obstacles';
@@ -277,6 +287,8 @@ export interface Piece {
   /** figures is how many people a mass draws one by one, for a few seen far off. The number and the
    * room they stand in are ours, so it has no strength. */
   figures?: number;
+  /** grain is what a ribbon shows inside its edge. */
+  grain?: RibbonGrain;
 }
 
 /** A window in which a piece fights, wavers, breaks, surrenders, burns, or is pinned. States overlap: fight
@@ -328,6 +340,14 @@ export interface Key extends Cited {
   /** Mass only: how far the body has come apart, from 0, one close body, to 1, people spread over the
    * ground round whoever still holds out among them. */
   loose?: number;
+  /** Ribbon only: seven points of its front from its right end to its left as it faces, each as meters
+   * along the front and meters ahead of its place. */
+  front?: [number, number][];
+  /** Ribbon only: how deep the body is behind each of those points, in meters. */
+  depths?: number[];
+  /** Ribbon only: the side it faces the enemy with. It defaults to front. A new side's light line comes
+   * up over the 1.5 s before the key. */
+  faces?: RibbonFace;
 }
 
 /** A fixed work on the ground. */

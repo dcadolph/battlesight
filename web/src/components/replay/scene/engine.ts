@@ -129,15 +129,12 @@ interface Placed {
   depth: number;
 }
 
-/** placeAt eases the piece between the keys around t. */
-export function placeAt(f: Frame, keys: Key[], t: number): Placed {
-  const flat = (k: Key): Placed => {
-    const [x, y] = toXY(f, [k.lat, k.lon]);
-    return { x, y, face: k.face, len: k.len, depth: k.depth };
-  };
-  if (t <= keys[0].t) return flat(keys[0]);
+/** legAt returns the keys around t and how far a piece has gone from a to b, eased as b asks. Before the
+ * first key and after the last, a and b are that one key. */
+export function legAt(keys: Key[], t: number): { a: Key; b: Key; u: number } {
   const last = keys[keys.length - 1];
-  if (t >= last.t) return flat(last);
+  if (t <= keys[0].t) return { a: keys[0], b: keys[0], u: 0 };
+  if (t >= last.t) return { a: last, b: last, u: 0 };
   let i = 1;
   while (keys[i].t < t) i++;
   const a = keys[i - 1], b = keys[i];
@@ -149,6 +146,16 @@ export function placeAt(f: Frame, keys: Key[], t: number): Placed {
     case 'march':
       u = Math.min(1, u * (MARCH_START_SHARE + (1 - MARCH_START_SHARE) * Math.min(1, (t - a.t) / MARCH_START_MS)));
       break;
+  }
+  return { a, b, u };
+}
+
+/** placeAt eases the piece between the keys around t. */
+export function placeAt(f: Frame, keys: Key[], t: number): Placed {
+  const { a, b, u } = legAt(keys, t);
+  if (a === b) {
+    const [x, y] = toXY(f, [a.lat, a.lon]);
+    return { x, y, face: a.face, len: a.len, depth: a.depth };
   }
   const [ax, ay] = toXY(f, [a.lat, a.lon]), [bx, by] = toXY(f, [b.lat, b.lon]);
   let x = lerp(ax, bx, u), y = lerp(ay, by, u), face = lerp(a.face, b.face, u);

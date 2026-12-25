@@ -105,8 +105,9 @@ const MOVE_MS_MAX = 3000;
 const MOVE_SHARE = 0.5;
 // FADE_MS is how long a piece takes to appear or leave.
 const FADE_MS = 600;
-// ClassKind is a kind a compiled piece may have. No type of unit makes a mass, which needs a strength.
-type ClassKind = Exclude<LineKind, 'mass'>;
+// ClassKind is a kind a compiled piece may have. No type of unit makes a mass, which needs a strength,
+// or a ribbon, which needs the points of its front.
+type ClassKind = Exclude<LineKind, 'mass' | 'ribbon'>;
 // FRONTAGE_M is each kind's class frontage at strength 3, in meters. No row gives a frontage, so
 // every compiled piece is sized by class.
 const FRONTAGE_M: Record<ClassKind, number> = { foot: 700, horse: 450, guns: 260, staff: 140 };

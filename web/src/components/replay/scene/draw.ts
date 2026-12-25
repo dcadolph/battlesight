@@ -16,13 +16,14 @@ import { HIDDEN, isSaid, SAID_PLACE_RANK, SAID_RANK, SAID_TOWN_RANK, UNIT_RANK, 
 import type { Cand, PlanItem } from './lookahead';
 import { drawFigure } from './draw-loose';
 import { drawFigures, drawMass, figuresAt, holdsName, MASS_EDGE, MASS_NAME_INK, nameBehind } from './draw-mass';
+import { drawRibbon, nameUnder, ribbonInk } from './draw-ribbon';
 import { clipLine, drawKitEffects, drawKitMovers, drawKitWorks } from './draw-kit';
 import type { JoinedMarks, KitFrame } from './draw-kit';
 import { alphaAt, clamp, frameOf, groundOf, gunNow, hash, io, keepsName, lerp, litAt, pieceAt, seg, sentenceAt, spring, toLatLon, toXY, windowAlpha } from './engine';
 import type { Frame, PieceAt } from './engine';
 import { NAME_HALO, nameHalo } from './ground';
 import { isKit, kitSize } from './kit';
-import { bandSpots, besideShift, boxSpots, cornerSpots, coveredShare, handedFrom, inFrame, inPoly, labelTries, LEAD_HOLD_MS, leadLine, leadSpots, lineGap, markSpots, type NameSpot, nearestOn, OWN_SHARE, OWN_SHARE_LIVE, pathHitsBox, PLACE_SPOTS, placeSpots, ptsBox, readsOwn, RETURN_MS, sameSpot, segHitsBox, segHitsPoly, segsCross, shownShift, type Stand, STAND_PX, standOf, struck, takeSpot, trimLine, type UnitMark, wholeNames } from './leads';
+import { bandSpots, behindSpots, besideShift, boxSpots, cornerSpots, coveredShare, handedFrom, inFrame, inPoly, labelTries, LEAD_HOLD_MS, leadLine, leadSpots, lineGap, markSpots, type NameSpot, nearestOn, OWN_SHARE, OWN_SHARE_LIVE, pathHitsBox, PLACE_SPOTS, placeSpots, ptsBox, readsOwn, RETURN_MS, sameSpot, segHitsBox, segHitsPoly, segsCross, shownShift, type Stand, STAND_PX, standOf, struck, takeSpot, tipLine, trimLine, type UnitMark, wholeNames } from './leads';
 import { FRAYED, looseAt } from './loose';
 import { massAt, massPoints } from './mass';
 import { musketDots } from './musket';
@@ -32,6 +33,7 @@ import type { Project } from './project';
 import { gravesPerStone, isPlot, plotAt, plotFarAlpha, plotGrowth, plotScaleAlpha, raisedStones, stoneRows, wedgeOutline } from './plots';
 import { placePlotNames, turnAlpha } from './plotnames';
 import type { PlotNames } from './plotnames';
+import { middleOf, outlineOf, type RibbonAt, ribbonAt, SLICES } from './ribbon';
 import { rallyAt, routColors } from './rout';
 import { inWindows, nameSide, ownsName, routeAt, routeShown, routeTowns, sideOrder } from './route';
 import type { NameSide } from './route';
@@ -128,8 +130,9 @@ interface LabelOpts {
   group?: string;
   /** lead, when given, holds further spots tried after spots, each drawn with a thin line back to
    * x and y that starts from px out, so a key name with no room beside its piece still shows. With
-   * body set, the line runs to the nearest point of the unit's own mark instead. */
-  lead?: { spots: [number, number, number][]; from: number; body?: boolean };
+   * body set, the line runs to the nearest point of the unit's own mark instead, or to the nearest of
+   * tips where a bent body gives them. */
+  lead?: { spots: [number, number, number][]; from: number; body?: boolean; tips?: Pt[] };
   /** arms are the points a name for several batteries belongs to, the first of them first: a short
    * line runs from the name to each. The first always draws, and another only where it has room. */
   arms?: Pt[];
@@ -614,7 +617,9 @@ function unitOf(q: Queued): string | undefined {
 /** leadOf returns the line from a label's box back to its piece, or null when it is too close. */
 function leadOf(d: Drawer, q: Queued, b: Box): [Pt, Pt] | null {
   const own = q.o.owner ?? q.o.id, s = q.o.lead?.body && own !== undefined ? standOf(b, own, d.marks) : null;
-  return s ? trimLine(s.gap) : q.o.lead?.body ? null : leadLine([q.x, q.y], b, q.o.lead?.from ?? 0);
+  if (!s) return q.o.lead?.body ? null : leadLine([q.x, q.y], b, q.o.lead?.from ?? 0);
+  const near = trimLine(s.gap), tips = q.o.lead?.tips;
+  return near && tips ? tipLine(tips, b, near) : near;
 }
 
 /** LEAD_ID and TRY_ID are where the ids of leader spots and of line shifts start. SLIDE_ID is added
@@ -1816,6 +1821,14 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   d.heldGap = heldInk(d.ppm).casing / 2 + 1;
   // A loose group far off stands wider than its ground, and its name and its box go by that.
   for (const p of ch.pieces) if (p.figures) states.set(p.id, figuresAt(d, states.get(p.id)!));
+  // A ribbon stands where its front bends, not at its own place.
+  const ribbons = new Map<string, { at: RibbonAt; body: Outline }>();
+  for (const p of ch.pieces) {
+    if (p.kind !== 'ribbon') continue;
+    const at = ribbonAt(f, p, t), body = outlineOf(p, at, d);
+    ribbons.set(p.id, { at, body });
+    states.set(p.id, middleOf(f, body, states.get(p.id)!));
+  }
   drawHeldLines(d, L, ch, t, f, states, (side) => sideInk(scene, side));
   drawGround(d, L, ch, t, f);
   // Edge light: dim the ground a little away from the middle, under every piece and
@@ -1855,7 +1868,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
     const br = brokenAt(p), wa = br !== undefined && t > br ? lerp(0.34, 0.13, seg(t, br, br + 1500)) : 0.34;
     const [walked] = d.cut([s, [hx, hy]]);
     if (!walked) continue;
-    const [a0, a1] = walked, gr = g.createLinearGradient(a0[0], a0[1], a1[0], a1[1]), rgb = p.kind === 'mass' ? sideInk(scene, p.side).join(',') : routColors(p.side).wake;
+    const [a0, a1] = walked, gr = g.createLinearGradient(a0[0], a0[1], a1[0], a1[1]), rgb = p.kind === 'mass' || p.kind === 'ribbon' ? sideInk(scene, p.side).join(',') : routColors(p.side).wake;
     gr.addColorStop(0, `rgba(${rgb},0)`); gr.addColorStop(0.3, `rgba(${rgb},${wa * 0.45})`); gr.addColorStop(1, `rgba(${rgb},${wa})`);
     const dx = hx - s[0], dy = hy - s[1], len = Math.hypot(dx, dy), nx = -dy / len, ny = dx / len, L0 = k0.len;
     g.fillStyle = gr;
@@ -1923,7 +1936,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
       if (age < 0 || age > 4200) continue;
       const s0 = pieceAt(f, ch, p, born), u = hash(k * 3 + i) - 0.5, a = (s0.face * Math.PI) / 180, back = s0.depth / 2 + (age / 1000) * 22;
       const [px, py] = d.P(s0.x - Math.cos(a) * back - Math.sin(a) * u * s0.len, s0.y - Math.sin(a) * back + Math.cos(a) * u * s0.len);
-      g.fillStyle = p.kind === 'mass' ? `rgba(${sideInk(scene, p.side).join(',')},${0.85 * (1 - age / 4200)})` : p.side === 'u' ? `rgba(63,125,232,${0.85 * (1 - age / 4200)})` : `rgba(196,70,56,${0.85 * (1 - age / 4200)})`;
+      g.fillStyle = p.kind === 'mass' || p.kind === 'ribbon' ? `rgba(${sideInk(scene, p.side).join(',')},${0.85 * (1 - age / 4200)})` : p.side === 'u' ? `rgba(63,125,232,${0.85 * (1 - age / 4200)})` : `rgba(196,70,56,${0.85 * (1 - age / 4200)})`;
       g.beginPath(); g.arc(px, py, d.phone ? 1.8 : 2.4, 0, 7); g.fill();
     }
   });
@@ -1959,6 +1972,14 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
       const foes = loose > 0 ? line.filter((q) => q.side !== p.side && q.kind !== 'mass').map((q) => { const s = states.get(q.id)!; return { ...s, hold: s.alpha }; }) : [];
       drawMass(d, pts, st, m, { ink: st.surrendered ? [196, 190, 182] : sideInk(scene, p.side), alpha: st.broken ? al * 0.85 : al, soft: !!p.soft, seed: k, over: masses, loose, foes }, t);
       if (rally > 0) d.edge(pts.front, `rgba(255,255,255,${al * rally})`, 3);
+      continue;
+    }
+    const ribbon = ribbons.get(p.id);
+    if (ribbon) {
+      d.note([...ribbon.body.front, ...ribbon.body.rear.slice().reverse()], p.side, al);
+      drawRibbon(d, p, ribbon.at, ribbon.body, { ink: ribbonInk(scene.sides[p.side], sideInk(scene, p.side), !!st.surrendered), alpha: st.broken ? al * 0.85 : al, seed: k }, t);
+      d.light(ribbon.body, al * lit);
+      if (rally > 0) d.edge(ribbon.body.front, `rgba(255,255,255,${al * rally})`, 3);
       continue;
     }
     if (p.side === 'u' && !st.broken && !st.surrendered) {
@@ -2046,8 +2067,8 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   // Musketry: smoke along each engaged front away from a wall, carbines thinner than rifles. Of
   // the kit, companies, works, and armor fire this way.
   ch.pieces.forEach((p, n) => {
-    // A mass fights hand to hand, so only the fire its scene cites raises smoke.
-    if (atWall(p) || p.kind === 'mass' || p.kind === 'craft' || p.kind === 'warship' || p.kind === 'obstacles') return;
+    // A mass and a ribbon fight hand to hand, so only the fire its scene cites raises smoke.
+    if (atWall(p) || p.kind === 'mass' || p.kind === 'ribbon' || p.kind === 'craft' || p.kind === 'warship' || p.kind === 'obstacles') return;
     const horse = p.kind === 'horse';
     for (const s of p.states ?? []) {
       if (s.kind !== 'fight') continue;
@@ -2138,8 +2159,8 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
     if (!p.name) continue;
     const st = states.get(p.id)!, al = st.alpha * windowAlpha(p.named ?? [], t, 500, ch.endMs);
     if (al <= 0.02 || !keepsName(p, t)) continue;
-    const a = (st.face * Math.PI) / 180, back = st.depth / 2 + 46, tag = p.kind === 'mass' ? d.labelBox(p.name, 0, 0, {}) : null;
-    const [x, y] = tag ? nameBehind(d, st, tag[2] - tag[0], tag[3] - tag[1]) : d.P(st.x - Math.cos(a) * back, st.y - Math.sin(a) * back);
+    const a = (st.face * Math.PI) / 180, back = st.depth / 2 + 46, bend = ribbons.get(p.id), tag = p.kind === 'mass' || bend ? d.labelBox(p.name, 0, 0, {}) : null;
+    const [x, y] = tag ? (bend ? nameUnder(d, bend.body, st, tag[2] - tag[0], tag[3] - tag[1]) : nameBehind(d, st, tag[2] - tag[0], tag[3] - tag[1])) : d.P(st.x - Math.cos(a) * back, st.y - Math.sin(a) * back);
     // With no room behind the body, or another unit nearer, it stands farther off on a short line.
     const mid = d.P(st.x, st.y);
     // A mass big enough on screen holds its name in its middle. A smaller one is named as a line is.
@@ -2149,8 +2170,9 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
       continue;
     }
     const hx = (Math.sin(a) * st.len) / 2, hy = (-Math.cos(a) * st.len) / 2;
-    const spots = bandSpots(d.P(st.x - hx, st.y - hy), d.P(st.x + hx, st.y + hy), [x, y], (st.depth * d.ppm) / 2, [x, y]);
-    L.add(d, p.name, x, y, { alpha: al, owner: p.id, gone: !inFrame(mid, W, H, panels), lead: { spots, from: 0, body: true } }, said?.has(p.name) ? SAID_RANK : UNIT_RANK);
+    const spots = bandSpots(d.P(st.x - hx, st.y - hy), d.P(st.x + hx, st.y + hy), [x, y], (st.depth * d.ppm) / 2, [x, y]), tips = bend && [bend.body.front, bend.body.rear].map((side) => d.P(...side[SLICES / 2]));
+    if (tips && tag) spots.unshift(...behindSpots(tips[0], tips[1], tag[2] - tag[0], W, [x, y]));
+    L.add(d, p.name, x, y, { alpha: al, owner: p.id, gone: !inFrame(mid, W, H, panels), lead: { spots, from: 0, body: true, tips } }, said?.has(p.name) ? SAID_RANK : UNIT_RANK);
   }
 
   nameGroups(d, L, ch, t, said, panels);

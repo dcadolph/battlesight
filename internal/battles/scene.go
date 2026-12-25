@@ -127,6 +127,12 @@ type SceneSide struct {
 	Name string `json:"name"`
 	// Color is the side's color as #rrggbb, which tints its era kit pieces.
 	Color string `json:"color,omitempty"`
+	// Edge is the dark edge of the side's ribbons as #rrggbb, or empty for a dark shade of its color.
+	Edge string `json:"edge,omitempty"`
+	// Light is the line on the side its ribbons face as #rrggbb, or empty for a pale shade.
+	Light string `json:"light,omitempty"`
+	// Second is the second tone of a ribbon of companies as #rrggbb, or empty for a lighter shade.
+	Second string `json:"second,omitempty"`
 }
 
 // Chapter is one playable chapter of a scene.
@@ -226,8 +232,8 @@ type Piece struct {
 	// Side is the side key.
 	Side string `json:"side"`
 	// Kind is foot, horse, guns, or staff for the line era, mass for an army that fights as one
-	// loose body with no ranks, or company, armor, craft, warship, strongpoint, or obstacles for
-	// the 1914 kit.
+	// loose body with no ranks, ribbon for a body that fights shoulder to shoulder and whose front
+	// bends, or company, armor, craft, warship, strongpoint, or obstacles for the 1914 kit.
 	Kind string `json:"kind"`
 	// Sized is class when no row gives a frontage, row when one does, or figure for one person drawn
 	// as one figure at a fixed size on the screen.
@@ -241,7 +247,7 @@ type Piece struct {
 	// Named holds the windows when the piece's name shows: [from, to], or [from, to, in, out]
 	// with its own fade lengths in ms. A window without them fades 500 ms each way.
 	Named [][]int `json:"named,omitempty"`
-	// Lit holds the windows as [from, to] when a foot or horse body's edge draws bright, while the
+	// Lit holds the windows as [from, to] when a foot, horse, or ribbon's edge draws bright, while the
 	// words speak of it among others.
 	Lit [][2]int `json:"lit,omitempty"`
 	// Wake reports that the piece trails a wake from its first key to its body.
@@ -269,6 +275,9 @@ type Piece struct {
 	// Figures is how many people a mass draws one by one, for a few seen far off. The number and the
 	// room they stand in are ours, so it has no strength.
 	Figures int `json:"figures,omitempty"`
+	// Grain is what a ribbon shows inside its edge: files for a close body, companies for companies
+	// in two tones, or parts for a solid body in three.
+	Grain string `json:"grain,omitempty"`
 }
 
 // Key is a piece's place at one time.
@@ -295,6 +304,13 @@ type Key struct {
 	// Loose is how far a mass has come apart, from 0, one close body, to 1, people spread over the
 	// ground round whoever still holds out among them.
 	Loose float64 `json:"loose,omitempty"`
+	// Front holds the seven points of a ribbon's front from its right end to its left as it faces,
+	// each as meters along the front and meters ahead of the key's place.
+	Front [][2]float64 `json:"front,omitempty"`
+	// Depths holds how deep a ribbon is behind each of those points, in meters.
+	Depths []float64 `json:"depths,omitempty"`
+	// Faces is the side a ribbon meets the enemy with: front, left, or right. It is front when empty.
+	Faces string `json:"faces,omitempty"`
 	// Row is the source row the key is read from.
 	Row string `json:"row,omitempty"`
 	// Ruling is the owner ruling that set the key when no row does.

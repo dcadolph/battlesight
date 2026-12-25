@@ -4476,6 +4476,21 @@
               70500
             ]
           ]
+        },
+        {
+          "id": "ny-charge",
+          "name": "New York regiments",
+          "pieces": [
+            "ny"
+          ],
+          "named": [
+            [
+              52600,
+              54250,
+              400,
+              250
+            ]
+          ]
         }
       ],
       "fixtures": [
@@ -4497,7 +4512,13 @@
             ]
           ],
           "label": "Railroad cut",
-          "row": "f-railroad-cut"
+          "row": "f-railroad-cut",
+          "labels": [
+            [
+              0,
+              51500
+            ]
+          ]
         },
         {
           "id": "seminary",
@@ -4517,17 +4538,51 @@
             -77.2513364
           ],
           "label": "McPherson barn",
-          "row": "f-mcpherson-barn"
+          "row": "f-mcpherson-barn",
+          "labels": [
+            [
+              0,
+              50700
+            ],
+            [
+              58500,
+              74500
+            ]
+          ]
         },
         {
           "id": "herbst",
           "kind": "label",
           "at": [
-            39.8350701,
-            -77.2520515
+            39.833477,
+            -77.251789
           ],
           "label": "Herbst Woods",
-          "row": "f-herbst-woods"
+          "row": "f-herbst-woods",
+          "wideAt": [
+            39.8350701,
+            -77.2520515
+          ]
+        },
+        {
+          "id": "cut-name",
+          "kind": "label",
+          "at": [
+            39.837657,
+            -77.245729
+          ],
+          "wideAt": [
+            39.838241,
+            -77.247798
+          ],
+          "label": "Railroad cut",
+          "row": "f-railroad-cut",
+          "labels": [
+            [
+              52900,
+              62600
+            ]
+          ]
         }
       ],
       "names": [
@@ -4590,8 +4645,8 @@
             -77.249
           ],
           "at": [
-            39.8336,
-            -77.2499
+            39.8316,
+            -77.2501
           ],
           "text": "McPherson's Ridge",
           "labels": [
@@ -4698,8 +4753,8 @@
             -77.258
           ],
           "at": [
-            39.8318,
-            -77.2569
+            39.8311,
+            -77.2574
           ],
           "text": "Willoughby Run"
         },

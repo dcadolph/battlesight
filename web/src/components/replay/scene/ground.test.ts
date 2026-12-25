@@ -6,9 +6,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { FLOOR_SLACK_M, addPeriodLayers, applyTerrain, floorBounds, groundKey, groundStyle, levelAltitude, NAME_HALO, nameHalo, nearOnly, redrawGround } from './ground.ts';
+import { CRAG_SOURCE, EVEN_SOURCE, FLOOR_SLACK_M, addPeriodLayers, applyTerrain, evenGround, floorBounds, groundKey, groundStyle, levelAltitude, NAME_HALO, nameHalo, nearOnly, redrawGround } from './ground.ts';
 import type { MinMax, PeriodBundle } from './ground.ts';
 import { cragBox } from './heights.ts';
+import { evenRelief } from './relief.ts';
 import type { Crag } from './types';
 
 // The period patterns paint on a canvas, so a context that takes any call stands in for one.
@@ -150,13 +151,19 @@ test('close grass softens the relief and lies over the hill, under its crest and
   const style = groundStyle(grass, undefined, 'http://x/rivers.geojson'), ids = style.layers.map((l) => l.id), at = ids.indexOf('grass');
   assert.ok(at > ids.indexOf('crag-shade') && at < ids.indexOf('crag-crest') && at < ids.indexOf('river-case'));
   const relief = (style.layers.find((l) => l.id === 'shade') as unknown as { paint: Record<string, unknown[]> }).paint['hillshade-exaggeration'];
-  assert.deepEqual([relief[3], relief[4], relief[5]], [14.4, 1, 15]);
-  assert.ok((relief[6] as number) < 1);
+  const strength = (zoom: number) => (relief[relief.indexOf(zoom) + 1] as number) / evenRelief(zoom);
+  assert.ok(Math.abs(strength(14) - 1) < 1e-9 && Math.abs(strength(14.4) - 1) < 1e-9);
+  assert.ok(strength(15) < 1);
   // The hill's own shade lightens over the same zooms, since the field round it does.
   const shade = (style.layers.find((l) => l.id === 'crag-shade') as unknown as { paint: Record<string, unknown[]> }).paint['hillshade-shadow-color'], alpha = (k: number) => Number(/([\d.]+)\)$/.exec((shade[k] as [string, string[]])[1][0])?.[1]);
   assert.deepEqual([shade[3], shade[5]], [14.4, 15]);
   assert.ok(alpha(6) < alpha(4));
   assert.ok(!groundStyle(g).layers.some((l) => l.id === 'grass') && !groundStyle(g).sources.grass);
+  // Only a ground with grass reads the evened heights, at the depth the others read theirs.
+  const shadeOf = (of: typeof g) => (groundStyle(of).layers.find((l) => l.id === 'shade') as { source: string }).source;
+  assert.deepEqual([shadeOf(g), shadeOf(grass)], ['dem2', EVEN_SOURCE]);
+  assert.ok(!groundStyle(g).sources[EVEN_SOURCE]);
+  assert.deepEqual(style.sources[EVEN_SOURCE], style.sources.dem2);
   assert.notEqual(groundKey(g), groundKey(grass));
 });
 
@@ -236,4 +243,27 @@ test('a period line stays out of a far view and comes in at its own strength', (
   assert.deepEqual(bare.paint['line-opacity'], ['interpolate', ['linear'], ['zoom'], 11, 0, 12.5, 1]);
   const fill = { id: 'water', type: 'fill', source: 'p-stmpy63' } as const;
   assert.equal(nearOnly(fill), fill);
+});
+
+test("a grass ground's height tiles are read at one zoom, evened as they come, and drawn again with their neighbors", () => {
+  const hears: Record<string, (e?: unknown) => void> = {}, source: { calculateTileZoom?: (middle: number) => number } = {}, freed: unknown[] = [];
+  const heights = () => ({ dim: 2, stride: 4, data: new Uint32Array(16), redFactor: 256, greenFactor: 1, blueFactor: 1 / 256, baseShift: 32768, backfillBorder: () => {} });
+  const tile = (x: number) => ({ tileID: { overscaledZ: 13, canonical: { z: 13, x, y: 5 } }, dem: heights(), neighboringTiles: { a: {} } });
+  const a = tile(4), b = tile(5), other = tile(6);
+  evenGround({
+    on: (name: string, f: (e?: unknown) => void) => { hears[name] = f; },
+    getSource: (id: string) => (id === EVEN_SOURCE ? source : undefined),
+    transform: { width: 390, height: 844 },
+    style: { tileManagers: { [EVEN_SOURCE]: { getTileByID: () => a } } },
+    terrain: { tileManager: { freeRtt: (id: unknown) => freed.push(id) } },
+  } as never);
+  hears['style.load']();
+  assert.ok(Math.abs(source.calculateTileZoom!(13) - 13) <= 0.5);
+  for (const [sourceId, t] of [[EVEN_SOURCE, a], [EVEN_SOURCE, b], ['dem2', other], [EVEN_SOURCE, undefined]]) hears.sourcedata({ sourceId, tile: t });
+  assert.deepEqual([a.dem.redFactor === b.dem.redFactor, a.dem.redFactor !== 256, other.dem.redFactor], [true, true, 256]);
+  assert.deepEqual(freed, [a.tileID]);
+  // The crag's own tiles keep their relief, since its hill is shaded apart from the field.
+  const crag = tile(7);
+  hears.sourcedata({ sourceId: CRAG_SOURCE, tile: crag });
+  assert.equal(crag.dem.redFactor, 256);
 });

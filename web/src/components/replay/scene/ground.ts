@@ -8,6 +8,8 @@ import type { ExpressionSpecification, LayerSpecification, StyleSpecification } 
 import { clamp, lerp } from './engine.ts';
 import { GRASS_PROTOCOL } from './grass.ts';
 import { cragBox, SKIRT_M } from './heights.ts';
+import { evenRelief, evenTile, evenZoom } from './relief.ts';
+import type { ReliefTile } from './relief.ts';
 import type { Crag, HeightRamp, SceneGround } from './types';
 
 /** The ramp from the field's low ground to its high ground. */
@@ -171,11 +173,32 @@ function grassLayer(): LayerSpecification {
   };
 }
 
-/** groundShade is a ground's own hillshade, fainter in a quiet far view and under close grass. */
+/** EVEN_SOURCE is the height source a grass ground's hillshade reads. Its tiles are evened as they arrive,
+ * so their edges do not show. The other grounds keep the hillshade they were drawn with. */
+export const EVEN_SOURCE = 'dem-even';
+
+/** EVEN_Z are the zooms over which the share an evened hillshade shows still changes. */
+const EVEN_Z: [number, number] = [8, 14];
+
+/** evenStops are the zooms and strengths of an evened hillshade: the strength asked for by stops, times
+ * the share of the tiles' relief each zoom shows, read every quarter zoom. */
+function evenStops(stops: number[]): number[] {
+  const at = (z: number) => {
+    const i = stops.findIndex((v, k) => k % 2 === 0 && v >= z);
+    if (i <= 0) return stops[i === 0 ? 1 : stops.length - 1];
+    return lerp(stops[i - 1], stops[i + 1], (z - stops[i - 2]) / (stops[i] - stops[i - 2]));
+  };
+  const zooms = new Set(stops.filter((_, k) => k % 2 === 0));
+  for (let z = EVEN_Z[0]; z <= EVEN_Z[1]; z += 0.25) zooms.add(z);
+  return [...zooms].sort((a, b) => a - b).flatMap((z) => [z, at(z) * evenRelief(z)]);
+}
+
+/** groundShade is a ground's own hillshade, fainter in a quiet far view and under close grass. Under grass
+ * its height tiles are evened. */
 function groundShade(g: SceneGround, turn: number): LayerSpecification {
-  const shade = shadeLayer(turn);
+  const shade = shadeLayer(turn, 'shade', g.grass ? EVEN_SOURCE : 'dem2');
   const stops = [...(g.quietFar ? [WIDE_FADE_Z[0], QUIET_SHADE, WIDE_FADE_Z[1], 1] : []), ...(g.grass ? [GRASS_Z[0], 1, GRASS_Z[1], GRASS_SHADE] : [])];
-  return stops.length ? { ...shade, paint: { ...shade.paint, 'hillshade-exaggeration': ['interpolate', ['linear'], ['zoom'], ...stops] } } as LayerSpecification : shade;
+  return stops.length ? { ...shade, paint: { ...shade.paint, 'hillshade-exaggeration': ['interpolate', ['linear'], ['zoom'], ...(g.grass ? evenStops(stops) : stops)] } } as LayerSpecification : shade;
 }
 
 /** CRAG_SOURCE is the height source that holds a ground's crag alone, and CRAG_FADE_Z the zooms between
@@ -295,7 +318,7 @@ export function groundStyle(ground: SceneGround, heights?: string, rivers?: stri
         : { dem: dem(), dem2: dem(coast ? COAST_MAXZOOM : 15), [TERRAIN_SOURCE]: dem() }),
       ...(rivers ? { rivers: { type: 'geojson', data: rivers } as const } : {}),
       ...(ground.crag ? cragSources(ground.crag, heights ? HEIGHTS_MAXZOOM : 15, heights) : {}),
-      ...(ground.grass ? { grass: { type: 'raster', tiles: [`${GRASS_PROTOCOL}://{z}/{x}/{y}`], tileSize: 256, minzoom: GRASS_TILE_Z, maxzoom: GRASS_TILE_Z } as const } : {}),
+      ...(ground.grass ? { [EVEN_SOURCE]: dem(heights ? HEIGHTS_MAXZOOM : coast ? COAST_MAXZOOM : 15, heights), grass: { type: 'raster', tiles: [`${GRASS_PROTOCOL}://{z}/{x}/{y}`], tileSize: 256, minzoom: GRASS_TILE_Z, maxzoom: GRASS_TILE_Z } as const } : {}),
     },
     layers: [
       { id: 'bg', type: 'background', paint: { 'background-color': '#33452a' } },
@@ -675,6 +698,30 @@ export function applyTerrain(map: maplibregl.Map, overhead: boolean, floor = tru
     t.getMinMaxElevation = floorBounds(t.getMinMaxElevation.bind(t));
     floored.add(t);
   }
+}
+
+/** GroundTiles is the part of the map that keeps its height tiles, and the pictures of its ground. */
+interface GroundTiles {
+  style?: { tileManagers?: Record<string, { getTileByID: (key: string) => ReliefTile | undefined }> };
+  terrain?: { tileManager?: { freeRtt?: (id: ReliefTile['tileID']) => void } } | null;
+  transform: { width: number; height: number };
+}
+
+/** evenGround evens the height tiles of a map's hillshades as they arrive, and reads a grass ground's at
+ * one zoom, near and far alike. It holds through a change of ground, and leaves alone a ground with neither
+ * grass nor a crag. */
+export function evenGround(map: maplibregl.Map): void {
+  const inner = map as unknown as GroundTiles;
+  map.on('style.load', () => {
+    const s = map.getSource(EVEN_SOURCE);
+    if (s) s.calculateTileZoom = (middle) => evenZoom(middle, inner.transform.width, inner.transform.height);
+  });
+  map.on('sourcedata', (e) => {
+    if (!e.tile || (e.sourceId !== EVEN_SOURCE && e.sourceId !== CRAG_SOURCE)) return;
+    const joined = evenTile(e.tile as ReliefTile, e.sourceId === EVEN_SOURCE, (key) => inner.style?.tileManagers?.[e.sourceId]?.getTileByID(key));
+    // The map draws the new tile's ground again, but not the ground of the tiles its arrival changed.
+    for (const t of joined) inner.terrain?.tileManager?.freeRtt?.(t.tileID);
+  });
 }
 
 /** GROUND_STEPS is how many times in one zoom level the kept ground tiles are drawn again. */

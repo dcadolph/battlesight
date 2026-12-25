@@ -26,7 +26,7 @@ export const RIM_PX = 256;
 /** kindOf names what a manager's tiles depend on, so managers of one kind share one reading. */
 function kindOf(m: Tiles): string {
   const s = m._source;
-  return [s.type, m.usedForTerrain ? m.tileSize : s.tileSize, s.minzoom, s.maxzoom, m.usedForTerrain].join('|');
+  return [s.type, m.usedForTerrain ? m.tileSize : s.tileSize, s.minzoom, s.maxzoom, m.usedForTerrain, !!s.calculateTileZoom].join('|');
 }
 
 /** Reading holds the tiles a camera needs, by the kind of manager and then by tile. */

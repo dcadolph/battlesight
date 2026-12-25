@@ -42,7 +42,7 @@ import { namedPeople, scrollToShow, spokenAt } from './people';
 import type { Named } from './people';
 import { reachStop, seek } from './seek';
 import FarCard from './FarCard';
-import { addPeriodLayers, applyTerrain, CRAG_SOURCE, groundKey, groundStyle, redrawGround, TERRAIN_EXAGGERATION, WARM_WASH } from './ground';
+import { addPeriodLayers, applyTerrain, CRAG_SOURCE, evenGround, groundKey, groundStyle, redrawGround, TERRAIN_EXAGGERATION, WARM_WASH } from './ground';
 import type { PeriodBundle } from './ground';
 import { registerGrass } from './grass';
 import { GroundAhead } from './groundahead';
@@ -751,6 +751,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
     resize();
     const ro = new ResizeObserver(resize);
     ro.observe(cv);
+    evenGround(map);
     map.on('load', () => {
       dressGround(map, g0);
       map.once('idle', () => {

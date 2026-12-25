@@ -771,6 +771,10 @@ func clip(s string) string {
 	return s
 }
 
+// ocrNames holds the file name an Internet Archive item gives its scan, by item id, where the two
+// differ.
+var ocrNames = map[string]string{"zuluwar1879": "ZuluWar1879"}
+
 // ocrURL returns the full text address of an Internet Archive item page, whose own page holds
 // the scan and not its text.
 func ocrURL(raw string) (string, bool) {
@@ -783,7 +787,11 @@ func ocrURL(raw string) (string, bool) {
 		return "", false
 	}
 	id := parts[1]
-	return "https://archive.org/download/" + id + "/" + id + "_djvu.txt", true
+	name, ok := ocrNames[id]
+	if !ok {
+		name = id
+	}
+	return "https://archive.org/download/" + id + "/" + name + "_djvu.txt", true
 }
 
 // osmElement names an OpenStreetMap node or way.

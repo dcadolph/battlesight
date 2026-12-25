@@ -22,7 +22,7 @@ import { alphaAt, clamp, frameOf, groundOf, gunNow, hash, io, keepsName, lerp, l
 import type { Frame, PieceAt } from './engine';
 import { NAME_HALO, nameHalo } from './ground';
 import { isKit, kitSize } from './kit';
-import { bandSpots, besideShift, boxSpots, cornerSpots, coveredShare, handedFrom, inFrame, inPoly, labelTries, LEAD_HOLD_MS, leadLine, leadSpots, lineGap, markSpots, type NameSpot, nearestOn, OWN_SHARE, OWN_SHARE_LIVE, pathHitsBox, PLACE_SPOTS, placeSpots, ptsBox, readsOwn, RETURN_MS, sameSpot, segHitsBox, segHitsPoly, segsCross, shownShift, type Stand, STAND_PX, standOf, struck, takeSpot, trimLine, type UnitMark, wholeNames, wideOr } from './leads';
+import { bandSpots, besideShift, boxSpots, cornerSpots, coveredShare, groupLead, handedFrom, inFrame, inPoly, labelTries, LEAD_HOLD_MS, leadLine, leadSpots, lineGap, markSpots, type NameSpot, nearestOn, OWN_SHARE, OWN_SHARE_LIVE, pathHitsBox, PLACE_SPOTS, placeSpots, ptsBox, readsOwn, RETURN_MS, sameSpot, segHitsBox, segHitsPoly, segsCross, shownShift, type Stand, STAND_PX, standOf, struck, takeSpot, trimLine, type UnitMark, wholeNames, wideOr } from './leads';
 import { FRAYED, looseAt } from './loose';
 import { massAt, massPoints } from './mass';
 import { musketDots } from './musket';
@@ -1737,8 +1737,6 @@ export function newFrameState(): FrameState {
  * how much farther out such a name stands, so each line has a length that reads. */
 const ARM_FROM_PX = 8;
 const ARM_ROOM_PX = 12;
-/** GROUP_FAR_PX is how much farther out a group's name stands on a line than beside its pieces. */
-const GROUP_FAR_PX = 34;
 
 /** INTENT_OUT_MS is how long a planned line and its label take to leave. */
 const INTENT_OUT_MS = 800;
@@ -1779,7 +1777,7 @@ function nameGroups(d: Drawer, L: LabelLayer, ch: Chapter, t: number, said: Set<
     // a tent.
     const spoken = !!said?.has(gr.name), sure = spoken && arms.length > 0;
     if (sure) spots.push(...cornerSpots(b));
-    L.add(d, gr.name, x, y, { id, as: `group-${was.id}|${was.name}`, alpha, avoid: true, soft: sure, gone: !seen, arms: arms.length ? arms : undefined, spots, lead: { spots: boxSpots(b, GROUP_FAR_PX), from: 0, body: true } }, spoken ? SAID_RANK : UNIT_RANK);
+    L.add(d, gr.name, x, y, { id, as: `group-${was.id}|${was.name}`, alpha, avoid: true, soft: sure, gone: !seen, arms: arms.length ? arms : undefined, spots, lead: groupLead(b, gr.near) }, spoken ? SAID_RANK : UNIT_RANK);
   }
 }
 

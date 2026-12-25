@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { bandSpots, besideShift, boxSpots, cornerSpots, coveredShare, GLIDE_MS, handedFrom, inFrame, inPoly, labelTries, LEAD_GAP, LEAD_RINGS, leadLine, leadSpots, lineGap, nearestOn, markGap, markSpots, pathHitsBox, PLACE_SPOTS, placeSpots, ptsBox, readsOwn, segHitsBox, segHitsPoly, segsCross, shownShift, standOf, struck, takeSpot, wholeNames, wideOr } from './leads.ts';
+import { bandSpots, besideShift, boxSpots, cornerSpots, coveredShare, GLIDE_MS, groupLead, handedFrom, inFrame, inPoly, labelTries, LEAD_GAP, LEAD_RINGS, leadLine, leadSpots, lineGap, nearestOn, markGap, markSpots, pathHitsBox, PLACE_SPOTS, placeSpots, ptsBox, readsOwn, segHitsBox, segHitsPoly, segsCross, shownShift, standOf, struck, takeSpot, wholeNames, wideOr } from './leads.ts';
 import type { Box, LabelTry, NameSpot, Pt, UnitMark } from './leads.ts';
 import type { GroupName } from './types.ts';
 
@@ -91,6 +91,13 @@ test('wideOr moves a name to its wide point on every screen but a phone', () => 
   assert.deepEqual(wideOr({ at, wideAt }, true), at);
   assert.deepEqual(wideOr({ at, wideAt }, false), wideAt);
   assert.deepEqual(wideOr({ at }, false), at);
+});
+
+test('groupLead sets a group name farther out on a line, and gives a near name no line', () => {
+  const b: Box = [0, 0, 40, 20], lead = groupLead(b);
+  assert.deepEqual(lead?.spots.length, boxSpots(b).length);
+  assert.ok(lead!.spots.every(([x, y], i) => Math.hypot(x, y) > Math.hypot(boxSpots(b)[i][0], boxSpots(b)[i][1])));
+  assert.equal(groupLead(b, true), undefined);
 });
 
 test('placeSpots tries a place name where labelTries does first, and around its point last', () => {

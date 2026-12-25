@@ -410,6 +410,15 @@ export function boxSpots(b: Box, out = 0): [number, number, number][] {
   return [[0, h, 0], [0, -h, 0], [side, 0, 1], [-side, 0, -1], [w, h, 0], [-w, h, 0], [w, -h, 0], [-w, -h, 0]];
 }
 
+/** GROUP_FAR_PX is how much farther out a group's name stands on a line than beside its pieces. */
+const GROUP_FAR_PX = 34;
+
+/** groupLead returns the spots a group's name takes at the end of a line to the box around its pieces,
+ * and none for a name that shows only right beside them. */
+export function groupLead(b: Box, near?: boolean): { spots: [number, number, number][]; from: number; body: true } | undefined {
+  return near ? undefined : { spots: boxSpots(b, GROUP_FAR_PX), from: 0, body: true };
+}
+
 /** CORNER_DROP_PX is how far past a box's top or bottom the middle line of a name off its corner is. */
 const CORNER_DROP_PX = 12;
 

@@ -235,7 +235,9 @@ battery, which has no name of its own. It may hold a single piece that has one, 
 body another name for a while, as a wing of the army goes by its place first and by its regiment
 later. Two groups may take turns to name one piece, so its name changes in place beside the body. With
 `"wideLabel": true` a group may hold a single piece that has none, which names that body on a desk and
-not on a phone. A group's window may set its own fades, as a unit's does.
+not on a phone. With `"near": true` a group's name shows only right beside its pieces, never at the
+end of a lead line, for a body whose line would set the name against another unit. A group's window
+may set its own fades, as a unit's does.
 
 A phone has room for about five names at once and a desk for nine. A place or a group with
 `"wideLabel": true` shows its name only on a screen wider than a phone, as a held line's does. A

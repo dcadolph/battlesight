@@ -5823,6 +5823,17 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
+       "t": 40000,
+       "lat": -28.344556,
+       "lon": 30.652263,
+       "face": 274,
+       "len": 600,
+       "depth": 167,
+       "row": "c-nokenke-circle-jail",
+       "ease": "linear",
+       "ruling": "The row gives the way and not the point. The point is ours."
+      },
+      {
        "t": 43000,
        "lat": -28.345902,
        "lon": 30.646424,
@@ -7724,9 +7735,9 @@
        "t": 46000,
        "lat": -28.355935,
        "lon": 30.653875,
-       "face": 20,
+       "face": 150,
        "len": 90,
-       "depth": 40,
+       "depth": 50,
        "row": "u-troopers-neck",
        "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
       }
@@ -7813,9 +7824,9 @@
        "t": 46000,
        "lat": -28.356969,
        "lon": 30.654284,
-       "face": 20,
+       "face": 150,
        "len": 90,
-       "depth": 40,
+       "depth": 50,
        "row": "c-carbineers-stand",
        "ruling": "The row has them ride back to the eastern slope of the Neck. The way is ours."
       }

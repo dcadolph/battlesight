@@ -5,7 +5,8 @@ import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { cragBox, cragURL, HEIGHT_SLACK_M, heightRange, mendedURL, mendHeights, MENDED_TILES, ownTile, parseCragURL, parseMendedURL, standAlone } from './heights.ts';
+import { cragBox, cragURL, HEIGHT_SLACK_M, heightRange, mendedURL, mendHeights, MENDED_TILES, ownTile, parseCragURL, parseMendedURL, SKIRT_M, standAlone } from './heights.ts';
+import type { Crag } from './types';
 
 /** tile returns Terrarium RGBA bytes for rows of heights. */
 function tile(rows: number[][]): Uint8ClampedArray {
@@ -93,16 +94,41 @@ test('a crag stands alone on flat ground at its foot', () => {
   // A tile four pixels wide and one tall at zoom 0, so each pixel is 90 degrees of longitude.
   const px = new Uint8ClampedArray(16), set = (i: number, m: number) => { px[i * 4] = (m + 32768) >> 8; px[i * 4 + 1] = (m + 32768) & 255; px[i * 4 + 3] = 255; };
   [1300, 1200, 1290, 1260].forEach((m, i) => set(i, m));
-  standAlone(px, 4, 1, [0, 0, 0], 1235, [-100, -10, 100, 10]);
+  standAlone(px, 4, 1, [0, 0, 0], { foot: 1235, line: [[-10, -100], [-10, 100], [10, 100], [10, -100], [-10, -100]], crest: [[-5, 0], [5, 0]] });
   const at = (i: number) => px[i * 4] * 256 + px[i * 4 + 1] + px[i * 4 + 2] / 256 - 32768;
-  // The first and last lie outside the box, and the second below the foot.
-  assert.deepEqual([0, 1, 2, 3].map(at), [1235, 1235, 1290, 1235]);
+  // The first and last lie outside the box, and the second below the foot. The third stands on the skirt
+  // and keeps its rise but for what its slope takes to come in from nothing.
+  assert.deepEqual([0, 1, 3].map(at), [1235, 1235, 1235]);
+  assert.ok(at(2) > 1235 + SKIRT_M + 38 && at(2) <= 1235 + SKIRT_M + 47, `${at(2)}`);
 });
 
-test('a crag address carries its foot, its box, and the mended address under it', () => {
-  const g = { low: 1130, high: 1330 }, crag = { foot: 1235, line: [[-28.35, 30.65], [-28.354, 30.654], [-28.35, 30.65]] as [number, number][] };
+test("a crag's shade comes in from flat ground with no step, and its crest stands highest", () => {
+  // A tile at zoom 15 over a hill 200 m across that rises 60 m from its foot to a round top.
+  const z = 15, n = 2 ** z, x = 19174, y = 19070, w = 256, m = 111320;
+  const lat = (Math.atan(Math.sinh(Math.PI * (1 - (2 * (y + 0.5)) / n))) * 180) / Math.PI, lon = ((x + 0.5) / n) * 360 - 180, wide = m * Math.cos((lat * Math.PI) / 180);
+  const ring = Array.from({ length: 33 }, (_, i): [number, number] => [lat + (100 / m) * Math.sin((i * Math.PI) / 16), lon + (100 / wide) * Math.cos((i * Math.PI) / 16)]);
+  const c = { foot: 1235, line: ring, crest: [[lat - 40 / m, lon], [lat + 40 / m, lon]] as [number, number][] };
+  const step = (360 / n / w) * wide, px = new Uint8ClampedArray(w * w * 4);
+  for (let i = 0; i < w * w; i++) {
+    const off = Math.hypot((i % w) + 0.5 - w / 2, Math.floor(i / w) + 0.5 - w / 2) * step, v = 1235 + 60 * (1 - (off / 100) ** 2) + 32768;
+    px.set([v >> 8, v & 255, (v % 1) * 256, 255], i * 4);
+  }
+  standAlone(px, w, w, [z, x, y], c);
+  const row = Array.from({ length: w }, (_, i) => { const k = ((w / 2) * w + i) * 4; return px[k] * 256 + px[k + 1] + px[k + 2] / 256 - 32768 - 1235; });
+  assert.equal(row[0], 0);
+  assert.ok(Math.abs(row.indexOf(Math.max(...row)) - w / 2) <= 1);
+  // The skirt is all but level, and the slope starts at less than half its own steepness, 5 m a pixel.
+  const foot = Math.round(w / 2 - 100 / step), climb = (i: number) => row[i] - row[i - 1];
+  for (let i = 1; i < foot; i++) assert.ok(Math.abs(climb(i)) < 0.15, `${i}: ${climb(i)}`);
+  assert.ok(climb(foot + 1) < 2.5, `${climb(foot + 1)}`);
+});
+
+test('a crag address carries its foot, its line, its crest, and the mended address under it', () => {
+  const g = { low: 1130, high: 1330 }, crag = { foot: 1235, line: [[-28.35, 30.65], [-28.354, 30.654], [-28.35, 30.65]], crest: [[-28.351, 30.651], [-28.352, 30.652]], row: 'hill' } as Crag;
   const url = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9586/9538.png';
-  assert.deepEqual(cragBox(crag), [30.65, -28.354, 30.654, -28.35]);
-  assert.deepEqual(parseCragURL(cragURL(url, g, crag)), { foot: 1235, box: [30.65, -28.354, 30.654, -28.35], url: mendedURL(url, g) });
+  assert.deepEqual(cragBox(crag, 0), [30.65, -28.354, 30.654, -28.35]);
+  const [west, south, east, north] = cragBox(crag);
+  assert.ok(west < 30.65 && south < -28.354 && east > 30.654 && north > -28.35);
+  assert.deepEqual(parseCragURL(cragURL(url, g, crag)), { foot: 1235, line: crag.line, crest: crag.crest, url: mendedURL(url, g) });
   assert.equal(parseCragURL(mendedURL(url, g)), null);
 });

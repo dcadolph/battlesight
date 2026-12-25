@@ -8,6 +8,8 @@ import { test } from 'node:test';
 
 import { FLOOR_SLACK_M, addPeriodLayers, applyTerrain, floorBounds, groundKey, groundStyle, levelAltitude, nearOnly, redrawGround } from './ground.ts';
 import type { MinMax, PeriodBundle } from './ground.ts';
+import { cragBox } from './heights.ts';
+import type { Crag } from './types';
 
 // The period patterns paint on a canvas, so a context that takes any call stands in for one.
 const anyCall = new Proxy({}, { get: () => () => ({}), set: () => true });
@@ -118,19 +120,25 @@ test('a wide ramp tints the far view over the field tint and is gone by the zoom
   assert.notEqual(groundKey(g), groundKey({ ...g, wide: { low: 125, high: 1500 } }));
 });
 
-test('a crag is shaded a second time from its own heights and takes a line around its foot', () => {
-  const crag = { foot: 1235, line: [[-28.35, 30.65], [-28.35, 30.654], [-28.354, 30.652], [-28.35, 30.65]] as [number, number][] };
+test('a crag takes a grass cover, bare rock, its own shade, and a lit crest, and no line around its foot', () => {
+  const crag = { foot: 1235, line: [[-28.35, 30.65], [-28.35, 30.654], [-28.354, 30.652], [-28.35, 30.65]], crest: [[-28.353, 30.652], [-28.351, 30.652]], row: 'hill' } as Crag;
   const g = { low: 1130, high: 1330, exaggeration: 1.8, credit: '', crag };
   const style = groundStyle(g);
-  assert.deepEqual(style.layers.map((l) => l.id), ['bg', 'tint', 'shade', 'crag-shade', 'crag-case', 'crag-line']);
-  const [shade, again] = [style.layers[2], style.layers[3]] as unknown as { paint: Record<string, unknown>; source: string }[];
+  assert.deepEqual(style.layers.map((l) => l.id), ['bg', 'tint', 'shade', 'crag-grass', 'crag-rock', 'crag-shade', 'crag-crest']);
+  const [shade, again] = [style.layers[2], style.layers[5]] as unknown as { paint: Record<string, unknown>; source: string }[];
   assert.deepEqual(again.paint['hillshade-illumination-direction'], shade.paint['hillshade-illumination-direction']);
-  assert.deepEqual(again.paint['hillshade-highlight-color'], shade.paint['hillshade-highlight-color']);
   assert.notDeepEqual(again.paint['hillshade-shadow-color'], shade.paint['hillshade-shadow-color']);
   assert.equal(again.source, 'crag');
-  assert.deepEqual((style.sources.crag as { bounds?: number[] }).bounds, [30.65, -28.354, 30.654, -28.35]);
+  assert.deepEqual((style.sources.crag as { bounds?: number[] }).bounds, cragBox(crag));
+  // The crest is one line, clear at both ends, and the cover is clear on the flat ground round the hill.
+  const line = (style.sources['crag-crest'] as unknown as { data: { geometry: { coordinates: number[][] } } }).data.geometry.coordinates;
+  assert.deepEqual(line, [[30.652, -28.353], [30.652, -28.351]]);
+  const crest = (style.layers[6] as unknown as { paint: Record<string, unknown[]> }).paint['line-gradient'], grass = (style.layers[3] as unknown as { paint: Record<string, unknown[]> }).paint['color-relief-color'];
+  for (const end of [crest[4], crest[crest.length - 1], grass[4]]) assert.match(String(end), /,0\)$/);
+  assert.equal(grass[3], 1235);
   assert.ok(!groundStyle({ ...g, crag: undefined }).sources.crag);
   assert.notEqual(groundKey(g), groundKey({ ...g, crag: undefined }));
+  assert.notEqual(groundKey(g), groundKey({ ...g, crag: { ...crag, crest: [[-28.353, 30.652], [-28.3515, 30.652]] } }));
 });
 
 test("a crag's second shading leaves the flat ground around it bare", () => {

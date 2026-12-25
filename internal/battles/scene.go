@@ -95,13 +95,15 @@ type SceneGround struct {
 	Crag *Crag `json:"crag,omitempty"`
 }
 
-// Crag is a steep hill set apart from the ground around it by one form line around its foot and
-// slopes shaded twice as strongly. Its height is not raised.
+// Crag is a steep hill set apart from the ground around it by a lit side and a shaded side that meet
+// at its crest. Its height is not raised.
 type Crag struct {
 	// Foot is the height of the foot in meters.
 	Foot float64 `json:"foot"`
 	// Line is the closed line the heights draw at the foot.
 	Line []LatLon `json:"line"`
+	// Crest is the high line of the hill in the heights, from end to end.
+	Crest []LatLon `json:"crest"`
 	// Row is the source row that names and places the hill.
 	Row string `json:"row"`
 }

@@ -59,29 +59,35 @@ func rulesOf(in SceneCheck) []string {
 	return rules
 }
 
-// TestValidateCrag checks a crag closes, stands on its ground's ramp, and cites a point inside it.
+// TestValidateCrag checks a crag closes, stands on its ground's ramp, keeps its crest inside its line,
+// and cites a point inside it.
 func TestValidateCrag(t *testing.T) {
 	t.Parallel()
 	lat, lon := 0.5, 0.5
 	rows := map[string]SourceRow{
 		"hill": {ID: "hill", Lat: &lat, Lon: &lon}, "words": {ID: "words"},
 	}
-	ring := []LatLon{{0, 0}, {0, 1}, {1, 1}, {1, 0}, {0, 0}}
+	ring, crest := []LatLon{{0, 0}, {0, 1}, {1, 1}, {1, 0}, {0, 0}}, []LatLon{{0.2, 0.5}, {0.8, 0.5}}
 	tests := []struct {
 		Want int
 		Crag Crag
 	}{{ // Test 0: A closed line about its row's point passes.
-		Crag: Crag{Foot: 1200, Line: ring, Row: "hill"},
+		Crag: Crag{Foot: 1200, Line: ring, Crest: crest, Row: "hill"},
 	}, { // Test 1: A line that does not close fails.
-		Want: 1, Crag: Crag{Foot: 1200, Line: ring[:4], Row: "hill"},
+		Want: 1, Crag: Crag{Foot: 1200, Line: ring[:4], Crest: crest, Row: "hill"},
 	}, { // Test 2: A foot off the ground's ramp fails.
-		Want: 1, Crag: Crag{Foot: 1000, Line: ring, Row: "hill"},
+		Want: 1, Crag: Crag{Foot: 1000, Line: ring, Crest: crest, Row: "hill"},
 	}, { // Test 3: A row with no point fails.
-		Want: 1, Crag: Crag{Foot: 1200, Line: ring, Row: "words"},
+		Want: 1, Crag: Crag{Foot: 1200, Line: ring, Crest: crest, Row: "words"},
 	}, { // Test 4: A row whose point lies outside the line fails.
 		Want: 1, Crag: Crag{
-			Foot: 1200, Line: []LatLon{{2, 2}, {2, 3}, {3, 3}, {3, 2}, {2, 2}}, Row: "hill",
+			Foot: 1200, Line: []LatLon{{2, 2}, {2, 3}, {3, 3}, {3, 2}, {2, 2}},
+			Crest: []LatLon{{2.2, 2.5}, {2.8, 2.5}}, Row: "hill",
 		},
+	}, { // Test 5: A crest of one point fails.
+		Want: 1, Crag: Crag{Foot: 1200, Line: ring, Crest: crest[:1], Row: "hill"},
+	}, { // Test 6: A crest that runs out of the line fails.
+		Want: 1, Crag: Crag{Foot: 1200, Line: ring, Crest: []LatLon{{0.2, 0.5}, {1.2, 0.5}}, Row: "hill"},
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {

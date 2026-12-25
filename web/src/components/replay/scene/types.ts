@@ -69,8 +69,8 @@ export interface SceneGround {
    * then falls to one field. It fades out from zoom 10 to 12, where low and high take over. Absent,
    * the field's own ramp holds at every zoom. */
   wide?: HeightRamp;
-  /** The crag the battle turns on, drawn so it reads as a shape: one form line around its foot, and
-   * its slopes shaded twice as strongly as the ground around them. */
+  /** The crag the battle turns on, drawn so it reads as a hill: a lit side and a shaded side that meet
+   * at its crest. */
   crag?: Crag;
 }
 
@@ -80,6 +80,8 @@ export interface Crag extends Cited {
   foot: number;
   /** The closed line the heights draw at the foot. */
   line: LatLon[];
+  /** The high line of the hill in the heights, from end to end. */
+  crest: LatLon[];
 }
 
 /** The bottom and top of a tint's height range, in meters. */

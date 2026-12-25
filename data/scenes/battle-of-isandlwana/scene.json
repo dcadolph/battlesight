@@ -131,9 +131,39 @@
      30.65207
     ]
    ],
+   "crest": [
+    [
+     -28.3534,
+     30.65136
+    ],
+    [
+     -28.35303,
+     30.65136
+    ],
+    [
+     -28.3521,
+     30.65177
+    ],
+    [
+     -28.35147,
+     30.65181
+    ],
+    [
+     -28.35113,
+     30.65198
+    ],
+    [
+     -28.35083,
+     30.65227
+    ],
+    [
+     -28.35065,
+     30.6523
+    ]
+   ],
    "row": "f-isandlwana-survey"
   },
-  "credit": "Ground: modern relief from Mapzen terrain tiles. Line from the army's 1879 survey map, placed to about 140 meters. Streams, track and camp from the same map. Zulu positions are drawn from the words of the accounts. Motion between them is ours."
+  "credit": "Ground: modern relief from Mapzen terrain tiles. Line from the army's 1879 survey map, placed to about 140 meters. Streams, track and camp from the same map. Zulu positions are drawn from the words of the accounts. Motion between them is ours. The hill's ridge is sharpened by us in its shading."
  },
  "sides": {
   "b": {
@@ -288,9 +318,39 @@
        30.65207
       ]
      ],
+     "crest": [
+      [
+       -28.3534,
+       30.65136
+      ],
+      [
+       -28.35303,
+       30.65136
+      ],
+      [
+       -28.3521,
+       30.65177
+      ],
+      [
+       -28.35147,
+       30.65181
+      ],
+      [
+       -28.35113,
+       30.65198
+      ],
+      [
+       -28.35083,
+       30.65227
+      ],
+      [
+       -28.35065,
+       30.6523
+      ]
+     ],
      "row": "f-isandlwana-survey"
     },
-    "credit": "Relief: Mapzen terrain tiles. Rivers: OpenStreetMap contributors. Streams, track and camp from the army's 1879 survey map, placed to about 140 meters. Zulu positions are drawn from the words of the accounts. Motion between them is ours."
+    "credit": "Relief: Mapzen terrain tiles. Rivers: OpenStreetMap contributors. Streams, track and camp from the army's 1879 survey map, placed to about 140 meters. Zulu positions are drawn from the words of the accounts. Motion between them is ours. The hill's ridge is sharpened by us in its shading."
    },
    "clock": [
     {
@@ -5528,9 +5588,39 @@
        30.65207
       ]
      ],
+     "crest": [
+      [
+       -28.3534,
+       30.65136
+      ],
+      [
+       -28.35303,
+       30.65136
+      ],
+      [
+       -28.3521,
+       30.65177
+      ],
+      [
+       -28.35147,
+       30.65181
+      ],
+      [
+       -28.35113,
+       30.65198
+      ],
+      [
+       -28.35083,
+       30.65227
+      ],
+      [
+       -28.35065,
+       30.6523
+      ]
+     ],
      "row": "f-isandlwana-survey"
     },
-    "credit": "Relief: Mapzen terrain tiles. Rivers: OpenStreetMap contributors. Line, streams, track and camp from the army's 1879 survey map, placed to about 140 meters. Zulu positions are drawn from the words of the accounts. Motion between them is ours."
+    "credit": "Relief: Mapzen terrain tiles. Rivers: OpenStreetMap contributors. Line, streams, track and camp from the army's 1879 survey map, placed to about 140 meters. Zulu positions are drawn from the words of the accounts. Motion between them is ours. The hill's ridge is sharpened by us in its shading."
    },
    "clock": [
     {

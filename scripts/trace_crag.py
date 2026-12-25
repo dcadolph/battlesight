@@ -1,8 +1,8 @@
-"""Trace the form line around the foot of a crag from the public height tiles.
+"""Trace the foot and the crest of a crag from the public height tiles.
 
 A ground's crag is a steep hill a battle turns on. Its form line is the closed contour the heights
-draw at the height of its foot. Give the hill's middle and the foot's height in meters, where the
-ground starts to steepen:
+draw at the height of its foot, and its crest the high line that runs the length of the hill. Give
+the hill's middle and the foot's height in meters, where the ground starts to steepen:
 
     python3 scripts/trace_crag.py LAT LON FOOT
 
@@ -20,11 +20,15 @@ import zlib
 SHARED = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{}/{}/{}.png'
 
 # ZOOM is the zoom read, REACH_M how far out from the middle a foot is looked for, STEP_M the grid
-# the contour is walked on, and OFF_M how far the kept points may leave the walked line.
+# the contour is walked on, and OFF_M how far the kept points may leave the walked line. The crest
+# runs through the ground within TOP_M of the highest on each cut across the hill, and it stops where
+# that falls under the CREST_SHARE of the hill's rise.
 ZOOM = 14
 REACH_M = 700
 STEP_M = 10
 OFF_M = 2.5
+TOP_M = 1
+CREST_SHARE = 0.4
 
 
 def png(data):
@@ -161,6 +165,35 @@ def thin(line, off):
     return thin(line[:k + 1], off)[:-1] + thin(line[k:], off)
 
 
+def between(g, x, y):
+    """Returns the height between the cells of a grid."""
+    i, j = math.floor(x), math.floor(y)
+    u, v = x - i, y - j
+    top = g[j][i] * (1 - u) + g[j][i + 1] * u
+    return top * (1 - v) + (g[j + 1][i] * (1 - u) + g[j + 1][i + 1] * u) * v
+
+
+def crest(g, ring, foot):
+    """Returns the high line of the hill inside a ring, from end to end, in cells."""
+    cells = [(i, j) for j in range(len(g)) for i in range(len(g)) if inside((i, j), ring)]
+    mx, my = (sum(c[k] for c in cells) / len(cells) for k in (0, 1))
+    xx, yy = (sum((c[k] - m) ** 2 for c in cells) for k, m in ((0, mx), (1, my)))
+    xy = sum((c[0] - mx) * (c[1] - my) for c in cells)
+    along = math.atan2(2 * xy, xx - yy) / 2
+    ux, uy = math.cos(along), math.sin(along)
+    least = foot + CREST_SHARE * (max(g[j][i] for i, j in cells) - foot)
+    line, reach = [], range(-len(g), len(g) + 1)
+    for k in reach:
+        cut = [(mx + (k * ux - w * uy) / 2, my + (k * uy + w * ux) / 2) for w in reach]
+        cut = [(between(g, *p), p) for p in cut if inside(p, ring)]
+        high = max(cut)[0] if cut else foot
+        if high < least:
+            continue
+        near = [p for h, p in cut if h > high - TOP_M]
+        line.append((sum(p[0] for p in near) / len(near), sum(p[1] for p in near) / len(near)))
+    return line
+
+
 def main(argv):
     """Traces one crag and prints it."""
     if len(argv) != 4:
@@ -172,7 +205,8 @@ def main(argv):
     def place(i, j):
         return lat + (REACH_M - j * STEP_M) / per_lat, lon + (i * STEP_M - REACH_M) / per_lon
 
-    g = smooth([[heights.at(*place(i, j)) for i in range(n)] for j in range(n)])
+    raw = [[heights.at(*place(i, j)) for i in range(n)] for j in range(n)]
+    g = smooth(raw)
     mid = (n - 1) / 2
     rings = [r for r in loops(g, foot) if inside((mid, mid), r)]
     if not rings:
@@ -184,7 +218,8 @@ def main(argv):
     box = [(i, j) for i in range(int(min(xs)), int(max(xs)) + 1) for j in range(int(min(ys)), int(max(ys)) + 1)]
     over = sum(1 for i, j in box if g[j][i] > foot and not inside((i, j), ring))
     line = [[round(v, 5) for v in place(*p)] for p in kept]
-    print(json.dumps({'foot': foot, 'line': line}))
+    top = [[round(v, 5) for v in place(*p)] for p in thin(crest(raw, ring, foot), 2 * OFF_M / STEP_M)]
+    print(json.dumps({'foot': foot, 'line': line, 'crest': top}))
     print(f'{len(line)} points, {(max(xs) - min(xs)) * STEP_M:.0f} m by {(max(ys) - min(ys)) * STEP_M:.0f} m, '
           f'{over} of {len(box)} cells in its box rise over the foot outside it', file=sys.stderr)
 

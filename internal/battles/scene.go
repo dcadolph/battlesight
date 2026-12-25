@@ -234,6 +234,9 @@ type Piece struct {
 	// Named holds the windows when the piece's name shows: [from, to], or [from, to, in, out]
 	// with its own fade lengths in ms. A window without them fades 500 ms each way.
 	Named [][]int `json:"named,omitempty"`
+	// Lit holds the windows as [from, to] when a foot or horse body's edge draws bright, while the
+	// words speak of it among others.
+	Lit [][2]int `json:"lit,omitempty"`
 	// Wake reports that the piece trails a wake from its first key to its body.
 	Wake bool `json:"wake,omitempty"`
 	// Art is the picture a kit piece draws, from its kind's set: sherman, sherman-dd, or truck for
@@ -256,6 +259,9 @@ type Piece struct {
 	// Post names the strongpoint a work is a part of. On a phone the works of one post that cover
 	// each other draw as one mark.
 	Post string `json:"post,omitempty"`
+	// Figures is how many people a mass draws one by one, for a few seen far off. The number and the
+	// room they stand in are ours, so it has no strength.
+	Figures int `json:"figures,omitempty"`
 }
 
 // Key is a piece's place at one time.
@@ -652,6 +658,9 @@ type Place struct {
 	// WideLabel is true when the name shows only on a screen wider than a phone, which has no room
 	// for it.
 	WideLabel bool `json:"wideLabel,omitempty"`
+	// Beside is true when the name stands just right of its point at every screen size, such as where
+	// a route leaves to the left.
+	Beside bool `json:"beside,omitempty"`
 }
 
 // GroupName is one name for several pieces of one side. It shows beside them at full strength while
@@ -661,8 +670,8 @@ type GroupName struct {
 	ID string `json:"id"`
 	// Name is the name as the map shows it.
 	Name string `json:"name"`
-	// Pieces holds the ids of the pieces the name stands for. With Guns, it is two or more, or one
-	// battery alone.
+	// Pieces holds the ids of the pieces the name stands for. With Guns, it is two or more, one
+	// battery alone, one piece that has another name, or one piece named on a wide screen only.
 	Pieces []string `json:"pieces,omitempty"`
 	// Guns holds the ids of the batteries the name stands for.
 	Guns []string `json:"guns,omitempty"`
@@ -692,6 +701,9 @@ type MarchRoute struct {
 	// Alpha holds the ribbon's opacity as [time, opacity] keys, linear between. Its town dots and its
 	// name stay at full strength. None means it is always opaque.
 	Alpha [][2]float64 `json:"alpha,omitempty"`
+	// Bare draws the route with no names and no dots for its towns, where the chapter's places
+	// name what the voice says. Its note shows only while the route does.
+	Bare bool `json:"bare,omitempty"`
 }
 
 // RouteName is the name a march route takes from a moment of scene time on.

@@ -295,13 +295,23 @@
    "clock": [
     {
      "at": 0,
+     "text": "January 9, 1879",
+     "row": "p-british-helpmekaar"
+    },
+    {
+     "at": 2000,
      "text": "January 11, 1879",
      "row": "t-crossing"
     },
     {
      "at": 10300,
      "text": "January 17",
-     "row": "u-zulu-route"
+     "row": "p-zulu-ulundi"
+    },
+    {
+     "at": 14800,
+     "text": "January 20",
+     "row": "p-zulu-siphezi"
     },
     {
      "at": 18300,
@@ -690,109 +700,6 @@
      ]
     },
     {
-     "id": "zulu-far",
-     "name": "Zulu army",
-     "side": "z",
-     "kind": "mass",
-     "symbol": true,
-     "sized": "class",
-     "soft": true,
-     "named": [
-      [
-       12800,
-       15700
-      ]
-     ],
-     "alpha": [
-      [
-       9900,
-       0
-      ],
-      [
-       10900,
-       1
-      ],
-      [
-       15200,
-       1
-      ],
-      [
-       16200,
-       0
-      ]
-     ],
-     "keys": [
-      {
-       "t": 10300,
-       "lat": -28.284191,
-       "lon": 31.41724,
-       "face": 180,
-       "len": 7000,
-       "depth": 2600,
-       "row": "u-zulu-route"
-      },
-      {
-       "t": 16000,
-       "lat": -28.357077,
-       "lon": 31.146735,
-       "face": 197,
-       "len": 7000,
-       "depth": 2600,
-       "row": "u-zulu-route",
-       "ruling": "The row gives the march. The way between its places is ours, and so is the size of the mark."
-      }
-     ]
-    },
-    {
-     "id": "british-column",
-     "name": "British column",
-     "side": "b",
-     "kind": "foot",
-     "sized": "class",
-     "keys": [
-      {
-       "t": 0,
-       "lat": -28.35616,
-       "lon": 30.473199,
-       "face": 0,
-       "len": 6000,
-       "depth": 1100,
-       "row": "t-crossing",
-       "ruling": "The day and the crossing are in the row. The mark is a sign and its size is ours."
-      },
-      {
-       "t": 9800,
-       "lat": -28.3522,
-       "lon": 30.56813,
-       "face": 0,
-       "len": 6000,
-       "depth": 1100,
-       "row": "t-crossing",
-       "ruling": "The way from the river toward the hill is ours."
-      }
-     ],
-     "named": [
-      [
-       2000,
-       9500
-      ]
-     ],
-     "alpha": [
-      [
-       0,
-       1
-      ],
-      [
-       15000,
-       1
-      ],
-      [
-       16200,
-       0
-      ]
-     ]
-    },
-    {
      "id": "younghusband",
      "name": "",
      "side": "b",
@@ -817,22 +724,6 @@
       ],
       [
        18900,
-       1
-      ],
-      [
-       62600,
-       1
-      ],
-      [
-       63800,
-       0.45
-      ],
-      [
-       66200,
-       0.45
-      ],
-      [
-       67200,
        1
       ]
      ]
@@ -863,22 +754,6 @@
       [
        18900,
        1
-      ],
-      [
-       62600,
-       1
-      ],
-      [
-       63800,
-       0.45
-      ],
-      [
-       66200,
-       0.45
-      ],
-      [
-       67200,
-       1
       ]
      ]
     },
@@ -907,22 +782,6 @@
       ],
       [
        18900,
-       1
-      ],
-      [
-       62600,
-       1
-      ],
-      [
-       63800,
-       0.45
-      ],
-      [
-       66200,
-       0.45
-      ],
-      [
-       67200,
        1
       ]
      ]
@@ -953,22 +812,6 @@
       [
        18900,
        1
-      ],
-      [
-       62600,
-       1
-      ],
-      [
-       63800,
-       0.45
-      ],
-      [
-       66200,
-       0.45
-      ],
-      [
-       67200,
-       1
       ]
      ]
     },
@@ -997,22 +840,6 @@
       ],
       [
        18900,
-       1
-      ],
-      [
-       62600,
-       1
-      ],
-      [
-       63800,
-       0.45
-      ],
-      [
-       66200,
-       0.45
-      ],
-      [
-       67200,
        1
       ]
      ]
@@ -1043,22 +870,6 @@
       [
        18900,
        1
-      ],
-      [
-       62600,
-       1
-      ],
-      [
-       63800,
-       0.45
-      ],
-      [
-       66200,
-       0.45
-      ],
-      [
-       67200,
-       1
       ]
      ]
     },
@@ -1076,10 +887,17 @@
        "face": 0,
        "len": 160,
        "depth": 40,
-       "ruling": "Ours. In front of the camp, where the companies were drawn up. The spot is ours."
+       "row": "n-left-in-camp",
+       "ruling": "The row leaves two companies of each battalion of the Native Contingent in camp. In front of the camp, where the companies were drawn up, is ours, and so is the spot."
       }
      ],
      "named": [],
+     "lit": [
+      [
+       63400,
+       67000
+      ]
+     ],
      "alpha": [
       [
        17700,
@@ -1105,10 +923,17 @@
        "face": 0,
        "len": 160,
        "depth": 40,
-       "ruling": "Ours. In front of the camp, where the companies were drawn up. The spot is ours."
+       "row": "n-left-in-camp",
+       "ruling": "The row leaves two companies of each battalion of the Native Contingent in camp. In front of the camp, where the companies were drawn up, is ours, and so is the spot."
       }
      ],
      "named": [],
+     "lit": [
+      [
+       63400,
+       67000
+      ]
+     ],
      "alpha": [
       [
        17700,
@@ -1517,68 +1342,11 @@
      ]
     },
     {
-     "id": "crest-1",
-     "name": "",
+     "id": "crest",
+     "name": "Zulus",
      "side": "z",
-     "kind": "foot",
-     "sized": "class",
-     "keys": [
-      {
-       "t": 45400,
-       "lat": -28.337893,
-       "lon": 30.665104,
-       "face": 235,
-       "len": 90,
-       "depth": 24,
-       "row": "t-nine-crest",
-       "ruling": "The row puts them on the crest and has them gone again almost at once. The spots are ours."
-      },
-      {
-       "t": 47200,
-       "lat": -28.337893,
-       "lon": 30.665104,
-       "face": 235,
-       "len": 90,
-       "depth": 24,
-       "row": "t-nine-crest",
-       "ruling": "The row puts them on the crest and has them gone again almost at once. The spots are ours."
-      },
-      {
-       "t": 48600,
-       "lat": -28.336453,
-       "lon": 30.665104,
-       "face": 235,
-       "len": 90,
-       "depth": 24,
-       "row": "t-nine-crest",
-       "ruling": "The row puts them on the crest and has them gone again almost at once. The spots are ours."
-      }
-     ],
-     "named": [],
-     "alpha": [
-      [
-       45400,
-       0
-      ],
-      [
-       46000,
-       1
-      ],
-      [
-       47400,
-       1
-      ],
-      [
-       48500,
-       0
-      ]
-     ]
-    },
-    {
-     "id": "crest-2",
-     "name": "",
-     "side": "z",
-     "kind": "foot",
+     "kind": "mass",
+     "figures": 10,
      "sized": "class",
      "keys": [
       {
@@ -1586,91 +1354,38 @@
        "lat": -28.337551,
        "lon": 30.667503,
        "face": 235,
-       "len": 90,
-       "depth": 24,
+       "len": 110,
+       "depth": 60,
        "row": "t-nine-crest",
-       "ruling": "The row puts them on the crest and has them gone again almost at once. The spots are ours."
+       "ruling": "The row puts them on the crest and has them gone again almost at once. The spot is ours."
       },
       {
        "t": 47200,
        "lat": -28.337551,
        "lon": 30.667503,
        "face": 235,
-       "len": 90,
-       "depth": 24,
+       "len": 110,
+       "depth": 60,
        "row": "t-nine-crest",
-       "ruling": "The row puts them on the crest and has them gone again almost at once. The spots are ours."
+       "ruling": "The row puts them on the crest and has them gone again almost at once. The spot is ours."
       },
       {
        "t": 48600,
        "lat": -28.336111,
-       "lon": 30.667503,
+       "lon": 30.668303,
        "face": 235,
-       "len": 90,
-       "depth": 24,
+       "len": 110,
+       "depth": 60,
        "row": "t-nine-crest",
-       "ruling": "The row puts them on the crest and has them gone again almost at once. The spots are ours."
+       "ruling": "The row puts them on the crest and has them gone again almost at once. The spot is ours."
       }
      ],
-     "named": [],
-     "alpha": [
+     "named": [
       [
        45400,
-       0
-      ],
-      [
-       46000,
-       1
-      ],
-      [
-       47400,
-       1
-      ],
-      [
-       48500,
-       0
+       48400
       ]
-     ]
-    },
-    {
-     "id": "crest-3",
-     "name": "",
-     "side": "z",
-     "kind": "foot",
-     "sized": "class",
-     "keys": [
-      {
-       "t": 45400,
-       "lat": -28.337083,
-       "lon": 30.670004,
-       "face": 235,
-       "len": 90,
-       "depth": 24,
-       "row": "t-nine-crest",
-       "ruling": "The row puts them on the crest and has them gone again almost at once. The spots are ours."
-      },
-      {
-       "t": 47200,
-       "lat": -28.337083,
-       "lon": 30.670004,
-       "face": 235,
-       "len": 90,
-       "depth": 24,
-       "row": "t-nine-crest",
-       "ruling": "The row puts them on the crest and has them gone again almost at once. The spots are ours."
-      },
-      {
-       "t": 48600,
-       "lat": -28.335643,
-       "lon": 30.670004,
-       "face": 235,
-       "len": 90,
-       "depth": 24,
-       "row": "t-nine-crest",
-       "ruling": "The row puts them on the crest and has them gone again almost at once. The spots are ours."
-      }
      ],
-     "named": [],
      "alpha": [
       [
        45400,
@@ -1809,7 +1524,7 @@
        "lon": 30.691644,
        "face": 75,
        "len": 200,
-       "depth": 24,
+       "depth": 70,
        "row": "u-raw-finds-army",
        "ruling": "The row has them three or four miles out, over a rise, about a mile from the army. The spot is ours, by the valley point."
       },
@@ -1819,7 +1534,7 @@
        "lon": 30.691644,
        "face": 75,
        "len": 200,
-       "depth": 24,
+       "depth": 70,
        "row": "c-horsemen-mitford",
        "ruling": "The row has the horsemen come up to the army and fire. The spots are ours."
       },
@@ -1829,7 +1544,7 @@
        "lon": 30.693277,
        "face": 80,
        "len": 200,
-       "depth": 24,
+       "depth": 70,
        "row": "c-horsemen-mitford",
        "ruling": "The row has the horsemen come up to the army and fire. The spots are ours."
       },
@@ -1839,7 +1554,7 @@
        "lon": 30.693277,
        "face": 80,
        "len": 200,
-       "depth": 24,
+       "depth": 70,
        "row": "c-horsemen-mitford",
        "ruling": "The row has the horsemen come up to the army and fire. The spots are ours."
       },
@@ -1849,12 +1564,18 @@
        "lon": 30.688582,
        "face": 235,
        "len": 200,
-       "depth": 24,
+       "depth": 70,
        "row": "c-horsemen-mitford",
        "ruling": "The row has the horsemen come up to the army and fire. The spots are ours."
       }
      ],
      "named": [],
+     "lit": [
+      [
+       63400,
+       67000
+      ]
+     ],
      "states": [
       {
        "kind": "fight",
@@ -1993,7 +1714,7 @@
        "lon": 30.688275,
        "face": 75,
        "len": 200,
-       "depth": 24,
+       "depth": 70,
        "row": "u-raw-finds-army",
        "ruling": "The row has them three or four miles out, over a rise, about a mile from the army. The spot is ours, by the valley point."
       },
@@ -2003,7 +1724,7 @@
        "lon": 30.688275,
        "face": 75,
        "len": 200,
-       "depth": 24,
+       "depth": 70,
        "row": "c-horsemen-mitford",
        "ruling": "The row has the horsemen come up to the army and fire. The spots are ours."
       },
@@ -2013,7 +1734,7 @@
        "lon": 30.689909,
        "face": 80,
        "len": 200,
-       "depth": 24,
+       "depth": 70,
        "row": "c-horsemen-mitford",
        "ruling": "The row has the horsemen come up to the army and fire. The spots are ours."
       },
@@ -2023,7 +1744,7 @@
        "lon": 30.689909,
        "face": 80,
        "len": 200,
-       "depth": 24,
+       "depth": 70,
        "row": "c-horsemen-mitford",
        "ruling": "The row has the horsemen come up to the army and fire. The spots are ours."
       },
@@ -2033,12 +1754,18 @@
        "lon": 30.685213,
        "face": 235,
        "len": 200,
-       "depth": 24,
+       "depth": 70,
        "row": "c-horsemen-mitford",
        "ruling": "The row has the horsemen come up to the army and fire. The spots are ours."
       }
      ],
      "named": [],
+     "lit": [
+      [
+       63400,
+       67000
+      ]
+     ],
      "states": [
       {
        "kind": "fight",
@@ -2162,6 +1889,12 @@
       }
      ],
      "named": [],
+     "lit": [
+      [
+       63400,
+       67000
+      ]
+     ],
      "alpha": [
       [
        50200,
@@ -2277,6 +2010,12 @@
       }
      ],
      "named": [],
+     "lit": [
+      [
+       63400,
+       67000
+      ]
+     ],
      "alpha": [
       [
        50200,
@@ -2362,6 +2101,12 @@
       }
      ],
      "named": [],
+     "lit": [
+      [
+       63400,
+       67000
+      ]
+     ],
      "alpha": [
       [
        50200,
@@ -2447,6 +2192,12 @@
       }
      ],
      "named": [],
+     "lit": [
+      [
+       63400,
+       67000
+      ]
+     ],
      "alpha": [
       [
        50200,
@@ -2657,23 +2408,8 @@
    "places": [
     {
      "at": [
-      -28.531645,
-      30.508752
-     ],
-     "text": "Natal",
-     "size": 17,
-     "labels": [
-      [
-       1000,
-       15700
-      ]
-     ],
-     "wideLabel": true
-    },
-    {
-     "at": [
-      -28.207706,
-      31.05997
+      -28.16,
+      31.1
      ],
      "text": "Zulu Kingdom",
      "size": 17,
@@ -2686,8 +2422,8 @@
     },
     {
      "at": [
-      -28.389471,
-      30.600622
+      -28.4205,
+      30.616
      ],
      "text": "Buffalo River",
      "size": 12,
@@ -2700,14 +2436,14 @@
     },
     {
      "at": [
-      -28.3252778,
-      31.4602778
+      -28.3197,
+      30.699
      ],
-     "text": "Ulundi",
-     "size": 13,
+     "text": "Isandlwana",
+     "size": 14,
      "labels": [
       [
-       11600,
+       1000,
        15700
       ]
      ]
@@ -2835,7 +2571,7 @@
      "labels": [
       [
        51600,
-       66500
+       60600
       ],
       [
        67800,
@@ -2903,7 +2639,7 @@
      ],
      "named": [
       [
-       64900,
+       63600,
        66500
       ]
      ]
@@ -2919,11 +2655,10 @@
      ],
      "named": [
       [
-       60000,
+       63600,
        66500
       ]
-     ],
-     "wideLabel": true
+     ]
     },
     {
      "id": "to-the-hills",
@@ -2961,7 +2696,7 @@
      ]
     }
    ],
-   "note": "The marks on the far view are signs, and their sizes and ways are ours. Later the bodies are drawn by size. The sizes show which regiments were bigger, by one Zulu deserter's list. They do not add up to a count. The ground was surveyed in November 1879. The places of the units were presumably put in from reports. Streams and track as sketched on the 1879 survey. Some streams on the survey do not fit the ground as measured today and are left out. One tent mark is not one tent. The British sums are ours: about 1,170 men were left in camp and about 508 came with Durnford, by one historian's list. By the same list rather more than half were African. Where the companies stood that morning, and the way Chelmsford left, are ours. Durnford's fifth troop, which went back to his wagons, and his rockets are not drawn, nor are the cattle. The uMbonambi warrior spoke to Bertram Mitford through an interpreter. Another Zulu account and the official account also give the moon as the reason.",
+   "note": "The routes on the far view join places the accounts name, and the lines between them are ours. The bodies in the near views are drawn by size. The two troops of horsemen near the Zulu army are drawn deeper, so that they show. The Zulus on the hills at nine are ten figures, and the number is ours. The account says a small number. The sizes show which regiments were bigger, by one Zulu deserter's list. They do not add up to a count. The ground was surveyed in November 1879. The places of the units were presumably put in from reports. Streams and track as sketched on the 1879 survey. Some streams on the survey do not fit the ground as measured today and are left out. One tent mark is not one tent. The British sums are ours: about 1,170 men were left in camp and about 508 came with Durnford, by one historian's list. By the same list rather more than half were African. Where the companies stood that morning, and the way Chelmsford left, are ours. Durnford's fifth troop, which went back to his wagons, and his rockets are not drawn, nor are the cattle. The uMbonambi warrior spoke to Bertram Mitford through an interpreter. Another Zulu account and the official account also give the moon as the reason.",
    "camera": {
     "views": {
      "open": {
@@ -3084,6 +2819,36 @@
        "n": 0.95
       }
      },
+     "march": {
+      "top": {
+       "c": [
+        30.659,
+        -28.3576
+       ],
+       "z": 15.2,
+       "p": 0,
+       "b": 0,
+       "nc": [
+        30.6581,
+        -28.3588
+       ],
+       "n": 1.06
+      },
+      "tilt": {
+       "c": [
+        30.659,
+        -28.3576
+       ],
+       "z": 15.2,
+       "p": 40,
+       "b": 0,
+       "nc": [
+        30.6581,
+        -28.3588
+       ],
+       "n": 1.06
+      }
+     },
      "general": {
       "top": {
        "c": [
@@ -3124,10 +2889,10 @@
        "p": 0,
        "b": 0,
        "nc": [
-        30.697769,
-        -28.309008
+        30.7001,
+        -28.3047
        ],
-       "n": 0.8
+       "n": 0.62
       },
       "tilt": {
        "c": [
@@ -3138,10 +2903,10 @@
        "p": 40,
        "b": 0,
        "nc": [
-        30.697769,
-        -28.309008
+        30.7001,
+        -28.3047
        ],
-       "n": 0.8
+       "n": 0.62
       }
      },
      "army-near": {
@@ -3154,10 +2919,10 @@
        "p": 0,
        "b": 0,
        "nc": [
-        30.697258,
-        -28.309458
+        30.6999,
+        -28.3051
        ],
-       "n": 0.8
+       "n": 0.62
       },
       "tilt": {
        "c": [
@@ -3168,10 +2933,10 @@
        "p": 40,
        "b": 0,
        "nc": [
-        30.697258,
-        -28.309458
+        30.6999,
+        -28.3051
        ],
-       "n": 0.8
+       "n": 0.62
       }
      }
     },
@@ -3194,6 +2959,11 @@
       "view": "camp-near",
       "from": 24900,
       "to": 27600
+     },
+     {
+      "view": "march",
+      "from": 29200,
+      "to": 31400
      },
      {
       "view": "general",
@@ -3234,7 +3004,102 @@
      }
     ],
     "narrow": 0.8
-   }
+   },
+   "routes": [
+    {
+     "id": "british-march",
+     "name": "British army",
+     "side": "b",
+     "bare": true,
+     "named": [
+      [
+       4300,
+       10200
+      ]
+     ],
+     "alpha": [
+      [
+       15200,
+       1
+      ],
+      [
+       16200,
+       0
+      ]
+     ],
+     "towns": [
+      {
+       "name": "Helpmekaar",
+       "at": [
+        -28.4461111,
+        30.4202778
+       ],
+       "t": 0,
+       "row": "p-british-helpmekaar"
+      },
+      {
+       "name": "Rorke's Drift",
+       "at": [
+        -28.3579293,
+        30.536453
+       ],
+       "t": 5600,
+       "row": "p-british-rorkes-drift"
+      },
+      {
+       "name": "Isandlwana",
+       "at": [
+        -28.3516815,
+        30.6516588
+       ],
+       "t": 14800,
+       "row": "p-british-isandlwana"
+      }
+     ]
+    },
+    {
+     "id": "zulu-march",
+     "name": "Zulu army",
+     "side": "z",
+     "bare": true,
+     "named": [
+      [
+       13000,
+       15700
+      ]
+     ],
+     "alpha": [
+      [
+       15200,
+       1
+      ],
+      [
+       16200,
+       0
+      ]
+     ],
+     "towns": [
+      {
+       "name": "Ulundi",
+       "at": [
+        -28.3252778,
+        31.4602778
+       ],
+       "t": 12000,
+       "row": "p-zulu-ulundi"
+      },
+      {
+       "name": "Siphezi hill",
+       "at": [
+        -28.3917,
+        30.8567
+       ],
+       "t": 14800,
+       "row": "p-zulu-siphezi"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "the-horns",
@@ -3768,10 +3633,6 @@
       [
        86900,
        88400
-      ],
-      [
-       89900,
-       121600
       ]
      ],
      "states": [
@@ -4401,7 +4262,7 @@
       {
        "t": 65400,
        "lat": -28.359759,
-       "lon": 30.66936,
+       "lon": 30.668893,
        "face": 0,
        "len": 200,
        "depth": 24,
@@ -4529,7 +4390,7 @@
       {
        "t": 65600,
        "lat": -28.361919,
-       "lon": 30.66936,
+       "lon": 30.668893,
        "face": 0,
        "len": 200,
        "depth": 24,
@@ -4580,12 +4441,13 @@
      "keys": [
       {
        "t": 0,
-       "lat": -28.3608,
-       "lon": 30.66936,
+       "lat": -28.36078,
+       "lon": 30.668893,
        "face": 0,
        "len": 480,
        "depth": 22,
-       "row": "p4-mounted-1pm"
+       "row": "p4-mounted-1pm",
+       "ruling": "Moved 46 meters from the row's place, into the gully where the accounts put him. The move is ours."
       }
      ],
      "named": [
@@ -4643,7 +4505,7 @@
       {
        "t": 65000,
        "lat": -28.3608,
-       "lon": 30.668033,
+       "lon": 30.667566,
        "face": 0,
        "len": 34,
        "depth": 26,
@@ -4653,7 +4515,7 @@
       {
        "t": 70500,
        "lat": -28.3608,
-       "lon": 30.668033,
+       "lon": 30.667566,
        "face": 0,
        "len": 34,
        "depth": 26,
@@ -4663,7 +4525,7 @@
       {
        "t": 73200,
        "lat": -28.35891,
-       "lon": 30.668033,
+       "lon": 30.667566,
        "face": 0,
        "len": 34,
        "depth": 26,
@@ -4673,7 +4535,7 @@
       {
        "t": 77600,
        "lat": -28.36269,
-       "lon": 30.668033,
+       "lon": 30.667566,
        "face": 0,
        "len": 34,
        "depth": 26,
@@ -4683,7 +4545,7 @@
       {
        "t": 79400,
        "lat": -28.3608,
-       "lon": 30.668033,
+       "lon": 30.667566,
        "face": 0,
        "len": 34,
        "depth": 26,
@@ -4985,8 +4847,8 @@
      "id": "durnford-mark",
      "kind": "post",
      "at": [
-      -28.3608,
-      30.66936
+      -28.36078,
+      30.668893
      ],
      "piece": "durnford",
      "t": 54600,
@@ -5064,6 +4926,48 @@
      ]
     },
     {
+     "id": "middle-wide",
+     "name": "iNgobamakhosi",
+     "pieces": [
+      "ngobamakhosi"
+     ],
+     "wideLabel": true,
+     "named": [
+      [
+       89900,
+       121600
+      ]
+     ]
+    },
+    {
+     "id": "middle",
+     "name": "iNgobamakhosi",
+     "pieces": [
+      "ngobamakhosi"
+     ],
+     "named": [
+      [
+       89900,
+       106100
+      ]
+     ]
+    },
+    {
+     "id": "line24-wide",
+     "name": "24th Regiment",
+     "pieces": [
+      "co-north",
+      "co-south"
+     ],
+     "wideLabel": true,
+     "named": [
+      [
+       89900,
+       121600
+      ]
+     ]
+    },
+    {
      "id": "line24",
      "name": "24th Regiment",
      "pieces": [
@@ -5072,7 +4976,7 @@
      ],
      "named": [
       [
-       89900,
+       97900,
        121600
       ]
      ]
@@ -5122,6 +5026,20 @@
       [
        59700,
        66600
+      ]
+     ]
+    },
+    {
+     "id": "nnc-rear-name",
+     "name": "Natal Native Contingent",
+     "pieces": [
+      "nnc-rear"
+     ],
+     "wideLabel": true,
+     "named": [
+      [
+       55100,
+       121600
       ]
      ]
     }
@@ -5193,7 +5111,7 @@
      "row": "u-line-engaged"
     }
    ],
-   "note": "The sizes show which regiments were bigger, by one Zulu deserter's list. They do not add up to a count. The official account says about 10,000 attacked. The ground was surveyed in November 1879. The places of the units were presumably put in from reports. Streams and track as sketched on the 1879 survey. Some streams on the survey do not fit the ground as measured today and are left out. One tent mark is not one tent. Sources disagree. One account has the Zulu waver and lie down under the fire. The official account and Lieutenant Curling have them come on without a halt. The survey sets Durnford farther out than the official account, which has him at the watercourse in front of the camp. The uNokhenke warrior spoke to Bertram Mitford. Mehlokazulu spoke as a captive after the war. Jabez Molife rode with Durnford and is quoted by Ian Knight.",
+   "note": "The sizes show which regiments were bigger, by one Zulu deserter's list. They do not add up to a count. The official account says about 10,000 attacked. The ground was surveyed in November 1879. The places of the units were presumably put in from reports. Streams and track as sketched on the 1879 survey. Some streams on the survey do not fit the ground as measured today and are left out. One tent mark is not one tent. Sources disagree. One account has the Zulu waver and lie down under the fire. The official account and Lieutenant Curling have them come on without a halt. The survey sets Durnford farther out than the official account, which has him at the watercourse in front of the camp. Durnford's line is moved 46 meters from its place on the survey, into the gully where the accounts put it. The uNokhenke warrior spoke to Bertram Mitford. Mehlokazulu spoke as a captive after the war. Jabez Molife rode with Durnford and is quoted by Ian Knight.",
    "camera": {
     "views": {
      "open": {
@@ -5565,6 +5483,11 @@
     },
     {
      "at": 120700,
+     "text": "June 1879",
+     "row": "p-british-fort-evelyn"
+    },
+    {
+     "at": 122200,
      "text": "July 1879",
      "row": "u-ulundi"
     }
@@ -6640,114 +6563,6 @@
      ]
     },
     {
-     "id": "reserve",
-     "name": "Zulu reserve",
-     "side": "z",
-     "kind": "mass",
-     "symbol": true,
-     "sized": "class",
-     "soft": true,
-     "named": [
-      [
-       115300,
-       120300
-      ]
-     ],
-     "alpha": [
-      [
-       114300,
-       0
-      ],
-      [
-       115100,
-       1
-      ],
-      [
-       120000,
-       1
-      ],
-      [
-       121000,
-       0
-      ]
-     ],
-     "keys": [
-      {
-       "t": 114600,
-       "lat": -28.351678,
-       "lon": 30.666972,
-       "face": 180,
-       "len": 4600,
-       "depth": 1900,
-       "row": "u-reserve-road",
-       "ruling": "The row sends them there. The mark is a sign, and its size and way are ours."
-      },
-      {
-       "t": 119600,
-       "lat": -28.350779,
-       "lon": 30.555708,
-       "face": 180,
-       "len": 4600,
-       "depth": 1900,
-       "row": "u-reserve-road",
-       "ruling": "The row sends them there. The mark is a sign, and its size and way are ours."
-      }
-     ]
-    },
-    {
-     "id": "british-army",
-     "name": "British army",
-     "side": "b",
-     "kind": "foot",
-     "sized": "class",
-     "named": [
-      [
-       121400,
-       128600
-      ]
-     ],
-     "keys": [
-      {
-       "t": 120800,
-       "lat": -28.338181,
-       "lon": 31.116112,
-       "face": 11,
-       "len": 6000,
-       "depth": 1100,
-       "row": "u-ulundi",
-       "ruling": "The day and the place are in the row. The way to it and the size of the mark are ours."
-      },
-      {
-       "t": 126400,
-       "lat": -28.295889,
-       "lon": 31.35089,
-       "face": 11,
-       "len": 6000,
-       "depth": 1100,
-       "row": "u-ulundi",
-       "ruling": "The day and the place are in the row. The way to it and the size of the mark are ours."
-      }
-     ],
-     "alpha": [
-      [
-       120600,
-       0
-      ],
-      [
-       121400,
-       1
-      ],
-      [
-       128800,
-       1
-      ],
-      [
-       130000,
-       0
-      ]
-     ]
-    },
-    {
      "id": "younghusband",
      "name": "Younghusband",
      "side": "b",
@@ -7632,21 +7447,23 @@
      "keys": [
       {
        "t": 0,
-       "lat": -28.3608,
-       "lon": 30.66936,
+       "lat": -28.36078,
+       "lon": 30.668893,
        "face": 0,
        "len": 480,
        "depth": 22,
-       "row": "p4-mounted-1pm"
+       "row": "p4-mounted-1pm",
+       "ruling": "Moved 46 meters from the row's place, into the gully where the accounts put him. The move is ours."
       },
       {
        "t": 15200,
-       "lat": -28.3608,
-       "lon": 30.66936,
+       "lat": -28.36078,
+       "lon": 30.668893,
        "face": 0,
        "len": 480,
        "depth": 22,
-       "row": "p4-mounted-1pm"
+       "row": "p4-mounted-1pm",
+       "ruling": "Moved 46 meters from the row's place, into the gully where the accounts put him. The move is ours."
       }
      ],
      "named": [],
@@ -7683,7 +7500,7 @@
       {
        "t": 14000,
        "lat": -28.35963,
-       "lon": 30.668748,
+       "lon": 30.668281,
        "face": 0,
        "len": 200,
        "depth": 24,
@@ -7693,7 +7510,7 @@
       {
        "t": 14800,
        "lat": -28.35963,
-       "lon": 30.668748,
+       "lon": 30.668281,
        "face": 180,
        "len": 200,
        "depth": 24,
@@ -7772,7 +7589,7 @@
       {
        "t": 14000,
        "lat": -28.36197,
-       "lon": 30.668748,
+       "lon": 30.668281,
        "face": 0,
        "len": 200,
        "depth": 24,
@@ -7782,7 +7599,7 @@
       {
        "t": 14800,
        "lat": -28.36197,
-       "lon": 30.668748,
+       "lon": 30.668281,
        "face": 180,
        "len": 200,
        "depth": 24,
@@ -8007,7 +7824,7 @@
       {
        "t": 0,
        "lat": -28.3608,
-       "lon": 30.668033,
+       "lon": 30.667566,
        "face": 0,
        "len": 34,
        "depth": 26,
@@ -8017,7 +7834,7 @@
       {
        "t": 14800,
        "lat": -28.3608,
-       "lon": 30.668033,
+       "lon": 30.667566,
        "face": 0,
        "len": 34,
        "depth": 26,
@@ -10474,14 +10291,29 @@
     },
     {
      "at": [
-      -28.393071,
-      30.65166
+      -28.3549,
+      30.651017
      ],
      "text": "Isandlwana",
      "size": 14,
      "labels": [
       [
        114200,
+       120700
+      ]
+     ],
+     "beside": true
+    },
+    {
+     "at": [
+      -28.3197,
+      30.699
+     ],
+     "text": "Isandlwana",
+     "size": 14,
+     "labels": [
+      [
+       121300,
        129200
       ]
      ]
@@ -10639,15 +10471,15 @@
     },
     {
      "at": [
-      -28.283291,
-      30.580206
+      -28.3579293,
+      30.536453
      ],
      "text": "Rorke's Drift",
      "size": 13,
      "labels": [
       [
        117400,
-       126100
+       120700
       ]
      ]
     },
@@ -10660,7 +10492,7 @@
      "size": 13,
      "labels": [
       [
-       126100,
+       126300,
        129200
       ]
      ]
@@ -10674,7 +10506,7 @@
      "size": 17,
      "labels": [
       [
-       120700,
+       126900,
        129200
       ]
      ],
@@ -10825,7 +10657,7 @@
      "ruling": "The row has smoke over the camp. Where it lies is ours."
     }
    ],
-   "note": "Sources disagree. The official account has the Native Contingent run and leave a gap. A later study has the whole line overrun as it was ordered back, and the chapter follows the witness who heard the order. That they stepped back toward the tents is ours, and so are the gaps. The sun was partly covered from 1:13 to 3:54 p.m., and most of all, a little over half, at 2:39 p.m., after the camp had fallen by the official times. Ian Knight names the chief who was shot as Mkhosana Biyela. That it was Captain Younghusband's men who shouted and charged is Bertram Mitford's reading of the warrior's words. The counts of the dead are estimates. The British took the king captive in August. How each regiment moved through the camp is drawn by us from the accounts. Where each knot of men stood, the way down to the river after the ravine, and the marks on the far view are ours. The official account has the reserve go to Rorke's Drift by the west of the hill. The sizes show which regiments were bigger, by one Zulu deserter's list. They do not add up to a count. The ground was surveyed in November 1879. The places of the units were presumably put in from reports. Streams and track as sketched on the 1879 survey. Some streams on the survey do not fit the ground as measured today and are left out. One tent mark is not one tent. On the way to the river, one figure is not one person. ",
+   "note": "Sources disagree. The official account has the Native Contingent run and leave a gap. A later study has the whole line overrun as it was ordered back, and the chapter follows the witness who heard the order. That they stepped back toward the tents is ours, and so are the gaps. The sun was partly covered from 1:13 to 3:54 p.m., and most of all, a little over half, at 2:39 p.m., after the camp had fallen by the official times. Ian Knight names the chief who was shot as Mkhosana Biyela. That it was Captain Younghusband's men who shouted and charged is Bertram Mitford's reading of the warrior's words. The counts of the dead are estimates. The British took the king captive in August. How each regiment moved through the camp is drawn by us from the accounts. Where each knot of men stood and the way down to the river after the ravine are ours. The routes on the far view join places the accounts name, and the lines between them are ours. The official account has the reserve go to Rorke's Drift by the west of the hill. The sizes show which regiments were bigger, by one Zulu deserter's list. They do not add up to a count. The ground was surveyed in November 1879. The places of the units were presumably put in from reports. Durnford's line is moved 46 meters from its place on the survey, into the gully where the accounts put it. Streams and track as sketched on the 1879 survey. Some streams on the survey do not fit the ground as measured today and are left out. One tent mark is not one tent. On the way to the river, one figure is not one person. ",
    "camera": {
     "views": {
      "open": {
@@ -11239,7 +11071,93 @@
     "to": 64000,
     "row": "c-sun-nokenke",
     "ruling": "How dark the ground goes is ours, and so is when it comes back."
-   }
+   },
+   "routes": [
+    {
+     "id": "reserve-march",
+     "name": "Zulu reserve",
+     "side": "z",
+     "bare": true,
+     "named": [
+      [
+       115000,
+       120700
+      ]
+     ],
+     "alpha": [
+      [
+       120700,
+       1
+      ],
+      [
+       121700,
+       0
+      ]
+     ],
+     "towns": [
+      {
+       "name": "Isandlwana",
+       "at": [
+        -28.3516815,
+        30.6516588
+       ],
+       "t": 114800,
+       "row": "p-reserve-isandlwana"
+      },
+      {
+       "name": "Rorke's Drift",
+       "at": [
+        -28.3579293,
+        30.536453
+       ],
+       "t": 119200,
+       "row": "p-reserve-rorkes-drift"
+      }
+     ]
+    },
+    {
+     "id": "ulundi-march",
+     "name": "British army",
+     "side": "b",
+     "bare": true,
+     "named": [
+      [
+       122000,
+       129000
+      ]
+     ],
+     "alpha": [
+      [
+       129000,
+       1
+      ],
+      [
+       130000,
+       0
+      ]
+     ],
+     "towns": [
+      {
+       "name": "Fort Evelyn",
+       "at": [
+        -28.378048,
+        31.075462
+       ],
+       "t": 121000,
+       "row": "p-british-fort-evelyn"
+      },
+      {
+       "name": "Ulundi",
+       "at": [
+        -28.3252778,
+        31.4602778
+       ],
+       "t": 126100,
+       "row": "p-british-ulundi"
+      }
+     ]
+    }
+   ]
   }
  ]
 }

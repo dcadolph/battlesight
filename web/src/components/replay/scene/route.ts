@@ -3,10 +3,14 @@
 // two towns the head moves evenly in scene time along a straight leg, which is ours: only the
 // towns are sourced, and the stage says so.
 
+import { alphaAt } from './engine.ts';
 import type { LatLon, MarchRoute } from './types';
 
 /** NOTE_DRAWN_BY_US is the note a chapter with a march route carries on the stage. */
 export const NOTE_DRAWN_BY_US = 'Route between towns drawn by us.';
+
+/** NOTE_BARE is the note a bare route carries, since its ends are not all towns. */
+export const NOTE_BARE = 'Route drawn by us.';
 
 /** RouteAt is a march route at one moment. */
 export interface RouteAt {
@@ -67,9 +71,17 @@ export function inWindows(windows: [number, number][] | undefined, t: number): b
   return (windows ?? []).some(([a, b]) => t >= a && t <= b);
 }
 
-/** routeNote returns the note a chapter's march routes need on the stage, or null with none. */
-export function routeNote(routes: MarchRoute[] | undefined): string | null {
-  return routes?.length ? NOTE_DRAWN_BY_US : null;
+/** routeShown reports whether a route's ribbon can be seen at t. */
+export function routeShown(r: MarchRoute, t: number): boolean {
+  return r.towns.length > 0 && t >= r.towns[0].t && alphaAt(r, t) > 0;
+}
+
+/** routeNote returns the note a chapter's march routes need on the stage at t, or null with none. A
+ * chapter whose routes are all bare has one only while a route shows. */
+export function routeNote(routes: MarchRoute[] | undefined, t: number): string | null {
+  if (!routes?.length) return null;
+  if (routes.some((r) => !r.bare)) return NOTE_DRAWN_BY_US;
+  return routes.some((r) => routeShown(r, t)) ? NOTE_BARE : null;
 }
 
 /** NameSide is where a route town's name lies from its dot. */
@@ -136,11 +148,11 @@ export interface RouteTown {
 
 /** routeTowns returns each town a chapter's routes name once, keyed by its name and point, in the
  * order they are first met: a town two columns pass through, or one a column holds at or comes
- * back to, is one name on the ground, not one drawn over another. */
+ * back to, is one name on the ground, not one drawn over another. A bare route names none. */
 export function routeTowns(routes: MarchRoute[]): RouteTown[] {
   const out: RouteTown[] = [], byKey = new Map<string, RouteTown>();
   const same = (a: LatLon, b: LatLon) => a[0] === b[0] && a[1] === b[1];
-  routes.forEach((r, ri) => townVisits(r).forEach((visits) => {
+  routes.forEach((r, ri) => (r.bare ? [] : townVisits(r)).forEach((visits) => {
     const w = r.towns[visits[0]], key = `${w.name}@${w.at[0]},${w.at[1]}`;
     let town = byKey.get(key);
     if (!town) {

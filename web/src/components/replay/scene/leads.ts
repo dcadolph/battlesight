@@ -108,6 +108,14 @@ export const PLACE_SPOTS = 3;
 /** PLACE_SIDES_PX are how far from its point a place name stands when it has to stand beside it. */
 const PLACE_SIDES_PX = [8, 32];
 
+/** BESIDE_PX is how far right of its point a name kept beside it starts, on a phone and on a desk, which
+ * clears the tail of a route's head that leaves to the left. */
+const BESIDE_PX = { phone: 18, desk: 22 };
+
+/** besideShift returns how far right of its point a name's middle moves to stand beside it, for its
+ * box. */
+export const besideShift = (b: Box, phone: boolean): number => (b[2] - b[0]) / 2 + BESIDE_PX[phone ? 'phone' : 'desk'];
+
 /** placeSpots returns the spots of a place name the sentence says: its own, whose middle is mid under
  * its point, one line up and one down, then beside the point, right before left, near before far, then
  * at its corners, low before high, and last two lines down and two up. Men and markers around a hill
@@ -366,6 +374,16 @@ const BOX_ROOM_PX = 18;
 export function boxSpots(b: Box, out = 0): [number, number, number][] {
   const w = (b[2] - b[0]) / 2, h = (b[3] - b[1]) / 2 + BOX_ROOM_PX + out, side = w + BOX_ROOM_PX / 2 + out;
   return [[0, h, 0], [0, -h, 0], [side, 0, 1], [-side, 0, -1], [w, h, 0], [-w, h, 0], [w, -h, 0], [-w, -h, 0]];
+}
+
+/** CORNER_DROP_PX is how far past a box's top or bottom the middle line of a name off its corner is. */
+const CORNER_DROP_PX = 12;
+
+/** cornerSpots lists the spots of a name off each corner of a box, close in: past its sides under it and
+ * then over it. They serve where units fill the room straight under, over, and beside it. */
+export function cornerSpots(b: Box): [number, number, number][] {
+  const w = (b[2] - b[0]) / 2 + BOX_ROOM_PX / 2, h = (b[3] - b[1]) / 2 + CORNER_DROP_PX;
+  return [[-w, h, -1], [w, h, 1], [-w, -h, -1], [w, -h, 1]];
 }
 
 /** BAND_AT are the places along a body that its name's far spots stand off from, as parts of its

@@ -178,6 +178,10 @@ A mass with `symbol` set is a sign on a far view's map, where an army at its tru
 pixels. Its size is ours, so it has no `strength`. It stands only on a region's ground, and never while
 a mass sized by its people shows.
 
+A mass with `figures` set, from 3 to 20, is a few people seen far off, and draws that many one by one
+in a loose group. The number and the room they stand in are ours, so it has no `strength`, no `soft`
+edge, and is no `symbol`. However far the camera stands, the group is at least 44 px wide.
+
 A `burning` state sets a kit vehicle, ship, or work afire: flames flicker on it, sized to its
 picture, with a glow about them, catching over 700 ms and dying down over 700 ms before a window
 that ends inside the chapter. It draws over any smoke, so a smoke effect laid from the piece
@@ -217,16 +221,24 @@ opens the person's page, from `t` to the chapter's end. With `"badgeEnds": true`
 with the label's last window instead, so a fall told early does not leave a lone badge on the ground
 for the rest of the chapter.
 
+A foot or horse body takes `lit`, the windows when its whole edge draws bright, `[[62800, 66600]]`:
+it brightens over a second and settles back over the last. Light the bodies the words pick out from
+others on the same side, for as long as they speak of them, and leave the others as they are. A body
+that dims reads as leaving. No body is lit for under two seconds.
+
 A chapter's `groups` give one name to several bodies: `{ "id": "longstreet", "name": "Longstreet's men",
 "pieces": ["mclaws", "hood"], "named": [[109400, 115864]] }`. The name stands beside the box around
 them at full strength, however faint the bodies are drawn, so a pair drawn at 45 percent keeps a
 name that reads. Its pieces show no names of their own while it shows. A group may hold a single
 battery, which has no name of its own. It may hold a single piece that has one, which gives that
 body another name for a while, as a wing of the army goes by its place first and by its regiment
-later.
+later. With `"wideLabel": true` it may hold a single piece that has none, which names that body on a
+desk and not on a phone.
 
 A phone has room for about five names at once and a desk for nine. A place or a group with
-`"wideLabel": true` shows its name only on a screen wider than a phone, as a held line's does.
+`"wideLabel": true` shows its name only on a screen wider than a phone, as a held line's does. A
+place with `"beside": true` has its name just right of its point at every screen size, such as where
+a route leaves to the left.
 
 A gun may be `taken`: `{ "t": 51300, "side": "c", "row": "rt-benning-report" }` turns the
 battery to the taking side's color over 600 ms at `t`. The taking cites its own row or ruling,
@@ -540,6 +552,13 @@ A route may have `alpha`, opacity keys as a piece has: `[[101300, 1], [102800, 0
 faint ribbon and head. Its town dots and its name keep their strength, so a name that should go
 with it ends by `named`.
 
+A route with `"bare": true` draws only its dashed line, its head, and its own name, for a far view of
+a field chapter where a few names must lead. Its towns show no names and no dots, so a town the
+sentence says needs a name in `places`. Its towns keep every rule of a route's, rows and days. A bare
+route is gone before its first town's time and once its `alpha` ends at 0, and in a chapter whose
+routes are all bare the stage says "Route drawn by us." only while one shows. The first chapter of
+Isandlwana draws the British over the Buffalo River and the king's army toward the hill this way.
+
 #### Lit roads
 
 A fixture of kind `road` lights one road of the day over the ground's own, in the same warm cream,
@@ -695,8 +714,8 @@ the build.
 | S8   | The narration names a feature that is not drawn in the chapter                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | S9   | A beat names a missing view, beats overlap, pitch passes 60, or a tilt window leaves the chapter                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | S10  | A person mark has no clean https link or no row, a ref is not found once in its sentence or names no person mark, a sentence names a person in their mark's window without a ref, or one name carries two links. A clean link has every space, parenthesis, quote, and bracket percent-encoded, or a mark that ends its badge with its label has no person or no label windows                                                                                                                                                    |
-| S11  | A label is over four words, or two pieces or chapters share an id; or a group has no name or no window, shares an id, names under two pieces and not one with a name of its own, one that does not exist, or pieces of two sides, or shows while one of its pieces shows its own name or one of its batteries is not in place                                                                                                                                                                                                                                             |
-| S12  | An ease, state, piece kind, or sizing is not in the vocabulary, a key has a via and a pivot, a pivot key misses its turn by over 1 m, a march leg is under 800 ms, a stop leg under 520 ms, a non-waver has ramp, sway, or stragglers, a non-broken state has shards, a state other than a fight has a firing part or fires both ways, a firing part is not two shares at least 0.1 apart from -0.5 to 0.5 or goes with fire both ways, a piece other than armor, a craft, a warship, or a strongpoint burns, or a fire trench, antitank wall, or wire is not a line or names no side of the scene; a mass gives no strength, does not cover 15 or 50 square meters a person within 5 percent, covers more or less for each person than another mass that shows with it, has a loose key outside 0 to 1, or has sway, shards, a firing part, or fire both ways, or a piece that is not a mass has a strength, a soft edge, a loose key, or a pinned state; a track or a road has no line or no ruling, takes a place, label, or side, or its laid window does not run forward; a fixture other than a trench is lit, a trench is lit for under 2 s, or has a place for a name it does not have, or for a wide screen only; a ground's scale is not `field`, `county`, or `region`, or a chapter's own ground has no credit |
+| S11  | A label is over four words, or two pieces or chapters share an id; or a group has no name or no window, shares an id, names under two pieces and not one with a name of its own or one on a wide screen, one that does not exist, or pieces of two sides, or shows while one of its pieces shows its own name or one of its batteries is not in place                                                                                                                                                                                                                                             |
+| S12  | An ease, state, piece kind, or sizing is not in the vocabulary, a key has a via and a pivot, a pivot key misses its turn by over 1 m, a march leg is under 800 ms, a stop leg under 520 ms, a non-waver has ramp, sway, or stragglers, a non-broken state has shards, a state other than a fight has a firing part or fires both ways, a firing part is not two shares at least 0.1 apart from -0.5 to 0.5 or goes with fire both ways, a piece other than armor, a craft, a warship, or a strongpoint burns, or a fire trench, antitank wall, or wire is not a line or names no side of the scene; a mass gives no strength, does not cover 15 or 50 square meters a person within 5 percent, covers more or less for each person than another mass that shows with it, has a loose key outside 0 to 1, or has sway, shards, a firing part, or fire both ways, or a piece that is not a mass has a strength, a soft edge, a loose key, figures, or a pinned state; a mass's figures are not 3 to 20, or it has a strength, a soft edge, or is a symbol as well; a track or a road has no line or no ruling, takes a place, label, or side, or its laid window does not run forward; a fixture other than a trench is lit, or a piece other than foot or horse, a trench or a piece is lit for under 2 s, or has a place for a name it does not have, or for a wide screen only; a ground's scale is not `field`, `county`, or `region`, or a chapter's own ground has no credit |
 | S14  | Two landing craft come within 20 m of each other or their tracks cross while both show, or a tank that fires faces over 20 degrees off its target                                                                                                                                                                                                                                                                                                                                                                                 |
 | S15  | A clock label has no words, no row, a row that does not resolve, or a grade 3 row, or its time does not follow the label before it or is outside 0 to `endMs`; a scene that names acts leaves a chapter without one, or an act's chapters do not sit together; a scene of more than one act has no `span`; or a day card has no words or names an act the chapters do not reach in that order                                                                                                                                     |
 | S16  | A march route has no id of its own, no name, a side the scene lacks, or under two towns; its towns are unnamed or not in rising time; a town has no row, or its row does not resolve, is grade 3, gives no day as `YYYY-MM-DD`, gives no point or one over 1 km from the town's, or is about the other side; a later town's day comes before an earlier's; or the chip reads another day at a town's time                                                                                                                         |

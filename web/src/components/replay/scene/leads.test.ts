@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { bandSpots, boxSpots, coveredShare, GLIDE_MS, inFrame, inPoly, labelTries, LEAD_GAP, LEAD_RINGS, leadLine, leadSpots, lineGap, nearestOn, markGap, PLACE_SPOTS, placeSpots, ptsBox, readsOwn, segHitsBox, segHitsPoly, segsCross, shownShift, standOf, struck, takeSpot, wholeNames } from './leads.ts';
+import { bandSpots, besideShift, boxSpots, cornerSpots, coveredShare, GLIDE_MS, inFrame, inPoly, labelTries, LEAD_GAP, LEAD_RINGS, leadLine, leadSpots, lineGap, nearestOn, markGap, PLACE_SPOTS, placeSpots, ptsBox, readsOwn, segHitsBox, segHitsPoly, segsCross, shownShift, standOf, struck, takeSpot, wholeNames } from './leads.ts';
 import type { Box, LabelTry, NameSpot, Pt, UnitMark } from './leads.ts';
 
 test('leadSpots tries the near ring first, below before above, aligned away from the piece', () => {
@@ -63,6 +63,13 @@ test('labelTries keeps a unit off its own body first, and a free label tries one
     ['a unit, off its body before on it', [], true, [...on([0, -10, 10, -20, 20], true), ...on([0, -10, 10, -20, 20], false)]],
   ];
   for (const [name, alts, owned, want] of cases) assert.deepEqual(labelTries(alts, 10, owned), want, name);
+});
+
+test('besideShift stands a name just right of its point, however long it is', () => {
+  for (const w of [40, 130]) {
+    assert.equal(besideShift([-w / 2, -10, w / 2, 2], true) - w / 2, 18);
+    assert.equal(besideShift([-w / 2, -10, w / 2, 2], false) - w / 2, 22);
+  }
 });
 
 test('placeSpots tries a place name where labelTries does first, and around its point last', () => {
@@ -177,6 +184,13 @@ test('nearestOn finds the nearest point along a line, its corners and its ends',
   assert.deepEqual(nearestOn([130, -20], line), [100, 0]);
   assert.deepEqual(nearestOn([-50, 10], line), [0, 0]);
   assert.deepEqual(nearestOn([90, 300], line), [100, 100]);
+});
+
+test('cornerSpots run out from each corner of the box, clear of it both ways', () => {
+  const b: Box = [100, 100, 120, 110], s = cornerSpots(b);
+  assert.ok(s.every(([x, , al]) => Math.abs(x) > 10 && Math.sign(x) === al), 'past its side and running away from it');
+  assert.ok(s.every(([, y]) => Math.abs(y) - 10 > 5), 'a name 20 px tall clears its top or bottom');
+  assert.ok(s[0][1] > 0 && s[1][1] > 0 && s[2][1] < 0 && s[3][1] < 0, 'under it first');
 });
 
 test('boxSpots stand clear of the box on every side, nearest under its middle, and farther with out', () => {

@@ -7,7 +7,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { inWindows, NOTE_DRAWN_BY_US, nameSide, ownsName, routeAt, routeNote, routeTowns, sideOrder, townVisits } from './route.ts';
+import { inWindows, NOTE_BARE, NOTE_DRAWN_BY_US, nameSide, ownsName, routeAt, routeNote, routeShown, routeTowns, sideOrder, townVisits } from './route.ts';
 import type { MarchRoute } from './types';
 
 const route: MarchRoute = {
@@ -48,10 +48,20 @@ test('after its last town the head holds there, pointing along the last leg', ()
 });
 
 test('a chapter with a route says its path between towns is drawn by us, and one without says nothing', () => {
-  assert.equal(routeNote([route]), NOTE_DRAWN_BY_US);
+  for (const t of [0, 5000, 20000]) assert.equal(routeNote([route], t), NOTE_DRAWN_BY_US);
   assert.equal(NOTE_DRAWN_BY_US, 'Route between towns drawn by us.');
-  assert.equal(routeNote([]), null);
-  assert.equal(routeNote(undefined), null);
+  assert.equal(routeNote([], 0), null);
+  assert.equal(routeNote(undefined, 0), null);
+});
+
+test('a bare route names no towns, and says it is ours only while it shows', () => {
+  const bare: MarchRoute = { ...route, id: 'bare', bare: true, alpha: [[10000, 1], [11000, 0]] };
+  assert.deepEqual(routeTowns([bare]), []);
+  assert.deepEqual(routeTowns([bare, route]).map((w) => [w.name, w.stops[0][0]]), [['A', 1], ['B', 1], ['C', 1]]);
+  assert.deepEqual([500, 1000, 10500, 11000].map((t) => routeShown(bare, t)), [false, true, true, false]);
+  assert.deepEqual([500, 1000, 10500, 11000].map((t) => routeNote([bare], t)), [null, NOTE_BARE, NOTE_BARE, null]);
+  assert.equal(NOTE_BARE, 'Route drawn by us.');
+  assert.equal(routeNote([bare, route], 500), NOTE_DRAWN_BY_US);
 });
 
 test('a town name lies on the side its legs lean away from', () => {

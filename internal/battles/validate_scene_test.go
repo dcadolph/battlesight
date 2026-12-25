@@ -483,6 +483,21 @@ func TestValidateScene(t *testing.T) { //nolint:funlen // Test function.
 		WantRules: []string{"S11"}, Change: func(in *SceneCheck) {
 			in.Scene.Chapters[0].Sentences[0].Credit = strings.Repeat("a", sceneCreditRunes+1)
 		},
+	}, { // Test 83: A group of one names an unnamed piece on a wide screen only.
+		WantRules: nil, Change: func(in *SceneCheck) {
+			g := testGroup(in)
+			g.Pieces, g.WideLabel = g.Pieces[1:], true
+		},
+	}, { // Test 84: S11 a group of one unnamed piece on every screen.
+		WantRules: []string{"S11"}, Change: func(in *SceneCheck) {
+			g := testGroup(in)
+			g.Pieces = g.Pieces[1:]
+		},
+	}, { // Test 85: S11 a wide group of nothing.
+		WantRules: []string{"S11"}, Change: func(in *SceneCheck) {
+			g := testGroup(in)
+			g.Pieces, g.WideLabel = nil, true
+		},
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
@@ -728,6 +743,18 @@ func TestValidateMass(t *testing.T) {
 			p.Kind, p.Strength = "foot", 0
 			p.States = append(p.States, PieceState{Kind: "waver", From: 11000, To: 14000, Both: true})
 		},
+	}, { // Test 28: A few people drawn one by one pass.
+		Change: func(p *Piece) { p.Strength, p.Figures = 0, 10 },
+	}, { // Test 29: S12 too few people to be a group.
+		WantRules: []string{"S12"}, Change: func(p *Piece) { p.Strength, p.Figures = 0, 2 },
+	}, { // Test 30: S12 too many people to draw one by one.
+		WantRules: []string{"S12"}, Change: func(p *Piece) { p.Strength, p.Figures = 0, 21 },
+	}, { // Test 31: S12 people drawn one by one with a strength.
+		WantRules: []string{"S12"}, Change: func(p *Piece) { p.Figures = 10 },
+	}, { // Test 32: S12 a line drawn one by one.
+		WantRules: []string{"S12"}, Change: func(p *Piece) {
+			p.Kind, p.Strength, p.Figures = "foot", 0, 10
+		},
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
@@ -847,6 +874,47 @@ func TestValidateMassScale(t *testing.T) {
 				t.Errorf("problems mismatch (-want +got):\n%s", diff)
 			}
 		})
+	}
+}
+
+// TestValidateLit checks that a foot or horse body with a bright edge passes, that each broken window
+// fails, and that a shift moves the light with its sentence.
+func TestValidateLit(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		WantRules []string
+		Change    func(p *Piece)
+	}{{ // Test 0: A foot body lit while the words speak of it passes.
+		Change: func(*Piece) {},
+	}, { // Test 1: A horse body lit twice passes.
+		Change: func(p *Piece) { p.Kind, p.Lit = "horse", [][2]int{{1000, 3000}, {10500, 14000}} },
+	}, { // Test 2: S12 a body lit too short to brighten and settle fails.
+		WantRules: []string{"S12"}, Change: func(p *Piece) { p.Lit = [][2]int{{10500, 12499}} },
+	}, { // Test 3: S12 a mass, whose edge is loose, fails.
+		WantRules: []string{"S12"}, Change: makeMass,
+	}, { // Test 4: S1 a body lit past the chapter's end fails.
+		WantRules: []string{"S1"}, Change: func(p *Piece) { p.Lit = [][2]int{{10500, 90000}} },
+	}}
+	for testNum, test := range tests {
+		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
+			t.Parallel()
+			in := testCheck()
+			p := &in.Scene.Chapters[0].Pieces[1]
+			p.Lit = [][2]int{{10500, 14000}}
+			test.Change(p)
+			if diff := cmp.Diff(test.WantRules, rulesOf(in), cmpopts.EquateEmpty()); diff != "" {
+				t.Errorf("rules mismatch (-want +got):\n%s\nproblems: %v", diff, ValidateScene(in))
+			}
+		})
+	}
+	sc := testScene()
+	sc.Chapters[0].Pieces[1].Lit = [][2]int{{9000, 14000}}
+	out, err := ShiftScene(sc, Shift{Chapter: "c1", Sentence: 1, Ms: 500})
+	if err != nil {
+		t.Fatalf("shift: %v", err)
+	}
+	if diff := cmp.Diff([][2]int{{9000, 14500}}, out.Chapters[0].Pieces[1].Lit); diff != "" {
+		t.Errorf("shifted light mismatch (-want +got):\n%s", diff)
 	}
 }
 

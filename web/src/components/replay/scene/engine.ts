@@ -376,6 +376,15 @@ export function gunNow(gun: Gun, t: number): { at: LatLon; alpha: number } {
   return { at: [lerp(p[0], q[0], u), lerp(p[1], q[1], u)], alpha: shown * left };
 }
 
+/** LIT_MS is how long a trench or a body takes to brighten while a sentence speaks of it, and to
+ * settle back. */
+const LIT_MS = 1000;
+
+/** litAt returns 0 to 1 for how bright a trench or a body with lit windows stands at t. */
+export function litAt(lit: number[][] | undefined, t: number, end: number): number {
+  return lit ? io(windowAlpha(lit, t, LIT_MS, end)) : 0;
+}
+
 /** windowAlpha returns 0 to 1 for a label shown inside any of its windows, fading over ms unless a
  * window gives its own fades. A window that runs to the chapter's end holds on the last frame. */
 export function windowAlpha(windows: number[][] | undefined, t: number, ms: number, end: number): number {

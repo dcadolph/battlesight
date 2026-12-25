@@ -15,13 +15,13 @@ import { heldInk, type HeldRun, heldView } from './held';
 import { HIDDEN, isSaid, SAID_PLACE_RANK, SAID_RANK, SAID_TOWN_RANK, UNIT_RANK, WORKS_RANK } from './lookahead';
 import type { Cand, PlanItem } from './lookahead';
 import { drawFigure } from './draw-loose';
-import { drawMass, holdsName, MASS_EDGE, MASS_NAME_INK, nameBehind } from './draw-mass';
+import { drawFigures, drawMass, figuresAt, holdsName, MASS_EDGE, MASS_NAME_INK, nameBehind } from './draw-mass';
 import { clipLine, drawKitEffects, drawKitMovers, drawKitWorks } from './draw-kit';
 import type { JoinedMarks, KitFrame } from './draw-kit';
-import { alphaAt, clamp, frameOf, gunNow, hash, io, keepsName, lerp, pieceAt, seg, sentenceAt, spring, toLatLon, toXY, windowAlpha } from './engine';
+import { alphaAt, clamp, frameOf, gunNow, hash, io, keepsName, lerp, litAt, pieceAt, seg, sentenceAt, spring, toLatLon, toXY, windowAlpha } from './engine';
 import type { Frame, PieceAt } from './engine';
 import { isKit, kitSize } from './kit';
-import { bandSpots, boxSpots, coveredShare, inFrame, inPoly, labelTries, LEAD_HOLD_MS, leadLine, leadSpots, lineGap, type NameSpot, nearestOn, OWN_SHARE, OWN_SHARE_LIVE, PLACE_SPOTS, placeSpots, ptsBox, readsOwn, RETURN_MS, sameSpot, segHitsBox, segHitsPoly, segsCross, shownShift, type Stand, STAND_PX, standOf, struck, takeSpot, trimLine, type UnitMark, wholeNames } from './leads';
+import { bandSpots, besideShift, boxSpots, cornerSpots, coveredShare, inFrame, inPoly, labelTries, LEAD_HOLD_MS, leadLine, leadSpots, lineGap, type NameSpot, nearestOn, OWN_SHARE, OWN_SHARE_LIVE, PLACE_SPOTS, placeSpots, ptsBox, readsOwn, RETURN_MS, sameSpot, segHitsBox, segHitsPoly, segsCross, shownShift, type Stand, STAND_PX, standOf, struck, takeSpot, trimLine, type UnitMark, wholeNames } from './leads';
 import { FRAYED, looseAt } from './loose';
 import { massAt, massPoints } from './mass';
 import { musketDots } from './musket';
@@ -32,7 +32,7 @@ import { gravesPerStone, isPlot, plotAt, plotFarAlpha, plotGrowth, plotScaleAlph
 import { placePlotNames, turnAlpha } from './plotnames';
 import type { PlotNames } from './plotnames';
 import { rallyAt, routColors } from './rout';
-import { inWindows, nameSide, ownsName, routeAt, routeTowns, sideOrder } from './route';
+import { inWindows, nameSide, ownsName, routeAt, routeShown, routeTowns, sideOrder } from './route';
 import type { NameSide } from './route';
 import { placesIn, saidIn } from './said';
 import { TENT, TENT_PX, tentsAlpha, TENTS_KIND, tentSpots, tentsUp } from './tents';
@@ -942,6 +942,17 @@ export class Drawer {
     g.restore();
   }
 
+  /** light strokes a body's whole edge bright, with a glow about it, at a strength from 0 to 1. */
+  light(pts: Outline, a: number): void {
+    if (a <= 0.01) return;
+    const g = this.g;
+    g.save(); g.globalAlpha = a; g.lineJoin = 'round';
+    this.poly([...pts.front, ...pts.rear.slice().reverse()]);
+    g.shadowColor = `rgba(${LIT_EDGE},0.9)`; g.shadowBlur = 9; g.strokeStyle = `rgb(${LIT_EDGE})`; g.lineWidth = LIT_EDGE_PX[this.phone ? 1 : 0];
+    g.stroke();
+    g.restore();
+  }
+
   /** edge strokes an open line of frame points. */
   edge(pts: Pt[], color: string, w: number): void {
     const g = this.g;
@@ -1072,10 +1083,13 @@ function drawTrack(d: Drawer, line: Pt[], share: number): void {
   g.restore();
 }
 
-/** TRENCH_INK is a trench's earth as r, g, b. LIT_MS is how long it takes to brighten to twice that
- * while a sentence speaks of it, and to settle back. */
+/** TRENCH_INK is a trench's earth as r, g, b. It brightens to twice that while a sentence speaks of
+ * it. */
 const TRENCH_INK = [92, 74, 48];
-const LIT_MS = 1000;
+/** LIT_EDGE is the bright edge of a lit body as r, g, b, and LIT_EDGE_PX its width on a desk and on a
+ * phone. */
+const LIT_EDGE = '255,240,196';
+const LIT_EDGE_PX: [number, number] = [3, 1.9];
 
 /** ROAD is the fixture kind of a road of the day lit over the ground's own, and ROAD_PX how wide it
  * draws. */
@@ -1155,7 +1169,7 @@ export function drawGround(d: Drawer, L: LabelLayer, ch: Chapter, t: number, f: 
     if (p.edge && edgeToward(at, d.W, d.H)) continue;
     const o: LabelOpts = { serif: true, caps: true, size: p.size, alpha, tie: p.words && at }, spoken = !!said?.has(p.text);
     if (spoken || (!p.words && L.view)) Object.assign(o, placeRoom(d, p.text, o, spoken));
-    L.add(d, p.text, x, y, o, spoken ? SAID_PLACE_RANK : PLACE_RANK);
+    L.add(d, p.text, p.beside ? x + besideShift(d.labelBox(p.text, 0, 0, o), d.phone) : x, y, o, spoken ? SAID_PLACE_RANK : PLACE_RANK);
   }
   for (const n of ch.names ?? []) {
     const alpha = windowAlpha(n.labels, t, PLACE_FADE_MS, ch.endMs);
@@ -1177,7 +1191,7 @@ export function drawGround(d: Drawer, L: LabelLayer, ch: Chapter, t: number, f: 
       d.outlines.push([[x - 7, y - 7], [x + 7, y - 7], [x + 7, y + 6], [x - 7, y + 6]]);
       if (fx.label && la > 0) L.add(d, fx.label, x, y + 18, { serif: true, caps: true, size: 10.5, alpha: la, alts: [-34] }, 1);
     } else if (fx.kind === 'trench' && line.length > 1) {
-      const lit = fx.lit ? io(windowAlpha(fx.lit, t, LIT_MS, ch.endMs)) : 0;
+      const lit = litAt(fx.lit, t, ch.endMs);
       g.save(); g.lineJoin = 'round'; g.lineCap = 'round';
       g.strokeStyle = '#120e08'; g.lineWidth = Math.max(6, 22 * d.ppm); d.poly(line, false); g.stroke();
       g.strokeStyle = `rgb(${TRENCH_INK.map((c) => Math.round(c * (1 + lit))).join(',')})`; g.lineWidth = Math.max(3, 12 * d.ppm); d.poly(line, false); g.stroke();
@@ -1425,7 +1439,7 @@ const RENAME_MS = 700;
  * and lighter, since it is ours, each reached town a solid dot, since a row places it, and a
  * solid head whose tip is the column's place, pointing the way it goes, with the route's name
  * beside it. Every town's name lies on the ground from the start, once however many routes meet
- * it and however often one comes back to it. */
+ * it and however often one comes back to it. A bare route has no town names and no dots. */
 function drawRoutes(d: Drawer, L: LabelLayer, scene: Scene, ch: Chapter, t: number): void {
   const g = d.g, wide = d.phone ? 4 : 5, routes = ch.routes ?? [], now = sentenceAt(ch.sentences, t);
   const said = saidIn(ch)[now], saidTowns = placesIn(ch)[now];
@@ -1455,7 +1469,7 @@ function drawRoutes(d: Drawer, L: LabelLayer, scene: Scene, ch: Chapter, t: numb
   }
   routes.forEach((r, ri) => {
     const at = ats[ri];
-    if (!at.head) return;
+    if (!at.head || (r.bare && !routeShown(r, t))) return;
     const [cr, cg, cb] = sideInk(scene, r.side), light = (k: number) => Math.round(k + (255 - k) * 0.35);
     const ra = alphaAt(r, t);
     g.save(); g.globalAlpha = ra; g.lineCap = 'butt'; g.lineJoin = 'round'; g.setLineDash(ROUTE_DASH);
@@ -1480,7 +1494,7 @@ function drawRoutes(d: Drawer, L: LabelLayer, scene: Scene, ch: Chapter, t: numb
     const tip: Pt[] = [[bx - s * 0.7, by - s * 0.7], [bx + s * 0.7, by - s * 0.7], [bx + s * 0.7, by + s * 0.7], [bx - s * 0.7, by + s * 0.7]];
     d.outlines.push(tip);
     d.mark('route-' + r.id, r.side, tip, 1);
-    for (let i = 0; i < at.reached; i++) {
+    for (let i = 0; i < at.reached && !r.bare; i++) {
       const [x, y] = d.PG(r.towns[i].at);
       g.fillStyle = `rgb(${cr},${cg},${cb})`; g.strokeStyle = '#0a0e1a'; g.lineWidth = 1.6;
       g.beginPath(); g.arc(x, y, d.phone ? 4.5 : 5.5, 0, 7); g.fill(); g.stroke();
@@ -1500,7 +1514,9 @@ function drawRoutes(d: Drawer, L: LabelLayer, scene: Scene, ch: Chapter, t: numb
       // The name keeps off every town's dot and arrowhead, its own too, so it never hides the column
       // it names or seems to name another. A route that changes its name is one label from the start, so the change never moves it.
       const to = r.renamed, was = to && { text: r.name, u: io(seg(t, to.t, to.t + RENAME_MS)) }, spoken = [r.name, to?.name].some((n) => n && said?.has(n));
-      L.add(d, to?.name ?? r.name, bx, by, { id: 'route-' + r.id, alpha: na, spots, lead: { spots: [...leadSpots(gap), ...near], from: s }, was, avoid: true, soft: spoken }, spoken ? SAID_RANK : UNIT_RANK);
+      // With no town names round it, a bare route's name has room to keep off its own dashes.
+      const fits = r.bare ? (b: Box) => !path.some((run) => run.some((c, i) => i > 0 && segHitsBox(run[i - 1], c, b))) : undefined;
+      L.add(d, to?.name ?? r.name, bx, by, { id: 'route-' + r.id, alpha: na, spots, fits, lead: { spots: [...leadSpots(gap), ...near], from: s }, was, avoid: true, soft: spoken }, spoken ? SAID_RANK : UNIT_RANK);
     }
   });
 }
@@ -1731,7 +1747,11 @@ function nameGroups(d: Drawer, L: LabelLayer, ch: Chapter, t: number, said: Set<
     const arms = (gr.guns ?? []).flatMap((q) => own.filter((_, i) => at[i] === GUN_MARK + q)).map((m): Pt => [(m.box[0] + m.box[2]) / 2, (m.box[1] + m.box[3]) / 2]);
     // Beside them comes first, where the lines do not run into each other.
     const near = arms.length ? boxSpots(b, ARM_ROOM_PX) : boxSpots(b), spots = arms.length ? [near[2], near[3], ...near.filter((_, i) => i !== 2 && i !== 3)] : near;
-    L.add(d, gr.name, x, y, { id, alpha, avoid: true, gone: !seen, arms: arms.length ? arms : undefined, spots, lead: { spots: boxSpots(b, GROUP_FAR_PX), from: 0, body: true } }, said?.has(gr.name) ? SAID_RANK : UNIT_RANK);
+    // The sentence is about these guns, so their name shows even where it must take a corner or lie on
+    // a tent.
+    const spoken = !!said?.has(gr.name), sure = spoken && arms.length > 0;
+    if (sure) spots.push(...cornerSpots(b));
+    L.add(d, gr.name, x, y, { id, alpha, avoid: true, soft: sure, gone: !seen, arms: arms.length ? arms : undefined, spots, lead: { spots: boxSpots(b, GROUP_FAR_PX), from: 0, body: true } }, spoken ? SAID_RANK : UNIT_RANK);
   }
 }
 
@@ -1765,6 +1785,8 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   d.heldBy = (view?.lines ?? []).flatMap((l) => d.cut(l.pts).map((pts) => ({ side: l.side, pts })));
   d.held = d.heldBy.map((l) => l.pts);
   d.heldGap = heldInk(d.ppm).casing / 2 + 1;
+  // A loose group far off stands wider than its ground, and its name and its box go by that.
+  for (const p of ch.pieces) if (p.figures) states.set(p.id, figuresAt(d, states.get(p.id)!));
   drawHeldLines(d, L, ch, t, f, states, (side) => sideInk(scene, side));
   drawGround(d, L, ch, t, f);
   // Edge light: dim the ground a little away from the middle, under every piece and
@@ -1891,7 +1913,14 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
       continue;
     }
     // A body that has re-formed after breaking flashes its front once: the rally.
-    const rally = rallyAt(p, ch.endMs, t);
+    const rally = rallyAt(p, ch.endMs, t), lit = litAt(p.lit, t, ch.endMs);
+    if (p.figures) {
+      const c = Math.cos((st.face * Math.PI) / 180), s = Math.sin((st.face * Math.PI) / 180);
+      const at = (u: number, v: number): Pt => [st.x + v * st.depth * c - u * st.len * s, st.y + v * st.depth * s + u * st.len * c];
+      d.note([at(-0.5, 0.5), at(0.5, 0.5), at(0.5, -0.5), at(-0.5, -0.5)], p.side, al);
+      drawFigures(d, st, massAt(f, p, st, t), p.figures, { ink: sideInk(scene, p.side), alpha: al, soft: false, seed: k, over: masses, loose: 0, foes: [] });
+      continue;
+    }
     if (p.kind === 'mass') {
       const m = massAt(f, p, st, t), pts = massPoints(ch, p, st, m, t, k), loose = looseAt(p, t);
       // People spread over the ground leave room for a name among them, so they do not keep it off.
@@ -1930,6 +1959,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
       if (fight) d.edge(fight.firing ? bodyPoints(ch, p, st, t, k, ...fight.firing).front : pts.front, `rgba(255,232,170,${al * (0.5 + 0.3 * Math.sin(t / 60 + k))})`, 2.2);
       if (fight?.both) d.edge(pts.rear, `rgba(255,232,170,${al * (0.5 + 0.3 * Math.sin(t / 60 + k + 2))})`, 2.2);
       if (snap > 0) d.edge(pts.front, `rgba(255,255,255,${snap})`, 3);
+      d.light(pts, al * lit);
       if (rally > 0) d.edge(pts.front, `rgba(255,255,255,${al * rally})`, 3);
       continue;
     }
@@ -1954,6 +1984,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
       const pts = bodyPoints(ch, p, st, t, k);
       d.fillBody(pts, fill, al, false, 'c');
       d.edge(pts.front, `rgba(255,217,210,${0.8 * al})`, 1.2);
+      d.light(pts, al * lit);
       if (fight) d.edge(fight.firing ? bodyPoints(ch, p, st, t, k, ...fight.firing).front : pts.front, `rgba(255,232,170,${al * (0.5 + 0.3 * Math.sin(t / 60 + k))})`, 2.2);
       if (fight?.both) d.edge(pts.rear, `rgba(255,232,170,${al * (0.5 + 0.3 * Math.sin(t / 60 + k + 2))})`, 2.2);
       if (rally > 0) d.edge(pts.front, `rgba(255,255,255,${al * rally})`, 3);
@@ -2082,7 +2113,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
     // With no room behind the body, or another unit nearer, it stands farther off on a short line.
     const mid = d.P(st.x, st.y);
     // A mass big enough on screen holds its name in its middle. A smaller one is named as a line is.
-    if (p.kind === 'mass' && holdsName(d, st, d.labelBox(p.name, mid[0], mid[1], {}))) {
+    if (p.kind === 'mass' && !p.figures && holdsName(d, st, d.labelBox(p.name, mid[0], mid[1], {}))) {
       const ink = `rgba(${(st.surrendered ? [196, 190, 182] : sideInk(scene, p.side)).join(',')},1)`;
       L.add(d, p.name, mid[0], mid[1], { alpha: al, owner: p.id, id: `${p.id}-inside`, gone: !inFrame(mid, W, H, panels), inside: ink }, said?.has(p.name) ? SAID_RANK : UNIT_RANK);
       continue;

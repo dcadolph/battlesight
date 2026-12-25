@@ -82,6 +82,7 @@ var (
 	sceneFireWeapons = []string{"mg", "gun", "indirect", "musket"}
 	// sceneMusketKinds lists the bodies that trade small-arms fire on the musket engine: the line
 	// era's foot and horse, a mass, and the kit's rifle companies and the works they fight.
+	sceneLitKinds    = []string{"foot", "horse"}
 	sceneMusketKinds = []string{"foot", "horse", "mass", "company", "strongpoint"}
 	// sceneMassPersonM2 is the ground each person in a mass may cover, in square meters: 15 where
 	// it sits and waits, and 50, about 7 m from the next, where it comes on or is held by fire.
@@ -90,6 +91,10 @@ var (
 	// sceneMassSlack is how far a mass's key may be from the ground its strength covers, as a share
 	// of that ground, so a key may be written in round meters.
 	sceneMassSlack = 0.05
+	// sceneFiguresLeast and sceneFiguresMost bound the people a mass draws one by one. Under the
+	// least they are not a group, and over the most they are a body with a strength.
+	sceneFiguresLeast = 3
+	sceneFiguresMost  = 20
 	// sceneMassApart is how far apart the ground a person covers in two masses may be at one
 	// moment, as a share of the larger. It leaves room for both to be written in round meters and
 	// to open out at once in two shapes.
@@ -296,6 +301,9 @@ func checkTimes(ch Chapter, add adder) {
 				add("S1", ch.ID+"/"+where, "window %d to %d runs backward", w[0], w[1])
 			}
 		}
+	}
+	for _, p := range ch.Pieces {
+		windows(p.ID+" lit", p.Lit)
 	}
 	for _, m := range ch.Marks {
 		in("mark "+m.ID, m.T)
@@ -709,6 +717,9 @@ func checkDeadSentences(ch Chapter, add adder) {
 				starts = append(starts, n[0])
 			}
 		}
+		for _, w := range p.Lit {
+			starts = append(starts, w[0])
+		}
 	}
 	for _, e := range ch.Effects {
 		starts = append(starts, e.T, e.From)
@@ -795,6 +806,9 @@ func checkNamedPlaces(ch Chapter, add adder) {
 		keep(r.Name)
 		if r.Renamed != nil {
 			keep(r.Renamed.Name)
+		}
+		if r.Bare {
+			continue
 		}
 		for _, tw := range r.Towns {
 			keep(tw.Name)
@@ -999,15 +1013,15 @@ func renames(ch Chapter, g GroupName) bool {
 
 // checkGroup applies S11 to a name for several pieces or batteries: it has words and windows, it
 // stands for two or more of one side, or for one battery, which has no name of its own, or gives one
-// named piece another name for a while, no piece of it shows a name of its own while it shows, and
-// every battery of it is in place while it shows.
+// named piece another name for a while, or names one piece on a wide screen only, no piece of it shows
+// a name of its own while it shows, and every battery of it is in place while it shows.
 func checkGroup(ch Chapter, g GroupName, add adder) {
 	where := ch.ID + "/" + g.ID
 	if strings.TrimSpace(g.Name) == "" || len(g.Named) == 0 {
 		add("S11", where, "the group has no name or no window")
 	}
-	if n := len(g.Pieces) + len(g.Guns); n < 2 && len(g.Guns) != 1 && !renames(ch, g) {
-		add("S11", where, "the group names %d pieces, not two or more, or one with a name of its own", n)
+	if n := len(g.Pieces) + len(g.Guns); n < 2 && len(g.Guns) != 1 && (n != 1 || !g.WideLabel) && !renames(ch, g) {
+		add("S11", where, "the group names %d pieces, not two or more, one with a name of its own, or one on a wide screen", n)
 	}
 	side := ""
 	for _, id := range g.Pieces {
@@ -1077,6 +1091,7 @@ func checkShape(ch Chapter, add adder) {
 		if p.Post != "" && p.Kind != "strongpoint" {
 			add("S12", where, "a %s is a part of strongpoint %q; only a work is", p.Kind, p.Post)
 		}
+		checkLit(where, p, add)
 		if !slices.Contains(sceneSized, p.Sized) {
 			add("S12", where, "sized %q is not class, row, or figure", p.Sized)
 		}
@@ -1157,11 +1172,13 @@ func checkShape(ch Chapter, add adder) {
 // checkMass applies S12 to a mass: it says how many people it holds, each key covers the ground they
 // take waiting or in the open, and it has no line to rock or to split. Only a mass has a strength,
 // a soft edge, a loose key, or a pinned state, or stands as a symbol: a sign on a far view's map,
-// which has no strength to size it by.
+// which has no strength to size it by. Only a mass draws its people one by one, and those have
+// none either.
 func checkMass(where string, p Piece, add adder) {
 	if p.Kind != "mass" {
-		if p.Strength != 0 || p.Soft || p.Symbol {
-			add("S12", where, "a %s has a strength or a soft edge, or is a symbol; only a mass is", p.Kind)
+		if p.Strength != 0 || p.Soft || p.Symbol || p.Figures != 0 {
+			add("S12", where,
+				"a %s has a strength, a soft edge, or figures, or is a symbol; only a mass is", p.Kind)
 		}
 		if slices.ContainsFunc(p.Keys, func(k Key) bool { return k.Loose != 0 }) {
 			add("S12", where, "a %s has a loose key; only a mass comes apart", p.Kind)
@@ -1170,6 +1187,16 @@ func checkMass(where string, p Piece, add adder) {
 			if st.Kind == "pinned" {
 				add("S12", where, "a %s is pinned; only a mass is", p.Kind)
 			}
+		}
+		return
+	}
+	if p.Figures != 0 {
+		if p.Figures < sceneFiguresLeast || p.Figures > sceneFiguresMost {
+			add("S12", where, "%d figures; a group seen one by one has %d to %d", p.Figures,
+				sceneFiguresLeast, sceneFiguresMost)
+		}
+		if p.Strength != 0 || p.Soft || p.Symbol {
+			add("S12", where, "a group of figures has a strength or a soft edge, or is a symbol")
 		}
 		return
 	}
@@ -1200,6 +1227,19 @@ func checkMass(where string, p Piece, add adder) {
 			add("S12", where,
 				"state %s of a mass has sway, shards, a firing part, or fire both ways, which a line has",
 				st.Kind)
+		}
+	}
+}
+
+// checkLit applies S12 to a piece's bright edge: only a foot or horse body has an edge to light, and
+// each window is long enough to brighten and settle back.
+func checkLit(where string, p Piece, add adder) {
+	if len(p.Lit) > 0 && !slices.Contains(sceneLitKinds, p.Kind) {
+		add("S12", where, "a %s is lit; only %s is", p.Kind, strings.Join(sceneLitKinds, " or "))
+	}
+	for _, w := range p.Lit {
+		if w[1]-w[0] < sceneLitMs {
+			add("S12", where, "lit from %d to %d, under %d ms", w[0], w[1], sceneLitMs)
 		}
 	}
 }

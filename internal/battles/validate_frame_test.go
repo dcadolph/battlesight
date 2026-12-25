@@ -96,6 +96,12 @@ func TestValidateCrag(t *testing.T) {
 	}
 }
 
+// sayTown names the chapter's second route town after a bridge and has the first sentence say it.
+func sayTown(ch *Chapter) {
+	ch.Routes[0].Towns[1].Name = "Old Mill Bridge"
+	ch.Sentences[0].Text = "The column reaches Old Mill Bridge."
+}
+
 // TestValidateChapterFrame checks the frame drill passes, and that each broken input fails by the
 // rule meant to catch it.
 func TestValidateChapterFrame(t *testing.T) { //nolint:funlen // Test function.
@@ -240,6 +246,20 @@ func TestValidateChapterFrame(t *testing.T) { //nolint:funlen // Test function.
 		WantRules: []string{"S1"}, Change: func(in *SceneCheck) {
 			r := &region(in).Routes[0]
 			r.Alpha = [][2]float64{{float64(r.Towns[1].T), 1}, {float64(r.Towns[0].T), 0.35}}
+		},
+	}, { // Test 37: A town the sentence says is named by its route.
+		WantRules: nil, Change: func(in *SceneCheck) { sayTown(region(in)) },
+	}, { // Test 38: S8 a bare route draws no town names, so the same town fails.
+		WantRules: []string{"S8"}, Change: func(in *SceneCheck) {
+			sayTown(region(in))
+			region(in).Routes[0].Bare = true
+		},
+	}, { // Test 39: A bare route passes once the chapter's places name the town.
+		WantRules: nil, Change: func(in *SceneCheck) {
+			ch := region(in)
+			sayTown(ch)
+			ch.Routes[0].Bare = true
+			ch.Places = append(ch.Places, Place{At: ch.Routes[0].Towns[1].At, Text: ch.Routes[0].Towns[1].Name})
 		},
 	}}
 	for testNum, test := range tests {

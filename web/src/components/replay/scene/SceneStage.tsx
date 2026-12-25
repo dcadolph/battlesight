@@ -431,6 +431,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
   const [periods, setPeriods] = useState<Record<string, PeriodBundle> | null>(null);
   const [veil, setVeil] = useState(false);
   const [farOn, setFarOn] = useState(false);
+  const [routeWords, setRouteWords] = useState<string | null>(null);
   const [docOn, setDocOn] = useState(false);
   // docHash is the open chapter's document text's hash, which its reading's manifest entry must match.
   const [docHash, setDocHash] = useState<{ text: string; hash: string } | null>(null);
@@ -989,6 +990,7 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
         dimGround(map, cvEl.current, dark, off.has('nightfloor'));
       }
       setFarOn(!!ch.far && L.t >= ch.far.from && L.t < ch.far.until);
+      setRouteWords(routeNote(ch.routes, L.t));
       setDocOn(docShown(ch.document, L.t));
       const z = map.getZoom();
       if (Math.abs(z - L.zoom) > 0.002 && scaleBarEl.current && scaleTextEl.current) {
@@ -1285,11 +1287,11 @@ export default function SceneStage({ battleId, chapter: chapter0, onChapter, onC
                     </svg>
                   </div>
                 </div>
-                {chapter && (routeNote(chapter.routes) || (chapter.far && farOn) || docUp) && (
+                {chapter && (routeWords || (chapter.far && farOn) || docUp) && (
                   <div className={`absolute right-0 top-0 flex flex-col items-end gap-2 ${!wide && panelOpen ? 'invisible' : ''}`}>
-                    {routeNote(chapter.routes) && (
+                    {routeWords && (
                       <div data-ui data-chrome="" data-route-note className="rounded-full border border-[#39404d] bg-[#0a0c10]/80 px-2.5 py-1 text-[11px] font-semibold text-[#efe4c8]/85">
-                        {routeNote(chapter.routes)}
+                        {routeWords}
                       </div>
                     )}
                     {chapter.far && farOn && <FarCard key={chapter.id} far={chapter.far} here={chapter.frame ?? scene.frame} compact={!wide} />}

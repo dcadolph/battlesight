@@ -166,6 +166,9 @@ export interface MarchRoute {
   /** The ribbon's opacity as [time, opacity] keys, linear between. Its town dots and its name stay
    * at full strength. */
   alpha?: [number, number][];
+  /** Set, the route draws no names and no dots for its towns, since the chapter's places name what
+   * the voice says, and its note shows only while the route does. */
+  bare?: boolean;
 }
 
 /** A town a march route reaches when its head gets there. */
@@ -238,6 +241,9 @@ export interface Piece {
   states?: PieceState[];
   /** Windows when the name shows: [from, to], or [from, to, in, out] with its own fades in ms. */
   named?: ([number, number] | [number, number, number, number])[];
+  /** Windows as [from, to] when a foot or horse body's edge draws bright, while the words speak of it
+   * among others. */
+  lit?: [number, number][];
   /** The piece trails a wake from its first key to its body. */
   wake?: boolean;
   /** The picture a kit piece draws, from its kind's set in kit.ts: sherman or sherman-dd for
@@ -261,6 +267,9 @@ export interface Piece {
   /** post names the strongpoint a work is a part of. On a phone the works of one post that cover
    * each other draw as one mark. */
   post?: string;
+  /** figures is how many people a mass draws one by one, for a few seen far off. The number and the
+   * room they stand in are ours, so it has no strength. */
+  figures?: number;
 }
 
 /** A window in which a piece fights, wavers, breaks, surrenders, burns, or is pinned. States overlap: fight
@@ -554,6 +563,8 @@ export interface Place {
   edge?: boolean;
   /** True when the name shows only on a screen wider than a phone, which has no room for it. */
   wideLabel?: boolean;
+  /** True when the name stands just right of its point at every screen size. */
+  beside?: boolean;
 }
 
 /** A camera position. */

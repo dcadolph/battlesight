@@ -101,6 +101,10 @@ func ShiftScene(sc Scene, sh Shift) (Scene, error) {
 			mv(&p.Named[k][0])
 			mv(&p.Named[k][1])
 		}
+		for k := range p.Lit {
+			mv(&p.Lit[k][0])
+			mv(&p.Lit[k][1])
+		}
 	}
 	for i := range ch.Marks {
 		mv(&ch.Marks[i].T)

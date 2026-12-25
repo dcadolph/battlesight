@@ -8,7 +8,7 @@ import { test } from 'node:test';
 
 import type { PieceAt } from './engine.ts';
 import { frameOf, pieceAt } from './engine.ts';
-import { FLECKS_MOST, flecksOf, HELD_V, heldAt, liftAt, lobesOf, massAt, massPoints, PIN_RAMP_MS, pinnedAt, runnersOf } from './mass.ts';
+import { FIGURES_WIDE_PX, figuresGrow, figuresOf, FLECKS_MOST, flecksOf, HELD_V, heldAt, liftAt, lobesOf, massAt, massPoints, PIN_RAMP_MS, pinnedAt, runnersOf } from './mass.ts';
 import type { Chapter, Piece } from './types.ts';
 
 const f = frameOf({ frame: [0, 0] });
@@ -168,4 +168,18 @@ test('the few ahead keep to the body front and are the same each time', () => {
   assert.deepEqual(a, runnersOf(12, 5));
   assert.notDeepEqual(a, runnersOf(12, 8));
   assert.ok(a.every((r) => Math.abs(r.u) <= 0.42 && r.off >= 0 && r.off <= 1));
+});
+
+test('a loose group is as wide as it says, in no rank, and the same each time', () => {
+  const a = figuresOf(10, 3);
+  assert.deepEqual(a, figuresOf(10, 3));
+  assert.equal(a.length, 10);
+  assert.ok(a[0][0] === -0.5 && a[9][0] === 0.5);
+  assert.ok(a.every(([u, v], i) => v >= 0 && v <= 1 && (i === 0 || u > a[i - 1][0])), 'each stands past the last one');
+  assert.ok(new Set(a.map(([, v]) => v.toFixed(2))).size > 7, 'they stand at different depths');
+});
+
+test('a loose group never draws under its least width', () => {
+  assert.equal(figuresGrow(FIGURES_WIDE_PX * 2), 1);
+  assert.ok([1, 8, 20, 43].every((wide) => Math.abs(wide * figuresGrow(wide) - FIGURES_WIDE_PX) < 1e-9));
 });

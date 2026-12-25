@@ -178,6 +178,8 @@ interface Shown extends NameSpot {
   lost?: number;
   /** slide is which of its slides a name set along a line holds. */
   slide?: number;
+  /** faint marks a name that was too faint to see last frame. */
+  faint?: boolean;
 }
 
 /** LONG_NAME_RANK is the rank of a name set along a ridge, road, or stream in a chapter with held
@@ -518,10 +520,10 @@ export class LabelLayer {
     const whole = wholeNames(found.map((l) => ({ ok: l.ok, group: l.q.o.group })));
     for (const [i, { q, dy, dx, lead, slid }] of found.entries()) {
       const ok = whole[i];
-      // A name still too faint to lay out has no spot yet. Taking its own point for one would show it slide
-      // out from there as it comes in.
-      if (!this.seen.has(q.key) && this.layout && !q.o.gone && (q.o.alpha ?? 1) <= FAINT) continue;
-      const s: Shown = this.seen.get(q.key) ?? { v: ok ? 1 : 0, dy, dx, at: -Infinity, gx: 0, gy: 0 }, showing = !this.snap && s.v > 0.01;
+      // A name too faint to see is not laid out and stands on its own point. It takes its first spot at once,
+      // so it is never seen to slide out from there.
+      const s: Shown = this.seen.get(q.key) ?? { v: ok ? 1 : 0, dy, dx, at: -Infinity, gx: 0, gy: 0 }, showing = !this.snap && s.v > 0.01 && !s.faint;
+      s.faint = (q.o.alpha ?? 1) <= FAINT;
       s.v = this.snap ? (ok ? 1 : 0) : s.v + Math.max(-step, Math.min(step, (ok ? 1 : 0) - s.v));
       if (ok) {
         takeSpot(s, dx, dy, now, showing);

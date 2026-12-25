@@ -3646,10 +3646,6 @@
       [
        86900,
        88400
-      ],
-      [
-       89900,
-       121600
       ]
      ],
      "states": [
@@ -4938,6 +4934,33 @@
       [
        27200,
        53700
+      ]
+     ]
+    },
+    {
+     "id": "middle-wide",
+     "name": "iNgobamakhosi",
+     "pieces": [
+      "ngobamakhosi"
+     ],
+     "wideLabel": true,
+     "named": [
+      [
+       89900,
+       121600
+      ]
+     ]
+    },
+    {
+     "id": "middle",
+     "name": "iNgobamakhosi",
+     "pieces": [
+      "ngobamakhosi"
+     ],
+     "named": [
+      [
+       89900,
+       106100
       ]
      ]
     },

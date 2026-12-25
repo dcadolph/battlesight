@@ -23,13 +23,16 @@ func checkGround(rows map[string]SourceRow, where string, g SceneGround, chapter
 	if g.Wide != nil && g.Scale != "region" && g.Scale != "county" {
 		add("S12", where, "a wide ramp is for a far view, and this ground is a field")
 	}
+	if g.QuietFar && g.Wide == nil {
+		add("S12", where, "a quiet far view needs a wide ramp, and this ground has none")
+	}
 	if g.Crag != nil {
 		checkCrag(rows, where+"/crag", g, add)
 	}
 }
 
-// checkCrag applies S12 to a ground's crag: its line closes, its foot lies on the ground's ramp, and
-// its row resolves to a point inside the line.
+// checkCrag applies S12 to a ground's crag: its line closes, its foot lies on the ground's ramp, its
+// crest runs inside the line, and its row resolves to a point inside the line.
 func checkCrag(rows map[string]SourceRow, where string, g SceneGround, add adder) {
 	c := g.Crag
 	if n := len(c.Line); n < 4 || c.Line[0] != c.Line[n-1] {
@@ -38,6 +41,14 @@ func checkCrag(rows map[string]SourceRow, where string, g SceneGround, add adder
 	}
 	if c.Foot <= g.Low || c.Foot >= g.High {
 		add("S12", where, "the foot at %.0f m is outside the ground's %.0f to %.0f", c.Foot, g.Low, g.High)
+	}
+	if len(c.Crest) < 2 {
+		add("S12", where, "a crag's crest of %d points is no line", len(c.Crest))
+	}
+	for i, p := range c.Crest {
+		if !insideRing(p, c.Line) {
+			add("S12", where, "crest point %d lies outside the crag's line", i)
+		}
 	}
 	r, ok := rows[c.Row]
 	if !ok || r.Lat == nil || r.Lon == nil {

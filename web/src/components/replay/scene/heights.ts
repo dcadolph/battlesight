@@ -7,7 +7,7 @@
 
 import type maplibregl from 'maplibre-gl';
 
-import type { Crag, SceneGround } from './types';
+import type { Crag, LatLon, SceneGround } from './types';
 
 /** HEIGHT_SLACK_M is how far past the ground's low and high a height may lie and still count, in
  * meters. A ground's low and high are its tint's ramp, and real ground runs past them: Big Round
@@ -51,28 +51,43 @@ export function mendedURL(url: string, g: Pick<SceneGround, 'low' | 'high' | 'wi
   return `${MEND_PROTOCOL}://${low}/${high}/${url}`;
 }
 
+/** M_PER_LAT is the meters in a degree of latitude, and perLon returns those in one of longitude. */
+const M_PER_LAT = 111320;
+const perLon = (lat: number) => M_PER_LAT * Math.cos((lat * Math.PI) / 180);
+
 /** CRAG_PROTOCOL is the address scheme a crag's own height tiles load through. */
 export const CRAG_PROTOCOL = 'crag';
 
-/** cragBox returns the box a crag's line fills, as west, south, east, north in degrees. */
-export function cragBox(c: Pick<Crag, 'line'>): [number, number, number, number] {
-  const lat = c.line.map((p) => p[0]), lon = c.line.map((p) => p[1]);
-  return [Math.min(...lon), Math.min(...lat), Math.max(...lon), Math.max(...lat)];
+/** SKIRT_REACH_M is how far past a crag's foot its cover runs out over the ground, least and most, in
+ * meters. */
+const SKIRT_REACH_M: [number, number] = [30, 150];
+
+/** cragBox returns the box a crag's line fills, grown by a margin in meters, as west, south, east, north
+ * in degrees. With no margin given it takes in the cover round the foot too. */
+export function cragBox(c: Pick<Crag, 'line'>, margin = SKIRT_REACH_M[1]): [number, number, number, number] {
+  const lat = c.line.map((p) => p[0]), lon = c.line.map((p) => p[1]), up = margin / M_PER_LAT, out = margin / perLon(lat[0]);
+  return [Math.min(...lon) - out, Math.min(...lat) - up, Math.max(...lon) + out, Math.max(...lat) + up];
 }
 
 /** cragURL returns the address that loads a height tile template with a crag standing alone: mended
- * as the ground's tiles are, then flat at the crag's foot everywhere else. */
+ * as the ground's tiles are, then flat everywhere past the crag. */
 export function cragURL(url: string, g: Pick<SceneGround, 'low' | 'high' | 'wide'>, c: Crag): string {
-  return `${CRAG_PROTOCOL}://${c.foot}/${cragBox(c).join('/')}/${mendedURL(url, g)}`;
+  const points = (line: LatLon[]) => line.map((p) => p.join(',')).join(';');
+  return `${CRAG_PROTOCOL}://${c.foot}/${points(c.line)}/${points(c.crest)}/${mendedURL(url, g)}`;
 }
 
-/** parseCragURL returns the crag's foot and box and the mended address under it, or null when the
- * address is not a crag's. */
-export function parseCragURL(url: string): { foot: number; box: [number, number, number, number]; url: string } | null {
-  const m = /^crag:\/\/(-?[\d.]+)\/(-?[\d.]+)\/(-?[\d.]+)\/(-?[\d.]+)\/(-?[\d.]+)\/(.+)$/.exec(url);
+/** parseCragURL returns the crag's shape and the mended address under it, or null when the address is
+ * not a crag's. */
+export function parseCragURL(url: string): (CragShape & { url: string }) | null {
+  const m = /^crag:\/\/(-?[\d.]+)\/([-\d.,;]+)\/([-\d.,;]+)\/(.+)$/.exec(url);
   if (!m) return null;
-  return { foot: Number(m[1]), box: [Number(m[2]), Number(m[3]), Number(m[4]), Number(m[5])], url: m[6] };
+  const [line, crest] = [m[2], m[3]].map((l) => l.split(';').map((p) => p.split(',').map(Number) as LatLon));
+  return { foot: Number(m[1]), line, crest, url: m[4] };
 }
+
+/** CragShape is what a crag's height tiles are cut from: the height of its foot, the line round it, and
+ * its crest. */
+export type CragShape = Pick<Crag, 'foot' | 'line' | 'crest'>;
 
 /** tileAt returns the zoom, column, and row at the end of a height tile's address. */
 function tileAt(url: string): [number, number, number] | null {
@@ -80,16 +95,76 @@ function tileAt(url: string): [number, number, number] | null {
   return m && [Number(m[1]), Number(m[2]), Number(m[3])];
 }
 
-/** standAlone lays a tile's heights flat at foot, all but those that rise above it inside box. The
- * foot is one height, so the ground meets the crag with no step. */
-export function standAlone(px: Uint8ClampedArray, w: number, h: number, tile: [number, number, number], foot: number, box: [number, number, number, number]): void {
-  const [z, tx, ty] = tile, n = 2 ** z;
+/** SKIRT_M is the height a crag's cover climbs from bare ground to the foot, in meters. It is too low to
+ * throw a shade. */
+export const SKIRT_M = 1;
+
+/** EASE_M is the rise over a crag's foot, in meters, within which its slope comes in from nothing, so
+ * its shade runs into the ground round it with no edge. */
+const EASE_M = 16;
+
+/** UNEVEN_M is how far above the foot that slope may start, in meters, and UNEVEN_RUN_M the ground over
+ * which the start and the cover's reach rise and fall. An even foot ends the shade in a straight line. */
+const UNEVEN_M = 8;
+const UNEVEN_RUN_M = 60;
+
+/** RIDGE_M is how far the crest is sharpened for its shade, in meters, and RIDGE_REACH_M how far to each
+ * side that runs out. The 30 m survey under the tiles rounds a narrow top off. The terrain mesh does
+ * not read these heights, so the hill is drawn no higher. */
+const RIDGE_M = 16;
+const RIDGE_REACH_M = 45;
+
+/** corner returns a number from 0 to 1 for a whole pair, spread as if by chance and the same every time. */
+function corner(x: number, y: number): number {
+  const v = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
+  return v - Math.floor(v);
+}
+
+/** uneven returns a number from 0 to 1 for a point on the ground, which rises and falls smoothly over
+ * run meters. It is the same in every tile, so tiles meet. */
+function uneven(lat: number, lon: number, run: number): number {
+  const north = (lat * M_PER_LAT) / run, east = (lon * perLon(Math.round(lat))) / run;
+  const y = Math.floor(north), x = Math.floor(east), ease = (u: number) => u * u * (3 - 2 * u), v = ease(north - y), u = ease(east - x);
+  const row = (k: number) => corner(x, k) + u * (corner(x + 1, k) - corner(x, k));
+  return row(y) + v * (row(y + 1) - row(y));
+}
+
+/** offLine returns how far a point lies from a line, in meters. */
+function offLine(lat: number, lon: number, line: LatLon[]): number {
+  const wide = perLon(lat);
+  let near = Infinity;
+  for (let i = 1; i < line.length; i++) {
+    const ax = (line[i - 1][1] - lon) * wide, ay = (line[i - 1][0] - lat) * M_PER_LAT;
+    const ex = (line[i][1] - line[i - 1][1]) * wide, ey = (line[i][0] - line[i - 1][0]) * M_PER_LAT;
+    const u = Math.max(0, Math.min(1, -(ax * ex + ay * ey) / (ex * ex + ey * ey || 1)));
+    near = Math.min(near, Math.hypot(ax + u * ex, ay + u * ey));
+  }
+  return near;
+}
+
+/** standAlone keeps only a crag of a tile's heights. The ground past it lies flat at the crag's foot. From
+ * there a low skirt climbs unevenly to the foot line, and the crag's own slope eases in above it and rises
+ * to a sharp ridge along the crest. */
+export function standAlone(px: Uint8ClampedArray, w: number, h: number, tile: [number, number, number], c: CragShape): void {
+  const [z, tx, ty] = tile, n = 2 ** z, [least, most] = SKIRT_REACH_M;
+  const within = ([west, south, east, north]: number[]) => (lat: number, lon: number) => lon >= west && lon <= east && lat >= south && lat <= north;
+  const near = within(cragBox(c)), own = within(cragBox(c, 0));
   for (let y = 0; y < h; y++) {
     const lat = (Math.atan(Math.sinh(Math.PI * (1 - (2 * (ty + (y + 0.5) / h)) / n))) * 180) / Math.PI;
     for (let x = 0; x < w; x++) {
       const i = y * w + x, lon = ((tx + (x + 0.5) / w) / n) * 360 - 180;
-      if (heightOf(px, i) > foot && lon >= box[0] && lon <= box[2] && lat >= box[1] && lat <= box[3]) continue;
-      setHeight(px, i, foot);
+      if (!near(lat, lon)) {
+        setHeight(px, i, c.foot);
+        continue;
+      }
+      const rough = uneven(lat, lon, UNEVEN_RUN_M), rise = heightOf(px, i) - c.foot;
+      if (rise <= 0 || !own(lat, lon)) {
+        const left = Math.max(0, 1 - offLine(lat, lon, c.line) / (least + rough * (most - least)));
+        setHeight(px, i, c.foot + SKIRT_M * left * left);
+        continue;
+      }
+      const over = Math.max(0, rise - UNEVEN_M * rough), eased = over < EASE_M ? (over * over) / (2 * EASE_M) : over - EASE_M / 2;
+      setHeight(px, i, c.foot + SKIRT_M + eased + RIDGE_M * Math.max(0, 1 - offLine(lat, lon, c.crest) / RIDGE_REACH_M) * Math.min(1, over / EASE_M));
     }
   }
 }
@@ -188,7 +263,7 @@ export function registerMender(add: typeof maplibregl.addProtocol): void {
     const at = parseCragURL(params.url), tile = at && tileAt(at.url);
     if (!at || !tile) throw new Error(`not a crag tile address: ${params.url}`);
     return loadTile(at.url, abort.signal, (px, w, h) => {
-      standAlone(px, w, h, tile, at.foot, at.box);
+      standAlone(px, w, h, tile, at);
       return true;
     });
   });

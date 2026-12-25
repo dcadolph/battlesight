@@ -91,17 +91,24 @@ type SceneGround struct {
 	// Wide is the height ramp the tint takes in a far view, for a chapter that opens on a whole
 	// country and then falls to one field. Absent, Low and High hold at every zoom.
 	Wide *HeightRamp `json:"wide,omitempty"`
+	// QuietFar draws the far view with fainter relief, thinner rivers, and a darker halo round place
+	// names, so the names and signs lead.
+	QuietFar bool `json:"quietFar,omitempty"`
+	// Grass lays a fine, even grass grain over close ground, on softer relief.
+	Grass bool `json:"grass,omitempty"`
 	// Crag is the steep hill the battle turns on, drawn so it reads as a shape.
 	Crag *Crag `json:"crag,omitempty"`
 }
 
-// Crag is a steep hill set apart from the ground around it by one form line around its foot and
-// slopes shaded twice as strongly. Its height is not raised.
+// Crag is a steep hill set apart from the ground around it by a lit side and a shaded side that meet
+// at its crest. Its height is not raised.
 type Crag struct {
 	// Foot is the height of the foot in meters.
 	Foot float64 `json:"foot"`
 	// Line is the closed line the heights draw at the foot.
 	Line []LatLon `json:"line"`
+	// Crest is the high line of the hill in the heights, from end to end.
+	Crest []LatLon `json:"crest"`
 	// Row is the source row that names and places the hill.
 	Row string `json:"row"`
 }

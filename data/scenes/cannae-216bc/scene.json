@@ -3466,6 +3466,32 @@
       "piece": "africans-east",
       "from": 332
      }
+    ],
+    "leaks": [
+     {
+      "seam": 1,
+      "from": 80600,
+      "ms": 4800,
+      "reach": 190,
+      "row": "n-breakout-appian",
+      "ruling": "That some broke out is in the row. Which seams, when, and how many show are ours."
+     },
+     {
+      "seam": 0,
+      "from": 81300,
+      "ms": 4600,
+      "reach": 160,
+      "row": "n-breakout-appian",
+      "ruling": "That some broke out is in the row. Which seams, when, and how many show are ours."
+     },
+     {
+      "seam": 2,
+      "from": 82100,
+      "ms": 4400,
+      "reach": 170,
+      "row": "n-breakout-appian",
+      "ruling": "That some broke out is in the row. Which seams, when, and how many show are ours."
+     }
     ]
    }
   }

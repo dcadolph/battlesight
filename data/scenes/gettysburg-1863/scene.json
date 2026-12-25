@@ -13002,7 +13002,7 @@
             ],
             [
               103600,
-              116023
+              107600
             ]
           ]
         },
@@ -13063,7 +13063,7 @@
           "named": [
             [
               18400,
-              26400
+              22100
             ]
           ]
         },
@@ -13105,11 +13105,11 @@
           ],
           "alpha": [
             [
-              23600,
+              22700,
               1
             ],
             [
-              25100,
+              24200,
               0
             ]
           ],
@@ -14324,6 +14324,10 @@
           "named": [
             [
               84400,
+              87000
+            ],
+            [
+              88700,
               94800
             ]
           ]
@@ -14874,7 +14878,8 @@
           "person": {
             "name": "Daniel Sickles",
             "link": "https://en.wikipedia.org/wiki/Daniel_Sickles"
-          }
+          },
+          "badgeEnds": true
         },
         {
           "id": "bigelow-overrun",
@@ -15430,7 +15435,29 @@
           }
         ],
         "narrow": 0.8
-      }
+      },
+      "groups": [
+        {
+          "id": "caldwell",
+          "name": "Caldwell's division",
+          "pieces": [
+            "cross",
+            "kelly",
+            "zook",
+            "brooke"
+          ],
+          "named": [
+            [
+              26400,
+              29400
+            ],
+            [
+              51800,
+              55300
+            ]
+          ]
+        }
+      ]
     },
     {
       "id": "culps-dusk",

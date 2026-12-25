@@ -36,6 +36,7 @@ import { rallyAt, routColors } from './rout';
 import { inWindows, nameSide, ownsName, routeAt, routeShown, routeTowns, sideOrder } from './route';
 import type { NameSide } from './route';
 import { placesIn, saidIn } from './said';
+import type { LaidMass } from './seam';
 import { TENT, TENT_PX, tentsAlpha, TENTS_KIND, tentSpots, tentsUp } from './tents';
 import { linePart, trackRing } from './track';
 import type { Chapter, Fixture, GroundName, LatLon, Mark, Piece, Rig, Scene, Sentence } from './types';
@@ -1929,7 +1930,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   // The bodies. The side that attacks (its pieces carry intents) draws over the side that holds.
   // Era kit pieces draw by their own rules after the line era's bodies.
   const attacks = new Set((ch.intents ?? []).map((it) => ch.pieces.find((q) => q.id === it.piece)?.side));
-  const line = ch.pieces.filter((q) => !isKit(q.kind)), masses: Pt[][] = [];
+  const line = ch.pieces.filter((q) => !isKit(q.kind)), masses: LaidMass[] = [];
   for (const p of [...line.filter((q) => !attacks.has(q.side)), ...line.filter((q) => attacks.has(q.side))]) {
     const st = states.get(p.id)!, al = st.alpha, k = idx.get(p.id)!;
     d.owner = p.id;

@@ -14,7 +14,7 @@ export interface Tiles {
   used: boolean;
   usedForTerrain: boolean;
   tileSize: number;
-  _source: { type: string; tileSize: number; minzoom: number; maxzoom: number };
+  _source: { type: string; tileSize: number; minzoom: number; maxzoom: number; calculateTileZoom?: unknown };
   update: (tr: unknown, terrain?: unknown) => void;
   getTileByID: (key: string) => { hasData: () => boolean; state: string } | undefined;
   getVisibleCoordinates: (symbols?: boolean) => TileId[];

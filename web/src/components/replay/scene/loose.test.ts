@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import { frameOf, pieceAt } from './engine.ts';
-import { crowdOf, type Foe, FRAYED, frayAt, goneAt, looseAt, roundFoe } from './loose.ts';
+import { crowdOf, type Foe, FRAYED, frayAt, goneAt, leftOf, looseAt, roundFoe } from './loose.ts';
 import { flecksOf, massAt, massPoints, stepAt } from './mass.ts';
 import type { Chapter, Piece } from './types.ts';
 
@@ -77,6 +77,39 @@ test('a body frays from its front to its rear, unevenly and never back', () => {
   }
   const edge = Array.from({ length: 41 }, (_, i) => frayAt(FRAYED / 2, i / 40, 1));
   assert.ok(Math.max(...edge) - Math.min(...edge) > 0.2, 'the edge has tongues');
+});
+
+/** reach returns how far apart the ends of a piece stand and how deep it is on average, as shares of
+ * the length and depth of the body it is left from. */
+function reach(o: { front: [number, number][]; rear: [number, number][] }): [number, number] {
+  const ring = [...o.front, ...o.rear.slice().reverse()], ys = ring.map((p) => p[1]), wide = Math.max(...ys) - Math.min(...ys);
+  let area = 0;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) area += ring[j][0] * ring[i][1] - ring[i][0] * ring[j][1];
+  return [wide / LEN, Math.abs(area) / 2 / wide / DEPTH];
+}
+
+test('a body closes in from its ends as it frays, and never leaves a ribbon along its rear', () => {
+  const p = body(), st = pieceAt(f, ch, p, 8000), m = massAt(f, p, st, 8000);
+  for (let k = 0; k < 8; k++) {
+    const o = massPoints(ch, p, st, m, 8000, k);
+    assert.deepEqual(leftOf(o, 0, k), [o], 'a whole body is left as it is');
+    assert.deepEqual(leftOf(o, FRAYED, k), [], 'nothing is left of it in the end');
+    assert.ok(leftOf(o, 0.97 * FRAYED, k).length > 0, 'it takes all the time it is given');
+    for (let l = 0.02; l < FRAYED; l += 0.01) for (const part of leftOf(o, l, k)) {
+      // The thinner it gets, the shorter it is.
+      const [wide, deep] = reach(part);
+      assert.ok(wide < 0.35 + 2 * deep, `seed ${k} loose ${l.toFixed(2)}: ${wide.toFixed(2)} of its length, ${deep.toFixed(2)} of its depth`);
+    }
+  }
+});
+
+test('the pieces left of a body change a little at a time, and each comes to a point', () => {
+  const p = body(), st = pieceAt(f, ch, p, 8000), m = massAt(f, p, st, 8000), step = 0.004;
+  for (let k = 0; k < 8; k++) {
+    const o = massPoints(ch, p, st, m, 8000, k), all = (l: number) => leftOf(o, l, k).reduce((a, q) => a + reach(q)[0] * reach(q)[1], 0);
+    for (let l = 0; l < FRAYED; l += step) assert.ok(Math.abs(all(l + step) - all(l)) < 0.03, `seed ${k} loose ${l.toFixed(3)}`);
+    for (const part of leftOf(o, 0.4, k)) for (const i of [0, part.front.length - 1]) assert.deepEqual(part.front[i], part.rear[i]);
+  }
 });
 
 test('people never jump from one frame to the next, with someone among them or not', () => {

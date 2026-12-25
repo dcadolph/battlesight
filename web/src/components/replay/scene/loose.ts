@@ -138,7 +138,12 @@ const FRAY_DEEP = 0.45;
 
 /** FRAY_ENDS is the share of the front, in from each end, where the edge lags less and less, so no
  * sliver of the body is left standing at its tips. */
-const FRAY_ENDS = 0.14;
+const FRAY_ENDS = 0.32;
+
+/** ENDS_FIRST and ENDS_ROUND are how much sooner a body frays the nearer its ends. It closes in from
+ * them as it goes back, so what is left stays a small body and never a ribbon along its rear. */
+const ENDS_FIRST = 0.85;
+const ENDS_ROUND = 1.5;
 
 /** AWAY is how much further a mass comes apart while one person goes from its body to its own ground. */
 const AWAY = 0.4;
@@ -149,16 +154,76 @@ function lagAt(s: number, k: number): number {
   return lerp(hash(i * 13 + k * 29 + 3), hash((i + 1) * 13 + k * 29 + 3), io(at - i)) * io(seg(Math.min(s, 1 - s), 0, FRAY_ENDS));
 }
 
+/** paceAt returns how fast the edge goes back at share s along the front, 1 at the middle and more
+ * toward the ends. */
+const paceAt = (s: number): number => 1 / (1 - ENDS_FIRST * Math.pow(Math.abs(Math.sin((clamp(s) - 0.5) * Math.PI)), ENDS_ROUND));
+
+/** lasts holds, for each body's seed, how far the edge must run to reach the rear at its slowest place. */
+const lasts = new Map<number, number>();
+
+/** lastOf returns that run, so the last of a body goes at FRAYED and never sooner. */
+function lastOf(k: number): number {
+  let most = lasts.get(k);
+  if (most === undefined) {
+    most = 0;
+    for (let i = 0; i <= LAST_STEPS; i++) most = Math.max(most, 1 / paceAt(i / LAST_STEPS) + FRAY_DEEP * lagAt(i / LAST_STEPS, k));
+    // A hair more, so rounding leaves no sliver at the end.
+    lasts.set(k, most += 1e-3);
+  }
+  return most;
+}
+
+/** LAST_STEPS is how many steps of a front lastOf looks at. */
+const LAST_STEPS = 200;
+
+/** reachAt is frayAt with no stop at the rear, so the place where the edge crosses it can be found. */
+const reachAt = (loose: number, s: number, k: number): number => Math.max(0, (loose / FRAYED) * lastOf(k) - FRAY_DEEP * lagAt(s, k)) * paceAt(s);
+
 /** frayAt returns how far back a body has frayed at share s along its front when it has come apart by
- * loose: 0 is its own front and 1 is its rear. The side it faces goes first, in uneven tongues. */
+ * loose: 0 is its own front and 1 is its rear. The side it faces goes first, in uneven tongues, and
+ * its ends before its middle. */
 export function frayAt(loose: number, s: number, k: number): number {
-  return clamp((loose / FRAYED) * (1 + FRAY_DEEP) - FRAY_DEEP * lagAt(s, k));
+  return Math.min(1, reachAt(loose, s, k));
 }
 
 /** goneAt returns the loose share at which the fraying edge reaches a person at share s along the front
  * and depth v, and so when it leaves the body. */
 export function goneAt(s: number, v: number, k: number): number {
-  return (FRAYED * (1 - v + FRAY_DEEP * lagAt(s, k))) / (1 + FRAY_DEEP);
+  return (FRAYED * ((1 - v) / paceAt(s) + FRAY_DEEP * lagAt(s, k))) / lastOf(k);
+}
+
+/** EVEN_STEPS is how many steps of a rear to each side go into its even line, and EVEN_MOST how far
+ * the rear goes toward that line. */
+const EVEN_STEPS = 5;
+const EVEN_MOST = 0.85;
+
+/** evened returns a rear with its ups and downs taken out. */
+const evened = (rear: Pt[]): Pt[] => rear.map((_, i) => {
+  const w = Math.min(EVEN_STEPS, i, rear.length - 1 - i), near = rear.slice(i - w, i + w + 1);
+  return [0, 1].map((c) => near.reduce((a, p) => a + p[c], 0) / near.length) as Pt;
+});
+
+/** leftOf returns what is left of a body that has come apart by loose: one outline for each piece of
+ * it, and none where the edge has reached the rear. Its rear grows even as it goes, since a thin piece
+ * along an uneven one reads as a zigzag. */
+export function leftOf(o: Outline, loose: number, k: number): Outline[] {
+  if (loose <= 0) return [o];
+  const last = o.front.length - 1, at = o.front.map((_, i) => reachAt(loose, i / last, k)), out: Outline[] = [];
+  const mix = (a: Pt, b: Pt, u: number): Pt => [lerp(a[0], b[0], u), lerp(a[1], b[1], u)];
+  const flat = evened(o.rear), rear = o.rear.map((p, i) => mix(p, flat[i], EVEN_MOST * io(seg(loose, 0, FRAYED / 2))));
+  // Where the edge crosses the rear between step i and the next, the piece comes to a point.
+  const tip = (i: number): Pt => mix(rear[i], rear[i + 1], (1 - at[i]) / (at[i + 1] - at[i]));
+  let one: Outline | undefined;
+  for (let i = 0; i <= last; i++) {
+    if (at[i] >= 1) { one = undefined; continue; }
+    if (!one) {
+      out.push(one = { front: [], rear: [] });
+      if (i > 0) { const p = tip(i - 1); one.front.push(p); one.rear.push(p); }
+    }
+    one.front.push(mix(o.front[i], rear[i], at[i])); one.rear.push(rear[i]);
+    if (i < last && at[i + 1] >= 1) { const p = tip(i); one.front.push(p); one.rear.push(p); }
+  }
+  return out;
 }
 
 /** crowdOf returns the people of a mass at t who have left its close body, of its first n, each on its

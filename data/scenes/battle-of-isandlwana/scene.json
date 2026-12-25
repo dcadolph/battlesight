@@ -4275,7 +4275,7 @@
       {
        "t": 65400,
        "lat": -28.359759,
-       "lon": 30.66936,
+       "lon": 30.668893,
        "face": 0,
        "len": 200,
        "depth": 24,
@@ -4403,7 +4403,7 @@
       {
        "t": 65600,
        "lat": -28.361919,
-       "lon": 30.66936,
+       "lon": 30.668893,
        "face": 0,
        "len": 200,
        "depth": 24,
@@ -4454,12 +4454,13 @@
      "keys": [
       {
        "t": 0,
-       "lat": -28.3608,
-       "lon": 30.66936,
+       "lat": -28.36078,
+       "lon": 30.668893,
        "face": 0,
        "len": 480,
        "depth": 22,
-       "row": "p4-mounted-1pm"
+       "row": "p4-mounted-1pm",
+       "ruling": "Moved 46 meters from the row's place, into the gully where the accounts put him. The move is ours."
       }
      ],
      "named": [
@@ -4517,7 +4518,7 @@
       {
        "t": 65000,
        "lat": -28.3608,
-       "lon": 30.668033,
+       "lon": 30.667566,
        "face": 0,
        "len": 34,
        "depth": 26,
@@ -4527,7 +4528,7 @@
       {
        "t": 70500,
        "lat": -28.3608,
-       "lon": 30.668033,
+       "lon": 30.667566,
        "face": 0,
        "len": 34,
        "depth": 26,
@@ -4537,7 +4538,7 @@
       {
        "t": 73200,
        "lat": -28.35891,
-       "lon": 30.668033,
+       "lon": 30.667566,
        "face": 0,
        "len": 34,
        "depth": 26,
@@ -4547,7 +4548,7 @@
       {
        "t": 77600,
        "lat": -28.36269,
-       "lon": 30.668033,
+       "lon": 30.667566,
        "face": 0,
        "len": 34,
        "depth": 26,
@@ -4557,7 +4558,7 @@
       {
        "t": 79400,
        "lat": -28.3608,
-       "lon": 30.668033,
+       "lon": 30.667566,
        "face": 0,
        "len": 34,
        "depth": 26,
@@ -4859,8 +4860,8 @@
      "id": "durnford-mark",
      "kind": "post",
      "at": [
-      -28.3608,
-      30.66936
+      -28.36078,
+      30.668893
      ],
      "piece": "durnford",
      "t": 54600,
@@ -5123,7 +5124,7 @@
      "row": "u-line-engaged"
     }
    ],
-   "note": "The sizes show which regiments were bigger, by one Zulu deserter's list. They do not add up to a count. The official account says about 10,000 attacked. The ground was surveyed in November 1879. The places of the units were presumably put in from reports. Streams and track as sketched on the 1879 survey. Some streams on the survey do not fit the ground as measured today and are left out. One tent mark is not one tent. Sources disagree. One account has the Zulu waver and lie down under the fire. The official account and Lieutenant Curling have them come on without a halt. The survey sets Durnford farther out than the official account, which has him at the watercourse in front of the camp. The uNokhenke warrior spoke to Bertram Mitford. Mehlokazulu spoke as a captive after the war. Jabez Molife rode with Durnford and is quoted by Ian Knight.",
+   "note": "The sizes show which regiments were bigger, by one Zulu deserter's list. They do not add up to a count. The official account says about 10,000 attacked. The ground was surveyed in November 1879. The places of the units were presumably put in from reports. Streams and track as sketched on the 1879 survey. Some streams on the survey do not fit the ground as measured today and are left out. One tent mark is not one tent. Sources disagree. One account has the Zulu waver and lie down under the fire. The official account and Lieutenant Curling have them come on without a halt. The survey sets Durnford farther out than the official account, which has him at the watercourse in front of the camp. Durnford's line is moved 46 meters from its place on the survey, into the gully where the accounts put it. The uNokhenke warrior spoke to Bertram Mitford. Mehlokazulu spoke as a captive after the war. Jabez Molife rode with Durnford and is quoted by Ian Knight.",
    "camera": {
     "views": {
      "open": {
@@ -7164,21 +7165,23 @@
      "keys": [
       {
        "t": 0,
-       "lat": -28.3608,
-       "lon": 30.66936,
+       "lat": -28.36078,
+       "lon": 30.668893,
        "face": 0,
        "len": 480,
        "depth": 22,
-       "row": "p4-mounted-1pm"
+       "row": "p4-mounted-1pm",
+       "ruling": "Moved 46 meters from the row's place, into the gully where the accounts put him. The move is ours."
       },
       {
        "t": 15200,
-       "lat": -28.3608,
-       "lon": 30.66936,
+       "lat": -28.36078,
+       "lon": 30.668893,
        "face": 0,
        "len": 480,
        "depth": 22,
-       "row": "p4-mounted-1pm"
+       "row": "p4-mounted-1pm",
+       "ruling": "Moved 46 meters from the row's place, into the gully where the accounts put him. The move is ours."
       }
      ],
      "named": [],
@@ -7215,7 +7218,7 @@
       {
        "t": 14000,
        "lat": -28.35963,
-       "lon": 30.668748,
+       "lon": 30.668281,
        "face": 0,
        "len": 200,
        "depth": 24,
@@ -7225,7 +7228,7 @@
       {
        "t": 14800,
        "lat": -28.35963,
-       "lon": 30.668748,
+       "lon": 30.668281,
        "face": 180,
        "len": 200,
        "depth": 24,
@@ -7304,7 +7307,7 @@
       {
        "t": 14000,
        "lat": -28.36197,
-       "lon": 30.668748,
+       "lon": 30.668281,
        "face": 0,
        "len": 200,
        "depth": 24,
@@ -7314,7 +7317,7 @@
       {
        "t": 14800,
        "lat": -28.36197,
-       "lon": 30.668748,
+       "lon": 30.668281,
        "face": 180,
        "len": 200,
        "depth": 24,
@@ -7537,7 +7540,7 @@
       {
        "t": 0,
        "lat": -28.3608,
-       "lon": 30.668033,
+       "lon": 30.667566,
        "face": 0,
        "len": 34,
        "depth": 26,
@@ -7547,7 +7550,7 @@
       {
        "t": 14800,
        "lat": -28.3608,
-       "lon": 30.668033,
+       "lon": 30.667566,
        "face": 0,
        "len": 34,
        "depth": 26,
@@ -9214,7 +9217,7 @@
      "ruling": "The row has smoke over the camp. Where it lies is ours."
     }
    ],
-   "note": "Sources disagree. The official account has the Native Contingent run and leave a gap. A later study has the whole line overrun as it was ordered back, and the chapter follows the witness who heard the order. That they stepped back toward the tents is ours, and so are the gaps. The sun was partly covered from 1:13 to 3:54 p.m., and most of all, a little over half, at 2:39 p.m., after the camp had fallen by the official times. That it was Captain Younghusband's men who shouted and charged is Bertram Mitford's reading of the warrior's words. The counts of the dead are estimates. The British took the king captive in August. Where each knot of men stood, the way down to the river after the ravine, and the marks on the far view are ours. The official account has the reserve go to Rorke's Drift by the west of the hill. The sizes show which regiments were bigger, by one Zulu deserter's list. They do not add up to a count. The ground was surveyed in November 1879. The places of the units were presumably put in from reports. Streams and track as sketched on the 1879 survey. Some streams on the survey do not fit the ground as measured today and are left out. One tent mark is not one tent. ",
+   "note": "Sources disagree. The official account has the Native Contingent run and leave a gap. A later study has the whole line overrun as it was ordered back, and the chapter follows the witness who heard the order. That they stepped back toward the tents is ours, and so are the gaps. The sun was partly covered from 1:13 to 3:54 p.m., and most of all, a little over half, at 2:39 p.m., after the camp had fallen by the official times. That it was Captain Younghusband's men who shouted and charged is Bertram Mitford's reading of the warrior's words. The counts of the dead are estimates. The British took the king captive in August. Where each knot of men stood, the way down to the river after the ravine, and the marks on the far view are ours. The official account has the reserve go to Rorke's Drift by the west of the hill. The sizes show which regiments were bigger, by one Zulu deserter's list. They do not add up to a count. The ground was surveyed in November 1879. The places of the units were presumably put in from reports. Durnford's line is moved 46 meters from its place on the survey, into the gully where the accounts put it. Streams and track as sketched on the 1879 survey. Some streams on the survey do not fit the ground as measured today and are left out. One tent mark is not one tent. ",
    "camera": {
     "views": {
      "open": {

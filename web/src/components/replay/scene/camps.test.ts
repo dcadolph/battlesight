@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { campAt, campInk, campRing, campScaleAlpha, RUIN } from './camps.ts';
+import { campAt, campInk, campRing, campScaleAlpha, pulseAt, RUIN } from './camps.ts';
 
 test('a camp is a closed rectangle of its size round its middle, its front the way it faces', () => {
   const ring = campRing([100, 50], { size: [640, 480], facing: 90 });
@@ -40,4 +40,10 @@ test('a camp and a ruin leave a far view and show whole at a field', () => {
 test('a ruin is stubs of wall that stand apart on the ground', () => {
   for (const s of RUIN) assert.equal(Math.min(...s.map((p) => p[1])), 0);
   RUIN.slice(1).forEach((s, i) => assert.ok(Math.min(...s.map((p) => p[0])) > Math.max(...RUIN[i].map((p) => p[0]))));
+});
+
+test('a ring runs out from a city once in each lit window and not outside one', () => {
+  const lit: [number, number][] = [[1000, 3000], [6000, 8000]];
+  assert.deepEqual([0, 1000, 1500, 2000, 3000, 5000, 7000, 9000].map((t) => pulseAt(lit, t)), [undefined, undefined, 0.25, 0.5, undefined, undefined, 0.5, undefined]);
+  assert.equal(pulseAt(undefined, 2000), undefined);
 });

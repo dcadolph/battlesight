@@ -420,7 +420,8 @@ export interface Fixture extends Cited {
   gone?: [number, number];
   /** A burial plot's rises in rising time. Between them the plot holds its share. */
   fills?: PlotFill[];
-  /** Windows as [from, to] when a trench draws brighter, while a sentence speaks of it. */
+  /** Windows as [from, to] when a trench draws brighter, or a ring runs out from a city, while a sentence
+   * speaks of it. */
   lit?: [number, number][];
 }
 

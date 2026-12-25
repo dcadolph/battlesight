@@ -144,14 +144,15 @@ func checkGone(ch Chapter, add adder) {
 	}
 }
 
-// checkTrenches applies S12 to a trench's light and its name's place: only a trench is lit, each time
-// long enough to brighten and settle back, and a trench with a place for its name has a name.
+// checkTrenches applies S12 to a trench's light and its name's place: only a trench or a city is lit,
+// a trench each time long enough to brighten and settle back, and a trench with a place for its name
+// has a name.
 func checkTrenches(ch Chapter, add adder) {
 	for _, f := range ch.Fixtures {
 		where := ch.ID + "/" + f.ID
 		if f.Kind != trenchKind {
-			if len(f.Lit) > 0 {
-				add("S12", where, "a %s is lit, which only a trench is", f.Kind)
+			if len(f.Lit) > 0 && f.Kind != cityKind {
+				add("S12", where, "a %s is lit, which only a trench or a city is", f.Kind)
 			}
 			continue
 		}

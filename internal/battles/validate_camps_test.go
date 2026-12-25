@@ -91,3 +91,39 @@ func TestValidateRuins(t *testing.T) {
 		})
 	}
 }
+
+// TestValidateCities checks a city's dot and its ring pass, and that each broken one fails.
+func TestValidateCities(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		Change    func(f *Fixture)
+		WantRules []string
+	}{{ // Test 0: A city whose ring runs out once passes.
+		Change: func(*Fixture) {},
+	}, { // Test 1: A city with no ring passes.
+		Change: func(f *Fixture) { f.Lit = nil },
+	}, { // Test 2: S12 a city placed by a ruling alone fails.
+		WantRules: []string{"S12"}, Change: func(f *Fixture) { f.Row, f.Ruling = "", "test" },
+	}, { // Test 3: S12 a city of a side the scene does not have fails.
+		WantRules: []string{"S12"}, Change: func(f *Fixture) { f.Side = "x" },
+	}, { // Test 4: S12 a city with a name of its own fails.
+		WantRules: []string{"S12"}, Change: func(f *Fixture) { f.Label = "The city" },
+	}, { // Test 5: S12 a ring too quick to see fails.
+		WantRules: []string{"S12"}, Change: func(f *Fixture) { f.Lit = [][2]int{{1000, 1500}} },
+	}, { // Test 6: S12 a ruin that sends out a ring fails.
+		WantRules: []string{"S12"}, Change: func(f *Fixture) { f.Kind, f.Side = ruinKind, "" },
+	}}
+	for testNum, test := range tests {
+		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
+			t.Parallel()
+			in := plotDrill(t)
+			f := Fixture{ID: "city", Kind: cityKind, At: &LatLon{39.83, -77.24}, Side: "u",
+				Lit: [][2]int{{1000, 3000}}, Row: "d-carlisle"}
+			test.Change(&f)
+			field(&in).Fixtures = append(field(&in).Fixtures, f)
+			if diff := cmp.Diff(test.WantRules, rulesOf(in), cmpopts.EquateEmpty()); diff != "" {
+				t.Errorf("rules mismatch (-want +got):\n%s\nproblems: %v", diff, ValidateScene(in))
+			}
+		})
+	}
+}

@@ -242,6 +242,7 @@ func ValidateScene(in SceneCheck) []SceneProblem {
 		checkTents(ch, add)
 		checkCamps(sc, ch, add)
 		checkRuins(ch, add)
+		checkCities(sc, ch, add)
 		checkGone(ch, add)
 		checkTrenches(ch, add)
 		checkDocument(in.Audio, ch, add)

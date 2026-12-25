@@ -10,6 +10,9 @@ type Ink = [number, number, number];
 export const CAMP_KIND = 'camp';
 export const RUIN_KIND = 'ruin';
 
+/** CITY_KIND is the fixture kind of a city's dot in its side's color. */
+export const CITY_KIND = 'city';
+
 /** FILL_FROM is the share of a camp's outline drawn when its ground starts to take the side's color. */
 const FILL_FROM = 0.7;
 
@@ -50,6 +53,13 @@ export function campAt(fx: Pick<Fixture, 'laid' | 'gone'>, t: number): { drawn: 
   const part = (w: [number, number]) => Math.max(0, Math.min(1, (t - w[0]) / (w[1] - w[0])));
   const drawn = fx.laid ? part(fx.laid) : 1;
   return { drawn, filled: Math.max(0, (drawn - FILL_FROM) / (1 - FILL_FROM)), alpha: fx.gone ? 1 - part(fx.gone) : 1 };
+}
+
+/** pulseAt returns how far a ring has run out from a city at t, from 0 to 1, once in each of its lit
+ * windows, or undefined outside them. */
+export function pulseAt(lit: [number, number][] | undefined, t: number): number | undefined {
+  const w = lit?.find(([from, to]) => t > from && t < to);
+  return w && (t - w[0]) / (w[1] - w[0]);
 }
 
 /** campInk returns the color a camp's outline draws in: its side's own where that is bright enough to

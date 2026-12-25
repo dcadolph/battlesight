@@ -1,7 +1,7 @@
 // Draws the camps and the ruins of camps.ts, and the camps' names. Nothing here depends on an earlier
 // frame but the layout of the names.
 
-import { CAMP_KIND, campAt, campInk, campRing, campScaleAlpha, RUIN, RUIN_KIND } from './camps';
+import { CAMP_KIND, campAt, campInk, campRing, campScaleAlpha, CITY_KIND, pulseAt, RUIN, RUIN_KIND } from './camps';
 import type { Drawer, LabelLayer } from './draw';
 import type { RibbonInk } from './draw-ribbon';
 import { toXY, windowAlpha } from './engine';
@@ -21,6 +21,10 @@ const LINE_PX: Pt = [2.8, 2.1];
 const DASH_PX: [number[], number[]] = [[7, 3.5], [5, 2.5]];
 const RUIN_HALF_PX: Pt = [15, 11];
 const RUIN_TALL_PX: Pt = [17, 13];
+
+/** CITY_R_PX is a city's dot, and PULSE_PX how far its ring runs out, on a desk and on a phone. */
+const CITY_R_PX: Pt = [5.5, 4.5];
+const PULSE_PX: Pt = [30, 22];
 
 /** FILL is how strongly a camp's ground takes its side's color. */
 const FILL = 0.26;
@@ -69,6 +73,27 @@ export function drawRuins(d: Drawer, ch: Chapter): void {
     g.lineWidth = 2.4; g.strokeStyle = STONE_EDGE; g.stroke(); g.fillStyle = STONE; g.fill();
     g.restore();
     d.outlines.push([[x - w, base - h], [x + w, base - h], [x + w, base], [x - w, base]]);
+  }
+}
+
+/** drawCities draws each city as a dot in its side's color inside a light rim, and the ring that runs out
+ * from it once in each of its lit windows. The dot keeps its size on the screen. */
+export function drawCities(d: Drawer, ch: Chapter, t: number, ink: (side: string) => RibbonInk): void {
+  const g = d.g, k = d.phone ? 1 : 0, r = CITY_R_PX[k];
+  for (const fx of ch.fixtures ?? []) {
+    if (fx.kind !== CITY_KIND || !fx.at || !fx.side) continue;
+    const [x, y] = d.PG(fx.at), own = ink(fx.side), u = pulseAt(fx.lit, t);
+    const ring = (at: number, width: number, color: string) => { g.beginPath(); g.arc(x, y, at, 0, 7); g.lineWidth = width; g.strokeStyle = color; g.stroke(); };
+    g.save();
+    if (u !== undefined) {
+      const at = r + PULSE_PX[k] * (1 - (1 - u) ** 2), a = 1 - u;
+      ring(at, 4.6, rgba(own.edge, 0.55 * a)); ring(at, 2.4, rgba(own.light, a));
+    }
+    ring(r, 5, rgba(own.edge, 0.9));
+    g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = rgba(own.fill, 1); g.fill();
+    ring(r, 1.8, rgba(own.light, 1));
+    g.restore();
+    d.outlines.push([[x - r, y - r], [x + r, y - r], [x + r, y + r], [x - r, y + r]]);
   }
 }
 

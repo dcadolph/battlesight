@@ -11,7 +11,7 @@ import { CAMP_KIND } from './camps';
 import { cardAlpha, cardEnd, cardFrames, cardShift } from './card';
 import { EDGE_COVER_MS, edgesFor, edgeToward, edgeWordAlpha, nextEdgeSpot, shareEdges } from './compass';
 import type { Edge, EdgeName, EdgeSpot } from './compass';
-import { drawCamps, drawRuins, nameCamps } from './draw-camps';
+import { drawCamps, drawCities, drawRuins, nameCamps } from './draw-camps';
 import { drawHeldLines } from './draw-held';
 import { heldInk, type HeldRun, heldView } from './held';
 import { HIDDEN, isSaid, SAID_PLACE_RANK, SAID_RANK, SAID_TOWN_RANK, UNIT_RANK, WORKS_RANK } from './lookahead';
@@ -1841,8 +1841,10 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   const dust = dustOver(d, ch, f, t);
   if (dust) layDust(d, dust);
   drawHeldLines(d, L, ch, t, f, states, (side) => sideInk(scene, side));
-  drawCamps(d, ch, t, f, (side) => ribbonInk(scene.sides[side], sideInk(scene, side), false));
+  const inkOf = (side: string) => ribbonInk(scene.sides[side], sideInk(scene, side), false);
+  drawCamps(d, ch, t, f, inkOf);
   drawRuins(d, ch);
+  drawCities(d, ch, t, inkOf);
   drawGround(d, L, ch, t, f);
   // Edge light: dim the ground a little away from the middle, under every piece and
   // label, so a unit near the edge keeps its contrast.

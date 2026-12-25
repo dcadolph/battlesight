@@ -429,7 +429,8 @@ type Fixture struct {
 	Gone *[2]int `json:"gone,omitempty"`
 	// Fills holds a burial plot's rises in rising time. Between them the plot holds its share.
 	Fills []PlotFill `json:"fills,omitempty"`
-	// Lit holds the windows when a trench draws brighter, while a sentence speaks of it.
+	// Lit holds the windows when a trench draws brighter, or a ring runs out from a city, while a
+	// sentence speaks of it.
 	Lit [][2]int `json:"lit,omitempty"`
 }
 

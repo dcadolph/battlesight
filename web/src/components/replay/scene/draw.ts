@@ -1399,6 +1399,13 @@ function drawGuns(d: Drawer, ch: Chapter, f: Frame, t: number, card: { box: Box;
 /** FELL_RING_PX is the radius of the ring a fall's mark keeps once its pulse is done: the pulse's
  * own radius 200 ms in, so the ring it settles into is the one it shows then. */
 const FELL_RING_PX = 6 + 200 / 14;
+
+/** BESIDE_RING_PX is the room between a fall's ring and a label beside it, past the badge there. */
+const BESIDE_RING_PX = 10;
+
+/** HIGHWATER_CLEAR_PX is how far right of its mark the high water mark's name starts, past the bar
+ * the mark stands on and a badge beside it. */
+const HIGHWATER_CLEAR_PX = 26;
 /** BADGE_PX is the radius of a person's badge on a wide screen and on a phone. */
 const BADGE_PX = [7, 8];
 
@@ -1840,16 +1847,20 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
         const red = m.kind === 'surrendered';
         drawFlag(d, sx, sy, seg(t, at, at + 600), st.alpha, red ? '#c8473a' : '#f4f1e8', red ? '#f4f1e8' : '#15171c');
       }
-      if (m.label && la > 0) L.add(d, m.label, sx, sy - (m.kind === 'fell' ? 30 : 34), { alpha: la * Math.max(st.alpha, m.kind === 'captured' ? 1 : 0), gone: unseen(m, [sx, sy]), keep }, EVENT_RANK);
+      if (m.label && la > 0) L.add(d, m.label, sx, sy - (m.kind === 'fell' ? 30 : 34), { alpha: la * (m.kind === 'captured' || (m.kind === 'fell' && t >= m.t) ? 1 : st.alpha), gone: unseen(m, [sx, sy]), keep }, EVENT_RANK);
     } else if (t >= m.t && (m.kind === 'fell' || m.kind === 'highwater')) {
       drawMarkSymbol(d, mx, my, t - m.t, m.kind === 'fell');
       d.signs.push(boxAround(mx, my, m.kind === 'fell' ? FELL_RING_PX : BADGE_PX[d.phone ? 1 : 0]));
       if (m.label && la > 0) {
         const hwm = m.kind === 'highwater';
         const o: LabelOpts = { serif: true, caps: true, size: 11.5, alpha: la * seg(t - m.t, 300, 600), gone: unseen(m, [mx, my]), keep };
-        const ly = hwm ? (d.phone ? my - 22 : my) : my - 24;
-        const lx = hwm ? (d.phone ? mx : mx + 70) : mx + offBadges(d, d.labelBox(m.label, mx, ly, o), (ch.marks ?? []).filter((k) => k !== m && k.person && !k.piece));
-        L.add(d, m.label, lx, ly, o, EVENT_RANK);
+        // The mark stands on a line, so its name starts clear of the line's bar and any badge there.
+        const ly = hwm ? my : my - 24, half = d.labelBox(m.label, 0, 0, o)[2];
+        const lx = hwm ? mx + HIGHWATER_CLEAR_PX + half : mx + offBadges(d, d.labelBox(m.label, mx, ly, o), (ch.marks ?? []).filter((k) => k !== m && k.person && !k.piece));
+        // Over a unit's bar the words cannot be read, so they go beside the ring where that is clear.
+        const beside = mx + FELL_RING_PX + BESIDE_RING_PX + half, onBar = (x: number, y: number) => d.outlines.some((q) => rectHitsPoly(d.labelBox(m.label!, x, y, o), q));
+        const aside = !hwm && onBar(lx, ly) && beside + half < W && !onBar(beside, my);
+        L.add(d, m.label, aside ? beside : lx, aside ? my : ly, o, EVENT_RANK);
       }
     } else if (m.label && la > 0) {
       // What a mark says goes beside its spot and off every unit, on a line back to it if need be.

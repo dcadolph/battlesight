@@ -21130,7 +21130,7 @@
     },
     "read": "At about 1.30 p. m. a long line of the enemy moved on the extreme right of the First Corps, passing the left of the Forty-fifth ... at once gave fire at very short distance (50 or 100 yards) ... the whole of the enemy's line halted, gradually disappeared on the same spot where they stood",
     "grade": 2,
-    "note": "Start stated, end picked. Opponent not named by Dobke. The name O'Neal rests on the regiment's 1902 history as design read it; that book was not opened for this row, so mark the opponent as inferred. Clock disputed: Schurz p. 728 has the deployment of the two divisions done at about 2, so Dobke's early hours run fast. Keep the order, not the minute. Dobke p. 735: under fire 'until about 4p.m.'. Only the left wing of one regiment fired, not the brigade.",
+    "note": "Start stated, end picked. Dobke does not name the opponent. O'Neal's name comes from a later study: Lenard E. Brown, McClean House and Barn (National Park Service, 1968), p. 11, 'It was at this time that O'Neal's Brigade of Alabamans moving on the extreme left of the 45th Regiment was taken under fire by the infantry at a distance of 50 or 100 yards.' (https://npshistory.com/publications/gett/mcclean-house-barn.pdf). It rests on Dobke and on the regiment's sketch in New York at Gettysburg (vol. 1, p. 378-380), which was not opened, so mark the opponent as inferred. Clock disputed: Schurz p. 728 has the deployment of the two divisions done at about 2, so Dobke's early hours run fast. Keep the order, not the minute. Dobke p. 735: under fire 'until about 4 p. m.'. Only the left wing of one regiment fired, not the brigade. Its place is row u-45ny-advance-marker.",
     "role": "fire",
     "when": {
       "day": "1863-07-01",
@@ -21881,5 +21881,35 @@
       "to": "17:45",
       "precision": "hour"
     }
+  },
+  {
+    "id": "u-45ny-advance-marker",
+    "battle": "gettysburg-1863",
+    "chapter": 4,
+    "piece": "45th New York's skirmish line at its Advance Position marker by the McLean farm lane",
+    "kind": "Formation, monument position",
+    "lat": 39.844694,
+    "lon": -77.239917,
+    "latlon_derivation": "Stone Sentinels coordinate line '(39°50’40.9″N 77°14’23.7″W)' for the position marker, converted from degrees, minutes, seconds.",
+    "time": "July 1, by about 1.30 p. m. (approximate)",
+    "source": {
+      "title": "Stone Sentinels, Gettysburg: 45th New York",
+      "part": "Main monument and position marker text as transcribed on the page, with the page's own coordinate line",
+      "page": "web page",
+      "url": "https://gettysburg.stonesentinels.com/union-monuments/new-york/new-york-infantry/45th-new-york/"
+    },
+    "read": "they advanced supported by the other six companies under Lt. Dobke, about five hundred and forty yards under a terrific artillery and sharpshooters fire to a point indicated by marker in front. ... Advance Position ... The position marker to the 45th New York is north of Gettysburg. It is on the east side of the driveway for the McLean Farm north of Mummasburg Road. (39°50’40.9″N 77°14’23.7″W)",
+    "grade": 1,
+    "note": "The center is the regiment's own marker. The length is ours, about 250 m, from 39.8453, -77.2389 to 39.8439, -77.2412, facing 320: no source gives a length or a facing. The middle of those two ends lies 15 m from the marker. Open order: Dobke (part 1, p. 734) 'the whole regiment was deployed as skirmishers in the open field'. The marker may stand too far forward: the monument says 540 yards, and the two stones are 587 m (642 yards) apart by the page's own coordinates, though the walk began about 100 yards behind the monument. Hour: skirmishers out at 11.30 by both the monument and Dobke. No source says when they reached the marker, so 1.30, the hour of the fire on the passing line (row fire-45ny-oneal), is used. No end: Dobke (p. 735) says only that they stayed under fire 'until about 4 p. m.' The farm is McLean's, also written McClean.",
+    "role": "position",
+    "pieceId": "45th-new-york",
+    "side": "u",
+    "echelon": "regiment",
+    "when": {
+      "day": "1863-07-01",
+      "from": "13:30",
+      "precision": "hour"
+    },
+    "derive": "page-line"
   }
 ]

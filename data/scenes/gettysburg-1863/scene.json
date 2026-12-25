@@ -6037,6 +6037,65 @@
           ]
         },
         {
+          "id": "ny45",
+          "name": "45th New York",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 9500,
+              "lat": 39.8446,
+              "lon": -77.24005,
+              "face": 130,
+              "len": 250,
+              "depth": 12,
+              "row": "u-45ny-advance-marker"
+            },
+            {
+              "t": 26500,
+              "lat": 39.8446,
+              "lon": -77.24005,
+              "face": 130,
+              "len": 250,
+              "depth": 12,
+              "row": "u-45ny-advance-marker"
+            }
+          ],
+          "alpha": [
+            [
+              9500,
+              0
+            ],
+            [
+              11000,
+              1
+            ],
+            [
+              24500,
+              1
+            ],
+            [
+              26500,
+              0
+            ]
+          ],
+          "states": [
+            {
+              "kind": "fight",
+              "from": 16000,
+              "to": 19500,
+              "row": "fire-45ny-oneal"
+            }
+          ],
+          "named": [
+            [
+              14000,
+              22000
+            ]
+          ]
+        },
+        {
           "id": "krzyz",
           "name": "Krzyzanowski",
           "side": "u",
@@ -7733,6 +7792,15 @@
           "from": 16700,
           "ms": 33600,
           "row": "fire-stone-daniel"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "ny45",
+          "target": "oneal",
+          "from": 16000,
+          "ms": 3500,
+          "row": "fire-45ny-oneal"
         }
       ],
       "intents": [
@@ -8125,7 +8193,7 @@
           ]
         }
       ],
-      "note": "Daniel's piece is two of his units, the 45th North Carolina and the 2nd Battalion. Its place north of the railroad cut is ours, from the reports, and good to about 100 meters."
+      "note": "Daniel's piece is two of his units, the 45th North Carolina and the 2nd Battalion. Its place north of the railroad cut is ours, from the reports, and good to about 100 meters. The 45th New York's skirmish line is centered on the regiment's own marker, and its length is ours."
     },
     {
       "id": "fishhook",

@@ -1970,6 +1970,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
     const rider = m.piece ? ch.pieces.find((p) => p.id === m.piece) : undefined;
     const [mx, my] = d.PG(m.at);
     const la = windowAlpha(m.labels, t, 300, ch.endMs), keep = m.person && (m.kind === 'fell' || m.kind === 'wounded') ? FALLEN_ROOM_PX : undefined;
+    const badge = m.person && t >= m.t ? badgeAt(m, [mx, my], [d.phone ? 14 : 12, -12], rider && states.get(rider.id), (x, y) => d.P(x, y)) : undefined;
     if (rider) {
       const st = states.get(rider.id)!, [sx, sy] = d.P(st.x, st.y);
       if (st.alpha > 0.01 && (m.kind === 'fell' || m.kind === 'surrendered')) {
@@ -1977,7 +1978,9 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
         const red = m.kind === 'surrendered';
         drawFlag(d, sx, sy, seg(t, at, at + 600), st.alpha, red ? '#c8473a' : '#f4f1e8', red ? '#f4f1e8' : '#15171c');
       }
-      if (m.label && la > 0) L.add(d, m.label, sx, sy - (m.kind === 'fell' ? 30 : 34), { alpha: la * (m.kind === 'captured' || (m.kind === 'fell' && t >= m.t) ? 1 : st.alpha), gone: unseen(m, [sx, sy]), keep }, EVENT_RANK);
+      // His name keeps off his own badge wherever the layout moves it.
+      const fits = badge && ((b: Box) => !boxesMeet(b, boxAround(badge[0], badge[1], BADGE_PX[d.phone ? 1 : 0])));
+      if (m.label && la > 0) L.add(d, m.label, sx, sy - (m.kind === 'fell' ? 30 : 34), { alpha: la * (m.kind === 'captured' || (m.kind === 'fell' && t >= m.t) ? 1 : st.alpha), gone: unseen(m, [sx, sy]), keep, fits }, EVENT_RANK);
     } else if (t >= m.t && (m.kind === 'fell' || m.kind === 'highwater')) {
       drawMarkSymbol(d, mx, my, t - m.t, m.kind === 'fell');
       d.signs.push(boxAround(mx, my, m.kind === 'fell' ? FELL_RING_PX : BADGE_PX[d.phone ? 1 : 0]));
@@ -2001,8 +2004,8 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
     }
     // A badge that ends with its label fades out over the last 400 ms of the last window.
     const last = m.badgeEnds && m.labels?.length ? Math.max(...m.labels.map((w) => w[1])) : Infinity;
-    if (m.person && t >= m.t && t < last) {
-      const [bx, by] = badgeAt(m, [mx, my], [d.phone ? 14 : 12, -12], rider && states.get(rider.id), (x, y) => d.P(x, y));
+    if (badge && t < last) {
+      const [bx, by] = badge;
       hot.push(drawPersonBadge(d, bx, by, seg(t, m.t, m.t + 400) * (1 - seg(t, last - 400, last)), m));
       d.signs.push(boxAround(bx, by, BADGE_PX[d.phone ? 1 : 0]));
     }

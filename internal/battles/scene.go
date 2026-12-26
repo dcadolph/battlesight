@@ -612,6 +612,9 @@ type Mark struct {
 	// LabelOver reports that the label tries the spot over the mark first, where a unit's name
 	// wants the side.
 	LabelOver bool `json:"labelOver,omitempty"`
+	// LabelClear reports that the label never lies on a unit: it takes a line to the nearest clear
+	// spot, and hides while there is none.
+	LabelClear bool `json:"labelClear,omitempty"`
 }
 
 // Person is a named person a mark is about.

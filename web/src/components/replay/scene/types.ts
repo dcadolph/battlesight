@@ -613,6 +613,9 @@ export interface Mark extends Cited {
   badgeEnds?: boolean;
   /** True when the label tries the spot over the mark first, where a unit's name wants the side. */
   labelOver?: boolean;
+  /** True when the label never lies on a unit: it takes a line to the nearest clear spot, and hides while
+   * there is none. */
+  labelClear?: boolean;
 }
 
 /** Smoke at a gun on a schedule, one shot that bites a piece's front, a warship's fire on a

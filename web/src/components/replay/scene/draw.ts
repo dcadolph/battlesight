@@ -2205,7 +2205,7 @@ export function drawFrame(input: DrawInput, fs: FrameState): Hotspot[] {
   const unseen = (m: Mark, at: Pt) => !!m.person && !personInView(at, W, H, panels);
   // What a mark says goes beside its spot and off every unit, on a line back to it if need be.
   const besideMark = (m: Mark, x: number, up: number, over: boolean): LabelOpts =>
-    ({ avoid: true, soft: true, spots: markSpots(x, 2 * d.labelBox(m.label!, 0, 0, {})[2], W, up, over), id: m.id, lead: { spots: leadSpots(14), from: 12 } });
+    ({ avoid: true, soft: !m.labelClear, spots: markSpots(x, 2 * d.labelBox(m.label!, 0, 0, {})[2], W, up, over), id: m.id, lead: { spots: leadSpots(14), from: 12 } });
   for (const m of ch.marks ?? []) {
     const rider = m.piece ? ch.pieces.find((p) => p.id === m.piece) : undefined;
     const [mx, my] = d.PG(m.at);

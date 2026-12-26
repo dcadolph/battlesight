@@ -546,6 +546,13 @@ func TestValidateScene(t *testing.T) { //nolint:funlen // Test function.
 			g.Taken = &GunTaken{T: 14000, Side: "c", Row: "r-blue"}
 			g.Lost = &GunLost{From: 12500, To: 13900}
 		},
+	}, { // Test 96: A mark whose label keeps clear of the units passes.
+		WantRules: nil, Change: func(in *SceneCheck) { in.Scene.Chapters[0].Marks[0].LabelClear = true },
+	}, { // Test 97: S10 a label kept clear on a mark that has none.
+		WantRules: []string{"S10"}, Change: func(in *SceneCheck) {
+			m := &in.Scene.Chapters[0].Marks[0]
+			m.LabelClear, m.Label = true, ""
+		},
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {

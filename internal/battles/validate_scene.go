@@ -975,8 +975,8 @@ func checkPersons(ch Chapter, add adder) {
 		if m.BadgeEnds && (m.Person == nil || len(m.Labels) == 0) {
 			add("S10", ch.ID+"/"+m.ID, "the badge ends with the label's last window, but the mark has no person or no label windows")
 		}
-		if m.LabelOver && m.Label == "" {
-			add("S10", ch.ID+"/"+m.ID, "the label goes over the mark, but the mark has no label")
+		if (m.LabelOver || m.LabelClear) && m.Label == "" {
+			add("S10", ch.ID+"/"+m.ID, "the label has a place of its own, over the mark or clear of the units, but the mark has no label")
 		}
 	}
 	for i, s := range ch.Sentences {

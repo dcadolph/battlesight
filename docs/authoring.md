@@ -297,6 +297,9 @@ with the label's last window instead, so a fall told early does not leave a lone
 for the rest of the chapter. A `fell` or `highwater` symbol stands to the chapter's end too. One with
 `labels` windows and no `label` goes out with the last window.
 
+A mark's label keeps off the units while it can and else lies on one. `"labelClear": true` keeps it off
+for good: it takes a line to the nearest clear spot, and hides while there is none.
+
 A `dot` marks a town or a person's place on a view too wide for a body. It is a plain dot in the color of
 its `side`, the size of a reached town's on a march route. It comes in once at `t` and holds still. It
 stands as a `fell` symbol does, and no name covers it. S13 holds the side in the checker.

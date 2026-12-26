@@ -9,7 +9,7 @@ import { bodyPoints, firesBack, firingAt, firingGap, frontPoint } from './body';
 import type { Outline } from './body';
 import { CAMP_KIND } from './camps';
 import { cardAlpha, cardEnd, cardFrames, cardShift } from './card';
-import { EDGE_COVER_MS, edgesFor, edgeToward, edgeWordAlpha, nextEdgeSpot, shareEdges } from './compass';
+import { EDGE_COVER_MS, edgesFor, edgeSteps, edgeToward, edgeWordAlpha, nextEdgeSpot, shareEdges } from './compass';
 import type { Edge, EdgeName, EdgeSpot } from './compass';
 import { drawChart } from './draw-chart';
 import { drawCamps, drawCities, drawRuins, nameCamps } from './draw-camps';
@@ -2460,7 +2460,7 @@ function drawEdgeWords(d: Drawer, ch: Chapter, t: number, bearing: number, keep:
   g.textBaseline = 'middle';
   const words = list.map(({ word, edge, a }) => {
     const w = g.measureText(word).width, h = px + 6;
-    const steps = [0, -1, 1, -2, 2, -3, 3].map((k) => k * (h + 10));
+    const steps = edgeSteps(edge).map((k) => k * (h + 10));
     const spots: Pt[] = edge === 'left' || edge === 'right'
       ? steps.map((s) => [edge === 'left' ? pad + w / 2 : d.W - pad - w / 2, d.H * 0.42 + s])
       : (edge === 'top' ? [0] : [0, 1, 2]).flatMap((row) => steps.map((s): Pt => [d.W / 2 + s * 2.5, edge === 'top' ? d.H * 0.2 : d.H * 0.66 + row * (h + 10)]));

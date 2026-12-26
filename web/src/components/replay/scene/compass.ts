@@ -80,6 +80,13 @@ export function edgeWordAlpha(sentences: Sentence[], t: number, says: (i: number
   return a;
 }
 
+/** edgeSteps returns the rows an edge word tries, counted from its first spot, nearest first. One at a side
+ * tries two more further down, since the names of the units fill a phone's side. */
+export function edgeSteps(edge: Edge): number[] {
+  const near = [0, -1, 1, -2, 2, -3, 3];
+  return edge === 'left' || edge === 'right' ? [...near, 4, 5] : near;
+}
+
 /** EDGE_COVER_MS is how long an edge word takes to go once something covers its spot, and to come
  * back once a spot is clear. */
 export const EDGE_COVER_MS = 120;

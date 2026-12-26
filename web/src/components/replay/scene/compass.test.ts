@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { eastOf, EDGE_IN_MS, EDGE_OUT_MS, edgesFor, edgeToward, edgeWordAlpha, namesDirection, nextEdgeSpot, shareEdges } from './compass.ts';
+import { eastOf, EDGE_IN_MS, EDGE_OUT_MS, edgesFor, edgeSteps, edgeToward, edgeWordAlpha, namesDirection, nextEdgeSpot, shareEdges } from './compass.ts';
 
 test('east and west lie on the edges a camera at each bearing puts them', () => {
   const cases: [string, number, string, string][] = [
@@ -72,4 +72,13 @@ test('places past one edge share a word, and places past others keep their own',
   assert.deepEqual(shareEdges([texas, inland, mccook]), [{ name: 'TEXAS, MCCOOK', edge: 'top', a: 1 }, inland]);
   assert.deepEqual(texas, { name: 'TEXAS', edge: 'top', a: 0.4 }, 'the list given is left alone');
   assert.deepEqual(shareEdges([]), []);
+});
+
+test('an edge word tries its nearest rows first, and one at a side has more below', () => {
+  const top = edgeSteps('top'), side = edgeSteps('right');
+  assert.equal(top[0], 0);
+  assert.deepEqual(side.slice(0, top.length), top, 'a word with room keeps the spot it had');
+  assert.ok(side.slice(top.length).every((k) => k > Math.max(...top)), 'the rows it gains lie further down');
+  assert.deepEqual(edgeSteps('left'), side);
+  assert.deepEqual(edgeSteps('bottom'), top);
 });

@@ -1,7 +1,7 @@
 // Look ahead: where every unit name should stand over a whole chapter, worked out before it plays.
 // The stage rehearses the chapter at set steps and lists the spots open to each name at each step.
 // planNames then picks each name's spots so it shows as long as it can and moves as little as it
-// can. The maths here is pure so the checks can test it.
+// can. The math here is pure so the checks can test it.
 
 import { segHitsBox, segsCross } from './leads.ts';
 import type { Box, Pt } from './leads.ts';

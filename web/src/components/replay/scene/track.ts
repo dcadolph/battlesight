@@ -1,5 +1,5 @@
 // Lines on the ground: the outline of a dirt track's bed, which grows along its line as it is cut,
-// and where a fence's posts stand. The maths here is pure so the checks can test it.
+// and where a fence's posts stand. The math here is pure so the checks can test it.
 
 import { hash } from './engine.ts';
 

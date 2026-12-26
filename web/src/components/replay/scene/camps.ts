@@ -1,5 +1,5 @@
 // A camp as a plain outlined rectangle that draws itself, and the mark of a town in ruins. Both stand
-// on the ground, under every body. The maths here is pure so the checks can test it.
+// on the ground, under every body. The math here is pure so the checks can test it.
 
 import type { Fixture } from './types';
 

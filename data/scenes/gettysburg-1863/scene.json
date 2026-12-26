@@ -2536,8 +2536,36 @@
           "kind": "road",
           "line": [
             [
-              39.831825,
-              -77.225696
+              39.8379,
+              -77.2129
+            ],
+            [
+              39.8369,
+              -77.21483
+            ],
+            [
+              39.83657,
+              -77.2155
+            ],
+            [
+              39.8356,
+              -77.21724
+            ],
+            [
+              39.83448,
+              -77.21985
+            ],
+            [
+              39.8334,
+              -77.2218
+            ],
+            [
+              39.83256,
+              -77.2237
+            ],
+            [
+              39.83155,
+              -77.2257
             ],
             [
               39.83108,
@@ -2552,8 +2580,8 @@
             101300,
             102800
           ],
-          "row": "g-ten-roads-handbook",
-          "ruling": "Traced from the park's 1863 street and 1895 road layers. The choice of ten is ours. The layers hold it only to the town's east edge."
+          "row": "g-york-pike-warren",
+          "ruling": "York Street is traced from the park's 1863 street layer. East of the town, where the park's layers stop, the road is traced from the Army's survey of 1868 and 1869. The choice of ten is ours."
         },
         {
           "id": "hanover-road",

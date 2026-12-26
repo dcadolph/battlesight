@@ -10226,6 +10226,28 @@
     "role": "claim"
   },
   {
+    "id": "g-york-pike-warren",
+    "battle": "gettysburg-1863",
+    "chapter": 0,
+    "piece": "York Pike east of the town",
+    "kind": "Ground",
+    "lat": 39.83448,
+    "lon": -77.21985,
+    "latlon_derivation": "Read from the georeferenced tiles at zoom 17, at the middle of the bridge the map draws over Rock Creek. The line is read by eye between the road's two drawn edges and is good to about 15 m on the tiles. How well the tiles sit on the ground was not measured.",
+    "time": "1868 to 1869",
+    "source": {
+      "title": "Battle of Gettysburg Map, Army Survey 1868 (the survey made under G. K. Warren, Corps of Engineers)",
+      "part": "Georeferenced map tiles, zoom 17",
+      "page": "map tiles, columns 37417 to 37424, rows 49697 to 49701",
+      "url": "https://www.arcgis.com/home/item.html?id=75dfdd079ffe455b8629e51dcafce51f"
+    },
+    "read": "Sheet features: a road labeled 'York Pike' between two broken lines, running northeast from the end of York Street, south of the railroad and beside it, over Rock Creek by a bridge, past 'Brick Kiln' and 'Toll House', and on along the railroad.",
+    "grade": 1,
+    "note": "The survey was made five years after the battle. It is a work of the US Army. The tiles are hosted by a third party, and no part of the picture is used here, only the road's line.",
+    "role": "ground",
+    "derive": "map-element"
+  },
+  {
     "id": "g-ten-roads-nps",
     "battle": "gettysburg-1863",
     "chapter": 0,

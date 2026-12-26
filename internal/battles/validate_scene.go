@@ -350,6 +350,9 @@ func checkTimes(ch Chapter, add adder) {
 		if g.Taken != nil {
 			in(g.ID+" taken", g.Taken.T)
 		}
+		if g.Lost != nil {
+			windows(g.ID+" lost", [][2]int{{g.Lost.From, g.Lost.To}})
+		}
 		if g.Come != nil {
 			windows(g.ID+" come", [][2]int{*g.Come})
 		}
@@ -590,6 +593,9 @@ func checkRows(rows map[string]SourceRow, ch Chapter, add adder) {
 		cite(g.ID, g.Row, g.Ruling)
 		if g.Taken != nil {
 			cite(g.ID+" taken", g.Taken.Row, g.Taken.Ruling)
+		}
+		if g.Lost != nil {
+			cite(g.ID+" lost", g.Lost.Row, g.Lost.Ruling)
 		}
 	}
 	for _, m := range ch.Marks {
@@ -1533,7 +1539,8 @@ func checkSides(sc Scene, add adder) {
 
 // checkEffects applies S13: an effect's kind comes from the vocabulary and what it names exists.
 // Gunfire and a salvo name a battery, and a salvo the piece it strikes. A battery that is taken
-// falls to another side of the scene and fires no more after. Naval gunfire comes from
+// falls to another side of the scene and fires no more after, and one that loses a gun has lost it
+// by then. Naval gunfire comes from
 // a warship piece, falls on a point, and fires at least once, at a set interval when it fires
 // more. A sortie flies for a side of the scene, draws an aircraft picture, flies one to five
 // aircraft along a route of two or more points, and lasts some time. Smoke lies along a line of
@@ -1572,6 +1579,10 @@ func checkEffects(sc Scene, ch Chapter, add adder) {
 			if g.Taken != nil && g.Gone[0] < g.Taken.T {
 				add("S13", ch.ID+"/"+g.ID, "gone from %d, before it is taken at %d", g.Gone[0], g.Taken.T)
 			}
+		}
+		if g.Lost != nil && (g.Taken == nil || g.Lost.To > g.Taken.T || g.Come != nil && g.Lost.From < g.Come[1]) {
+			add("S13", ch.ID+"/"+g.ID, "loses a gun from %d to %d, which is not between its coming and its taking",
+				g.Lost.From, g.Lost.To)
 		}
 		if g.Taken == nil {
 			continue

@@ -29,7 +29,7 @@ import { dustOver, layDust, veilDust } from './draw-dust';
 import { layWashes } from './draw-wash';
 import { clipLine, drawKitEffects, drawKitMovers, drawKitWorks } from './draw-kit';
 import type { JoinedMarks, KitFrame } from './draw-kit';
-import { alphaAt, clamp, frameOf, groundOf, gunNow, hash, io, keepsName, lerp, litAt, pieceAt, seg, sentenceAt, spring, toLatLon, toXY, windowAlpha } from './engine';
+import { alphaAt, clamp, frameOf, groundOf, gunNow, gunsAt, hash, io, keepsName, lerp, litAt, pieceAt, seg, sentenceAt, spring, toLatLon, toXY, windowAlpha } from './engine';
 import type { Frame, PieceAt } from './engine';
 import { NAME_HALO, nameHalo } from './ground';
 import { isKit, kitSize } from './kit';
@@ -1603,8 +1603,8 @@ function gunInk(side: string): [number, number, number] {
 
 /** drawGuns draws each battery as four pieces across its facing, in its side's color, and a taken
  * battery turns to the taking side's color over a short fade. One with a come window comes in
- * across it, and one with a gone window leaves across it. One a group names is marked, so the name
- * finds it. */
+ * across it, and one with a gone window leaves across it. One that loses a gun draws three after.
+ * One a group names is marked, so the name finds it. */
 function drawGuns(d: Drawer, ch: Chapter, f: Frame, t: number, card: { box: Box; alpha: number } | null): void {
   const g = d.g, grouped = new Set((ch.groups ?? []).flatMap((gr) => gr.guns ?? []));
   for (const gun of ch.guns ?? []) {
@@ -1625,8 +1625,10 @@ function drawGuns(d: Drawer, ch: Chapter, f: Frame, t: number, card: { box: Box;
     d.guns.add(ring);
     if (grouped.has(gun.id)) d.mark(GUN_MARK + gun.id, gun.side, ring, ga);
     g.save(); g.globalAlpha *= ga;
-    for (let k = -1.5; k <= 1.5; k++) {
-      g.save(); g.translate(c[0] + lx * k, c[1] + ly * k); g.rotate(Math.atan2(ly, lx));
+    for (const [i, show] of gunsAt(gun, t).entries()) {
+      if (show <= 0.01) continue;
+      const k = i - 1.5;
+      g.save(); g.globalAlpha *= show; g.translate(c[0] + lx * k, c[1] + ly * k); g.rotate(Math.atan2(ly, lx));
       g.fillStyle = '#111'; g.fillRect(-3.5, -4.5, 7, 9);
       g.fillStyle = ink; g.fillRect(-2.5, -3.5, 5, 7);
       // The barrel points the way the battery faces, which is down once the pieces are turned in line.

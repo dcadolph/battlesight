@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { gunNow } from './engine.ts';
+import { gunNow, gunsAt } from './engine.ts';
 import type { Gun } from './types.ts';
 
 const gun: Gun = { id: 'a', side: 'u', at: [39.81, -77.235], face: 180, row: 'r' };
@@ -47,4 +47,10 @@ test('one that rolls in and later out ends each way where it should', () => {
 
 test('one with a gone window fades out across it', () => {
   assert.equal(gunNow({ ...gun, gone: [5000, 6000] }, 5500).alpha, 0.5);
+});
+
+test('a battery that loses a gun shows three once the window is over', () => {
+  const g: Gun = { ...gun, lost: { from: 1000, to: 2000, row: 'r' }, taken: { t: 2000, side: 'c', row: 'r' } };
+  assert.deepEqual([0, 1500, 2000].map((t) => gunsAt(g, t)), [[1, 1, 1, 1], [1, 1, 1, 0.5], [1, 1, 1, 0]]);
+  assert.deepEqual(gunsAt(gun, 5000), [1, 1, 1, 1]);
 });

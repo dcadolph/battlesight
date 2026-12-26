@@ -543,6 +543,9 @@ type Gun struct {
 	Ruling string `json:"ruling,omitempty"`
 	// Taken is when the battery falls to the other side, which turns it to that side's color.
 	Taken *GunTaken `json:"taken,omitempty"`
+	// Lost is when one of the battery's four guns fades from the map, for a source that has fewer taken
+	// than were posted.
+	Lost *GunLost `json:"lost,omitempty"`
 	// Come is when the battery reaches its place and fades onto the map, as [from, to]. Absent, it
 	// stands there from the chapter's start.
 	Come *[2]int `json:"come,omitempty"`
@@ -564,6 +567,18 @@ type GunTaken struct {
 	// Row is the source row the taking is read from.
 	Row string `json:"row,omitempty"`
 	// Ruling is the owner ruling that set the taking when no row does.
+	Ruling string `json:"ruling,omitempty"`
+}
+
+// GunLost is the window across which one gun of a battery fades from the map.
+type GunLost struct {
+	// From is when the gun starts to fade.
+	From int `json:"from"`
+	// To is when it is gone.
+	To int `json:"to"`
+	// Row is the source row that counts the guns.
+	Row string `json:"row,omitempty"`
+	// Ruling is the owner ruling that set the loss, or what in it is ours.
 	Ruling string `json:"ruling,omitempty"`
 }
 

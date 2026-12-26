@@ -12237,8 +12237,20 @@
             "side": "c",
             "row": "rt-benning-report"
           },
-          "come": [12000, 13500],
-          "gone": [54800, 56300]
+          "come": [
+            12000,
+            13500
+          ],
+          "gone": [
+            54800,
+            56300
+          ],
+          "lost": {
+            "from": 49900,
+            "to": 51100,
+            "row": "rt-smith-battery",
+            "ruling": "The rows have four guns posted and three taken. None says where the fourth went, so it fades just before."
+          }
         },
         {
           "id": "hazlett",
@@ -12964,7 +12976,7 @@
         ],
         "narrow": 0.8
       },
-      "note": "The 4th and 5th Texas of Robertson's brigade went up Little Round Top with Law's brigade. They are not drawn on the hill by themselves. Vincent's way up Little Round Top is ours: the reports give the road he took and the line he held, and no route between them.",
+      "note": "The 4th and 5th Texas of Robertson's brigade went up Little Round Top with Law's brigade. They are not drawn on the hill by themselves. Vincent's way up Little Round Top is ours: the reports give the road he took and the line he held, and no route between them. Smith had four guns above Devil's Den and three were taken. No report we have tells where the fourth went.",
       "groups": [
         {
           "id": "vincent-climb",

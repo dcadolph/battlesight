@@ -523,6 +523,29 @@ func TestValidateScene(t *testing.T) { //nolint:funlen // Test function.
 		},
 	}, { // Test 91: S11 a ground name too big for the map.
 		WantRules: []string{"S11"}, Change: func(in *SceneCheck) { in.Scene.Chapters[0].Names[0].Size = 40 },
+	}, { // Test 92: A battery that loses a gun before it is taken passes.
+		WantRules: nil, Change: func(in *SceneCheck) {
+			g := &in.Scene.Chapters[0].Guns[0]
+			g.Taken = &GunTaken{T: 14000, Side: "c", Row: "r-blue"}
+			g.Lost = &GunLost{From: 12500, To: 13900, Row: "r-blue"}
+		},
+	}, { // Test 93: S13 a battery that loses a gun after it is taken.
+		WantRules: []string{"S13"}, Change: func(in *SceneCheck) {
+			g := &in.Scene.Chapters[0].Guns[0]
+			g.Taken = &GunTaken{T: 14000, Side: "c", Row: "r-blue"}
+			g.Lost = &GunLost{From: 13500, To: 14900, Row: "r-blue"}
+		},
+	}, { // Test 94: S13 a battery that loses a gun and is never taken.
+		WantRules: []string{"S13"}, Change: func(in *SceneCheck) {
+			g := &in.Scene.Chapters[0].Guns[0]
+			g.Lost = &GunLost{From: 12500, To: 13900, Row: "r-blue"}
+		},
+	}, { // Test 95: S3 a lost gun with no row and no ruling.
+		WantRules: []string{"S3"}, Change: func(in *SceneCheck) {
+			g := &in.Scene.Chapters[0].Guns[0]
+			g.Taken = &GunTaken{T: 14000, Side: "c", Row: "r-blue"}
+			g.Lost = &GunLost{From: 12500, To: 13900}
+		},
 	}}
 	for testNum, test := range tests {
 		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {

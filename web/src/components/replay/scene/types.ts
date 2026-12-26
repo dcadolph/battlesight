@@ -577,6 +577,9 @@ export interface Gun extends Cited {
   face: number;
   /** When the battery falls to side, which turns it to that side's color over a short fade. */
   taken?: { t: number; side: string } & Cited;
+  /** When one of the battery's four guns fades from the map, for a source that has fewer taken than
+   * were posted. It is gone by the time the rest are taken. */
+  lost?: { from: number; to: number } & Cited;
   /** When the battery reaches its place and fades onto the map, as [from, to]. Absent, it stands
    * there from the chapter's start. */
   come?: [number, number];

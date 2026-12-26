@@ -389,6 +389,12 @@ export function gunNow(gun: Gun, t: number): { at: LatLon; alpha: number } {
   return { at: [lerp(p[0], q[0], u), lerp(p[1], q[1], u)], alpha: shown * left };
 }
 
+/** gunsAt returns how strongly each of a battery's four guns shows at t, across its facing from its
+ * right. The last fades across the lost window, when the source has fewer taken than were posted. */
+export function gunsAt(gun: Gun, t: number): [number, number, number, number] {
+  return [1, 1, 1, gun.lost ? 1 - seg(t, gun.lost.from, gun.lost.to) : 1];
+}
+
 /** LIT_MS is how long a trench or a body takes to brighten while a sentence speaks of it, and to
  * settle back. */
 const LIT_MS = 1000;

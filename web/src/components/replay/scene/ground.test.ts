@@ -6,7 +6,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { CRAG_SOURCE, EVEN_SOURCE, FLOOR_SLACK_M, addPeriodLayers, applyTerrain, evenGround, floorBounds, groundKey, groundStyle, levelAltitude, NAME_HALO, nameHalo, nearOnly, redrawGround } from './ground.ts';
+import { CRAG_SOURCE, EVEN_SOURCE, FLOOR_SLACK_M, addPeriodLayers, applyTerrain, dongaLayers, evenGround, floorBounds, groundKey, groundStyle, levelAltitude, NAME_HALO, nameHalo, nearOnly, redrawGround } from './ground.ts';
 import type { MinMax, PeriodBundle } from './ground.ts';
 import { cragBox } from './heights.ts';
 import { evenRelief } from './relief.ts';
@@ -290,6 +290,23 @@ test('a period line stays out of a far view and comes in at its own strength', (
   assert.deepEqual(bare.paint['line-opacity'], ['interpolate', ['linear'], ['zoom'], 11, 0, 12.5, 1]);
   const fill = { id: 'water', type: 'fill', source: 'p-stmpy63' } as const;
   assert.equal(nearOnly(fill), fill);
+});
+
+test('a donga is drawn as a dry cut in place of the blue of a stream', () => {
+  type Line = { id: string; filter?: unknown; paint: Record<string, unknown> };
+  const added: Line[] = [], map = { addImage: () => {}, addSource: () => {}, getLayer: () => undefined, addLayer: (o: Line) => added.push(o) };
+  const wood = (globalThis as { document?: unknown }).document;
+  const g = new Proxy({}, { get: (_, k) => (k === 'getImageData' ? () => ({}) : () => {}), set: () => true });
+  (globalThis as { document?: unknown }).document = { createElement: () => ({ getContext: () => g }) };
+  try {
+    addPeriodLayers(map as unknown as Parameters<typeof addPeriodLayers>[0], { rights: '', layers: { stream63: { type: 'FeatureCollection', features: [] } } });
+  } finally {
+    (globalThis as { document?: unknown }).document = wood;
+  }
+  const dry = dongaLayers();
+  assert.deepEqual(added.map((l) => l.id), ['stream-c', 'stream', ...dry.map((l) => l.id)]);
+  for (const l of added) assert.deepEqual(l.filter, [l.id.startsWith('donga') ? '==' : '!=', ['get', 'KIND'], 'donga'], l.id);
+  for (const l of dry) assert.notEqual((l as unknown as Line).paint['line-color'], added[1].paint['line-color']);
 });
 
 test("a grass ground's height tiles are read at one zoom, evened as they come, and drawn again with their neighbors", () => {

@@ -3,7 +3,7 @@
 // Gettysburg study pages, whose map setup is the same in both.
 
 import type maplibregl from 'maplibre-gl';
-import type { ExpressionSpecification, LayerSpecification, StyleSpecification } from 'maplibre-gl';
+import type { ExpressionSpecification, FilterSpecification, LayerSpecification, StyleSpecification } from 'maplibre-gl';
 
 import { clamp, lerp } from './engine.ts';
 import { GRASS_PROTOCOL } from './grass.ts';
@@ -646,6 +646,27 @@ export function nearOnly(o: LayerSpecification): LayerSpecification {
   return { ...o, minzoom: far, paint: { ...o.paint, 'line-opacity': ['interpolate', ['linear'], ['zoom'], far, 0, near, full] } } as LayerSpecification;
 }
 
+/** DONGA is the kind of a traced stream drawn as a dry gully, and the two filters keep it from the wet ones. */
+const DONGA = 'donga';
+const NOT_DONGA = ['!=', ['get', 'KIND'], DONGA] as unknown as FilterSpecification;
+const IS_DONGA = ['==', ['get', 'KIND'], DONGA] as unknown as FilterSpecification;
+
+/** DONGA_PX is how wide a gully draws from bank to bank, in px at two zooms. It doubles with each zoom between
+ * them, as the ground does, so it covers about 42 meters. */
+const DONGA_PX: [number, number][] = [[11, 1.25], [17, 80]];
+
+/** dongaLayers returns the layers of a gully cut by the rains: soft dark banks, the bank that faces the
+ * light, and the cut between them. */
+export function dongaLayers(): (LayerSpecification & { source: string })[] {
+  const wide = (share: number) => ['interpolate', ['exponential', 2], ['zoom'], ...DONGA_PX.flatMap(([z, px]) => [z, px * share])] as unknown as ExpressionSpecification;
+  const line = (id: string, paint: object) => ({ id, type: 'line', source: 'p-stream63', filter: IS_DONGA, layout: { 'line-cap': 'round', 'line-join': 'round' }, paint }) as LayerSpecification & { source: string };
+  return [
+    line('donga-bank', { 'line-color': '#0c0f08', 'line-opacity': 0.6, 'line-width': wide(1), 'line-blur': wide(0.35) }),
+    line('donga-lit', { 'line-color': '#e2cf9c', 'line-opacity': 0.7, 'line-width': wide(0.2), 'line-offset': wide(-0.32), 'line-blur': wide(0.08) }),
+    line('donga-cut', { 'line-color': '#100d08', 'line-opacity': 0.95, 'line-width': wide(0.44) }),
+  ];
+}
+
 /** addPeriodLayers adds the period ground once the style has loaded. Layers whose source the
  * bundle lacks are skipped. A coastal bundle may carry `sea` and `flat` polygons, which cover the
  * height tiles' stepped waterline, a `land` polygon, which mutes coarse height tiles' blocks, and
@@ -667,8 +688,9 @@ export function addPeriodLayers(map: maplibregl.Map, period: PeriodBundle, base 
   L({ id: 'wood', type: 'fill', source: 'p-cover63', filter: ['==', ['get', 'COVER'], 'woods'], paint: { 'fill-pattern': 'wood', 'fill-opacity': 0.95 } }, 'shade');
   L({ id: 'orchard', type: 'fill', source: 'p-cover63', filter: ['==', ['get', 'COVER'], 'orch'], paint: { 'fill-pattern': 'orchard', 'fill-opacity': 0.95 } }, 'shade');
   L({ id: 'water', type: 'fill', source: 'p-stmpy63', paint: { 'fill-color': '#0f2638' } });
-  L({ id: 'stream-c', type: 'line', source: 'p-stream63', paint: { 'line-color': '#0b1a26', 'line-opacity': 0.8, 'line-width': 3 } });
-  L({ id: 'stream', type: 'line', source: 'p-stream63', paint: { 'line-color': '#5d93ad', 'line-width': 1.3 } });
+  L({ id: 'stream-c', type: 'line', source: 'p-stream63', filter: NOT_DONGA, paint: { 'line-color': '#0b1a26', 'line-opacity': 0.8, 'line-width': 3 } });
+  L({ id: 'stream', type: 'line', source: 'p-stream63', filter: NOT_DONGA, paint: { 'line-color': '#5d93ad', 'line-width': 1.3 } });
+  for (const o of dongaLayers()) L(o);
   L({ id: 'fence', type: 'line', source: 'p-fenall63', paint: { 'line-color': '#e2d3a8', 'line-opacity': zoomed(13, 0.18, 15, 0.42), 'line-width': zoomed(13, 0.5, 16, 1.2) } });
   L({ id: 'lane', type: 'line', source: 'p-road1895', filter: ['==', ['get', 'TYPE'], 'LANE'], layout: { 'line-cap': 'round' }, paint: { 'line-color': '#cdb98a', 'line-opacity': 0.45, 'line-width': 1, 'line-dasharray': [3, 2] } });
   L({ id: 'road-c', type: 'line', source: 'p-road1895', filter: ['==', ['get', 'TYPE'], 'ROAD'], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#1a1c12', 'line-opacity': 0.55, 'line-width': 3.6 } });

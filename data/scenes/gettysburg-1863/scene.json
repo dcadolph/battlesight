@@ -8835,14 +8835,6 @@
             [
               17900,
               1
-            ],
-            [
-              104400,
-              1
-            ],
-            [
-              107400,
-              0
             ]
           ],
           "named": [
@@ -8916,14 +8908,6 @@
             [
               22300,
               1
-            ],
-            [
-              104400,
-              1
-            ],
-            [
-              107400,
-              0
             ]
           ],
           "named": [
@@ -9379,12 +9363,6 @@
               "from": 3000,
               "to": 6400,
               "row": "fh-11corps-tablet"
-            },
-            {
-              "kind": "fading",
-              "from": 104400,
-              "to": 107400,
-              "ruling": "fishhook point 9, 12-17"
             }
           ],
           "kind": ""
@@ -9433,12 +9411,6 @@
               "from": 10700,
               "to": 14200,
               "row": "fh-cutler-report"
-            },
-            {
-              "kind": "fading",
-              "from": 104400,
-              "to": 107400,
-              "ruling": "fishhook point 9, 12-17"
             }
           ],
           "kind": ""
@@ -11684,6 +11656,70 @@
               109300
             ]
           ]
+        },
+        {
+          "id": "geary",
+          "name": "Geary's division",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.8183,
+              "lon": -77.2203,
+              "face": 0,
+              "len": 300,
+              "depth": 50,
+              "row": "f-cul-upper-works"
+            }
+          ],
+          "alpha": [
+            [
+              0,
+              1
+            ],
+            [
+              11820,
+              1
+            ],
+            [
+              15320,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "williams",
+          "name": "Williams' division",
+          "side": "u",
+          "kind": "foot",
+          "sized": "class",
+          "keys": [
+            {
+              "t": 0,
+              "lat": 39.8157,
+              "lon": -77.2177,
+              "face": 20,
+              "len": 320,
+              "depth": 50,
+              "row": "f-cul-lower-works"
+            }
+          ],
+          "alpha": [
+            [
+              0,
+              1
+            ],
+            [
+              11820,
+              1
+            ],
+            [
+              15320,
+              0
+            ]
+          ]
         }
       ],
       "fixtures": [
@@ -12029,6 +12065,84 @@
             ]
           ],
           "row": "fh-anderson-tablet",
+          "kind": ""
+        },
+        {
+          "id": "eleventh-line",
+          "role": "held",
+          "side": "u",
+          "line": [
+            [
+              39.819943,
+              -77.237304
+            ],
+            [
+              39.820782,
+              -77.229328
+            ],
+            [
+              39.821583,
+              -77.227333
+            ],
+            [
+              39.822639,
+              -77.228111
+            ],
+            [
+              39.823194,
+              -77.228528
+            ]
+          ],
+          "row": "fh-11corps-tablet",
+          "states": [
+            {
+              "kind": "fading",
+              "from": 11820,
+              "to": 15320,
+              "ruling": "Standing where the chapter before leaves it. It fades with the first camera move, as the words turn to the south end of the line."
+            }
+          ],
+          "kind": ""
+        },
+        {
+          "id": "wadsworth-line",
+          "role": "held",
+          "side": "u",
+          "line": [
+            [
+              39.819647,
+              -77.2237379
+            ],
+            [
+              39.819595,
+              -77.2230056
+            ],
+            [
+              39.8198939,
+              -77.2223039
+            ],
+            [
+              39.8201256,
+              -77.2218069
+            ],
+            [
+              39.8204192,
+              -77.2208547
+            ],
+            [
+              39.8205169,
+              -77.2204819
+            ]
+          ],
+          "row": "fh-wadsworth-line",
+          "states": [
+            {
+              "kind": "fading",
+              "from": 11820,
+              "to": 15320,
+              "ruling": "Standing where the chapter before leaves it. It fades with the first camera move, as the words turn to the south end of the line."
+            }
+          ],
           "kind": ""
         }
       ],

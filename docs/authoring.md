@@ -103,6 +103,9 @@ row per thing a source says about a piece and where. Clips, the audio manifest
 (`audio.json`), and period ground are fetched by the browser, so they live in
 `web/public/scenes/<battle id>/`.
 
+In a period ground file, a line in the `stream63` layer draws as water, unless its `KIND` is `donga`.
+That is a dry gully cut by the rains: a dark cut with shaded banks and no blue, about 42 m wide.
+
 The server serves a scene at `GET /api/battles/{id}/scene` and answers 404 for a battle
 without one. It reloads the folder within a second of a save, as it does `phases.json`. A
 scene file with a misspelled field is refused, and the last good scene stays served.
@@ -337,6 +340,10 @@ a desk, and farther down the gully on a phone.
 A gun may be `taken`: `{ "t": 51300, "side": "c", "row": "rt-benning-report" }` turns the
 battery to the taking side's color over 600 ms at `t`. The taking cites its own row or ruling,
 names another side of the scene, and the battery fires no gunfire or salvo after it.
+
+A source can have fewer guns taken than were posted. `lost`, `{ "from": 49900, "to": 51100, "row":
+"rt-smith-battery" }`, fades one of the four from the map and leaves three to change color. It ends by
+`taken`, and its `ruling` says what no source tells, such as where the gun went.
 
 A gun or work that the words say is knocked out or taken leaves the map, unless a source says the
 enemy used it again. It starts to fade once the words have said it and takes about a second and a

@@ -22190,6 +22190,32 @@
           "piece": "pettigrew",
           "t": 31480,
           "u": 0.23865199167048556
+        },
+        {
+          "kind": "fire",
+          "weapon": "gun",
+          "at": [
+            39.792056,
+            -77.236611
+          ],
+          "target": "pickett",
+          "from": 25500,
+          "ms": 7200,
+          "every": 900,
+          "row": "g-battery-d5-lrt"
+        },
+        {
+          "kind": "fire",
+          "weapon": "gun",
+          "at": [
+            39.82,
+            -77.230667
+          ],
+          "target": "pettigrew",
+          "from": 25900,
+          "ms": 7200,
+          "every": 900,
+          "row": "g-battery-g4-cemetery"
         }
       ],
       "intents": [

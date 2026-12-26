@@ -259,6 +259,41 @@ func TestValidateTrenches(t *testing.T) {
 	}
 }
 
+// TestValidateFences checks a fence that lights up passes, and that each broken one fails.
+func TestValidateFences(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		Change    func(f *Fixture)
+		WantRules []string
+	}{{ // Test 0: A lit fence passes.
+		Change: func(*Fixture) {},
+	}, { // Test 1: A fence with no light passes.
+		Change: func(f *Fixture) { f.Lit = nil },
+	}, { // Test 2: S12 a fence lit too short to brighten and settle fails.
+		WantRules: []string{"S12"}, Change: func(f *Fixture) { f.Lit = [][2]int{{1000, 2900}} },
+	}, { // Test 3: S12 a fence of one point fails.
+		WantRules: []string{"S12"}, Change: func(f *Fixture) { f.Line = f.Line[:1] },
+	}, { // Test 4: S12 a fence with a name fails.
+		WantRules: []string{"S12"}, Change: func(f *Fixture) { f.Label = "Fence" },
+	}, { // Test 5: S12 a fence with a side fails.
+		WantRules: []string{"S12"}, Change: func(f *Fixture) { f.Side = "u" },
+	}, { // Test 6: S12 a fence whose line no row gives fails.
+		WantRules: []string{"S12"}, Change: func(f *Fixture) { f.Row, f.Ruling = "", "ours" },
+	}}
+	for testNum, test := range tests {
+		t.Run(fmt.Sprintf("test %d", testNum), func(t *testing.T) {
+			t.Parallel()
+			in := plotDrill(t)
+			f := Fixture{ID: "fence", Kind: fenceKind, Line: []LatLon{{39.83, -77.24}, {39.831, -77.24}}, Lit: [][2]int{{1000, 4000}}, Row: "d-carlisle"}
+			test.Change(&f)
+			field(&in).Fixtures = append(field(&in).Fixtures, f)
+			if diff := cmp.Diff(test.WantRules, rulesOf(in), cmpopts.EquateEmpty()); diff != "" {
+				t.Errorf("rules mismatch (-want +got):\n%s\nproblems: %v", diff, ValidateScene(in))
+			}
+		})
+	}
+}
+
 // TestValidateRolledGuns checks batteries that roll in under one name pass, and that each broken one
 // fails.
 func TestValidateRolledGuns(t *testing.T) {

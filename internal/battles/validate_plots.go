@@ -14,7 +14,10 @@ const trackKind = "track"
 // trenchKind is the fixture kind of a line of earthworks.
 const trenchKind = "trench"
 
-// sceneLitMs is the least a trench or a body stays lit: a second to brighten and a second to settle back.
+// fenceKind is the fixture kind of a fence the men had to cross.
+const fenceKind = "fence"
+
+// sceneLitMs is the least a trench, a fence, or a body stays lit: a second to brighten and a second to settle back.
 const sceneLitMs = 2000
 
 // roadKind is the fixture kind of a road of the day lit over the ground's own roads.
@@ -144,15 +147,15 @@ func checkGone(ch Chapter, add adder) {
 	}
 }
 
-// checkTrenches applies S12 to a trench's light and its name's place: only a trench or a city is lit,
-// a trench each time long enough to brighten and settle back, and a trench with a place for its name
-// has a name.
+// checkTrenches applies S12 to the light on a trench or a fence and to a trench's name: only those two
+// and a city are lit, a trench or a fence each time long enough to brighten and settle back, and a
+// trench with a place for its name has a name.
 func checkTrenches(ch Chapter, add adder) {
 	for _, f := range ch.Fixtures {
 		where := ch.ID + "/" + f.ID
-		if f.Kind != trenchKind {
+		if f.Kind != trenchKind && f.Kind != fenceKind {
 			if len(f.Lit) > 0 && f.Kind != cityKind {
-				add("S12", where, "a %s is lit, which only a trench or a city is", f.Kind)
+				add("S12", where, "a %s is lit, which only a trench, a fence, or a city is", f.Kind)
 			}
 			continue
 		}
@@ -161,11 +164,34 @@ func checkTrenches(ch Chapter, add adder) {
 				add("S12", where, "lit from %d to %d, under %d ms", w[0], w[1], sceneLitMs)
 			}
 		}
+		if f.Kind == fenceKind {
+			continue
+		}
 		if (f.At != nil || f.WideAt != nil) && strings.TrimSpace(f.Label) == "" {
 			add("S12", where, "a place for a name it does not have")
 		}
 		if f.WideAt != nil && f.At == nil {
 			add("S12", where, "a place for its name on a wide screen and none on a phone")
+		}
+	}
+}
+
+// checkFences applies S12 to a fence: it is a line of two or more points with no place, label, or
+// side, and a row gives its line.
+func checkFences(ch Chapter, add adder) {
+	for _, f := range ch.Fixtures {
+		where := ch.ID + "/" + f.ID
+		if f.Kind != fenceKind {
+			continue
+		}
+		if len(f.Line) < 2 {
+			add("S12", where, "a fence has %d points, not a line", len(f.Line))
+		}
+		if f.At != nil || f.WideAt != nil || f.Label != "" || f.Side != "" {
+			add("S12", where, "a fence takes no place, label, or side")
+		}
+		if f.Row == "" {
+			add("S12", where, "no row gives the fence's line")
 		}
 	}
 }

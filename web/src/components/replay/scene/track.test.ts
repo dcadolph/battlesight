@@ -1,9 +1,9 @@
-// Tests for a dirt track's outline.
+// Tests for a dirt track's outline and a fence's posts.
 
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { linePart, trackRing } from './track.ts';
+import { linePart, postsAlong, trackRing } from './track.ts';
 
 type Pt = [number, number];
 const line: Pt[] = [[0, 0], [200, 0], [200, 150]];
@@ -39,4 +39,17 @@ test('linePart gives nothing before it begins, a part that ends on the line, and
   assert.deepEqual(linePart(line, 0.25), [[0, 0], [50, 0]]);
   assert.deepEqual(linePart(line, 0.75), [[0, 0], [100, 0], [100, 50]]);
   assert.deepEqual(linePart(line, 1), line);
+});
+
+test('posts stand a gap apart along the line, centered on it, and never off it', () => {
+  assert.deepEqual(postsAlong([[0, 0], [100, 0]], 30), [[5, 0], [35, 0], [65, 0], [95, 0]]);
+  const posts = postsAlong(line, 30);
+  assert.equal(posts.length, 12);
+  assert.ok(posts.every((p) => off(p) < 1e-9));
+  assert.deepEqual(postsAlong([[0, 0], [20, 0]], 30), [[10, 0]]);
+});
+
+test('a line of one point or no length has no posts', () => {
+  assert.deepEqual(postsAlong([[0, 0]], 30), []);
+  assert.deepEqual(postsAlong([[5, 5], [5, 5]], 30), []);
 });

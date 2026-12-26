@@ -404,7 +404,7 @@ type PieceState struct {
 type Fixture struct {
 	// ID is the fixture id, unique within the chapter.
 	ID string `json:"id"`
-	// Kind is the fixture kind, such as trench, wall, copse, house, or a side's fire-trench,
+	// Kind is the fixture kind, such as trench, wall, fence, copse, house, or a side's fire-trench,
 	// antitank-wall, or wire, or a track cut into the ground, or the tents of a camp, or a camp's
 	// outline, or a town in ruins.
 	Kind string `json:"kind"`
@@ -450,8 +450,8 @@ type Fixture struct {
 	Gone *[2]int `json:"gone,omitempty"`
 	// Fills holds a burial plot's rises in rising time. Between them the plot holds its share.
 	Fills []PlotFill `json:"fills,omitempty"`
-	// Lit holds the windows when a trench draws brighter, or a ring runs out from a city, while a
-	// sentence speaks of it.
+	// Lit holds the windows when a trench or a fence draws brighter, or a ring runs out from a city,
+	// while a sentence speaks of it.
 	Lit [][2]int `json:"lit,omitempty"`
 }
 

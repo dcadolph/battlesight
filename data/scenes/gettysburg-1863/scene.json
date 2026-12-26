@@ -21261,9 +21261,18 @@
           "states": [
             {
               "kind": "waver",
-              "from": 28700,
+              "from": 21500,
+              "to": 28000,
+              "ramp": 1500,
+              "sway": 1.5,
+              "row": "c-garnett-tablet",
+              "ruling": "A short waver as the line climbs the road's fences, then it closes up. When each line is over is read off our own march."
+            },
+            {
+              "kind": "waver",
+              "from": 32800,
               "to": 66500,
-              "ramp": 6000,
+              "ramp": 3700,
               "sway": 1.5,
               "stragglers": true
             },
@@ -21369,9 +21378,18 @@
           "states": [
             {
               "kind": "waver",
-              "from": 28700,
+              "from": 31000,
+              "to": 33400,
+              "ramp": 1000,
+              "sway": 1.5,
+              "row": "f-road-fences-abt",
+              "ruling": "A short waver as the line climbs the road's fences, then it closes up. When each line is over is read off our own march."
+            },
+            {
+              "kind": "waver",
+              "from": 35600,
               "to": 66500,
-              "ramp": 6000,
+              "ramp": 2400,
               "sway": 1.5,
               "stragglers": true
             },
@@ -21483,9 +21501,9 @@
           "states": [
             {
               "kind": "waver",
-              "from": 28700,
+              "from": 34900,
               "to": 66500,
-              "ramp": 6000,
+              "ramp": 1600,
               "sway": 1.5,
               "stragglers": true
             },
@@ -21770,6 +21788,126 @@
               66500
             ]
           ]
+        },
+        {
+          "id": "fence-west",
+          "kind": "fence",
+          "line": [
+            [
+              39.80834,
+              -77.244086
+            ],
+            [
+              39.810231,
+              -77.241812
+            ],
+            [
+              39.810822,
+              -77.241095
+            ],
+            [
+              39.811481,
+              -77.240375
+            ],
+            [
+              39.81391,
+              -77.238666
+            ],
+            [
+              39.814399,
+              -77.238284
+            ],
+            [
+              39.814937,
+              -77.237916
+            ],
+            [
+              39.815513,
+              -77.237514
+            ],
+            [
+              39.815768,
+              -77.237335
+            ],
+            [
+              39.81691,
+              -77.236531
+            ],
+            [
+              39.817787,
+              -77.235929
+            ]
+          ],
+          "lit": [
+            [
+              19500,
+              25100
+            ]
+          ],
+          "row": "g-period-1863",
+          "ruling": "The line is the park's 1863 fence layer. The layer does not say what a fence was made of: post and rail on both sides of this road is the reports' and the tablet's (rows c-garnett-tablet, f-road-fences-abt, f-road-fences-peyton)."
+        },
+        {
+          "id": "fence-east",
+          "kind": "fence",
+          "line": [
+            [
+              39.809518,
+              -77.242369
+            ],
+            [
+              39.810935,
+              -77.240748
+            ],
+            [
+              39.811167,
+              -77.240429
+            ],
+            [
+              39.811433,
+              -77.240192
+            ],
+            [
+              39.811532,
+              -77.240129
+            ],
+            [
+              39.812525,
+              -77.23941
+            ],
+            [
+              39.814435,
+              -77.238084
+            ],
+            [
+              39.814973,
+              -77.237716
+            ],
+            [
+              39.815302,
+              -77.237493
+            ],
+            [
+              39.815758,
+              -77.237139
+            ],
+            [
+              39.817128,
+              -77.236209
+            ],
+            [
+              39.817567,
+              -77.235908
+            ]
+          ],
+          "lit": [
+            [
+              19500,
+              25100
+            ]
+          ],
+          "row": "g-period-1863",
+          "ruling": "The line is the park's 1863 fence layer. The layer does not say what a fence was made of: post and rail on both sides of this road is the reports' and the tablet's (rows c-garnett-tablet, f-road-fences-abt, f-road-fences-peyton)."
         }
       ],
       "names": [
@@ -22573,7 +22711,8 @@
             "dz": 0.08
           }
         ]
-      }
+      },
+      "note": "The reports disagree on the fences. Garnett's tablet says the lines were much broken in crossing them. Major Charles Peyton's report for the same brigade says it kept up its line almost perfectly."
     },
     {
       "id": "road-south",

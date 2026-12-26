@@ -808,6 +808,12 @@ line back to the nearest point of the works, and `wideAt` is that place on a scr
 phone. That name takes its room before the units' names, but gives way to one the sentence says, so
 where both do not fit the lit works do the telling.
 
+#### Fences
+
+A fixture of kind `fence` is a fence the men had to cross: a pale rail with small posts, under the troops.
+Its `line` comes from its `row`, and the posts' spacing is ours. `lit` holds the windows when it draws
+brighter and wider, as a trench's does. It takes no name, place, or side.
+
 #### Burial plots
 
 A fixture of kind `plot` is one section of a burial ground, such as a state's lot in the

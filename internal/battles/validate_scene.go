@@ -246,6 +246,7 @@ func ValidateScene(in SceneCheck) []SceneProblem {
 		checkFar(frame, boxKm, ch, add)
 		checkPlots(ch, add)
 		checkTracks(ch, add)
+		checkFences(ch, add)
 		checkTents(ch, add)
 		checkCamps(sc, ch, add)
 		checkChart(sc, ch, add)

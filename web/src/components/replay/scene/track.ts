@@ -1,5 +1,5 @@
-// A dirt track cut into the ground: the outline of its bed, which grows along its line as it is
-// cut. The maths here is pure so the checks can test it.
+// Lines on the ground: the outline of a dirt track's bed, which grows along its line as it is cut,
+// and where a fence's posts stand. The maths here is pure so the checks can test it.
 
 import { hash } from './engine.ts';
 
@@ -20,6 +20,14 @@ function alongLine(line: Pt[], dist: number): { at: Pt; way: Pt } {
     if (left <= len || i === line.length - 1) return { at: [ax + (dx / len) * Math.min(left, len), ay + (dy / len) * Math.min(left, len)], way: [dx / len, dy / len] };
     left -= len;
   }
+}
+
+/** postsAlong returns points along a line, gap meters apart and centered on it, for a fence's posts. */
+export function postsAlong(line: Pt[], gap: number): Pt[] {
+  const whole = line.slice(1).reduce((s, p, i) => s + Math.hypot(p[0] - line[i][0], p[1] - line[i][1]), 0);
+  if (line.length < 2 || whole <= 0) return [];
+  const n = Math.floor(whole / gap), start = (whole - n * gap) / 2;
+  return Array.from({ length: n + 1 }, (_, k) => alongLine(line, start + k * gap).at);
 }
 
 /** linePart returns the first share of a line, from its first point. */

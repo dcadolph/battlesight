@@ -53,7 +53,7 @@ import { placesIn, saidIn } from './said';
 import type { LaidMass } from './seam';
 import { trailAt } from './trail';
 import { TENT, TENT_PX, tentsAlpha, TENTS_KIND, tentSpots, tentsUp } from './tents';
-import { linePart, trackRing } from './track';
+import { linePart, postsAlong, trackRing } from './track';
 import type { Chapter, Fixture, GroundName, LatLon, Mark, Piece, Rig, Scene, Sentence } from './types';
 
 /** A tappable spot on the overlay: a person link on a mark or in the caption. */
@@ -1168,6 +1168,35 @@ function drawRoads(d: Drawer, ch: Chapter, t: number, f: Frame): void {
   d.trace(runs); g.stroke(); g.restore();
 }
 
+/** FENCE is the fixture kind of a fence the men had to cross. FENCE_PX is how wide its rail draws and
+ * how big a post is, at rest and lit, FENCE_POST_M how far apart the posts stand, which is ours, and
+ * FENCE_POST_GAP_PX the least room between two of them on the screen: any closer and only the rail draws. */
+const FENCE = 'fence';
+const FENCE_PX: [number, number] = [1.1, 1.8];
+const FENCE_POST_M = 24;
+const FENCE_POST_GAP_PX = 4;
+
+/** drawFences draws each fence as a pale rail with posts over a dark edge, brighter while a sentence
+ * speaks of it. */
+function drawFences(d: Drawer, ch: Chapter, t: number, f: Frame): void {
+  const g = d.g;
+  for (const fx of ch.fixtures ?? []) {
+    if (fx.kind !== FENCE) continue;
+    const line = (fx.line ?? []).map((p) => toXY(f, p)), lit = litAt(fx.lit, t, ch.endMs), px = lerp(FENCE_PX[0], FENCE_PX[1], lit), runs = d.cut(line);
+    g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+    for (const [more, style] of [[2, `rgba(20,14,8,${lerp(0.4, 0.75, lit)})`], [0, `rgba(${LIT_EDGE},${lerp(0.5, 1, lit)})`]] as [number, string][]) {
+      g.lineWidth = px + more; g.strokeStyle = style; d.trace(runs); g.stroke();
+      if (FENCE_POST_M * d.ppm < FENCE_POST_GAP_PX) continue;
+      g.fillStyle = style;
+      for (const [x, y] of postsAlong(line, FENCE_POST_M).map((p) => d.P(p[0], p[1]))) {
+        if (!inView([x, y], d.H)) continue;
+        g.beginPath(); g.arc(x, y, px + more / 2, 0, 7); g.fill();
+      }
+    }
+    g.restore();
+  }
+}
+
 /** TRAIL is the fixture kind of a way people took over open ground, TRAIL_PX how wide its dashes draw,
  * and TRAIL_DASH_PX their length and the ground between them. */
 const TRAIL = 'trail';
@@ -1218,6 +1247,7 @@ export function drawGround(d: Drawer, L: LabelLayer, ch: Chapter, t: number, f: 
   // A track goes down first, so every name on the ground reads over it.
   for (const fx of ch.fixtures ?? []) if (fx.kind === TRACK) drawTrack(d, (fx.line ?? []).map((p) => toXY(f, p)), fx.laid ? seg(t, fx.laid[0], fx.laid[1]) : 1);
   drawRoads(d, ch, t, f);
+  drawFences(d, ch, t, f);
   drawTrails(d, ch, t, f);
   drawTents(d, ch, t, f);
   for (const p of ch.places ?? []) {

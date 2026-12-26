@@ -23275,6 +23275,89 @@
           ]
         },
         {
+          "id": "heth-rear",
+          "side": "c",
+          "kind": "foot",
+          "sized": "class",
+          "name": "",
+          "alpha": [
+            [
+              98400,
+              0
+            ],
+            [
+              99400,
+              1
+            ],
+            [
+              105600,
+              1
+            ],
+            [
+              106600,
+              0
+            ]
+          ],
+          "keys": [
+            {
+              "t": 98400,
+              "lat": 39.553222,
+              "lon": -77.853944,
+              "face": 0,
+              "len": 1300,
+              "depth": 300,
+              "row": "ret-heth-donnelly"
+            }
+          ]
+        },
+        {
+          "id": "union-cavalry",
+          "side": "u",
+          "kind": "horse",
+          "sized": "class",
+          "name": "",
+          "alpha": [
+            [
+              100300,
+              0
+            ],
+            [
+              100900,
+              1
+            ],
+            [
+              105600,
+              1
+            ],
+            [
+              106600,
+              0
+            ]
+          ],
+          "keys": [
+            {
+              "face": 180,
+              "len": 900,
+              "depth": 300,
+              "t": 100300,
+              "lat": 39.5552,
+              "lon": -77.8345,
+              "row": "ret-cavalry-donnelly",
+              "ruling": "The way in is ours. The page has the charge come from the east."
+            },
+            {
+              "face": 180,
+              "len": 900,
+              "depth": 300,
+              "t": 102000,
+              "lat": 39.553222,
+              "lon": -77.8486,
+              "ease": "march",
+              "row": "ret-cavalry-donnelly"
+            }
+          ]
+        },
+        {
           "id": "meade-line",
           "name": "Meade's line",
           "side": "u",
@@ -24048,8 +24131,8 @@
           "id": "rear-guard",
           "kind": "post",
           "at": [
-            39.5592639,
-            -77.8908301
+            39.553222,
+            -77.853944
           ],
           "t": 101000,
           "label": "Union cavalry strikes Heth",
@@ -24059,15 +24142,15 @@
               103500
             ]
           ],
-          "row": "ret-meade-falling-waters",
-          "ruling": "The report has the cavalry overtake the rear guard at Falling Waters."
+          "row": "ret-cavalry-donnelly",
+          "piece": "union-cavalry"
         },
         {
           "id": "pettigrew",
           "kind": "wounded",
           "at": [
-            39.5592639,
-            -77.8908301
+            39.553222,
+            -77.853944
           ],
           "t": 104000,
           "label": "Pettigrew mortally wounded",
@@ -24077,8 +24160,7 @@
               108000
             ]
           ],
-          "row": "ret-pettigrew",
-          "ruling": "Lee's report halts the rear guard about a mile and a half from the bridge and gives no direction, so the mark stands at Falling Waters.",
+          "row": "ret-heth-donnelly",
           "person": {
             "name": "J. Johnston Pettigrew",
             "link": "https://en.wikipedia.org/wiki/J._Johnston_Pettigrew"
@@ -24100,7 +24182,8 @@
             ]
           ]
         }
-      ]
+      ],
+      "note": "Heth's rear guard and the cavalry are drawn at the Daniel Donnelly House in Maryland, where the American Battlefield Trust puts the fight. No source we have gives the length of either line, and the cavalry's way in is ours."
     },
     {
       "id": "cemetery",

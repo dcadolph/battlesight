@@ -12335,6 +12335,28 @@
     "derive": "map-element"
   },
   {
+    "id": "ret-donnelly-house",
+    "battle": "gettysburg-1863",
+    "chapter": 12,
+    "piece": "The Daniel Donnelly House, Falling Waters Road, Maryland",
+    "kind": "Ground",
+    "lat": 39.553222,
+    "lon": -77.853944,
+    "latlon_derivation": "The point the article prints, 39°33′11.6″N 77°51′14.2″W. Cross-check: it is about 2.3 km from the middle of OpenStreetMap way 1379394514, the stretch of Falling Waters Road by the river, which fits the mile and a half from the bridge in Lee's report (row ret-pettigrew).",
+    "time": null,
+    "source": {
+      "title": "Wikipedia, Daniel Donnelly House",
+      "part": "the article's coordinate line, for the house on the National Register of Historic Places, reference 03001333",
+      "page": "web page",
+      "url": "https://en.wikipedia.org/wiki/Daniel_Donnelly_House"
+    },
+    "read": "The house is associated with the American Civil War Battle of Falling Waters, which took place July 13 and 14, 1863.",
+    "grade": 2,
+    "note": "The house is on the Maryland side of the river, across from Falling Waters, Virginia. The Register's own form was not read.",
+    "role": "ground",
+    "derive": "map-element"
+  },
+  {
     "id": "ret-town-downsville",
     "battle": "gettysburg-1863",
     "chapter": 12,
@@ -13354,6 +13376,66 @@
       "from": "11:00",
       "precision": "hour"
     }
+  },
+  {
+    "id": "ret-heth-donnelly",
+    "battle": "gettysburg-1863",
+    "chapter": 12,
+    "piece": "Heth's rear guard on Falling Waters Road",
+    "kind": "Position",
+    "lat": 39.553222,
+    "lon": -77.853944,
+    "latlon_derivation": "The place the source names, at the point of row ret-donnelly-house.",
+    "time": "July 14, 1863",
+    "source": {
+      "title": "American Battlefield Trust, 'Falling Waters | July 14, 1863' (map page with text)",
+      "part": "map page text",
+      "page": "web page (read, never traced)",
+      "url": "https://www.battlefields.org/learn/maps/falling-waters-july-14-1863"
+    },
+    "read": "Heth’s men were deployed in a north-south line straddling Falling Waters Road. ... Pettigrew, wounded earlier at Gettysburg, was mortally wounded near the Daniel Donnelly house north of the road.",
+    "grade": 2,
+    "note": "The page places Pettigrew by the house and the line across the road beside it. How far the line ran is not given.",
+    "role": "position",
+    "pieceId": "heth-division",
+    "side": "c",
+    "echelon": "division",
+    "when": {
+      "day": "1863-07-14",
+      "precision": "day"
+    },
+    "derive": "named-ground",
+    "at": "ret-donnelly-house"
+  },
+  {
+    "id": "ret-cavalry-donnelly",
+    "battle": "gettysburg-1863",
+    "chapter": 12,
+    "piece": "Kilpatrick's cavalry charges Heth's rear guard",
+    "kind": "Position",
+    "lat": 39.553222,
+    "lon": -77.853944,
+    "latlon_derivation": "The place the source names, at the point of row ret-donnelly-house.",
+    "time": "July 14, 1863",
+    "source": {
+      "title": "American Battlefield Trust, 'Falling Waters | July 14, 1863' (map page with text)",
+      "part": "map page text",
+      "page": "web page (read, never traced)",
+      "url": "https://www.battlefields.org/learn/maps/falling-waters-july-14-1863"
+    },
+    "read": "From the east, Companies B and F of the 6th Michigan Cavalry, the vanguard of Brig. Gen. Judson Kilpatrick’s cavalry division, charged against the surprised Rebels.",
+    "grade": 2,
+    "note": "The page gives the side the charge came from and no starting point.",
+    "role": "position",
+    "pieceId": "kilpatrick-cavalry",
+    "side": "u",
+    "echelon": "division",
+    "when": {
+      "day": "1863-07-14",
+      "precision": "day"
+    },
+    "derive": "named-ground",
+    "at": "ret-donnelly-house"
   },
   {
     "id": "ret-meade-falling-waters",

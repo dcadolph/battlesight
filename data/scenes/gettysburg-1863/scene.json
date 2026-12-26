@@ -10896,7 +10896,7 @@
               "row": "rt-chamberlain-hold"
             },
             {
-              "t": 56800,
+              "t": 55800,
               "lat": 39.7968,
               "lon": -77.2366,
               "face": -90,
@@ -10905,17 +10905,27 @@
               "row": "rt-chamberlain-hold"
             },
             {
-              "t": 60700,
-              "lat": 39.791844,
-              "lon": -77.237006,
+              "t": 58600,
+              "lat": 39.7933,
+              "lon": -77.2367,
               "face": -90,
               "len": 170,
               "depth": 30,
               "ease": "linear",
-              "ruling": "round tops fades 1, 12-24"
+              "ruling": "The way up the hill is ours. The rows give the farm road across Plum Run and the line he took."
             },
             {
-              "t": 61600,
+              "t": 61500,
+              "lat": 39.7914,
+              "lon": -77.23704,
+              "face": -90,
+              "len": 170,
+              "depth": 30,
+              "ease": "linear",
+              "ruling": "The way up the hill is ours. The rows give the farm road across Plum Run and the line he took."
+            },
+            {
+              "t": 62600,
               "lat": 39.7907,
               "lon": -77.2371,
               "face": -180,
@@ -10931,11 +10941,11 @@
               0
             ],
             [
-              59500,
+              58200,
               0
             ],
             [
-              60300,
+              59000,
               1
             ]
           ],
@@ -10949,8 +10959,8 @@
           ],
           "named": [
             [
-              59500,
-              60000
+              58400,
+              58900
             ]
           ]
         },
@@ -11808,7 +11818,7 @@
           "label": "Vincent's line",
           "labels": [
             [
-              63400,
+              63900,
               73400
             ],
             [
@@ -11842,8 +11852,8 @@
           "states": [
             {
               "kind": "forming",
-              "from": 61400,
-              "to": 63400,
+              "from": 62400,
+              "to": 63900,
               "row": "rt-vincent-tablet"
             },
             {
@@ -12840,7 +12850,7 @@
         ],
         "narrow": 0.8
       },
-      "note": "The 4th and 5th Texas of Robertson's brigade went up Little Round Top with Law's brigade. They are not drawn on the hill by themselves.",
+      "note": "The 4th and 5th Texas of Robertson's brigade went up Little Round Top with Law's brigade. They are not drawn on the hill by themselves. Vincent's way up Little Round Top is ours: the reports give the road he took and the line he held, and no route between them.",
       "groups": [
         {
           "id": "vincent-climb",
@@ -12850,8 +12860,8 @@
           ],
           "named": [
             [
-              60000,
-              63400
+              58900,
+              63900
             ]
           ]
         }

@@ -19519,7 +19519,7 @@
       "title": "The Cannonade",
       "kicker": "Gettysburg \u00b7 July 3, 1863 \u00b7 About one in the afternoon",
       "endMs": 106952,
-      "note": "Alexander's account has the batteries in the cemetery limber up and withdraw. Major Thomas Osborn, who commanded the guns on Cemetery Hill, reported that none of his batteries showed a disposition to retire, so they stay on the map. Alexander later wrote that he had confused Cemetery Hill with Cemetery Ridge, and that the clump of trees given him as the point of attack was wrongly called the town's cemetery. Brown's battery did leave the line near those trees before the cannonade ended, as Hancock reported. No source says which guns he saw. Hunt names four fresh batteries, and Fitzhugh's is not drawn because its monument and Arnold's guns share the same ground. Weir's battery, the fourth, comes up in the next chapter.",
+      "note": "Alexander's account has the batteries in the cemetery limber up and withdraw. Major Thomas Osborn, who commanded the guns on Cemetery Hill, reported that none of his batteries showed a disposition to retire, so they stay on the map. Alexander later wrote that he had confused Cemetery Hill with Cemetery Ridge, and that the clump of trees given him as the point of attack was wrongly called the town's cemetery. Brown's battery did leave the line near those trees before the cannonade ended, as Hancock reported. No source says which guns he saw. Hunt names four fresh batteries, and Fitzhugh's is not drawn because its monument and Arnold's guns share the same ground. Weir's battery, the fourth, comes up in the next chapter. Alexander is shown with his battalion's guns. No source we have marks the spot he watched from.",
       "sentences": [
         {
           "at": 2400,
@@ -19598,10 +19598,7 @@
             },
             {
               "text": "Edward Porter Alexander",
-              "person": {
-                "name": "Edward Porter Alexander",
-                "link": "https://en.wikipedia.org/wiki/Edward_Porter_Alexander"
-              }
+              "mark": "alexander"
             }
           ]
         },
@@ -19614,7 +19611,13 @@
           "at": 72100,
           "text": "Alexander sees the Union guns in the cemetery limber up and pull back. In his account of 1877, he writes to Pickett again: \"For God's sake come quick; the 18 guns are gone.\"",
           "say": "Alexander sees the Union guns in the cemetery limber up and pull back. In his account of eighteen seventy-seven, he writes to Pickett again: \"For God's sake come quick; the 18 guns are gone.\"",
-          "clip": "cannonade-v2-n7.m4a"
+          "clip": "cannonade-v2-n7.m4a",
+          "refs": [
+            {
+              "text": "Alexander",
+              "mark": "alexander"
+            }
+          ]
         },
         {
           "at": 84000,
@@ -20145,6 +20148,32 @@
           "person": {
             "name": "Henry Jackson Hunt",
             "link": "https://en.wikipedia.org/wiki/Henry_Jackson_Hunt"
+          }
+        },
+        {
+          "id": "alexander",
+          "kind": "post",
+          "at": [
+            39.81,
+            -77.2494
+          ],
+          "t": 52000,
+          "label": "Alexander",
+          "labels": [
+            [
+              52000,
+              62000
+            ],
+            [
+              72100,
+              83500
+            ]
+          ],
+          "row": "a-alexander-tablet",
+          "ruling": "He is shown with his guns. The tablet gives his battalion's line, from the Peach Orchard to the corner of Spangler's Woods, and the place along it is ours.",
+          "person": {
+            "name": "Edward Porter Alexander",
+            "link": "https://en.wikipedia.org/wiki/Edward_Porter_Alexander"
           }
         },
         {

@@ -2802,38 +2802,37 @@
      "side": "us",
      "kind": "company",
      "sized": "class",
-     "margin": 460,
      "keys": [
       {
        "t": 67064,
-       "lat": 49.3619032,
-       "lon": -0.8371841,
+       "lat": 49.3629789,
+       "lon": -0.8424488,
        "face": -107.4,
-       "len": 150,
+       "len": 75,
        "depth": 25,
        "row": "s1-f16-text",
-       "ruling": "The company's block forms where its craft ground, 30 yards short of the outer band (row s1-a116-text), and wades in to the water's edge; the rows give no time for the wade. The rows time only Company A's touch-down (H+6, 0636) in the first wave, due at H Hour. Each other first-wave company is drawn touching down as its sentence begins, a few minutes either side; no row gives those minutes. The company is drawn as a filled block at a company's class frontage, 150 m, and depth, 25 m, never smaller on screen than 56 by 18 px on a desktop or 44 by 15 px on a phone, so it reads as a body at the chapter's zoom; the depth on screen is a reading size, not the formation's. The faint wash around it is the sector stretch the row allows, its margin either way."
+       "ruling": "Two sections stand together in front of the E-3 draw, as the row says, 57 m east along the shore from the point nearest the draw's road. The exact point is ours. The company's block forms where its craft ground, 30 yards short of the outer band (row s1-a116-text), and wades in to the water's edge; the rows give no time for the wade. The rows time only Company A's touch-down (H+6, 0636) in the first wave, due at H Hour. Each other first-wave company is drawn touching down as its sentence begins, a few minutes either side; no row gives those minutes. The bar is 75 m wide and 25 m deep, never smaller on screen than 56 by 18 px on a desktop or 44 by 15 px on a phone, so it reads as a body at the chapter's zoom; the depth on screen is a reading size, not the formation's."
       },
       {
        "t": 68864,
-       "lat": 49.3617745,
-       "lon": -0.8372461,
+       "lat": 49.3628502,
+       "lon": -0.8425108,
        "face": -107.4,
-       "len": 150,
+       "len": 75,
        "depth": 25,
        "row": "s1-f16-text",
-       "ruling": "The water's edge at H Hour is set 245 m seaward of today's mapped high-water line, just seaward of the outer band of obstacles, 250 yards out (row o-element-c): the tide was low and rising and reached the obstacle belt by 0700 (row n-tide-rise), and Company A's craft grounded about 30 yards short of the outer band (row s1-a116-text). No source read gives the 1944 water's edge as a coordinate. The rows time only Company A's touch-down (H+6, 0636) in the first wave, due at H Hour. Each other first-wave company is drawn touching down as its sentence begins, a few minutes either side; no row gives those minutes. The company is drawn as a filled block at a company's class frontage, 150 m, and depth, 25 m, never smaller on screen than 56 by 18 px on a desktop or 44 by 15 px on a phone, so it reads as a body at the chapter's zoom; the depth on screen is a reading size, not the formation's. The faint wash around it is the sector stretch the row allows, its margin either way."
+       "ruling": "Two sections stand together in front of the E-3 draw, as the row says, 57 m east along the shore from the point nearest the draw's road. The exact point is ours. The water's edge at H Hour is set 245 m seaward of today's mapped high-water line, just seaward of the outer band of obstacles, 250 yards out (row o-element-c): the tide was low and rising and reached the obstacle belt by 0700 (row n-tide-rise), and Company A's craft grounded about 30 yards short of the outer band (row s1-a116-text). No source read gives the 1944 water's edge as a coordinate. The rows time only Company A's touch-down (H+6, 0636) in the first wave, due at H Hour. Each other first-wave company is drawn touching down as its sentence begins, a few minutes either side; no row gives those minutes. The bar is 75 m wide and 25 m deep, never smaller on screen than 56 by 18 px on a desktop or 44 by 15 px on a phone, so it reads as a body at the chapter's zoom; the depth on screen is a reading size, not the formation's."
       },
       {
        "t": 88979,
-       "lat": 49.3599716,
-       "lon": -0.8381139,
+       "lat": 49.3610473,
+       "lon": -0.8433786,
        "face": -107.4,
-       "len": 150,
+       "len": 75,
        "depth": 25,
        "ease": "march",
        "row": "s1-f16-text",
-       "ruling": "The company's progress across the sand is drawn from the rows' words, with no row placing it between the water's edge and the shingle. The rows time only Company A's touch-down (H+6, 0636) in the first wave, due at H Hour. Each other first-wave company is drawn touching down as its sentence begins, a few minutes either side; no row gives those minutes. The company is drawn as a filled block at a company's class frontage, 150 m, and depth, 25 m, never smaller on screen than 56 by 18 px on a desktop or 44 by 15 px on a phone, so it reads as a body at the chapter's zoom; the depth on screen is a reading size, not the formation's. The faint wash around it is the sector stretch the row allows, its margin either way."
+       "ruling": "Two sections stand together in front of the E-3 draw, as the row says, 57 m east along the shore from the point nearest the draw's road. The exact point is ours. The company's progress across the sand is drawn from the rows' words, with no row placing it between the water's edge and the shingle. The rows time only Company A's touch-down (H+6, 0636) in the first wave, due at H Hour. Each other first-wave company is drawn touching down as its sentence begins, a few minutes either side; no row gives those minutes. The bar is 75 m wide and 25 m deep, never smaller on screen than 56 by 18 px on a desktop or 44 by 15 px on a phone, so it reads as a body at the chapter's zoom; the depth on screen is a reading size, not the formation's."
       }
      ],
      "alpha": [
@@ -2852,17 +2851,60 @@
        "from": 69564,
        "to": 88979,
        "row": "s1-f16-text",
-       "losses": 0.133,
-       "lossAt": 0.4,
-       "ruling": "The row's two sections in front of E-3 lost about a third before the shingle; of the five sections that landed that is 0.133 of the company, drawn as one part going out at the block's west end, nearest the draw."
+       "losses": 0.33,
+       "lossAt": 0,
+       "ruling": "The row's two sections in front of E-3 lost about a third before the shingle, drawn as parts of their own bar going out."
+      }
+     ]
+    },
+    {
+     "id": "f16-east",
+     "name": "",
+     "side": "us",
+     "kind": "company",
+     "sized": "class",
+     "margin": 260,
+     "keys": [
+      {
+       "t": 67064,
+       "lat": 49.3613654,
+       "lon": -0.8345518,
+       "face": -107.4,
+       "len": 240,
+       "depth": 25,
+       "row": "s1-f16-text",
+       "ruling": "Three sections landed scattered as far as a thousand yards east of the E-3 draw. The row gives no point for any of them, so they are drawn as one bar in the middle of that stretch, and the soft band round it is the stretch. Its length and place are ours. The company's block forms where its craft ground, 30 yards short of the outer band (row s1-a116-text), and wades in to the water's edge; the rows give no time for the wade. The rows time only Company A's touch-down (H+6, 0636) in the first wave, due at H Hour. Each other first-wave company is drawn touching down as its sentence begins, a few minutes either side; no row gives those minutes. The bar is 240 m wide and 25 m deep, never smaller on screen than 56 by 18 px on a desktop or 44 by 15 px on a phone, so it reads as a body at the chapter's zoom; the depth on screen is a reading size, not the formation's. The faint wash around it is the sector stretch the row allows, its margin either way."
+      },
+      {
+       "t": 68864,
+       "lat": 49.3612367,
+       "lon": -0.8346138,
+       "face": -107.4,
+       "len": 240,
+       "depth": 25,
+       "row": "s1-f16-text",
+       "ruling": "Three sections landed scattered as far as a thousand yards east of the E-3 draw. The row gives no point for any of them, so they are drawn as one bar in the middle of that stretch, and the soft band round it is the stretch. Its length and place are ours. The water's edge at H Hour is set 245 m seaward of today's mapped high-water line, just seaward of the outer band of obstacles, 250 yards out (row o-element-c): the tide was low and rising and reached the obstacle belt by 0700 (row n-tide-rise), and Company A's craft grounded about 30 yards short of the outer band (row s1-a116-text). No source read gives the 1944 water's edge as a coordinate. The rows time only Company A's touch-down (H+6, 0636) in the first wave, due at H Hour. Each other first-wave company is drawn touching down as its sentence begins, a few minutes either side; no row gives those minutes. The bar is 240 m wide and 25 m deep, never smaller on screen than 56 by 18 px on a desktop or 44 by 15 px on a phone, so it reads as a body at the chapter's zoom; the depth on screen is a reading size, not the formation's. The faint wash around it is the sector stretch the row allows, its margin either way."
+      },
+      {
+       "t": 88979,
+       "lat": 49.3594338,
+       "lon": -0.8354816,
+       "face": -107.4,
+       "len": 240,
+       "depth": 25,
+       "ease": "march",
+       "row": "s1-f16-text",
+       "ruling": "Three sections landed scattered as far as a thousand yards east of the E-3 draw. The row gives no point for any of them, so they are drawn as one bar in the middle of that stretch, and the soft band round it is the stretch. Its length and place are ours. The company's progress across the sand is drawn from the rows' words, with no row placing it between the water's edge and the shingle. The rows time only Company A's touch-down (H+6, 0636) in the first wave, due at H Hour. Each other first-wave company is drawn touching down as its sentence begins, a few minutes either side; no row gives those minutes. The bar is 240 m wide and 25 m deep, never smaller on screen than 56 by 18 px on a desktop or 44 by 15 px on a phone, so it reads as a body at the chapter's zoom; the depth on screen is a reading size, not the formation's. The faint wash around it is the sector stretch the row allows, its margin either way."
       }
      ],
-     "named": [
+     "alpha": [
       [
-       67064,
-       77679,
-       600,
-       800
+       67264,
+       0
+      ],
+      [
+       67964,
+       1
       ]
      ]
     },
@@ -2893,7 +2935,7 @@
        "depth": 11,
        "ease": "linear",
        "row": "s1-f16-text",
-       "ruling": "A craft starts its run 700 m seaward of its landing, on the wave's heading, as the chapter opens at H Hour, and runs in a straight line; no row places a craft before it grounds, and 700 m keeps the run-in in the opening frame beside the bluffs. Two craft stand for a company's boat sections, 200 m apart, so their pictures keep clear water between them at the phone's opening zoom; Company A rode British LCAs, drawn with the kit's LCVP picture, which has no LCA. The kit has no picture of a lowered ramp, so a craft that grounds shows surf at its bow and the company's block forms ahead of it. A craft draws with the kit's picture from above, turned so its bow leads along its run; in frames of the run-in and the Dog Green beat its side picture turned on end read as a sliver, so the side picture is not drawn. Its long side is its true length, or the kit's mark where that is longer, and its beam follows the picture. A strong current ran east along the shore and most boats landed east of their sectors (sentence 4, row s1-g116-text). Every craft of the wave runs in on one rule, its landing's line square to the shore turned 12 degrees east for the set, starting on that line 700 m out, so the wave comes in together, each craft in its own lane in the order it lands, and no two craft cross. No row gives the set's angle or a craft's lane. The rows time only Company A's touch-down (H+6, 0636) in the first wave, due at H Hour. Each other first-wave company is drawn touching down as its sentence begins, a few minutes either side; no row gives those minutes. This company's two craft land 800 m apart, 400 m either side of the block, since the row scatters its sections from the E-3 draw to a thousand yards farther east."
+       "ruling": "A craft starts its run 700 m seaward of its landing, on the wave's heading, as the chapter opens at H Hour, and runs in a straight line; no row places a craft before it grounds, and 700 m keeps the run-in in the opening frame beside the bluffs. Two craft stand for a company's boat sections, 200 m apart, so their pictures keep clear water between them at the phone's opening zoom; Company A rode British LCAs, drawn with the kit's LCVP picture, which has no LCA. The kit has no picture of a lowered ramp, so a craft that grounds shows surf at its bow and the company's block forms ahead of it. A craft draws with the kit's picture from above, turned so its bow leads along its run; in frames of the run-in and the Dog Green beat its side picture turned on end read as a sliver, so the side picture is not drawn. Its long side is its true length, or the kit's mark where that is longer, and its beam follows the picture. A strong current ran east along the shore and most boats landed east of their sectors (sentence 4, row s1-g116-text). Every craft of the wave runs in on one rule, its landing's line square to the shore turned 12 degrees east for the set, starting on that line 700 m out, so the wave comes in together, each craft in its own lane in the order it lands, and no two craft cross. No row gives the set's angle or a craft's lane. The rows time only Company A's touch-down (H+6, 0636) in the first wave, due at H Hour. Each other first-wave company is drawn touching down as its sentence begins, a few minutes either side; no row gives those minutes. This company's two craft land 800 m apart, the western one with the two sections in front of the draw and the eastern one at the far end of the other three, since the row scatters its sections from the E-3 draw to a thousand yards farther east."
       }
      ],
      "alpha": [
@@ -2934,7 +2976,7 @@
        "depth": 11,
        "ease": "linear",
        "row": "s1-f16-text",
-       "ruling": "A craft starts its run 700 m seaward of its landing, on the wave's heading, as the chapter opens at H Hour, and runs in a straight line; no row places a craft before it grounds, and 700 m keeps the run-in in the opening frame beside the bluffs. Two craft stand for a company's boat sections, 200 m apart, so their pictures keep clear water between them at the phone's opening zoom; Company A rode British LCAs, drawn with the kit's LCVP picture, which has no LCA. The kit has no picture of a lowered ramp, so a craft that grounds shows surf at its bow and the company's block forms ahead of it. A craft draws with the kit's picture from above, turned so its bow leads along its run; in frames of the run-in and the Dog Green beat its side picture turned on end read as a sliver, so the side picture is not drawn. Its long side is its true length, or the kit's mark where that is longer, and its beam follows the picture. A strong current ran east along the shore and most boats landed east of their sectors (sentence 4, row s1-g116-text). Every craft of the wave runs in on one rule, its landing's line square to the shore turned 12 degrees east for the set, starting on that line 700 m out, so the wave comes in together, each craft in its own lane in the order it lands, and no two craft cross. No row gives the set's angle or a craft's lane. The rows time only Company A's touch-down (H+6, 0636) in the first wave, due at H Hour. Each other first-wave company is drawn touching down as its sentence begins, a few minutes either side; no row gives those minutes. This company's two craft land 800 m apart, 400 m either side of the block, since the row scatters its sections from the E-3 draw to a thousand yards farther east."
+       "ruling": "A craft starts its run 700 m seaward of its landing, on the wave's heading, as the chapter opens at H Hour, and runs in a straight line; no row places a craft before it grounds, and 700 m keeps the run-in in the opening frame beside the bluffs. Two craft stand for a company's boat sections, 200 m apart, so their pictures keep clear water between them at the phone's opening zoom; Company A rode British LCAs, drawn with the kit's LCVP picture, which has no LCA. The kit has no picture of a lowered ramp, so a craft that grounds shows surf at its bow and the company's block forms ahead of it. A craft draws with the kit's picture from above, turned so its bow leads along its run; in frames of the run-in and the Dog Green beat its side picture turned on end read as a sliver, so the side picture is not drawn. Its long side is its true length, or the kit's mark where that is longer, and its beam follows the picture. A strong current ran east along the shore and most boats landed east of their sectors (sentence 4, row s1-g116-text). Every craft of the wave runs in on one rule, its landing's line square to the shore turned 12 degrees east for the set, starting on that line 700 m out, so the wave comes in together, each craft in its own lane in the order it lands, and no two craft cross. No row gives the set's angle or a craft's lane. The rows time only Company A's touch-down (H+6, 0636) in the first wave, due at H Hour. Each other first-wave company is drawn touching down as its sentence begins, a few minutes either side; no row gives those minutes. This company's two craft land 800 m apart, the western one with the two sections in front of the draw and the eastern one at the far end of the other three, since the row scatters its sections from the E-3 draw to a thousand yards farther east."
       }
      ],
      "alpha": [
@@ -5003,6 +5045,20 @@
        300
       ]
      ]
+    },
+    {
+     "id": "f16-all",
+     "name": "Company F, 16th",
+     "pieces": [
+      "f16",
+      "f16-east"
+     ],
+     "named": [
+      [
+       67600,
+       77679
+      ]
+     ]
     }
    ]
   },
@@ -6431,17 +6487,36 @@
      "side": "us",
      "kind": "company",
      "sized": "class",
-     "margin": 460,
      "keys": [
       {
        "t": 0,
-       "lat": 49.3599716,
-       "lon": -0.8381139,
+       "lat": 49.3610473,
+       "lon": -0.8433786,
        "face": -107.4,
-       "len": 150,
+       "len": 75,
        "depth": 25,
        "row": "s1-f16-text",
-       "ruling": "Where chapter 1 leaves the two sections, at the shingle in front of E-3. The company is drawn as a filled block at a company's class frontage, 150 m, and depth, 25 m, never smaller on screen than 56 by 18 px on a desktop or 44 by 15 px on a phone, so it reads as a body at the chapter's zoom; the depth on screen is a reading size, not the formation's. The faint wash around it is the sector stretch the row allows, its margin either way."
+       "ruling": "Two sections stand together in front of the E-3 draw, as the row says, 57 m east along the shore from the point nearest the draw's road. The exact point is ours. This is where chapter 1 leaves it, at the shingle. The bar is 75 m wide and 25 m deep, never smaller on screen than 56 by 18 px on a desktop or 44 by 15 px on a phone, so it reads as a body at the chapter's zoom; the depth on screen is a reading size, not the formation's."
+      }
+     ]
+    },
+    {
+     "id": "f16-east",
+     "name": "",
+     "side": "us",
+     "kind": "company",
+     "sized": "class",
+     "margin": 260,
+     "keys": [
+      {
+       "t": 0,
+       "lat": 49.3594338,
+       "lon": -0.8354816,
+       "face": -107.4,
+       "len": 240,
+       "depth": 25,
+       "row": "s1-f16-text",
+       "ruling": "Three sections landed scattered as far as a thousand yards east of the E-3 draw. The row gives no point for any of them, so they are drawn as one bar in the middle of that stretch, and the soft band round it is the stretch. Its length and place are ours. This is where chapter 1 leaves it, at the shingle. The bar is 240 m wide and 25 m deep, never smaller on screen than 56 by 18 px on a desktop or 44 by 15 px on a phone, so it reads as a body at the chapter's zoom; the depth on screen is a reading size, not the formation's. The faint wash around it is the sector stretch the row allows, its margin either way."
       }
      ]
     },

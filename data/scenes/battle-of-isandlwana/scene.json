@@ -1438,7 +1438,7 @@
     },
     {
      "id": "riders",
-     "name": "",
+     "name": "Riders",
      "side": "b",
      "kind": "horse",
      "sized": "class",
@@ -1464,7 +1464,12 @@
        "ruling": "The report and the hour are in the row. The way in is ours."
       }
      ],
-     "named": [],
+     "named": [
+      [
+       38900,
+       42000
+      ]
+     ],
      "alpha": [
       [
        38600,
@@ -2870,7 +2875,7 @@
      ]
     }
    ],
-   "note": "The routes on the far view join places the accounts name, and the lines between them are ours. The Zulu army moved again on January 21, into the valley where it was found. The bodies in the near views are drawn by size. The two troops of horsemen near the Zulu army are drawn deeper, so that they show. The Zulus on the hills at nine are ten figures, and the number is ours. The account says a small number. The sizes show which regiments were bigger, by one Zulu deserter's list. They do not add up to a count. The ground was surveyed in November 1879. The places of the units were presumably put in from reports. Streams and track as sketched on the 1879 survey. Some streams on the survey do not fit the ground as measured today and are left out. One tent mark is not one tent. The British sums are ours: about 1,170 men were left in camp and about 508 came with Durnford, by one historian's list. By the same list rather more than half were African. Where the companies stood that morning, and the way Chelmsford left, are ours. Durnford's fifth troop, which went back to his wagons, and his rockets are not drawn, nor are the cattle. The uMbonambi warrior spoke to Bertram Mitford through an interpreter. Another Zulu account and the official account also give the moon as the reason.",
+   "note": "The routes on the far view join places the accounts name, and the lines between them are ours. The Zulu army moved again on January 21, into the valley where it was found. The bodies in the near views are drawn by size. The two troops of horsemen near the Zulu army are drawn deeper, so that they show. The Zulus on the hills at nine are ten figures, and the number is ours. The account says a small number. The sizes show which regiments were bigger, by one Zulu deserter's list. They do not add up to a count. The ground was surveyed in November 1879. The places of the units were presumably put in from reports. Streams and track as sketched on the 1879 survey. Some streams on the survey do not fit the ground as measured today and are left out. The donga is drawn as a dry cut, and its width is ours. One tent mark is not one tent. The British sums are ours: about 1,170 men were left in camp and about 508 came with Durnford, by one historian's list. By the same list rather more than half were African. Where the companies stood that morning, and the way Chelmsford left, are ours. Durnford's fifth troop, which went back to his wagons, and his rockets are not drawn, nor are the cattle. The uMbonambi warrior spoke to Bertram Mitford through an interpreter. Another Zulu account and the official account also give the moon as the reason.",
    "camera": {
     "views": {
      "open": {
@@ -5392,7 +5397,7 @@
      "row": "u-line-engaged"
     }
    ],
-   "note": "The sizes show which regiments were bigger, by one Zulu deserter's list. They do not add up to a count. The official account says about 10,000 attacked. The ground was surveyed in November 1879. The places of the units were presumably put in from reports. Streams and track as sketched on the 1879 survey. Some streams on the survey do not fit the ground as measured today and are left out. One tent mark is not one tent. Sources disagree. One account has the Zulu waver and lie down under the fire. The official account and Lieutenant Curling have them come on without a halt. The survey sets Durnford farther out than the official account, which has him at the watercourse in front of the camp. Durnford's line is moved 46 meters from its place on the survey, into the gully where the accounts put it. The uNokhenke warrior spoke to Bertram Mitford. Mehlokazulu spoke as a captive after the war. Jabez Molife rode with Durnford and is quoted by Ian Knight.",
+   "note": "The sizes show which regiments were bigger, by one Zulu deserter's list. They do not add up to a count. The official account says about 10,000 attacked. The ground was surveyed in November 1879. The places of the units were presumably put in from reports. Streams and track as sketched on the 1879 survey. Some streams on the survey do not fit the ground as measured today and are left out. The donga is drawn as a dry cut, and its width is ours. One tent mark is not one tent. Sources disagree. One account has the Zulu waver and lie down under the fire. The official account and Lieutenant Curling have them come on without a halt. The survey sets Durnford farther out than the official account, which has him at the watercourse in front of the camp. Durnford's line is moved 46 meters from its place on the survey, into the gully where the accounts put it. The uNokhenke warrior spoke to Bertram Mitford. Mehlokazulu spoke as a captive after the war. Jabez Molife rode with Durnford and is quoted by Ian Knight.",
    "camera": {
     "views": {
      "open": {
@@ -5799,9 +5804,9 @@
      "row": "t-two-pm"
     },
     {
-     "at": 95600,
+     "at": 84900,
      "text": "January 22",
-     "row": "u-reserve-road"
+     "row": "u-army-returns"
     },
     {
      "at": 101000,
@@ -6025,15 +6030,26 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 89692,
-       "lat": -28.355188,
-       "lon": 30.654325,
+       "t": 85600,
+       "lat": -28.35517,
+       "lon": 30.654284,
        "face": 349,
-       "len": 385,
-       "depth": 260,
+       "len": 380,
+       "depth": 263,
        "loose": 1,
        "row": "t-two-pm",
        "ruling": "The row gives the way and not the point. The point is ours."
+      },
+      {
+       "t": 93200,
+       "lat": -28.352237,
+       "lon": 30.657604,
+       "face": 349,
+       "len": 380,
+       "depth": 263,
+       "loose": 1,
+       "row": "u-army-returns",
+       "ruling": "The row has the army go back that evening, to a hill to the northeast. The moment, the way and the pace are ours."
       }
      ],
      "named": [],
@@ -6043,11 +6059,11 @@
        1
       ],
       [
-       85001,
+       87600,
        1
       ],
       [
-       89692,
+       93200,
        0
       ]
      ],
@@ -6190,15 +6206,26 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 89692,
-       "lat": -28.355818,
-       "lon": 30.654325,
+       "t": 85600,
+       "lat": -28.3558,
+       "lon": 30.654284,
        "face": 349,
-       "len": 405,
-       "depth": 247,
+       "len": 400,
+       "depth": 250,
        "loose": 1,
        "row": "t-two-pm",
        "ruling": "The row gives the way and not the point. The point is ours."
+      },
+      {
+       "t": 93200,
+       "lat": -28.352867,
+       "lon": 30.657604,
+       "face": 349,
+       "len": 400,
+       "depth": 250,
+       "loose": 1,
+       "row": "u-army-returns",
+       "ruling": "The row has the army go back that evening, to a hill to the northeast. The moment, the way and the pace are ours."
       }
      ],
      "named": [],
@@ -6208,11 +6235,11 @@
        1
       ],
       [
-       85001,
+       87600,
        1
       ],
       [
-       89692,
+       93200,
        0
       ]
      ],
@@ -6390,15 +6417,26 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 89692,
-       "lat": -28.353532,
-       "lon": 30.654876,
+       "t": 85600,
+       "lat": -28.35346,
+       "lon": 30.654917,
        "face": 259,
-       "len": 304,
-       "depth": 658,
+       "len": 300,
+       "depth": 667,
        "loose": 1,
        "row": "t-two-pm",
        "ruling": "The row gives the way and not the point. The point is ours."
+      },
+      {
+       "t": 93200,
+       "lat": -28.350527,
+       "lon": 30.658237,
+       "face": 259,
+       "len": 300,
+       "depth": 667,
+       "loose": 1,
+       "row": "u-army-returns",
+       "ruling": "The row has the army go back that evening, to a hill to the northeast. The moment, the way and the pace are ours."
       }
      ],
      "named": [
@@ -6428,11 +6466,11 @@
        1
       ],
       [
-       85001,
+       87600,
        1
       ],
       [
-       89692,
+       93200,
        0
       ]
      ]
@@ -6582,15 +6620,26 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 89692,
-       "lat": -28.353874,
-       "lon": 30.654794,
+       "t": 85600,
+       "lat": -28.35382,
+       "lon": 30.654845,
        "face": 169,
-       "len": 525,
-       "depth": 286,
+       "len": 520,
+       "depth": 288,
        "loose": 1,
        "row": "t-two-pm",
        "ruling": "The row gives the way and not the point. The point is ours."
+      },
+      {
+       "t": 93200,
+       "lat": -28.350887,
+       "lon": 30.658165,
+       "face": 169,
+       "len": 520,
+       "depth": 288,
+       "loose": 1,
+       "row": "u-army-returns",
+       "ruling": "The row has the army go back that evening, to a hill to the northeast. The moment, the way and the pace are ours."
       }
      ],
      "named": [],
@@ -6615,11 +6664,11 @@
        1
       ],
       [
-       85001,
+       87600,
        1
       ],
       [
-       89692,
+       93200,
        0
       ]
      ]
@@ -6776,15 +6825,26 @@
        "ruling": "The row gives the way and not the point. The point is ours."
       },
       {
-       "t": 89692,
-       "lat": -28.354342,
-       "lon": 30.654712,
+       "t": 85600,
+       "lat": -28.354405,
+       "lon": 30.654692,
        "face": 79,
-       "len": 314,
-       "depth": 796,
+       "len": 310,
+       "depth": 806,
        "loose": 1,
        "row": "t-two-pm",
        "ruling": "The row gives the way and not the point. The point is ours."
+      },
+      {
+       "t": 93200,
+       "lat": -28.351472,
+       "lon": 30.658012,
+       "face": 79,
+       "len": 310,
+       "depth": 806,
+       "loose": 1,
+       "row": "u-army-returns",
+       "ruling": "The row has the army go back that evening, to a hill to the northeast. The moment, the way and the pace are ours."
       }
      ],
      "named": [
@@ -6818,11 +6878,92 @@
        1
       ],
       [
-       85001,
+       87600,
        1
       ],
       [
-       89692,
+       93200,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "reserve",
+     "name": "",
+     "side": "z",
+     "kind": "mass",
+     "sized": "class",
+     "strength": 4000,
+     "soft": true,
+     "keys": [
+      {
+       "t": 36500,
+       "lat": -28.3405,
+       "lon": 30.6418,
+       "face": 268,
+       "len": 400,
+       "depth": 500,
+       "row": "u-reserve-circuit",
+       "ruling": "The rows give the way and the order. The point and the moment are ours."
+      },
+      {
+       "t": 44500,
+       "lat": -28.3478,
+       "lon": 30.6408,
+       "face": 262,
+       "len": 400,
+       "depth": 500,
+       "row": "u-reserve-official",
+       "ruling": "The rows give the way and the order. The point and the moment are ours.",
+       "ease": "march"
+      },
+      {
+       "t": 52000,
+       "lat": -28.3556,
+       "lon": 30.638,
+       "face": 252,
+       "len": 400,
+       "depth": 500,
+       "row": "u-reserve-road",
+       "ruling": "The rows give the way and the order. The point and the moment are ours."
+      },
+      {
+       "t": 82300,
+       "lat": -28.3556,
+       "lon": 30.638,
+       "face": 252,
+       "len": 400,
+       "depth": 500,
+       "row": "u-reserve-road",
+       "ruling": "The rows give the way and the order. The point and the moment are ours."
+      },
+      {
+       "t": 91500,
+       "lat": -28.3562,
+       "lon": 30.63,
+       "face": 200,
+       "len": 400,
+       "depth": 500,
+       "row": "u-reserve-road",
+       "ruling": "The rows give the way and the order. The point and the moment are ours."
+      }
+     ],
+     "named": [],
+     "alpha": [
+      [
+       36500,
+       0
+      ],
+      [
+       38000,
+       1
+      ],
+      [
+       87500,
+       1
+      ],
+      [
+       91500,
        0
       ]
      ]
@@ -11481,7 +11622,7 @@
      "labels": [
       [
        27460,
-       37200
+       31260
       ]
      ]
     }
@@ -11613,7 +11754,7 @@
      "ruling": "The row has smoke over the camp. Where it lies is ours."
     }
    ],
-   "note": "Sources disagree. The official account has the Native Contingent run and leave a gap. A later study has the whole line overrun as it was ordered back, and the chapter follows the witness who heard the order. That they stepped back toward the tents is ours, and so are the gaps. The sun was partly covered from 1:13 to 3:54 p.m., and most of all, a little over half, at 2:39 p.m., after the camp had fallen by the official times. Ian Knight names the chief who was shot as Mkhosana Biyela. That it was Captain Younghusband's men who shouted and charged is Bertram Mitford's reading of the warrior's words. The counts of the dead are estimates. The British took the king captive in August. How each regiment moved through the camp is drawn by us from the accounts. Where each knot of men stood and the way down to the river after the ravine are ours. The routes on the far view join places the accounts name, and the lines between them are ours. The July line starts at Fort Evelyn, a camp on the march and not its beginning. The official account has the reserve go to Rorke's Drift by the west of the hill. The sizes show which regiments were bigger, by one Zulu deserter's list. They do not add up to a count. The ground was surveyed in November 1879. The places of the units were presumably put in from reports. Durnford's line is moved 46 meters from its place on the survey, into the gully where the accounts put it. Streams and track as sketched on the 1879 survey. Some streams on the survey do not fit the ground as measured today and are left out. One tent mark is not one tent. On the way to the river, one figure is not one person. ",
+   "note": "Sources disagree. The official account has the Native Contingent run and leave a gap. A later study has the whole line overrun as it was ordered back, and the chapter follows the witness who heard the order. That they stepped back toward the tents is ours, and so are the gaps. The sun was partly covered from 1:13 to 3:54 p.m., and most of all, a little over half, at 2:39 p.m., after the camp had fallen by the official times. Ian Knight names the chief who was shot as Mkhosana Biyela. That it was Captain Younghusband's men who shouted and charged is Bertram Mitford's reading of the warrior's words. The counts of the dead are estimates. The British took the king captive in August. How each regiment moved through the camp is drawn by us from the accounts. Where each knot of men stood and the way down to the river after the ravine are ours. The routes on the far view join places the accounts name, and the lines between them are ours. The July line starts at Fort Evelyn, a camp on the march and not its beginning. The official account has the reserve go to Rorke's Drift by the west of the hill. Where it passes, and when, are ours. The army went back that evening, and we show it on its way. The sizes show which regiments were bigger, by one Zulu deserter's list. They do not add up to a count. The ground was surveyed in November 1879. The places of the units were presumably put in from reports. Durnford's line is moved 46 meters from its place on the survey, into the gully where the accounts put it. Streams and track as sketched on the 1879 survey. Some streams on the survey do not fit the ground as measured today and are left out. The donga is drawn as a dry cut, and its width is ours. One tent mark is not one tent. On the way to the river, one figure is not one person. ",
    "camera": {
     "views": {
      "open": {

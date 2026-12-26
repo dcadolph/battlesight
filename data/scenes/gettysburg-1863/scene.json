@@ -17621,7 +17621,7 @@
       "title": "Culp's Hill, Morning",
       "kicker": "Gettysburg \u00b7 July 3, 1863 \u00b7 First light to late morning",
       "endMs": 112979,
-      "note": "O'Neal's tablet puts his attack on the main summit. His own report calls the place a spur of the mountain, and a modern account puts it on the lower hill to the south.",
+      "note": "O'Neal's tablet puts his attack on the main summit. His own report calls the place a spur of the mountain, and a modern account puts it on the lower hill to the south. No source we have places Jones's and Nicholls' brigades on the morning of July 3. They stand where the evening before left them, under their division's name, and fire until 10:30, when Greene's report ends the attack.",
       "sentences": [
         {
           "at": 2400,
@@ -18290,11 +18290,13 @@
               "ease": "linear"
             }
           ],
-          "named": [
-            [
-              30600,
-              36500
-            ]
+          "states": [
+            {
+              "kind": "fight",
+              "from": 30500,
+              "to": 96600,
+              "row": "cul-greene-report"
+            }
           ]
         },
         {
@@ -18333,11 +18335,13 @@
               "ease": "linear"
             }
           ],
-          "named": [
-            [
-              30600,
-              36500
-            ]
+          "states": [
+            {
+              "kind": "fight",
+              "from": 30500,
+              "to": 96600,
+              "row": "cul-greene-report"
+            }
           ]
         },
         {
@@ -19039,6 +19043,24 @@
           "from": 30500,
           "ms": 66400,
           "row": "fire-kane-steuart-morning"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "jones",
+          "target": "greene",
+          "from": 30500,
+          "ms": 66100,
+          "row": "fire-greene-johnson"
+        },
+        {
+          "kind": "fire",
+          "weapon": "musket",
+          "piece": "nicholls",
+          "target": "greene",
+          "from": 30500,
+          "ms": 66100,
+          "row": "fire-greene-johnson"
         }
       ],
       "places": [
@@ -19342,7 +19364,7 @@
           ],
           "named": [
             [
-              36800,
+              30600,
               43400
             ]
           ]

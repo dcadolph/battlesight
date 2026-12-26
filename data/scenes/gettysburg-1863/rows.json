@@ -21675,6 +21675,33 @@
     }
   },
   {
+    "id": "fire-greene-johnson",
+    "battle": "gettysburg-1863",
+    "chapter": 9,
+    "piece": "Greene's brigade and Johnson's division exchange fire on the upper hill, Culp's Hill",
+    "kind": "Fire",
+    "lat": null,
+    "lon": null,
+    "latlon_derivation": "No position given or derivable from this source.",
+    "time": "July 3, 4 a. m. to 10.30 a. m.",
+    "source": {
+      "title": "The War of the Rebellion: Official Records of the Union and Confederate Armies, series I, volume 27 (1889)",
+      "part": "Part 1, Report of Brig. Gen. George S. Greene",
+      "page": "p. 857",
+      "url": "https://archive.org/details/warofrebellion012701rootrich/page/857/mode/1up"
+    },
+    "read": "At 4 a. m. our artillery, which had been posted to attack the enemy in the intrenchments of Kane's brigade and Williams' division, opened, and the attack was general on our line, and continued until 10.30 a. m., when the enemy retired ... The regiments in the intrenchments were relieved from thirty to ninety minutes by others with fresh ammunition and clean arms ... so that the fire was kept up constantly and efficiently over our whole line.",
+    "grade": 2,
+    "note": "Start, end, and an attack general on Greene's whole line are stated. The report names no brigade in his front. Jones's and Nicholls' brigades are drawn there because that is where their rows leave them the evening before (rows dk-ewell-dusk and dk-nicholls-tablet).",
+    "role": "fire",
+    "when": {
+      "day": "1863-07-03",
+      "from": "04:00",
+      "to": "10:30",
+      "precision": "minute"
+    }
+  },
+  {
     "id": "fire-oneal-greene",
     "battle": "gettysburg-1863",
     "chapter": 9,
